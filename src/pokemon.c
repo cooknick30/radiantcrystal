@@ -31,6 +31,8 @@
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "recorded_battle.h"
+#include "region_map.h"
+#include "crystal_trainers.h"
 #include "rtc.h"
 #include "sound.h"
 #include "string_util.h"
@@ -6287,7 +6289,8 @@ u16 ModifyStatByNature(u8 nature, u16 n, u8 statIndex)
     ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)                                           \
     && (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_ELITE_FOUR    \
      || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_LEADER        \
-     || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_CHAMPION))    \
+     || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_CHAMPION      \
+     || IsCrystalGymLeaderClass(GetCrystalTrainerClass(gTrainerBattleOpponent_A))))     \
 
 void AdjustFriendship(struct Pokemon *mon, u8 event)
 {
@@ -6844,6 +6847,41 @@ void ClearBattleMonForms(void)
         gBattleMonForms[i] = 0;
 }
 
+// engine/battle/start_battle.asm PlayBattleMusic, trainer part. Returns 0 for
+// trainers that are not from Crystal.
+static u16 GetCrystalTrainerBattleBGM(u16 trainerId)
+{
+    u8 crystalClass = GetCrystalTrainerClass(trainerId);
+
+    switch (crystalClass)
+    {
+    case CRYSTAL_TRAINER_CLASS_NONE:
+        return 0;
+    case CRYSTAL_TRAINER_CLASS_CHAMPION:
+    case CRYSTAL_TRAINER_CLASS_RED:
+        return MUS_VS_CHAMPION;
+    // As in Crystal, Executives and Scientists do not get the Rocket theme.
+    case CRYSTAL_TRAINER_CLASS_GRUNTM:
+    case CRYSTAL_TRAINER_CLASS_GRUNTF:
+        return MUS_VS_ROCKET;
+    case CRYSTAL_TRAINER_CLASS_RIVAL1:
+        return MUS_VS_RIVAL;
+    case CRYSTAL_TRAINER_CLASS_RIVAL2:
+        // The rival at Indigo Plateau gets the champion theme.
+        if (trainerId == TRAINER_RIVAL2_2_CHIKORITA || trainerId == TRAINER_RIVAL2_2_CYNDAQUIL
+         || trainerId == TRAINER_RIVAL2_2_TOTODILE)
+            return MUS_VS_CHAMPION;
+        return MUS_VS_RIVAL;
+    }
+    if (IsCrystalKantoGymLeaderClass(crystalClass))
+        return MUS_VS_KANTO_LEADER;
+    if (IsCrystalGymLeaderClass(crystalClass))
+        return MUS_VS_JOHTO_LEADER;
+    if (GetCurrentRegion() == REGION_KANTO)
+        return MUS_VS_KANTO_TRAINER;
+    return MUS_VS_JOHTO_TRAINER;
+}
+
 u16 GetBattleBGM(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_REGI)
@@ -6859,7 +6897,12 @@ u16 GetBattleBGM(void)
         else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
             trainerClass = TRAINER_CLASS_FIREBREATHER;
         else
+        {
+            u16 crystalMusic = GetCrystalTrainerBattleBGM(gTrainerBattleOpponent_A);
+            if (crystalMusic != 0)
+                return crystalMusic;
             trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
+        }
 
         switch (trainerClass)
         {

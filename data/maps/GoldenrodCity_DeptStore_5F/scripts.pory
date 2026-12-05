@@ -1,223 +1,255 @@
+// Converted from pret/pokecrystal maps/GoldenrodDeptStore5F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts GoldenrodCity_DeptStore_5F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        gettime
-        if (var(VAR_0x8003) == DAY_SUNDAY)
-        {
-            clearflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_RETURN_FRUSTRATION_LADY)
-        }
-        else
-        {
-            setflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_RETURN_FRUSTRATION_LADY)
-        }
-    }
+    MAP_SCRIPT_ON_TRANSITION: GoldenrodDeptStore5FCheckIfSundayCallback_Callback
 }
 
-script GoldenrodCity_DeptStore_5F_EventScript_Clerk {
-    lock
-    faceplayer
-    message(gText_HowMayIHelpYou)
-    waitmessage
-    if (flag(FLAG_RECEIVED_TM02_HEADBUTT))
-    {
-        if (flag(FLAG_RECEIVED_TM08_ROCK_SMASH))
-        {
-            pokemart(GoldenrodCity_DeptStore_5F_Pokemart_Both)
-        }
-        else
-        {
-            pokemart(GoldenrodCity_DeptStore_5F_Pokemart_Headbutt)
-        }
-    }
-    elif (flag(FLAG_RECEIVED_TM08_ROCK_SMASH))
-    {
-        pokemart(GoldenrodCity_DeptStore_5F_Pokemart_RockSmash)
-    }
-    else
-    {
-        pokemart(GoldenrodCity_DeptStore_5F_Pokemart_Clerk)
-    }
-    msgbox(gText_PleaseComeAgain)
-    release
+script GoldenrodDeptStore5FLassScript {
+    msgbox("On Sundays, a lady\n"
+           "comes to check out\l"
+           "POKéMON.\p"
+           "She even gives\n"
+           "away TMs!", MSGBOX_NPC)
+}
+
+script GoldenrodDeptStore5FPokefanMScript {
+    msgbox("You can't rename a\n"
+           "POKéMON you get in\l"
+           "a trade.\p"
+           "The name is a re-\n"
+           "flection of the\p"
+           "original trainer's\n"
+           "feelings for it.", MSGBOX_NPC)
+}
+
+script GoldenrodDeptStore5FDirectory {
+    msgbox("Customize Your\n"
+           "POKéMON\p"
+           "5F TM CORNER", MSGBOX_SIGN)
 }
 
 raw `
-GoldenrodCity_DeptStore_5F_Pokemart_Clerk:
-	.2byte ITEM_TM41_THUNDERPUNCH
-	.2byte ITEM_TM48_FIRE_PUNCH
-	.2byte ITEM_TM33_ICE_PUNCH
-	.2byte ITEM_NONE
-GoldenrodCity_DeptStore_5F_Pokemart_Headbutt:
-	.2byte ITEM_TM41_THUNDERPUNCH
-	.2byte ITEM_TM48_FIRE_PUNCH
-	.2byte ITEM_TM33_ICE_PUNCH
-	.2byte ITEM_TM02_HEADBUTT
-	.2byte ITEM_NONE
-GoldenrodCity_DeptStore_5F_Pokemart_RockSmash:
+GoldenrodDeptStore5FCheckIfSundayCallback_Callback::
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodDeptStore5FCheckIfSundayCallback_yes_Callback
+	setflag FLAG_GOLDENROD_DEPT_STORE_5F_HAPPINESS_EVENT_LADY
+	end
+
+GoldenrodDeptStore5FCheckIfSundayCallback_yes_Callback::
+	clearflag FLAG_GOLDENROD_DEPT_STORE_5F_HAPPINESS_EVENT_LADY
+	end
+
+GoldenrodDeptStore5FClerkScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_TM02_HEADBUTT, GoldenrodDeptStore5FClerkScript_headbutt
+	goto_if_set FLAG_GOT_TM08_ROCK_SMASH, GoldenrodDeptStore5FClerkScript_onlyrocksmash
+	goto GoldenrodDeptStore5FClerkScript_neither
+
+GoldenrodDeptStore5FClerkScript_headbutt::
+	goto_if_set FLAG_GOT_TM08_ROCK_SMASH, GoldenrodDeptStore5FClerkScript_both
+	goto GoldenrodDeptStore5FClerkScript_onlyheadbutt
+
+	.align 2
+GoldenrodDeptStore5F_MartGoldenrod5F3:
 	.2byte ITEM_TM41_THUNDERPUNCH
 	.2byte ITEM_TM48_FIRE_PUNCH
 	.2byte ITEM_TM33_ICE_PUNCH
 	.2byte ITEM_TM08_ROCK_SMASH
 	.2byte ITEM_NONE
-GoldenrodCity_DeptStore_5F_Pokemart_Both:
+
+GoldenrodDeptStore5FClerkScript_onlyrocksmash::
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart GoldenrodDeptStore5F_MartGoldenrod5F3
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+	.align 2
+GoldenrodDeptStore5F_MartGoldenrod5F1:
+	.2byte ITEM_TM41_THUNDERPUNCH
+	.2byte ITEM_TM48_FIRE_PUNCH
+	.2byte ITEM_TM33_ICE_PUNCH
+	.2byte ITEM_NONE
+
+GoldenrodDeptStore5FClerkScript_neither::
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart GoldenrodDeptStore5F_MartGoldenrod5F1
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+	.align 2
+GoldenrodDeptStore5F_MartGoldenrod5F4:
 	.2byte ITEM_TM41_THUNDERPUNCH
 	.2byte ITEM_TM48_FIRE_PUNCH
 	.2byte ITEM_TM33_ICE_PUNCH
 	.2byte ITEM_TM02_HEADBUTT
 	.2byte ITEM_TM08_ROCK_SMASH
 	.2byte ITEM_NONE
+
+GoldenrodDeptStore5FClerkScript_both::
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart GoldenrodDeptStore5F_MartGoldenrod5F4
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+	.align 2
+GoldenrodDeptStore5F_MartGoldenrod5F2:
+	.2byte ITEM_TM41_THUNDERPUNCH
+	.2byte ITEM_TM48_FIRE_PUNCH
+	.2byte ITEM_TM33_ICE_PUNCH
+	.2byte ITEM_TM02_HEADBUTT
+	.2byte ITEM_NONE
+
+GoldenrodDeptStore5FClerkScript_onlyheadbutt::
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart GoldenrodDeptStore5F_MartGoldenrod5F2
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5F_Mike::
+	lock
+	faceplayer
+	@ TODO: trade NPC_TRADE_MIKE
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5F_Carrie::
+	lock
+	faceplayer
+	@ TODO: special GameboyCheck
+	compare VAR_RESULT, 2
+	goto_if_ne GoldenrodDeptStore5F_Carrie_NotGBC
+	message GoldenrodDeptStore5FCarrieMysteryGiftExplanationText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	@ TODO: special UnlockMysteryGift
+	releaseall
+	end
+
+GoldenrodDeptStore5F_Carrie_NotGBC::
+	message GoldenrodDeptStore5FCarrieMysteryGiftRequiresGBCText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5FCarrieMysteryGiftExplanationText:
+	.string "MYSTERY GIFT.\p"
+	.string "With just a\n"
+	.string "little beep, you\l"
+	.string "get a gift.$"
+
+GoldenrodDeptStore5FCarrieMysteryGiftRequiresGBCText:
+	.string "The MYSTERY GIFT\n"
+	.string "option requires a\l"
+	.string "Game Boy Color.$"
+
+GoldenrodDeptStore5FReceptionistScript::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 0
+	goto_if_ne GoldenrodDeptStore5FReceptionistScript_EventIsOver
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_TM27_RETURN, GoldenrodDeptStore5FReceptionistScript_EventIsOver
+	@ TODO: special GetFirstPokemonHappiness
+	message GoldenrodDeptStore5FReceptionistOhYourMonDotDotDotText
+	waitmessage
+	waitbuttonpress
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_TM27_RETURN, GoldenrodDeptStore5FReceptionistScript_VeryHappy
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_TM27_RETURN, GoldenrodDeptStore5FReceptionistScript_SomewhatHappy
+	goto GoldenrodDeptStore5FReceptionistScript_NotVeryHappy
+
+GoldenrodDeptStore5FReceptionistScript_EventIsOver::
+	message GoldenrodDeptStore5FReceptionistThereAreTMsPerfectForMonText
+	waitmessage
+	waitbuttonpress
+	goto GoldenrodDeptStore5FReceptionistScript_Done
+
+GoldenrodDeptStore5FReceptionistOhYourMonDotDotDotText:
+	.string "Hello. Oh, your\n"
+	.string "POKéMON…$"
+
+GoldenrodDeptStore5FReceptionistScript_VeryHappy::
+	message GoldenrodDeptStore5FReceptionistThisMoveShouldBePerfectText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM27_RETURN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore5FReceptionistScript_Done
+	setflag FLAG_ENGINE_GOLDENROD_DEPT_STORE_TM27_RETURN
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5FReceptionistScript_SomewhatHappy::
+	message GoldenrodDeptStore5FReceptionistItsAdorableText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5FReceptionistScript_NotVeryHappy::
+	message GoldenrodDeptStore5FReceptionistItLooksEvilHowAboutThisTMText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM21_FRUSTRATION, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore5FReceptionistScript_Done
+	setflag FLAG_ENGINE_GOLDENROD_DEPT_STORE_TM27_RETURN
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5FReceptionistThereAreTMsPerfectForMonText:
+	.string "There are sure to\n"
+	.string "be TMs that are\p"
+	.string "just perfect for\n"
+	.string "your POKéMON.$"
+
+GoldenrodDeptStore5FReceptionistScript_Done::
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStore5FReceptionistThisMoveShouldBePerfectText:
+	.string "It's very attached\n"
+	.string "to you.\p"
+	.string "This move should\n"
+	.string "be perfect for a\l"
+	.string "pair like you.$"
+
+GoldenrodDeptStore5FReceptionistItsAdorableText:
+	.string "It's adorable!\p"
+	.string "You should teach\n"
+	.string "it good TM moves.$"
+
+GoldenrodDeptStore5FReceptionistItLooksEvilHowAboutThisTMText:
+	.string "It looks evil. How\n"
+	.string "about this TM for\l"
+	.string "it?$"
+
+GoldenrodDeptStore5FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
+
 `
-
-script GoldenrodCity_DeptStore_5F_EventScript_ReturnFrustrationLady {
-    lock
-    faceplayer
-    gettime
-    if (var(VAR_0x8003) == DAY_SUNDAY &&
-        !flag(FLAG_DAILY_GOLDENROD_DEPT_STORE_RETURN_FRUSTRATION_EVENT))
-    {
-        msgbox("Hello.\n"
-               "Oh, your POKéMON…")
-        specialvar(VAR_RESULT, GetLeadMonFriendshipScore)
-        if (var(VAR_RESULT) >= 4)
-        {
-            msgbox("It's very attached to you.\p"
-                   "This move should be perfect for\n"
-                   "a pair like you.")
-            checkitemspace(ITEM_TM27_RETURN, 1)
-            if (!var(VAR_RESULT))
-            {
-                goto(Common_EventScript_ShowBagIsFull)
-            }
-            else
-            {
-                givetmhm_msg("{PLAYER} received TM27\n"
-                            "from the woman.", ITEM_TM27_RETURN)
-                setflag(FLAG_DAILY_GOLDENROD_DEPT_STORE_RETURN_FRUSTRATION_EVENT)
-            }
-        }
-        elif (var(VAR_RESULT) >= 2)
-        {
-            msgbox("It's adorable!\n"
-                   "You should teach it good TM moves.")
-        }
-        else
-        {
-            msgbox("It looks evil.\n"
-                   "How about this TM for it?")
-            checkitemspace(ITEM_TM21_FRUSTRATION, 1)
-            if (!var(VAR_RESULT))
-            {
-                goto(Common_EventScript_ShowBagIsFull)
-            }
-            else
-            {
-                givetmhm_msg("{PLAYER} received TM21\n"
-                            "from the woman.", ITEM_TM21_FRUSTRATION)
-                setflag(FLAG_DAILY_GOLDENROD_DEPT_STORE_RETURN_FRUSTRATION_EVENT)
-            }
-        }
-    }
-    else
-    {
-        msgbox("There are sure to be TMs that are\n"
-               "just perfect for your POKéMON.")
-    }
-    release
-}
-
-script GoldenrodCity_DeptStore_5F_EventScript_Mike {
-    lock
-    faceplayer
-    setvar(VAR_0x8008, INGAME_TRADE_MACHOP)
-    copyvar(VAR_0x8004, VAR_0x8008)
-    specialvar(VAR_RESULT, GetInGameTradeSpeciesInfo)
-    copyvar(VAR_0x8009, VAR_RESULT)
-
-    if (!flag(FLAG_GOLDENROD_NPC_TRADE_COMPLETED))
-    {
-        msgbox("I collect POKéMON.\n"
-               "Do you have {STR_VAR_1}?\p"
-               "Want to trade it for my {STR_VAR_2}?", MSGBOX_YESNO)
-        
-        if (var(VAR_RESULT) != NO)
-        {
-            special(ChoosePartyMon)
-            waitstate
-            lock
-            faceplayer
-            copyvar(VAR_0x800A, VAR_0x8004)
-            
-            if (var(VAR_0x8004) != 0xFF)
-            {
-                copyvar(VAR_0x8005, VAR_0x800A)
-                specialvar(VAR_RESULT, GetTradeSpecies)
-                copyvar(VAR_0x800B, VAR_RESULT)
-
-                if (var(VAR_RESULT) == VAR_0x8009)
-                {
-                    copyvar(VAR_0x8004, VAR_0x8008)
-                    copyvar(VAR_0x8005, VAR_0x800A)
-                    special(CreateInGameTradePokemon)
-                    special(DoInGameTradeScene)
-                    waitstate
-                    lock
-                    faceplayer
-                    bufferspeciesname(0, VAR_0x8009)
-                    msgbox("Yay! I got myself {STR_VAR_1}!\n"
-                           "Thanks!")
-                    setflag(FLAG_GOLDENROD_NPC_TRADE_COMPLETED)
-                }
-                else
-                {
-                    bufferspeciesname(0, VAR_0x8009)
-                    msgbox("Huh? That's not {STR_VAR_1}.\n"
-                           "What a letdown…")
-                }
-            }
-            else
-            {
-                msgbox(GoldenrodCity_DeptStore_5F_Text_Mike_NoTrade)
-            }
-        }
-        else
-        {
-            msgbox(GoldenrodCity_DeptStore_5F_Text_Mike_NoTrade)
-        }
-    }
-    else
-    {
-        bufferspeciesname(0, VAR_0x8009)
-        msgbox("Hi, how's my old {STR_VAR_2} doing?")
-    }
-
-    release
-}
-
-text GoldenrodCity_DeptStore_5F_Text_Mike_NoTrade {
-    "You don't want to trade?\n"
-    "Aww…"
-}
-
-script GoldenrodCity_DeptStore_5F_EventScript_Lass {
-    msgbox("On SUNDAYS, a lady comes to check\n"
-           "out POKéMON.\p"
-           "She even gives away TMs!", MSGBOX_NPC)
-}
-
-script GoldenrodCity_DeptStore_5F_EventScript_RenameGuy {
-    msgbox("You can't rename a POKéMON you get\n"
-           "in a trade.\p"
-           "The name is a reflection of the\n"
-           "original TRAINER's feelings for it.", MSGBOX_NPC)
-}
-
-script GoldenrodCity_DeptStore_5F_EventScript_MysteryGiftGirl {
-    msgbox("MYSTERY GIFT.\p"
-           "With just a little beep, you get\n"
-           "a gift.\p"
-           "Use it to “LINK TOGETHER WITH ALL”!", MSGBOX_NPC)
-}
-
-script GoldenrodCity_DeptStore_5F_EventScript_FloorNumber {
-    msgbox("Customize Your POKéMON\p"
-           "5F TM CORNER", MSGBOX_SIGN)
-}

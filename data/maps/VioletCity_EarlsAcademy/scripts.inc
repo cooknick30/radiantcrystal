@@ -2,302 +2,349 @@ VioletCity_EarlsAcademy_MapScripts::
 	.byte 0
 
 
-VioletCity_EarlsAcademy_EventScript_StatusInfoBoard::
-	lockall
-	msgbox VioletCity_EarlsAcademy_EventScript_StatusInfoBoard_Text_0
-	goto StatusBoard_Loop
+EarlsPokemonAcademyYoungster1Script::
+	msgbox EarlsPokemonAcademyYoungster1Script_Text_0, MSGBOX_NPC
 	return
 
 
-StatusBoard_Loop:
-	message StatusBoard_Loop_Text_0
-	waitmessage
-	multichoicegrid 8, 1, MULTI_STATUS_INFO, 3, FALSE
-	switch VAR_RESULT
-	case 0, StatusBoard_Loop_2
-	case 1, StatusBoard_Loop_3
-	case 2, StatusBoard_Loop_4
-	case 3, StatusBoard_Loop_5
-	case 4, StatusBoard_Loop_6
-	case 5, StatusBoard_Loop_7
-	case MULTI_B_PRESSED, StatusBoard_Loop_7
+EarlsPokemonAcademyYoungster2Script::
+	msgbox EarlsPokemonAcademyYoungster2Script_Text_0, MSGBOX_NPC
 	return
 
-StatusBoard_Loop_2:
-	msgbox StatusBoard_Loop_Text_1
-	goto StatusBoard_Loop
-	return
 
-StatusBoard_Loop_3:
-	msgbox StatusBoard_Loop_Text_2
-	goto StatusBoard_Loop
-	return
-
-StatusBoard_Loop_4:
-	msgbox StatusBoard_Loop_Text_3
-	goto StatusBoard_Loop
-	return
-
-StatusBoard_Loop_5:
-	msgbox StatusBoard_Loop_Text_4
-	goto StatusBoard_Loop
-	return
-
-StatusBoard_Loop_6:
-	msgbox StatusBoard_Loop_Text_5
-	goto StatusBoard_Loop
-	return
-
-StatusBoard_Loop_7:
-	releaseall
-	end
-
-
-VioletCity_EarlsAcademy_EventScript_Notes::
-	lockall
-	msgbox VioletCity_EarlsAcademy_EventScript_Notes_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_EarlsAcademy_EventScript_Notes_2
-VioletCity_EarlsAcademy_EventScript_Notes_1:
-	releaseall
-	return
-
-VioletCity_EarlsAcademy_EventScript_Notes_2:
-	msgbox VioletCity_EarlsAcademy_EventScript_Notes_Text_1, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_EarlsAcademy_EventScript_Notes_4
-	goto VioletCity_EarlsAcademy_EventScript_Notes_1
-
-VioletCity_EarlsAcademy_EventScript_Notes_4:
-	msgbox VioletCity_EarlsAcademy_EventScript_Notes_Text_2, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_EarlsAcademy_EventScript_Notes_6
-	goto VioletCity_EarlsAcademy_EventScript_Notes_1
-
-VioletCity_EarlsAcademy_EventScript_Notes_6:
-	msgbox VioletCity_EarlsAcademy_EventScript_Notes_Text_3
-	applymovement 2, Common_Movement_WalkInPlaceFastestUp
-	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	msgbox VioletCity_EarlsAcademy_EventScript_Notes_Text_4
-	goto VioletCity_EarlsAcademy_EventScript_Notes_1
-
-
-VioletCity_EarlsAcademy_Earl::
-	lockall
-	applymovement 1, VioletCity_Movement_EarlSpin
+EarlsPokemonAcademy_AcademyEarl::
+	lock
+	applymovement 1, EarlsPokemonAcademy_AcademyEarlSpinMovement
 	waitmovement 0
 	faceplayer
-	msgbox VioletCity_EarlsAcademy_Earl_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_EarlsAcademy_Earl_2
-VioletCity_EarlsAcademy_Earl_1:
-	releaseall
-	return
+	message EarlsPokemonAcademy_AcademyEarlIntroText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq EarlsPokemonAcademy_AcademyEarl_Part1
+	message EarlsPokemonAcademy_AcademyEarlTeachHowToWinText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq EarlsPokemonAcademy_AcademyEarl_Done
+	goto EarlsPokemonAcademy_AcademyEarl_Part1
 
-VioletCity_EarlsAcademy_Earl_2:
-	msgbox VioletCity_EarlsAcademy_Earl_Text_1, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_EarlsAcademy_Earl_4
-	msgbox VioletCity_EarlsAcademy_Text_Earl_End
-	goto VioletCity_EarlsAcademy_Earl_1
-
-VioletCity_EarlsAcademy_Earl_4:
-	msgbox VioletCity_EarlsAcademy_Earl_Text_2, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_EarlsAcademy_Earl_7
-	msgbox VioletCity_EarlsAcademy_Text_Earl_End
-	goto VioletCity_EarlsAcademy_Earl_1
-
-VioletCity_EarlsAcademy_Earl_7:
-	msgbox VioletCity_EarlsAcademy_Earl_Text_3
-	goto VioletCity_EarlsAcademy_Earl_1
-
-
-VioletCity_EarlsAcademy_Movement_EarlSpin:
+EarlsPokemonAcademy_AcademyEarlSpinMovement:
 	face_down
-	delay_1
 	face_left
-	delay_1
 	face_up
-	delay_1
 	face_right
-	delay_1
 	face_down
-	delay_1
 	face_left
-	delay_1
 	face_up
-	delay_1
 	face_right
-	delay_1
 	face_down
-	delay_1
 	face_left
-	delay_1
 	face_up
-	delay_1
 	face_right
-	delay_1
 	face_down
 	step_end
 
-VioletCity_EarlsAcademy_EventScript_NoteTakingKid::
-	msgbox VioletCity_EarlsAcademy_EventScript_NoteTakingKid_Text_0, MSGBOX_NPC
-	return
+EarlsPokemonAcademy_AcademyEarlIntroText:
+	.string "EARL, I am!\p"
+	.string "Wonderful are\n"
+	.string "POKéMON, yes!\p"
+	.string "Teach you I will\n"
+	.string "to be a better\l"
+	.string "trainer!\p"
+	.string "What you want to\n"
+	.string "know? Want to be\l"
+	.string "a winner is you?$"
 
+EarlsPokemonAcademy_AcademyEarl_Part1::
+	message EarlsPokemonAcademy_AcademyEarlTeachMoreText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq EarlsPokemonAcademy_AcademyEarl_Done
+	message EarlsPokemonAcademy_AcademyEarlTeachHowToRaiseWellText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-VioletCity_EarlsAcademy_EventScript_TradingKid1::
+EarlsPokemonAcademy_AcademyEarlTeachHowToWinText:
+	.string "Good! Teach you,\n"
+	.string "I will!\p"
+	.string "In battle, POKéMON\n"
+	.string "top on list jump\l"
+	.string "out first!\p"
+	.string "Change order in\n"
+	.string "list, make battle\l"
+	.string "easy, maybe!\p"
+	.string "More from me you\n"
+	.string "want to hear?$"
+
+EarlsPokemonAcademy_AcademyEarl_Done::
+	message EarlsPokemonAcademy_AcademyEarlNoMoreToTeachText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+EarlsPokemonAcademy_AcademyEarlTeachMoreText:
+	.string "So, want to know\n"
+	.string "how to raise\l"
+	.string "POKéMON well?$"
+
+EarlsPokemonAcademy_AcademyEarlTeachHowToRaiseWellText:
+	.string "Fine! Teach you,\n"
+	.string "I will!\p"
+	.string "If POKéMON come\n"
+	.string "out in battle even\p"
+	.string "briefly, some EXP.\n"
+	.string "Points it gets.\p"
+	.string "At top of list put\n"
+	.string "weak POKéMON.\p"
+	.string "Switch in battle\n"
+	.string "quick!\p"
+	.string "This way, weak\n"
+	.string "POKéMON strong\l"
+	.string "become!$"
+
+EarlsPokemonAcademy_AcademyEarlNoMoreToTeachText:
+	.string "Oh! Smart student\n"
+	.string "you are! Nothing\l"
+	.string "more do I teach!\p"
+	.string "Good to POKéMON\n"
+	.string "you must be!$"
+
+EarlsPokemonAcademyGameboyKid1Script::
 	lock
 	faceplayer
-	msgbox VioletCity_EarlsAcademy_EventScript_TradingKid1_Text_0
+	message EarlsPokemonAcademyGameboyKid1Text
+	waitmessage
+	waitbuttonpress
 	closemessage
-	applymovement 4, Common_Movement_WalkInPlaceFastestDown
-	waitmovement 0
-	release
-	return
+	turnobject 3, DIR_SOUTH
+	releaseall
+	end
 
+EarlsPokemonAcademyGameboyKid1Text:
+	.string "I traded my best\n"
+	.string "POKéMON to the\l"
+	.string "guy beside me.$"
 
-VioletCity_EarlsAcademy_EventScript_TradingKid2::
+EarlsPokemonAcademyGameboyKid2Script::
 	lock
 	faceplayer
-	msgbox VioletCity_EarlsAcademy_EventScript_TradingKid2_Text_0
+	message EarlsPokemonAcademyGameboyKid2Text
+	waitmessage
+	waitbuttonpress
 	closemessage
-	applymovement 5, Common_Movement_WalkInPlaceFastestDown
-	waitmovement 0
-	release
-	return
+	turnobject 4, DIR_SOUTH
+	releaseall
+	end
 
+EarlsPokemonAcademyGameboyKid2Text:
+	.string "Huh? The POKéMON I\n"
+	.string "just got is hold-\l"
+	.string "ing something!$"
 
-VioletCity_EarlsAcademy_EventScript_HeldItemsKid::
-	msgbox VioletCity_EarlsAcademy_EventScript_HeldItemsKid_Text_0, MSGBOX_NPC
-	return
+EarlsPokemonAcademy_AcademyNotebook::
+	lock
+	message EarlsPokemonAcademy_AcademyNotebookText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq EarlsPokemonAcademy_AcademyNotebook_Done
+	message EarlsPokemonAcademy_AcademyNotebookText1
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq EarlsPokemonAcademy_AcademyNotebook_Done
+	message EarlsPokemonAcademy_AcademyNotebookText2
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq EarlsPokemonAcademy_AcademyNotebook_Done
+	message EarlsPokemonAcademy_AcademyNotebookText3
+	waitmessage
+	waitbuttonpress
+	goto EarlsPokemonAcademy_AcademyNotebook_Done
 
-
-VioletCity_EarlsAcademy_EventScript_StatusInfoBoard_Text_0:
-	.string "The blackboard lists POKéMON\n"
-	.string "status problems in battle.$"
-
-StatusBoard_Loop_Text_0:
-	.string "Which topic do you want to read?$"
-
-StatusBoard_Loop_Text_1:
-	.string "If poisoned, a POKéMON steadily\n"
-	.string "loses HP.\p"
-	.string "Poison lingers after the battle,\n"
-	.string "and HP is lost as you walk.\p"
-	.string "To cure it, use an ANTIDOTE.$"
-
-StatusBoard_Loop_Text_2:
-	.string "Paralysis reduces SPEED and may\n"
-	.string "prevent movement.\p"
-	.string "It remains after battle, so use a\n"
-	.string "PARALYZE HEAL.$"
-
-StatusBoard_Loop_Text_3:
-	.string "If asleep, your POKéMON can't make\n"
-	.string "a move.\p"
-	.string "A sleeping POKéMON doesn't wake up\n"
-	.string "after battle, so wake it up with\l"
-	.string "an AWAKENING.$"
-
-StatusBoard_Loop_Text_4:
-	.string "A burn steadily consumes HP.\n"
-	.string "It also reduces ATTACK power.\p"
-	.string "A burn lingers after battle.\n"
-	.string "Use a BURN HEAL as the cure.$"
-
-StatusBoard_Loop_Text_5:
-	.string "If your POKéMON is frozen, it can't\n"
-	.string "do a thing.\p"
-	.string "It remains frozen after battle.\n"
-	.string "Thaw it out with an ICE HEAL.$"
-
-VioletCity_EarlsAcademy_EventScript_Notes_Text_0:
-	.string "It's this kid's notebook…\p"
-	.string "Catch POKéMON using POKé BALLS.\n"
-	.string "Up to six can be in your party.\p"
+EarlsPokemonAcademy_AcademyNotebookText:
+	.string "It's this kid's\n"
+	.string "notebook…\p"
+	.string "Catch POKéMON\n"
+	.string "using POKé BALLS.\p"
+	.string "Up to six can be\n"
+	.string "in your party.\p"
 	.string "Keep reading?$"
 
-VioletCity_EarlsAcademy_EventScript_Notes_Text_1:
-	.string "Before throwing a POKé BALL, weaken\n"
+EarlsPokemonAcademy_AcademyNotebook_Done::
+	closemessage
+	releaseall
+	end
+
+EarlsPokemonAcademy_AcademyNotebookText1:
+	.string "Before throwing a\n"
+	.string "POKé BALL, weaken\l"
 	.string "the target first.\p"
-	.string "A poisoned or burned POKéMON is\n"
+	.string "A poisoned or\n"
+	.string "burned POKéMON is\l"
 	.string "easier to catch.\p"
 	.string "Keep reading?$"
 
-VioletCity_EarlsAcademy_EventScript_Notes_Text_2:
-	.string "Some moves may cause confusion.\p"
-	.string "Confusion may make a POKéMON attack\n"
+EarlsPokemonAcademy_AcademyNotebookText2:
+	.string "Some moves may\n"
+	.string "cause confusion.\p"
+	.string "Confusion may make\n"
+	.string "a POKéMON attack\l"
 	.string "itself.\p"
-	.string "Leaving battle clears up any\n"
+	.string "Leaving battle\n"
+	.string "clears up any\l"
 	.string "confusion.\p"
 	.string "Keep reading?$"
 
-VioletCity_EarlsAcademy_EventScript_Notes_Text_3:
-	.string "People who catch and use POKéMON\n"
-	.string "in battle are POKéMON TRAINERS.\p"
-	.string "They are expected to visit POKéMON\n"
-	.string "GYMS and defeat other TRAINERS.\p"
-	.string "The next page is…\n"
-	.string "Blank!$"
+EarlsPokemonAcademy_AcademyNotebookText3:
+	.string "People who catch\n"
+	.string "and use POKéMON\p"
+	.string "in battle are\n"
+	.string "POKéMON trainers.\p"
+	.string "They are expected\n"
+	.string "to visit POKéMON\p"
+	.string "GYMS and defeat\n"
+	.string "other trainers.\p"
+	.string "The next page\n"
+	.string "is… Blank!\p"
+	.string "Boy: E-he-he…\p"
+	.string "I haven't written\n"
+	.string "anymore…$"
 
-VioletCity_EarlsAcademy_EventScript_Notes_Text_4:
-	.string "BOY: Ehehe…\n"
-	.string "I haven't written any more…$"
+EarlsPokemonAcademy_AcademyBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
 
-VioletCity_EarlsAcademy_Earl_Text_0:
-	.string "EARL, I am!\n"
-	.string "Wonderful are POKéMON, yes!\p"
-	.string "Teach you I will to be a better\n"
-	.string "TRAINER!\p"
-	.string "What you want to know?\n"
-	.string "Want to be a winner is you?$"
+EarlsPokemonAcademy_AcademyBlackboard::
+	lockall
+	message EarlsPokemonAcademy_AcademyBlackboardText
+	waitmessage
+	goto EarlsPokemonAcademy_AcademyBlackboard_Loop
 
-VioletCity_EarlsAcademy_Earl_Text_1:
-	.string "Good!\n"
-	.string "Teach you, I will!\p"
-	.string "In battle, POKéMON left of list\n"
-	.string "jump out first!\p"
-	.string "Change order in list, make battle\n"
-	.string "easy, maybe!\p"
-	.string "More from me you want to hear?$"
+EarlsPokemonAcademy_AcademyBlackboardText:
+	.string "The blackboard\n"
+	.string "describes POKéMON\p"
+	.string "status changes in\n"
+	.string "battle.$"
 
-VioletCity_EarlsAcademy_Earl_Text_2:
-	.string "So, want to know how to raise\n"
-	.string "POKéMON well?$"
+EarlsPokemonAcademy_AcademyBlackboard_Loop::
+	@ TODO: loadmenu .BlackboardMenuHeader
+	@ TODO: _2dmenu
+	@ TODO: closewindow
+	compare VAR_RESULT, 1
+	goto_if_eq EarlsPokemonAcademy_AcademyBlackboard_Poison
+	compare VAR_RESULT, 2
+	goto_if_eq EarlsPokemonAcademy_AcademyBlackboard_Paralysis
+	compare VAR_RESULT, 3
+	goto_if_eq EarlsPokemonAcademy_AcademyBlackboard_Sleep
+	compare VAR_RESULT, 4
+	goto_if_eq EarlsPokemonAcademy_AcademyBlackboard_Burn
+	compare VAR_RESULT, 5
+	goto_if_eq EarlsPokemonAcademy_AcademyBlackboard_Freeze
+	closemessage
+	releaseall
+	end
 
-VioletCity_EarlsAcademy_Earl_Text_3:
-	.string "Fine!\n"
-	.string "Teach you, I will!\p"
-	.string "If POKéMON come out in battle even\n"
-	.string "briefly, some EXP. Points it gets.\p"
-	.string "At left of list put weak POKéMON.\n"
-	.string "Switch in battle quick!\p"
-	.string "This way, weak POKéMON strong\n"
-	.string "become!$"
+EarlsPokemonAcademy_AcademyBlackboard_Poison::
+	message EarlsPokemonAcademy_AcademyPoisonText
+	waitmessage
+	waitbuttonpress
+	goto EarlsPokemonAcademy_AcademyBlackboard_Loop
 
-VioletCity_EarlsAcademy_EventScript_NoteTakingKid_Text_0:
-	.string "I'm taking notes of the teacher's\n"
+EarlsPokemonAcademy_AcademyBlackboard_Paralysis::
+	message EarlsPokemonAcademy_AcademyParalysisText
+	waitmessage
+	waitbuttonpress
+	goto EarlsPokemonAcademy_AcademyBlackboard_Loop
+
+EarlsPokemonAcademy_AcademyBlackboard_Sleep::
+	message EarlsPokemonAcademy_AcademySleepText
+	waitmessage
+	waitbuttonpress
+	goto EarlsPokemonAcademy_AcademyBlackboard_Loop
+
+EarlsPokemonAcademy_AcademyBlackboard_Burn::
+	message EarlsPokemonAcademy_AcademyBurnText
+	waitmessage
+	waitbuttonpress
+	goto EarlsPokemonAcademy_AcademyBlackboard_Loop
+
+EarlsPokemonAcademy_AcademyBlackboard_Freeze::
+	message EarlsPokemonAcademy_AcademyFreezeText
+	waitmessage
+	waitbuttonpress
+	goto EarlsPokemonAcademy_AcademyBlackboard_Loop
+
+EarlsPokemonAcademy_AcademyPoisonText:
+	.string "If poisoned, a\n"
+	.string "POKéMON steadily\l"
+	.string "loses HP.\p"
+	.string "Poison lingers\n"
+	.string "after the battle,\p"
+	.string "and HP is lost as\n"
+	.string "you walk.\p"
+	.string "To cure it, use an\n"
+	.string "ANTIDOTE.$"
+
+EarlsPokemonAcademy_AcademyParalysisText:
+	.string "Paralysis reduces\n"
+	.string "speed and may\l"
+	.string "prevent movement.\p"
+	.string "It remains after\n"
+	.string "battle, so use\l"
+	.string "a PARLYZ HEAL.$"
+
+EarlsPokemonAcademy_AcademySleepText:
+	.string "If asleep, your\n"
+	.string "POKéMON can't make\l"
+	.string "a move.\p"
+	.string "A sleeping POKéMON\n"
+	.string "doesn't wake up\l"
+	.string "after battle.\p"
+	.string "Wake it up with\n"
+	.string "an AWAKENING.$"
+
+EarlsPokemonAcademy_AcademyBurnText:
+	.string "A burn steadily\n"
+	.string "consumes HP.\p"
+	.string "It also reduces\n"
+	.string "attack power.\p"
+	.string "A burn lingers\n"
+	.string "after battle.\p"
+	.string "Use a BURN HEAL as\n"
+	.string "the cure.$"
+
+EarlsPokemonAcademy_AcademyFreezeText:
+	.string "If your POKéMON is\n"
+	.string "frozen, it can't\l"
+	.string "do a thing.\p"
+	.string "It remains frozen\n"
+	.string "after battle.\p"
+	.string "Thaw it out with\n"
+	.string "an ICE HEAL.$"
+
+EarlsPokemonAcademyYoungster1Script_Text_0:
+	.string "I'm taking notes\n"
+	.string "of the teacher's\l"
 	.string "lecture.\p"
-	.string "I'd better copy the stuff on the\n"
-	.string "blackboard, too.$"
+	.string "I'd better copy\n"
+	.string "the stuff on the\l"
+	.string "blackboard too.$"
 
-VioletCity_EarlsAcademy_EventScript_TradingKid1_Text_0:
-	.string "I traded my best POKéMON to the\n"
-	.string "guy beside me.$"
-
-VioletCity_EarlsAcademy_EventScript_TradingKid2_Text_0:
-	.string "Huh? The POKéMON I just got is\n"
-	.string "holding something!$"
-
-VioletCity_EarlsAcademy_EventScript_HeldItemsKid_Text_0:
-	.string "A POKéMON holding a BERRY will heal\n"
-	.string "itself in battle…\p"
-	.string "Many other items can be held by\n"
+EarlsPokemonAcademyYoungster2Script_Text_0:
+	.string "A POKéMON holding\n"
+	.string "a BERRY will heal\l"
+	.string "itself in battle.\p"
+	.string "Many other items\n"
+	.string "can be held by\l"
 	.string "POKéMON…\p"
-	.string "It sure is tough taking notes…$"
-
-VioletCity_EarlsAcademy_Text_Earl_End::
-	.string "Oh! Smart student you are!\n"
-	.string "Nothing more do I teach!$"
+	.string "It sure is tough\n"
+	.string "taking notes…$"

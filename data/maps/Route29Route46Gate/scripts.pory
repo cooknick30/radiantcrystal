@@ -1,0 +1,24 @@
+// Converted from pret/pokecrystal maps/Route29Route46Gate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route29Route46Gate_MapScripts {
+}
+
+script Route29Route46GateOfficerScript {
+    msgbox("You can't climb\n"
+           "ledges.\p"
+           "But you can jump\n"
+           "down from them to\l"
+           "take a shortcut.", MSGBOX_NPC)
+}
+
+script Route29Route46GateYoungsterScript {
+    msgbox("Different kinds of\n"
+           "POKéMON appear\l"
+           "past here.\p"
+           "If you want to\n"
+           "catch them all,\p"
+           "you have to look\n"
+           "everywhere.", MSGBOX_NPC)
+}

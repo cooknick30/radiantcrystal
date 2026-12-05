@@ -1,286 +1,244 @@
+// Converted from pret/pokecrystal maps/VioletCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts VioletCity_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_VISITED_VIOLET_CITY)
-    }
+    MAP_SCRIPT_ON_TRANSITION: VioletCityFlypointCallback_Callback
 }
 
-script VioletCity_Earl {
-	lockall
-	applymovement(1, VioletCity_Movement_EarlSpin)
-	waitmovement(0)
-	faceplayer
-	msgbox("Hello!\n"
-		   "You are TRAINER?\p"
-		   "Battle GYM LEADER, win you did?", MSGBOX_YESNO)
-	if (var(VAR_RESULT) == YES)
-	{
-		msgbox("Ooh, la la!\n"
-			   "Very indeed nice!")
-		releaseall
-	}
-	else
-	{
-		msgbox("Is that so? Then study shall you!\n"
-			   "Follow me!")
-		closemessage
-		playbgm(MUS_FOLLOW_ME, 0)
-		switch (var(VAR_FACING))
-		{
-			case DIR_SOUTH:
-				applymovement(1, VioletCity_Movement_EarlToAcademy)
-				applymovement(OBJ_EVENT_ID_PLAYER, VioletCity_Movement_PlayerToAcademySouth)
-				waitmovement(0)
-			case DIR_NORTH:
-				applymovement(1, VioletCity_Movement_EarlToAcademy)
-				applymovement(OBJ_EVENT_ID_PLAYER, VioletCity_Movement_PlayerToAcademyNorth)
-				waitmovement(0)
-			case DIR_WEST:
-				applymovement(1, VioletCity_Movement_EarlToAcademy)
-				applymovement(OBJ_EVENT_ID_PLAYER, VioletCity_Movement_PlayerToAcademyWest)
-				waitmovement(0)
-			case DIR_EAST:
-				applymovement(1, VioletCity_Movement_EarlToAcademy)
-				applymovement(OBJ_EVENT_ID_PLAYER, VioletCity_Movement_PlayerToAcademyEast)
-				waitmovement(0)
-		}
-		applymovement(1, VioletCity_Movement_EarlSpin)
-		waitmovement(0)
-		fadedefaultbgm
-		msgbox("Here, teacher I am.\n"
-			   "Good it is you study here!")
-		closemessage
-		applymovement(1, VioletCity_Movement_EarlSpin)
-		waitmovement(0)
-		applymovement(1, Common_Movement_WalkInPlaceFastestUp)
-		waitmovement(0)
-		opendoor(37, 19)
-		waitdooranim
-		applymovement(1, VioletCity_Movement_EarlIntoDoor)
-		waitmovement(0)
-		removeobject(1)
-		closedoor(37, 19)
-		waitdooranim
-		clearflag(FLAG_HIDE_VIOLET_CITY_ACADEMY_EARL)
-		releaseall
-	}
-}
-
-movement VioletCity_Movement_EarlSpin {
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-}
-
-movement VioletCity_Movement_EarlToAcademy {
-	walk_fast_down * 3
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	walk_fast_right * 11
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	walk_fast_down
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	walk_fast_right * 8
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	face_down
-	delay_1
-	face_left
-	delay_1
-	face_up
-	delay_1
-	face_right
-	delay_1
-	walk_fast_up * 2
-}
-
-movement VioletCity_Movement_PlayerToAcademySouth {
-	walk_fast_down * 3
-	delay_16
-	walk_fast_down
-	walk_fast_right * 10
-	delay_16
-	walk_fast_right
-	face_down
-	delay_16
-	walk_fast_down
-	walk_fast_right * 7
-	delay_16
-	walk_fast_right
-	walk_fast_up
-}
-
-movement VioletCity_Movement_PlayerToAcademyNorth {
-	walk_fast_left
-	walk_fast_right
-	walk_fast_down
-	delay_16
-	walk_fast_down
-	walk_fast_right * 10
-	delay_16
-	walk_fast_right
-	face_down
-	delay_16
-	walk_fast_down
-	walk_fast_right * 7
-	delay_16
-	walk_fast_right
-	walk_fast_up
-}
-
-movement VioletCity_Movement_PlayerToAcademyWest {
-	walk_fast_left
-	walk_fast_down * 2
-	delay_16
-	walk_fast_down
-	walk_fast_right * 10
-	delay_16
-	walk_fast_right
-	face_down
-	delay_16
-	walk_fast_down
-	walk_fast_right * 7
-	delay_16
-	walk_fast_right
-	walk_fast_up
-}
-
-movement VioletCity_Movement_PlayerToAcademyEast {
-	walk_fast_right
-	walk_fast_down * 2
-	delay_16
-	walk_fast_down
-	walk_fast_right * 10
-	delay_16
-	walk_fast_right
-	face_down
-	delay_16
-	walk_fast_down
-	walk_fast_right * 7
-	delay_16
-	walk_fast_right
-	walk_fast_up * 1
-}
-
-movement VioletCity_Movement_EarlIntoDoor {
-	walk_up
-	set_invisible
-}
-
-script VioletCity_GhostGirl {
-    msgbox("Ghosts are rumored to appear in\n"
+script VioletCityLassScript {
+    msgbox("Ghosts are rumored\n"
+           "to appear in\l"
            "SPROUT TOWER.\p"
-           "They said NORMAL-type POKéMON\n"
-           "moves had no effect on ghosts.", MSGBOX_NPC)
+           "They said normal-\n"
+           "type POKéMON moves\p"
+           "had no effect on\n"
+           "ghosts.", MSGBOX_NPC)
 }
 
-script VioletCity_PrimeTimeGuy {
-    msgbox("Hey, you're a POKéMON TRAINER?\p"
-		   "If you beat the GYM LEADER here,\n"
-		   "you'll be ready for prime time!", MSGBOX_NPC)
+script VioletCitySuperNerdScript {
+    msgbox("Hey, you're a\n"
+           "POKéMON trainer?\p"
+           "If you beat the\n"
+           "GYM LEADER here,\p"
+           "you'll be ready\n"
+           "for prime time!", MSGBOX_NPC)
 }
 
-script VioletCity_Gramps {
-    msgbox("FALKNER, from the VIOLET POKéMON\n"
-	       "GYM, is a fine TRAINER!\p"
-		   "He inherited his father's GYM and\n"
-		   "has done a great job with it.", MSGBOX_NPC)
+script VioletCityGrampsScript {
+    msgbox("FALKNER, from the\n"
+           "VIOLET POKéMON\p"
+           "GYM, is a fine\n"
+           "trainer!\p"
+           "He inherited his\n"
+           "father's gym and\p"
+           "has done a great\n"
+           "job with it.", MSGBOX_NPC)
 }
 
-script VioletCity_TreeBoy {
-    msgbox("I saw a wiggly tree up ahead!\p"
-		   "If you touch it, it squirms and\n"
-		   "dances! Cool!", MSGBOX_NPC)
+script VioletCityYoungsterScript {
+    msgbox("I saw a wiggly\n"
+           "tree up ahead!\p"
+           "If you touch it,\n"
+           "it squirms and\l"
+           "dances! Cool!", MSGBOX_NPC)
 }
 
-script VioletCity_TownSloganSign {
+script VioletCityPPUp {
+    finditem(ITEM_PP_UP)
+}
+
+script VioletCityRareCandy {
+    finditem(ITEM_RARE_CANDY)
+}
+
+script VioletCitySign {
+    msgbox("VIOLET CITY\p"
+           "The City of\n"
+           "Nostalgic Scents", MSGBOX_SIGN)
+}
+
+script VioletGymSign {
     msgbox("VIOLET CITY\n"
-		   "The City of Nostalgic Scents", MSGBOX_SIGN)
+           "POKéMON GYM\l"
+           "LEADER: FALKNER\p"
+           "The Elegant Master\n"
+           "of Flying POKéMON", MSGBOX_SIGN)
 }
 
-script VioletCity_GymSign {
-    msgbox("VIOLET CITY POKéMON GYM\n"
-		   "LEADER: FALKNER\p"
-		   "The Elegant Master of FLYING\n"
-		   "POKéMON", MSGBOX_SIGN)
+script SproutTowerSign {
+    msgbox("SPROUT TOWER\p"
+           "Experience the\n"
+           "Way of POKéMON", MSGBOX_SIGN)
 }
 
-script VioletCity_SproutTowerSign {
-    msgbox("SPROUT TOWER\n"
-		   "Experience the Way of POKéMON", MSGBOX_SIGN)
+script EarlsPokemonAcademySign {
+    msgbox("EARL'S POKéMON\n"
+           "ACADEMY", MSGBOX_SIGN)
 }
 
-script VioletCity_EarlsAcademySign {
-    msgbox("EARL'S POKéMON ACADEMY", MSGBOX_SIGN)
+script VioletCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
 }
+
+script VioletCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+VioletCityFlypointCallback_Callback::
+	setflag FLAG_VISITED_VIOLET_CITY
+	end
+
+VioletCityEarlScript::
+	lock
+	applymovement 1, VioletCitySpinningEarl_MovementData
+	waitmovement 0
+	faceplayer
+	message VioletCity_Text_EarlAsksIfYouBeatFalkner
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq VioletCityEarlScript_FollowEarl
+	goto VioletCityEarlScript_PointlessJump
+
+VioletCitySpinningEarl_MovementData:
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	step_end
+
+VioletCity_Text_EarlAsksIfYouBeatFalkner:
+	.string "Hello!\n"
+	.string "You are trainer?\p"
+	.string "Battle GYM LEADER,\n"
+	.string "win you did?$"
+
+VioletCityEarlScript_FollowEarl::
+	message VioletCity_Text_FollowEarl
+	waitmessage
+	waitbuttonpress
+	closemessage
+	playbgm MUS_FOLLOW_ME, FALSE
+	@ TODO: follow VIOLETCITY_EARL, PLAYER (no follow in this engine yet)
+	applymovement 1, VioletCityFollowEarl_MovementData
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	applymovement 1, VioletCitySpinningEarl_MovementData
+	waitmovement 0
+	@ TODO: stopfollow (no follow in this engine yet)
+	fadedefaultbgm
+	message VioletCity_Text_HereTeacherIAm
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 1, VioletCitySpinningEarl_MovementData
+	waitmovement 0
+	applymovement 1, VioletCityFinishFollowEarl_MovementData
+	waitmovement 0
+	playse SE_DOOR
+	removeobject 1
+	clearflag FLAG_EARLS_ACADEMY_EARL
+	waitse
+	releaseall
+	end
+
+VioletCityEarlScript_PointlessJump::
+	message VioletCity_Text_VeryNiceIndeed
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VioletCity_Text_FollowEarl:
+	.string "Is that so? Then\n"
+	.string "study shall you!\l"
+	.string "Follow me!$"
+
+VioletCityFollowEarl_MovementData:
+	walk_fast_down
+	walk_fast_down
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	walk_fast_down
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	walk_fast_up
+	face_down
+	step_end
+
+VioletCity_Text_HereTeacherIAm:
+	.string "Here, teacher I\n"
+	.string "am. Good it is\l"
+	.string "you study here!$"
+
+VioletCityFinishFollowEarl_MovementData:
+	walk_up
+	step_end
+
+VioletCity_Text_VeryNiceIndeed:
+	.string "Ooh, la la!\n"
+	.string "Very indeed nice!$"
+
+`

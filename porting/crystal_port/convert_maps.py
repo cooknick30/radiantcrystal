@@ -513,6 +513,49 @@ class MapConverter:
         d = self.dest(label)
         return self.repo.map_ids.get(d) or 'MAP_' + self.c.maps[label].const
 
+    def _layout_users(self, layout):
+        if not hasattr(self, '_lu'):
+            self._lu = {}
+            for name in os.listdir(self.repo.p('data/maps')):
+                f = self.repo.p('data/maps', name, 'map.json')
+                if os.path.exists(f):
+                    lid = json.load(open(f)).get('layout')
+                    self._lu[lid] = self._lu.get(lid, 0) + 1
+        return self._lu.get(layout, 0)
+
+    def _keep_legacy(self, dest, mdir, rep):
+        """Keep a replaced engine map's own scripts as legacy_scripts.inc: engine
+        code and shared scripts (Day-Care, Bug Contest, PCs, ...) still call them."""
+        lp = os.path.join(mdir, 'legacy_scripts.inc')
+        if os.path.exists(lp):
+            return True
+        sp = os.path.join(mdir, 'scripts.inc')
+        pp = os.path.join(mdir, 'scripts.pory')
+        if not os.path.exists(sp) or (os.path.exists(pp) and 'by porting/crystal_port' in open(pp).read()[:200]):
+            return False
+        text = open(sp).read()
+        text = re.sub(r'\b%s_MapScripts\b' % re.escape(dest), f'{dest}_LegacyMapScripts', text)
+        text = re.sub(r'\b%s_MapScripts_' % re.escape(dest), f'{dest}_LegacyMapScripts_', text)
+        open(lp, 'w').write('@ The engine\'s own scripts for this map before it was reconverted from\n'
+                            '@ pokecrystal. Kept because engine code and shared scripts call them.\n\n' + text)
+        rep.add('Legacy', 'the previous scripts are kept in legacy_scripts.inc for engine hooks; '
+                'prune what nothing calls')
+        return True
+
+    def _dedupe_legacy(self, mdir):
+        """Drop legacy blocks whose label the new scripts define again."""
+        new = open(os.path.join(mdir, 'scripts.pory')).read()
+        names = set(re.findall(r'^(\w+)::?', new, re.M)) | set(re.findall(r'^(?:script|text|movement|mart)\s+(\w+)', new, re.M))
+        lp = os.path.join(mdir, 'legacy_scripts.inc')
+        out, skip = [], False
+        for line in open(lp).read().split('\n'):
+            m = re.match(r'^(\w+)::?', line)
+            if m:
+                skip = m.group(1) in names
+            if not skip:
+                out.append(line)
+        open(lp, 'w').write('\n'.join(out))
+
     def _is_converted(self, name):
         f = self.repo.p('data/maps', name, 'scripts.pory')
         return os.path.exists(f) and 'by porting/crystal_port' in open(f).read()[:200]
@@ -556,9 +599,16 @@ class MapConverter:
         with open(os.path.join(layout_dir, 'border.bin'), 'wb') as f:
             f.write(struct.pack('<4H', *(entry(info.border_block, qi) for qi in range(4))))
 
-        layout_id = old.get('layout') or 'LAYOUT_' + info.const
+        layout_id = 'LAYOUT_' + info.const
+        if old.get('layout') and self._layout_users(old['layout']) <= 1:
+            layout_id = old['layout']  # this map's own layout: replace it
+        elif old.get('layout'):
+            rep.add('Layout', f'{old["layout"]} is shared with other maps, so this map gets {layout_id}')
+        lname = dest + '_Layout'
+        if any(l and l.get('name') == lname and l.get('id') != layout_id for l in r.layouts['layouts']):
+            lname = dest + '_CrystalLayout'
         entry_json = OrderedDict([
-            ('id', layout_id), ('name', dest + '_Layout'), ('width', W), ('height', H),
+            ('id', layout_id), ('name', lname), ('width', W), ('height', H),
             ('border_width', 2), ('border_height', 2),
             ('primary_tileset', 'gTileset_General'), ('secondary_tileset', ts['label']),
             ('border_filepath', f'data/layouts/{dest}/border.bin'),
@@ -659,7 +709,7 @@ class MapConverter:
                 rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {w["dest"]}: map not converted yet, '
                         f'loops back to this door for now')
                 warps.append(OrderedDict([('x', w['x']), ('y', w['y']), ('elevation', 0),
-                                          ('dest_map', 'MAP_' + info.const), ('dest_warp_id', i)]))
+                                          ('dest_map', mj['id']), ('dest_warp_id', i)]))
                 continue
             elif name not in self.targets and not self._is_converted(name):
                 rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {name}: check the warp number, that map was laid out separately')
@@ -701,14 +751,20 @@ class MapConverter:
         with open(os.path.join(mdir, 'map.json'), 'w') as f:
             json.dump(mj, f, indent=2)
             f.write('\n')
+        legacy = self._keep_legacy(dest, mdir, rep)
         scripts.write(os.path.join(mdir, 'scripts.pory'))
+        if legacy:
+            self._dedupe_legacy(mdir)
         es = r.p('data/event_scripts.s')
         inc = f'\t.include "data/maps/{dest}/scripts.inc"\n'
         text = open(es).read()
         if inc not in text:
             anchor = '\t.include "data/maps/GoldenrodCity_DeptStore_B1F/scripts.inc"\n'
             text = text.replace(anchor, anchor + inc, 1) if anchor in text else text + inc
-            open(es, 'w').write(text)
+        linc = f'\t.include "data/maps/{dest}/legacy_scripts.inc"\n'
+        if os.path.exists(os.path.join(mdir, 'legacy_scripts.inc')) and linc not in text:
+            text = text.replace(inc, inc + linc, 1)
+        open(es, 'w').write(text)
 
         if PORT_GROUP not in r.groups:
             r.groups[PORT_GROUP] = []
@@ -993,6 +1049,21 @@ class ScriptWriter:
         open(path, 'w').write('\n'.join(out))
 
 
+def update_heal_locations(c, conv, targets):
+    """Fly/respawn points of converted towns come from Crystal's spawn points."""
+    spawns = re.findall(r'spawn\s+(\w+),\s*(-?\d+),\s*(-?\d+)', open(c.path('data/maps/spawn_points.asm')).read())
+    path = conv.repo.p('src/data/heal_locations.h')
+    text = open(path).read()
+    for const, x, y in spawns:
+        info = c.by_const.get(const)
+        if not info or info.label not in targets:
+            continue
+        mid = conv.dest_id(info.label)[len('MAP_'):]
+        text = re.sub(r'(\{MAP_GROUP\(%s\), MAP_NUM\(%s\), )-?\d+, -?\d+\}' % (mid, mid),
+                      r'\g<1>%s, %s}' % (x, y), text)
+    open(path, 'w').write(text)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--crystal', required=True, help='path to a pret/pokecrystal checkout')
@@ -1006,6 +1077,7 @@ def main():
     repo = Repo(a.repo)
     conv = MapConverter(c, repo, a.maps)
     results = [conv.convert(m) for m in a.maps]
+    update_heal_locations(c, conv, set(a.maps))
     issues = st.write_std(conv.src, repo.p('data/scripts/crystal_std_scripts.inc'),
                           map_id=lambda const: conv.map_id(const)[0], trainer_ids=repo.trainer_ids,
                           item_name=lambda n: item_const(repo, n))

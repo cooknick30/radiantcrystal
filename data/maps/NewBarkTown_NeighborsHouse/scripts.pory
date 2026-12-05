@@ -1,0 +1,88 @@
+// Converted from pret/pokecrystal maps/PlayersNeighborsHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts NewBarkTown_NeighborsHouse_MapScripts {
+}
+
+script PlayersNeighborsDaughterScript {
+    msgbox("PIKACHU is an\n"
+           "evolved POKéMON.\p"
+           "I was amazed by\n"
+           "PROF.ELM's find-\l"
+           "ings.\p"
+           "He's so famous for\n"
+           "his research on\l"
+           "POKéMON evolution.\p"
+           "…sigh…\p"
+           "I wish I could be\n"
+           "a researcher like\l"
+           "him…", MSGBOX_NPC)
+}
+
+script PlayersNeighborScript {
+    msgbox("My daughter is\n"
+           "adamant about\p"
+           "becoming PROF.\n"
+           "ELM's assistant.\p"
+           "She really loves\n"
+           "POKéMON!\p"
+           "But then, so do I!", MSGBOX_NPC)
+}
+
+raw `
+PlayersNeighborsHouseBookshelfScript::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+PlayersNeighborsHouseRadioScript::
+	lockall
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, PlayersNeighborsHouseRadioScript_NormalRadio
+	goto_if_set FLAG_LISTENED_TO_INITIAL_RADIO, PlayersNeighborsHouseRadioScript_AbbreviatedRadio
+	@ TODO: playmusic MUSIC_POKEMON_TALK
+	message PlayersNeighborsHouse_PlayerNeighborRadioText1
+	waitmessage
+	delay 90
+	message PlayersNeighborsHouse_PlayerNeighborRadioText2
+	waitmessage
+	delay 90
+	message PlayersNeighborsHouse_PlayerNeighborRadioText3
+	waitmessage
+	delay 90
+	fadeoutbgm 0
+	message PlayersNeighborsHouse_PlayerNeighborRadioText4
+	waitmessage
+	delay 90
+	closemessage
+	setflag FLAG_LISTENED_TO_INITIAL_RADIO
+	releaseall
+	end
+
+PlayersNeighborsHouseRadioScript_NormalRadio::
+	goto Crystal_Std_Radio1Script
+
+PlayersNeighborsHouseRadioScript_AbbreviatedRadio::
+	message PlayersNeighborsHouse_PlayerNeighborRadioText4
+	waitmessage
+	delay 90
+	closemessage
+	releaseall
+	end
+
+PlayersNeighborsHouse_PlayerNeighborRadioText1:
+	.string "PROF.OAK'S POKéMON\n"
+	.string "TALK! Please tune\l"
+	.string "in next time!$"
+
+PlayersNeighborsHouse_PlayerNeighborRadioText2:
+	.string "POKéMON CHANNEL!$"
+
+PlayersNeighborsHouse_PlayerNeighborRadioText3:
+	.string "This is DJ MARY,\n"
+	.string "your co-host!$"
+
+PlayersNeighborsHouse_PlayerNeighborRadioText4:
+	.string "POKéMON!\n"
+	.string "POKéMON CHANNEL…$"
+
+`

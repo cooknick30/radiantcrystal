@@ -1,22 +1,37 @@
-mapscripts VioletCity_House1_MapScripts { }
+// Converted from pret/pokecrystal maps/VioletNicknameSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script VioletCity_House1_EventScript_Woman {
-    msgbox("She uses the names of her favorite\n"
+mapscripts VioletCity_House1_MapScripts {
+}
+
+script VioletNicknameSpeechHouseTeacherScript {
+    msgbox("She uses the names\n"
+           "of her favorite\l"
            "things to eat.\p"
-           "For the nicknames she gives to her\n"
+           "For the nicknames\n"
+           "she gives to her\l"
            "POKéMON, I mean.", MSGBOX_NPC)
 }
 
-script VioletCity_House1_EventScript_Girl {
-    msgbox("I call my PIDGEY STRAWBERRY!", MSGBOX_NPC)
+script VioletNicknameSpeechHouseLassScript {
+    msgbox("I call my PIDGEY\n"
+           "STRAWBERRY!", MSGBOX_NPC)
 }
 
-script VioletCity_House1_EventScript_Strawberry {
-    lock
-    faceplayer
-    waitse
-    playmoncry(SPECIES_PIDGEY, 0)
-    msgbox("STRAWBERRY: Pijji!")
-    waitmoncry
-    release
-}
+raw `
+VioletNicknameSpeechHouseBirdScript::
+	lock
+	faceplayer
+	message VioletNicknameSpeechHouseBirdText
+	waitmessage
+	playmoncry SPECIES_PIDGEY, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VioletNicknameSpeechHouseBirdText:
+	.string "STRAWBERRY: Pijji!$"
+
+`

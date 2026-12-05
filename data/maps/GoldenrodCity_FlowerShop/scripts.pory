@@ -1,80 +1,149 @@
-const OLDER_SISTER = 1
+// Converted from pret/pokecrystal maps/GoldenrodFlowerShop.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-mapscripts GoldenrodCity_FlowerShop_MapScripts { }
-
-script GoldenrodCity_FlowerShop_EventScript_OlderSister {
-    lock
-    if (flag(FLAG_DEFEATED_SUDOWOODO))
-    {
-        call(GoldenrodCity_FlowerShop_EventScript_OlderSister_Lalala)
-    }
-    elif (flag(FLAG_GOT_SQUIRTBOTTLE))
-    {
-        faceplayer
-        msgbox("Don't do anything too dangerous!")
-    }
-    elif (!flag(FLAG_MET_FLORIA_ROUTE_36))
-    {
-        faceplayer
-        msgbox("Have you seen that wiggly tree\n"
-               "that's growing on ROUTE 36?\p"
-               "My little sister got all excited\n"
-               "and went to see it…\p"
-               "I'm worried…\n"
-               "Isn't it dangerous?")
-    }
-    elif (!flag(FLAG_TALKED_TO_FLORIA_FLOWER_SHOP))
-    {
-        call(GoldenrodCity_FlowerShop_EventScript_OlderSister_Lalala)
-    }
-    elif (!flag(FLAG_BADGE03_GET))
-    {
-        faceplayer
-        msgbox("Do you want to borrow the water\n"
-               "bottle too?\p"
-               "I don't want you doing anything\n"
-               "dangerous with it.")
-    }
-    else
-    {
-        faceplayer
-        msgbox("Oh, you're better than WHITNEY…\p"
-               "You'll be okay, then.\n"
-               "Here's the SQUIRTBOTTLE.")
-        giveitem_msg("{PLAYER} received the SQUIRTBOTTLE\n"
-                     "from the lady.", ITEM_SQUIRTBOTTLE)
-        setflag(FLAG_GOT_SQUIRTBOTTLE)
-        clearflag(FLAG_FLORIA_WENT_TO_ROUTE_36)
-    }
-    release
+mapscripts GoldenrodCity_FlowerShop_MapScripts {
 }
 
-script GoldenrodCity_FlowerShop_EventScript_OlderSister_Lalala {
-    turnobject(OLDER_SISTER, DIR_WEST)
-    msgbox("Lalala lalalala.\n"
-           "Have plenty of water, my lovely!")
-}
+raw `
+GoldenrodFlowerShop_FlowerShopTeacherScript::
+	lock
+	goto_if_set FLAG_FOUGHT_SUDOWOODO, GoldenrodFlowerShop_FlowerShopTeacherScript_Lalala
+	goto_if_set FLAG_GOT_SQUIRTBOTTLE, GoldenrodFlowerShop_FlowerShopTeacherScript_GotSquirtbottle
+	goto_if_unset FLAG_MET_FLORIA, GoldenrodFlowerShop_FlowerShopTeacherScript_HaventMetFloria
+	goto_if_unset FLAG_TALKED_TO_FLORIA_AT_FLOWER_SHOP, GoldenrodFlowerShop_FlowerShopTeacherScript_Lalala
+	goto_if_unset FLAG_BADGE03_GET, GoldenrodFlowerShop_FlowerShopTeacherScript_NoPlainBadge
+	faceplayer
+	message GoldenrodFlowerShopTeacherHeresTheSquirtbottleText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_SQUIRTBOTTLE, 1
+	setflag FLAG_GOT_SQUIRTBOTTLE
+	closemessage
+	setflag FLAG_FLORIA_AT_SUDOWOODO
+	clearflag FLAG_FLORIA_AT_FLOWER_SHOP
+	releaseall
+	end
 
-script GoldenrodCity_FlowerShop_EventScript_Floria {
-    lock
-    faceplayer
-    if (flag(FLAG_DEFEATED_SUDOWOODO))
-    {
-        msgbox("So it really was a POKéMON!")
-    }
-    elif (flag(FLAG_GOT_SQUIRTBOTTLE))
-    {
-        msgbox("Wow, you beat WHITNEY?\n"
-               "Cool!")
-    }
-    else
-    {
-        msgbox("When I told my sis about the jiggly\n"
-               "tree, she told me it's dangerous.\p"
-               "If I beat WHITNEY, I wonder if\n"
-               "she'll lend me her water bottle…")
-        setflag(FLAG_TALKED_TO_FLORIA_FLOWER_SHOP)
-        setflag(FLAG_FLORIA_WENT_TO_ROUTE_36)
-    }
-    release
-}
+GoldenrodFlowerShop_FlowerShopTeacherScript_Lalala::
+	turnobject 1, DIR_WEST
+	message GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodFlowerShop_FlowerShopTeacherScript_GotSquirtbottle::
+	faceplayer
+	message GoldenrodFlowerShopTeacherDontDoAnythingDangerousText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodFlowerShop_FlowerShopTeacherScript_HaventMetFloria::
+	faceplayer
+	message GoldenrodFlowerShopTeacherMySisterWentToSeeWigglyTreeRoute36Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodFlowerShop_FlowerShopTeacherScript_NoPlainBadge::
+	faceplayer
+	message GoldenrodFlowerShopTeacherAskWantToBorrowWaterBottleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodFlowerShopTeacherHeresTheSquirtbottleText:
+	.string "Oh, you're better\n"
+	.string "than WHITNEY…\p"
+	.string "You'll be OK,\n"
+	.string "then. Here's the\l"
+	.string "SQUIRTBOTTLE!$"
+
+GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText:
+	.string "Lalala lalalala.\n"
+	.string "Have plenty of\l"
+	.string "water, my lovely!$"
+
+GoldenrodFlowerShopTeacherDontDoAnythingDangerousText:
+	.string "Don't do anything\n"
+	.string "too dangerous!$"
+
+GoldenrodFlowerShopTeacherMySisterWentToSeeWigglyTreeRoute36Text:
+	.string "Have you seen that\n"
+	.string "wiggly tree that's\p"
+	.string "growing on ROUTE\n"
+	.string "36?\p"
+	.string "My little sister\n"
+	.string "got all excited\p"
+	.string "and went to see\n"
+	.string "it…\p"
+	.string "I'm worried… Isn't\n"
+	.string "it dangerous?$"
+
+GoldenrodFlowerShopTeacherAskWantToBorrowWaterBottleText:
+	.string "Do you want to\n"
+	.string "borrow the water\p"
+	.string "bottle too?\n"
+	.string "I don't want you\p"
+	.string "doing anything\n"
+	.string "dangerous with it.$"
+
+GoldenrodFlowerShop_FlowerShopFloriaScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_FOUGHT_SUDOWOODO, GoldenrodFlowerShop_FlowerShopFloriaScript_FoughtSudowoodo
+	goto_if_set FLAG_GOT_SQUIRTBOTTLE, GoldenrodFlowerShop_FlowerShopFloriaScript_GotSquirtbottle
+	message GoldenrodFlowerShopFloriaWonderIfSisWillLendWaterBottleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_TALKED_TO_FLORIA_AT_FLOWER_SHOP
+	setflag FLAG_FLORIA_AT_FLOWER_SHOP
+	clearflag FLAG_FLORIA_AT_SUDOWOODO
+	releaseall
+	end
+
+GoldenrodFlowerShop_FlowerShopFloriaScript_FoughtSudowoodo::
+	message GoldenrodFlowerShopFloriaItReallyWasAMonText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodFlowerShop_FlowerShopFloriaScript_GotSquirtbottle::
+	message GoldenrodFlowerShopFloriaYouBeatWhitneyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodFlowerShopFloriaWonderIfSisWillLendWaterBottleText:
+	.string "When I told my sis\n"
+	.string "about the jiggly\p"
+	.string "tree, she told me\n"
+	.string "it's dangerous.\p"
+	.string "If I beat WHITNEY,\n"
+	.string "I wonder if she'll\p"
+	.string "lend me her water\n"
+	.string "bottle…$"
+
+GoldenrodFlowerShopFloriaItReallyWasAMonText:
+	.string "So it really was a\n"
+	.string "POKéMON!$"
+
+GoldenrodFlowerShopFloriaYouBeatWhitneyText:
+	.string "Wow, you beat\n"
+	.string "WHITNEY? Cool!$"
+
+`

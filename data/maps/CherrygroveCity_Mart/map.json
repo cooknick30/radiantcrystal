@@ -1,7 +1,7 @@
 {
   "id": "MAP_CHERRYGROVE_CITY_MART",
   "name": "CherrygroveCity_Mart",
-  "layout": "LAYOUT_MART",
+  "layout": "LAYOUT_CHERRYGROVE_MART",
   "music": "MUS_CHERRYGROVE",
   "region_map_section": "MAPSEC_CHERRYGROVE_CITY",
   "requires_flash": false,
@@ -14,13 +14,13 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
       "in_connection": false,
-      "x": 2,
+      "x": 1,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -28,53 +28,56 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_Mart_EventScript_Clerk",
+      "script": "CherrygroveMartClerkScript",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "in_connection": false,
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CherrygroveMartCooltrainerMScript",
       "flag": "0"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "in_connection": false,
-      "x": 1,
-      "y": 7,
+      "x": 2,
+      "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_Mart_EventScript_Youngster",
-      "flag": "0"
-    },
-    {
-      "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
-      "in_connection": false,
-      "x": 9,
-      "y": 5,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_Mart_EventScript_BallGuy",
+      "script": "CherrygroveMartYoungsterScript",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 4,
+      "x": 2,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY",
-      "dest_warp_id": 3
+      "dest_warp_id": 0
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY",
+      "dest_warp_id": 0
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

@@ -2,31 +2,37 @@ Route32_Gatehouse_MapScripts::
 	.byte 0
 
 
-Route32_Gatehouse_Officer::
-	msgbox Route32_Gatehouse_Officer_Text_0, MSGBOX_NPC
+Route32RuinsOfAlphGateOfficerScript::
+	msgbox Route32RuinsOfAlphGateOfficerScript_Text_0, MSGBOX_NPC
 	return
 
 
-Route32_Gatehouse_Man::
-	msgbox Route32_Gatehouse_Man_Text_0, MSGBOX_NPC
+Route32RuinsOfAlphGatePokefanMScript::
+	msgbox Route32RuinsOfAlphGatePokefanMScript_Text_0, MSGBOX_NPC
 	return
 
 
-Route32_Gatehouse_Boy::
-	msgbox Route32_Gatehouse_Boy_Text_0, MSGBOX_NPC
+Route32RuinsOfAlphGateYoungsterScript::
+	msgbox Route32RuinsOfAlphGateYoungsterScript_Text_0, MSGBOX_NPC
 	return
 
 
-Route32_Gatehouse_Officer_Text_0:
-	.string "RUINS OF ALPH: a look-and-touch\n"
-	.string "tourist site.\p"
-	.string "Try the sliding stone panels!$"
+Route32RuinsOfAlphGateOfficerScript_Text_0:
+	.string "RUINS OF ALPH\p"
+	.string "A Look-and-Touch\n"
+	.string "Tourist Site\p"
+	.string "Try the sliding\n"
+	.string "stone panels!$"
 
-Route32_Gatehouse_Man_Text_0:
-	.string "You're studying the RUINS?\n"
-	.string "I see a scientist in the making.$"
+Route32RuinsOfAlphGatePokefanMScript_Text_0:
+	.string "You're studying\n"
+	.string "the RUINS?\p"
+	.string "I see a scientist\n"
+	.string "in the making.$"
 
-Route32_Gatehouse_Boy_Text_0:
-	.string "There are drawings on stone panels.\n"
-	.string "I tried moving them.\l"
-	.string "I wonder what they are.$"
+Route32RuinsOfAlphGateYoungsterScript_Text_0:
+	.string "There are drawings\n"
+	.string "on stone panels.\p"
+	.string "I tried moving\n"
+	.string "them. I wonder\l"
+	.string "what they are.$"

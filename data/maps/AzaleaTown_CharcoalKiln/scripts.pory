@@ -1,75 +1,145 @@
-mapscripts AzaleaTown_CharcoalKiln_MapScripts { }
+// Converted from pret/pokecrystal maps/CharcoalKiln.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script AzaleaTown_CharcoalKiln_EventScript_Master {
-    lock
-    faceplayer
-    if (flag(FLAG_RECEIVED_HM01))
-    {
-        msgbox("You chased off TEAM ROCKET and\n"
-               "went to ILEX FOREST alone?\p"
-               "That takes guts! I like that.\n"
-               "Come train with us.")
-    }
-    elif (flag(FLAG_CLEARED_SLOWPOKE_WELL))
-    {
-        msgbox("The SLOWPOKE have returned…\n"
-               "But my APPRENTICE hasn't come\l"
-               "back from ILEX FOREST.\p"
-               "Where in the world could that\n"
-               "lazy guy be?")
-    }
-    else
-    {
-        msgbox("All the SLOWPOKE have disappeared\n"
-               "from the town.\p"
-               "The forest's protector may be\n"
-               "angry with us…\p"
-               "It may be a bad omen.\n"
-               "We should stay in.")
-    }
-    release
+mapscripts AzaleaTown_CharcoalKiln_MapScripts {
 }
 
-script AzaleaTown_CharcoalKiln_EventScript_Apprentice {
-    lock
-    faceplayer
-    if (flag(FLAG_RECEIVED_CHARCOAL_AZALEA))
-    {
-        msgbox("The SLOWPOKE came back, and you\n"
-               "even found FARFETCH'D.\p"
-               "You're the coolest, man!")
-    }
-    elif (flag(FLAG_RECEIVED_HM01))
-    {
-        msgbox("I'm sorry--I forgot to thank you\n"
-               "for helping me with FARFETCH'D.\p"
-               "This is CHARCOAL that I made.\n"
-               "FIRE-type POKéMON would be happy\l"
-               "to hold that.")
-        giveitem(ITEM_CHARCOAL)
-        if (!var(VAR_RESULT))
-        {
-			goto(Common_EventScript_ShowBagIsFull)
-        }
-        else
-        {
-            setflag(FLAG_RECEIVED_CHARCOAL_AZALEA)
-        }
-    }
-    else
-    {
-        msgbox("Where have all the SLOWPOKE gone?\n"
-               "Are they out playing somewhere?")
-    }
-    release
-}
+raw `
+CharcoalKilnBoss::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_HM01_CUT, CharcoalKilnBoss_GotCut
+	goto_if_set FLAG_CLEARED_SLOWPOKE_WELL, CharcoalKilnBoss_SavedSlowpoke
+	message CharcoalKilnBossText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script AzaleaTown_CharcoalKiln_EventScript_Farfetchd {
-    lock
-    faceplayer
-    waitse
-    playmoncry(SPECIES_FARFETCHD, 0)
-    msgbox("FARFETCH'D: Kwaa!")
-    waitmoncry
-    release
-}
+CharcoalKilnBoss_GotCut::
+	message CharcoalKilnBossText3
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CharcoalKilnBoss_SavedSlowpoke::
+	message CharcoalKilnBossText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CharcoalKilnBossText1:
+	.string "All the SLOWPOKE\n"
+	.string "have disappeared\l"
+	.string "from the town.\p"
+	.string "The forest's pro-\n"
+	.string "tector may be\l"
+	.string "angry with us…\p"
+	.string "It may be a bad\n"
+	.string "omen. We should\l"
+	.string "stay in.$"
+
+CharcoalKilnBossText3:
+	.string "You chased off\n"
+	.string "TEAM ROCKET and\p"
+	.string "went to ILEX\n"
+	.string "FOREST alone?\p"
+	.string "That takes guts!\n"
+	.string "I like that. Come\l"
+	.string "train with us.$"
+
+CharcoalKilnBossText2:
+	.string "The SLOWPOKE have\n"
+	.string "returned…\p"
+	.string "But my APPRENTICE\n"
+	.string "hasn't come back\l"
+	.string "from ILEX FOREST.\p"
+	.string "Where in the world\n"
+	.string "is that lazy guy?$"
+
+CharcoalKilnApprentice::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_CHARCOAL_IN_CHARCOAL_KILN, CharcoalKilnApprentice_YoureTheCoolest
+	goto_if_set FLAG_GOT_HM01_CUT, CharcoalKilnApprentice_Thanks
+	message CharcoalKilnApprenticeText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CharcoalKilnApprentice_YoureTheCoolest::
+	message CharcoalKilnApprenticeText3
+	waitmessage
+	waitbuttonpress
+	goto CharcoalKilnApprentice_Done
+
+CharcoalKilnApprentice_Thanks::
+	message CharcoalKilnApprenticeText2
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_CHARCOAL, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq CharcoalKilnApprentice_Done
+	setflag FLAG_GOT_CHARCOAL_IN_CHARCOAL_KILN
+	closemessage
+	releaseall
+	end
+
+CharcoalKilnApprenticeText1:
+	.string "Where have all the\n"
+	.string "SLOWPOKE gone?\p"
+	.string "Are they out play-\n"
+	.string "ing somewhere?$"
+
+CharcoalKilnApprenticeText3:
+	.string "The SLOWPOKE came\n"
+	.string "back, and you even\l"
+	.string "found FARFETCH'D.\p"
+	.string "You're the cool-\n"
+	.string "est, man!$"
+
+CharcoalKilnApprentice_Done::
+	closemessage
+	releaseall
+	end
+
+CharcoalKilnApprenticeText2:
+	.string "I'm sorry--I for-\n"
+	.string "got to thank you.\p"
+	.string "This is CHARCOAL\n"
+	.string "that I made.\p"
+	.string "Fire-type POKéMON\n"
+	.string "would be happy to\l"
+	.string "hold that.$"
+
+CharcoalKilnFarfetchd::
+	lock
+	faceplayer
+	message CharcoalKiln_FarfetchdText
+	waitmessage
+	playmoncry SPECIES_FARFETCHD, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CharcoalKiln_FarfetchdText:
+	.string "FARFETCH'D: Kwaa!$"
+
+CharcoalKilnBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+CharcoalKilnRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+`

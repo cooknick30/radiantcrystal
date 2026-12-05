@@ -1,770 +1,1027 @@
 NewBarkTown_ProfessorElmsLab_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_TRANSITION, ElmsLabMoveElmCallback_Callback
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
-NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	compare VAR_ELM_LAB_STATE, 0
-	goto_if_eq NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
-
-NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	setobjectxyperm 2, 4, 5
-	return
-
 NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_ELM_LAB_STATE, 0, NewBarkTown_ProfessorElmsLab_EventScript_ElmIntroduction
+	map_script_2 VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_MEET_ELM, ElmsLabMeetElmScene
 	.2byte 0
 
 
-NewBarkTown_ProfessorElmsLab_EventScript_Elm::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_EVERSTONE_FROM_ELM, NewBarkTown_ProfessorElmsLab_EventScript_Elm_2
-	goto_if_set FLAG_SHOWED_TOGEPI_TO_ELM, NewBarkTown_ProfessorElmsLab_EventScript_Elm_3
-	goto_if_set FLAG_GOT_ELMS_EGG, NewBarkTown_ProfessorElmsLab_EventScript_Elm_4
-	goto_if_set FLAG_ELM_CALLED_ABOUT_ASSISTANT_IN_VIOLET, NewBarkTown_ProfessorElmsLab_EventScript_Elm_5
-	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, NewBarkTown_ProfessorElmsLab_EventScript_Elm_6
-	goto_if_set FLAG_RECEIVED_MYSTERY_EGG, NewBarkTown_ProfessorElmsLab_EventScript_Elm_7
-	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_ProfessorElmsLab_EventScript_Elm_8
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_9
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_1:
-	release
+ElmsLabTravelTip1::
+	msgbox ElmsLabTravelTip1_Text_0, MSGBOX_SIGN
 	return
 
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_2:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
 
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_3:
-	call NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
+ElmsLabTravelTip2::
+	msgbox ElmsLabTravelTip2_Text_0, MSGBOX_SIGN
+	return
 
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_4:
-	goto_if_unset FLAG_HATCHED_ELMS_EGG, NewBarkTown_ProfessorElmsLab_EventScript_Elm_17
-	setvar VAR_0x8004, SPECIES_TOGEPI
-	special IsPlayersMonOfSpeciesInParty
-	compare VAR_RESULT, 0
-	goto_if_eq NewBarkTown_ProfessorElmsLab_EventScript_Elm_27
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_26:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_1
-	closemessage
-	playse SE_PIN
-	applymovement 2, Common_Movement_ExclamationMark
+
+ElmsLabTravelTip3::
+	msgbox ElmsLabTravelTip3_Text_0, MSGBOX_SIGN
+	return
+
+
+ElmsLabTravelTip4::
+	msgbox ElmsLabTravelTip4_Text_0, MSGBOX_SIGN
+	return
+
+
+ElmsLabTrashcan::
+	msgbox ElmsLabTrashcan_Text_0, MSGBOX_SIGN
+	return
+
+
+ElmsLabPC::
+	msgbox ElmsLabPC_Text_0, MSGBOX_SIGN
+	return
+
+
+ElmsLabMeetElmScene::
+	lockall
+	goto ElmsLabWalkUpToElmScript
+
+ElmsLabWalkUpToElmScript::
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_WalkUpToElmMovement
 	waitmovement 0
-	applymovement 2, Common_Movement_Delay48
+	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_2, MSGBOX_CONTINUE
-	setflag FLAG_SHOWED_TOGEPI_TO_ELM
-	call NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_5:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_3
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_6:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_4
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_7:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_5
-	textcolor MSG_COLOR_SYS
-	playfanfare MUS_OBTAIN_ITEM
-	message NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_6
+	turnobject 1, DIR_EAST
+	message ElmsLab_ElmText_Intro
 	waitmessage
-	waitfanfare
-	closemessage
-	textcolor MSG_COLOR_PREV
-	removeitem ITEM_MYSTERY_EGG
-	delay 10
-	playse SE_LEDGE
-	switch VAR_FACING
-	case DIR_SOUTH, NewBarkTown_ProfessorElmsLab_EventScript_Elm_22
-	case DIR_NORTH, NewBarkTown_ProfessorElmsLab_EventScript_Elm_23
-	case DIR_WEST, NewBarkTown_ProfessorElmsLab_EventScript_Elm_24
-	case DIR_EAST, NewBarkTown_ProfessorElmsLab_EventScript_Elm_25
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_20:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_7
-	setflag FLAG_ADVENTURE_STARTED
-	special SetUnlockedPokedexFlags
-	setflag FLAG_GAVE_MYSTERY_EGG_TO_ELM
-	setflag FLAG_HIDE_ROUTE_30_YOUNGSTER_BATTLE_OBJECTS
-	clearflag FLAG_HIDE_ROUTE_30_YOUNGSTER_DEFEATED
-	setvar VAR_ROUTE29_STATE, 1
-	setvar VAR_ELM_LAB_STATE, 6
-	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
+	goto ElmsLabWalkUpToElmScript_MustSayYes
 
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_8:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_8
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_17:
-	msgbox NewBarkTown_ProfessorElmsLab_Text_Elm_HasThatEggHatched
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_22:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsDown
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ElmThis
-	closemessage
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmStepsUp
-	waitmovement 0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_20
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_23:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsUp
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ElmThis
-	closemessage
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmStepsDown
-	waitmovement 0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_20
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_24:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsLeft
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ElmThis
-	closemessage
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmStepsRight
-	waitmovement 0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_20
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_25:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsRight
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ElmThis
-	closemessage
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmStepsLeft
-	waitmovement 0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_20
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_27:
-	setvar VAR_0x8004, SPECIES_TOGETIC
-	special IsPlayersMonOfSpeciesInParty
-	compare VAR_RESULT, 0
-	goto_if_eq NewBarkTown_ProfessorElmsLab_EventScript_Elm_29
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_26
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_29:
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_26
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon::
-	goto_if_set FLAG_CALLED_ELM_ABOUT_HATCHED_EGG, NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon_2
-	msgbox NewBarkTown_ProfessorElmsLab_Text_Elm_HasThatEggHatched
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon_1:
-	release
-	return
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon_2:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon_Text_0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon_1
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone::
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_0
-	checkitemspace ITEM_EVERSTONE, 1
-	compare VAR_RESULT, 0
-	goto_if_eq NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_2
-	giveitem_msg NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_2, ITEM_EVERSTONE
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_3
-	setflag FLAG_GOT_EVERSTONE_FROM_ELM
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_1:
-	release
-	return
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_2:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_1
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_1
-
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsDown:
-	lock_facing_direction
-	disable_jump_landing_ground_effect
-	jump_down
-	unlock_facing_direction
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmStepsUp:
-	walk_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsUp:
-	lock_facing_direction
-	disable_jump_landing_ground_effect
-	jump_up
-	unlock_facing_direction
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmStepsDown:
-	walk_down
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsLeft:
-	lock_facing_direction
-	disable_jump_landing_ground_effect
-	jump_left
-	unlock_facing_direction
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmStepsRight:
-	walk_right
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmJumpsRight:
-	lock_facing_direction
-	disable_jump_landing_ground_effect
-	jump_right
-	unlock_facing_direction
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmStepsLeft:
-	walk_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmIntroduction::
-	lockall
-	textcolor MSG_COLOR_BLUE
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_PlayerStepToElm
-	waitmovement 0
-	playse SE_PIN
-	applymovement 2, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement 2, Common_Movement_Delay48
-	waitmovement 0
-	applymovement 2, Common_Movement_WalkInPlaceFastestRight
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmIntroduction_Text_0, MSGBOX_YESNO
-	goto NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop::
-	compare VAR_RESULT, YES
-	goto_if_eq NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop_2
-NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop_1:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop_Text_0, MSGBOX_YESNO
-	goto NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop
-	return
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop_2:
-	goto NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging
-	goto NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop_1
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging::
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_0
-	closemessage
-	delay 20
-	playse SE_SUCCESS
-	waitse
-	delay 20
-	playse SE_PIN
-	applymovement 2, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement 2, Common_Movement_Delay48
-	waitmovement 0
-	applymovement 2, Common_Movement_WalkInPlaceFastestDown
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_1
-	closemessage
-	delay 30
-	applymovement 2, Common_Movement_WalkInPlaceFastestRight
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_2
-	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_PlayerWatchElmWalk
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_ElmWalkToPokeBalls
-	waitmovement 0
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_3
-	closemessage
-	setvar VAR_ELM_LAB_STATE, 1
-	releaseall
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_PlayerStepToElm:
+ElmsLab_WalkUpToElmMovement:
 	walk_up
 	walk_up
 	walk_up
 	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_PlayerWatchElmWalk:
-	delay_16
-	walk_in_place_fastest_up
-	delay_16
-	walk_in_place_fastest_right
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_ElmWalkToPokeBalls:
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	face_down
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmWaitDontGo::
-	lockall
-	textcolor MSG_COLOR_BLUE
-	turnobject 2, DIR_SOUTH
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmWaitDontGo_Text_0
-	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_PlayerComeBack
-	waitmovement 0
-	releaseall
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_PlayerComeBack:
-	walk_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_Chikorita::
-	lock
-	faceplayer
-	setvar VAR_TEMP_1, STARTER_CHIKORITA
-	setvar VAR_TEMP_2, SPECIES_CHIKORITA
-	goto NewBarkTown_EventScript_PokeBallMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Totodile::
-	lock
-	faceplayer
-	setvar VAR_TEMP_1, STARTER_TOTODILE
-	setvar VAR_TEMP_2, SPECIES_TOTODILE
-	goto NewBarkTown_EventScript_PokeBallMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Cyndaquil::
-	lock
-	faceplayer
-	setvar VAR_TEMP_1, STARTER_CYNDAQUIL
-	setvar VAR_TEMP_2, SPECIES_CYNDAQUIL
-	goto NewBarkTown_EventScript_PokeBallMain
-	return
-
-
-NewBarkTown_EventScript_PokeBallMain::
-	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_EventScript_PokeBallMain_2
-	turnobject 2, DIR_SOUTH
-	showmonpic VAR_TEMP_2, 10, 3
-	playmoncry VAR_TEMP_2, 0
-	textcolor MSG_COLOR_BLUE
-	switch VAR_TEMP_1
-	case STARTER_CHIKORITA, NewBarkTown_EventScript_PokeBallMain_7
-	case STARTER_TOTODILE, NewBarkTown_EventScript_PokeBallMain_8
-	case STARTER_CYNDAQUIL, NewBarkTown_EventScript_PokeBallMain_9
-NewBarkTown_EventScript_PokeBallMain_5:
-	hidemonpic
-	compare VAR_RESULT, YES
-	goto_if_ne NewBarkTown_EventScript_PokeBallMain_10
-	removeobject VAR_LAST_TALKED
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_5
-	textcolor MSG_COLOR_PREV
-	setflag FLAG_SYS_POKEMON_GET
-	givemon VAR_TEMP_2, 5, ITEM_ORAN_BERRY
-	copyvar VAR_STARTER_MON, VAR_TEMP_1
-	bufferspeciesname 0, VAR_TEMP_2
-	message NewBarkTown_EventScript_PokeBallMain_Text_6
-	waitmessage
-	goto_if_set FLAG_SYS_GBS_ENABLED, NewBarkTown_EventScript_PokeBallMain_14
-	playfanfare MUS_RG_OBTAIN_KEY_ITEM
-NewBarkTown_EventScript_PokeBallMain_13:
-	waitfanfare
-	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq NewBarkTown_EventScript_PokeBallMain_18
-NewBarkTown_EventScript_PokeBallMain_17:
-	closemessage
-	switch VAR_FACING
-	case DIR_SOUTH, NewBarkTown_EventScript_PokeBallMain_22
-	case DIR_NORTH, NewBarkTown_EventScript_PokeBallMain_23
-	case DIR_EAST, NewBarkTown_EventScript_PokeBallMain_24
-NewBarkTown_EventScript_PokeBallMain_20:
-	waitmovement 0
-	delay 20
-	textcolor MSG_COLOR_BLUE
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_7
-	setflag FLAG_PHONE_CARD_ELM
-	playfanfare MUS_REGISTER_PHONE
-	textcolor MSG_COLOR_PREV
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_8
-	waitfanfare
-	applymovement 2, Common_Movement_WalkInPlaceFastestLeft
-	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_9
-	applymovement 2, Common_Movement_WalkInPlaceFastestDown
-	waitmovement 0
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_10
-	setvar VAR_ELM_LAB_STATE, 2
-	setvar VAR_NEW_BARK_TOWN_STATE, 1
-NewBarkTown_EventScript_PokeBallMain_1:
-	release
-	return
-
-NewBarkTown_EventScript_PokeBallMain_2:
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_0
-	goto NewBarkTown_EventScript_PokeBallMain_1
-
-NewBarkTown_EventScript_PokeBallMain_7:
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_1, MSGBOX_YESNO
-	goto NewBarkTown_EventScript_PokeBallMain_5
-
-NewBarkTown_EventScript_PokeBallMain_8:
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_2, MSGBOX_YESNO
-	goto NewBarkTown_EventScript_PokeBallMain_5
-
-NewBarkTown_EventScript_PokeBallMain_9:
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_3, MSGBOX_YESNO
-	goto NewBarkTown_EventScript_PokeBallMain_5
-
-NewBarkTown_EventScript_PokeBallMain_10:
-	msgbox NewBarkTown_EventScript_PokeBallMain_Text_4
-	goto NewBarkTown_EventScript_PokeBallMain_1
-
-NewBarkTown_EventScript_PokeBallMain_14:
-	playfanfare MUS_RG_CAUGHT_INTRO
-	goto NewBarkTown_EventScript_PokeBallMain_13
-
-NewBarkTown_EventScript_PokeBallMain_18:
-	setvar VAR_0x8004, 0
-	call Common_EventScript_NameReceivedPartyMon
-	goto NewBarkTown_EventScript_PokeBallMain_17
-
-NewBarkTown_EventScript_PokeBallMain_22:
-	switch VAR_TEMP_1
-	case STARTER_CHIKORITA, NewBarkTown_EventScript_PokeBallMain_26
-	case STARTER_TOTODILE, NewBarkTown_EventScript_PokeBallMain_27
-	case STARTER_CYNDAQUIL, NewBarkTown_EventScript_PokeBallMain_28
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_23:
-	switch VAR_TEMP_1
-	case STARTER_CHIKORITA, NewBarkTown_EventScript_PokeBallMain_30
-	case STARTER_TOTODILE, NewBarkTown_EventScript_PokeBallMain_31
-	case STARTER_CYNDAQUIL, NewBarkTown_EventScript_PokeBallMain_32
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_24:
-	applymovement 2, Common_Movement_WalkInPlaceFastestDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom74
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_26:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay64FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom103
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_27:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom93
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_28:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom83
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_30:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom105
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_31:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom95
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-NewBarkTown_EventScript_PokeBallMain_32:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay16FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom85
-	goto NewBarkTown_EventScript_PokeBallMain_20
-
-
-NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown:
-	delay_16
-	delay_16
-	walk_in_place_fastest_down
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom83:
-	walk_left
-	walk_down
-	walk_left
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown:
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_fastest_down
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom93:
-	walk_left
-	walk_left
-	walk_down
-	walk_left
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_Delay64FaceDown:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_fastest_down
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom103:
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_left
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom74:
-	walk_left
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_Delay16FaceDown:
-	delay_16
-	walk_in_place_fastest_down
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom85:
-	walk_left
-	walk_left
-	walk_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom95:
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom105:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotion1::
-	lockall
-	setvar VAR_TEMP_1, 0
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideToLeftTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_AideToLeftTrigger:
-	walk_right
-	walk_right
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotion2::
-	lockall
-	setvar VAR_TEMP_1, 1
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideToMiddleTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_AideToMiddleTrigger:
-	walk_right
-	walk_right
-	walk_right
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotion3::
-	lockall
-	setvar VAR_TEMP_1, 2
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideToRightTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_AideToRightTrigger:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	face_up
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain::
-	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_Text_0
-	giveitem_msg NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_Text_1, ITEM_POTION
-	msgbox NewBarkTown_ProfessorElmsLab_Text_Aide_AlwaysBusy
-	closemessage
-	switch VAR_TEMP_1
-	case 0, NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_3
-	case 1, NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_4
-	case 2, NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_5
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_1:
-	waitmovement 0
-	setvar VAR_ELM_LAB_STATE, 3
-	releaseall
-	return
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_3:
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideFromLeftTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_4:
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideFromMiddleTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_5:
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideFromRightTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_1
-
-
-NewBarkTown_ProfessorElmsLab_Movement_AideFromLeftTrigger:
-	walk_left
-	walk_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_AideFromMiddleTrigger:
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_AideFromRightTrigger:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_Officer1::
-	lockall
-	setvar VAR_TEMP_1, 0
-	applymovement 3, NewBarkTown_ProfessorElmsLab_Movement_OfficerWaitFaceLeft
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_PlayerToOfficerFromLeft
-	goto NewBarkTown_ProfessorElmsLab_EventScript_OfficerMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_OfficerWaitFaceLeft:
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_fastest_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_PlayerToOfficerFromLeft:
-	walk_up
-	walk_up
-	walk_up
-	face_right
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_Officer2::
-	lockall
-	setvar VAR_TEMP_1, 1
-	applymovement 3, NewBarkTown_ProfessorElmsLab_Movement_OfficerWaitFaceLeftFromCenter
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_PlayerToOfficerFromCenter
-	goto NewBarkTown_ProfessorElmsLab_EventScript_OfficerMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_OfficerWaitFaceLeftFromCenter:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_fastest_left
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_PlayerToOfficerFromCenter:
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	face_right
-	step_end
-
-NewBarkTown_ProfessorElmsLab_EventScript_Officer3::
-	lockall
-	setvar VAR_TEMP_1, 2
-	applymovement 3, NewBarkTown_ProfessorElmsLab_Movement_OfficerWaitFaceRight
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_PlayerToOfficerFromRight
-	goto NewBarkTown_ProfessorElmsLab_EventScript_OfficerMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_Movement_OfficerWaitFaceRight:
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_fastest_right
-	step_end
-
-NewBarkTown_ProfessorElmsLab_Movement_PlayerToOfficerFromRight:
 	walk_up
 	walk_up
 	walk_up
 	face_left
 	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_OfficerMain::
-	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_OfficerMain_Text_0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival
-	return
+ElmsLab_ElmText_Intro:
+	.string "ELM: {PLAYER}!\n"
+	.string "There you are!\p"
+	.string "I needed to ask\n"
+	.string "you a favor.\p"
+	.string "I'm conducting new\n"
+	.string "POKéMON research\p"
+	.string "right now. I was\n"
+	.string "wondering if you\p"
+	.string "could help me with\n"
+	.string "it, {PLAYER}.\p"
+	.string "You see…\p"
+	.string "I'm writing a\n"
+	.string "paper that I want\p"
+	.string "to present at a\n"
+	.string "conference.\p"
+	.string "But there are some\n"
+	.string "things I don't\p"
+	.string "quite understand\n"
+	.string "yet.\p"
+	.string "So!\p"
+	.string "I'd like you to\n"
+	.string "raise a POKéMON\p"
+	.string "that I recently\n"
+	.string "caught.$"
 
+ElmsLabWalkUpToElmScript_MustSayYes::
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLabWalkUpToElmScript_ElmGetsEmail
+	message ElmsLab_ElmText_Refused
+	waitmessage
+	goto ElmsLabWalkUpToElmScript_MustSayYes
 
-NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival::
-	fadescreen FADE_TO_BLACK
-	special SetRivalNickname
-	waitstate
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_2
-NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_1:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_Text_1
+ElmsLabWalkUpToElmScript_ElmGetsEmail::
+	message ElmsLab_ElmText_Accepted
+	waitmessage
+	waitbuttonpress
+	message ElmsLab_ElmText_ResearchAmbitions
+	waitmessage
+	waitbuttonpress
 	closemessage
-	applymovement 3, NewBarkTown_ProfessorElmsLab_Movement_OfficerLeaves
+	playse SE_SELECT
+	delay 60
+	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
-	removeobject 3
-	setvar VAR_ELM_LAB_STATE, 5
+	turnobject 1, DIR_SOUTH
+	message ElmsLab_ElmText_GotAnEmail
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 1, DIR_EAST
+	message ElmsLab_ElmText_MissionFromMrPokemon
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 1, ElmsLab_ElmToDefaultPositionMovement1
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	applymovement 1, ElmsLab_ElmToDefaultPositionMovement2
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	message ElmsLab_ElmText_ChooseAPokemon
+	waitmessage
+	waitbuttonpress
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_CANT_LEAVE
+	closemessage
 	releaseall
+	end
+
+ElmsLab_ElmText_Refused:
+	.string "But… Please, I\n"
+	.string "need your help!$"
+
+ElmsLab_ElmText_Accepted:
+	.string "Thanks, {PLAYER}!\p"
+	.string "You're a great\n"
+	.string "help!$"
+
+ElmsLab_ElmText_ResearchAmbitions:
+	.string "When I announce my\n"
+	.string "findings, I'm sure\p"
+	.string "we'll delve a bit\n"
+	.string "deeper into the\p"
+	.string "many mysteries of\n"
+	.string "POKéMON.\p"
+	.string "You can count on\n"
+	.string "it!$"
+
+ElmsLab_ElmText_GotAnEmail:
+	.string "Oh, hey! I got an\n"
+	.string "e-mail!\p"
+	.string "………………\n"
+	.string "Hm… Uh-huh…\p"
+	.string "Okay…$"
+
+ElmsLab_ElmText_MissionFromMrPokemon:
+	.string "Hey, listen.\p"
+	.string "I have an acquain-\n"
+	.string "tance called MR.\l"
+	.string "POKéMON.\p"
+	.string "He keeps finding\n"
+	.string "weird things and\p"
+	.string "raving about his\n"
+	.string "discoveries.\p"
+	.string "Anyway, I just got\n"
+	.string "an e-mail from him\p"
+	.string "saying that this\n"
+	.string "time it's real.\p"
+	.string "It is intriguing,\n"
+	.string "but we're busy\p"
+	.string "with our POKéMON\n"
+	.string "research…\p"
+	.string "Wait!\p"
+	.string "I know!\p"
+	.string "{PLAYER}, can you\n"
+	.string "go in our place?$"
+
+ElmsLab_ElmToDefaultPositionMovement1:
+	walk_up
+	step_end
+
+ElmsLab_ElmToDefaultPositionMovement2:
+	walk_right
+	walk_right
+	walk_up
+	face_down
+	step_end
+
+ElmsLab_ElmText_ChooseAPokemon:
+	.string "I want you to\n"
+	.string "raise one of the\p"
+	.string "POKéMON contained\n"
+	.string "in these BALLS.\p"
+	.string "You'll be that\n"
+	.string "POKéMON's first\l"
+	.string "partner, {PLAYER}!\p"
+	.string "Go on. Pick one!$"
+
+ElmsLabMoveElmCallback_Callback::
+	copyvar VAR_RESULT, VAR_SCENE_ELMS_LAB
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLabMoveElmCallback_Skip_Callback
+	setobjectxyperm 1, 3, 4
+	goto ElmsLabMoveElmCallback_Skip_Callback
+
+ElmsLabMoveElmCallback_Skip_Callback::
+	end
+
+ElmsLab_ProfElmScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_SS_TICKET_FROM_ELM, ElmsLab_ElmCheckMasterBall
+	goto_if_set FLAG_BEAT_ELITE_FOUR, ElmsLab_ElmGiveTicketScript
+	goto ElmsLab_ElmCheckMasterBall
+
+ElmsLab_ElmCheckMasterBall::
+	goto_if_set FLAG_GOT_MASTER_BALL_FROM_ELM, ElmsLab_ElmCheckEverstone
+	goto_if_set FLAG_BADGE08_GET, ElmsLab_ElmGiveMasterBallScript
+	goto ElmsLab_ElmCheckEverstone
+
+ElmsLab_ElmGiveTicketScript::
+	message ElmsLab_ElmGiveTicketText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_SS_TICKET, 1
+	setflag FLAG_GOT_SS_TICKET_FROM_ELM
+	message ElmsLab_ElmGiveTicketText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmCheckEverstone::
+	goto_if_set FLAG_GOT_EVERSTONE_FROM_ELM, ElmsLab_ElmScript_CallYou
+	goto_if_set FLAG_SHOWED_TOGEPI_TO_ELM, ElmsLab_ElmGiveEverstoneScript
+	goto_if_unset FLAG_TOLD_ELM_ABOUT_TOGEPI_OVER_THE_PHONE, ElmsLab_ElmCheckTogepiEgg
+	setvar VAR_RESULT, 175
+	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLab_ShowElmTogepiScript
+	setvar VAR_RESULT, 176
+	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLab_ShowElmTogepiScript
+	message ElmsLab_ElmThoughtEggHatchedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmGiveMasterBallScript::
+	message ElmsLab_ElmGiveMasterBallText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_MASTER_BALL, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq ElmsLab_ElmGiveMasterBallScript_notdone
+	setflag FLAG_GOT_MASTER_BALL_FROM_ELM
+	message ElmsLab_ElmGiveMasterBallText2
+	waitmessage
+	waitbuttonpress
+	goto ElmsLab_ElmGiveMasterBallScript_notdone
+
+ElmsLab_ElmGiveTicketText1:
+	.string "ELM: {PLAYER}!\n"
+	.string "There you are!\p"
+	.string "I called because I\n"
+	.string "have something for\l"
+	.string "you.\p"
+	.string "See? It's an\n"
+	.string "S.S.TICKET.\p"
+	.string "Now you can catch\n"
+	.string "POKéMON in KANTO.$"
+
+ElmsLab_ElmGiveTicketText2:
+	.string "The ship departs\n"
+	.string "from OLIVINE CITY.\p"
+	.string "But you knew that\n"
+	.string "already, {PLAYER}.\p"
+	.string "After all, you've\n"
+	.string "traveled all over\l"
+	.string "with your POKéMON.\p"
+	.string "Give my regards to\n"
+	.string "PROF.OAK in KANTO!$"
+
+ElmsLab_ElmScript_CallYou::
+	message ElmsLab_ElmText_CallYou
+	waitmessage
+	waitbuttonpress
+	goto ElmsLab_ElmScript_NoRoomForEverstone
+
+ElmsLab_ElmGiveEverstoneScript::
+	message ElmsLab_ElmGiveEverstoneText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_EVERSTONE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq ElmsLab_ElmScript_NoRoomForEverstone
+	message ElmsLab_ElmGiveEverstoneText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_GOT_EVERSTONE_FROM_ELM
+	releaseall
+	end
+
+ElmsLab_ElmCheckTogepiEgg::
+	goto_if_unset FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, ElmsLab_ElmCheckGotEggAgain
+	goto_if_set FLAG_TOGEPI_HATCHED, ElmsLab_ElmEggHatchedScript
+	goto ElmsLab_ElmCheckGotEggAgain
+
+ElmsLab_ShowElmTogepiScript::
+	message ElmsLab_ShowElmTogepiText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 1, Crystal_Movement_EmoteShock
+	waitmovement 0
+	setflag FLAG_SHOWED_TOGEPI_TO_ELM
+	message ElmsLab_ShowElmTogepiText2
+	waitmessage
+	waitbuttonpress
+	message ElmsLab_ShowElmTogepiText3
+	waitmessage
+	waitbuttonpress
+	goto ElmsLab_ElmGiveEverstoneScript
+
+ElmsLab_ElmThoughtEggHatchedText:
+	.string "{PLAYER}? I thought\n"
+	.string "the EGG hatched.\p"
+	.string "Where is the\n"
+	.string "POKéMON?$"
+
+ElmsLab_ElmGiveMasterBallText1:
+	.string "ELM: Hi, {PLAYER}!\n"
+	.string "Thanks to you, my\p"
+	.string "research is going\n"
+	.string "great!\p"
+	.string "Take this as a\n"
+	.string "token of my\l"
+	.string "appreciation.$"
+
+ElmsLab_ElmGiveMasterBallScript_notdone::
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmGiveMasterBallText2:
+	.string "The MASTER BALL is\n"
+	.string "the best!\p"
+	.string "It's the ultimate\n"
+	.string "BALL! It'll catch\p"
+	.string "any POKéMON with-\n"
+	.string "out fail.\p"
+	.string "It's given only to\n"
+	.string "recognized POKéMON\l"
+	.string "researchers.\p"
+	.string "I think you can\n"
+	.string "make much better\p"
+	.string "use of it than I\n"
+	.string "can, {PLAYER}!$"
+
+ElmsLab_ElmText_CallYou:
+	.string "ELM: {PLAYER}, I'll\n"
+	.string "call you if any-\l"
+	.string "thing comes up.$"
+
+ElmsLab_ElmScript_NoRoomForEverstone::
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmGiveEverstoneText1:
+	.string "Thanks, {PLAYER}!\n"
+	.string "You're helping\p"
+	.string "unravel POKéMON\n"
+	.string "mysteries for us!\p"
+	.string "I want you to have\n"
+	.string "this as a token of\l"
+	.string "our appreciation.$"
+
+ElmsLab_ElmGiveEverstoneText2:
+	.string "That's an\n"
+	.string "EVERSTONE.\p"
+	.string "Some species of\n"
+	.string "POKéMON evolve\p"
+	.string "when they grow to\n"
+	.string "certain levels.\p"
+	.string "A POKéMON holding\n"
+	.string "the EVERSTONE\l"
+	.string "won't evolve.\p"
+	.string "Give it to a POKé-\n"
+	.string "MON you don't want\l"
+	.string "to evolve.$"
+
+ElmsLab_ElmCheckGotEggAgain::
+	goto_if_set FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, ElmsLab_ElmWaitingEggHatchScript
+	goto_if_set FLAG_BADGE01_GET, ElmsLab_ElmAideHasEggScript
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, ElmsLab_ElmStudyingEggScript
+	goto_if_set FLAG_GOT_MYSTERY_EGG_FROM_MR_POKEMON, ElmsLab_ElmAfterTheftScript
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_ElmDescribesMrPokemonScript
+	message ElmsLab_ElmText_LetYourMonBattleIt
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmEggHatchedScript::
+	setvar VAR_RESULT, 175
+	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLab_ShowElmTogepiScript
+	setvar VAR_RESULT, 176
+	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLab_ShowElmTogepiScript
+	goto ElmsLab_ElmCheckGotEggAgain
+
+ElmsLab_ShowElmTogepiText1:
+	.string "ELM: {PLAYER}, you\n"
+	.string "look great!$"
+
+ElmsLab_ShowElmTogepiText2:
+	.string "What?\n"
+	.string "That POKéMON!?!$"
+
+ElmsLab_ShowElmTogepiText3:
+	.string "The EGG hatched!\n"
+	.string "So, POKéMON are\l"
+	.string "born from EGGS…\p"
+	.string "No, perhaps not\n"
+	.string "all POKéMON are.\p"
+	.string "Wow, there's still\n"
+	.string "a lot of research\l"
+	.string "to be done.$"
+
+ElmsLab_ElmWaitingEggHatchScript::
+	message ElmsLab_ElmWaitingEggHatchText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmAideHasEggScript::
+	message ElmsLab_ElmAideHasEggText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmStudyingEggScript::
+	message ElmsLab_ElmStudyingEggText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmAfterTheftScript::
+	message ElmsLab_ElmAfterTheftText1
+	waitmessage
+	checkitem ITEM_MYSTERY_EGG, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq ElmsLab_ElmAfterTheftDoneScript
+	waitbuttonpress
+	message ElmsLab_ElmAfterTheftText2
+	waitmessage
+	waitbuttonpress
+	removeitem ITEM_MYSTERY_EGG, 1
+	call ElmsLab_ElmJumpBackScript1_Call
+	message ElmsLab_ElmAfterTheftText3
+	waitmessage
+	waitbuttonpress
+	call ElmsLab_ElmJumpBackScript2_Call
+	message ElmsLab_ElmAfterTheftText4
+	waitmessage
+	waitbuttonpress
+	message ElmsLab_ElmAfterTheftText5
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_GAVE_MYSTERY_EGG_TO_ELM
+	setflag FLAG_ENGINE_MOBILE_SYSTEM
+	setvar VAR_SCENE_ROUTE_29, SCENE_ROUTE29_CATCH_TUTORIAL
+	clearflag FLAG_ROUTE_30_YOUNGSTER_JOEY
+	setflag FLAG_ROUTE_30_BATTLE
+	message ElmsLab_ElmAfterTheftText6
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS
+	releaseall
+	end
+
+ElmsLab_ElmDescribesMrPokemonScript::
+	message ElmsLab_ElmDescribesMrPokemonText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmText_LetYourMonBattleIt:
+	.string "If a wild POKéMON\n"
+	.string "appears, let your\l"
+	.string "POKéMON battle it!$"
+
+ElmsLab_ElmWaitingEggHatchText:
+	.string "ELM: Hey, has that\n"
+	.string "EGG changed any?$"
+
+ElmsLab_ElmAideHasEggText:
+	.string "ELM: {PLAYER}?\n"
+	.string "Didn't you meet my\l"
+	.string "assistant?\p"
+	.string "He should have met\n"
+	.string "you with the EGG\p"
+	.string "at VIOLET CITY's\n"
+	.string "POKéMON CENTER.\p"
+	.string "You must have just\n"
+	.string "missed him. Try to\l"
+	.string "catch him there.$"
+
+ElmsLab_ElmStudyingEggText:
+	.string "ELM: Don't give\n"
+	.string "up! I'll call if\p"
+	.string "I learn anything\n"
+	.string "about that EGG!$"
+
+ElmsLab_ElmAfterTheftText1:
+	.string "ELM: {PLAYER}, this\n"
+	.string "is terrible…\p"
+	.string "Oh, yes, what was\n"
+	.string "MR.POKéMON's big\l"
+	.string "discovery?$"
+
+ElmsLab_ElmAfterTheftDoneScript::
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ElmAfterTheftText2:
+	.string "{PLAYER} handed\n"
+	.string "the MYSTERY EGG to\l"
+	.string "PROF.ELM.$"
+
+ElmsLab_ElmJumpBackScript1_Call::
+	closemessage
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 0
+	goto_if_eq ElmsLab_ElmJumpDownScript_Call
+	compare VAR_RESULT, 1
+	goto_if_eq ElmsLab_ElmJumpUpScript_Call
+	compare VAR_RESULT, 2
+	goto_if_eq ElmsLab_ElmJumpLeftScript_Call
+	compare VAR_RESULT, 3
+	goto_if_eq ElmsLab_ElmJumpRightScript_Call
 	return
 
-NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_2:
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_1
+ElmsLab_ElmAfterTheftText3:
+	.string "ELM: This?$"
 
+ElmsLab_ElmJumpBackScript2_Call::
+	closemessage
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 0
+	goto_if_eq ElmsLab_ElmJumpUpScript_Call
+	compare VAR_RESULT, 1
+	goto_if_eq ElmsLab_ElmJumpDownScript_Call
+	compare VAR_RESULT, 2
+	goto_if_eq ElmsLab_ElmJumpRightScript_Call
+	compare VAR_RESULT, 3
+	goto_if_eq ElmsLab_ElmJumpLeftScript_Call
+	return
 
-NewBarkTown_ProfessorElmsLab_Movement_OfficerLeaves:
-	walk_down
+ElmsLab_ElmAfterTheftText4:
+	.string "But… Is it a\n"
+	.string "POKéMON EGG?\p"
+	.string "If it is, it is a\n"
+	.string "great discovery!$"
+
+ElmsLab_ElmAfterTheftText5:
+	.string "ELM: What?!?\p"
+	.string "PROF.OAK gave you\n"
+	.string "a POKéDEX?\p"
+	.string "{PLAYER}, is that\n"
+	.string "true? Th-that's\l"
+	.string "incredible!\p"
+	.string "He is superb at\n"
+	.string "seeing the poten-\l"
+	.string "tial of people as\l"
+	.string "trainers.\p"
+	.string "Wow, {PLAYER}. You\n"
+	.string "may have what it\p"
+	.string "takes to become\n"
+	.string "the CHAMPION.\p"
+	.string "You seem to be\n"
+	.string "getting on great\l"
+	.string "with POKéMON too.\p"
+	.string "You should take\n"
+	.string "the POKéMON GYM\l"
+	.string "challenge.\p"
+	.string "The closest GYM\n"
+	.string "would be the one\l"
+	.string "in VIOLET CITY.$"
+
+ElmsLab_ElmAfterTheftText6:
+	.string "…{PLAYER}. The\n"
+	.string "road to the\p"
+	.string "championship will\n"
+	.string "be a long one.\p"
+	.string "Before you leave,\n"
+	.string "make sure that you\l"
+	.string "talk to your mom.$"
+
+ElmsLab_ElmDescribesMrPokemonText:
+	.string "MR.POKéMON goes\n"
+	.string "everywhere and\l"
+	.string "finds rarities.\p"
+	.string "Too bad they're\n"
+	.string "just rare and\l"
+	.string "not very useful…$"
+
+ElmsLab_ElmJumpDownScript_Call::
+	applymovement 1, ElmsLab_ElmJumpDownMovement
+	waitmovement 0
+	return
+
+ElmsLab_ElmJumpUpScript_Call::
+	applymovement 1, ElmsLab_ElmJumpUpMovement
+	waitmovement 0
+	return
+
+ElmsLab_ElmJumpLeftScript_Call::
+	applymovement 1, ElmsLab_ElmJumpLeftMovement
+	waitmovement 0
+	return
+
+ElmsLab_ElmJumpRightScript_Call::
+	applymovement 1, ElmsLab_ElmJumpRightMovement
+	waitmovement 0
+	return
+
+ElmsLab_ElmJumpDownMovement:
+	lock_facing_direction
+	walk_fast_down
+	unlock_facing_direction
+	step_end
+
+ElmsLab_ElmJumpUpMovement:
+	lock_facing_direction
+	walk_fast_up
+	unlock_facing_direction
+	step_end
+
+ElmsLab_ElmJumpLeftMovement:
+	lock_facing_direction
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+ElmsLab_ElmJumpRightMovement:
+	lock_facing_direction
+	walk_fast_right
+	unlock_facing_direction
+	step_end
+
+ElmsLab_ElmsAideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, ElmsLab_AideScript_AfterTheft
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, ElmsLab_AideScript_ExplainBalls
+	goto_if_set FLAG_GOT_MYSTERY_EGG_FROM_MR_POKEMON, ElmsLab_AideScript_TheftTestimony
+	message ElmsLab_AideText_AlwaysBusy
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_AideScript_AfterTheft::
+	message ElmsLab_AideText_AfterTheft
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_AideScript_ExplainBalls::
+	message ElmsLab_AideText_ExplainBalls
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_AideScript_TheftTestimony::
+	message ElmsLab_AideText_TheftTestimony
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_AideText_AlwaysBusy:
+	.string "There are only two\n"
+	.string "of us, so we're\l"
+	.string "always busy.$"
+
+ElmsLab_AideText_AfterTheft:
+	.string "…sigh… That\n"
+	.string "stolen POKéMON.\p"
+	.string "I wonder how it's\n"
+	.string "doing.\p"
+	.string "They say a POKéMON\n"
+	.string "raised by a bad\p"
+	.string "person turns bad\n"
+	.string "itself.$"
+
+ElmsLab_AideText_ExplainBalls:
+	.string "To add to your\n"
+	.string "POKéDEX, you have\l"
+	.string "to catch POKéMON.\p"
+	.string "Throw POKé BALLS\n"
+	.string "at wild POKéMON\l"
+	.string "to get them.$"
+
+ElmsLab_AideText_TheftTestimony:
+	.string "There was a loud\n"
+	.string "noise outside…\p"
+	.string "When we went to\n"
+	.string "look, someone\l"
+	.string "stole a POKéMON.\p"
+	.string "It's unbelievable\n"
+	.string "that anyone would\l"
+	.string "do that!\p"
+	.string "…sigh… That\n"
+	.string "stolen POKéMON.\p"
+	.string "I wonder how it's\n"
+	.string "doing.\p"
+	.string "They say a POKéMON\n"
+	.string "raised by a bad\p"
+	.string "person turns bad\n"
+	.string "itself.$"
+
+ElmsLab_CyndaquilPokeBallScript::
+	lock
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_LookAtElmPokeBallScript
+	turnobject 1, DIR_SOUTH
+	@ TODO: pokepic CYNDAQUIL
+	playmoncry SPECIES_CYNDAQUIL, 0
+	waitbuttonpress
+	message ElmsLab_TakeCyndaquilText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq ElmsLab_DidntChooseStarterScript
+	removeobject 3
+	setvar VAR_STARTER_MON, 2
+	message ElmsLab_ChoseStarterText
+	waitmessage
+	waitbuttonpress
+	waitmoncry
+	bufferspeciesname 0, SPECIES_CYNDAQUIL
+	message ElmsLab_ReceivedStarterText
+	waitmessage
+	playfanfare MUS_CAUGHT
+	waitfanfare
+	waitbuttonpress
+	givemon SPECIES_CYNDAQUIL, 5, ITEM_BERRY
+	call Crystal_EventScript_GivePokeResult
+	closemessage
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 3
+	goto_if_eq ElmsLab_ElmDirectionsScript
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterCyndaquilMovement
+	waitmovement 0
+	goto ElmsLab_ElmDirectionsScript
+
+ElmsLab_LookAtElmPokeBallScript::
+	message ElmsLab_ElmPokeBallText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_TakeCyndaquilText:
+	.string "ELM: You'll take\n"
+	.string "CYNDAQUIL, the\l"
+	.string "fire POKéMON?$"
+
+ElmsLab_DidntChooseStarterScript::
+	message ElmsLab_DidntChooseStarterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ElmsLab_ChoseStarterText:
+	.string "ELM: I think\n"
+	.string "that's a great\l"
+	.string "POKéMON too!$"
+
+ElmsLab_ReceivedStarterText:
+	.string "{PLAYER} received\n"
+	.string "{STR_VAR_1}!$"
+
+ElmsLab_ElmDirectionsScript::
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	message ElmsLab_ElmDirectionsText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_PHONE_CARD_ELM
+	message ElmsLab_GotElmsNumberText
+	waitmessage
+	playfanfare MUS_REGISTER_PHONE
+	waitfanfare
+	waitbuttonpress
+	closemessage
+	turnobject 1, DIR_WEST
+	message ElmsLab_ElmDirectionsText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 1, DIR_SOUTH
+	message ElmsLab_ElmDirectionsText3
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_GOT_A_POKEMON_FROM_ELM
+	setflag FLAG_RIVAL_CHERRYGROVE_CITY
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_AIDE_GIVES_POTION
+	setvar VAR_SCENE_NEW_BARK_TOWN, SCENE_NEWBARKTOWN_NOOP
+	releaseall
+	end
+
+ElmsLab_AfterCyndaquilMovement:
+	walk_left
+	walk_up
+	face_up
+	step_end
+
+ElmsLab_ElmPokeBallText:
+	.string "It contains a\n"
+	.string "POKéMON caught by\l"
+	.string "PROF.ELM.$"
+
+ElmsLab_DidntChooseStarterText:
+	.string "ELM: Think it over\n"
+	.string "carefully.\p"
+	.string "Your partner is\n"
+	.string "important.$"
+
+ElmsLab_ElmDirectionsText1:
+	.string "MR.POKéMON lives a\n"
+	.string "little bit beyond\p"
+	.string "CHERRYGROVE, the\n"
+	.string "next city over.\p"
+	.string "It's almost a\n"
+	.string "direct route\p"
+	.string "there, so you\n"
+	.string "can't miss it.\p"
+	.string "But just in case,\n"
+	.string "here's my phone\p"
+	.string "number. Call me if\n"
+	.string "anything comes up!$"
+
+ElmsLab_GotElmsNumberText:
+	.string "{PLAYER} got ELM's\n"
+	.string "phone number.$"
+
+ElmsLab_ElmDirectionsText2:
+	.string "If your POKéMON is\n"
+	.string "hurt, you should\p"
+	.string "heal it with this\n"
+	.string "machine.\p"
+	.string "Feel free to use\n"
+	.string "it anytime.$"
+
+ElmsLab_ElmDirectionsText3:
+	.string "{PLAYER}, I'm\n"
+	.string "counting on you!$"
+
+ElmsLab_TotodilePokeBallScript::
+	lock
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_LookAtElmPokeBallScript
+	turnobject 1, DIR_SOUTH
+	@ TODO: pokepic TOTODILE
+	playmoncry SPECIES_TOTODILE, 0
+	waitbuttonpress
+	message ElmsLab_TakeTotodileText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq ElmsLab_DidntChooseStarterScript
+	removeobject 4
+	setvar VAR_STARTER_MON, 1
+	message ElmsLab_ChoseStarterText
+	waitmessage
+	waitbuttonpress
+	waitmoncry
+	bufferspeciesname 0, SPECIES_TOTODILE
+	message ElmsLab_ReceivedStarterText
+	waitmessage
+	playfanfare MUS_CAUGHT
+	waitfanfare
+	waitbuttonpress
+	givemon SPECIES_TOTODILE, 5, ITEM_BERRY
+	call Crystal_EventScript_GivePokeResult
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterTotodileMovement
+	waitmovement 0
+	goto ElmsLab_ElmDirectionsScript
+
+ElmsLab_TakeTotodileText:
+	.string "ELM: Do you want\n"
+	.string "TOTODILE, the\l"
+	.string "water POKéMON?$"
+
+ElmsLab_AfterTotodileMovement:
+	walk_left
+	walk_left
+	walk_up
+	face_up
+	step_end
+
+ElmsLab_ChikoritaPokeBallScript::
+	lock
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_LookAtElmPokeBallScript
+	turnobject 1, DIR_SOUTH
+	@ TODO: pokepic CHIKORITA
+	playmoncry SPECIES_CHIKORITA, 0
+	waitbuttonpress
+	message ElmsLab_TakeChikoritaText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq ElmsLab_DidntChooseStarterScript
+	removeobject 5
+	setvar VAR_STARTER_MON, 0
+	message ElmsLab_ChoseStarterText
+	waitmessage
+	waitbuttonpress
+	waitmoncry
+	bufferspeciesname 0, SPECIES_CHIKORITA
+	message ElmsLab_ReceivedStarterText
+	waitmessage
+	playfanfare MUS_CAUGHT
+	waitfanfare
+	waitbuttonpress
+	givemon SPECIES_CHIKORITA, 5, ITEM_BERRY
+	call Crystal_EventScript_GivePokeResult
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterChikoritaMovement
+	waitmovement 0
+	goto ElmsLab_ElmDirectionsScript
+
+ElmsLab_TakeChikoritaText:
+	.string "ELM: So, you like\n"
+	.string "CHIKORITA, the\l"
+	.string "grass POKéMON?$"
+
+ElmsLab_AfterChikoritaMovement:
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	face_up
+	step_end
+
+ElmsLab_CopScript::
+	lock
+	turnobject 6, DIR_WEST
+	message ElmsLabOfficerText1
+	waitmessage
+	waitbuttonpress
+	@ TODO: special NameRival
+	message ElmsLabOfficerText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 6, ElmsLab_OfficerLeavesMovement
+	waitmovement 0
+	removeobject 6
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
+	releaseall
+	end
+
+ElmsLabOfficerText1:
+	.string "I heard a POKéMON\n"
+	.string "was stolen here…\p"
+	.string "I was just getting\n"
+	.string "some information\l"
+	.string "from PROF.ELM.\p"
+	.string "Apparently, it was\n"
+	.string "a young male with\l"
+	.string "long, red hair…\p"
+	.string "What?\p"
+	.string "You battled a\n"
+	.string "trainer like that?\p"
+	.string "Did you happen to\n"
+	.string "get his name?$"
+
+ElmsLabOfficerText2:
+	.string "OK! So {RIVAL}\n"
+	.string "was his name.\p"
+	.string "Thanks for helping\n"
+	.string "my investigation!$"
+
+ElmsLab_OfficerLeavesMovement:
 	walk_down
 	walk_down
 	walk_down
@@ -772,476 +1029,270 @@ NewBarkTown_ProfessorElmsLab_Movement_OfficerLeaves:
 	walk_down
 	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBalls1::
+ElmsLab_LabTryToLeaveScript::
 	lockall
-	setvar VAR_TEMP_1, 0
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideToLeftTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_AideBalls2::
-	lockall
-	setvar VAR_TEMP_1, 1
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideToMiddleTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_AideBalls3::
-	lockall
-	setvar VAR_TEMP_1, 2
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideToRightTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain::
-	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_0
-	giveitem_msg NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_1, ITEM_POKE_BALL, 5
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_2
+	turnobject 1, DIR_SOUTH
+	message ElmsLab_LabWhereGoingText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	switch VAR_TEMP_1
-	case 0, NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_3
-	case 1, NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_4
-	case 2, NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_5
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_1:
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_CantLeaveMovement
 	waitmovement 0
-	setvar VAR_ELM_LAB_STATE, 7
 	releaseall
-	return
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_3:
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideFromLeftTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_1
+ElmsLab_LabWhereGoingText:
+	.string "ELM: Wait! Where\n"
+	.string "are you going?$"
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_4:
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideFromMiddleTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_1
+ElmsLab_CantLeaveMovement:
+	walk_up
+	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_5:
-	applymovement 1, NewBarkTown_ProfessorElmsLab_Movement_AideFromRightTrigger
-	goto NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_1
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Aide::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_ELMS_EGG, NewBarkTown_ProfessorElmsLab_EventScript_Aide_2
-	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, NewBarkTown_ProfessorElmsLab_EventScript_Aide_3
-	goto_if_set FLAG_RECEIVED_MYSTERY_EGG, NewBarkTown_ProfessorElmsLab_EventScript_Aide_4
-	msgbox NewBarkTown_ProfessorElmsLab_Text_Aide_AlwaysBusy
-NewBarkTown_ProfessorElmsLab_EventScript_Aide_1:
-	release
-	return
-
-NewBarkTown_ProfessorElmsLab_EventScript_Aide_2:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Aide_Text_0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Aide_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Aide_3:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_2
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Aide_1
-
-NewBarkTown_ProfessorElmsLab_EventScript_Aide_4:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Aide_Text_1
-	goto NewBarkTown_ProfessorElmsLab_EventScript_Aide_1
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow::
-	goto_if_set FLAG_VISITED_VIOLET_CITY, NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_1
-	goto_if_unset FLAG_ELM_CALLED_ABOUT_STOLEN_MON, NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_1
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_Text_1, MSGBOX_SIGN
-	return
-
-NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_1:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_Text_0, MSGBOX_SIGN
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine::
+ElmsLab_MeetCopScript::
 	lockall
-	goto_if_unset FLAG_SYS_POKEMON_GET, NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_2
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_Text_1, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_5
-NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_1:
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_MeetCopScript_WalkUp
+	waitmovement 0
+	goto ElmsLab_CopScript
+
+ElmsLab_MeetCopScript_WalkUp:
+	walk_up
+	walk_up
+	face_right
+	step_end
+
+ElmsLab_MeetCopScript2::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_MeetCopScript2_StepLeft
+	waitmovement 0
+	goto ElmsLab_MeetCopScript
+
+ElmsLab_MeetCopScript2_StepLeft:
+	walk_left
+	step_end
+
+ElmsLab_AideScript_WalkPotion1::
+	lockall
+	applymovement 2, ElmsLab_AideWalksRight1
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call ElmsLab_AideScript_GivePotion_Call
+	applymovement 2, ElmsLab_AideWalksLeft1
+	waitmovement 0
 	releaseall
-	return
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_2:
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_Text_0
-	goto NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_1
+ElmsLab_AideWalksRight1:
+	walk_right
+	walk_right
+	face_up
+	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_5:
+ElmsLab_AideScript_GivePotion_Call::
+	message ElmsLab_AideText_GiveYouPotion
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_POTION, 1
+	message ElmsLab_AideText_AlwaysBusy
+	waitmessage
+	waitbuttonpress
 	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
-	goto NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_1
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmsPC::
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_ElmsPC_Text_0, MSGBOX_SIGN
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
 	return
 
+ElmsLab_AideWalksLeft1:
+	walk_left
+	walk_left
+	face_down
+	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_TrashCan::
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_TrashCan_Text_0, MSGBOX_SIGN
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf1::
-	lockall
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ShelfIntro
-	signmsg
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Shelf1_Text_0
-	normalmsg
-	releaseall
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf2::
-	lockall
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ShelfIntro
-	signmsg
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Shelf2_Text_0
-	normalmsg
-	releaseall
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf3::
-	lockall
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ShelfIntro
-	signmsg
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Shelf3_Text_0
-	normalmsg
-	releaseall
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf4::
-	lockall
-	msgbox NewBarkTown_ProfessorElmsLab_Text_ShelfIntro
-	signmsg
-	msgbox NewBarkTown_ProfessorElmsLab_EventScript_Shelf4_Text_0
-	normalmsg
-	releaseall
-	return
-
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_0:
-	.string "ELM: {PLAYER}, I'll call you if\n"
-	.string "anything comes up.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_1:
-	.string "ELM: {PLAYER}, you look great!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_2:
-	.string "What? That POKéMON!?!\n"
-	.string "The EGG hatched!\p"
-	.string "So, POKéMON are born from EGGS…\n"
-	.string "No, perhaps not all POKéMON are.\p"
-	.string "Wow, there's still a lot of research\n"
-	.string "to be done.\p$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_3:
-	.string "ELM: {PLAYER}?\n"
-	.string "Didn't you meet my assistant?\p"
-	.string "He should have met you with the EGG\n"
-	.string "at VIOLET CITY's POKéMON CENTER.\p"
-	.string "You must have just missed him.\n"
-	.string "Try to catch him there.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_4:
-	.string "ELM: Don't give up! I'll call if I\n"
-	.string "learn anything about that EGG!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_5:
-	.string "ELM: {PLAYER}, this is terrible…\p"
-	.string "Oh, yes, what was MR. POKéMON's big\n"
-	.string "discovery?$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_6:
-	.string "{PLAYER} handed the MYSTERY EGG to\n"
-	.string "PROF. ELM.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_7:
-	.string "But… Is it a POKéMON EGG?\n"
-	.string "If it is, it's a great discovery!\p"
-	.string "What?!?\n"
-	.string "PROF. OAK gave you a POKéDEX?\p"
-	.string "{PLAYER}, is that true?\n"
-	.string "Th-that's incredible!\p"
-	.string "He is superb at seeing the potential\n"
-	.string "of people as TRAINERS.\p"
-	.string "Wow, {PLAYER}. You may have what it\n"
-	.string "takes to become the CHAMPION.\p"
-	.string "You seem to be getting on great with\n"
-	.string "POKéMON too.\p"
-	.string "You should take the POKéMON GYM\n"
-	.string "challenge.\p"
-	.string "The closest GYM would be the one in\n"
-	.string "VIOLET CITY.\p"
-	.string "…{PLAYER}. The road to the\n"
-	.string "championship will be a long one.\p"
-	.string "Before you leave, make sure that\n"
-	.string "you talk to your mom.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_8:
-	.string "ELM: MR. POKéMON goes everywhere\n"
-	.string "and finds rarities.\p"
-	.string "Too bad they're just rare and\n"
-	.string "not very useful…$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_Text_9:
-	.string "ELM: If a wild POKéMON appears,\n"
-	.string "let your POKéMON battle it!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_NoHatchedEggMon_Text_0:
-	.string "ELM: {PLAYER}?\n"
-	.string "I thought the EGG hatched.\l"
-	.string "Where is the POKéMON?$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_0:
-	.string "Thanks, {PLAYER}! You're helping\n"
-	.string "unravel POKéMON mysteries for us!\p"
-	.string "I want you to have this as a token\n"
-	.string "of our appreciation.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_1:
-	.string "Oh? You don't have any room\n"
-	.string "for the EVERSTONE…$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_2:
-	.string "{PLAYER} received the EVERSTONE\n"
-	.string "from PROF. ELM.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_Elm_GiveEverstone_Text_3:
-	.string "That's an EVERSTONE.\p"
-	.string "Some species of POKéMON evolve\n"
-	.string "when they grow to certain levels.\p"
-	.string "A POKéMON holding the EVERSTONE\n"
-	.string "won't evolve.\p"
-	.string "Give it to a POKéMON you don't want\n"
-	.string "to evolve.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmIntroduction_Text_0:
-	.string "ELM: {PLAYER}!\n"
-	.string "There you are!\l"
-	.string "I needed to ask you a favor.\p"
-	.string "I'm conducting POKéMON research\n"
-	.string "right now, and I was wondering if\l"
-	.string "you could help me with it, {PLAYER}.\p"
-	.string "You see…\p"
-	.string "I'm writing a paper that I want to\n"
-	.string "present at a conference.\p"
-	.string "But there are some things I don't\n"
-	.string "quite understand yet.\p"
-	.string "So! I'd like you to raise a POKéMON\n"
-	.string "that I recently caught.$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmBeggingLoop_Text_0:
-	.string "But…\n"
-	.string "Please, I need your help!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_0:
-	.string "Thanks, {PLAYER}!\n"
-	.string "You're a great help!\p"
-	.string "When I announce my findings, I'm\n"
-	.string "sure we'll delve a bit deeper into\l"
-	.string "the many mysteries of POKéMON.\p"
-	.string "You can count on it!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_1:
-	.string "Oh, hey!\n"
-	.string "I got an e-mail!\p"
-	.string "………………\n"
-	.string "Hm… Uh-huh…\l"
-	.string "Okay…$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_2:
-	.string "Hey, listen.\p"
-	.string "I have an acquaintance called\n"
-	.string "MR. POKéMON.\p"
-	.string "He keeps finding weird things and\n"
-	.string "raving about his discoveries.\p"
-	.string "Anyway, I just got an e-mail from\n"
-	.string "him saying that this time it's real.\p"
-	.string "It is intriguing, but we're busy with\n"
-	.string "our POKéMON research…\p"
-	.string "Wait!\n"
-	.string "I know!\p"
-	.string "{PLAYER}, can you go in our place?$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmPostBegging_Text_3:
-	.string "I want you to raise one of the\n"
-	.string "POKéMON contained in these\l"
-	.string "POKé BALLS.\p"
-	.string "You'll be that POKéMON's first\n"
-	.string "partner, {PLAYER}!\p"
-	.string "Go on, then.\n"
-	.string "Pick one!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_ElmWaitDontGo_Text_0:
-	.string "ELM: Wait!\n"
-	.string "Where are you going?$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_0:
-	.string "It contains a POKéMON caught by\n"
-	.string "PROF. ELM.$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_1:
-	.string "ELM: So, you like CHIKORITA,\n"
-	.string "the grass POKéMON?$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_2:
-	.string "ELM: Do you want TOTODILE,\n"
-	.string "the water POKéMON?$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_3:
-	.string "ELM: You'll take CYNDAQUIL,\n"
-	.string "the fire POKéMON?$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_4:
-	.string "ELM: Think it over carefully.\n"
-	.string "Your partner is important.$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_5:
-	.string "ELM: I think that's a great\n"
-	.string "POKéMON too!$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_6:
-	.string "{PLAYER} received\n"
-	.string "{STR_VAR_1}!$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_7:
-	.string "MR. POKéMON lives a bit beyond\n"
-	.string "CHERRYGROVE, the next city over.\p"
-	.string "It's almost a direct route there,\n"
-	.string "so you can't miss it.\p"
-	.string "But just in case, here's my number.\n"
-	.string "Call me if anything comes up!$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_8:
-	.string "{PLAYER} got PROF. ELM's phone\n"
-	.string "number.$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_9:
-	.string "If your POKéMON is hurt, you should\n"
-	.string "heal it with this machine.\l"
-	.string "Feel free to use it anytime.$"
-
-NewBarkTown_EventScript_PokeBallMain_Text_10:
-	.string "{PLAYER}, I'm counting on you!$"
-
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_Text_0:
-	.string "{PLAYER}, I want you to have this\n"
+ElmsLab_AideText_GiveYouPotion:
+	.string "{PLAYER}, I want\n"
+	.string "you to have this\l"
 	.string "for your errand.$"
 
-NewBarkTown_ProfessorElmsLab_EventScript_AidePotionMain_Text_1:
-	.string "{PLAYER} received the POTION\n"
-	.string "from the AIDE.$"
+ElmsLab_AideScript_WalkPotion2::
+	lockall
+	applymovement 2, ElmsLab_AideWalksRight2
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call ElmsLab_AideScript_GivePotion_Call
+	applymovement 2, ElmsLab_AideWalksLeft2
+	waitmovement 0
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_OfficerMain_Text_0:
-	.string "I heard a POKéMON was stolen from\n"
-	.string "here…\p"
-	.string "I was just getting some information\n"
-	.string "from PROF. ELM.\p"
-	.string "Apparently, it was a young male with\n"
-	.string "long, red hair…\p"
-	.string "What? You're saying you battled a\n"
-	.string "TRAINER like that?\p"
-	.string "Did you happen to get his name?$"
+ElmsLab_AideWalksRight2:
+	walk_right
+	walk_right
+	walk_right
+	face_up
+	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_Text_0:
-	.string "Let me make sure I got that right…\n"
-	.string "So his name is {RIVAL}?$"
+ElmsLab_AideWalksLeft2:
+	walk_left
+	walk_left
+	walk_left
+	face_down
+	step_end
 
-NewBarkTown_ProfessorElmsLab_EventScript_Officer_NameRival_Text_1:
-	.string "Okay! So {RIVAL} was his name.\n"
-	.string "Thanks for helping my investigation!$"
+ElmsLab_AideScript_WalkBalls1::
+	lockall
+	applymovement 2, ElmsLab_AideWalksRight1
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call ElmsLab_AideScript_GiveYouBalls_Call
+	applymovement 2, ElmsLab_AideWalksLeft1
+	waitmovement 0
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_0:
-	.string "{PLAYER}!\n"
-	.string "Use these on your POKéDEX quest!$"
+ElmsLab_AideScript_GiveYouBalls_Call::
+	message ElmsLab_AideText_GiveYouBalls
+	waitmessage
+	waitbuttonpress
+	bufferitemname 1, ITEM_POKE_BALL
+	call ElmsLab_AideScript_ReceiveTheBalls_Call
+	additem ITEM_POKE_BALL, 5
+	message ElmsLab_AideText_ExplainBalls
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
+	return
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_1:
-	.string "{PLAYER} received the POKé BALLS\n"
-	.string "from the AIDE.$"
+ElmsLab_AideText_GiveYouBalls:
+	.string "{PLAYER}!\p"
+	.string "Use these on your\n"
+	.string "POKéDEX quest!$"
 
-NewBarkTown_ProfessorElmsLab_EventScript_AideBallsMain_Text_2:
-	.string "To add to your POKéDEX, you have\n"
-	.string "to catch POKéMON.\p"
-	.string "Throw POKé BALLS at wild POKéMON\n"
-	.string "to get them.$"
+ElmsLab_AideScript_ReceiveTheBalls_Call::
+	goto Crystal_Std_ReceiveItemScript_Call
 
-NewBarkTown_ProfessorElmsLab_EventScript_Aide_Text_0:
-	.string "…sigh… That stolen POKéMON.\n"
-	.string "I wonder how it's doing.\p"
-	.string "They say a POKéMON raised by a bad\n"
-	.string "person turns bad itself.$"
+ElmsLab_AideScript_WalkBalls2::
+	lockall
+	applymovement 2, ElmsLab_AideWalksRight2
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call ElmsLab_AideScript_GiveYouBalls_Call
+	applymovement 2, ElmsLab_AideWalksLeft2
+	waitmovement 0
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_Aide_Text_1:
-	.string "There was a loud noise outside…\p"
-	.string "When we went to look, someone stole\n"
-	.string "a POKéMON off the table.\p"
-	.string "It's unbelievable that anyone would\n"
-	.string "do that!\p"
-	.string "…sigh… That stolen POKéMON.\n"
-	.string "I wonder how it's doing.\p"
-	.string "They say a POKéMON raised by a bad\n"
-	.string "person turns bad itself.$"
+ElmsLabHealingMachine::
+	lockall
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLabHealingMachine_CanHeal
+	message ElmsLabHealingMachineText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_Text_0:
-	.string "The window is open.\n"
-	.string "A pleasant breeze is blowing in.$"
+ElmsLabHealingMachine_CanHeal::
+	message ElmsLabHealingMachineText2
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_ne ElmsLabHealingMachine_HealParty
+	closemessage
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_OpenWindow_Text_1:
-	.string "He must've broken in through here!$"
+ElmsLabHealingMachineText1:
+	.string "I wonder what this\n"
+	.string "does?$"
 
-NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_Text_0:
-	.string "Wonder what this machine does?$"
+ElmsLabHealingMachineText2:
+	.string "Would you like to\n"
+	.string "heal your POKéMON?$"
 
-NewBarkTown_ProfessorElmsLab_EventScript_HealingMachine_Text_1:
-	.string "Would you like to heal your POKéMON?$"
+ElmsLabHealingMachine_HealParty::
+	@ TODO: special StubbedTrainerRankings_Healings
+	special HealPlayerParty
+	playbgm MUS_NONE, FALSE
+	setvar VAR_RESULT, 1
+	@ TODO: special HealMachineAnim
+	delay 60
+	fadedefaultbgm
+	closemessage
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_ElmsPC_Text_0:
-	.string "“OBSERVATIONS ON POKéMON\n"
-	.string "EVOLUTION”, it says on the screen…$"
+ElmsLabBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
 
-NewBarkTown_ProfessorElmsLab_EventScript_TrashCan_Text_0:
-	.string "The wrapper from the snack PROF.\n"
-	.string "ELM ate is in there…$"
+ElmsLabWindow::
+	lockall
+	goto_if_set FLAG_VISITED_VIOLET_CITY, ElmsLabWindow_Normal
+	goto_if_set FLAG_ELM_CALLED_ABOUT_STOLEN_POKEMON, ElmsLabWindow_BreakIn
+	goto ElmsLabWindow_Normal
 
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf1_Text_0:
-	.string "Travel Tip 1:\n"
-	.string "Press START to open the MENU.$"
+ElmsLabWindow_Normal::
+	message ElmsLabWindowText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf2_Text_0:
-	.string "Travel Tip 2:\n"
-	.string "Record your trip with SAVE!$"
+ElmsLabWindow_BreakIn::
+	message ElmsLabWindowText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf3_Text_0:
-	.string "Travel Tip 3:\n"
-	.string "Open your BAG and press SELECT\l"
-	.string "to move items.$"
+ElmsLabWindowText1:
+	.string "The window's open.\p"
+	.string "A pleasant breeze\n"
+	.string "is blowing in.$"
 
-NewBarkTown_ProfessorElmsLab_EventScript_Shelf4_Text_0:
-	.string "Travel Tip 4:\n"
-	.string "Check your POKéMON moves.\l"
-	.string "Press the A Button to switch moves.$"
+ElmsLabWindowText2:
+	.string "He broke in\n"
+	.string "through here!$"
 
-NewBarkTown_ProfessorElmsLab_Text_ElmThis::
-	.string "ELM: This?$"
+ElmsLabTravelTip1_Text_0:
+	.string "{PLAYER} opened a\n"
+	.string "book.\p"
+	.string "Travel Tip 1:\p"
+	.string "Press START to\n"
+	.string "open the MENU.$"
 
-NewBarkTown_ProfessorElmsLab_Text_Elm_HasThatEggHatched::
-	.string "ELM: Hey, has that EGG changed any?$"
+ElmsLabTravelTip2_Text_0:
+	.string "{PLAYER} opened a\n"
+	.string "book.\p"
+	.string "Travel Tip 2:\p"
+	.string "Record your trip\n"
+	.string "with SAVE!$"
 
-NewBarkTown_ProfessorElmsLab_Text_Aide_AlwaysBusy::
-	.string "There are only two of us, so we're\n"
-	.string "always busy.$"
+ElmsLabTravelTip3_Text_0:
+	.string "{PLAYER} opened a\n"
+	.string "book.\p"
+	.string "Travel Tip 3:\p"
+	.string "Open your PACK and\n"
+	.string "press SELECT to\l"
+	.string "move items.$"
 
-NewBarkTown_ProfessorElmsLab_Text_ShelfIntro::
-	.string "{PLAYER} opened a book.$"
+ElmsLabTravelTip4_Text_0:
+	.string "{PLAYER} opened a\n"
+	.string "book.\p"
+	.string "Travel Tip 4:\p"
+	.string "Check your POKéMON\n"
+	.string "moves. Press the\p"
+	.string "A Button to switch\n"
+	.string "moves.$"
+
+ElmsLabTrashcan_Text_0:
+	.string "The wrapper from\n"
+	.string "the snack PROF.ELM\l"
+	.string "ate is in there…$"
+
+ElmsLabPC_Text_0:
+	.string "OBSERVATIONS ON\n"
+	.string "POKéMON EVOLUTION\p"
+	.string "…It says on the\n"
+	.string "screen…$"

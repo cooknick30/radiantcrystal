@@ -311,7 +311,8 @@ Crystal_Std_BugContestResultsWarpScript::
 	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
 	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
 	setflag FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	@ TODO: warp ROUTE_36_NATIONAL_PARK_GATE, 0, 4 (map not converted yet)
+	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4
+	waitstate
 	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Std_Movement_ContestResults_WalkAfterWarp
 	waitmovement 0
 	goto Crystal_Std_BugContestResultsScript
@@ -322,7 +323,8 @@ Crystal_Std_BugContestResultsWarpScript_Call::
 	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
 	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
 	setflag FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	@ TODO: warp ROUTE_36_NATIONAL_PARK_GATE, 0, 4 (map not converted yet)
+	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4
+	waitstate
 	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Std_Movement_ContestResults_WalkAfterWarp
 	waitmovement 0
 	goto Crystal_Std_BugContestResultsScript_Call

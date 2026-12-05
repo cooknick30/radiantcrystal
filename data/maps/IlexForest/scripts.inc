@@ -1,316 +1,553 @@
 IlexForest_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_TRANSITION, IlexForestFarfetchdCallback_Callback
 	.byte 0
 
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setflag FLAG_LANDMARK_ILEX_FOREST
-	goto_if_unset FLAG_RECEIVED_HM01, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
 
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	switch VAR_ILEX_FARFETCHD_STATE
-	case 1, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-	case 2, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-	case 3, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-	case 4, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
-	case 5, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
-	case 6, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
-	case 7, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
-	case 8, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
-	case 9, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
-	case 10, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-	setobjectxyperm 1, 27, 41
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-	setobjectxyperm 1, 28, 35
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-	setobjectxyperm 1, 38, 34
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-	setobjectxyperm 1, 50, 31
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
-	setobjectxyperm 1, 47, 41
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
-	setobjectxyperm 1, 41, 45
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
-	setobjectxyperm 1, 39, 41
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_11:
-	setobjectxyperm 1, 28, 39
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
-	setobjectxyperm 1, 21, 46
-	return
-
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
-	setobjectxyperm 1, 14, 37
+IlexForestRevive::
+	finditem ITEM_REVIVE
 	return
 
 
-IlexForest_EventScript_Farfetchd::
+IlexForestLassScript::
+	msgbox IlexForestLassScript_Text_0, MSGBOX_NPC
+	return
+
+
+IlexForestXAttack::
+	finditem ITEM_X_ATTACK
+	return
+
+
+IlexForestAntidote::
+	finditem ITEM_ANTIDOTE
+	return
+
+
+IlexForestEther::
+	finditem ITEM_ETHER
+	return
+
+
+IlexForestSignpost::
+	msgbox IlexForestSignpost_Text_0, MSGBOX_SIGN
+	return
+
+
+IlexForestFarfetchdCallback_Callback::
+	goto_if_set FLAG_GOT_HM01_CUT, IlexForestFarfetchdCallback_Static_Callback
+	copyvar VAR_RESULT, VAR_CRYSTAL_FARFETCHD_POSITION
+	compare VAR_RESULT, 1
+	goto_if_eq IlexForestFarfetchdCallback_PositionOne_Callback
+	compare VAR_RESULT, 2
+	goto_if_eq IlexForestFarfetchdCallback_PositionTwo_Callback
+	compare VAR_RESULT, 3
+	goto_if_eq IlexForestFarfetchdCallback_PositionThree_Callback
+	compare VAR_RESULT, 4
+	goto_if_eq IlexForestFarfetchdCallback_PositionFour_Callback
+	compare VAR_RESULT, 5
+	goto_if_eq IlexForestFarfetchdCallback_PositionFive_Callback
+	compare VAR_RESULT, 6
+	goto_if_eq IlexForestFarfetchdCallback_PositionSix_Callback
+	compare VAR_RESULT, 7
+	goto_if_eq IlexForestFarfetchdCallback_PositionSeven_Callback
+	compare VAR_RESULT, 8
+	goto_if_eq IlexForestFarfetchdCallback_PositionEight_Callback
+	compare VAR_RESULT, 9
+	goto_if_eq IlexForestFarfetchdCallback_PositionNine_Callback
+	compare VAR_RESULT, 10
+	goto_if_eq IlexForestFarfetchdCallback_PositionTen_Callback
+	goto IlexForestFarfetchdCallback_Static_Callback
+
+IlexForestFarfetchdCallback_Static_Callback::
+	end
+
+IlexForestFarfetchdCallback_PositionOne_Callback::
+	setobjectxyperm 1, 14, 31
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionTwo_Callback::
+	setobjectxyperm 1, 15, 25
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionThree_Callback::
+	setobjectxyperm 1, 20, 24
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionFour_Callback::
+	setobjectxyperm 1, 29, 22
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionFive_Callback::
+	setobjectxyperm 1, 28, 31
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionSix_Callback::
+	setobjectxyperm 1, 24, 35
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionSeven_Callback::
+	setobjectxyperm 1, 22, 31
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionEight_Callback::
+	setobjectxyperm 1, 15, 29
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionNine_Callback::
+	setobjectxyperm 1, 10, 35
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdCallback_PositionTen_Callback::
+	setobjectxyperm 1, 6, 28
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	end
+
+IlexForestFarfetchdScript::
 	lock
+	copyvar VAR_RESULT, VAR_CRYSTAL_FARFETCHD_POSITION
+	compare VAR_RESULT, 1
+	goto_if_eq IlexForestFarfetchdScript_Position1
+	compare VAR_RESULT, 2
+	goto_if_eq IlexForestFarfetchdScript_Position2
+	compare VAR_RESULT, 3
+	goto_if_eq IlexForestFarfetchdScript_Position3
+	compare VAR_RESULT, 4
+	goto_if_eq IlexForestFarfetchdScript_Position4
+	compare VAR_RESULT, 5
+	goto_if_eq IlexForestFarfetchdScript_Position5
+	compare VAR_RESULT, 6
+	goto_if_eq IlexForestFarfetchdScript_Position6
+	compare VAR_RESULT, 7
+	goto_if_eq IlexForestFarfetchdScript_Position7
+	compare VAR_RESULT, 8
+	goto_if_eq IlexForestFarfetchdScript_Position8
+	compare VAR_RESULT, 9
+	goto_if_eq IlexForestFarfetchdScript_Position9
+	compare VAR_RESULT, 10
+	goto_if_eq IlexForestFarfetchdScript_Position10
+	goto IlexForestFarfetchdScript_Position1
+
+IlexForestFarfetchdScript_Position1::
 	faceplayer
-	switch VAR_ILEX_FARFETCHD_STATE
-	case 2, IlexForest_EventScript_Farfetchd_4
-	case 3, IlexForest_EventScript_Farfetchd_5
-	case 4, IlexForest_EventScript_Farfetchd_6
-	case 5, IlexForest_EventScript_Farfetchd_7
-	case 6, IlexForest_EventScript_Farfetchd_8
-	case 7, IlexForest_EventScript_Farfetchd_9
-	case 8, IlexForest_EventScript_Farfetchd_10
-	case 9, IlexForest_EventScript_Farfetchd_11
-	case 10, IlexForest_EventScript_Farfetchd_12
-	msgbox IlexForest_EventScript_Farfetchd_Text_0
-	call IlexForest_EventScript_FarfetchdCry
-	applymovement 1, IlexForest_Movement_Farfetchd_1to2
-	waitmovement 0
-	setobjectxy 1, 28, 35
-	setobjectxyperm 1, 28, 35
-	setvar VAR_ILEX_FARFETCHD_STATE, 2
-IlexForest_EventScript_Farfetchd_1:
-	release
-	return
-
-IlexForest_EventScript_Farfetchd_4:
-	call IlexForest_EventScript_FarfetchdCry
-	compare VAR_FACING, DIR_SOUTH
-	goto_if_eq IlexForest_EventScript_Farfetchd_13
-	applymovement 1, IlexForest_Movement_Farfetchd_2to3
-	waitmovement 0
-	setobjectxy 1, 38, 34
-	setobjectxyperm 1, 38, 34
-	setvar VAR_ILEX_FARFETCHD_STATE, 3
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_5:
-	call IlexForest_EventScript_FarfetchdCry
-	compare VAR_FACING, DIR_WEST
-	goto_if_eq IlexForest_EventScript_Farfetchd_16
-	applymovement 1, IlexForest_Movement_Farfetchd_3to4
-	waitmovement 0
-	setobjectxy 1, 50, 31
-	setobjectxyperm 1, 50, 31
-	setvar VAR_ILEX_FARFETCHD_STATE, 4
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_6:
-	call IlexForest_EventScript_FarfetchdCry
-	compare VAR_FACING, DIR_NORTH
-	goto_if_eq IlexForest_EventScript_Farfetchd_19
-	applymovement 1, IlexForest_Movement_Farfetchd_4to5
-	waitmovement 0
-	setobjectxy 1, 47, 41
-	setobjectxyperm 1, 47, 41
-	setvar VAR_ILEX_FARFETCHD_STATE, 5
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_7:
-	call IlexForest_EventScript_FarfetchdCry
-	switch VAR_FACING
-	case DIR_NORTH, IlexForest_EventScript_Farfetchd_24
-	case DIR_WEST, IlexForest_EventScript_Farfetchd_25
-	case DIR_EAST, IlexForest_EventScript_Farfetchd_26
-	applymovement 1, IlexForest_Movement_Farfetchd_5to6
-	waitmovement 0
-	setobjectxy 1, 41, 45
-	setobjectxyperm 1, 41, 45
-	setvar VAR_ILEX_FARFETCHD_STATE, 6
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_8:
-	call IlexForest_EventScript_FarfetchdCry
-	compare VAR_FACING, DIR_EAST
-	goto_if_eq IlexForest_EventScript_Farfetchd_27
-	applymovement 1, IlexForest_Movement_Farfetchd_6to7
-	waitmovement 0
-	setobjectxy 1, 39, 41
-	setobjectxyperm 1, 39, 41
-	setvar VAR_ILEX_FARFETCHD_STATE, 7
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_9:
-	call IlexForest_EventScript_FarfetchdCry
-	switch VAR_FACING
-	case DIR_SOUTH, IlexForest_EventScript_Farfetchd_32
-	case DIR_WEST, IlexForest_EventScript_Farfetchd_33
-	applymovement 1, IlexForest_Movement_Farfetchd_7to8
-	waitmovement 0
-	setobjectxy 1, 28, 39
-	setobjectxyperm 1, 28, 39
-	setvar VAR_ILEX_FARFETCHD_STATE, 8
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_10:
-	call IlexForest_EventScript_FarfetchdCry
-	switch VAR_FACING
-	case DIR_NORTH, IlexForest_EventScript_Farfetchd_36
-	case DIR_WEST, IlexForest_EventScript_Farfetchd_36
-	case DIR_EAST, IlexForest_EventScript_Farfetchd_37
-	applymovement 1, IlexForest_Movement_Farfetchd_8to9
-	waitmovement 0
-	setobjectxy 1, 21, 46
-	setobjectxyperm 1, 21, 46
-	setvar VAR_ILEX_FARFETCHD_STATE, 9
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_11:
-	call IlexForest_EventScript_FarfetchdCry
-	switch VAR_FACING
-	case DIR_SOUTH, IlexForest_EventScript_Farfetchd_40
-	case DIR_EAST, IlexForest_EventScript_Farfetchd_41
-	applymovement 1, IlexForest_Movement_Farfetchd_9to10
-	delay 18
-	playse SE_WALL_HIT
-	waitmovement 0
-	setobjectxy 1, 14, 37
-	setobjectxyperm 1, 14, 37
-	setvar VAR_ILEX_FARFETCHD_STATE, 10
-	addobject 3
-	clearflag FLAG_HIDE_ILEX_FOREST_MASTER
-	setflag FLAG_HIDE_AZALEA_TOWN_CHARCOAL_KILN_MASTER
-	setflag FLAG_FETCHED_FARFETCHD
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_12:
-	call IlexForest_EventScript_FarfetchdCry
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_13:
-	applymovement 1, IlexForest_Movement_Farfetchd_2to8
-	waitmovement 0
-	setobjectxy 1, 28, 39
-	setobjectxyperm 1, 28, 39
-	setvar VAR_ILEX_FARFETCHD_STATE, 8
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_16:
-	applymovement 1, IlexForest_Movement_Farfetchd_3to2
-	waitmovement 0
-	setobjectxy 1, 28, 35
-	setobjectxyperm 1, 28, 35
-	setvar VAR_ILEX_FARFETCHD_STATE, 2
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_19:
-	applymovement 1, IlexForest_Movement_Farfetchd_4to3
-	delay 4
-	playse SE_LEDGE
-	waitmovement 0
-	setobjectxy 1, 38, 34
-	setobjectxyperm 1, 38, 34
-	setvar VAR_ILEX_FARFETCHD_STATE, 3
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_24:
-	applymovement 1, IlexForest_Movement_Farfetchd_5to4North
-	waitmovement 0
-	setobjectxy 1, 50, 31
-	setobjectxyperm 1, 50, 31
-	setvar VAR_ILEX_FARFETCHD_STATE, 4
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_25:
-	applymovement 1, IlexForest_Movement_Farfetchd_5to7
-	waitmovement 0
-	setobjectxy 1, 39, 41
-	setobjectxyperm 1, 39, 41
-	setvar VAR_ILEX_FARFETCHD_STATE, 7
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_26:
-	applymovement 1, IlexForest_Movement_Farfetchd_5to4East
-	delay 60
-	playse SE_WALL_HIT
-	waitmovement 0
-	setobjectxy 1, 50, 31
-	setobjectxyperm 1, 50, 31
-	setvar VAR_ILEX_FARFETCHD_STATE, 4
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_27:
-	applymovement 1, IlexForest_Movement_Farfetchd_6to5
-	waitmovement 0
-	setobjectxy 1, 47, 41
-	setobjectxyperm 1, 47, 41
-	setvar VAR_ILEX_FARFETCHD_STATE, 5
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_32:
-	applymovement 1, IlexForest_Movement_Farfetchd_7to5
-	waitmovement 0
-	setobjectxy 1, 47, 41
-	setobjectxyperm 1, 47, 41
-	setvar VAR_ILEX_FARFETCHD_STATE, 5
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_33:
-	applymovement 1, IlexForest_Movement_Farfetchd_7to6
-	waitmovement 0
-	setobjectxy 1, 41, 45
-	setobjectxyperm 1, 41, 45
-	setvar VAR_ILEX_FARFETCHD_STATE, 6
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_36:
-	applymovement 1, IlexForest_Movement_Farfetchd_8to2
-	waitmovement 0
-	setobjectxy 1, 28, 35
-	setobjectxyperm 1, 28, 35
-	setvar VAR_ILEX_FARFETCHD_STATE, 2
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_37:
-	applymovement 1, IlexForest_Movement_Farfetchd_8to7
-	waitmovement 0
-	setobjectxy 1, 39, 41
-	setobjectxyperm 1, 39, 41
-	setvar VAR_ILEX_FARFETCHD_STATE, 7
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_40:
-	applymovement 1, IlexForest_Movement_Farfetchd_9to8South
-	delay 18
-	playse SE_WALL_HIT
-	waitmovement 0
-	setobjectxy 1, 28, 39
-	setobjectxyperm 1, 28, 39
-	setvar VAR_ILEX_FARFETCHD_STATE, 8
-	goto IlexForest_EventScript_Farfetchd_1
-
-IlexForest_EventScript_Farfetchd_41:
-	applymovement 1, IlexForest_Movement_Farfetchd_9to8East
-	waitmovement 0
-	setobjectxy 1, 28, 39
-	setobjectxyperm 1, 28, 39
-	setvar VAR_ILEX_FARFETCHD_STATE, 8
-	goto IlexForest_EventScript_Farfetchd_1
-
-
-IlexForest_EventScript_FarfetchdCry::
-	waitse
+	message IlexForest_Text_ItsTheMissingPokemon
+	waitmessage
+	waitbuttonpress
+	message IlexForest_Text_Kwaaaa
+	waitmessage
 	playmoncry SPECIES_FARFETCHD, 0
-	msgbox IlexForest_EventScript_FarfetchdCry_Text_0
-	waitmoncry
+	waitbuttonpress
 	closemessage
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos1_Pos2
+	waitmovement 0
+	setobjectxyperm 1, 15, 25
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 2
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position2::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 0
+	goto_if_eq IlexForestFarfetchdScript_Position2_Down
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos2_Pos3
+	waitmovement 0
+	setobjectxyperm 1, 20, 24
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 3
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position3::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 2
+	goto_if_eq IlexForestFarfetchdScript_Position3_Left
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos3_Pos4
+	waitmovement 0
+	setobjectxyperm 1, 29, 22
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 4
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position4::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 1
+	goto_if_eq IlexForestFarfetchdScript_Position4_Up
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos4_Pos5
+	waitmovement 0
+	setobjectxyperm 1, 28, 31
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 5
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position5::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 1
+	goto_if_eq IlexForestFarfetchdScript_Position5_Up
+	compare VAR_RESULT, 2
+	goto_if_eq IlexForestFarfetchdScript_Position5_Left
+	compare VAR_RESULT, 3
+	goto_if_eq IlexForestFarfetchdScript_Position5_Right
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos5_Pos6
+	waitmovement 0
+	setobjectxyperm 1, 24, 35
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 6
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position6::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 3
+	goto_if_eq IlexForestFarfetchdScript_Position6_Right
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos6_Pos7
+	waitmovement 0
+	setobjectxyperm 1, 22, 31
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 7
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position7::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 0
+	goto_if_eq IlexForestFarfetchdScript_Position7_Down
+	compare VAR_RESULT, 2
+	goto_if_eq IlexForestFarfetchdScript_Position7_Left
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos7_Pos8
+	waitmovement 0
+	setobjectxyperm 1, 15, 29
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 8
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position8::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 1
+	goto_if_eq IlexForestFarfetchdScript_Position8_Up
+	compare VAR_RESULT, 2
+	goto_if_eq IlexForestFarfetchdScript_Position8_Left
+	compare VAR_RESULT, 3
+	goto_if_eq IlexForestFarfetchdScript_Position8_Right
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos8_Pos9
+	waitmovement 0
+	setobjectxyperm 1, 10, 35
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 9
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position9::
+	call IlexForestFarfetchdScript_CryAndCheckFacing_Call
+	compare VAR_RESULT, 0
+	goto_if_eq IlexForestFarfetchdScript_Position9_Down
+	compare VAR_RESULT, 3
+	goto_if_eq IlexForestFarfetchdScript_Position9_Right
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos9_Pos10
+	waitmovement 0
+	setobjectxyperm 1, 6, 28
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 10
+	clearflag FLAG_ILEX_FOREST_CHARCOAL_MASTER
+	addobject 3
+	setflag FLAG_CHARCOAL_KILN_BOSS
+	setflag FLAG_HERDED_FARFETCHD
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position10::
+	faceplayer
+	message IlexForest_Text_Kwaaaa
+	waitmessage
+	playmoncry SPECIES_FARFETCHD, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+IlexForest_Text_ItsTheMissingPokemon:
+	.string "It's the missing\n"
+	.string "POKéMON!$"
+
+IlexForest_Text_Kwaaaa:
+	.string "FARFETCH'D: Kwaa!$"
+
+IlexForest_MovementData_Farfetchd_Pos1_Pos2:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+IlexForestFarfetchdScript_CryAndCheckFacing_Call::
+	faceplayer
+	message IlexForest_Text_Kwaaaa
+	waitmessage
+	playmoncry SPECIES_FARFETCHD, 0
+	waitbuttonpress
+	closemessage
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
 	return
 
+IlexForestFarfetchdScript_Position2_Down::
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos2_Pos8
+	waitmovement 0
+	setobjectxyperm 1, 15, 29
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 8
+	releaseall
+	end
 
-IlexForest_Movement_Farfetchd_1to2:
+IlexForest_MovementData_Farfetchd_Pos2_Pos3:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	step_end
+
+IlexForestFarfetchdScript_Position3_Left::
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos3_Pos2
+	waitmovement 0
+	setobjectxyperm 1, 15, 25
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 2
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetchd_Pos3_Pos4:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+IlexForestFarfetchdScript_Position4_Up::
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos4_Pos3
+	waitmovement 0
+	setobjectxyperm 1, 20, 24
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 3
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetchd_Pos4_Pos5:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+IlexForestFarfetchdScript_Position5_Up::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos5_Pos4_Up
+	waitmovement 0
+	setobjectxyperm 1, 29, 22
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 4
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position5_Left::
+	applymovement 1, IlexForest_MovementData_Farfetchd_Pos5_Pos7
+	waitmovement 0
+	setobjectxyperm 1, 22, 31
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 7
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position5_Right::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos5_Pos4_Right
+	waitmovement 0
+	setobjectxyperm 1, 29, 22
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 4
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetchd_Pos5_Pos6:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+IlexForestFarfetchdScript_Position6_Right::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos6_Pos5
+	waitmovement 0
+	setobjectxyperm 1, 28, 31
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 5
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetched_Pos6_Pos7:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+IlexForestFarfetchdScript_Position7_Down::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos7_Pos5
+	waitmovement 0
+	setobjectxyperm 1, 28, 31
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 5
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position7_Left::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos7_Pos6
+	waitmovement 0
+	setobjectxyperm 1, 24, 35
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 6
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetched_Pos7_Pos8:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+IlexForestFarfetchdScript_Position8_Up::
+	goto IlexForestFarfetchdScript_Position8_Left
+
+IlexForestFarfetchdScript_Position8_Left::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos8_Pos2
+	waitmovement 0
+	setobjectxyperm 1, 15, 25
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 2
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position8_Right::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos8_Pos7
+	waitmovement 0
+	setobjectxyperm 1, 22, 31
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 7
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetched_Pos8_Pos9:
+	walk_fast_down
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+IlexForestFarfetchdScript_Position9_Down::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos9_Pos8_Down
+	waitmovement 0
+	setobjectxyperm 1, 15, 29
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 8
+	releaseall
+	end
+
+IlexForestFarfetchdScript_Position9_Right::
+	applymovement 1, IlexForest_MovementData_Farfetched_Pos9_Pos8_Right
+	waitmovement 0
+	setobjectxyperm 1, 15, 29
+	removeobject 1
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	addobject 1
+	setvar VAR_CRYSTAL_FARFETCHD_POSITION, 8
+	releaseall
+	end
+
+IlexForest_MovementData_Farfetched_Pos9_Pos10:
+	walk_fast_left
+	walk_fast_left
+	lock_facing_direction
+	jump_2_right
+	delay_8
+	delay_8
+	unlock_facing_direction
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -318,141 +555,67 @@ IlexForest_Movement_Farfetchd_1to2:
 	walk_fast_up
 	step_end
 
-IlexForest_Movement_Farfetchd_2to3:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	step_end
-
-IlexForest_Movement_Farfetchd_2to8:
+IlexForest_MovementData_Farfetchd_Pos2_Pos8:
+	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	step_end
 
-IlexForest_Movement_Farfetchd_3to4:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	step_end
-
-IlexForest_Movement_Farfetchd_3to2:
+IlexForest_MovementData_Farfetchd_Pos3_Pos2:
 	walk_fast_up
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	step_end
 
-IlexForest_Movement_Farfetchd_4to5:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
-
-IlexForest_Movement_Farfetchd_4to3:
+IlexForest_MovementData_Farfetchd_Pos4_Pos3:
 	walk_fast_left
 	jump_2_left
 	walk_fast_left
 	walk_fast_left
+	step_end
+
+IlexForest_MovementData_Farfetched_Pos5_Pos4_Up:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+IlexForest_MovementData_Farfetchd_Pos5_Pos7:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	step_end
 
-IlexForest_Movement_Farfetchd_5to6:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	step_end
-
-IlexForest_Movement_Farfetchd_5to4North:
-	walk_fast_up
+IlexForest_MovementData_Farfetched_Pos5_Pos4_Right:
 	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	step_end
-
-IlexForest_Movement_Farfetchd_5to7:
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	step_end
-
-IlexForest_Movement_Farfetchd_5to4East:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_in_place_fastest_up
-	delay_4
-	walk_in_place_fastest_down
-	delay_4
-	walk_in_place_fastest_up
-	delay_4
+	face_up
+	delay_1
+	face_down
+	delay_1
+	face_up
+	delay_1
 	walk_fast_down
 	walk_fast_down
 	lock_facing_direction
 	jump_2_up
-	delay_16
+	delay_8
+	delay_8
 	unlock_facing_direction
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_up
 	step_end
 
-IlexForest_Movement_Farfetchd_6to7:
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_up
-	walk_fast_up
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
-	step_end
-
-IlexForest_Movement_Farfetchd_6to5:
-	walk_fast_right
-	walk_fast_right
+IlexForest_MovementData_Farfetched_Pos6_Pos5:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -463,22 +626,7 @@ IlexForest_Movement_Farfetchd_6to5:
 	walk_fast_up
 	step_end
 
-IlexForest_Movement_Farfetchd_7to8:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	step_end
-
-IlexForest_Movement_Farfetchd_7to5:
-	walk_fast_right
-	walk_fast_right
+IlexForest_MovementData_Farfetched_Pos7_Pos5:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -487,7 +635,7 @@ IlexForest_Movement_Farfetchd_7to5:
 	walk_fast_right
 	step_end
 
-IlexForest_Movement_Farfetchd_7to6:
+IlexForest_MovementData_Farfetched_Pos7_Pos6:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_left
@@ -498,26 +646,14 @@ IlexForest_Movement_Farfetchd_7to6:
 	walk_fast_right
 	step_end
 
-IlexForest_Movement_Farfetchd_8to9:
-	walk_fast_down
-	walk_fast_left
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
-
-IlexForest_Movement_Farfetchd_8to2:
+IlexForest_MovementData_Farfetched_Pos8_Pos2:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	step_end
 
-IlexForest_Movement_Farfetchd_8to7:
-	walk_fast_right
-	walk_fast_right
+IlexForest_MovementData_Farfetched_Pos8_Pos7:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -525,56 +661,18 @@ IlexForest_Movement_Farfetchd_8to7:
 	walk_fast_right
 	step_end
 
-IlexForest_Movement_Farfetchd_9to10:
-	walk_fast_left
+IlexForest_MovementData_Farfetched_Pos9_Pos8_Down:
 	walk_fast_left
 	walk_fast_left
 	lock_facing_direction
 	jump_2_right
-	delay_16
-	unlock_facing_direction
-	walk_fast_left
-	walk_fast_left
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	step_end
-
-IlexForest_Movement_Farfetchd_9to8South:
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	lock_facing_direction
-	jump_2_right
-	delay_16
+	delay_8
+	delay_8
 	unlock_facing_direction
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	step_end
-
-IlexForest_Movement_Farfetchd_9to8East:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -582,156 +680,347 @@ IlexForest_Movement_Farfetchd_9to8East:
 	walk_fast_up
 	step_end
 
-IlexForest_EventScript_Apprentice::
+IlexForest_MovementData_Farfetched_Pos9_Pos8_Right:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+IlexForestCharcoalApprenticeScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_FETCHED_FARFETCHD, IlexForest_EventScript_Apprentice_2
-	msgbox IlexForest_EventScript_Apprentice_Text_1
-IlexForest_EventScript_Apprentice_1:
-	release
-	return
+	goto_if_set FLAG_HERDED_FARFETCHD, IlexForestCharcoalApprenticeScript_DoneFarfetchd
+	message IlexForestApprenticeIntroText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-IlexForest_EventScript_Apprentice_2:
-	msgbox IlexForest_EventScript_Apprentice_Text_0
-	goto IlexForest_EventScript_Apprentice_1
+IlexForestCharcoalApprenticeScript_DoneFarfetchd::
+	message IlexForestApprenticeAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
+IlexForestApprenticeIntroText:
+	.string "Oh, man… My boss\n"
+	.string "is going to be\l"
+	.string "steaming…\p"
+	.string "The FARFETCH'D\n"
+	.string "that CUTS trees\p"
+	.string "for charcoal took\n"
+	.string "off on me.\p"
+	.string "I can't go looking\n"
+	.string "for it here in the\l"
+	.string "ILEX FOREST.\p"
+	.string "It's too big, dark\n"
+	.string "and scary for me…$"
 
-IlexForest_EventScript_Master::
+IlexForestApprenticeAfterText:
+	.string "Wow! Thanks a\n"
+	.string "whole bunch!\p"
+	.string "My boss's POKéMON\n"
+	.string "won't obey me be-\l"
+	.string "cause I don't have\l"
+	.string "a BADGE.$"
+
+IlexForestCharcoalMasterScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_HM01, IlexForest_EventScript_Master_2
-	msgbox IlexForest_EventScript_Master_Text_1
-	giveitem ITEM_HM01
-	compare VAR_RESULT, 0
-	goto_if_eq IlexForest_EventScript_Master_6
-IlexForest_EventScript_Master_5:
-	setflag FLAG_RECEIVED_HM01
-	msgbox IlexForest_EventScript_Master_Text_2
-	setflag FLAG_HIDE_ILEX_FOREST_MASTER
-	setflag FLAG_HIDE_ILEX_FOREST_APPRENTICE_FARFETCHD
-	clearflag FLAG_HIDE_AZALEA_TOWN_CHARCOAL_KILN_MASTER
-	clearflag FLAG_HIDE_AZALEA_TOWN_CHARCOAL_KILN_APPRENTICE_FARFETCHD
-IlexForest_EventScript_Master_1:
-	release
-	return
+	goto_if_set FLAG_GOT_HM01_CUT, IlexForestCharcoalMasterScript_AlreadyGotCut
+	message IlexForest_Text_CharcoalMasterIntro
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_HM01_CUT, 1
+	setflag FLAG_GOT_HM01_CUT
+	message IlexForest_Text_CharcoalMasterOutro
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_ILEX_FOREST_FARFETCHD
+	setflag FLAG_ILEX_FOREST_APPRENTICE
+	setflag FLAG_ILEX_FOREST_CHARCOAL_MASTER
+	clearflag FLAG_CHARCOAL_KILN_FARFETCH_D
+	clearflag FLAG_CHARCOAL_KILN_APPRENTICE
+	clearflag FLAG_CHARCOAL_KILN_BOSS
+	releaseall
+	end
 
-IlexForest_EventScript_Master_2:
-	msgbox IlexForest_EventScript_Master_Text_0
-	goto IlexForest_EventScript_Master_1
+IlexForestCharcoalMasterScript_AlreadyGotCut::
+	message IlexForest_Text_CharcoalMasterTalkAfter
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-IlexForest_EventScript_Master_6:
-	goto Common_EventScript_ShowBagIsFull
-	goto IlexForest_EventScript_Master_5
+IlexForest_Text_CharcoalMasterIntro:
+	.string "Ah! My FARFETCH'D!\p"
+	.string "You found it for\n"
+	.string "us, kid?\p"
+	.string "Without it, we\n"
+	.string "wouldn't be able\p"
+	.string "to CUT trees for\n"
+	.string "charcoal.\p"
+	.string "Thanks, kid!\p"
+	.string "Now, how can I\n"
+	.string "thank you…\p"
+	.string "I know! Here, take\n"
+	.string "this.$"
 
+IlexForest_Text_CharcoalMasterOutro:
+	.string "That's the CUT HM.\n"
+	.string "Teach that to a\p"
+	.string "POKéMON to clear\n"
+	.string "small trees.\p"
+	.string "Of course, you\n"
+	.string "have to have the\p"
+	.string "GYM BADGE from\n"
+	.string "AZALEA to use it.$"
 
-IlexForest_EventScript_HeadbuttGift::
+IlexForest_Text_CharcoalMasterTalkAfter:
+	.string "Do you want to\n"
+	.string "apprentice as a\p"
+	.string "charcoal maker\n"
+	.string "with me?\p"
+	.string "You'll be first-\n"
+	.string "rate in ten years!$"
+
+IlexForestHeadbuttGuyScript::
 	lock
 	faceplayer
-	goto_if_unset FLAG_RECEIVED_TM02_HEADBUTT, IlexForest_EventScript_HeadbuttGift_2
-IlexForest_EventScript_HeadbuttGift_1:
-	msgbox IlexForest_EventScript_HeadbuttGift_Text_1
-	release
-	return
+	goto_if_set FLAG_GOT_TM02_HEADBUTT, IlexForestHeadbuttGuyScript_AlreadyGotHeadbutt
+	message IlexForest_Text_HeadbuttIntro
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM02_HEADBUTT, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq IlexForestHeadbuttGuyScript_BagFull
+	setflag FLAG_GOT_TM02_HEADBUTT
+	goto IlexForestHeadbuttGuyScript_AlreadyGotHeadbutt
 
-IlexForest_EventScript_HeadbuttGift_2:
-	msgbox IlexForest_EventScript_HeadbuttGift_Text_0
-	giveitem ITEM_TM02_HEADBUTT
-	compare VAR_RESULT, 0
-	goto_if_eq IlexForest_EventScript_HeadbuttGift_5
-IlexForest_EventScript_HeadbuttGift_4:
-	setflag FLAG_RECEIVED_TM02_HEADBUTT
-	goto IlexForest_EventScript_HeadbuttGift_1
+IlexForestHeadbuttGuyScript_AlreadyGotHeadbutt::
+	message IlexForest_Text_HeadbuttOutro
+	waitmessage
+	waitbuttonpress
+	goto IlexForestHeadbuttGuyScript_BagFull
 
-IlexForest_EventScript_HeadbuttGift_5:
-	goto Common_EventScript_ShowBagIsFull
-	goto IlexForest_EventScript_HeadbuttGift_4
-
-
-IlexForest_EventScript_Wayne::
-	trainerbattle_single TRAINER_WAYNE, IlexForest_Text_WayneIntro, IlexForest_Text_WayneDefeat
-	msgbox IlexForest_Text_WaynePostBattle
-	release
-	return
-
-
-IlexForest_EventScript_Lass::
-	msgbox IlexForest_EventScript_Lass_Text_0, MSGBOX_NPC
-	return
-
-
-IlexForest_EventScript_DroppedItemsSign::
-	msgbox IlexForest_EventScript_DroppedItemsSign_Text_0, MSGBOX_SIGN
-	return
-
-
-IlexForest_EventScript_Shrine::
-	msgbox IlexForest_EventScript_Shrine_Text_0, MSGBOX_SIGN
-	return
-
-
-IlexForest_EventScript_Farfetchd_Text_0:
-	.string "It's the missing POKéMON!$"
-
-IlexForest_EventScript_FarfetchdCry_Text_0:
-	.string "FARFETCH'D: Kwaa!$"
-
-IlexForest_EventScript_Apprentice_Text_0:
-	.string "Wow!\n"
-	.string "Thanks a whole bunch!\p"
-	.string "My boss's POKéMON won't obey me\n"
-	.string "because I don't have a BADGE.$"
-
-IlexForest_EventScript_Apprentice_Text_1:
-	.string "Oh, man…\n"
-	.string "My boss is going to be steaming…\p"
-	.string "The FARFETCH'D that CUTS trees\n"
-	.string "for CHARCOAL took off on me.\p"
-	.string "I can't go looking for it here in\n"
-	.string "the ILEX FOREST.\p"
-	.string "It's too big, dark, and scary for\n"
-	.string "me to go any further…$"
-
-IlexForest_EventScript_Master_Text_0:
-	.string "Do you want to apprentice as a\n"
-	.string "CHARCOAL maker with me?\p"
-	.string "You'll be first-rate in ten years!$"
-
-IlexForest_EventScript_Master_Text_1:
-	.string "Ah! My FARFETCH'D!\n"
-	.string "You found it for us, kid?\p"
-	.string "Without it, we wouldn't be able\n"
-	.string "to CUT trees for CHARCOAL.\p"
-	.string "Thanks, kid!\n"
-	.string "Now, how can I thank you…\p"
-	.string "I know!\n"
-	.string "Here, take this.$"
-
-IlexForest_EventScript_Master_Text_2:
-	.string "That's the CUT HM. Teach that to a\n"
-	.string "POKéMON to clear small trees.\p"
-	.string "Of course, you have to have the\n"
-	.string "GYM BADGE from AZALEA to use it.$"
-
-IlexForest_EventScript_HeadbuttGift_Text_0:
+IlexForest_Text_HeadbuttIntro:
 	.string "What am I doing?\p"
-	.string "I'm shaking trees using HEADBUTT.\p"
-	.string "It's fun. Here, you try it too!$"
+	.string "I'm shaking trees\n"
+	.string "using HEADBUTT.\p"
+	.string "It's fun. Here,\n"
+	.string "you try it too!$"
 
-IlexForest_EventScript_HeadbuttGift_Text_1:
-	.string "Rattle trees with HEADBUTT.\n"
-	.string "Sometimes, sleeping POKéMON fall out.$"
+IlexForestHeadbuttGuyScript_BagFull::
+	closemessage
+	releaseall
+	end
 
-IlexForest_EventScript_Lass_Text_0:
-	.string "Did something happen to the\n"
+IlexForest_Text_HeadbuttOutro:
+	.string "Rattle trees with\n"
+	.string "HEADBUTT. Some-\l"
+	.string "times, sleeping\l"
+	.string "POKéMON fall out.$"
+
+IlexForest_ObjectEvent::
+	lock
+	faceplayer
+	message IlexForest_ObjectEventText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+IlexForest_ObjectEventText:
+	.string "Object event$"
+
+IlexForest_TrainerBugCatcherWayne::
+	trainerbattle_single TRAINER_WAYNE, IlexForest_BugCatcherWayneSeenText, IlexForest_BugCatcherWayneBeatenText
+	goto IlexForest_TrainerBugCatcherWayne_Script
+
+IlexForest_BugCatcherWayneSeenText:
+	.string "Don't sneak up on\n"
+	.string "me like that!\p"
+	.string "You frightened a\n"
+	.string "POKéMON away!$"
+
+IlexForest_BugCatcherWayneBeatenText:
+	.string "I hadn't seen that\n"
+	.string "POKéMON before…$"
+
+IlexForest_TrainerBugCatcherWayne_Script::
+	message IlexForest_BugCatcherWayneAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+IlexForest_BugCatcherWayneAfterBattleText:
+	.string "A POKéMON I've\n"
+	.string "never seen before\p"
+	.string "fell out of the\n"
+	.string "tree when I used\l"
+	.string "HEADBUTT.\p"
+	.string "I ought to use\n"
+	.string "HEADBUTT in other\l"
+	.string "places too.$"
+
+IlexForestShrineScript::
+	lockall
+	goto_if_set FLAG_FOREST_IS_RESTLESS, IlexForestShrineScript_ForestIsRestless
+	goto IlexForestShrineScript_DontDoCelebiEvent
+
+IlexForestShrineScript_ForestIsRestless::
+	@ TODO: checkitem GS_BALL
+	setvar VAR_RESULT, FALSE
+	compare VAR_RESULT, FALSE
+	goto_if_ne IlexForestShrineScript_AskCelebiEvent
+	goto IlexForestShrineScript_DontDoCelebiEvent
+
+IlexForestShrineScript_DontDoCelebiEvent::
+	message IlexForest_Text_IlexForestShrine
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+IlexForestShrineScript_AskCelebiEvent::
+	message IlexForest_Text_ShrineCelebiEvent
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_ne IlexForestShrineScript_CelebiEvent
+	closemessage
+	releaseall
+	end
+
+IlexForest_Text_IlexForestShrine:
+	.string "ILEX FOREST\n"
+	.string "SHRINE…\p"
+	.string "It's in honor of\n"
+	.string "the forest's\l"
+	.string "protector…$"
+
+IlexForest_Text_ShrineCelebiEvent:
+	.string "ILEX FOREST\n"
+	.string "SHRINE…\p"
+	.string "It's in honor of\n"
+	.string "the forest's\l"
+	.string "protector…\p"
+	.string "Oh? What is this?\p"
+	.string "It's a hole.\n"
+	.string "It looks like the\p"
+	.string "GS BALL would fit\n"
+	.string "inside it.\p"
+	.string "Want to put the GS\n"
+	.string "BALL here?$"
+
+IlexForestShrineScript_CelebiEvent::
+	@ TODO: takeitem GS_BALL
+	setvar VAR_RESULT, FALSE
+	clearflag FLAG_FOREST_IS_RESTLESS
+	setflag FLAG_AZALEA_TOWN_KURT
+	removeobject 7
+	clearflag FLAG_ROUTE_34_ILEX_FOREST_GATE_LASS
+	message IlexForest_Text_InsertGSBall
+	waitmessage
+	waitbuttonpress
+	closemessage
+	delay 40
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
+	waitmovement 0
+	fadeoutbgm 0
+	applymovement OBJ_EVENT_ID_PLAYER, IlexForestPlayerStepsDownMovement
+	waitmovement 0
+	delay 60
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	delay 40
+	clearflag FLAG_ENGINE_FOREST_IS_RESTLESS
+	@ TODO: special CelebiShrineEvent
+	setwildbattle SPECIES_CELEBI, 30, ITEM_NONE
+	dowildbattle
+	delay 40
+	@ TODO: special CheckCaughtCelebi
+	compare VAR_RESULT, FALSE
+	goto_if_eq IlexForestShrineScript_DidntCatchCelebi
+	clearflag FLAG_ILEX_FOREST_KURT
+	addobject 6
+	applymovement 6, IlexForestKurtStepsUpMovement
+	waitmovement 0
+	message IlexForest_Text_KurtCaughtCelebi
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 6, IlexForestKurtStepsDownMovement
+	waitmovement 0
+	removeobject 6
+	goto IlexForestShrineScript_DidntCatchCelebi
+
+IlexForest_Text_InsertGSBall:
+	.string "{PLAYER} put in the\n"
+	.string "GS BALL.$"
+
+IlexForestPlayerStepsDownMovement:
+	lock_facing_direction
+	walk_slow_down
+	unlock_facing_direction
+	step_end
+
+IlexForestShrineScript_DidntCatchCelebi::
+	releaseall
+	end
+
+IlexForestKurtStepsUpMovement:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+IlexForest_Text_KurtCaughtCelebi:
+	.string "Whew, wasn't that\n"
+	.string "something!\p"
+	.string "{PLAYER}, that was\n"
+	.string "fantastic. Thanks!\p"
+	.string "The legends about\n"
+	.string "that SHRINE were\l"
+	.string "real after all.\p"
+	.string "I feel inspired by\n"
+	.string "what I just saw.\p"
+	.string "It motivates me to\n"
+	.string "make better BALLS!\p"
+	.string "I'm going!$"
+
+IlexForestKurtStepsDownMovement:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+IlexForestLassScript_Text_0:
+	.string "Did something\n"
+	.string "happen to the\l"
 	.string "forest's guardian?$"
 
-IlexForest_EventScript_DroppedItemsSign_Text_0:
-	.string "ILEX FOREST is so overgrown with\n"
-	.string "trees that you can't see the sky.\p"
-	.string "Please watch out for items that may\n"
+IlexForestSignpost_Text_0:
+	.string "ILEX FOREST is\n"
+	.string "so overgrown with\p"
+	.string "trees that you\n"
+	.string "can't see the sky.\p"
+	.string "Please watch out\n"
+	.string "for items that may\l"
 	.string "have been dropped.$"
-
-IlexForest_EventScript_Shrine_Text_0:
-	.string "ILEX FOREST SHRINE…\p"
-	.string "It's in honor of the forest's\n"
-	.string "protector…$"

@@ -61,3 +61,13 @@ Crystal_Movement_EmoteHappy:
 
 Crystal_Text_Empty:
 	.string "$"
+
+Crystal_Text_DSTOn:
+	.string "The clock is set\n"
+	.string "for summer time.\p"
+	.string "Is that right?$"
+
+Crystal_Text_DSTOff:
+	.string "The clock is set\n"
+	.string "for standard time.\p"
+	.string "Is that right?$"

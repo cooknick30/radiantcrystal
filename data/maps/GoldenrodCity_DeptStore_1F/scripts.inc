@@ -2,61 +2,66 @@ GoldenrodCity_DeptStore_1F_MapScripts::
 	.byte 0
 
 
-GoldenrodCity_DeptStore_1F_EventScript_Receptionist::
-	msgbox GoldenrodCity_DeptStore_1F_EventScript_Receptionist_Text_0, MSGBOX_NPC
+GoldenrodDeptStore1FReceptionistScript::
+	msgbox GoldenrodDeptStore1FReceptionistScript_Text_0, MSGBOX_NPC
 	return
 
 
-GoldenrodCity_DeptStore_1F_EventScript_RaringWoman::
-	msgbox GoldenrodCity_DeptStore_1F_EventScript_RaringWoman_Text_0, MSGBOX_NPC
+GoldenrodDeptStore1FPokefanFScript::
+	msgbox GoldenrodDeptStore1FPokefanFScript_Text_0, MSGBOX_NPC
 	return
 
 
-GoldenrodCity_DeptStore_1F_EventScript_ProudChild::
-	msgbox GoldenrodCity_DeptStore_1F_EventScript_ProudChild_Text_0, MSGBOX_NPC
+GoldenrodDeptStore1FBugCatcherScript::
+	msgbox GoldenrodDeptStore1FBugCatcherScript_Text_0, MSGBOX_NPC
 	return
 
 
-GoldenrodCity_DeptStore_1F_EventScript_Gentleman::
-	msgbox GoldenrodCity_DeptStore_1F_EventScript_Gentleman_Text_0, MSGBOX_NPC
+GoldenrodDeptStore1FGentlemanScript::
+	msgbox GoldenrodDeptStore1FGentlemanScript_Text_0, MSGBOX_NPC
 	return
 
 
-GoldenrodCity_DeptStore_1F_EventScript_Directory::
-	msgbox GoldenrodCity_DeptStore_1F_EventScript_Directory_Text_0, MSGBOX_SIGN
+GoldenrodDeptStore1FDirectory::
+	msgbox GoldenrodDeptStore1FDirectory_Text_0, MSGBOX_SIGN
 	return
 
 
-GoldenrodCity_DeptStore_1F_EventScript_ServiceCounter::
-	msgbox GoldenrodCity_DeptStore_1F_EventScript_ServiceCounter_Text_0, MSGBOX_SIGN
-	return
+GoldenrodDeptStore1FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
 
+GoldenrodDeptStore1FReceptionistScript_Text_0:
+	.string "Welcome to GOLDEN-\n"
+	.string "ROD DEPT.STORE.$"
 
-GoldenrodCity_DeptStore_1F_EventScript_Receptionist_Text_0:
-	.string "Welcome to GOLDENROD DEPT. STORE.$"
+GoldenrodDeptStore1FPokefanFScript_Text_0:
+	.string "I'm raring to shop\n"
+	.string "again today!$"
 
-GoldenrodCity_DeptStore_1F_EventScript_RaringWoman_Text_0:
-	.string "I'm raring to shop again today!$"
-
-GoldenrodCity_DeptStore_1F_EventScript_ProudChild_Text_0:
-	.string "Mom's good at bargain hunting.\n"
-	.string "She always buys stuff at lower\l"
+GoldenrodDeptStore1FBugCatcherScript_Text_0:
+	.string "Mom's good at\n"
+	.string "bargain hunting.\p"
+	.string "She always buys\n"
+	.string "stuff at lower\l"
 	.string "prices.$"
 
-GoldenrodCity_DeptStore_1F_EventScript_Gentleman_Text_0:
-	.string "The DEPT. STORE has a decent\n"
-	.string "selection.\p"
-	.string "But some items are only available\n"
-	.string "as GAME CORNER prizes.$"
+GoldenrodDeptStore1FGentlemanScript_Text_0:
+	.string "The DEPT.STORE\n"
+	.string "has a decent se-\l"
+	.string "lection.\p"
+	.string "But some items\n"
+	.string "are only available\p"
+	.string "as GAME CORNER\n"
+	.string "prizes.$"
 
-GoldenrodCity_DeptStore_1F_EventScript_Directory_Text_0:
+GoldenrodDeptStore1FDirectory_Text_0:
 	.string "1F SERVICE COUNTER\p"
-	.string "2F TRAINER'S MARKET\p"
-	.string "3F BATTLE COLLECTION\p"
+	.string "2F TRAINER'S\n"
+	.string "   MARKET\p"
+	.string "3F BATTLE\n"
+	.string "   COLLECTION\p"
 	.string "4F MEDICINE BOX\p"
 	.string "5F TM CORNER\p"
 	.string "6F TRANQUIL SQUARE\p"
 	.string "ROOFTOP LOOKOUT$"
-
-GoldenrodCity_DeptStore_1F_EventScript_ServiceCounter_Text_0:
-	.string "1F SERVICE COUNTER$"

@@ -1,103 +1,179 @@
-mapscripts Route35_GoldenrodGatehouse_MapScripts { }
+// Converted from pret/pokecrystal maps/Route35GoldenrodGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script Route35_GoldenrodGatehouse_EventScript_Officer {
-    lock
-    faceplayer
-    if (flag(FLAG_GOT_HP_UP_FROM_RANDY))
-    {
-        msgbox(Route35_GoldenrodGatehouse_Text_Officer_PalWasSnoozing)
-    }
-    elif (flag(FLAG_GAVE_KENYA_TO_RANDYS_FRIEND))
-    {
-        msgbox("Thanks, kid! You made the delivery\n"
-               "for me!\p"
-               "Here's something for your trouble!")
-        giveitem(ITEM_HP_UP, 1)
-        if (!var(VAR_RESULT))
-        {
-            goto(Common_EventScript_ShowBagIsFull)
-        }
-        msgbox(Route35_GoldenrodGatehouse_Text_Officer_PalWasSnoozing)
-        setflag(FLAG_GOT_HP_UP_FROM_RANDY)
-    }
-    elif (flag(FLAG_GOT_KENYA_FROM_RANDY))
-    {
-        msgbox(Route35_GoldenrodGatehouse_Text_Officer_ReadItButDontLoseIt)
-    }
-    else
-    {
-        msgbox("Excuse me, kid!\n"
-               "Can you do a guy a favor?\p"
-               "Can you take this POKéMON with MAIL\n"
-               "to my friend? He's on ROUTE 31.", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == TRUE)
-        {
-            msgbox("You will? Perfect!\n"
-                   "Thanks, kid!\p"
-                   "My pal's a chubby guy who snoozes\n"
-                   "all the time.\p"
-                   "You'll recognize him right away!")
-            setvar(VAR_0x8004, INGAME_TRADE_GIFT_SPEAROW)
-            special(GivePlayerSpecialGiftMon)
-            if (!var(VAR_RESULT))
-            {
-                msgbox("You can't carry another POKéMON…")
-            }
-            else
-            {
-                textcolor(MSG_COLOR_SYS)
-                playfanfare(MUS_OBTAIN_ITEM)
-                message("{PLAYER} received a POKéMON with MAIL.")
-                waitmessage
-                waitfanfare
-	            textcolor(MSG_COLOR_PREV)
-                msgbox(Route35_GoldenrodGatehouse_Text_Officer_ReadItButDontLoseIt)
-                setflag(FLAG_GOT_KENYA_FROM_RANDY)
-            }
-        }
-        else
-        {
-            msgbox("Oh…\n"
-                   "Never mind, then…")
-        }
-    }
-    release
+mapscripts Route35_GoldenrodGatehouse_MapScripts {
 }
 
-text Route35_GoldenrodGatehouse_Text_Officer_ReadItButDontLoseIt {
-    "You can read it, but don't lose it!\n"
-    "ROUTE 31!\p"
-    "Oh, yeah. There was a weird tree\n"
-    "blocking the road.\l"
-    "I wonder if it's been cleared?"
+script Route35GoldenrodGateFisherScript {
+    msgbox("I wonder how many\n"
+           "kinds of POKéMON\p"
+           "there are in the\n"
+           "world.\p"
+           "Three years ago,\n"
+           "PROF.OAK said that\p"
+           "there were 150\n"
+           "different kinds.", MSGBOX_NPC)
 }
 
-text Route35_GoldenrodGatehouse_Text_Officer_PalWasSnoozing {
-    "My pal was snoozing, right?\n"
-    "Heh, what'd I say?"
-}
-
-script Route35_GoldenrodGatehouse_EventScript_ConcernedWoman {
+raw `
+Route35GoldenrodGate_RandyScript::
 	lock
 	faceplayer
-    if (!flag(FLAG_DEFEATED_SUDOWOODO))
-    {
-        msgbox("A strange tree is blocking the road.\n"
-               "It wriggles around if you go near.\p"
-               "I heard it became wild when someone\n"
-               "watered it with a SQUIRTBOTTLE.")
-    }
-    else
-    {
-        msgbox("I like the POKéMON Lullaby they play\n"
-               "on the radio.")
-    }
-	release
-}
+	goto_if_set FLAG_GOT_HP_UP_FROM_RANDY, Route35GoldenrodGate_RandyScript_gothpup
+	goto_if_set FLAG_GAVE_KENYA, Route35GoldenrodGate_RandyScript_questcomplete
+	goto_if_set FLAG_GOT_KENYA, Route35GoldenrodGate_RandyScript_alreadyhavekenya
+	message Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route35GoldenrodGate_RandyScript_refused
+	message Route35GoldenrodGateRandyThanksText
+	waitmessage
+	waitbuttonpress
+	waitse
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq Route35GoldenrodGate_RandyScript_partyfull
+	message Route35GoldenrodGatePlayerReceivedAMonWithMailText
+	waitmessage
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	givemon SPECIES_SPEAROW, 10, ITEM_NONE
+	call Crystal_EventScript_GivePokeResult
+	@ TODO: givepokemail GiftSpearowMail
+	setflag FLAG_GOT_KENYA
+	goto Route35GoldenrodGate_RandyScript_alreadyhavekenya
 
-script Route35_GoldenrodGatehouse_EventScript_CuriousMan {
-    msgbox("I wonder how many kinds of POKéMON\n"
-           "there are in the world.\p"
-           "Three years ago, PROF. OAK said that\n"
-           "there were 150 different kinds.", MSGBOX_NPC)
-}
+Route35GoldenrodGate_RandyScript_gothpup::
+	message Route35GoldenrodGateRandyMyPalWasSnoozingRightText
+	waitmessage
+	waitbuttonpress
+	goto Route35GoldenrodGate_RandyScript_bagfull
+
+Route35GoldenrodGate_RandyScript_questcomplete::
+	message Route35GoldenrodGateRandySomethingForYourTroubleText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_HP_UP, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route35GoldenrodGate_RandyScript_bagfull
+	setflag FLAG_GOT_HP_UP_FROM_RANDY
+	goto Route35GoldenrodGate_RandyScript_gothpup
+
+Route35GoldenrodGate_RandyScript_alreadyhavekenya::
+	message Route35GoldenrodGateRandyWeirdTreeBlockingRoadText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText:
+	.string "Excuse me, kid!\n"
+	.string "Can you do a guy\l"
+	.string "a favor?\p"
+	.string "Can you take this\n"
+	.string "POKéMON with MAIL\l"
+	.string "to my friend?\p"
+	.string "He's on ROUTE 31.$"
+
+Route35GoldenrodGate_RandyScript_refused::
+	message Route35GoldenrodGateRandyOhNeverMindThenText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route35GoldenrodGateRandyThanksText:
+	.string "You will? Perfect!\n"
+	.string "Thanks, kid!\p"
+	.string "My pal's a chubby\n"
+	.string "guy who snoozes\l"
+	.string "all the time.\p"
+	.string "You'll recognize\n"
+	.string "him right away!$"
+
+Route35GoldenrodGate_RandyScript_partyfull::
+	message Route35GoldenrodGateRandyCantCarryAnotherMonText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route35GoldenrodGatePlayerReceivedAMonWithMailText:
+	.string "{PLAYER} received a\n"
+	.string "POKéMON with MAIL.$"
+
+Route35GoldenrodGateRandyMyPalWasSnoozingRightText:
+	.string "My pal was snooz-\n"
+	.string "ing, right? Heh,\l"
+	.string "what'd I say?$"
+
+Route35GoldenrodGate_RandyScript_bagfull::
+	closemessage
+	releaseall
+	end
+
+Route35GoldenrodGateRandySomethingForYourTroubleText:
+	.string "Thanks, kid! You\n"
+	.string "made the delivery\l"
+	.string "for me!\p"
+	.string "Here's something\n"
+	.string "for your trouble!$"
+
+Route35GoldenrodGateRandyWeirdTreeBlockingRoadText:
+	.string "You can read it,\n"
+	.string "but don't lose it!\l"
+	.string "ROUTE 31!\p"
+	.string "Oh, yeah. There\n"
+	.string "was a weird tree\l"
+	.string "blocking the road.\p"
+	.string "I wonder if it's\n"
+	.string "been cleared?$"
+
+Route35GoldenrodGateRandyOhNeverMindThenText:
+	.string "Oh… Never mind,\n"
+	.string "then…$"
+
+Route35GoldenrodGateRandyCantCarryAnotherMonText:
+	.string "You can't carry\n"
+	.string "another POKéMON…$"
+
+Route35GoldenrodGatePokefanFScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_FOUGHT_SUDOWOODO, Route35GoldenrodGatePokefanFScript_FoughtSudowoodo
+	message Route35GoldenrodGatePokefanFText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route35GoldenrodGatePokefanFScript_FoughtSudowoodo::
+	message Route35GoldenrodGatePokefanFText_FoughtSudowoodo
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route35GoldenrodGatePokefanFText:
+	.string "A strange tree is\n"
+	.string "blocking the road.\p"
+	.string "It wriggles around\n"
+	.string "if you talk to it.\p"
+	.string "I heard it became\n"
+	.string "wild when someone\p"
+	.string "watered it with a\n"
+	.string "SQUIRTBOTTLE.$"
+
+Route35GoldenrodGatePokefanFText_FoughtSudowoodo:
+	.string "I like the POKéMON\n"
+	.string "Lullaby they play\l"
+	.string "on the radio.$"
+
+`

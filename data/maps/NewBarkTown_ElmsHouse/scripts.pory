@@ -1,0 +1,51 @@
+// Converted from pret/pokecrystal maps/ElmsHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts NewBarkTown_ElmsHouse_MapScripts {
+}
+
+script ElmsWife {
+    msgbox("Hi, {PLAYER}! My\n"
+           "husband's always\p"
+           "so busy--I hope\n"
+           "he's OK.\p"
+           "When he's caught\n"
+           "up in his POKéMON\p"
+           "research, he even\n"
+           "forgets to eat.", MSGBOX_NPC)
+}
+
+script ElmsSon {
+    msgbox("When I grow up,\n"
+           "I'm going to help\l"
+           "my dad!\p"
+           "I'm going to be a\n"
+           "great POKéMON\l"
+           "professor!", MSGBOX_NPC)
+}
+
+script ElmsHousePC {
+    msgbox("POKéMON. Where do\n"
+           "they come from? \p"
+           "Where are they\n"
+           "going?\p"
+           "Why has no one\n"
+           "ever witnessed a\l"
+           "POKéMON's birth?\p"
+           "I want to know! I\n"
+           "will dedicate my\p"
+           "life to the study\n"
+           "of POKéMON!\p"
+           "…\p"
+           "It's a part of\n"
+           "PROF.ELM's re-\l"
+           "search papers.", MSGBOX_SIGN)
+}
+
+raw `
+ElmsHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

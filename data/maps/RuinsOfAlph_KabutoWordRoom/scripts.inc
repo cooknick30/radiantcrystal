@@ -1,2 +1,3 @@
-RuinsOfAlph_KabutoWordRoom_MapScripts:: @ 8238C49
+RuinsOfAlph_KabutoWordRoom_MapScripts::
 	.byte 0
+

@@ -379,7 +379,8 @@ CHAR_MAP = [
     ('<PK><MN>', 'POKéMON'), ('<……', '……'), ('<ROCKET>', 'ROCKET'), ('<TM>', 'TM'),
     ('<TRAINER>', 'TRAINER'), ('<USER>', '{STR_VAR_1}'), ('<TARGET>', '{STR_VAR_2}'),
     ('<DEXEND>', '.'), ('<LV>', 'Lv'), ('<DO>', ''), ('<ENEMY>', ''),
-    ('¥', '¥'), ('<KOUGEKI>', ''), ('<SCROLL>', ''), ('@', ''),
+    ('¥', '¥'), ('<KOUGEKI>', ''), ('<SCROLL>', ''), ('@', ''), ('<PLAY_G>', '{PLAYER}'),
+    ('<POKEMON>', 'POKéMON'), ('<DOT>', '.'), ('<COLON>', ':'), ('<ID>', 'ID'), ('<WBR>', ''),
 ]
 
 

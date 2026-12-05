@@ -1,84 +1,113 @@
 GoldenrodCity_DeptStore_B1F_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD
+	map_script MAP_SCRIPT_ON_LOAD, GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Callback
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodDeptStoreB1F_GoldenRodDeptStoreUnblockCallback_Callback
 	.byte 0
 
-GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD:
-	setflag FLAG_VISITED_GOLDENROD_DEPT_STORE_B1F
-	switch VAR_GOLDENROD_DEPT_STORE_B1F_LAYOUT
-	case 0, GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD_2
-	case 1, GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD_3
-	case 2, GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD_4
-	return
 
-GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD_2:
-	setmetatile 12, 11, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 13, 11, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 12, 12, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 13, 12, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 14, 12, METATILE_RadioTower_Floor_AboveLeftWallEdge, FALSE
-	setmetatile 12, 13, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 13, 13, METATILE_RadioTower_EmptyFloor, FALSE
-	return
-
-GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD_3:
-	setmetatile 5, 13, METATILE_RadioTower_EmptyFloor_FullShadow, FALSE
-	setmetatile 6, 13, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 5, 14, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 6, 14, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 6, 15, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 7, 15, METATILE_RadioTower_EmptyFloor_AngledShadow, FALSE
-	return
-
-GoldenrodCity_DeptStore_B1F_MapScripts_MAP_SCRIPT_ON_LOAD_4:
-	setmetatile 12, 16, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 13, 16, METATILE_RadioTower_EmptyFloor, FALSE
-	setmetatile 12, 17, METATILE_RadioTower_Floor_AboveWall, FALSE
-	setmetatile 13, 17, METATILE_RadioTower_Floor_AboveWall, FALSE
+GoldenrodDeptStoreB1FEther::
+	finditem ITEM_ETHER
 	return
 
 
-GoldenrodCity_DeptStore_B1F_EventScript_UnseenMan::
-	msgbox GoldenrodCity_DeptStore_B1F_EventScript_UnseenMan_Text_0, MSGBOX_NPC
+GoldenrodDeptStoreB1FAmuletCoin::
+	finditem ITEM_AMULET_COIN
 	return
 
 
-GoldenrodCity_DeptStore_B1F_EventScript_PassionlessMan::
-	msgbox GoldenrodCity_DeptStore_B1F_EventScript_PassionlessMan_Text_0, MSGBOX_NPC
+GoldenrodDeptStoreB1FBurnHeal::
+	finditem ITEM_BURN_HEAL
 	return
 
 
-GoldenrodCity_DeptStore_B1F_EventScript_JunkMan::
-	msgbox GoldenrodCity_DeptStore_B1F_EventScript_JunkMan_Text_0, MSGBOX_NPC
+GoldenrodDeptStoreB1FUltraBall::
+	finditem ITEM_ULTRA_BALL
 	return
 
 
-GoldenrodCity_DeptStore_B1F_EventScript_Machoke::
+GoldenrodDeptStoreB1FBlackBelt1Script::
+	msgbox GoldenrodDeptStoreB1FBlackBelt1Script_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodDeptStoreB1FBlackBelt2Script::
+	msgbox GoldenrodDeptStoreB1FBlackBelt2Script_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodDeptStoreB1FBlackBelt3Script::
+	msgbox GoldenrodDeptStoreB1FBlackBelt3Script_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Callback::
+	goto_if_set FLAG_RECEIVED_CARD_KEY, GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_GotCardKey_Callback
+	goto GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Continue_Callback
+
+GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_GotCardKey_Callback::
+	setmetatile 16, 4, 641, FALSE
+	setmetatile 17, 4, 641, FALSE
+	setmetatile 16, 5, 641, FALSE
+	setmetatile 17, 5, 641, FALSE
+	goto GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Continue_Callback
+
+GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Continue_Callback::
+	goto_if_set FLAG_GOLDENROD_DEPT_STORE_B1F_LAYOUT_2, GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Layout2_Callback
+	goto_if_set FLAG_GOLDENROD_DEPT_STORE_B1F_LAYOUT_3, GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Layout3_Callback
+	setmetatile 10, 8, 641, FALSE
+	setmetatile 11, 8, 641, FALSE
+	setmetatile 10, 9, 641, FALSE
+	setmetatile 11, 9, 641, FALSE
+	end
+
+GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Layout2_Callback::
+	setmetatile 4, 10, 641, FALSE
+	setmetatile 5, 10, 641, FALSE
+	setmetatile 4, 11, 641, FALSE
+	setmetatile 5, 11, 641, FALSE
+	end
+
+GoldenrodDeptStoreB1F_GoldenRodDeptStoreB1FClearBoxesCallback_Layout3_Callback::
+	setmetatile 10, 12, 641, FALSE
+	setmetatile 11, 12, 641, FALSE
+	setmetatile 10, 13, 641, FALSE
+	setmetatile 11, 13, 641, FALSE
+	end
+
+GoldenrodDeptStoreB1F_GoldenRodDeptStoreUnblockCallback_Callback::
+	clearflag FLAG_GOLDENROD_UNDERGROUND_WAREHOUSE_BLOCKED_OFF
+	end
+
+GoldenrodDeptStoreB1FMachopScript::
 	lock
-	faceplayer
-	waitse
+	message GoldenrodDeptStoreB1FMachokeText
+	waitmessage
 	playmoncry SPECIES_MACHOKE, 0
-	msgbox GoldenrodCity_DeptStore_B1F_EventScript_Machoke_Text_0
-	waitmoncry
-	release
-	return
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-
-GoldenrodCity_DeptStore_B1F_EventScript_UnseenMan_Text_0:
-	.string "Hey, kid!\n"
-	.string "You're holding us up!\p"
-	.string "Our policy is to work behind the\n"
-	.string "scenes where no one can see us!$"
-
-GoldenrodCity_DeptStore_B1F_EventScript_PassionlessMan_Text_0:
-	.string "I lose my passion for work if\n"
-	.string "someone's watching.\l"
-	.string "Come on, kid, scoot!$"
-
-GoldenrodCity_DeptStore_B1F_EventScript_JunkMan_Text_0:
-	.string "Oohah!\n"
-	.string "Oohah!\p"
-	.string "The stuff on the ground's junk.\n"
-	.string "Take it if you want it!$"
-
-GoldenrodCity_DeptStore_B1F_EventScript_Machoke_Text_0:
+GoldenrodDeptStoreB1FMachokeText:
 	.string "MACHOKE: Maaacho!$"
+
+GoldenrodDeptStoreB1FBlackBelt1Script_Text_0:
+	.string "Hey, kid! You're\n"
+	.string "holding us up!\p"
+	.string "Our policy is to\n"
+	.string "work behind the\p"
+	.string "scenes where no\n"
+	.string "one can see us!$"
+
+GoldenrodDeptStoreB1FBlackBelt2Script_Text_0:
+	.string "I lose my passion\n"
+	.string "for work if some-\l"
+	.string "one's watching.\p"
+	.string "Come on, kid,\n"
+	.string "scoot!$"
+
+GoldenrodDeptStoreB1FBlackBelt3Script_Text_0:
+	.string "Oohah! Oohah!\p"
+	.string "The stuff on the\n"
+	.string "ground's junk.\p"
+	.string "Take it if you\n"
+	.string "want it!$"

@@ -1,231 +1,277 @@
 RuinsOfAlph_KabutoChamber_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_TRANSITION
-	map_script MAP_SCRIPT_ON_LOAD, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD
+	map_script MAP_SCRIPT_ON_LOAD, RuinsOfAlphKabutoChamberHiddenDoorsCallback_Callback
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	goto_if_set FLAG_SYS_BRAILLE_DIG, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-	return
-
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	setflag FLAG_HIDE_MAP_NAME_POPUP
-	setvar VAR_TEMP_0, 1
-	return
-
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-	goto_if_unset FLAG_OPENED_WALL_IN_KABUTO_CHAMBER, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
-
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD:
-	goto_if_set FLAG_SOLVED_KABUTO_PUZZLE, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD_2
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD_1:
-	goto_if_set FLAG_OPENED_WALL_IN_KABUTO_CHAMBER, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD_4
-	return
-
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD_2:
-	setmetatile 4, 5, METATILE_RuinsOfAlph_Puzzle_Hole_Left, FALSE
-	setmetatile 5, 5, METATILE_RuinsOfAlph_Puzzle_Hole_Center, FALSE
-	setmetatile 6, 5, METATILE_RuinsOfAlph_Puzzle_Hole_Right, FALSE
-	goto RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD_1
-
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_LOAD_4:
-	setmetatile 5, 1, METATILE_RuinsOfAlph_HoleInWall, FALSE
-	return
-
 RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_TEMP_0, 1, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0
+	map_script_2 VAR_SCENE_RUINS_OF_ALPH_KABUTO_CHAMBER, SCENE_RUINSOFALPHKABUTOCHAMBER_CHECK_WALL, RuinsOfAlphKabutoChamberCheckWallScene
 	.2byte 0
 
-RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0:
+
+RuinsOfAlphKabutoChamberReceptionistScript::
+	msgbox RuinsOfAlphKabutoChamberReceptionistScript_Text_0, MSGBOX_NPC
+	return
+
+
+RuinsOfAlphKabutoChamberAncientReplica::
+	msgbox RuinsOfAlphKabutoChamberAncientReplica_Text_0, MSGBOX_SIGN
+	return
+
+
+RuinsOfAlphKabutoChamberDescriptionSign::
+	msgbox RuinsOfAlphKabutoChamberDescriptionSign_Text_0, MSGBOX_SIGN
+	return
+
+
+RuinsOfAlphKabutoChamberCheckWallScene::
 	lockall
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 1
-	setvar VAR_0x8006, 20
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	playse SE_PIN
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_Delay48
-	waitmovement 0
-	delay 4
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 20
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	delay 30
-	setmetatile 5, 1, METATILE_RuinsOfAlph_HoleInWall, FALSE
-	special DrawWholeMapView
-	playse SE_M_ROCK_THROW
-	waitstate
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	setflag FLAG_OPENED_WALL_IN_KABUTO_CHAMBER
-	setvar VAR_TEMP_0, 0
+	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberCheckWallScene_OpenWall
 	releaseall
-	return
+	end
 
+RuinsOfAlphKabutoChamberCheckWallScene_OpenWall::
+	goto RuinsOfAlphKabutoChamberWallOpenScript
 
-RuinsOfAlph_KabutoChamber_EventScript_KabutoDescription::
-	msgbox RuinsOfAlph_KabutoChamber_EventScript_KabutoDescription_Text_0, MSGBOX_SIGN
-	return
-
-
-RuinsOfAlph_KabutoChamber_EventScript_BackWall::
-	lockall
-	goto_if_set FLAG_OPENED_WALL_IN_KABUTO_CHAMBER, RuinsOfAlph_KabutoChamber_EventScript_BackWall_2
-	message RuinsOfAlph_KabutoChamber_EventScript_BackWall_Text_1
-	waitmessage
-	unownmessage RuinsOfAlph_KabutoChamber_Unown_Escape
-	waitbuttonpress
-	closeunownmessage
-RuinsOfAlph_KabutoChamber_EventScript_BackWall_1:
-	releaseall
-	return
-
-RuinsOfAlph_KabutoChamber_EventScript_BackWall_2:
-	msgbox RuinsOfAlph_KabutoChamber_EventScript_BackWall_Text_0, MSGBOX_SIGN
-	goto RuinsOfAlph_KabutoChamber_EventScript_BackWall_1
-
-
-RuinsOfAlph_KabutoChamber_Unown_Escape:
-.unown "ESCAPE$"
-
-RuinsOfAlph_KabutoChamber_EventScript_KabutoPuzzle::
-	lockall
-	setvar VAR_0x8004, 0
-	special DoRuinsOfAlphPuzzle
-	waitstate
-	compare VAR_RESULT, 1
-	goto_if_eq RuinsOfAlph_KabutoChamber_EventScript_KabutoPuzzle_2
-RuinsOfAlph_KabutoChamber_EventScript_KabutoPuzzle_1:
-	releaseall
-	return
-
-RuinsOfAlph_KabutoChamber_EventScript_KabutoPuzzle_2:
-	setflag FLAG_SOLVED_KABUTO_PUZZLE
-	setflag FLAG_HIDE_RUINS_OF_ALPH_KABUTO_CHAMBER_RECEPTIONIST
-	call RuinsOfAlph_Chambers_EventScript_SolvePuzzle
-	setwarp MAP_RUINS_OF_ALPH_INNER_CHAMBER, 2, 0, 0
-	special DoFallWarp
-	waitstate
-	goto RuinsOfAlph_KabutoChamber_EventScript_KabutoPuzzle_1
-
-
-RuinsOfAlph_Chambers_EventScript_SolvePuzzle::
-	setflag FLAG_HIDE_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
-	setflag FLAG_MADE_UNOWN_APPEAR_IN_RUINS
-	setflag FLAG_HIDE_MAP_NAME_POPUP
-	clearflag FLAG_HIDE_RUINS_OF_ALPH_OUTSIDE_COWARD
-	setvar VAR_RUINS_OF_ALPH_STATE, 1
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 1
-	setvar VAR_0x8006, 20
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	playse SE_PIN
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_Delay48
-	waitmovement 0
-	delay 4
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 20
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	delay 40
-	setmetatile 4, 5, METATILE_RuinsOfAlph_Puzzle_Hole_Left, FALSE
-	setmetatile 5, 5, METATILE_RuinsOfAlph_Puzzle_Hole_Center, FALSE
-	setmetatile 6, 5, METATILE_RuinsOfAlph_Puzzle_Hole_Right, FALSE
-	special DrawWholeMapView
-	playse SE_BANG
-	waitstate
-	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlph_Chambers_Movement_PlayerFallsIn
-	waitmovement 0
-	playse SE_FALL
+RuinsOfAlphKabutoChamberWallOpenScript::
 	delay 60
-	return
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 7
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
+	waitmovement 0
+	delay 60
+	playse SE_M_STRENGTH
+	setmetatile 4, 0, 681, FALSE
+	setmetatile 5, 0, 657, TRUE
+	setmetatile 4, 1, 649, FALSE
+	setmetatile 5, 1, 649, FALSE
+	special DrawWholeMapView
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 12
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	setvar VAR_SCENE_RUINS_OF_ALPH_KABUTO_CHAMBER, SCENE_RUINSOFALPHKABUTOCHAMBER_NOOP
+	closemessage
+	releaseall
+	end
 
+RuinsOfAlphKabutoChamberHiddenDoorsCallback_Callback::
+	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberHiddenDoorsCallback_WallOpen_Callback
+	setmetatile 4, 0, 680, TRUE
+	setmetatile 5, 0, 657, TRUE
+	setmetatile 4, 1, 649, FALSE
+	setmetatile 5, 1, 649, FALSE
+	goto RuinsOfAlphKabutoChamberHiddenDoorsCallback_WallOpen_Callback
 
-RuinsOfAlph_Chambers_Movement_PlayerFallsIn:
-	walk_in_place_fast_up
-	walk_in_place_fast_up
-	walk_in_place_fast_up
-	walk_in_place_fast_up
-	walk_in_place_fast_up
-	set_invisible
-	step_end
+RuinsOfAlphKabutoChamberHiddenDoorsCallback_WallOpen_Callback::
+	goto_if_unset FLAG_SOLVED_KABUTO_PUZZLE, RuinsOfAlphKabutoChamberHiddenDoorsCallback_FloorClosed_Callback
+	end
 
-RuinsOfAlph_KabutoChamber_EventScript_Scientist::
+RuinsOfAlphKabutoChamberHiddenDoorsCallback_FloorClosed_Callback::
+	setmetatile 2, 2, 641, TRUE
+	setmetatile 3, 2, 642, TRUE
+	setmetatile 2, 3, 643, TRUE
+	setmetatile 3, 3, 644, FALSE
+	setmetatile 4, 2, 645, TRUE
+	setmetatile 5, 2, 641, TRUE
+	setmetatile 4, 3, 646, FALSE
+	setmetatile 5, 3, 643, TRUE
+	end
+
+RuinsOfAlphKabutoChamberScientistScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_OPENED_WALL_IN_KABUTO_CHAMBER, RuinsOfAlph_KabutoChamber_EventScript_Scientist_2
-	goto_if_set FLAG_SOLVED_KABUTO_PUZZLE, RuinsOfAlph_KabutoChamber_EventScript_Scientist_6
-	msgbox RuinsOfAlph_KabutoChamber_EventScript_Scientist_Text_2
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_5:
-	turnobject 1, DIR_NORTH
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_1:
-	release
-	return
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 26
+	goto_if_eq RuinsOfAlphKabutoChamberScientistScript_AllUnownCaught
+	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberScientistScript_WallOpen
+	goto_if_unset FLAG_SOLVED_KABUTO_PUZZLE, RuinsOfAlphKabutoChamberScientistScript_PuzzleIncomplete
+	message RuinsOfAlphKabutoChamberScientistTremorText
+	waitmessage
+	waitbuttonpress
+	goto RuinsOfAlphKabutoChamberScientistScript_PuzzleIncomplete
 
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_2:
-	msgbox RuinsOfAlph_KabutoChamber_EventScript_Scientist_Text_0
-	goto RuinsOfAlph_KabutoChamber_EventScript_Scientist_1
+RuinsOfAlphKabutoChamberScientistScript_AllUnownCaught::
+	message RuinsOfAlphKabutoChamber_RuinsOfAlphResearchCenterScientist1Text_GotAllUnown
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_6:
-	msgbox RuinsOfAlph_KabutoChamber_EventScript_Scientist_Text_1
-	goto RuinsOfAlph_KabutoChamber_EventScript_Scientist_5
+RuinsOfAlphKabutoChamberScientistScript_WallOpen::
+	message RuinsOfAlphKabutoChamberScientistHoleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
+RuinsOfAlphKabutoChamberScientistScript_PuzzleIncomplete::
+	message RuinsOfAlphKabutoChamberScientistCrypticText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 2, DIR_NORTH
+	releaseall
+	end
 
-RuinsOfAlph_KabutoChamber_EventScript_Receptionist::
-	msgbox RuinsOfAlph_KabutoChamber_EventScript_Receptionist_Text_0, MSGBOX_NPC
-	return
+RuinsOfAlphKabutoChamberScientistTremorText:
+	.string "That tremor was\n"
+	.string "pretty scary!\p"
+	.string "But I'm more\n"
+	.string "concerned about\l"
+	.string "this wall here…$"
 
+RuinsOfAlphKabutoChamber_RuinsOfAlphResearchCenterScientist1Text_GotAllUnown:
+	.string "Our investigation,\n"
+	.string "with your help, is\p"
+	.string "giving us insight\n"
+	.string "into the RUINS.\p"
+	.string "The RUINS appear\n"
+	.string "to have been built\p"
+	.string "as a habitat for\n"
+	.string "POKéMON.$"
 
-RuinsOfAlph_KabutoChamber_EventScript_KabutoDescription_Text_0:
-	.string "A POKéMON that hid on the sea floor.\n"
-	.string "Eyes on its back scanned the area.$"
+RuinsOfAlphKabutoChamberScientistHoleText:
+	.string "Ah! Here's another\n"
+	.string "huge hole!\p"
+	.string "It's big enough to\n"
+	.string "go through!$"
 
-RuinsOfAlph_KabutoChamber_EventScript_BackWall_Text_0:
-	.string "There's a big hole in the wall!$"
-
-RuinsOfAlph_KabutoChamber_EventScript_BackWall_Text_1:
-	.string "Patterns appeared on the walls…$"
-
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_Text_0:
-	.string "Ah! Here's another huge hole!\n"
-	.string "It's big enough to go through!$"
-
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_Text_1:
-	.string "That tremor was pretty scary!\n"
-	.string "But I'm more concerned about\l"
-	.string "this wall here…\p"
-	.string "Recently, strange, cryptic patterns\n"
+RuinsOfAlphKabutoChamberScientistCrypticText:
+	.string "Recently, strange,\n"
+	.string "cryptic patterns\l"
 	.string "have appeared.\p"
-	.string "It's odd. They weren't here a\n"
+	.string "It's odd. They\n"
+	.string "weren't here a\l"
 	.string "little while ago…\p"
-	.string "You should take a look at the\n"
-	.string "walls around the RUINS.$"
+	.string "You should take a\n"
+	.string "look at the walls.$"
 
-RuinsOfAlph_KabutoChamber_EventScript_Scientist_Text_2:
-	.string "Recently, strange, cryptic patterns\n"
-	.string "have appeared.\p"
-	.string "It's odd. They weren't here a\n"
-	.string "little while ago…\p"
-	.string "You should take a look at the\n"
-	.string "walls around the RUINS.$"
+RuinsOfAlphKabutoChamberPuzzle::
+	lockall
+	setvar VAR_RESULT, 0
+	@ TODO: special UnownPuzzle
+	closemessage
+	compare VAR_RESULT, FALSE
+	goto_if_ne RuinsOfAlphKabutoChamberPuzzle_PuzzleComplete
+	releaseall
+	end
 
-RuinsOfAlph_KabutoChamber_EventScript_Receptionist_Text_0:
-	.string "Welcome to this chamber.\p"
-	.string "There are sliding panels that depict\n"
-	.string "a POKéMON drawn by the ancients.\p"
-	.string "Slide the panels around to form\n"
-	.string "the picture.\p"
-	.string "To the sides are descriptions of\n"
-	.string "the POKéMON.\p"
-	.string "Scientists in the back are examining\n"
-	.string "some newly found patterns.$"
+RuinsOfAlphKabutoChamberPuzzle_PuzzleComplete::
+	setflag FLAG_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	setflag FLAG_SOLVED_KABUTO_PUZZLE
+	setflag FLAG_ENGINE_UNLOCKED_UNOWNS_A_TO_K
+	setflag FLAG_RUINS_OF_ALPH_KABUTO_CHAMBER_RECEPTIONIST
+	setvar VAR_SCENE_RUINS_OF_ALPH_INNER_CHAMBER, SCENE_RUINSOFALPHINNERCHAMBER_STRANGE_PRESENCE
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 7
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
+	waitmovement 0
+	setmetatile 2, 2, 641, TRUE
+	setmetatile 3, 2, 642, TRUE
+	setmetatile 2, 3, 643, TRUE
+	setmetatile 3, 3, 667, FALSE
+	setmetatile 4, 2, 645, TRUE
+	setmetatile 5, 2, 641, TRUE
+	setmetatile 4, 3, 667, FALSE
+	setmetatile 5, 3, 643, TRUE
+	special DrawWholeMapView
+	playse SE_M_STRENGTH
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 20
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlphKabutoChamberSkyfallTopMovement
+	waitmovement 0
+	playse SE_M_TELEPORT
+	waitse
+	delay 40
+	releaseall
+	end
+
+RuinsOfAlphKabutoChamberSkyfallTopMovement:
+	@ TODO: skyfall_top
+	step_end
+
+RuinsOfAlphKabutoChamberWallPatternLeft::
+	lockall
+	message RuinsOfAlphKabutoChamberWallPatternLeftText
+	waitmessage
+	setvar VAR_RESULT, 0
+	@ TODO: special DisplayUnownWords
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphKabutoChamberWallPatternLeftText:
+	.string "Patterns appeared\n"
+	.string "on the walls…$"
+
+RuinsOfAlphKabutoChamberWallPatternRight::
+	lockall
+	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberWallPatternRight_WallOpen
+	message RuinsOfAlphKabutoChamberWallPatternRightText
+	waitmessage
+	setvar VAR_RESULT, 0
+	@ TODO: special DisplayUnownWords
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphKabutoChamberWallPatternRight_WallOpen::
+	message RuinsOfAlphKabutoChamberWallHoleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphKabutoChamberWallPatternRightText:
+	.string "Patterns appeared\n"
+	.string "on the walls…$"
+
+RuinsOfAlphKabutoChamberWallHoleText:
+	.string "There's a big hole\n"
+	.string "in the wall!$"
+
+RuinsOfAlphKabutoChamberReceptionistScript_Text_0:
+	.string "Welcome to this\n"
+	.string "chamber.\p"
+	.string "There are sliding\n"
+	.string "panels that depict\p"
+	.string "a POKéMON drawn by\n"
+	.string "the ancients.\p"
+	.string "Slide the panels\n"
+	.string "around to form the\l"
+	.string "picture.\p"
+	.string "To the right is a\n"
+	.string "description of the\l"
+	.string "POKéMON.\p"
+	.string "Scientists in the\n"
+	.string "back are examining\p"
+	.string "some newly found\n"
+	.string "patterns.$"
+
+RuinsOfAlphKabutoChamberAncientReplica_Text_0:
+	.string "It's a replica of\n"
+	.string "an ancient POKé-\l"
+	.string "MON.$"
+
+RuinsOfAlphKabutoChamberDescriptionSign_Text_0:
+	.string "A POKéMON that hid\n"
+	.string "on the sea floor.\p"
+	.string "Eyes on its back\n"
+	.string "scanned the area.$"

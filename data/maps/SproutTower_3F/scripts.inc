@@ -2,207 +2,307 @@ SproutTower_3F_MapScripts::
 	.byte 0
 
 
-SproutTower_3F_EventScript_Painting::
-	msgbox SproutTower_3F_EventScript_Painting_Text_0, MSGBOX_SIGN
+SproutTower3FPotion::
+	finditem ITEM_POTION
 	return
 
 
-SproutTower_3F_EventScript_RivalScene::
+SproutTower3FEscapeRope::
+	finditem ITEM_ESCAPE_ROPE
+	return
+
+
+SproutTower3FStatue::
+	msgbox SproutTower3FStatue_Text_0, MSGBOX_SIGN
+	return
+
+
+SproutTower3FPainting::
+	msgbox SproutTower3FPainting_Text_0, MSGBOX_SIGN
+	return
+
+
+SproutTower3F_TrainerSageJin::
+	trainerbattle_single TRAINER_JIN, SproutTower3F_SageJinSeenText, SproutTower3F_SageJinBeatenText
+	goto SproutTower3F_TrainerSageJin_Script
+
+SproutTower3F_SageJinSeenText:
+	.string "I train to find\n"
+	.string "enlightenment in\l"
+	.string "POKéMON!$"
+
+SproutTower3F_SageJinBeatenText:
+	.string "My training is\n"
+	.string "incomplete…$"
+
+SproutTower3F_TrainerSageJin_Script::
+	message SproutTower3F_SageJinAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_SageJinAfterBattleText:
+	.string "As POKéMON grow\n"
+	.string "stronger, so does\l"
+	.string "the trainer.\p"
+	.string "No, wait. As the\n"
+	.string "trainer grows\p"
+	.string "stronger, so do\n"
+	.string "the POKéMON.$"
+
+SproutTower3F_TrainerSageTroy::
+	trainerbattle_single TRAINER_TROY, SproutTower3F_SageTroySeenText, SproutTower3F_SageTroyBeatenText
+	goto SproutTower3F_TrainerSageTroy_Script
+
+SproutTower3F_SageTroySeenText:
+	.string "Let me see how\n"
+	.string "much you trust\l"
+	.string "your POKéMON.$"
+
+SproutTower3F_SageTroyBeatenText:
+	.string "Yes, your trust is\n"
+	.string "real!$"
+
+SproutTower3F_TrainerSageTroy_Script::
+	message SproutTower3F_SageTroyAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_SageTroyAfterBattleText:
+	.string "It is not far to\n"
+	.string "the ELDER.$"
+
+SproutTower3F_SageLiScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_HM05_FLASH, SproutTower3F_SageLiScript_GotFlash
+	message SproutTower3F_SageLiSeenText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	trainerbattle_no_intro TRAINER_LI, SproutTower3F_SageLiBeatenText
+	message SproutTower3F_SageLiTakeThisFlashText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_HM05_FLASH, 1
+	setflag FLAG_GOT_HM05_FLASH
+	setflag FLAG_BEAT_SAGE_LI
+	message SproutTower3F_SageLiFlashExplanationText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_SageLiScript_GotFlash::
+	message SproutTower3F_SageLiAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_SageLiSeenText:
+	.string "So good of you to\n"
+	.string "come here!\p"
+	.string "SPROUT TOWER is a\n"
+	.string "place of training.\p"
+	.string "People and POKéMON\n"
+	.string "test their bonds\p"
+	.string "to build a bright\n"
+	.string "future together.\p"
+	.string "I am the final\n"
+	.string "test.\p"
+	.string "Allow me to check\n"
+	.string "the ties between\p"
+	.string "your POKéMON and\n"
+	.string "you!$"
+
+SproutTower3F_SageLiBeatenText:
+	.string "Ah, excellent!$"
+
+SproutTower3F_SageLiTakeThisFlashText:
+	.string "You and your POKé-\n"
+	.string "MON should have\p"
+	.string "no problem using\n"
+	.string "this move.\p"
+	.string "Take this FLASH\n"
+	.string "HM.$"
+
+SproutTower3F_SageLiFlashExplanationText:
+	.string "FLASH illuminates\n"
+	.string "even the darkest\l"
+	.string "of all places.\p"
+	.string "But to use it out\n"
+	.string "of battle, you\p"
+	.string "need the BADGE\n"
+	.string "from VIOLET's GYM.$"
+
+SproutTower3F_SageLiAfterBattleText:
+	.string "I hope you learn\n"
+	.string "and grow from your\l"
+	.string "journey.$"
+
+SproutTower3F_TrainerSageNeal::
+	trainerbattle_single TRAINER_NEAL, SproutTower3F_SageNealSeenText, SproutTower3F_SageNealBeatenText
+	goto SproutTower3F_TrainerSageNeal_Script
+
+SproutTower3F_SageNealSeenText:
+	.string "The ELDER's HM\n"
+	.string "lights even pitch-\l"
+	.string "black darkness.$"
+
+SproutTower3F_SageNealBeatenText:
+	.string "It is my head that\n"
+	.string "is bright!$"
+
+SproutTower3F_TrainerSageNeal_Script::
+	message SproutTower3F_SageNealAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_SageNealAfterBattleText:
+	.string "Let there be light\n"
+	.string "on your journey.$"
+
+SproutTower3F_ObjectEvent::
+	lock
+	faceplayer
+	message SproutTower3F_ObjectEventText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_ObjectEventText:
+	.string "Object event$"
+
+SproutTower3FRivalScene::
 	lockall
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
-	playse SE_PIN
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_Delay48
 	fadeoutbgm 0
-	waitmovement 0
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 8
+	playse SE_SELECT
+	playse SE_ELEVATOR
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 19
 	setvar VAR_0x8007, 4
 	special ShakeCamera
 	waitstate
-	delay 10
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 8
+	delay 30
+	playse SE_SELECT
+	playse SE_ELEVATOR
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 19
 	setvar VAR_0x8007, 4
 	special ShakeCamera
 	waitstate
-	applymovement OBJ_EVENT_ID_PLAYER, SproutTower_3F_Movement_PlayerToRival
+	applymovement OBJ_EVENT_ID_PLAYER, SproutTower3FPlayerApproachesRivalMovement
 	waitmovement 0
-	applymovement 7, SproutTower_3F_Movement_RivalToSage
+	applymovement 7, SproutTower3FRivalApproachesElderMovement
 	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	msgbox SproutTower_3F_EventScript_RivalScene_Text_0
+	message SproutTower3F_SproutTowerElderLecturesRivalText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	playse SE_PIN
-	applymovement 7, SproutTower_3F_Movement_RivalExclamationFaceSouth
+	applymovement 7, Crystal_Movement_EmoteShock
 	waitmovement 0
-	applymovement 7, Common_Movement_Delay48
+	turnobject 7, DIR_SOUTH
+	delay 30
+	applymovement 7, SproutTower3FRivalLeavesElderMovement
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_RIVAL, 0
-	applymovement 7, SproutTower_3F_Movement_RivalToPlayer
-	waitmovement 0
-	msgbox SproutTower_3F_EventScript_RivalScene_Text_1
-	applymovement 7, Common_Movement_WalkInPlaceFastestUp
-	waitmovement 0
-	textcolor MSG_COLOR_PREV
-	msgbox SproutTower_3F_EventScript_RivalScene_Text_2
+	playbgm MUS_ENCOUNTER_RIVAL, FALSE
+	message SproutTower3F_SproutTowerRivalOnlyCareAboutStrongText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	applymovement 7, SproutTower_3F_Movement_RivalSpin
-	waitmovement 0
+	turnobject 7, DIR_NORTH
+	message SproutTower3F_SproutTowerRivalUsedEscapeRopeText
+	waitmessage
+	delay 30
+	closemessage
 	playse SE_WARP_IN
-	applymovement 7, SproutTower_3F_Movement_RivalFlyAway
-	waitmovement 0
+	@ TODO: special FadeOutToBlack
 	removeobject 7
+	waitse
+	@ TODO: special FadeInFromBlack
+	setvar VAR_SCENE_SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
 	fadedefaultbgm
-	setvar VAR_SPROUT_TOWER_STATE, 1
 	releaseall
-	return
+	end
 
-
-SproutTower_3F_EventScript_Elder::
-	trainerbattle_single TRAINER_LI, SproutTower_3F_Text_Li_Prebattle, SproutTower_3F_Text_Li_Beat, SproutTower_3F_EventScript_Li_PostBattle, NO_MUSIC
-	msgbox SproutTower_3F_EventScript_Elder_Text_0
-	release
-	return
-
-
-SproutTower_3F_EventScript_Li_PostBattle::
-	msgbox SproutTower_3F_EventScript_Li_PostBattle_Text_0
-	givetmhm_msg SproutTower_3F_EventScript_Li_PostBattle_Text_1, ITEM_HM05
-	setflag FLAG_RECEIVED_HM05
-	msgbox SproutTower_3F_EventScript_Li_PostBattle_Text_2
-	release
-	return
-
-
-SproutTower_3F_Movement_PlayerToRival:
+SproutTower3FPlayerApproachesRivalMovement:
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
 
-SproutTower_3F_Movement_RivalToSage:
+SproutTower3FRivalApproachesElderMovement:
 	walk_up
 	step_end
 
-SproutTower_3F_Movement_RivalExclamationFaceSouth:
-	emote_exclamation_mark
-	walk_in_place_fastest_down
-	step_end
+SproutTower3F_SproutTowerElderLecturesRivalText:
+	.string "ELDER: You are in-\n"
+	.string "deed skilled as a\l"
+	.string "trainer.\p"
+	.string "As promised, here\n"
+	.string "is your HM.\p"
+	.string "But let me say\n"
+	.string "this: You should\p"
+	.string "treat your\n"
+	.string "POKéMON better.\p"
+	.string "The way you battle\n"
+	.string "is far too harsh.\p"
+	.string "POKéMON are not\n"
+	.string "tools of war…$"
 
-SproutTower_3F_Movement_RivalToPlayer:
-	walk_down
-	walk_right
+SproutTower3FRivalLeavesElderMovement:
 	walk_right
 	walk_down
 	step_end
 
-SproutTower_3F_Movement_RivalSpin:
-	face_up
-	delay_4
-	face_left
-	delay_4
-	face_down
-	delay_4
-	face_right
-	delay_4
-	step_end
-
-SproutTower_3F_Movement_RivalFlyAway:
-	face_up
-	disable_anim
-	slide_up
-	slide_up
-	slide_up
-	slide_up
-	slide_up
-	slide_up
-	step_end
-
-SproutTower_3F_EventScript_SageJin::
-	trainerbattle_single TRAINER_JIN, Trainer_Text_Jin_See, Trainer_Text_Jin_Beat
-	msgbox Trainer_Text_Jin_After, MSGBOX_DEFAULT
-	release
-	return
-
-
-SproutTower_3F_EventScript_SageTroy::
-	trainerbattle_single TRAINER_TROY, Trainer_Text_Troy_See, Trainer_Text_Troy_Beat
-	msgbox Trainer_Text_Troy_After, MSGBOX_DEFAULT
-	release
-	return
-
-
-SproutTower_3F_EventScript_SageNeal::
-	trainerbattle_single TRAINER_NEAL, Trainer_Text_Neal_See, Trainer_Text_Neal_Beat
-	msgbox Trainer_Text_Neal_After, MSGBOX_DEFAULT
-	release
-	return
-
-
-SproutTower_3F_EventScript_Painting_Text_0:
-	.string "It's a powerful painting of a\n"
-	.string "BELLSPROUT.$"
-
-SproutTower_3F_EventScript_RivalScene_Text_0:
-	.string "ELDER: You are indeed skilled as a\n"
-	.string "TRAINER.\l"
-	.string "As promised, here is your HM.\p"
-	.string "But let me say this: You should\n"
-	.string "treat your POKéMON better.\p"
-	.string "The way you battle is far too harsh.\n"
-	.string "POKéMON are not tools of war…$"
-
-SproutTower_3F_EventScript_RivalScene_Text_1:
+SproutTower3F_SproutTowerRivalOnlyCareAboutStrongText:
 	.string "…\n"
 	.string "…Humph!\p"
-	.string "He claims to be the ELDER, but\n"
+	.string "He claims to be\n"
+	.string "the ELDER but\l"
 	.string "he's weak.\p"
-	.string "It stands to reason.\p"
-	.string "I'd never lose to fools who babble\n"
-	.string "about being nice to POKéMON.\p"
-	.string "I only care about strong POKéMON\n"
+	.string "It stands to\n"
+	.string "reason.\p"
+	.string "I'd never lose to\n"
+	.string "fools who babble\p"
+	.string "about being nice\n"
+	.string "to POKéMON.\p"
+	.string "I only care about\n"
+	.string "strong POKéMON\l"
 	.string "that can win.\p"
-	.string "I really couldn't care less about\n"
+	.string "I really couldn't\n"
+	.string "care less about\l"
 	.string "weak POKéMON.$"
 
-SproutTower_3F_EventScript_RivalScene_Text_2:
-	.string "{RIVAL} used the\n"
-	.string "ESCAPE ROPE.$"
+SproutTower3F_SproutTowerRivalUsedEscapeRopeText:
+	.string "{RIVAL} used an\n"
+	.string "ESCAPE ROPE!$"
 
-SproutTower_3F_EventScript_Elder_Text_0:
-	.string "I hope you learn and grow from\n"
-	.string "your journey.$"
+SproutTower3FStatue_Text_0:
+	.string "A POKéMON statue…\p"
+	.string "It looks very\n"
+	.string "distinguished.$"
 
-SproutTower_3F_EventScript_Li_PostBattle_Text_0:
-	.string "You and your POKéMON should have\n"
-	.string "no problem using this move.\l"
-	.string "Take this FLASH HM.$"
-
-SproutTower_3F_EventScript_Li_PostBattle_Text_1:
-	.string "{PLAYER} received HM05\n"
-	.string "from the ELDER.$"
-
-SproutTower_3F_EventScript_Li_PostBattle_Text_2:
-	.string "FLASH illuminates even the darkest\n"
-	.string "of all places.\p"
-	.string "But to use it out of battle, you\n"
-	.string "need the BADGE from VIOLET's GYM.$"
-
-SproutTower_3F_Text_Li_Prebattle::
-	.string "So good of you to come here!\p"
-	.string "SPROUT TOWER is a place of training\n"
-	.string "and learning.\p"
-	.string "Here, people and POKéMON test\n"
-	.string "their bonds to build a bright\l"
-	.string "future together.\p"
-	.string "I am the final test.\p"
-	.string "Allow me to check the ties between\n"
-	.string "your POKéMON and you!$"
-
-SproutTower_3F_Text_Li_Beat::
-	.string "Ah, excellent!$"
+SproutTower3FPainting_Text_0:
+	.string "It's a powerful\n"
+	.string "painting of a\l"
+	.string "BELLSPROUT.$"

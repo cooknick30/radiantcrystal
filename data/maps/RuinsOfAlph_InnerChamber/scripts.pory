@@ -1,54 +1,59 @@
+// Converted from pret/pokecrystal maps/RuinsOfAlphInnerChamber.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts RuinsOfAlph_InnerChamber_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (flag(FLAG_SOLVED_KABUTO_PUZZLE))
-        {
-            setmetatile(4, 1, METATILE_RuinsOfAlph_Pillar_Green, TRUE)
-        }
-        if (flag(FLAG_SOLVED_OMANYTE_PUZZLE))
-        {
-            setmetatile(9, 1, METATILE_RuinsOfAlph_Pillar_Green, TRUE)
-        }
-        if (flag(FLAG_SOLVED_AERODACTYL_PUZZLE))
-        {
-            setmetatile(13, 1, METATILE_RuinsOfAlph_Pillar_Green, TRUE)
-        }
-        if (flag(FLAG_SOLVED_HOOH_PUZZLE))
-        {
-            setmetatile(18, 1, METATILE_RuinsOfAlph_Pillar_Green, TRUE)
-        }
-    }
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_LANDMARK_ALPH_CHAMBERS)
-        if (var(VAR_RUINS_OF_ALPH_STATE) == 1)
-        {
-            setflag(FLAG_HIDE_MAP_NAME_POPUP)
-        }
-    }
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_RUINS_OF_ALPH_STATE, 1{
-            lockall
-            delay(5)
-            msgbox("There is a strange presence here…")
-            setvar(VAR_RUINS_OF_ALPH_STATE, 0)
-            clearflag(FLAG_HIDE_MAP_NAME_POPUP)
-            releaseall
-        }
+        VAR_SCENE_RUINS_OF_ALPH_INNER_CHAMBER, SCENE_RUINSOFALPHINNERCHAMBER_STRANGE_PRESENCE: RuinsOfAlphInnerChamberStrangePresenceScene
     ]
 }
 
-script RuinsOfAlph_InnerChamber_Coward {
-    msgbox("This is a big room, but there's\n"
+script RuinsOfAlphInnerChamberFisherScript {
+    msgbox("This is a big\n"
+           "room, but there's\l"
            "nothing here.", MSGBOX_NPC)
 }
 
-script RuinsOfAlph_InnerChamber_Woman {
-    msgbox("This place has a mystical quality\n"
+script RuinsOfAlphInnerChamberTeacherScript {
+    msgbox("This place has a\n"
+           "mystical quality\l"
            "to it.\p"
-           "It feels sort of ethereal, even.", MSGBOX_NPC)
+           "It feels sort of\n"
+           "ethereal even.", MSGBOX_NPC)
 }
 
-script RuinsOfAlph_InnerChamber_OldMan {
-    msgbox("Ancient buildings are often tombs\n"
-           "of kings.\p"
-           "Like the pyramids, for instance.", MSGBOX_NPC)
+script RuinsOfAlphInnerChamberGrampsScript {
+    msgbox("Ancient buildings\n"
+           "are often tombs of\l"
+           "kings.\p"
+           "Like the pyramids,\n"
+           "for instance.", MSGBOX_NPC)
 }
+
+script RuinsOfAlphInnerChamberStatue {
+    msgbox("It's a replica of\n"
+           "an ancient POKé-\l"
+           "MON.", MSGBOX_SIGN)
+}
+
+raw `
+RuinsOfAlphInnerChamberStrangePresenceScene::
+	lockall
+	goto RuinsOfAlphInnerChamberStrangePresenceScript
+
+RuinsOfAlphInnerChamberStrangePresenceScript::
+	message RuinsOfAlphInnerChamber_RuinsOfAlphStrangePresenceText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_RUINS_OF_ALPH_INNER_CHAMBER, SCENE_RUINSOFALPHINNERCHAMBER_NOOP
+	setflag FLAG_MADE_UNOWN_APPEAR_IN_RUINS
+	clearflag FLAG_RUINS_OF_ALPH_OUTSIDE_TOURIST_FISHER
+	releaseall
+	end
+
+RuinsOfAlphInnerChamber_RuinsOfAlphStrangePresenceText:
+	.string "There is a strange\n"
+	.string "presence here…$"
+
+`

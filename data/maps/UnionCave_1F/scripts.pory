@@ -1,35 +1,169 @@
+// Converted from pret/pokecrystal maps/UnionCave1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts UnionCave_1F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_LANDMARK_UNION_CAVE)
-    }
 }
 
-script UnionCave_1F_EventScript_Daniel {
-    trainerbattle_single(TRAINER_DANIEL, UnionCave_1F_Text_DanielIntro, UnionCave_1F_Text_DanielDefeat)
-    msgbox(UnionCave_1F_Text_DanielPostBattle)
-    release
+script UnionCave1FGreatBall {
+    finditem(ITEM_GREAT_BALL)
 }
 
-script UnionCave_1F_EventScript_Larry {
-    trainerbattle_single(TRAINER_LARRY, UnionCave_1F_Text_LarryIntro, UnionCave_1F_Text_LarryDefeat)
-    msgbox(UnionCave_1F_Text_LarryPostBattle)
-    release
+script UnionCave1FXAttack {
+    finditem(ITEM_X_ATTACK)
 }
 
-script UnionCave_1F_EventScript_Russell {
-    trainerbattle_single(TRAINER_RUSSELL, UnionCave_1F_Text_RussellIntro, UnionCave_1F_Text_RussellDefeat)
-    msgbox(UnionCave_1F_Text_RussellPostBattle)
-    release
+script UnionCave1FPotion {
+    finditem(ITEM_POTION)
 }
 
-script UnionCave_1F_EventScript_Ray {
-    trainerbattle_single(TRAINER_RAY, UnionCave_1F_Text_RayIntro, UnionCave_1F_Text_RayDefeat)
-    msgbox(UnionCave_1F_Text_RayPostBattle)
-    release
+script UnionCave1FAwakening {
+    finditem(ITEM_AWAKENING)
 }
 
-script UnionCave_1F_EventScript_Bill {
-    trainerbattle_single(TRAINER_BILL, UnionCave_1F_Text_BillIntro, UnionCave_1F_Text_BillDefeat)
-    msgbox(UnionCave_1F_Text_BillPostBattle)
-    release
-}
+raw `
+UnionCave1F_TrainerHikerDaniel::
+	trainerbattle_single TRAINER_DANIEL, UnionCave1F_HikerDanielSeenText, UnionCave1F_HikerDanielBeatenText
+	goto UnionCave1F_TrainerHikerDaniel_Script
+
+UnionCave1F_HikerDanielSeenText:
+	.string "Whoa! What a\n"
+	.string "surprise!\p"
+	.string "I didn't expect to\n"
+	.string "see anyone here!$"
+
+UnionCave1F_HikerDanielBeatenText:
+	.string "Whoa! I'm beaten\n"
+	.string "big time!$"
+
+UnionCave1F_TrainerHikerDaniel_Script::
+	message UnionCave1F_HikerDanielAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+UnionCave1F_HikerDanielAfterBattleText:
+	.string "I was conned into\n"
+	.string "buying a SLOWPOKE-\l"
+	.string "TAIL.\p"
+	.string "I feel sorry for\n"
+	.string "the poor POKéMON.$"
+
+UnionCave1F_TrainerPokemaniacLarry::
+	trainerbattle_single TRAINER_LARRY, UnionCave1F_PokemaniacLarrySeenText, UnionCave1F_PokemaniacLarryBeatenText
+	goto UnionCave1F_TrainerPokemaniacLarry_Script
+
+UnionCave1F_PokemaniacLarrySeenText:
+	.string "I roam far and\n"
+	.string "wide in search of\l"
+	.string "POKéMON.\p"
+	.string "Are you looking\n"
+	.string "for POKéMON too?\p"
+	.string "Then you're my\n"
+	.string "collecting rival!$"
+
+UnionCave1F_PokemaniacLarryBeatenText:
+	.string "Ugh. My poor POKé-\n"
+	.string "MON…$"
+
+UnionCave1F_TrainerPokemaniacLarry_Script::
+	message UnionCave1F_PokemaniacLarryAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+UnionCave1F_PokemaniacLarryAfterBattleText:
+	.string "Every Friday, you\n"
+	.string "can hear POKéMON\p"
+	.string "roars from deep\n"
+	.string "inside the cave.$"
+
+UnionCave1F_TrainerHikerRussell::
+	trainerbattle_single TRAINER_RUSSELL, UnionCave1F_HikerRussellSeenText, UnionCave1F_HikerRussellBeatenText
+	goto UnionCave1F_TrainerHikerRussell_Script
+
+UnionCave1F_HikerRussellSeenText:
+	.string "You're headed to\n"
+	.string "AZALEA, are you?\p"
+	.string "Let my POKéMON see\n"
+	.string "if you are good\l"
+	.string "enough to battle.$"
+
+UnionCave1F_HikerRussellBeatenText:
+	.string "Oh, oh, oh!$"
+
+UnionCave1F_TrainerHikerRussell_Script::
+	message UnionCave1F_HikerRussellAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+UnionCave1F_HikerRussellAfterBattleText:
+	.string "All right, then!\n"
+	.string "I've decided.\p"
+	.string "I'm not leaving\n"
+	.string "until my POKéMON\l"
+	.string "get tougher!$"
+
+UnionCave1F_TrainerFirebreatherRay::
+	trainerbattle_single TRAINER_RAY, UnionCave1F_FirebreatherRaySeenText, UnionCave1F_FirebreatherRayBeatenText
+	goto UnionCave1F_TrainerFirebreatherRay_Script
+
+UnionCave1F_FirebreatherRaySeenText:
+	.string "If it's light, a\n"
+	.string "cave isn't scary.\p"
+	.string "If you're strong,\n"
+	.string "POKéMON aren't\l"
+	.string "scary.$"
+
+UnionCave1F_FirebreatherRayBeatenText:
+	.string "FLASH!$"
+
+UnionCave1F_TrainerFirebreatherRay_Script::
+	message UnionCave1F_FirebreatherRayAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+UnionCave1F_FirebreatherRayAfterBattleText:
+	.string "It's my POKéMON's\n"
+	.string "fire that lights\l"
+	.string "up this cave.$"
+
+UnionCave1F_TrainerFirebreatherBill::
+	trainerbattle_single TRAINER_BILL, UnionCave1F_FirebreatherBillSeenText, UnionCave1F_FirebreatherBillBeatenText
+	goto UnionCave1F_TrainerFirebreatherBill_Script
+
+UnionCave1F_FirebreatherBillSeenText:
+	.string "ZUBAT's SUPERSONIC\n"
+	.string "keeps confusing\l"
+	.string "my POKéMON.\p"
+	.string "I'm seriously\n"
+	.string "upset about that!$"
+
+UnionCave1F_FirebreatherBillBeatenText:
+	.string "I flamed out!$"
+
+UnionCave1F_TrainerFirebreatherBill_Script::
+	message UnionCave1F_FirebreatherBillAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+UnionCave1F_FirebreatherBillAfterBattleText:
+	.string "On weekends, you\n"
+	.string "can hear strange\p"
+	.string "roars from deep in\n"
+	.string "the cave.$"
+
+`

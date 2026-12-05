@@ -1,157 +1,196 @@
 GoldenrodCity_DeptStore_Rooftop_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_LOAD, GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_Callback
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_Callback
 	.byte 0
 
-GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	goto_if_set FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE, GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	setflag FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF
-	clearflag FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON
-	return
 
-GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	setflag FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON
-	clearflag FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF
+GoldenrodDeptStoreRoofPokefanFScript::
+	msgbox GoldenrodDeptStoreRoofPokefanFScript_Text_0, MSGBOX_NPC
 	return
 
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk::
+GoldenrodDeptStoreRoofTwinScript::
+	msgbox GoldenrodDeptStoreRoofTwinScript_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodDeptStoreRoofPokefanMScript::
+	msgbox GoldenrodDeptStoreRoofPokefanMScript_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodDeptStoreRoofTeacherScript::
+	msgbox GoldenrodDeptStoreRoofTeacherScript_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodDeptStoreRoofBugCatcherScript::
+	msgbox GoldenrodDeptStoreRoofBugCatcherScript_Text_0, MSGBOX_NPC
+	return
+
+
+Binoculars1::
+	msgbox Binoculars1_Text_0, MSGBOX_SIGN
+	return
+
+
+Binoculars2::
+	msgbox Binoculars2_Text_0, MSGBOX_SIGN
+	return
+
+
+Binoculars3::
+	msgbox Binoculars3_Text_0, MSGBOX_SIGN
+	return
+
+
+PokeDollVendingMachine::
+	msgbox PokeDollVendingMachine_Text_0, MSGBOX_SIGN
+	return
+
+
+GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_Callback::
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON, GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_SaleIsOn_Callback
+	end
+
+GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_SaleIsOn_Callback::
+	setmetatile 0, 2, 720, TRUE
+	setmetatile 1, 2, 721, TRUE
+	setmetatile 0, 3, 722, TRUE
+	setmetatile 1, 3, 723, TRUE
+	setmetatile 0, 4, 660, FALSE
+	setmetatile 1, 4, 661, TRUE
+	setmetatile 0, 5, 662, TRUE
+	setmetatile 1, 5, 663, TRUE
+	end
+
+GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_Callback::
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON, GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_ChangeClerk_Callback
+	setflag FLAG_GOLDENROD_SALE_OFF
+	clearflag FLAG_GOLDENROD_SALE_ON
+	end
+
+GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_ChangeClerk_Callback::
+	clearflag FLAG_GOLDENROD_SALE_OFF
+	setflag FLAG_GOLDENROD_SALE_ON
+	end
+
+GoldenrodDeptStoreRoofClerkScript::
 	lock
-	faceplayer
-	goto_if_set FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE, GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_2
-GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_1:
-	release
-	return
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_2:
-	special GoldenrodRooftopSale
-	waitstate
-	goto GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_1
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman_Text_0, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_GatchaGuy::
-	lock
-	faceplayer
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_GatchaGuy_Text_0
+	@ TODO: pokemart MARTTYPE_ROOFTOP, 0
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFastestUp
-	waitmovement 0
-	release
-	return
+	releaseall
+	end
 
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_LittleGirl::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_LittleGirl_Text_0, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk::
+GoldenrodDeptStoreRoofFisherScript::
 	lock
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk_Text_0
 	faceplayer
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk_Text_1
+	message GoldenrodDeptStoreRoofFisherText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFastestRight
-	waitmovement 0
-	release
-	return
+	turnobject 3, DIR_NORTH
+	releaseall
+	end
 
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_BerryCollector::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_BerryCollector_Text_0, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_CheapTeacher::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_CheapTeacher_Text_0, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_ParalyzedBugCatcher::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_ParalyzedBugCatcher_Text_0, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars1::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars1_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars2::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars2_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars3::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars3_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_PokeDollGachaMachine::
-	msgbox GoldenrodCity_DeptStore_Rooftop_EventScript_PokeDollGachaMachine_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman_Text_0:
-	.string "Whew, I'm tired.\p"
-	.string "I sometimes come up to the rooftop\n"
-	.string "to take a break from shopping.$"
-
-GoldenrodCity_DeptStore_Rooftop_EventScript_GatchaGuy_Text_0:
-	.string "Pardon? Who says an adult can't get\n"
+GoldenrodDeptStoreRoofFisherText:
+	.string "Pardon? Who says\n"
+	.string "an adult can't get\l"
 	.string "into this?\p"
-	.string "I'm going to be back every day to\n"
-	.string "collect all the dolls!$"
+	.string "I'm going to be\n"
+	.string "back every day to\p"
+	.string "collect all the\n"
+	.string "dolls!$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_LittleGirl_Text_0:
-	.string "They have bargain sales here every\n"
-	.string "so often.$"
+GoldenrodDeptStoreRoofSuperNerdScript::
+	lock
+	message GoldenrodDeptStoreRoofSuperNerdOhWowText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_NORTH
+	message GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_EAST
+	releaseall
+	end
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk_Text_0:
+GoldenrodDeptStoreRoofSuperNerdOhWowText:
 	.string "Oh, wow!$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk_Text_1:
-	.string "Will you quit bothering me?$"
+GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText:
+	.string "Will you quit\n"
+	.string "bothering me?$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_BerryCollector_Text_0:
-	.string "There's something I really want, but\n"
-	.string "I don't have the necessary cash…\p"
-	.string "Maybe I'll sell off the BERRIES\n"
+GoldenrodDeptStoreRoofPokefanFScript_Text_0:
+	.string "Whew, I'm tired.\p"
+	.string "I sometimes come\n"
+	.string "up to the rooftop\p"
+	.string "to take a break\n"
+	.string "from shopping.$"
+
+GoldenrodDeptStoreRoofTwinScript_Text_0:
+	.string "They have bargain\n"
+	.string "sales here every\l"
+	.string "so often.$"
+
+GoldenrodDeptStoreRoofPokefanMScript_Text_0:
+	.string "There's something\n"
+	.string "I really want, but\p"
+	.string "I don't have the\n"
+	.string "necessary cash…\p"
+	.string "Maybe I'll sell\n"
+	.string "off the BERRIES\l"
 	.string "I've collected…$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_CheapTeacher_Text_0:
-	.string "Oh, everything is so cheap!\n"
-	.string "I bought so much, my BAG's crammed!$"
+GoldenrodDeptStoreRoofTeacherScript_Text_0:
+	.string "Oh, everything is\n"
+	.string "so cheap!\p"
+	.string "I bought so much,\n"
+	.string "my PACK's crammed!$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_ParalyzedBugCatcher_Text_0:
-	.string "My POKéMON always get paralyzed or\n"
-	.string "poisoned when the chips are down…\l"
-	.string "So I came to buy some FULL HEAL.\p"
-	.string "I wonder if there's any left?$"
+GoldenrodDeptStoreRoofBugCatcherScript_Text_0:
+	.string "My POKéMON always\n"
+	.string "get paralyzed or\p"
+	.string "poisoned when the\n"
+	.string "chips are down…\p"
+	.string "So I came to buy\n"
+	.string "some FULL HEAL.\p"
+	.string "I wonder if\n"
+	.string "there's any left?$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars1_Text_0:
-	.string "These binoculars let me see far away.\n"
-	.string "Maybe I can see my own house.\p"
-	.string "Is it the one with the green roof?$"
+Binoculars1_Text_0:
+	.string "These binoculars\n"
+	.string "let me see far\p"
+	.string "away. Maybe I can\n"
+	.string "see my own house.\p"
+	.string "Is it the one with\n"
+	.string "the green roof?$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars2_Text_0:
-	.string "Hey! Some TRAINERS are battling on\n"
+Binoculars2_Text_0:
+	.string "Hey! Some trainers\n"
+	.string "are battling on\l"
 	.string "the road!\p"
-	.string "A POKéMON fired a flurry of\n"
-	.string "leaves!\p"
-	.string "That makes me feel like battling\n"
+	.string "A POKéMON fired a\n"
+	.string "flurry of leaves!\p"
+	.string "That makes me feel\n"
+	.string "like battling\l"
 	.string "right now!$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars3_Text_0:
-	.string "A FISHERMAN caught many MAGIKARP…\n"
-	.string "They're SPLASHing at the same time!\p"
-	.string "Look at the water going everywhere!$"
+Binoculars3_Text_0:
+	.string "A FISHER caught a\n"
+	.string "lot of MAGIKARP…\p"
+	.string "They're SPLASHing\n"
+	.string "at the same time!\p"
+	.string "Look at the water\n"
+	.string "going everywhere!$"
 
-GoldenrodCity_DeptStore_Rooftop_EventScript_PokeDollGachaMachine_Text_0:
-	.string "A vending machine for POKéMON dolls?\n"
-	.string "Insert money, then turn the crank…\p"
-	.string "But it's almost empty…$"
+PokeDollVendingMachine_Text_0:
+	.string "A vending machine\n"
+	.string "for POKéMON dolls?\p"
+	.string "Insert money, then\n"
+	.string "turn the crank…\p"
+	.string "But it's almost\n"
+	.string "empty…$"

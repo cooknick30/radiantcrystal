@@ -1,409 +1,673 @@
 AzaleaTown_KurtsHouse_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_TRANSITION, KurtsHouseKurtCallback_Callback
 	.byte 0
 
-AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	goto_if_set FLAG_CLEARED_SLOWPOKE_WELL, AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-	return
 
-AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	setobjectxyperm 1, 15, 3
-	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_UP
-	setobjectxyperm 2, 12, 4
-	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_RIGHT
-	return
-
-AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
-
-AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-	goto_if_unset FLAG_FOREST_IS_RESTLESS, AzaleaTown_KurtsHouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+KurtsHouseOakPhoto::
+	msgbox KurtsHouseOakPhoto_Text_0, MSGBOX_SIGN
 	return
 
 
-AzaleaTown_KurtsHouse_EventScript_Kurt::
+KurtsHouseCelebiStatue::
+	msgbox KurtsHouseCelebiStatue_Text_0, MSGBOX_SIGN
+	return
+
+
+KurtsHouseKurtCallback_Callback::
+	goto_if_unset FLAG_CLEARED_SLOWPOKE_WELL, KurtsHouseKurtCallback_Done_Callback
+	goto_if_set FLAG_FOREST_IS_RESTLESS, KurtsHouseKurtCallback_Done_Callback
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouseKurtCallback_MakingBalls_Callback
+	setflag FLAG_KURTS_HOUSE_KURT_2
+	clearflag FLAG_KURTS_HOUSE_KURT_1
+	setflag FLAG_KURTS_HOUSE_GRANDDAUGHTER_2
+	clearflag FLAG_KURTS_HOUSE_GRANDDAUGHTER_1
+	end
+
+KurtsHouseKurtCallback_Done_Callback::
+	end
+
+KurtsHouseKurtCallback_MakingBalls_Callback::
+	setflag FLAG_KURTS_HOUSE_KURT_1
+	clearflag FLAG_KURTS_HOUSE_KURT_2
+	setflag FLAG_KURTS_HOUSE_GRANDDAUGHTER_1
+	clearflag FLAG_KURTS_HOUSE_GRANDDAUGHTER_2
+	goto KurtsHouseKurtCallback_Done_Callback
+
+KurtsHouse_Kurt1::
 	lock
 	faceplayer
-	goto_if_unset FLAG_TEMP_1, AzaleaTown_KurtsHouse_EventScript_Kurt_8
-AzaleaTown_KurtsHouse_EventScript_Kurt_7:
-	goto_if_set FLAG_KURT_GAVE_LURE_BALL, AzaleaTown_KurtsHouse_EventScript_Kurt_3
-	goto_if_set FLAG_CLEARED_SLOWPOKE_WELL, AzaleaTown_KurtsHouse_EventScript_Kurt_4
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_Text_3
+	goto_if_set FLAG_KURT_GAVE_YOU_LURE_BALL, KurtsHouse_Kurt1_GotLureBall
+	goto_if_set FLAG_CLEARED_SLOWPOKE_WELL, KurtsHouse_Kurt1_ClearedSlowpokeWell
+	message KurtsHouseKurtMakingBallsMustWaitText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	setflag FLAG_HIDE_AZALEA_TOWN_SLOWPOKE_WELL_GUARD
-	playse SE_FLEE
-	compare VAR_FACING, DIR_NORTH
-	goto_if_eq AzaleaTown_KurtsHouse_EventScript_Kurt_19
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestDown
-	applymovement 1, AzaleaTown_KurtsHouse_Movement_KurtStraightOut
+	fadeoutbgm 0
+	setflag FLAG_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 1
+	goto_if_eq KurtsHouse_Kurt1_RunAround
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	playse SE_M_FLY
+	applymovement 1, KurtsHouseKurtExitHouseMovement
 	waitmovement 0
-AzaleaTown_KurtsHouse_EventScript_Kurt_18:
 	playse SE_EXIT
 	removeobject 1
 	waitse
-AzaleaTown_KurtsHouse_EventScript_Kurt_1:
-	release
-	return
+	fadedefaultbgm
+	releaseall
+	end
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_2:
-	goto_if_set FLAG_BUGGING_KURT_TOO_MUCH, AzaleaTown_KurtsHouse_EventScript_Kurt_12
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_Text_1
-	setflag FLAG_BUGGING_KURT_TOO_MUCH
-AzaleaTown_KurtsHouse_EventScript_Kurt_11:
-	turnobject 1, DIR_NORTH
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_1
+KurtsHouse_Kurt1_GotLureBall::
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, KurtsHouse_Kurt1_WaitForApricorns
+	goto_if_set FLAG_GAVE_KURT_RED_APRICORN, KurtsHouse_Kurt1_GiveLevelBall
+	goto_if_set FLAG_GAVE_KURT_BLU_APRICORN, KurtsHouse_Kurt1_GiveLureBall
+	goto_if_set FLAG_GAVE_KURT_YLW_APRICORN, KurtsHouse_Kurt1_GiveMoonBall
+	goto_if_set FLAG_GAVE_KURT_GRN_APRICORN, KurtsHouse_Kurt1_GiveFriendBall
+	goto_if_set FLAG_GAVE_KURT_WHT_APRICORN, KurtsHouse_Kurt1_GiveFastBall
+	goto_if_set FLAG_GAVE_KURT_BLK_APRICORN, KurtsHouse_Kurt1_GiveHeavyBall
+	goto_if_set FLAG_GAVE_KURT_PNK_APRICORN, KurtsHouse_Kurt1_GiveLoveBall
+	goto_if_set FLAG_CAN_GIVE_GS_BALL_TO_KURT, KurtsHouse_Kurt1_CanGiveGSBallToKurt
+	goto KurtsHouse_Kurt1_NoGSBall
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_3:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_1
+KurtsHouse_Kurt1_ClearedSlowpokeWell::
+	message KurtsHouseKurtHonoredToMakeBallsText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_LURE_BALL, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
+	setflag FLAG_KURT_GAVE_YOU_LURE_BALL
+	goto KurtsHouse_Kurt1_GotLureBall
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_4:
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_Text_2
-	giveitem ITEM_LURE_BALL
-	compare VAR_RESULT, 0
-	goto_if_eq AzaleaTown_KurtsHouse_EventScript_Kurt_15
-	setflag FLAG_KURT_GAVE_LURE_BALL
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_1
+KurtsHouseKurtMakingBallsMustWaitText:
+	.string "Hm? Who are you?\p"
+	.string "{PLAYER}, eh? You\n"
+	.string "want me to make\l"
+	.string "some BALLS?\p"
+	.string "Sorry, but that'll\n"
+	.string "have to wait.\p"
+	.string "Do you know TEAM\n"
+	.string "ROCKET? Ah, don't\p"
+	.string "worry. I'll tell\n"
+	.string "you anyhow.\p"
+	.string "TEAM ROCKET's an\n"
+	.string "evil gang that\p"
+	.string "uses POKéMON for\n"
+	.string "their dirty work.\p"
+	.string "They're supposed\n"
+	.string "to have disbanded\l"
+	.string "three years ago.\p"
+	.string "Anyway, they're at\n"
+	.string "the WELL, cutting\p"
+	.string "off SLOWPOKETAILS\n"
+	.string "for sale!\p"
+	.string "So I'm going to\n"
+	.string "go give them a\l"
+	.string "lesson in pain!\p"
+	.string "Hang on, SLOWPOKE!\n"
+	.string "Old KURT is on his\l"
+	.string "way!$"
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_8:
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, AzaleaTown_KurtsHouse_EventScript_Kurt_2
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_7
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_12:
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_Text_0
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_11
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_15:
-	goto Common_EventScript_ShowBagIsFull
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_1
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_19:
-	applymovement OBJ_EVENT_ID_PLAYER, AzaleaTown_KurtsHouse_Movement_PlayerWatchesKurt
-	applymovement 1, AzaleaTown_KurtsHouse_Movement_KurtAroundPlayer
+KurtsHouse_Kurt1_RunAround::
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	playse SE_M_FLY
+	applymovement 1, KurtsHouseKurtGoAroundPlayerThenExitHouseMovement
 	waitmovement 0
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_18
+	playse SE_EXIT
+	removeobject 1
+	waitse
+	fadedefaultbgm
+	releaseall
+	end
 
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks::
-	goto_if_set FLAG_TEMP_1, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_2
-	compare VAR_KURT_GIVEN_APRICORN, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_3
-	goto_if_unset FLAG_TEMP_2, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_11
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_9:
-	checkitem ITEM_RED_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_15
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_14:
-	checkitem ITEM_BLU_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_18
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_17:
-	checkitem ITEM_YLW_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_21
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_20:
-	checkitem ITEM_GRN_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_24
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_23:
-	checkitem ITEM_WHT_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_27
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_26:
-	checkitem ITEM_BLK_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_30
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_29:
-	checkitem ITEM_PNK_APRICORN, 1
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_33
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_32:
-	goto_if_set FLAG_TEMP_2, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_35
-	goto_if_set FLAG_TEMP_3, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_36
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_1:
-	release
-	return
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_2:
-	call AzaleaTown_KurtsHouse_EventScript_Kurt_ItllTakeADay
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_1
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_3:
-	copyvar VAR_RESULT, VAR_KURT_GIVEN_APRICORN
-	addvar VAR_RESULT, APRICORN_COUNT
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_Text_0
-	giveitem VAR_RESULT, VAR_KURT_GIVEN_APRICORN_QTY
-	compare VAR_RESULT, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_7
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_1
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_7:
-	msgbox AzaleaTown_KurtsHouse_Text_Kurt_TurnedOutGreat
-	setvar VAR_KURT_GIVEN_APRICORN, 0
-	setvar VAR_KURT_GIVEN_APRICORN_QTY, 0
-	setflag FLAG_TEMP_2
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_1
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_10:
-	msgbox AzaleaTown_KurtsHouse_Text_Kurt_ApricornMissionStatement
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_9
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_11:
-	goto_if_unset FLAG_TEMP_3, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_10
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_9
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_15:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_14
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_18:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_17
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_21:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_20
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_24:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_23
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_27:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_26
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_30:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_29
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_33:
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_32
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_35:
-	msgbox AzaleaTown_KurtsHouse_Text_Kurt_TurnedOutGreat
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_1
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_36:
-	msgbox AzaleaTown_KurtsHouse_Text_Kurt_ApricornMissionStatement
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_1
-
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu::
-	goto_if_unset FLAG_TEMP_2, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_4
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_3:
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_Text_1
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_1:
-	setflag FLAG_TEMP_3
-	special SelectApricornForKurt
-	waitstate
-	compare VAR_KURT_GIVEN_APRICORN, 0
-	goto_if_ne AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_8
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_Text_2
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_7:
-	release
-	return
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_2:
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_Text_0
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_1
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_4:
-	goto_if_unset FLAG_TEMP_3, AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_2
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_3
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_8:
-	setflag FLAG_TEMP_1
-	setflag FLAG_DAILY_KURT_MAKING_BALLS
-	call AzaleaTown_KurtsHouse_EventScript_Kurt_ItllTakeADay
-	goto AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_7
-
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_ItllTakeADay::
-	msgbox AzaleaTown_KurtsHouse_EventScript_Kurt_ItllTakeADay_Text_0
-	return
-
-
-AzaleaTown_KurtsHouse_Movement_PlayerWatchesKurt:
-	delay_8
-	walk_in_place_fastest_right
-	delay_8
-	walk_in_place_fastest_down
+KurtsHouseKurtExitHouseMovement:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
 	step_end
 
-AzaleaTown_KurtsHouse_Movement_KurtAroundPlayer:
+KurtsHouse_Kurt1_WaitForApricorns::
+	message KurtsHouseKurtItWillTakeADayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_Kurt1_GiveLevelBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar LEVEL_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_RED_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_GiveLureBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar LURE_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_BLU_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_GiveMoonBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar MOON_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_YLW_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_GiveFriendBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar FRIEND_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_GRN_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_GiveFastBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_WHT_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_GiveHeavyBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar HEAVY_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_BLK_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_GiveLoveBall::
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	message KurtsHouseKurtJustFinishedYourBallText
+	waitmessage
+	waitbuttonpress
+	@ TODO: verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	clearflag FLAG_GAVE_KURT_PNK_APRICORN
+	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
+
+KurtsHouse_Kurt1_CanGiveGSBallToKurt::
+	goto_if_set FLAG_GAVE_GS_BALL_TO_KURT, KurtsHouse_Kurt1_GaveGSBallToKurt
+	@ TODO: checkitem GS_BALL
+	setvar VAR_RESULT, FALSE
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoGSBall
+	message KurtsHouseKurtWhatIsThatText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_GAVE_GS_BALL_TO_KURT
+	@ TODO: takeitem GS_BALL
+	setvar VAR_RESULT, FALSE
+	setflag FLAG_ENGINE_KURT_MAKING_BALLS
+	releaseall
+	end
+
+KurtsHouse_Kurt1_NoGSBall::
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, KurtsHouse_Kurt1_CheckApricorns
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3, KurtsHouse_Kurt1_CheckApricorns
+	message KurtsHouseKurtBallsFromApricornsText
+	waitmessage
+	waitbuttonpress
+	goto KurtsHouse_Kurt1_CheckApricorns
+
+KurtsHouseKurtHonoredToMakeBallsText:
+	.string "KURT: Hi, {PLAYER}!\p"
+	.string "You handled your-\n"
+	.string "self like a real\l"
+	.string "hero at the WELL.\p"
+	.string "I like your style!\p"
+	.string "I would be honored\n"
+	.string "to make BALLS for\p"
+	.string "a trainer like\n"
+	.string "you.\p"
+	.string "This is all I have\n"
+	.string "now, but take it.$"
+
+KurtsHouse_Kurt1_NoRoomForBall::
+	closemessage
+	releaseall
+	end
+
+KurtsHouseKurtGoAroundPlayerThenExitHouseMovement:
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	step_end
 
-AzaleaTown_KurtsHouse_Movement_KurtStraightOut:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
+KurtsHouseKurtItWillTakeADayText:
+	.string "KURT: It'll take a\n"
+	.string "day to make you a\p"
+	.string "BALL. Come back\n"
+	.string "for it later.$"
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter::
-	lock
-	faceplayer
-	goto_if_set FLAG_TEMP_1, AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_2
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_2
-	goto_if_set FLAG_TEMP_2, AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_3
-	goto_if_set FLAG_CLEARED_SLOWPOKE_WELL, AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_4
-	goto_if_set FLAG_HIDE_AZALEA_TOWN_SLOWPOKE_WELL_GUARD, AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_5
-	msgbox AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_4
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_1:
-	release
-	return
+KurtsHouse_KurtMakingBallsScript::
+	goto_if_unset FLAG_BUGGING_KURT_TOO_MUCH, KurtsHouse_Script_FirstTimeBuggingKurt
+	message KurtsHouseKurtDontBotherMeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 4, DIR_NORTH
+	releaseall
+	end
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_2:
-	msgbox AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_0
-	goto_if_unset FLAG_TEMP_1, AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_13
-	goto AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_1
+KurtsHouseKurtJustFinishedYourBallText:
+	.string "KURT: Ah, {PLAYER}!\n"
+	.string "I just finished\l"
+	.string "your BALL. Here!$"
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_3:
-	msgbox AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_1
-	goto AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_1
+KurtsHouse_Kurt1__ThatTurnedOutGreat::
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	goto KurtsHouse_Kurt1_ThatTurnedOutGreat
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_4:
-	msgbox AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_2
-	goto AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_1
+KurtsHouse_Kurt1_GaveGSBallToKurt::
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NotMakingBalls
+	message KurtsHouseKurtImCheckingItNowText
+	waitmessage
+	waitbuttonpress
+	message KurtsHouseKurtAhHaISeeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_5:
-	msgbox AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_3
-	goto AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_1
+KurtsHouseKurtWhatIsThatText:
+	.string "Wh-what is that?\p"
+	.string "I've never seen\n"
+	.string "one before.\p"
+	.string "It looks a lot\n"
+	.string "like a POKé BALL,\p"
+	.string "but it appears to\n"
+	.string "be something else.\p"
+	.string "Let me check it\n"
+	.string "for you.$"
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_13:
-	turnobject 2, DIR_EAST
-	goto AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_1
+KurtsHouse_Kurt1_CheckApricorns::
+	checkitem ITEM_RED_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	checkitem ITEM_BLU_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	checkitem ITEM_YLW_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	checkitem ITEM_GRN_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	checkitem ITEM_WHT_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	checkitem ITEM_BLK_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	checkitem ITEM_PNK_APRICORN, 1
+	compare VAR_RESULT, FALSE
+	goto_if_ne KurtsHouse_Kurt1_AskApricorn
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, KurtsHouse_Kurt1_ThatTurnedOutGreat
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3, KurtsHouse_Kurt1_IMakeBallsFromApricorns
+	closemessage
+	releaseall
+	end
 
+KurtsHouseKurtBallsFromApricornsText:
+	.string "KURT: I make BALLS\n"
+	.string "from APRICORNS.\p"
+	.string "Collect them from\n"
+	.string "trees and bring\l"
+	.string "'em to me.\p"
+	.string "I'll make BALLS\n"
+	.string "out of them.$"
 
-AzaleaTown_KurtsHouse_EventScript_OakPhoto::
-	msgbox AzaleaTown_KurtsHouse_EventScript_OakPhoto_Text_0, MSGBOX_SIGN
-	return
+KurtsHouse_Script_FirstTimeBuggingKurt::
+	message KurtsHouseKurtGranddaughterHelpingWorkFasterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 4, DIR_NORTH
+	setflag FLAG_BUGGING_KURT_TOO_MUCH
+	releaseall
+	end
 
-
-AzaleaTown_KurtsHouse_EventScript_CelebiStatue::
-	msgbox AzaleaTown_KurtsHouse_EventScript_CelebiStatue_Text_0, MSGBOX_SIGN
-	return
-
-
-AzaleaTown_KurtsHouse_EventScript_Slowpoke::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_SLOWPOKE, 0
-	msgbox AzaleaTown_KurtsHouse_EventScript_Slowpoke_Text_0
-	waitmoncry
-	release
-	return
-
-
-AzaleaTown_KurtsHouse_EventScript_Kurt_Text_0:
+KurtsHouseKurtDontBotherMeText:
 	.string "KURT: I'm working!\n"
 	.string "Don't bother me!$"
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_Text_1:
-	.string "KURT: Now that my granddaughter is\n"
-	.string "helping me, I can work much faster.$"
+KurtsHouse_Kurt1_ThatTurnedOutGreat::
+	message KurtsHouseKurtTurnedOutGreatText
+	waitmessage
+	waitbuttonpress
+	goto KurtsHouse_Kurt1_NoRoomForBall
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_Text_2:
-	.string "KURT: Hi, {PLAYER}!\p"
-	.string "You handled yourself like a real\n"
-	.string "hero at the WELL.\p"
-	.string "I like your style!\p"
-	.string "I would be honored to make some\n"
-	.string "BALLS for a TRAINER like you.\p"
-	.string "This is all I have now, but please\n"
-	.string "take it.$"
+KurtsHouse_Kurt1_NotMakingBalls::
+	message KurtsHouseKurtThisBallStartedToShakeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_FOREST_IS_RESTLESS
+	clearflag FLAG_CAN_GIVE_GS_BALL_TO_KURT
+	clearflag FLAG_GAVE_GS_BALL_TO_KURT
+	fadeoutbgm 0
+	delay 40
+	applymovement 1, Crystal_Movement_EmoteShock
+	waitmovement 0
+	delay 60
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 1
+	goto_if_eq KurtsHouse_Kurt1_GSBallRunAround
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	playse SE_M_FLY
+	applymovement 1, KurtsHouseKurtExitHouseMovement
+	waitmovement 0
+	goto KurtsHouse_Kurt1_KurtHasLeftTheBuilding
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_Text_3:
-	.string "Hm?\n"
-	.string "Who are you?\p"
-	.string "{PLAYER}, eh?\p"
-	.string "You want me to make you some BALLS?\n"
-	.string "Sorry, but that'll have to wait.\p"
-	.string "Do you know who TEAM ROCKET is?\p"
-	.string "Ah, don't worry.\n"
-	.string "I'll tell you anyhow.\p"
-	.string "TEAM ROCKET's an evil gang that\n"
-	.string "uses POKéMON for their dirty work.\p"
-	.string "They're supposed to have disbanded\n"
-	.string "three years ago.\p"
-	.string "Anyway, they're at the WELL, cutting\n"
-	.string "off SLOWPOKETAILS for sale!\p"
-	.string "So I'm going to go give them a\n"
-	.string "lesson in pain!\p"
-	.string "Hang on, SLOWPOKE!\n"
-	.string "Old KURT is on his way!$"
+KurtsHouseKurtImCheckingItNowText:
+	.string "I'm checking it\n"
+	.string "now.$"
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornChecks_Text_0:
-	.string "KURT: Ah, {PLAYER}!\n"
-	.string "I just finished your BALL. Here!$"
+KurtsHouseKurtAhHaISeeText:
+	.string "Ah-ha! I see!\n"
+	.string "So…$"
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_Text_0:
-	.string "Oh, you have an APRICORN for me?\n"
-	.string "Fine! I'll turn it into a BALL.$"
+KurtsHouse_Kurt1_AskApricorn::
+	message KurtsHouseKurtAskYouHaveAnApricornText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	@ TODO: special SelectApricornForKurt
+	compare VAR_RESULT, 0
+	goto_if_eq KurtsHouse_Kurt1_Cancel
+	compare VAR_RESULT, 89
+	goto_if_eq KurtsHouse_Kurt1_Blu
+	compare VAR_RESULT, 92
+	goto_if_eq KurtsHouse_Kurt1_Ylw
+	compare VAR_RESULT, 93
+	goto_if_eq KurtsHouse_Kurt1_Grn
+	compare VAR_RESULT, 97
+	goto_if_eq KurtsHouse_Kurt1_Wht
+	compare VAR_RESULT, 99
+	goto_if_eq KurtsHouse_Kurt1_Blk
+	compare VAR_RESULT, 101
+	goto_if_eq KurtsHouse_Kurt1_Pnk
+	setflag FLAG_GAVE_KURT_RED_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_Text_1:
-	.string "KURT: You have an APRICORN for me?\n"
-	.string "Fine! I'll turn it into a BALL.$"
+KurtsHouse_Kurt1_IMakeBallsFromApricorns::
+	message KurtsHouseKurtBallsFromApricornsText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_ApricornMenu_Text_2:
+KurtsHouseKurtGranddaughterHelpingWorkFasterText:
+	.string "KURT: Now that my\n"
+	.string "granddaughter is\p"
+	.string "helping me, I can\n"
+	.string "work much faster.$"
+
+KurtsHouseKurtTurnedOutGreatText:
+	.string "KURT: That turned\n"
+	.string "out great.\p"
+	.string "Try catching\n"
+	.string "POKéMON with it.$"
+
+KurtsHouseKurtThisBallStartedToShakeText:
+	.string "{PLAYER}!\p"
+	.string "This BALL started\n"
+	.string "to shake while I\l"
+	.string "was checking it.\p"
+	.string "There must be\n"
+	.string "something to this!$"
+
+KurtsHouse_Kurt1_GSBallRunAround::
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	playse SE_M_FLY
+	applymovement 1, KurtsHouseKurtGoAroundPlayerThenExitHouseMovement
+	waitmovement 0
+	goto KurtsHouse_Kurt1_KurtHasLeftTheBuilding
+
+KurtsHouse_Kurt1_KurtHasLeftTheBuilding::
+	playse SE_EXIT
+	removeobject 1
+	clearflag FLAG_AZALEA_TOWN_KURT
+	waitse
+	fadedefaultbgm
+	setvar VAR_SCENE_AZALEA_TOWN, SCENE_AZALEATOWN_KURT_RETURNS_GS_BALL
+	releaseall
+	end
+
+KurtsHouseKurtAskYouHaveAnApricornText:
+	.string "KURT: You have an\n"
+	.string "APRICORN for me?\p"
+	.string "Fine! I'll turn it\n"
+	.string "into a BALL.$"
+
+KurtsHouse_Kurt1_Cancel::
+	message KurtsHouseKurtThatsALetdownText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_Kurt1_Blu::
+	setflag FLAG_GAVE_KURT_BLU_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
+
+KurtsHouse_Kurt1_Ylw::
+	setflag FLAG_GAVE_KURT_YLW_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
+
+KurtsHouse_Kurt1_Grn::
+	setflag FLAG_GAVE_KURT_GRN_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
+
+KurtsHouse_Kurt1_Wht::
+	setflag FLAG_GAVE_KURT_WHT_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
+
+KurtsHouse_Kurt1_Blk::
+	setflag FLAG_GAVE_KURT_BLK_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
+
+KurtsHouse_Kurt1_Pnk::
+	setflag FLAG_GAVE_KURT_PNK_APRICORN
+	goto KurtsHouse_Kurt1_GaveKurtApricorns
+
+KurtsHouse_Kurt1_GaveKurtApricorns::
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	setflag FLAG_ENGINE_KURT_MAKING_BALLS
+	goto KurtsHouse_Kurt1_WaitForApricorns
+
+KurtsHouseKurtThatsALetdownText:
 	.string "KURT: Oh…\n"
 	.string "That's a letdown.$"
 
-AzaleaTown_KurtsHouse_EventScript_Kurt_ItllTakeADay_Text_0:
-	.string "KURT: It'll take a day to make you\n"
-	.string "a BALL. Come back for it later.$"
+KurtsHouse_KurtsGranddaughter1::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, KurtsHouse_KurtsGranddaughter2Subscript
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, KurtsHouse_KurtsGranddaughterFunScript
+	goto_if_set FLAG_FOREST_IS_RESTLESS, KurtsHouse_KurtsGranddaughter1_Lonely
+	goto_if_set FLAG_FAST_SHIP_FIRST_TIME, KurtsHouse_KurtsGranddaughter1_Dad
+	goto_if_set FLAG_CLEARED_SLOWPOKE_WELL, KurtsHouse_KurtsGranddaughter1_SlowpokeBack
+	goto_if_set FLAG_AZALEA_TOWN_SLOWPOKETAIL_ROCKET, KurtsHouse_KurtsGranddaughter1_Lonely
+	message KurtsHouse_KurtsGranddaughterSlowpokeGoneText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_0:
-	.string "I get to help Grandpa with his\n"
-	.string "work now!\p"
-	.string "We'll make good BALLS for you, so\n"
+KurtsHouse_KurtsGranddaughter2Subscript::
+	goto_if_set FLAG_GAVE_GS_BALL_TO_KURT, KurtsHouse_KurtsGranddaughter2Subscript_GSBall
+	message KurtsHouse_KurtsGranddaughterHelpText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_EAST
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughterFunScript::
+	message KurtsHouse_KurtsGranddaughterFunText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughter1_Lonely::
+	message KurtsHouse_KurtsGranddaughterLonelyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughter1_Dad::
+	message KurtsHouse_KurtsGranddaughterDadText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughter1_SlowpokeBack::
+	message KurtsHouse_KurtsGranddaughterSlowpokeBackText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughterSlowpokeGoneText:
+	.string "The SLOWPOKE are\n"
+	.string "gone… Were they\p"
+	.string "taken away by bad\n"
+	.string "people?$"
+
+KurtsHouse_KurtsGranddaughter2Subscript_GSBall::
+	message KurtsHouse_KurtsGranddaughterGSBallText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_EAST
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughterHelpText:
+	.string "I get to help\n"
+	.string "Grandpa now!\p"
+	.string "We'll make good\n"
+	.string "BALLS for you, so\l"
 	.string "please wait!$"
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_1:
-	.string "It's fun to make BALLS!$"
+KurtsHouse_KurtsGranddaughterFunText:
+	.string "It's fun to make\n"
+	.string "BALLS!$"
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_2:
-	.string "The SLOWPOKE my dad gave me came\n"
-	.string "back! Its TAIL is growing back too!$"
-
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_3:
+KurtsHouse_KurtsGranddaughterLonelyText:
 	.string "Grandpa's gone…\n"
 	.string "I'm so lonely…$"
 
-AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter_Text_4:
-	.string "The SLOWPOKE are gone…\n"
-	.string "Were they taken away by bad people?$"
+KurtsHouse_KurtsGranddaughterDadText:
+	.string "Dad works at SILPH\n"
+	.string "where he studies\l"
+	.string "POKé BALLS.\p"
+	.string "I have to stay\n"
+	.string "home with Grandpa\l"
+	.string "and SLOWPOKE.$"
 
-AzaleaTown_KurtsHouse_EventScript_OakPhoto_Text_0:
-	.string "…A young PROF. OAK?$"
+KurtsHouse_KurtsGranddaughterSlowpokeBackText:
+	.string "The SLOWPOKE my\n"
+	.string "dad gave me came\p"
+	.string "back! Its TAIL is\n"
+	.string "growing back too!$"
 
-AzaleaTown_KurtsHouse_EventScript_CelebiStatue_Text_0:
-	.string "It's a statue of the forest's\n"
-	.string "protector.$"
+KurtsHouse_KurtsGranddaughterGSBallText:
+	.string "Grandpa's checking\n"
+	.string "a BALL right now.\p"
+	.string "So I'm waiting\n"
+	.string "till he's done.$"
 
-AzaleaTown_KurtsHouse_EventScript_Slowpoke_Text_0:
+KurtsHouseSlowpoke::
+	lock
+	faceplayer
+	message KurtsHouseSlowpokeText
+	waitmessage
+	playmoncry SPECIES_SLOWPOKE, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouseSlowpokeText:
 	.string "SLOWPOKE: …\n"
 	.string "Yawn?$"
 
-AzaleaTown_KurtsHouse_Text_Kurt_TurnedOutGreat::
-	.string "KURT: That turned out great.\n"
-	.string "Try catching POKéMON with it.$"
+KurtsHouse_Kurt2::
+	lock
+	faceplayer
+	goto_if_set FLAG_GAVE_GS_BALL_TO_KURT, KurtsHouse_KurtScript_ImCheckingItNow
+	goto KurtsHouse_KurtMakingBallsScript
 
-AzaleaTown_KurtsHouse_Text_Kurt_ApricornMissionStatement::
-	.string "KURT: I make BALLS from the shells\n"
-	.string "of APRICORNS.\p"
-	.string "Collect them from trees and bring\n"
-	.string "'em to me.\p"
-	.string "I'll make BALLS out of them.$"
+KurtsHouse_KurtScript_ImCheckingItNow::
+	message KurtsHouseKurtImCheckingItNowText
+	waitmessage
+	waitbuttonpress
+	turnobject 4, DIR_NORTH
+	message KurtsHouseKurtAhHaISeeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+KurtsHouse_KurtsGranddaughter2::
+	lock
+	faceplayer
+	goto KurtsHouse_KurtsGranddaughter2Subscript
+
+KurtsHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+KurtsHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+KurtsHouseOakPhoto_Text_0:
+	.string "…A young PROF.\n"
+	.string "OAK?$"
+
+KurtsHouseCelebiStatue_Text_0:
+	.string "It's a statue of\n"
+	.string "the forest's pro-\l"
+	.string "tector.$"

@@ -131,6 +131,11 @@ def scene_constants(crystal):
             line = line.split(';')[0]
             if re.match(r'\s*def_scene_scripts', line):
                 n = 0
+            m = re.match(r'\s*scene_const\s+(\w+)', line)
+            if m:
+                out[m.group(1)] = n
+                n += 1
+                continue
             m = re.match(r'\s*scene_script\s+\w+\s*(?:,\s*(\w+))?', line)
             if m:
                 if m.group(1):

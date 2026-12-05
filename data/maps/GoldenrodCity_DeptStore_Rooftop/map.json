@@ -6,59 +6,59 @@
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_CITY",
+  "map_type": "MAP_TYPE_INDOOR",
   "allow_cycling": false,
   "allow_escaping": false,
   "allow_running": false,
-  "show_map_name": true,
-  "floor_number": 127,
+  "show_map_name": false,
+  "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
       "in_connection": false,
       "x": 1,
-      "y": 6,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk",
-      "flag": "FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF"
+      "script": "GoldenrodDeptStoreRoofClerkScript",
+      "flag": "FLAG_GOLDENROD_SALE_OFF"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
       "in_connection": false,
-      "x": 12,
-      "y": 6,
+      "x": 10,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman",
+      "script": "GoldenrodDeptStoreRoofPokefanFScript",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "in_connection": false,
       "x": 2,
-      "y": 4,
+      "y": 1,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_GatchaGuy",
+      "script": "GoldenrodDeptStoreRoofFisherScript",
       "flag": "0"
     },
     {
@@ -66,129 +66,119 @@
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
       "in_connection": false,
       "x": 3,
-      "y": 6,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_LittleGirl",
-      "flag": "FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON"
+      "script": "GoldenrodDeptStoreRoofTwinScript",
+      "flag": "FLAG_GOLDENROD_SALE_ON"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
-      "x": 16,
-      "y": 8,
+      "x": 14,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk",
-      "flag": "FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON"
+      "script": "GoldenrodDeptStoreRoofSuperNerdScript",
+      "flag": "FLAG_GOLDENROD_SALE_ON"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
-      "x": 9,
-      "y": 3,
+      "x": 7,
+      "y": 0,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_BerryCollector",
-      "flag": "FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF"
+      "script": "GoldenrodDeptStoreRoofPokefanMScript",
+      "flag": "FLAG_GOLDENROD_SALE_OFF"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "in_connection": false,
-      "x": 6,
-      "y": 6,
+      "x": 5,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_CheapTeacher",
-      "flag": "FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF"
+      "script": "GoldenrodDeptStoreRoofTeacherScript",
+      "flag": "FLAG_GOLDENROD_SALE_OFF"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
       "in_connection": false,
       "x": 1,
-      "y": 8,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_ParalyzedBugCatcher",
-      "flag": "FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF"
+      "script": "GoldenrodDeptStoreRoofBugCatcherScript",
+      "flag": "FLAG_GOLDENROD_SALE_OFF"
     }
   ],
   "warp_events": [
     {
-      "x": 15,
-      "y": 3,
+      "x": 13,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_6F",
-      "dest_warp_id": 1
+      "dest_warp_id": 2
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
+      "x": 15,
       "y": 3,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_PokeDollGachaMachine"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "Binoculars1"
     },
     {
       "type": "sign",
-      "x": 17,
+      "x": 15,
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars1"
+      "script": "Binoculars2"
     },
     {
       "type": "sign",
-      "x": 17,
-      "y": 7,
+      "x": 15,
+      "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars2"
+      "script": "Binoculars3"
     },
     {
       "type": "sign",
-      "x": 17,
-      "y": 8,
+      "x": 3,
+      "y": 0,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars3"
-    },
-    {
-      "type": "sign",
-      "x": 1,
-      "y": 3,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "GoldenrodCity_DeptStore_Rooftop_EventScript_PokeDollGachaMachine"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PokeDollVendingMachine"
     }
   ]
 }

@@ -1192,3 +1192,291 @@ gTileset_CrystalBattleTowerOutsideOutG22::
 	.4byte gMetatileAttributes_CrystalBattleTowerOutsideOutG22
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoNewBarkOutG24::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoNewBarkOutG24
+	.4byte gTilesetPalettes_CrystalJohtoNewBarkOutG24
+	.4byte gMetatiles_CrystalJohtoNewBarkOutG24
+	.4byte gMetatileAttributes_CrystalJohtoNewBarkOutG24
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoNewBarkOutG26::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoNewBarkOutG26
+	.4byte gTilesetPalettes_CrystalJohtoNewBarkOutG26
+	.4byte gMetatiles_CrystalJohtoNewBarkOutG26
+	.4byte gMetatileAttributes_CrystalJohtoNewBarkOutG26
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoModernAzaleaOutG8::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoModernAzaleaOutG8
+	.4byte gTilesetPalettes_CrystalJohtoModernAzaleaOutG8
+	.4byte gMetatiles_CrystalJohtoModernAzaleaOutG8
+	.4byte gMetatileAttributes_CrystalJohtoModernAzaleaOutG8
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoModernGoldenrodOutG11::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoModernGoldenrodOutG11
+	.4byte gTilesetPalettes_CrystalJohtoModernGoldenrodOutG11
+	.4byte gMetatiles_CrystalJohtoModernGoldenrodOutG11
+	.4byte gMetatileAttributes_CrystalJohtoModernGoldenrodOutG11
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoAzaleaOutG5::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoAzaleaOutG5
+	.4byte gTilesetPalettes_CrystalJohtoAzaleaOutG5
+	.4byte gMetatiles_CrystalJohtoAzaleaOutG5
+	.4byte gMetatileAttributes_CrystalJohtoAzaleaOutG5
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalParkOutG3::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalParkOutG3
+	.4byte gTilesetPalettes_CrystalParkOutG3
+	.4byte gMetatiles_CrystalParkOutG3
+	.4byte gMetatileAttributes_CrystalParkOutG3
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalRadioTowerIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalRadioTowerIn
+	.4byte gTilesetPalettes_CrystalRadioTowerIn
+	.4byte gMetatiles_CrystalRadioTowerIn
+	.4byte gMetatileAttributes_CrystalRadioTowerIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoOutG3::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoOutG3
+	.4byte gTilesetPalettes_CrystalJohtoOutG3
+	.4byte gMetatiles_CrystalJohtoOutG3
+	.4byte gMetatileAttributes_CrystalJohtoOutG3
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalRuinsOfAlphCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalRuinsOfAlphCave
+	.4byte gTilesetPalettes_CrystalRuinsOfAlphCave
+	.4byte gMetatiles_CrystalRuinsOfAlphCave
+	.4byte gMetatileAttributes_CrystalRuinsOfAlphCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalFacilityIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalFacilityIn
+	.4byte gTilesetPalettes_CrystalFacilityIn
+	.4byte gMetatiles_CrystalFacilityIn
+	.4byte gMetatileAttributes_CrystalFacilityIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKabutoWordRoomCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKabutoWordRoomCave
+	.4byte gTilesetPalettes_CrystalKabutoWordRoomCave
+	.4byte gMetatiles_CrystalKabutoWordRoomCave
+	.4byte gMetatileAttributes_CrystalKabutoWordRoomCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalForestCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalForestCave
+	.4byte gTilesetPalettes_CrystalForestCave
+	.4byte gMetatiles_CrystalForestCave
+	.4byte gMetatileAttributes_CrystalForestCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalGateCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalGateCave
+	.4byte gTilesetPalettes_CrystalGateCave
+	.4byte gMetatiles_CrystalGateCave
+	.4byte gMetatileAttributes_CrystalGateCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalUndergroundCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalUndergroundCave
+	.4byte gTilesetPalettes_CrystalUndergroundCave
+	.4byte gMetatiles_CrystalUndergroundCave
+	.4byte gMetatileAttributes_CrystalUndergroundCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalEliteFourRoomIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalEliteFourRoomIn
+	.4byte gTilesetPalettes_CrystalEliteFourRoomIn
+	.4byte gMetatiles_CrystalEliteFourRoomIn
+	.4byte gMetatileAttributes_CrystalEliteFourRoomIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalLabIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalLabIn
+	.4byte gTilesetPalettes_CrystalLabIn
+	.4byte gMetatiles_CrystalLabIn
+	.4byte gMetatileAttributes_CrystalLabIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalTrainStationIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalTrainStationIn
+	.4byte gTilesetPalettes_CrystalTrainStationIn
+	.4byte gMetatiles_CrystalTrainStationIn
+	.4byte gMetatileAttributes_CrystalTrainStationIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalPokecomCenterIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalPokecomCenterIn
+	.4byte gTilesetPalettes_CrystalPokecomCenterIn
+	.4byte gMetatiles_CrystalPokecomCenterIn
+	.4byte gMetatileAttributes_CrystalPokecomCenterIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalPlayersHouseIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalPlayersHouseIn
+	.4byte gTilesetPalettes_CrystalPlayersHouseIn
+	.4byte gMetatiles_CrystalPlayersHouseIn
+	.4byte gMetatileAttributes_CrystalPlayersHouseIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalPlayersRoomIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalPlayersRoomIn
+	.4byte gTilesetPalettes_CrystalPlayersRoomIn
+	.4byte gMetatiles_CrystalPlayersRoomIn
+	.4byte gMetatileAttributes_CrystalPlayersRoomIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalHoOhWordRoomCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalHoOhWordRoomCave
+	.4byte gTilesetPalettes_CrystalHoOhWordRoomCave
+	.4byte gMetatiles_CrystalHoOhWordRoomCave
+	.4byte gMetatileAttributes_CrystalHoOhWordRoomCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalOmanyteWordRoomCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalOmanyteWordRoomCave
+	.4byte gTilesetPalettes_CrystalOmanyteWordRoomCave
+	.4byte gMetatiles_CrystalOmanyteWordRoomCave
+	.4byte gMetatileAttributes_CrystalOmanyteWordRoomCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalAerodactylWordRoomCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalAerodactylWordRoomCave
+	.4byte gTilesetPalettes_CrystalAerodactylWordRoomCave
+	.4byte gMetatiles_CrystalAerodactylWordRoomCave
+	.4byte gMetatileAttributes_CrystalAerodactylWordRoomCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalEliteFourRoomCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalEliteFourRoomCave
+	.4byte gTilesetPalettes_CrystalEliteFourRoomCave
+	.4byte gMetatiles_CrystalEliteFourRoomCave
+	.4byte gMetatileAttributes_CrystalEliteFourRoomCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

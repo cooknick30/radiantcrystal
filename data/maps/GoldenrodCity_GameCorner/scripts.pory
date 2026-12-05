@@ -1,640 +1,420 @@
-const COINS_PRICE_50  = 1000
-const COINS_PRICE_500 = 10000
-const TM_PRIZE_COINS  = 5500
+// Converted from pret/pokecrystal maps/GoldenrodGameCorner.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
 mapscripts GoldenrodCity_GameCorner_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        gettime
-        if (var(VAR_0x8002) == TIME_MORNING)
-        {
-            setflag(FLAG_HIDE_GOLDENROD_CITY_GAME_CORNER_NERD)
-        }
-        else
-        {
-            clearflag(FLAG_HIDE_GOLDENROD_CITY_GAME_CORNER_NERD)
-        }
-        // Original tutor is post-Elite Four. Keep the original daily .finish
-        // behavior on Wed/Sat; the future outside tutor owns successful use.
-        if (!flag(FLAG_SYS_GAME_CLEAR))
-        {
-            setflag(FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR)
-        }
-        else
-        {
-            checkitem(ITEM_COIN_CASE, 1)
-            if (var(VAR_RESULT) &&
-                (var(VAR_0x8003) == DAY_WEDNESDAY || var(VAR_0x8003) == DAY_SATURDAY))
-            {
-                if (!flag(FLAG_DAILY_GOLDENROD_MOVE_TUTOR))
-                {
-                    setflag(FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR)
-                }
-            }
-            else
-            {
-                clearflag(FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR)
-            }
-        }
-	}
+    MAP_SCRIPT_ON_TRANSITION: GoldenrodGameCornerMoveTutorCallback_Callback
 }
 
-script GoldenrodCity_GameCorner_EventScript_CoinClerk {
-    lock
-    faceplayer
-    showmoneybox(0, 0, FALSE)
-    showcoinsbox(0, 5)
-    msgbox("Welcome to the GOLDENROD CITY\n"
-           "GAME CORNER.")
-    checkitem(ITEM_COIN_CASE, 1)
-    if (!var(VAR_RESULT))
-    {
-        msgbox("Do you need game coins?\p"
-               "Oh, you don't have a COIN CASE\n"
-               "for your coins.")
-    }
-    else
-    {
-        message("Do you need some game coins?\p"
-                "It costs ¥1000 for 50 coins.\n"
-                "Do you want some?")
-        waitmessage
-        multichoicedefault(13, 0, MULTI_GAME_CORNER_COINS, 0, 0)
-        call(GoldenrodCity_GameCorner_EventScript_CoinClerk_ShowChoice)
-    }
-    hidemoneybox
-    hidecoinsbox(0, 5)
-    release
+script GoldenrodGameCornerCooltrainerFScript {
+    msgbox("I won't quit until\n"
+           "I win!", MSGBOX_NPC)
 }
 
-script GoldenrodCity_GameCorner_EventScript_CoinClerk_ShowChoice {
-    switch (var(VAR_RESULT))
-    {
-        case 0:
-            checkcoins(VAR_TEMP_1)
-            if (var(VAR_TEMP_1) >= MAX_COINS + 1 - 50)
-            {
-                call(GoldenrodCity_GameCorner_EventScript_CoinClerk_NoRoom)
-            }
-            else
-            {
-                checkmoney(COINS_PRICE_50, FALSE)
-                if (var(VAR_RESULT) == FALSE)
-                {
-                    call(GoldenrodCity_GameCorner_EventScript_CoinClerk_NotEnoughMoney)
-                }
-                else
-                {
-                    addcoins(50)
-                    removemoney(COINS_PRICE_50, FALSE)
-                    updatemoneybox(0, 0)
-                    updatecoinsbox(0, 5)
-                    playse(SE_RG_SHOP)
-                    message("Thank you!\n"
-                            "Here are 50 coins.")
-                    waitmessage
-                    multichoicedefault(13, 0, MULTI_GAME_CORNER_COINS, 0, 0)
-                    goto(GoldenrodCity_GameCorner_EventScript_CoinClerk_ShowChoice)
-                }
-            }
-        case 1:
-            checkcoins(VAR_TEMP_1)
-            if (var(VAR_TEMP_1) >= MAX_COINS + 1 - 500)
-            {
-                call(GoldenrodCity_GameCorner_EventScript_CoinClerk_NoRoom)
-            }
-            else
-            {
-                checkmoney(COINS_PRICE_500, FALSE)
-                if (var(VAR_RESULT) == FALSE)
-                {
-                    call(GoldenrodCity_GameCorner_EventScript_CoinClerk_NotEnoughMoney)
-                }
-                else
-                {
-                    addcoins(500)
-                    removemoney(COINS_PRICE_500, FALSE)
-                    updatemoneybox(0, 0)
-                    updatecoinsbox(0, 5)
-                    playse(SE_RG_SHOP)
-                    message("Thank you!\n"
-                            "Here are 500 coins.")
-                    waitmessage
-                    multichoicedefault(13, 0, MULTI_GAME_CORNER_COINS, 1, 0)
-                    goto(GoldenrodCity_GameCorner_EventScript_CoinClerk_ShowChoice)
-                }
-            }
-        default:
-            msgbox("No coins for you?\n"
-                   "Come again!")
-    }
-}
-
-script GoldenrodCity_GameCorner_EventScript_CoinClerk_NoRoom {
-    msgbox("Whoops!\n"
-           "Your COIN CASE is full.")
-}
-
-script GoldenrodCity_GameCorner_EventScript_CoinClerk_NotEnoughMoney {
-    msgbox("You don't have enough money.")
-}
-
-script GoldenrodCity_GameCorner_EventScript_TMClerk {
-    lock
-    faceplayer
-    msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorIntro)
-    checkitem(ITEM_COIN_CASE, 1)
-    if (!var(VAR_RESULT))
-    {
-        msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoCoinCase)
-    }
-    else
-    {
-        message(GoldenrodCity_GameCorner_Text_PrizeClerk_WhichPrize)
-        waitmessage
-        showcoinsbox(0, 0)
-        call(GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice)
-        hidecoinsbox(0, 0)
-    }
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice {
-    message(GoldenrodCity_GameCorner_Text_PrizeClerk_WhichPrize)
-    waitmessage
-    goto(GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice)
-}
-
-text GoldenrodCity_GameCorner_Text_PrizeClerk_WhichPrize {
-    "Which prize would you like?"
-}
-
-script GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice {
-    multichoice(11, 0, MULTI_GAME_CORNER_TMS, 0)
-    switch (var(VAR_RESULT))
-    {
-        case 0:
-            setvar(VAR_TEMP_1, ITEM_TM25_THUNDER)
-            call(GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize)
-        case 1:
-            setvar(VAR_TEMP_1, ITEM_TM14_BLIZZARD)
-            call(GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize)
-        case 2:
-            setvar(VAR_TEMP_1, ITEM_TM38_FIRE_BLAST)
-            call(GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize)
-        default:
-            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
-    }
-}
-
-script GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize {
-    checkcoins(VAR_RESULT)
-    if (var(VAR_RESULT) < TM_PRIZE_COINS)
-    {
-        msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins)
-    }
-    else
-    {
-        bufferitemname(0, VAR_TEMP_1)
-        msgbox("{STR_VAR_1}.\nIs that right?", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES)
-        {
-            // Original gives the prize first; charge only a successful grant.
-            additem(VAR_TEMP_1)
-            if (!var(VAR_RESULT))
-            {
-                msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom)
-            }
-            else
-            {
-                removecoins(TM_PRIZE_COINS)
-                updatecoinsbox(0, 0)
-                playse(SE_SHOP)
-                msgbox(GoldenrodCity_GameCorner_EventScript_PrizeVendorHereYouGo)
-                goto(GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice)
-            }
-        }
-        else
-        {
-            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
-        }
-    }
-}
-
-text GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom {
-    "Sorry. You can't carry any more."
-}
-
-text GoldenrodCity_GameCorner_Text_PrizeVendorIntro {
-    "Welcome!\p"
-    "We exchange your game coins for\n"
-    "fabulous prizes!"
-}
-
-text GoldenrodCity_GameCorner_Text_PrizeVendorNoCoinCase {
-    "Oh?\n"
-    "You don't have a COIN CASE."
-}
-
-text GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins {
-    "Sorry!\n"
-    "You need more coins than that."
-}
-
-text GoldenrodCity_GameCorner_EventScript_PrizeVendorHereYouGo {
-    "Here you go!"
-}
-
-text GoldenrodCity_GameCorner_Text_PrizeVendorOutro {
-    "Okay. Please save your coins\n"
-    "and come again!"
-}
-
-script GoldenrodCity_GameCorner_EventScript_MonClerk {
-    lock
-    faceplayer
-    msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorIntro)
-    checkitem(ITEM_COIN_CASE, 1)
-    if (!var(VAR_RESULT))
-    {
-        msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoCoinCase)
-    }
-    else
-    {
-        message(GoldenrodCity_GameCorner_Text_PrizeClerk_WhichPrize)
-        waitmessage
-        showcoinsbox(0, 0)
-        call(GoldenrodCity_GameCorner_EventScript_MonClerk_ShowChoice)
-        hidecoinsbox(0, 0)
-    }
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice {
-    message(GoldenrodCity_GameCorner_Text_PrizeClerk_WhichPrize)
-    waitmessage
-    goto(GoldenrodCity_GameCorner_EventScript_MonClerk_ShowChoice)
-}
-
-script GoldenrodCity_GameCorner_EventScript_MonClerk_ShowChoice {
-    multichoice(11, 0, MULTI_GAME_CORNER_MONS, 0)
-    switch (var(VAR_RESULT))
-    {
-        case 0:
-            setvar(VAR_TEMP_1, SPECIES_ABRA)
-            setvar(VAR_TEMP_2, 100)
-            call(GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize)
-        case 1:
-            setvar(VAR_TEMP_1, SPECIES_CUBONE)
-            setvar(VAR_TEMP_2, 800)
-            call(GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize)
-        case 2:
-            setvar(VAR_TEMP_1, SPECIES_WOBBUFFET)
-            setvar(VAR_TEMP_2, 1500)
-            call(GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize)
-        default:
-            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
-    }
-}
-
-script GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize {
-    checkcoins(VAR_RESULT)
-    if (var(VAR_RESULT) < VAR_TEMP_2)
-    {
-        msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins)
-    }
-    else
-    {
-        // Crystal requires a free PARTY slot; it never sends prizes to a box.
-        getpartysize
-        if (var(VAR_RESULT) >= 6)
-        {
-            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom)
-        }
-        else
-        {
-            bufferspeciesname(0, VAR_TEMP_1)
-            msgbox("{STR_VAR_1}.\nIs that right?", MSGBOX_YESNO)
-            if (var(VAR_RESULT) == YES)
-            {
-                switch (var(VAR_TEMP_1))
-                {
-                    case SPECIES_ABRA:
-                        givemon(VAR_TEMP_1, 5, ITEM_NONE)
-                    default:
-                        givemon(VAR_TEMP_1, 15, ITEM_NONE)
-                }
-                if (var(VAR_RESULT) == 0)
-                {
-                    removecoins(VAR_TEMP_2)
-                    updatecoinsbox(0, 0)
-                    playse(SE_SHOP)
-                    msgbox(GoldenrodCity_GameCorner_EventScript_PrizeVendorHereYouGo)
-                    textcolor(MSG_COLOR_SYS)
-                    bufferspeciesname(0, VAR_TEMP_1)
-                    playfanfare(MUS_LEVEL_UP)
-                    message(gText_PlayerObtainedTheMon)
-                    waitmessage
-                    waitfanfare
-                    msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
-                    if (var(VAR_RESULT) == YES)
-                    {
-                        call(Common_EventScript_GetGiftMonPartySlot)
-                        call(Common_EventScript_NameReceivedPartyMon)
-                        showcoinsbox(0, 0)
-                    }
-                    textcolor(MSG_COLOR_PREV)
-                    goto(GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice)
-                }
-                else
-                {
-                    msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom)
-                }
-            }
-            else
-            {
-                msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
-            }
-        }
-    }
-}
-
-script GoldenrodCity_GameCorner_EventScript_Nerd {
-    lock
-    faceplayer
-    msgbox("I always play this slot machine. It\n"
-           "pays out more than others, I think.")
-    call(GoldenrodCity_GameCorner_EventScript_FaceSlotMachine)
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_PokefanM {
-    lock
-    faceplayer
-    msgbox("I just love this new slot machine.\p"
-           "It's more of a challenge than the\n"
-           "ones in CELADON.")
-    call(GoldenrodCity_GameCorner_EventScript_FaceSlotMachine)
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_GamblinMan {
-    lock
-    faceplayer
-    msgbox("Life is a gamble.\n"
-           "I'm going to flip cards till I drop!")
-    call(GoldenrodCity_GameCorner_EventScript_FaceSlotMachine)
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_CardFlipWoman {
-    lock
-    faceplayer
-    msgbox("CARD FLIP…\p"
-           "I prefer it over the slots because\n"
-           "it's easier to figure out the odds.\p"
-           "But the payout is much lower.")
-    call(GoldenrodCity_GameCorner_EventScript_FaceSlotMachine)
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_WontStopWoman {
-    msgbox("I won't quit until I win!", MSGBOX_NPC)
-}
-
-script GoldenrodCity_GameCorner_EventScript_Gentleman {
-    lock
-    faceplayer
-    msgbox("I taught BLIZZARD to my POKéMON.\p"
-           "It was hard to get enough coins for\n"
-           "it, but it was worth it.")
-    call(GoldenrodCity_GameCorner_EventScript_FaceSlotMachine)
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_CoinCaseMan {
-    msgbox("I couldn't win at the slots, and I\n"
-           "blew it on card flipping…\p"
-           "I got so furious, I tossed out my\n"
-           "COIN CASE in the UNDERGROUND.", MSGBOX_NPC)
-}
-
-script GoldenrodCity_GameCorner_EventScript_MoveTutorInside {
-    lock
-    faceplayer
-    msgbox("Wahahah!\n"
-           "The coins keep rolling in!")
-    call(GoldenrodCity_GameCorner_EventScript_FaceSlotMachine)
-    release
-}
-
-script GoldenrodCity_GameCorner_EventScript_Drink {
-    msgbox("Someone left their drink.\n"
+script GoldenrodGameCornerLeftTheirDrinkScript {
+    msgbox("Someone left their\n"
+           "drink.\p"
            "It smells sweet.", MSGBOX_SIGN)
 }
 
-script GoldenrodCity_GameCorner_EventScript_FaceSlotMachine {
-    closemessage
-    applymovement(VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection)
-    waitmovement(0)
-}
+raw `
+GoldenrodGameCornerMoveTutorCallback_Callback::
+	goto_if_unset FLAG_BEAT_ELITE_FOUR, GoldenrodGameCornerMoveTutorCallback_finish_Callback
+	checkitem ITEM_COIN_CASE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerMoveTutorCallback_move_tutor_inside_Callback
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodGameCornerMoveTutorCallback_move_tutor_outside_Callback
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodGameCornerMoveTutorCallback_move_tutor_outside_Callback
+	goto GoldenrodGameCornerMoveTutorCallback_move_tutor_inside_Callback
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine0 {
-    lockall
-	setvar(VAR_0x8004, 0)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerMoveTutorCallback_finish_Callback::
+	end
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine1 {
-    lockall
-	setvar(VAR_0x8004, 1)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerMoveTutorCallback_move_tutor_inside_Callback::
+	clearflag FLAG_GOLDENROD_GAME_CORNER_MOVE_TUTOR
+	end
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine2 {
-    lockall
-	setvar(VAR_0x8004, 2)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerMoveTutorCallback_move_tutor_outside_Callback::
+	goto_if_set FLAG_ENGINE_DAILY_MOVE_TUTOR, GoldenrodGameCornerMoveTutorCallback_finish_Callback
+	setflag FLAG_GOLDENROD_GAME_CORNER_MOVE_TUTOR
+	goto GoldenrodGameCornerMoveTutorCallback_finish_Callback
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine3 {
-    lockall
-	setvar(VAR_0x8004, 3)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerCoinVendorScript::
+	lock
+	goto Crystal_Std_GameCornerCoinVendorScript
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine4 {
-    lockall
-	setvar(VAR_0x8004, 4)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerTMVendorScript::
+	lock
+	faceplayer
+	message GoldenrodGameCornerPrizeVendorIntroText
+	waitmessage
+	waitbuttonpress
+	checkitem ITEM_COIN_CASE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NoCoinCaseScript
+	message GoldenrodGameCornerPrizeVendorWhichPrizeText
+	waitmessage
+	goto GoldenrodGameCornerTMVendor_LoopScript
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine5 {
-    lockall
-	setvar(VAR_0x8004, 5)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendorIntroText:
+	.string "Welcome!\p"
+	.string "We exchange your\n"
+	.string "game coins for\l"
+	.string "fabulous prizes!$"
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine6 {
-    lockall
-	setvar(VAR_0x8004, 6)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendor_NoCoinCaseScript::
+	message GoldenrodGameCornerPrizeVendorNoCoinCaseText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine7 {
-    lockall
-	setvar(VAR_0x8004, 7)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendorWhichPrizeText:
+	.string "Which prize would\n"
+	.string "you like?$"
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine8 {
-    lockall
-	setvar(VAR_0x8004, 8)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerTMVendor_LoopScript::
+	@ TODO: special DisplayCoinCaseBalance
+	@ TODO: loadmenu GoldenrodGameCornerTMVendorMenuHeader
+	@ TODO: verticalmenu
+	@ TODO: closewindow
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodGameCornerTMVendor_LoopScript_Thunder
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerTMVendor_LoopScript_Blizzard
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodGameCornerTMVendor_LoopScript_FireBlast
+	goto GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine9 {
-    lockall
-	setvar(VAR_0x8004, 9)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendorNoCoinCaseText:
+	.string "Oh? You don't have\n"
+	.string "a COIN CASE.$"
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine10 {
-    lockall
-	setvar(VAR_0x8004, 10)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerTMVendor_LoopScript_Thunder::
+	@ TODO: checkcoins GOLDENRODGAMECORNER_TM25_COINS
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	bufferitemname 0, ITEM_TM25_THUNDER
+	call GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	additem ITEM_TM25_THUNDER, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	@ TODO: takecoins GOLDENRODGAMECORNER_TM25_COINS
+	goto GoldenrodGameCornerTMVendor_FinishScript
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine11 {
-    lockall
-	setvar(VAR_0x8004, 11)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerTMVendor_LoopScript_Blizzard::
+	@ TODO: checkcoins GOLDENRODGAMECORNER_TM14_COINS
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	bufferitemname 0, ITEM_TM14_BLIZZARD
+	call GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	additem ITEM_TM14_BLIZZARD, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	@ TODO: takecoins GOLDENRODGAMECORNER_TM14_COINS
+	goto GoldenrodGameCornerTMVendor_FinishScript
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine12 {
-    lockall
-	setvar(VAR_0x8004, 12)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerTMVendor_LoopScript_FireBlast::
+	@ TODO: checkcoins GOLDENRODGAMECORNER_TM38_COINS
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	bufferitemname 0, ITEM_TM38_FIRE_BLAST
+	call GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	additem ITEM_TM38_FIRE_BLAST, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	@ TODO: takecoins GOLDENRODGAMECORNER_TM38_COINS
+	goto GoldenrodGameCornerTMVendor_FinishScript
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine13 {
-    lockall
-	setvar(VAR_0x8004, 13)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendor_CancelPurchaseScript::
+	message GoldenrodGameCornerPrizeVendorQuitText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine14 {
-    lockall
-	setvar(VAR_0x8004, 14)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript::
+	message GoldenrodGameCornerPrizeVendorNeedMoreCoinsText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine15 {
-    lockall
-	setvar(VAR_0x8004, 15)
-	goto(GoldenrodCity_GameCorner_EventScript_SlotMachine)
-}
+GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call::
+	message GoldenrodGameCornerPrizeVendorConfirmPrizeText
+	waitmessage
+	yesnobox 20, 8
+	return
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip0 {
-    lockall
-	setvar(VAR_0x8004, 0)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript::
+	message GoldenrodGameCornerPrizeVendorNoMoreRoomText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip1 {
-    lockall
-	setvar(VAR_0x8004, 1)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerTMVendor_FinishScript::
+	waitse
+	playse SE_SHOP
+	message GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitmessage
+	waitbuttonpress
+	goto GoldenrodGameCornerTMVendor_LoopScript
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip2 {
-    lockall
-	setvar(VAR_0x8004, 2)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeVendorQuitText:
+	.string "OK. Please save\n"
+	.string "your coins and\l"
+	.string "come again!$"
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip3 {
-    lockall
-	setvar(VAR_0x8004, 3)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeVendorNeedMoreCoinsText:
+	.string "Sorry! You need\n"
+	.string "more coins.$"
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip4 {
-    lockall
-	setvar(VAR_0x8004, 4)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeVendorConfirmPrizeText:
+	.string "{STR_VAR_1}.\n"
+	.string "Is that right?$"
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip5 {
-    lockall
-	setvar(VAR_0x8004, 5)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeVendorNoMoreRoomText:
+	.string "Sorry. You can't\n"
+	.string "carry any more.$"
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip6 {
-    lockall
-	setvar(VAR_0x8004, 6)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeVendorHereYouGoText:
+	.string "Here you go!$"
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip7 {
-    lockall
-	setvar(VAR_0x8004, 7)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeMonVendorScript::
+	lock
+	faceplayer
+	message GoldenrodGameCornerPrizeVendorIntroText
+	waitmessage
+	waitbuttonpress
+	checkitem ITEM_COIN_CASE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NoCoinCaseScript
+	goto GoldenrodGameCornerPrizeMonVendorScript_loop
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip8 {
-    lockall
-	setvar(VAR_0x8004, 8)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeMonVendorScript_loop::
+	message GoldenrodGameCornerPrizeVendorWhichPrizeText
+	waitmessage
+	@ TODO: special DisplayCoinCaseBalance
+	@ TODO: loadmenu .MenuHeader
+	@ TODO: verticalmenu
+	@ TODO: closewindow
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodGameCornerPrizeMonVendorScript_Abra
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeMonVendorScript_Cubone
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodGameCornerPrizeMonVendorScript_Wobbuffet
+	goto GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip9 {
-    lockall
-	setvar(VAR_0x8004, 9)
-	goto(GoldenrodCity_GameCorner_EventScript_CardFlip)
-}
+GoldenrodGameCornerPrizeMonVendorScript_Abra::
+	@ TODO: checkcoins GOLDENRODGAMECORNER_ABRA_COINS
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	bufferspeciesname 0, SPECIES_ABRA
+	call GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	waitse
+	playse SE_SHOP
+	message GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitmessage
+	waitbuttonpress
+	setvar VAR_RESULT, 63
+	@ TODO: special GameCornerPrizeMonCheckDex
+	givemon SPECIES_ABRA, 5, ITEM_NONE
+	call Crystal_EventScript_GivePokeResult
+	@ TODO: takecoins GOLDENRODGAMECORNER_ABRA_COINS
+	goto GoldenrodGameCornerPrizeMonVendorScript_loop
 
-script GoldenrodCity_GameCorner_EventScript_SlotMachine {
-    // Original script chooses normal/lucky before CheckCoinsAndCoinCase.
-    specialvar(VAR_TEMP_4, GetSlotMachineId)
-    checkcoins(VAR_RESULT)
-    if (!var(VAR_RESULT))
-    {
-        msgbox("You have no coins.")
-    }
-    else
-    {
-        checkitem(ITEM_COIN_CASE, 1)
-        if (!var(VAR_RESULT))
-        {
-            msgbox("You don't have a COIN CASE.")
-        }
-        else
-        {
-            playslotmachine(VAR_TEMP_4)
-        }
-    }
-    releaseall
-}
+GoldenrodGameCornerPrizeMonVendorScript_Cubone::
+	@ TODO: checkcoins GOLDENRODGAMECORNER_CUBONE_COINS
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	bufferspeciesname 0, SPECIES_CUBONE
+	call GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	waitse
+	playse SE_SHOP
+	message GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitmessage
+	waitbuttonpress
+	setvar VAR_RESULT, 104
+	@ TODO: special GameCornerPrizeMonCheckDex
+	givemon SPECIES_CUBONE, 15, ITEM_NONE
+	call Crystal_EventScript_GivePokeResult
+	@ TODO: takecoins GOLDENRODGAMECORNER_CUBONE_COINS
+	goto GoldenrodGameCornerPrizeMonVendorScript_loop
 
-script GoldenrodCity_GameCorner_EventScript_CardFlip {
-    checkcoins(VAR_RESULT)
-    if (!var(VAR_RESULT))
-    {
-        msgbox("You have no coins.")
-    }
-    else
-    {
-        checkitem(ITEM_COIN_CASE, 1)
-        if (!var(VAR_RESULT))
-        {
-            msgbox("You don't have a COIN CASE.")
-        }
-        else
-        {
-            special(PlayCardFlip)
-            waitstate
-        }
-    }
-    releaseall
-}
+GoldenrodGameCornerPrizeMonVendorScript_Wobbuffet::
+	@ TODO: checkcoins GOLDENRODGAMECORNER_WOBBUFFET_COINS
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
+	bufferspeciesname 0, SPECIES_WOBBUFFET
+	call GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript_Call
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
+	waitse
+	playse SE_SHOP
+	message GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitmessage
+	waitbuttonpress
+	setvar VAR_RESULT, 202
+	@ TODO: special GameCornerPrizeMonCheckDex
+	givemon SPECIES_WOBBUFFET, 15, ITEM_NONE
+	call Crystal_EventScript_GivePokeResult
+	@ TODO: takecoins GOLDENRODGAMECORNER_WOBBUFFET_COINS
+	goto GoldenrodGameCornerPrizeMonVendorScript_loop
+
+GoldenrodGameCornerPharmacistScript::
+	lock
+	faceplayer
+	message GoldenrodGameCornerPharmacistText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_WEST
+	releaseall
+	end
+
+GoldenrodGameCornerPharmacistText:
+	.string "(GoldenrodGameCornerPharmacistText: text not ported yet)$"
+
+GoldenrodGameCornerPokefanM1Script::
+	lock
+	faceplayer
+	message GoldenrodGameCornerPokefanM1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 6, DIR_EAST
+	releaseall
+	end
+
+GoldenrodGameCornerPokefanM1Text:
+	.string "(GoldenrodGameCornerPokefanM1Text: text not ported yet)$"
+
+GoldenrodGameCornerCooltrainerMScript::
+	lock
+	faceplayer
+	message GoldenrodGameCornerCooltrainerMText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 7, DIR_WEST
+	releaseall
+	end
+
+GoldenrodGameCornerCooltrainerMText:
+	.string "(GoldenrodGameCornerCooltrainerMText: text not ported yet)$"
+
+GoldenrodGameCornerPokefanFScript::
+	lock
+	faceplayer
+	message GoldenrodGameCornerPokefanFText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 8, DIR_EAST
+	releaseall
+	end
+
+GoldenrodGameCornerPokefanFText:
+	.string "(GoldenrodGameCornerPokefanFText: text not ported yet)$"
+
+GoldenrodGameCornerGentlemanScript::
+	lock
+	faceplayer
+	message GoldenrodGameCornerGentlemanText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 10, DIR_EAST
+	releaseall
+	end
+
+GoldenrodGameCornerGentlemanText:
+	.string "I taught BLIZZARD\n"
+	.string "to my POKéMON.\p"
+	.string "It was hard to get\n"
+	.string "enough coins for\p"
+	.string "it, but it was\n"
+	.string "worth it.$"
+
+GoldenrodGameCornerPokefanM2Script::
+	lock
+	faceplayer
+	message GoldenrodGameCornerPokefanM2Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodGameCornerPokefanM2Text:
+	.string "(GoldenrodGameCornerPokefanM2Text: text not ported yet)$"
+
+GoldenrodGameCorner_MoveTutorInsideScript::
+	lock
+	faceplayer
+	message GoldenrodGameCorner_MoveTutorInsideText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 12, DIR_EAST
+	releaseall
+	end
+
+GoldenrodGameCorner_MoveTutorInsideText:
+	.string "Wahahah! The coins\n"
+	.string "keep rolling in!$"
+
+GoldenrodGameCornerSlotsMachineScript::
+	lockall
+	random 6
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodGameCornerLuckySlotsMachineScript
+	setvar VAR_RESULT, 0
+	@ TODO: special SlotMachine
+	closemessage
+	releaseall
+	end
+
+GoldenrodGameCornerLuckySlotsMachineScript::
+	setvar VAR_RESULT, 1
+	@ TODO: special SlotMachine
+	closemessage
+	releaseall
+	end
+
+GoldenrodGameCornerCardFlipMachineScript::
+	lockall
+	@ TODO: special CardFlip
+	closemessage
+	releaseall
+	end
+
+`

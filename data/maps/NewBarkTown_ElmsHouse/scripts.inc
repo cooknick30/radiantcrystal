@@ -1,37 +1,57 @@
 NewBarkTown_ElmsHouse_MapScripts::
 	.byte 0
 
-NewBarkTown_ElmsHouse_EventScript_ElmsWife::
-	msgbox NewBarkTown_ElmsHouse_Text_ElmsWife, MSGBOX_NPC
-	end
 
-NewBarkTown_ElmsHouse_EventScript_ElmsSon::
-	msgbox NewBarkTown_ElmsHouse_Text_ElmsSon, MSGBOX_NPC
-	end
+ElmsWife::
+	msgbox ElmsWife_Text_0, MSGBOX_NPC
+	return
 
-NewBarkTown_ElmsHouse_EventScript_ResearchPaper::
-	msgbox NewBarkTown_ElmsHouse_Text_ResearchPaper, MSGBOX_SIGN
-	end
 
-NewBarkTown_ElmsHouse_Text_ElmsWife:
-	.string "Hi, {PLAYER}! My husband's always\n"
-	.string "so busy--I hope he's okay.\p"
-	.string "When he's caught up in his POKéMON\n"
-	.string "research, he even forgets to eat.$"
+ElmsSon::
+	msgbox ElmsSon_Text_0, MSGBOX_NPC
+	return
 
-NewBarkTown_ElmsHouse_Text_ElmsSon:
-	.string "When I grow up, I'm going to\n"
-	.string "help my dad!\p"
-	.string "I'm going to be a great POKéMON\n"
-	.string "PROFESSOR!$"
 
-NewBarkTown_ElmsHouse_Text_ResearchPaper:
-	.string "POKéMON. Where do they come from?\n"
-	.string "Where are they going?\p"
-	.string "Why has no one ever witnessed a\n"
+ElmsHousePC::
+	msgbox ElmsHousePC_Text_0, MSGBOX_SIGN
+	return
+
+
+ElmsHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+ElmsWife_Text_0:
+	.string "Hi, {PLAYER}! My\n"
+	.string "husband's always\p"
+	.string "so busy--I hope\n"
+	.string "he's OK.\p"
+	.string "When he's caught\n"
+	.string "up in his POKéMON\p"
+	.string "research, he even\n"
+	.string "forgets to eat.$"
+
+ElmsSon_Text_0:
+	.string "When I grow up,\n"
+	.string "I'm going to help\l"
+	.string "my dad!\p"
+	.string "I'm going to be a\n"
+	.string "great POKéMON\l"
+	.string "professor!$"
+
+ElmsHousePC_Text_0:
+	.string "POKéMON. Where do\n"
+	.string "they come from? \p"
+	.string "Where are they\n"
+	.string "going?\p"
+	.string "Why has no one\n"
+	.string "ever witnessed a\l"
 	.string "POKéMON's birth?\p"
-	.string "I want to know! I will dedicate my\n"
-	.string "life to the study of POKéMON!\p"
+	.string "I want to know! I\n"
+	.string "will dedicate my\p"
+	.string "life to the study\n"
+	.string "of POKéMON!\p"
 	.string "…\p"
-	.string "It's a part of PROF. ELM's research\n"
-	.string "papers.$"
+	.string "It's a part of\n"
+	.string "PROF.ELM's re-\l"
+	.string "search papers.$"

@@ -1,106 +1,166 @@
+// Converted from pret/pokecrystal maps/GoldenrodDeptStoreRoof.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts GoldenrodCity_DeptStore_Rooftop_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE))
-        {
-            setflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON)
-            clearflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF)
-        }
-        else
-        {
-            setflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF)
-            clearflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON)
-        }
-    }
+    MAP_SCRIPT_ON_LOAD: GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_Callback
+    MAP_SCRIPT_ON_TRANSITION: GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_Callback
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk {
-    lock
-    faceplayer
-    if (flag(FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE))
-    {
-        special(GoldenrodRooftopSale)
-        waitstate
-    }
-    release
-}
-
-script GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman {
+script GoldenrodDeptStoreRoofPokefanFScript {
     msgbox("Whew, I'm tired.\p"
-           "I sometimes come up to the rooftop\n"
-           "to take a break from shopping.", MSGBOX_NPC)
+           "I sometimes come\n"
+           "up to the rooftop\p"
+           "to take a break\n"
+           "from shopping.", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_GatchaGuy {
-    lock
-    faceplayer
-    msgbox("Pardon? Who says an adult can't get\n"
-           "into this?\p"
-           "I'm going to be back every day to\n"
-           "collect all the dolls!")
-    closemessage
-    applymovement(VAR_LAST_TALKED, Common_Movement_WalkInPlaceFastestUp)
-    waitmovement(0)
-    release
-}
-
-script GoldenrodCity_DeptStore_Rooftop_EventScript_LittleGirl {
-    msgbox("They have bargain sales here every\n"
+script GoldenrodDeptStoreRoofTwinScript {
+    msgbox("They have bargain\n"
+           "sales here every\l"
            "so often.", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_BinocularJerk {
-    lock
-    msgbox("Oh, wow!")
-    faceplayer
-    msgbox("Will you quit bothering me?")
-    closemessage
-    applymovement(VAR_LAST_TALKED, Common_Movement_WalkInPlaceFastestRight)
-    waitmovement(0)
-    release
-}
-
-script GoldenrodCity_DeptStore_Rooftop_EventScript_BerryCollector {
-    msgbox("There's something I really want, but\n"
-           "I don't have the necessary cash…\p"
-           "Maybe I'll sell off the BERRIES\n"
+script GoldenrodDeptStoreRoofPokefanMScript {
+    msgbox("There's something\n"
+           "I really want, but\p"
+           "I don't have the\n"
+           "necessary cash…\p"
+           "Maybe I'll sell\n"
+           "off the BERRIES\l"
            "I've collected…", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_CheapTeacher {
-    msgbox("Oh, everything is so cheap!\n"
-           "I bought so much, my BAG's crammed!", MSGBOX_NPC)
+script GoldenrodDeptStoreRoofTeacherScript {
+    msgbox("Oh, everything is\n"
+           "so cheap!\p"
+           "I bought so much,\n"
+           "my PACK's crammed!", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_ParalyzedBugCatcher {
-    msgbox("My POKéMON always get paralyzed or\n"
-           "poisoned when the chips are down…\l"
-           "So I came to buy some FULL HEAL.\p"
-           "I wonder if there's any left?", MSGBOX_NPC)
+script GoldenrodDeptStoreRoofBugCatcherScript {
+    msgbox("My POKéMON always\n"
+           "get paralyzed or\p"
+           "poisoned when the\n"
+           "chips are down…\p"
+           "So I came to buy\n"
+           "some FULL HEAL.\p"
+           "I wonder if\n"
+           "there's any left?", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars1 {
-    msgbox("These binoculars let me see far away.\n"
-           "Maybe I can see my own house.\p"
-           "Is it the one with the green roof?", MSGBOX_SIGN)
+script Binoculars1 {
+    msgbox("These binoculars\n"
+           "let me see far\p"
+           "away. Maybe I can\n"
+           "see my own house.\p"
+           "Is it the one with\n"
+           "the green roof?", MSGBOX_SIGN)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars2 {
-    msgbox("Hey! Some TRAINERS are battling on\n"
+script Binoculars2 {
+    msgbox("Hey! Some trainers\n"
+           "are battling on\l"
            "the road!\p"
-           "A POKéMON fired a flurry of\n"
-           "leaves!\p"
-           "That makes me feel like battling\n"
+           "A POKéMON fired a\n"
+           "flurry of leaves!\p"
+           "That makes me feel\n"
+           "like battling\l"
            "right now!", MSGBOX_SIGN)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_Binoculars3 {
-    msgbox("A FISHERMAN caught many MAGIKARP…\n"
-           "They're SPLASHing at the same time!\p"
-           "Look at the water going everywhere!", MSGBOX_SIGN)
+script Binoculars3 {
+    msgbox("A FISHER caught a\n"
+           "lot of MAGIKARP…\p"
+           "They're SPLASHing\n"
+           "at the same time!\p"
+           "Look at the water\n"
+           "going everywhere!", MSGBOX_SIGN)
 }
 
-script GoldenrodCity_DeptStore_Rooftop_EventScript_PokeDollGachaMachine {
-    msgbox("A vending machine for POKéMON dolls?\n"
-           "Insert money, then turn the crank…\p"
-           "But it's almost empty…", MSGBOX_SIGN)
+script PokeDollVendingMachine {
+    msgbox("A vending machine\n"
+           "for POKéMON dolls?\p"
+           "Insert money, then\n"
+           "turn the crank…\p"
+           "But it's almost\n"
+           "empty…", MSGBOX_SIGN)
 }
+
+raw `
+GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_Callback::
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON, GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_SaleIsOn_Callback
+	end
+
+GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_SaleIsOn_Callback::
+	setmetatile 0, 2, 720, TRUE
+	setmetatile 1, 2, 721, TRUE
+	setmetatile 0, 3, 722, TRUE
+	setmetatile 1, 3, 723, TRUE
+	setmetatile 0, 4, 660, FALSE
+	setmetatile 1, 4, 661, TRUE
+	setmetatile 0, 5, 662, TRUE
+	setmetatile 1, 5, 663, TRUE
+	end
+
+GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_Callback::
+	goto_if_set FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON, GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_ChangeClerk_Callback
+	setflag FLAG_GOLDENROD_SALE_OFF
+	clearflag FLAG_GOLDENROD_SALE_ON
+	end
+
+GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_ChangeClerk_Callback::
+	clearflag FLAG_GOLDENROD_SALE_OFF
+	setflag FLAG_GOLDENROD_SALE_ON
+	end
+
+GoldenrodDeptStoreRoofClerkScript::
+	lock
+	@ TODO: pokemart MARTTYPE_ROOFTOP, 0
+	closemessage
+	releaseall
+	end
+
+GoldenrodDeptStoreRoofFisherScript::
+	lock
+	faceplayer
+	message GoldenrodDeptStoreRoofFisherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 3, DIR_NORTH
+	releaseall
+	end
+
+GoldenrodDeptStoreRoofFisherText:
+	.string "Pardon? Who says\n"
+	.string "an adult can't get\l"
+	.string "into this?\p"
+	.string "I'm going to be\n"
+	.string "back every day to\p"
+	.string "collect all the\n"
+	.string "dolls!$"
+
+GoldenrodDeptStoreRoofSuperNerdScript::
+	lock
+	message GoldenrodDeptStoreRoofSuperNerdOhWowText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_NORTH
+	message GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_EAST
+	releaseall
+	end
+
+GoldenrodDeptStoreRoofSuperNerdOhWowText:
+	.string "Oh, wow!$"
+
+GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText:
+	.string "Will you quit\n"
+	.string "bothering me?$"
+
+`

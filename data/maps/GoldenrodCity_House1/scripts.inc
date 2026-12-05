@@ -2,98 +2,137 @@ GoldenrodCity_House1_MapScripts::
 	.byte 0
 
 
-GoldenrodCity_House1_EventScript_HappinessRater::
+GoldenrodHappinessRaterPokefanMScript::
+	msgbox GoldenrodHappinessRaterPokefanMScript_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodHappinessRaterTwinScript::
+	msgbox GoldenrodHappinessRaterTwinScript_Text_0, MSGBOX_NPC
+	return
+
+
+GoldenrodHappinessRaterTeacherScript::
 	lock
 	faceplayer
-	specialvar VAR_RESULT, GetLeadMonIndex
-	bufferpartymonnick 0, VAR_RESULT
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_0
-	specialvar VAR_RESULT, GetLeadMonFriendshipScore
-	switch VAR_RESULT
-	case 6, GoldenrodCity_House1_EventScript_HappinessRater_3
-	case 5, GoldenrodCity_House1_EventScript_HappinessRater_4
-	case 4, GoldenrodCity_House1_EventScript_HappinessRater_5
-	case 3, GoldenrodCity_House1_EventScript_HappinessRater_6
-	case 2, GoldenrodCity_House1_EventScript_HappinessRater_7
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_6
-GoldenrodCity_House1_EventScript_HappinessRater_1:
-	release
-	return
+	@ TODO: special GetFirstPokemonHappiness
+	message GoldenrodHappinessRaterTeacherText
+	waitmessage
+	waitbuttonpress
+	compare VAR_RESULT, 249
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_LovesYouALot
+	compare VAR_RESULT, 199
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_ReallyTrustsYou
+	compare VAR_RESULT, 149
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_SortOfHappy
+	compare VAR_RESULT, 99
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_QuiteCute
+	compare VAR_RESULT, 49
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_NotUsedToYou
+	goto GoldenrodHappinessRaterTeacherScript_LooksMean
 
-GoldenrodCity_House1_EventScript_HappinessRater_3:
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_1
-	goto GoldenrodCity_House1_EventScript_HappinessRater_1
+GoldenrodHappinessRaterTeacherText:
+	.string "If you treat your\n"
+	.string "POKéMON nicely,\p"
+	.string "they will love you\n"
+	.string "in return.\p"
+	.string "Oh? Let me see\n"
+	.string "your {STR_VAR_1}…$"
 
-GoldenrodCity_House1_EventScript_HappinessRater_4:
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_2
-	goto GoldenrodCity_House1_EventScript_HappinessRater_1
+GoldenrodHappinessRaterTeacherScript_LovesYouALot::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_LovesYouALot
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_House1_EventScript_HappinessRater_5:
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_3
-	goto GoldenrodCity_House1_EventScript_HappinessRater_1
+GoldenrodHappinessRaterTeacherScript_ReallyTrustsYou::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_ReallyTrustsYou
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_House1_EventScript_HappinessRater_6:
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_4
-	goto GoldenrodCity_House1_EventScript_HappinessRater_1
+GoldenrodHappinessRaterTeacherScript_SortOfHappy::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_SortOfHappy
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_House1_EventScript_HappinessRater_7:
-	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_5
-	goto GoldenrodCity_House1_EventScript_HappinessRater_1
+GoldenrodHappinessRaterTeacherScript_QuiteCute::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_QuiteCute
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
+GoldenrodHappinessRaterTeacherScript_NotUsedToYou::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_NotUsedToYou
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_House1_EventScript_LoserWoman::
-	msgbox GoldenrodCity_House1_EventScript_LoserWoman_Text_0, MSGBOX_NPC
-	return
+GoldenrodHappinessRaterTeacherScript_LooksMean::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_LooksMean
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
+GoldenrodHappinessRater_GoldenrodHappinessRatingText_LovesYouALot:
+	.string "It looks really\n"
+	.string "happy! It must\l"
+	.string "love you a lot.$"
 
-GoldenrodCity_House1_EventScript_ItemGirl::
-	msgbox GoldenrodCity_House1_EventScript_ItemGirl_Text_0, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_House1_EventScript_DifficultBooks::
-	msgbox GoldenrodCity_House1_EventScript_DifficultBooks_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_House1_EventScript_HappinessRater_Text_0:
-	.string "If you treat your POKéMON nicely,\n"
-	.string "they will love you in return.\p"
-	.string "Oh?\n"
-	.string "Let me see your {STR_VAR_1}…$"
-
-GoldenrodCity_House1_EventScript_HappinessRater_Text_1:
-	.string "It looks really happy!\n"
-	.string "It must love you a lot.$"
-
-GoldenrodCity_House1_EventScript_HappinessRater_Text_2:
-	.string "I get the feeling that it really\n"
+GoldenrodHappinessRater_GoldenrodHappinessRatingText_ReallyTrustsYou:
+	.string "I get the feeling\n"
+	.string "that it really\l"
 	.string "trusts you.$"
 
-GoldenrodCity_House1_EventScript_HappinessRater_Text_3:
-	.string "It's friendly toward you.\n"
-	.string "It looks sort of happy.$"
+GoldenrodHappinessRater_GoldenrodHappinessRatingText_SortOfHappy:
+	.string "It's friendly to-\n"
+	.string "ward you. It looks\l"
+	.string "sort of happy.$"
 
-GoldenrodCity_House1_EventScript_HappinessRater_Text_4:
+GoldenrodHappinessRater_GoldenrodHappinessRatingText_QuiteCute:
 	.string "It's quite cute.$"
 
-GoldenrodCity_House1_EventScript_HappinessRater_Text_5:
-	.string "You should treat it better.\n"
-	.string "It's not used to you.$"
+GoldenrodHappinessRater_GoldenrodHappinessRatingText_NotUsedToYou:
+	.string "You should treat\n"
+	.string "it better. It's\l"
+	.string "not used to you.$"
 
-GoldenrodCity_House1_EventScript_HappinessRater_Text_6:
-	.string "It doesn't seem to like you at all.\n"
+GoldenrodHappinessRater_GoldenrodHappinessRatingText_LooksMean:
+	.string "It doesn't seem to\n"
+	.string "like you at all.\l"
 	.string "It looks mean.$"
 
-GoldenrodCity_House1_EventScript_LoserWoman_Text_0:
-	.string "I keep losing in battles, and my\n"
-	.string "POKéMON end up fainting…\p"
-	.string "Maybe that's why my POKéMON don't\n"
+GoldenrodHappinessRater_HappinessRatersHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+GoldenrodHappinessRater_HappinessRatersHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+GoldenrodHappinessRaterPokefanMScript_Text_0:
+	.string "I keep losing in\n"
+	.string "battles, and my\p"
+	.string "POKéMON end up\n"
+	.string "fainting…\p"
+	.string "Maybe that's why\n"
+	.string "my POKéMON don't\l"
 	.string "like me much…$"
 
-GoldenrodCity_House1_EventScript_ItemGirl_Text_0:
-	.string "When I use an item on my POKéMON,\n"
-	.string "it acts really glad!$"
-
-GoldenrodCity_House1_EventScript_DifficultBooks_Text_0:
-	.string "It's full of difficult books.$"
+GoldenrodHappinessRaterTwinScript_Text_0:
+	.string "When I use an item\n"
+	.string "on my POKéMON, it\l"
+	.string "acts really glad!$"

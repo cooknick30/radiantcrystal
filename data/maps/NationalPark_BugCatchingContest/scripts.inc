@@ -1,100 +1,207 @@
 NationalPark_BugCatchingContest_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, NationalPark_BugCatchingContest_MapScripts_MAP_SCRIPT_ON_TRANSITION
 	.byte 0
 
-NationalPark_BugCatchingContest_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setflag FLAG_LANDMARK_NATIONAL_PARK
+
+NationalParkBugContestParlyzHeal::
+	finditem ITEM_PARALYZE_HEAL
 	return
 
 
-NationalPark_BugCatchingContest_Nick::
-	msgbox NationalPark_BugCatchingContest_Nick_Text_0, MSGBOX_NPC
+NationalParkBugContestTMDig::
+	finditem ITEM_TM28_DIG
 	return
 
 
-NationalPark_BugCatchingContest_William::
-	msgbox NationalPark_BugCatchingContest_William_Text_0, MSGBOX_NPC
+NationalParkBugContestRelaxationSquareSign::
+	msgbox NationalParkBugContestRelaxationSquareSign_Text_0, MSGBOX_SIGN
 	return
 
 
-NationalPark_BugCatchingContest_Samuel::
-	msgbox NationalPark_BugCatchingContest_Samuel_Text_0, MSGBOX_NPC
+NationalParkBugContestBattleNoticeSign::
+	msgbox NationalParkBugContestBattleNoticeSign_Text_0, MSGBOX_SIGN
 	return
 
 
-NationalPark_BugCatchingContest_Barry::
-	msgbox NationalPark_BugCatchingContest_Barry_Text_0, MSGBOX_NPC
+NationalParkBugContestTrainerTipsSign::
+	msgbox NationalParkBugContestTrainerTipsSign_Text_0, MSGBOX_SIGN
 	return
 
 
-NationalPark_BugCatchingContest_Ed::
-	msgbox NationalPark_BugCatchingContest_Ed_Text_0, MSGBOX_NPC
-	return
+NationalParkBugContest_BugCatchingContestant1AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant1AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
+NationalParkBugContest_BugCatchingContestant1AText:
+	.string "DON: I'm going to\n"
+	.string "win! Don't bother\l"
+	.string "me.$"
 
-NationalPark_BugCatchingContest_Benny::
-	msgbox NationalPark_BugCatchingContest_Benny_Text_0, MSGBOX_NPC
-	return
+NationalParkBugContest_BugCatchingContestant2AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant2AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-
-NationalPark_BugCatchingContest_Josh::
-	msgbox NationalPark_BugCatchingContest_Josh_Text_0, MSGBOX_NPC
-	return
-
-
-NationalPark_BugCatchingContest_Don::
-	msgbox NationalPark_BugCatchingContest_Don_Text_0, MSGBOX_NPC
-	return
-
-
-NationalPark_BugCatchingContest_Kipp::
-	msgbox NationalPark_BugCatchingContest_Kipp_Text_0, MSGBOX_NPC
-	return
-
-
-NationalPark_BugCatchingContest_Cindy::
-	msgbox NationalPark_BugCatchingContest_Cindy_Text_0, MSGBOX_NPC
-	return
-
-
-NationalPark_BugCatchingContest_Nick_Text_0:
-	.string "NICK: I'm raising fast POKéMON\n"
-	.string "for battles.$"
-
-NationalPark_BugCatchingContest_William_Text_0:
-	.string "WILLIAM: I'm not concerned about\n"
-	.string "winning.\p"
-	.string "I'm just looking for rare POKéMON.$"
-
-NationalPark_BugCatchingContest_Samuel_Text_0:
-	.string "SAMUEL: If you've got the time to\n"
-	.string "chat, go find some BUG POKéMON.$"
-
-NationalPark_BugCatchingContest_Barry_Text_0:
-	.string "BARRY: You should weaken BUG\n"
-	.string "POKéMON first, then throw a BALL.$"
-
-NationalPark_BugCatchingContest_Ed_Text_0:
-	.string "ED: My PARASECT puts POKéMON to\n"
+NationalParkBugContest_BugCatchingContestant2AText:
+	.string "ED: My PARASECT\n"
+	.string "puts POKéMON to\l"
 	.string "sleep with SPORE.$"
 
-NationalPark_BugCatchingContest_Benny_Text_0:
-	.string "BENNY: Ssh! You'll scare off\n"
-	.string "SCYTHER. I'll talk to you later.$"
+NationalParkBugContest_BugCatchingContestant3AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant3AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-NationalPark_BugCatchingContest_Josh_Text_0:
-	.string "JOSH: I've been collecting BUG\n"
-	.string "POKéMON since I was just a baby.\l"
-	.string "Theres no way I'm going to lose!$"
+NationalParkBugContest_BugCatchingContestant3AText:
+	.string "NICK: I'm raising\n"
+	.string "fast POKéMON for\l"
+	.string "battles.$"
 
-NationalPark_BugCatchingContest_Don_Text_0:
-	.string "DON: I'm going to win!\n"
-	.string "Don't bother me.$"
+NationalParkBugContest_BugCatchingContestant4AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant4AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-NationalPark_BugCatchingContest_Kipp_Text_0:
-	.string "KIPP: I've studied BUG POKéMON a\n"
-	.string "lot. I'm going to win for sure.$"
+NationalParkBugContest_BugCatchingContestant4AText:
+	.string "WILLIAM: I'm not\n"
+	.string "concerned about\l"
+	.string "winning.\p"
+	.string "I'm just looking\n"
+	.string "for rare POKéMON.$"
 
-NationalPark_BugCatchingContest_Cindy_Text_0:
-	.string "CINDY: I love BUG POKéMON.\n"
-	.string "I guess you must like them, too.$"
+NationalParkBugContest_BugCatchingContestant5AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant5AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+NationalParkBugContest_BugCatchingContestant5AText:
+	.string "BENNY: Ssh! You'll\n"
+	.string "scare off SCYTHER.\p"
+	.string "I'll talk to you\n"
+	.string "later.$"
+
+NationalParkBugContest_BugCatchingContestant6AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant6AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+NationalParkBugContest_BugCatchingContestant6AText:
+	.string "BARRY: You should\n"
+	.string "weaken bug POKéMON\p"
+	.string "first, then throw\n"
+	.string "a BALL.$"
+
+NationalParkBugContest_BugCatchingContestant7AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant7AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+NationalParkBugContest_BugCatchingContestant7AText:
+	.string "CINDY: I love bug\n"
+	.string "POKéMON.\p"
+	.string "I guess you must\n"
+	.string "like them too.$"
+
+NationalParkBugContest_BugCatchingContestant8AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant8AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+NationalParkBugContest_BugCatchingContestant8AText:
+	.string "JOSH: I've been\n"
+	.string "collecting bug\p"
+	.string "POKéMON since I\n"
+	.string "was just a baby.\p"
+	.string "There's no way I'm\n"
+	.string "going to lose!$"
+
+NationalParkBugContest_BugCatchingContestant9AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant9AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+NationalParkBugContest_BugCatchingContestant9AText:
+	.string "SAMUEL: If you've\n"
+	.string "got the time to\p"
+	.string "chat, go find some\n"
+	.string "bug POKéMON.$"
+
+NationalParkBugContest_BugCatchingContestant10AScript::
+	lock
+	faceplayer
+	message NationalParkBugContest_BugCatchingContestant10AText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+NationalParkBugContest_BugCatchingContestant10AText:
+	.string "KIPP: I've studied\n"
+	.string "about bug POKéMON\l"
+	.string "a lot.\p"
+	.string "I'm going to win\n"
+	.string "for sure.$"
+
+NationalParkBugContestRelaxationSquareSign_Text_0:
+	.string "RELAXATION SQUARE\n"
+	.string "NATIONAL PARK$"
+
+NationalParkBugContestBattleNoticeSign_Text_0:
+	.string "What is this\n"
+	.string "notice?\p"
+	.string "Please battle only\n"
+	.string "in the grass.\p"
+	.string "NATIONAL PARK\n"
+	.string "WARDEN'S OFFICE$"
+
+NationalParkBugContestTrainerTipsSign_Text_0:
+	.string "TRAINER TIPS\p"
+	.string "Print out MAIL by\n"
+	.string "opening it then\l"
+	.string "pressing START.$"

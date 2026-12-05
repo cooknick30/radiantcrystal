@@ -1,0 +1,59 @@
+// Converted from pret/pokecrystal maps/CherrygrovePokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CherrygroveCity_PokemonCenter_1F_MapScripts {
+}
+
+script CherrygrovePokecenter1FFisherScript {
+    msgbox("It's great. I can\n"
+           "store any number\p"
+           "of POKéMON, and\n"
+           "it's all free.", MSGBOX_NPC)
+}
+
+script CherrygrovePokecenter1FGentlemanScript {
+    msgbox("That PC is free\n"
+           "for any trainer\l"
+           "to use.", MSGBOX_NPC)
+}
+
+raw `
+CherrygrovePokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+CherrygrovePokecenter1FTeacherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, CherrygrovePokecenter1FTeacherScript_CommCenterOpen
+	message CherrygrovePokecenter1FTeacherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CherrygrovePokecenter1FTeacherScript_CommCenterOpen::
+	message CherrygrovePokecenter1FTeacherText_CommCenterOpen
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CherrygrovePokecenter1FTeacherText:
+	.string "The COMMUNICATION\n"
+	.string "CENTER upstairs\l"
+	.string "was just built.\p"
+	.string "But they're still\n"
+	.string "finishing it up.$"
+
+CherrygrovePokecenter1FTeacherText_CommCenterOpen:
+	.string "The COMMUNICATION\n"
+	.string "CENTER upstairs\l"
+	.string "was just built.\p"
+	.string "I traded POKéMON\n"
+	.string "there already!$"
+
+`

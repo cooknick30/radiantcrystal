@@ -1,36 +1,53 @@
-mapscripts GoldenrodCity_DeptStore_1F_MapScripts {}
+// Converted from pret/pokecrystal maps/GoldenrodDeptStore1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script GoldenrodCity_DeptStore_1F_EventScript_Receptionist {
-    msgbox("Welcome to GOLDENROD DEPT. STORE.", MSGBOX_NPC)
+mapscripts GoldenrodCity_DeptStore_1F_MapScripts {
 }
 
-script GoldenrodCity_DeptStore_1F_EventScript_RaringWoman {
-    msgbox("I'm raring to shop again today!", MSGBOX_NPC)
+script GoldenrodDeptStore1FReceptionistScript {
+    msgbox("Welcome to GOLDEN-\n"
+           "ROD DEPT.STORE.", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_1F_EventScript_ProudChild {
-    msgbox("Mom's good at bargain hunting.\n"
-           "She always buys stuff at lower\l"
+script GoldenrodDeptStore1FPokefanFScript {
+    msgbox("I'm raring to shop\n"
+           "again today!", MSGBOX_NPC)
+}
+
+script GoldenrodDeptStore1FBugCatcherScript {
+    msgbox("Mom's good at\n"
+           "bargain hunting.\p"
+           "She always buys\n"
+           "stuff at lower\l"
            "prices.", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_1F_EventScript_Gentleman {
-    msgbox("The DEPT. STORE has a decent\n"
-           "selection.\p"
-           "But some items are only available\n"
-           "as GAME CORNER prizes.", MSGBOX_NPC)
+script GoldenrodDeptStore1FGentlemanScript {
+    msgbox("The DEPT.STORE\n"
+           "has a decent se-\l"
+           "lection.\p"
+           "But some items\n"
+           "are only available\p"
+           "as GAME CORNER\n"
+           "prizes.", MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_1F_EventScript_Directory {
+script GoldenrodDeptStore1FDirectory {
     msgbox("1F SERVICE COUNTER\p"
-           "2F TRAINER'S MARKET\p"
-           "3F BATTLE COLLECTION\p"
+           "2F TRAINER'S\n"
+           "   MARKET\p"
+           "3F BATTLE\n"
+           "   COLLECTION\p"
            "4F MEDICINE BOX\p"
            "5F TM CORNER\p"
            "6F TRANQUIL SQUARE\p"
            "ROOFTOP LOOKOUT", MSGBOX_SIGN)
 }
 
-script GoldenrodCity_DeptStore_1F_EventScript_ServiceCounter {
-    msgbox("1F SERVICE COUNTER", MSGBOX_SIGN)
-}
+raw `
+GoldenrodDeptStore1FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
+
+`

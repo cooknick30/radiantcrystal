@@ -2,65 +2,80 @@ GoldenrodCity_BikeShop_MapScripts::
 	.byte 0
 
 
-GoldenrodCity_BikeShop_EventScript_Owner::
+GoldenrodBikeShopBicycle::
+	msgbox GoldenrodBikeShopBicycle_Text_0, MSGBOX_SIGN
+	return
+
+
+GoldenrodBikeShopClerkScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_BIKE, GoldenrodCity_BikeShop_EventScript_Owner_2
-	msgbox GoldenrodCity_BikeShop_EventScript_Owner_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq GoldenrodCity_BikeShop_EventScript_Owner_5
-	msgbox GoldenrodCity_BikeShop_EventScript_Owner_Text_2
-	giveitem_msg GoldenrodCity_BikeShop_EventScript_Owner_Text_3, ITEM_BICYCLE
-	compare VAR_RESULT, 0
-	goto_if_eq GoldenrodCity_BikeShop_EventScript_Owner_9
-GoldenrodCity_BikeShop_EventScript_Owner_8:
-	setflag FLAG_RECEIVED_BIKE
-	setflag FLAG_BIKE_SHOP_LOAN_ACTIVE
-	msgbox GoldenrodCity_BikeShop_Text_OwnerPostGiveBike
-GoldenrodCity_BikeShop_EventScript_Owner_1:
-	release
-	return
+	goto_if_set FLAG_GOT_BICYCLE, GoldenrodBikeShopClerkScript_GotBicycle
+	message GoldenrodBikeShopClerkIntroText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodBikeShopClerkScript_Refused
+	message GoldenrodBikeShopClerkAgreedText
+	waitmessage
+	waitbuttonpress
+	waitse
+	additem ITEM_BICYCLE, 1
+	message GoldenrodBikeShop_BorrowedABicycleText
+	waitmessage
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	setflag FLAG_ENGINE_BIKE_SHOP_CALL_ENABLED
+	setflag FLAG_GOT_BICYCLE
+	goto GoldenrodBikeShopClerkScript_GotBicycle
 
-GoldenrodCity_BikeShop_EventScript_Owner_2:
-	msgbox GoldenrodCity_BikeShop_Text_OwnerPostGiveBike
-	goto GoldenrodCity_BikeShop_EventScript_Owner_1
+GoldenrodBikeShopClerkScript_GotBicycle::
+	message GoldenrodBikeShopClerkFirstRateBikesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_BikeShop_EventScript_Owner_5:
-	msgbox GoldenrodCity_BikeShop_EventScript_Owner_Text_1
-	goto GoldenrodCity_BikeShop_EventScript_Owner_1
+GoldenrodBikeShopClerkIntroText:
+	.string "…sigh… I moved\n"
+	.string "here, but I can't\p"
+	.string "sell my BICYCLES.\n"
+	.string "Why is that?\p"
+	.string "Could you ride a\n"
+	.string "BICYCLE and adver-\l"
+	.string "tise for me?$"
 
-GoldenrodCity_BikeShop_EventScript_Owner_9:
-	goto Common_EventScript_ShowBagIsFull
-	goto GoldenrodCity_BikeShop_EventScript_Owner_8
+GoldenrodBikeShopClerkScript_Refused::
+	message GoldenrodBikeShopClerkRefusedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-
-GoldenrodCity_BikeShop_EventScript_Bicycles::
-	msgbox GoldenrodCity_BikeShop_EventScript_Bicycles_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_BikeShop_EventScript_Owner_Text_0:
-	.string "…sigh… I moved here, but I can't\n"
-	.string "sell my BICYCLES. Why is that?\p"
-	.string "Could you ride a BICYCLE and\n"
-	.string "advertise for me?$"
-
-GoldenrodCity_BikeShop_EventScript_Owner_Text_1:
-	.string "…sigh…\n"
-	.string "Oh, for the kindness of people…$"
-
-GoldenrodCity_BikeShop_EventScript_Owner_Text_2:
+GoldenrodBikeShopClerkAgreedText:
 	.string "Really? Great!\p"
-	.string "Give me your name and phone number,\n"
-	.string "and I'll loan you a BICYCLE.$"
+	.string "Give me your name\n"
+	.string "and phone number,\p"
+	.string "and I'll loan you\n"
+	.string "a BICYCLE.$"
 
-GoldenrodCity_BikeShop_EventScript_Owner_Text_3:
-	.string "{PLAYER} borrowed a BICYCLE\n"
-	.string "from the owner.$"
+GoldenrodBikeShop_BorrowedABicycleText:
+	.string "{PLAYER} borrowed a\n"
+	.string "BICYCLE.$"
 
-GoldenrodCity_BikeShop_EventScript_Bicycles_Text_0:
-	.string "It's a shiny new BICYCLE!$"
+GoldenrodBikeShopClerkFirstRateBikesText:
+	.string "My BICYCLES are\n"
+	.string "first-rate! You\p"
+	.string "can ride them\n"
+	.string "anywhere.$"
 
-GoldenrodCity_BikeShop_Text_OwnerPostGiveBike::
-	.string "My BICYCLES are first-rate!\n"
-	.string "You can ride them anywhere.$"
+GoldenrodBikeShopClerkRefusedText:
+	.string "…sigh… Oh, for\n"
+	.string "the kindness of\l"
+	.string "people…$"
+
+GoldenrodBikeShopBicycle_Text_0:
+	.string "It's a shiny new\n"
+	.string "BICYCLE!$"

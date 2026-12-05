@@ -103,7 +103,8 @@ class Source:
 
     def load_constants(self):
         """Values of Crystal's const_def/const tables (constants/*.asm)."""
-        self.cvalues = {}
+        self.cvalues = {'NUM_TMS': 50, 'NUM_HMS': 7}
+        fixed = dict(self.cvalues)
         d = os.path.join(self.root, 'constants')
         for f in sorted(os.listdir(d)):
             if not f.endswith('.asm'):
@@ -125,14 +126,18 @@ class Source:
                 if m:
                     val += step * (int(m.group(1)) if m.group(1) else 1)
                     continue
-                m = re.match(r'DEF\s+(\w+)\s+EQU\s+(-?\$?[0-9A-Fa-f]+)$', line)
+                m = re.match(r'DEF\s+(\w+)\s+EQU\s+(.+)$', line)
                 if m:
-                    try:
-                        self.cvalues[m.group(1)] = parse_int(m.group(2))
-                    except ValueError:
-                        pass
+                    e = re.sub(r'\$([0-9A-Fa-f]+)', lambda mm: str(int(mm.group(1), 16)), m.group(2))
+                    e = re.sub(r'[A-Za-z_]\w*', lambda mm: str(val) if mm.group(0) == 'const_value'
+                               else str(self.cvalues.get(mm.group(0), mm.group(0))), e)
+                    if re.fullmatch(r'[0-9()<>+*|&\s-]+', e):
+                        try:
+                            self.cvalues[m.group(1)] = eval(e)
+                        except Exception:
+                            pass
 
-    def resolve(self, name, parent, rel):
+    def resolve(self, name, parent, rel):  # noqa: E301
         """Full name for a reference written as `name` inside `parent`."""
         if name.startswith('.'):
             top = parent.split('.')[0]
@@ -147,6 +152,13 @@ class Source:
 
     def file_of(self, full):
         return self.order[full][0] if full in self.order else None
+
+
+SPECIES_ALIASES = {'FARFETCH_D': 'FARFETCHD', 'MR__MIME': 'MR_MIME', 'NIDORAN_F': 'NIDORAN_F', 'NIDORAN_M': 'NIDORAN_M'}
+
+
+def species(name):
+    return 'SPECIES_' + SPECIES_ALIASES.get(name, name)
 
 
 def parse_int(v):
@@ -240,7 +252,14 @@ SPECIALS = {
     'PlaySlowCry': ['waitmoncry'],
     'TryQuickSave': ['setvar VAR_RESULT, TRUE'],
     'LoadUsedSpritesGFX': [],
+    # The GBA clock runs from the cartridge RTC, so there is no day or DST to set by hand.
+    'SetDayOfWeek': [],
+    'InitialSetDSTFlag': ['message Crystal_Text_DSTOn', 'waitmessage'],
+    'InitialClearDSTFlag': ['message Crystal_Text_DSTOff', 'waitmessage'],
 }
+# Crystal phone contacts that this engine has a phone card flag for.
+PHONE_CARDS = {'PHONE_MOM': 'FLAG_PHONE_CARD_MOM', 'PHONE_ELM': 'FLAG_PHONE_CARD_ELM',
+               'PHONE_BILL': 'FLAG_PHONE_CARD_BILL'}
 # Specials for link/mobile features Crystal has and this engine does differently.
 LINK_SPECIALS = {'WaitForOtherPlayerToExit', 'CloseLink', 'WaitForLinkedFriend', 'CheckMobileAdapterStatusSpecial',
                  'CheckLinkTimeout_Receptionist', 'CheckBothSelectedSameRoom', 'Function101220', 'Function1011f1',
@@ -375,7 +394,9 @@ class Translator:
             m = re.match(r'(text|line|cont|para|next|page)\s+"(.*)"\s*$', ins)
             if m:
                 cmd, s = m.groups()
-                s = re.sub(r'\{d:(\w+)\}', lambda mm: self.num(mm.group(1)), s)
+                s = re.sub(r'\{d:(\w+)\}', lambda mm: str(self.src.cvalues.get(mm.group(1), self.num(mm.group(1)))), s)
+                if re.search(r'[A-Z]_[A-Z]', s.replace('{STR_VAR_', '')):
+                    self.report('Text', f'{full}: unresolved constant in "{s}"')
                 s = convert_chars(s)
                 parts.append({'text': '', 'line': '\\n', 'next': '\\n', 'cont': '\\l', 'para': '\\p',
                               'page': '\\p'}[cmd] + s)
@@ -752,7 +773,7 @@ class Translator:
                    'getnum', 'getlandmarkname'):
             buf = STRING_BUFFERS.get(a[0], '0')
             if cmd == 'getmonname':
-                return [f'\tbufferspeciesname {buf}, SPECIES_{a[1]}'], False
+                return [f'\tbufferspeciesname {buf}, {species(a[1])}'], False
             if cmd == 'getitemname':
                 it = self.item_name(a[1])
                 return ([f'\tbufferitemname {buf}, {it}'] if it else self.todo_line(ins, full)), False
@@ -835,7 +856,7 @@ class Translator:
             if not re.fullmatch(r'[A-Z][A-Z_0-9]*', a[0]) or a[0][0].isdigit():
                 return self.todo_line(ins, full), False
             st['sound'] = 'cry'
-            return [f'\tplaymoncry SPECIES_{a[0]}, 0'], False
+            return [f'\tplaymoncry {species(a[0])}, 0'], False
         if cmd == 'playmusic':
             song = SCRIPT_MUSIC.get(a[0])
             if not song:
@@ -873,11 +894,11 @@ class Translator:
             it = self.item_name(a[2]) if len(a) > 2 and a[2] not in ('0', 'NO_ITEM') else None
             st['cond'] = ('var',)
             self.report('Scripts', f'{full.split("@")[0]}: `{ins}` gives the Pokémon without the nickname prompt')
-            return [f'\tgivemon SPECIES_{a[0]}, {self.num(a[1])}, {it or "ITEM_NONE"}',
+            return [f'\tgivemon {species(a[0])}, {self.num(a[1])}, {it or "ITEM_NONE"}',
                     '\tcall Crystal_EventScript_GivePokeResult'], False
         if cmd == 'startbattle' and st.get('wild'):
             mon, lvl = st.pop('wild')
-            return [f'\tsetwildbattle SPECIES_{mon}, {lvl}, ITEM_NONE', '\tdowildbattle'], False
+            return [f'\tsetwildbattle {species(mon)}, {lvl}, ITEM_NONE', '\tdowildbattle'], False
         if cmd == 'startbattle' and st['trainer'] and st['trainer'].replace(' ', '') in self.trainer_ids:
             tid = self.trainer_ids[st['trainer'].replace(' ', '')]
             win = self.text_ref(st['winloss'], full) if st['winloss'] and st['winloss'] != '0' else None
@@ -929,6 +950,14 @@ class Translator:
             if cmd == 'writemem':
                 return [f'\tcopyvar {v}, VAR_RESULT'], False
             return [f'\tsetvar {v}, {self.num(a[1])}'], False
+        if cmd in ('addcellnum', 'delcellnum', 'checkcellnum') and a and a[0] in PHONE_CARDS:
+            f = PHONE_CARDS[a[0]]
+            if cmd == 'addcellnum':
+                return [f'\tsetflag {f}'], False
+            if cmd == 'delcellnum':
+                return [f'\tclearflag {f}'], False
+            st['cond'] = ('flag', f)
+            return [], False
         if cmd in ('checkpoke', 'giveegg', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
                    'checkphonecall', 'trainertext', 'trainerflagaction', 'talkaftercancel', 'scripttalkafter',

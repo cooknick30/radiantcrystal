@@ -135,6 +135,7 @@
 #define SCENE_ELMSLAB_MEET_OFFICER                              3
 #define SCENE_ELMSLAB_UNUSED                                    4
 #define SCENE_ELMSLAB_AIDE_GIVES_POTION                         5
+#define SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS                     6
 #define SCENE_FASTSHIP1F_NOOP                                   0
 #define SCENE_FASTSHIP1F_ENTER_SHIP                             1
 #define SCENE_FASTSHIP1F_MEET_GRANDPA                           2
@@ -143,6 +144,7 @@
 #define SCENE_GOLDENRODGYM_NOOP                                 0
 #define SCENE_GOLDENRODGYM_WHITNEY_STOPS_CRYING                 1
 #define SCENE_GOLDENRODMAGNETTRAINSTATION_ARRIVE_FROM_SAFFRON   0
+#define SCENE_GOLDENRODPOKECENTER1F_GS_BALL                     0
 #define SCENE_GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL_BATTLE 0
 #define SCENE_GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_NOOP      1
 #define SCENE_HALLOFFAME_ENTER                                  0
@@ -197,6 +199,7 @@
 #define SCENE_ROUTE32_COOLTRAINER_M_BLOCKS                      0
 #define SCENE_ROUTE32_OFFER_SLOWPOKETAIL                        1
 #define SCENE_ROUTE32_NOOP                                      2
+#define SCENE_ROUTE34ILEXFORESTGATE_TEACHER_BLOCKS_IF_FOREST_IS_RESTLESS 0
 #define SCENE_ROUTE35NATIONALPARKGATE_NOOP                      0
 #define SCENE_ROUTE35NATIONALPARKGATE_UNUSED                    1
 #define SCENE_ROUTE35NATIONALPARKGATE_LEAVE_CONTEST_EARLY       2

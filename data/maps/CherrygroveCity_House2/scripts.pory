@@ -1,0 +1,42 @@
+// Converted from pret/pokecrystal maps/CherrygroveEvolutionSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CherrygroveCity_House2_MapScripts {
+}
+
+raw `
+CherrygroveEvolutionSpeechHouseLassScript::
+	lock
+	message CherrygroveEvolutionSpeechHouseLassText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CherrygroveEvolutionSpeechHouseLassText:
+	.string "POKéMON change?\p"
+	.string "I would be shocked\n"
+	.string "if one did that!$"
+
+CherrygroveEvolutionSpeechHouseYoungsterScript::
+	lock
+	message CherrygroveEvolutionSpeechHouseYoungsterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CherrygroveEvolutionSpeechHouseYoungsterText:
+	.string "POKéMON gain expe-\n"
+	.string "rience in battle\p"
+	.string "and change their\n"
+	.string "form.$"
+
+CherrygroveEvolutionSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+`

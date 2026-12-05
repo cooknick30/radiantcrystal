@@ -1,9 +1,5 @@
 # Route37: items left to port by hand
 
-## Connections
-
-- south to Route36: that map still uses the older enlarged layout, so the seam will not line up until it is reconverted
-
 ## Sprites
 
 - object 4 (Route37FruitTree1): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

@@ -2,115 +2,128 @@
   "id": "MAP_RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
   "name": "RuinsOfAlph_KabutoItemRoom",
   "layout": "LAYOUT_RUINS_OF_ALPH_KABUTO_ITEM_ROOM",
-  "music": "MUS_ILEX_FOREST",
+  "music": "MUS_UNION_CAVE",
   "region_map_section": "MAPSEC_RUINS_OF_ALPH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
-  "allow_cycling": false,
+  "allow_cycling": true,
   "allow_escaping": true,
-  "allow_running": true,
+  "allow_running": false,
   "show_map_name": true,
   "floor_number": 0,
   "phone_service": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "in_connection": false,
-      "x": 3,
-      "y": 5,
+      "x": 2,
+      "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RuinsOfAlph_KabutoItemRoom_EventScript_ItemHealPowder",
-      "flag": "FLAG_ITEM_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_HEAL_POWDER"
+      "script": "RuinsOfAlphKabutoItemRoomBerry",
+      "flag": "FLAG_PICKED_UP_BERRY_FROM_KABUTO_ITEM_ROOM"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "in_connection": false,
-      "x": 7,
-      "y": 5,
+      "x": 5,
+      "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RuinsOfAlph_KabutoItemRoom_EventScript_ItemEnergyPowder",
-      "flag": "FLAG_ITEM_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_ENERGY_POWDER"
+      "script": "RuinsOfAlphKabutoItemRoomPsncureberry",
+      "flag": "FLAG_PICKED_UP_PSNCUREBERRY_FROM_KABUTO_ITEM_ROOM"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "in_connection": false,
-      "x": 3,
-      "y": 8,
+      "x": 2,
+      "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RuinsOfAlph_KabutoItemRoom_EventScript_ItemOranBerry",
-      "flag": "FLAG_ITEM_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_ORAN_BERRY"
+      "script": "RuinsOfAlphKabutoItemRoomHealPowder",
+      "flag": "FLAG_PICKED_UP_HEAL_POWDER_FROM_KABUTO_ITEM_ROOM"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "in_connection": false,
-      "x": 7,
-      "y": 8,
+      "x": 5,
+      "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RuinsOfAlph_KabutoItemRoom_EventScript_ItemPechaBerry",
-      "flag": "FLAG_ITEM_RUINS_OF_ALPH_KABUTO_ITEM_ROOM_PECHA_BERRY"
+      "script": "RuinsOfAlphKabutoItemRoomEnergypowder",
+      "flag": "FLAG_PICKED_UP_ENERGYPOWDER_FROM_KABUTO_ITEM_ROOM"
     }
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 10,
-      "elevation": 3,
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
       "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_CHAMBER",
-      "dest_warp_id": 1
+      "dest_warp_id": 4
     },
     {
       "x": 4,
-      "y": 2,
-      "elevation": 3,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_CHAMBER",
+      "dest_warp_id": 4
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "elevation": 0,
       "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
       "dest_warp_id": 0
     },
     {
-      "x": 5,
-      "y": 2,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 1
-    },
-    {
-      "x": 6,
-      "y": 2,
+      "x": 4,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 2
+      "dest_warp_id": 1
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
-
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "RuinsOfAlphKabutoItemRoomAncientReplica"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "RuinsOfAlphKabutoItemRoomAncientReplica"
+    }
   ]
 }

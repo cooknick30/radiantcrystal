@@ -2,21 +2,24 @@ Route34_IlexEastGatehouse_MapScripts::
 	.byte 0
 
 
-Route34_IlexEastGatehouse_EventScript_Officer::
-	msgbox Route34_IlexEastGatehouse_EventScript_Officer_Text_0, MSGBOX_NPC
+IlexForestAzaleaGateOfficerScript::
+	msgbox IlexForestAzaleaGateOfficerScript_Text_0, MSGBOX_NPC
 	return
 
 
-Route34_IlexEastGatehouse_EventScript_OldWoman::
-	msgbox Route34_IlexEastGatehouse_EventScript_OldWoman_Text_0, MSGBOX_NPC
+IlexForestAzaleaGateGrannyScript::
+	msgbox IlexForestAzaleaGateGrannyScript_Text_0, MSGBOX_NPC
 	return
 
 
-Route34_IlexEastGatehouse_EventScript_Officer_Text_0:
-	.string "ILEX FOREST is big. Be careful!\n"
+IlexForestAzaleaGateOfficerScript_Text_0:
+	.string "ILEX FOREST is\n"
+	.string "big. Be careful!\l"
 	.string "Don't get lost.$"
 
-Route34_IlexEastGatehouse_EventScript_OldWoman_Text_0:
-	.string "The FOREST is watched over by\n"
-	.string "its protector.\l"
-	.string "Stay out of mischief!$"
+IlexForestAzaleaGateGrannyScript_Text_0:
+	.string "The FOREST is\n"
+	.string "watched over by\l"
+	.string "its protector.\p"
+	.string "Stay out of\n"
+	.string "mischief!$"

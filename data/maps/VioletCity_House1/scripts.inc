@@ -2,35 +2,38 @@ VioletCity_House1_MapScripts::
 	.byte 0
 
 
-VioletCity_House1_EventScript_Woman::
-	msgbox VioletCity_House1_EventScript_Woman_Text_0, MSGBOX_NPC
+VioletNicknameSpeechHouseTeacherScript::
+	msgbox VioletNicknameSpeechHouseTeacherScript_Text_0, MSGBOX_NPC
 	return
 
 
-VioletCity_House1_EventScript_Girl::
-	msgbox VioletCity_House1_EventScript_Girl_Text_0, MSGBOX_NPC
+VioletNicknameSpeechHouseLassScript::
+	msgbox VioletNicknameSpeechHouseLassScript_Text_0, MSGBOX_NPC
 	return
 
 
-VioletCity_House1_EventScript_Strawberry::
+VioletNicknameSpeechHouseBirdScript::
 	lock
 	faceplayer
-	waitse
+	message VioletNicknameSpeechHouseBirdText
+	waitmessage
 	playmoncry SPECIES_PIDGEY, 0
-	msgbox VioletCity_House1_EventScript_Strawberry_Text_0
-	waitmoncry
-	release
-	return
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
+VioletNicknameSpeechHouseBirdText:
+	.string "STRAWBERRY: Pijji!$"
 
-VioletCity_House1_EventScript_Woman_Text_0:
-	.string "She uses the names of her favorite\n"
+VioletNicknameSpeechHouseTeacherScript_Text_0:
+	.string "She uses the names\n"
+	.string "of her favorite\l"
 	.string "things to eat.\p"
-	.string "For the nicknames she gives to her\n"
+	.string "For the nicknames\n"
+	.string "she gives to her\l"
 	.string "POKéMON, I mean.$"
 
-VioletCity_House1_EventScript_Girl_Text_0:
-	.string "I call my PIDGEY STRAWBERRY!$"
-
-VioletCity_House1_EventScript_Strawberry_Text_0:
-	.string "STRAWBERRY: Pijji!$"
+VioletNicknameSpeechHouseLassScript_Text_0:
+	.string "I call my PIDGEY\n"
+	.string "STRAWBERRY!$"

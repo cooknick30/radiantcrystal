@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/Route31VioletGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route31_Gatehouse_MapScripts {
+}
+
+script Route31VioletGateOfficerScript {
+    msgbox("Hi there!\n"
+           "Did you visit\l"
+           "SPROUT TOWER?", MSGBOX_NPC)
+}
+
+script Route31VioletGateCooltrainerFScript {
+    msgbox("I came too far\n"
+           "out. I'd better\l"
+           "phone home!", MSGBOX_NPC)
+}

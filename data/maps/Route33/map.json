@@ -9,7 +9,7 @@
   "map_type": "MAP_TYPE_ROUTE",
   "allow_cycling": true,
   "allow_escaping": false,
-  "allow_running": true,
+  "allow_running": false,
   "show_map_name": true,
   "floor_number": 0,
   "phone_service": true,
@@ -17,7 +17,7 @@
   "connections": [
     {
       "direction": "up",
-      "offset": -2,
+      "offset": 0,
       "map": "MAP_ROUTE32"
     },
     {
@@ -29,7 +29,7 @@
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
       "x": 6,
       "y": 13,
@@ -39,59 +39,58 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "Route33_EventScript_Anthony",
+      "script": "Route33_TrainerHikerAnthony",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
       "in_connection": false,
-      "x": 15,
-      "y": 17,
+      "x": 13,
+      "y": 16,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route33_EventScript_Girl",
+      "script": "Route33LassScript",
       "flag": "0"
     },
     {
-      "type": "clone",
-      "x": -8,
-      "y": 9,
-      "source_id": 7,
-      "source_map": "MAP_AZALEA_TOWN"
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "in_connection": false,
+      "x": 14,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 12,
-      "y": 10,
+      "x": 11,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_UNION_CAVE_1F",
-      "dest_warp_id": 1
+      "dest_warp_id": 2
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 14,
-      "y": 12,
+      "x": 11,
+      "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route33_EventScript_DirectionsSign"
-    },
-    {
-      "type": "fruit_tree",
-      "x": 16,
-      "y": 17,
-      "elevation": 0,
-      "fruit_tree_id": "FRUIT_TREE_ROUTE_33"
+      "script": "Route33Sign"
     }
   ]
 }

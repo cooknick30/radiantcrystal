@@ -1,51 +1,49 @@
 AzaleaTown_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, AzaleaTown_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
 	.byte 0
 
-AzaleaTown_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setrespawn HEAL_LOCATION_AZALEA_TOWN
+
+AzaleaPokecenter1FGentlemanScript::
+	msgbox AzaleaPokecenter1FGentlemanScript_Text_0, MSGBOX_NPC
 	return
 
 
-AzaleaTown_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, 1
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
+AzaleaPokecenter1FFishingGuruScript::
+	msgbox AzaleaPokecenter1FFishingGuruScript_Text_0, MSGBOX_NPC
 	return
 
 
-AzaleaTown_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox AzaleaTown_PokemonCenter_1F_EventScript_Gentleman_Text_0, MSGBOX_NPC
+AzaleaPokecenter1FPokefanFScript::
+	msgbox AzaleaPokecenter1FPokefanFScript_Text_0, MSGBOX_NPC
 	return
 
 
-AzaleaTown_PokemonCenter_1F_EventScript_Fisherman::
-	msgbox AzaleaTown_PokemonCenter_1F_EventScript_Fisherman_Text_0, MSGBOX_NPC
-	return
+AzaleaPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
 
+AzaleaPokecenter1FGentlemanScript_Text_0:
+	.string "Do your POKéMON\n"
+	.string "know HM moves?\p"
+	.string "Those moves can\n"
+	.string "be used even if\p"
+	.string "your POKéMON has\n"
+	.string "fainted.$"
 
-AzaleaTown_PokemonCenter_1F_EventScript_Woman::
-	msgbox AzaleaTown_PokemonCenter_1F_EventScript_Woman_Text_0, MSGBOX_NPC
-	return
+AzaleaPokecenter1FFishingGuruScript_Text_0:
+	.string "BILL's PC can\n"
+	.string "store up to 20\l"
+	.string "POKéMON per BOX.$"
 
-
-AzaleaTown_PokemonCenter_1F_EventScript_Gentleman_Text_0:
-	.string "Do your POKéMON know HM moves?\p"
-	.string "Those moves can be used even if\n"
-	.string "your POKéMON has fainted.$"
-
-AzaleaTown_PokemonCenter_1F_EventScript_Fisherman_Text_0:
-	.string "BILL's PC can store up to 30\n"
-	.string "POKéMON per box.$"
-
-AzaleaTown_PokemonCenter_1F_EventScript_Woman_Text_0:
-	.string "Do you know about the fruits called\n"
+AzaleaPokecenter1FPokefanFScript_Text_0:
+	.string "Do you know about\n"
 	.string "APRICORNS?\p"
-	.string "If you crack one open, hollow it out\n"
-	.string "and fit it with a special device,\l"
-	.string "you can catch POKéMON with it.\p"
-	.string "Before POKé BALLS were invented,\n"
-	.string "everyone used APRICORNS.$"
+	.string "Crack one open,\n"
+	.string "hollow it out and\p"
+	.string "fit it with a\n"
+	.string "special device.\p"
+	.string "Then you can catch\n"
+	.string "POKéMON with it.\p"
+	.string "Before POKé BALLS\n"
+	.string "were invented,\p"
+	.string "everyone used\n"
+	.string "APRICORNS.$"

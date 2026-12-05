@@ -1,158 +1,283 @@
-const ROCKET_1 = 1
-const ROCKET_BOSS = 2
-const ROCKET_3 = 3
-const ROCKET_2 = 4
-const SLOWPOKE_1 = 5
-const SLOWPOKE_2 = 6
-const KURT_ON_BACK = 7
-const KURT_ON_FEET = 10
+// Converted from pret/pokecrystal maps/SlowpokeWellB1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
 mapscripts SlowpokeWell_B1F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_LANDMARK_SLOWPOKE_WELL)
-    }
 }
 
-script SlowpokeWell_B1F_EventScript_Kurt {
-    msgbox("KURT: Hey there, {PLAYER}!\n"
-           "The guard up top took off when I\l"
+script SlowpokeWellB1FKurtScript {
+    msgbox("KURT: Hey there,\n"
+           "{PLAYER}!\p"
+           "The guard up top\n"
+           "took off when I\l"
            "shouted at him.\p"
-           "But then I took a tumble down the\n"
+           "But then I took a\n"
+           "tumble down the\l"
            "WELL.\p"
-           "I slammed down hard on my back,\n"
+           "I slammed down\n"
+           "hard on my back,\l"
            "so I can't move.\p"
-           "Rats! If I were fit, my POKéMON\n"
-           "would've punished them…\l"
-           "Ah, it can't be helped.\p"
-           "{PLAYER}, show them how gutsy you are\n"
+           "Rats! If I were\n"
+           "fit, my POKéMON\p"
+           "would've punished\n"
+           "them…\p"
+           "Ah, it can't be\n"
+           "helped.\p"
+           "{PLAYER}, show them\n"
+           "how gutsy you are\l"
            "in my place!", MSGBOX_NPC)
 }
 
-script SlowpokeWell_B1F_EventScript_Rocket1 {
-    trainerbattle_single(TRAINER_ROCKET_SLOWPOKE_WELL_1, SlowpokeWell_B1F_Text_Rocket1Intro, SlowpokeWell_B1F_Text_Rocket1Defeat)
-    msgbox(SlowpokeWell_B1F_Text_Rocket1PostBattle)
-    release
+script SlowpokeWellB1FSuperPotion {
+    finditem(ITEM_SUPER_POTION)
 }
 
-script SlowpokeWell_B1F_EventScript_Rocket2 {
-    trainerbattle_single(TRAINER_ROCKET_SLOWPOKE_WELL_2, SlowpokeWell_B1F_Text_Rocket2Intro, SlowpokeWell_B1F_Text_Rocket2Defeat)
-    msgbox(SlowpokeWell_B1F_Text_Rocket2PostBattle)
-    release
-}
+raw `
+SlowpokeWellB1F_TrainerGruntM29::
+	trainerbattle_single TRAINER_ROCKET_SLOWPOKE_WELL_1, SlowpokeWellB1F_GruntM29SeenText, SlowpokeWellB1F_GruntM29BeatenText
+	goto SlowpokeWellB1F_TrainerGruntM29_Script
 
-script SlowpokeWell_B1F_EventScript_Rocket3 {
-    trainerbattle_single(TRAINER_ROCKET_SLOWPOKE_WELL_3, SlowpokeWell_B1F_Text_Rocket3Intro, SlowpokeWell_B1F_Text_Rocket3Defeat)
-    msgbox(SlowpokeWell_B1F_Text_Rocket3PostBattle)
-    release
-}
+SlowpokeWellB1F_GruntM29SeenText:
+	.string "Darn! I was stand-\n"
+	.string "ing guard up top\p"
+	.string "when some old coot\n"
+	.string "yelled at me.\p"
+	.string "He startled me so\n"
+	.string "much that I fell\l"
+	.string "down here.\p"
+	.string "I think I'll vent\n"
+	.string "my anger by taking\l"
+	.string "it out on you!$"
 
-script SlowpokeWell_B1F_EventScript_RocketBoss {
-    trainerbattle_single(TRAINER_ROCKET_SLOWPOKE_WELL_BOSS, SlowpokeWell_B1F_Text_RocketBossIntro, SlowpokeWell_B1F_Text_RocketBossDefeat, SlowpokeWell_B1F_EventScript_RocketBossDefeated)
-    release
-}
+SlowpokeWellB1F_GruntM29BeatenText:
+	.string "Arrgh! This is NOT\n"
+	.string "my day!$"
 
-text SlowpokeWell_B1F_Text_RocketBossIntro {
-	"What do you want?\p"
-    "If you interrupt our work, don't\n"
-    "expect any mercy!"
-}
+SlowpokeWellB1F_TrainerGruntM29_Script::
+	message SlowpokeWellB1F_GruntM29AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-text SlowpokeWell_B1F_Text_RocketBossDefeat {
-	"You did okay today, but wait till\n"
-    "next time!"
-}
+SlowpokeWellB1F_GruntM29AfterBattleText:
+	.string "Sure, we've been\n"
+	.string "hacking the tails\p"
+	.string "off SLOWPOKE and\n"
+	.string "selling them.\p"
+	.string "Everything we do\n"
+	.string "is for profit.\p"
+	.string "That's right!\n"
+	.string "We're TEAM ROCKET,\p"
+	.string "and we'll do any-\n"
+	.string "thing for money!$"
 
-script SlowpokeWell_B1F_EventScript_RocketBossDefeated {
-    msgbox("Yeah, TEAM ROCKET was broken up\n"
-           "three years ago.\p"
-           "But we continued our activities\n"
-           "underground.\p"
-           "Now you can have fun watching us\n"
-           "stir up trouble!")
-    closemessage
-    fadescreen(FADE_TO_BLACK)
-    removeobject(ROCKET_1)
-    removeobject(ROCKET_2)
-    removeobject(ROCKET_3)
-    removeobject(ROCKET_BOSS)
-    removeobject(KURT_ON_BACK)
-    addobject(KURT_ON_FEET)
-    fadescreen(FADE_FROM_BLACK)
-    applymovement(SLOWPOKE_1, SlowpokeWell_B1F_FirstSlowpokeWaitTurn)
-    applymovement(SLOWPOKE_2, SlowpokeWell_B1F_SecondSlowpokeWaitTurn)
-    applymovement(KURT_ON_FEET, SlowpokeWell_B1F_KurtToSlowpokes)
-    waitmovement(0)
-    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestRight)
-    waitmovement(0)
-    msgbox("KURT: Way to go, {PLAYER}!\n"
-           "TEAM ROCKET has taken off.\p"
-           "My back's feeling a lot better, too.\n"
-           "Let's get out of here.")
-    setflag(FLAG_CLEARED_SLOWPOKE_WELL)
-    setvar(VAR_AZALEA_TOWN_STATE, 1)
-    clearflag(FLAG_HIDE_ILEX_FOREST_APPRENTICE_FARFETCHD)
-    setflag(FLAG_HIDE_AZALEA_TOWN_CHARCOAL_KILN_APPRENTICE_FARFETCHD)
-    setflag(FLAG_HIDE_SLOWPOKE_WELL_B1F_ROCKETS)
-    setflag(FLAG_HIDE_SLOWPOKE_WELL_B1F_KURT)
-    clearflag(FLAG_HIDE_AZALEA_TOWN_SLOWPOKES)
-    clearflag(FLAG_HIDE_AZALEA_TOWN_KURTS_HOUSE_KURT)
-    special(HealPlayerParty)
-    warp(MAP_AZALEA_TOWN_KURTS_HOUSE, -1, 4, 4)
-    waitstate
-    release
-}
+SlowpokeWellB1F_TrainerGruntM1::
+	trainerbattle_single TRAINER_ROCKET_SLOWPOKE_WELL_BOSS, SlowpokeWellB1F_GruntM1SeenText, SlowpokeWellB1F_GruntM1BeatenText
+	goto SlowpokeWellB1F_TrainerGruntM1_Script
 
-movement SlowpokeWell_B1F_FirstSlowpokeWaitTurn {
-    delay_16 * 6
-    face_down
-    delay_16 * 3
-    face_left
-}
+SlowpokeWellB1F_GruntM1SeenText:
+	.string "What do you want?\p"
+	.string "If you interrupt\n"
+	.string "our work, don't\l"
+	.string "expect any mercy!$"
 
-movement SlowpokeWell_B1F_SecondSlowpokeWaitTurn {
-    delay_16 * 13
-    face_down
-}
+SlowpokeWellB1F_GruntM1BeatenText:
+	.string "You did OK today,\n"
+	.string "but wait till next\l"
+	.string "time!$"
 
-movement SlowpokeWell_B1F_KurtToSlowpokes {
-    walk_left * 5
-    walk_up
-    delay_16
-    delay_8
-    walk_left * 2
-    walk_up * 3
-    delay_16
-    delay_8
-    walk_in_place_fastest_left
-}
+SlowpokeWellB1F_TrainerGruntM1_Script::
+	message SlowpokeWellB1F_TrainerGruntM1WhenTalkText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	@ TODO: special FadeOutToBlack
+	removeobject 1
+	removeobject 2
+	removeobject 3
+	removeobject 4
+	delay 30
+	@ TODO: special FadeInFromBlack
+	removeobject 7
+	setobjectxyperm 7, 11, 6
+	clearflag FLAG_SLOWPOKE_WELL_KURT
+	addobject 7
+	applymovement 7, SlowpokeWellB1F_KurtSlowpokeWellVictoryMovementData
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	message SlowpokeWellB1F_KurtLeaveSlowpokeWellText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_CLEARED_SLOWPOKE_WELL
+	@ variablesprite SPRITE_AZALEA_ROCKET, SPRITE_RIVAL: variable sprites keep their first look for now
+	setvar VAR_SCENE_AZALEA_TOWN, SCENE_AZALEATOWN_RIVAL_BATTLE
+	clearflag FLAG_ILEX_FOREST_APPRENTICE
+	clearflag FLAG_ILEX_FOREST_FARFETCHD
+	setflag FLAG_CHARCOAL_KILN_FARFETCH_D
+	setflag FLAG_CHARCOAL_KILN_APPRENTICE
+	setflag FLAG_SLOWPOKE_WELL_SLOWPOKES
+	setflag FLAG_SLOWPOKE_WELL_KURT
+	clearflag FLAG_AZALEA_TOWN_SLOWPOKES
+	clearflag FLAG_KURTS_HOUSE_SLOWPOKE
+	clearflag FLAG_KURTS_HOUSE_KURT_1
+	fadescreen FADE_TO_WHITE
+	special HealPlayerParty
+	delay 30
+	warp MAP_AZALEA_TOWN_KURTS_HOUSE, 255, 3, 3
+	waitstate
+	releaseall
+	end
 
-script SlowpokeWell_B1F_EventScript_SlowpokeWithMail {
-    lock
-    faceplayer
-    waitse
-    playmoncry(SPECIES_SLOWPOKE, 2)
-    msgbox("It's a SLOWPOKE with its TAIL\n"
-           "cut off…\p"
-           "Huh? It has MAIL.\n"
-           "Read it?", MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES)
-    {
-        msgbox("{PLAYER} read the MAIL.\n"
-               "……\p"
-               "Be good and look after the house\n"
-               "with Grandpa and SLOWPOKE.\l"
-               "Love, Dad")
-    }
-    release
-}
+SlowpokeWellB1F_TrainerGruntM1WhenTalkText:
+	.string "Yeah, TEAM ROCKET\n"
+	.string "was broken up\l"
+	.string "three years ago.\p"
+	.string "But we continued\n"
+	.string "our activities\l"
+	.string "underground.\p"
+	.string "Now you can have\n"
+	.string "fun watching us\l"
+	.string "stir up trouble!$"
 
-script SlowpokeWell_B1F_EventScript_TaillessSlowpoke {
-    lock
-    faceplayer
-    waitse
-    playmoncry(SPECIES_SLOWPOKE, 2)
-    msgbox("It's a SLOWPOKE with its TAIL\n"
-           "cut off…")
-    waitmoncry
-    release
-}
+SlowpokeWellB1F_KurtSlowpokeWellVictoryMovementData:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	delay_8
+	delay_8
+	delay_8
+	walk_left
+	walk_up
+	walk_up
+	delay_8
+	delay_8
+	delay_8
+	face_left
+	step_end
+
+SlowpokeWellB1F_KurtLeaveSlowpokeWellText:
+	.string "KURT: Way to go,\n"
+	.string "{PLAYER}!\p"
+	.string "TEAM ROCKET has\n"
+	.string "taken off.\p"
+	.string "My back's better\n"
+	.string "too. Let's get out\l"
+	.string "of here.$"
+
+SlowpokeWellB1F_TrainerGruntM2::
+	trainerbattle_single TRAINER_ROCKET_SLOWPOKE_WELL_3, SlowpokeWellB1F_GruntM2SeenText, SlowpokeWellB1F_GruntM2BeatenText
+	goto SlowpokeWellB1F_TrainerGruntM2_Script
+
+SlowpokeWellB1F_GruntM2SeenText:
+	.string "Quit taking SLOW-\n"
+	.string "POKETAILS?\p"
+	.string "If we obeyed you,\n"
+	.string "TEAM ROCKET's rep\l"
+	.string "would be ruined!$"
+
+SlowpokeWellB1F_GruntM2BeatenText:
+	.string "Just…\n"
+	.string "Too strong…$"
+
+SlowpokeWellB1F_TrainerGruntM2_Script::
+	message SlowpokeWellB1F_GruntM2AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SlowpokeWellB1F_GruntM2AfterBattleText:
+	.string "We need the money,\n"
+	.string "but selling SLOW-\l"
+	.string "POKETAILS?\p"
+	.string "It's tough being a\n"
+	.string "ROCKET GRUNT!$"
+
+SlowpokeWellB1F_TrainerGruntF1::
+	trainerbattle_single TRAINER_ROCKET_SLOWPOKE_WELL_2, SlowpokeWellB1F_GruntF1SeenText, SlowpokeWellB1F_GruntF1BeatenText
+	goto SlowpokeWellB1F_TrainerGruntF1_Script
+
+SlowpokeWellB1F_GruntF1SeenText:
+	.string "Stop taking TAILS?\p"
+	.string "Yeah, just try to\n"
+	.string "defeat all of us!$"
+
+SlowpokeWellB1F_GruntF1BeatenText:
+	.string "You rotten brat!$"
+
+SlowpokeWellB1F_TrainerGruntF1_Script::
+	message SlowpokeWellB1F_GruntF1AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SlowpokeWellB1F_GruntF1AfterBattleText:
+	.string "SLOWPOKETAILS\n"
+	.string "grow back fast!\p"
+	.string "What's wrong with\n"
+	.string "selling them?$"
+
+SlowpokeWellB1FSlowpokeWithMailScript::
+	lock
+	faceplayer
+	playmoncry SPECIES_SLOWPOKE, 0
+	message SlowpokeWellB1FSlowpokeWithMailText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_ne SlowpokeWellB1FSlowpokeWithMailScript_ReadMail
+	closemessage
+	releaseall
+	end
+
+SlowpokeWellB1FSlowpokeWithMailText:
+	.string "A SLOWPOKE with\n"
+	.string "its TAIL cut off…\p"
+	.string "Huh? It has MAIL.\n"
+	.string "Read it?$"
+
+SlowpokeWellB1FSlowpokeWithMailScript_ReadMail::
+	message SlowpokeWellB1FSlowpokeMailText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SlowpokeWellB1FSlowpokeMailText:
+	.string "{PLAYER} read the\n"
+	.string "MAIL.\p"
+	.string "Be good and look\n"
+	.string "after the house\p"
+	.string "with Grandpa and\n"
+	.string "SLOWPOKE.\p"
+	.string "Love, Dad$"
+
+SlowpokeWellB1FTaillessSlowpokeScript::
+	lock
+	faceplayer
+	message SlowpokeWellB1FTaillessSlowpokeText
+	waitmessage
+	playmoncry SPECIES_SLOWPOKE, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SlowpokeWellB1FTaillessSlowpokeText:
+	.string "A SLOWPOKE with\n"
+	.string "its TAIL cut off…$"
+
+SlowpokeWellB1FBoulder::
+	lock
+	goto Crystal_Std_StrengthBoulderScript
+
+`

@@ -1,0 +1,2707 @@
+{
+ "TRAINER_ABE": {
+  "class": "BIRD_KEEPER",
+  "id": "ABE",
+  "slot": 12
+ },
+ "TRAINER_AL": {
+  "class": "BUG_CATCHER",
+  "id": "AL",
+  "slot": 39
+ },
+ "TRAINER_ALAN": {
+  "class": "SCHOOLBOY",
+  "id": "ALAN1",
+  "slot": 72
+ },
+ "TRAINER_ALBERT": {
+  "class": "YOUNGSTER",
+  "id": "ALBERT",
+  "slot": 14
+ },
+ "TRAINER_AMY_AND_MAY": {
+  "class": "TWINS",
+  "id": "AMYANDMAY1",
+  "slot": 37
+ },
+ "TRAINER_AMY_AND_MAY_REVERSED": {
+  "class": "TWINS",
+  "id": "AMYANDMAY2",
+  "slot": 855
+ },
+ "TRAINER_ANDREW": {
+  "class": "POKEMANIAC",
+  "id": "ANDREW",
+  "slot": 29
+ },
+ "TRAINER_ANTHONY_1": {
+  "class": "HIKER",
+  "id": "ANTHONY2",
+  "slot": 31
+ },
+ "TRAINER_ARNIE": {
+  "class": "BUG_CATCHER",
+  "id": "ARNIE1",
+  "slot": 64
+ },
+ "TRAINER_BAILEY": {
+  "class": "HIKER",
+  "id": "BAILEY",
+  "slot": 73
+ },
+ "TRAINER_BEAUTY_ANGELICA": {
+  "class": "BEAUTY",
+  "id": "ANGELICA",
+  "slot": 209
+ },
+ "TRAINER_BEAUTY_BRENDA": {
+  "class": "BEAUTY",
+  "id": "BRENDA",
+  "slot": 203
+ },
+ "TRAINER_BEAUTY_CARLENE": {
+  "class": "BEAUTY",
+  "id": "CARLENE",
+  "slot": 206
+ },
+ "TRAINER_BEAUTY_CAROLINE": {
+  "class": "BEAUTY",
+  "id": "CAROLINE",
+  "slot": 205
+ },
+ "TRAINER_BEAUTY_CASSIE": {
+  "class": "BEAUTY",
+  "id": "CASSIE",
+  "slot": 204
+ },
+ "TRAINER_BEAUTY_JACLYN": {
+  "class": "BEAUTY",
+  "id": "JACLYN",
+  "slot": 202
+ },
+ "TRAINER_BEAUTY_JESSICA": {
+  "class": "BEAUTY",
+  "id": "JESSICA",
+  "slot": 207
+ },
+ "TRAINER_BEAUTY_JULIA": {
+  "class": "BEAUTY",
+  "id": "JULIA",
+  "slot": 212
+ },
+ "TRAINER_BEAUTY_JULIE": {
+  "class": "BEAUTY",
+  "id": "JULIE",
+  "slot": 201
+ },
+ "TRAINER_BEAUTY_KENDRA": {
+  "class": "BEAUTY",
+  "id": "KENDRA",
+  "slot": 210
+ },
+ "TRAINER_BEAUTY_OLIVIA": {
+  "class": "BEAUTY",
+  "id": "OLIVIA",
+  "slot": 215
+ },
+ "TRAINER_BEAUTY_RACHAEL": {
+  "class": "BEAUTY",
+  "id": "RACHAEL",
+  "slot": 208
+ },
+ "TRAINER_BEAUTY_THERESA": {
+  "class": "BEAUTY",
+  "id": "THERESA",
+  "slot": 213
+ },
+ "TRAINER_BEAUTY_VALERIE": {
+  "class": "BEAUTY",
+  "id": "VALERIE",
+  "slot": 214
+ },
+ "TRAINER_BEAUTY_VERONICA": {
+  "class": "BEAUTY",
+  "id": "VERONICA",
+  "slot": 211
+ },
+ "TRAINER_BENNY": {
+  "class": "BUG_CATCHER",
+  "id": "BUG_CATCHER_BENNY",
+  "slot": 38
+ },
+ "TRAINER_BEVERLY": {
+  "class": "POKEFANF",
+  "id": "BEVERLY1",
+  "slot": 68
+ },
+ "TRAINER_BIKER_BENNY": {
+  "class": "BIKER",
+  "id": "BIKER_BENNY",
+  "slot": 388
+ },
+ "TRAINER_BIKER_CHARLES": {
+  "class": "BIKER",
+  "id": "CHARLES",
+  "slot": 393
+ },
+ "TRAINER_BIKER_DWAYNE": {
+  "class": "BIKER",
+  "id": "DWAYNE",
+  "slot": 390
+ },
+ "TRAINER_BIKER_GLENN": {
+  "class": "BIKER",
+  "id": "GLENN",
+  "slot": 396
+ },
+ "TRAINER_BIKER_HARRIS": {
+  "class": "BIKER",
+  "id": "HARRIS",
+  "slot": 391
+ },
+ "TRAINER_BIKER_JOEL": {
+  "class": "BIKER",
+  "id": "JOEL",
+  "slot": 395
+ },
+ "TRAINER_BIKER_KAZU": {
+  "class": "BIKER",
+  "id": "KAZU",
+  "slot": 389
+ },
+ "TRAINER_BIKER_RILEY": {
+  "class": "BIKER",
+  "id": "RILEY",
+  "slot": 394
+ },
+ "TRAINER_BIKER_ZEKE": {
+  "class": "BIKER",
+  "id": "ZEKE",
+  "slot": 392
+ },
+ "TRAINER_BILL": {
+  "class": "FIREBREATHER",
+  "id": "BILL",
+  "slot": 26
+ },
+ "TRAINER_BIRD_KEEPER_BOB": {
+  "class": "BIRD_KEEPER",
+  "id": "BOB",
+  "slot": 140
+ },
+ "TRAINER_BIRD_KEEPER_BORIS": {
+  "class": "BIRD_KEEPER",
+  "id": "BORIS",
+  "slot": 139
+ },
+ "TRAINER_BIRD_KEEPER_BRET": {
+  "class": "BIRD_KEEPER",
+  "id": "BRET",
+  "slot": 144
+ },
+ "TRAINER_BIRD_KEEPER_DENIS": {
+  "class": "BIRD_KEEPER",
+  "id": "DENIS",
+  "slot": 135
+ },
+ "TRAINER_BIRD_KEEPER_HANK": {
+  "class": "BIRD_KEEPER",
+  "id": "HANK",
+  "slot": 137
+ },
+ "TRAINER_BIRD_KEEPER_JOSE_1": {
+  "class": "BIRD_KEEPER",
+  "id": "JOSE1",
+  "slot": 141
+ },
+ "TRAINER_BIRD_KEEPER_JOSE_2": {
+  "class": "BIRD_KEEPER",
+  "id": "JOSE2",
+  "slot": 142
+ },
+ "TRAINER_BIRD_KEEPER_JOSE_3": {
+  "class": "BIRD_KEEPER",
+  "id": "JOSE3",
+  "slot": 145
+ },
+ "TRAINER_BIRD_KEEPER_PERRY": {
+  "class": "BIRD_KEEPER",
+  "id": "PERRY",
+  "slot": 143
+ },
+ "TRAINER_BIRD_KEEPER_ROY": {
+  "class": "BIRD_KEEPER",
+  "id": "ROY",
+  "slot": 138
+ },
+ "TRAINER_BIRD_KEEPER_THEO": {
+  "class": "BIRD_KEEPER",
+  "id": "THEO",
+  "slot": 133
+ },
+ "TRAINER_BIRD_KEEPER_TOBY": {
+  "class": "BIRD_KEEPER",
+  "id": "TOBY",
+  "slot": 134
+ },
+ "TRAINER_BIRD_KEEPER_VANCE_1": {
+  "class": "BIRD_KEEPER",
+  "id": "VANCE1",
+  "slot": 136
+ },
+ "TRAINER_BIRD_KEEPER_VANCE_2": {
+  "class": "BIRD_KEEPER",
+  "id": "VANCE2",
+  "slot": 146
+ },
+ "TRAINER_BIRD_KEEPER_VANCE_3": {
+  "class": "BIRD_KEEPER",
+  "id": "VANCE3",
+  "slot": 147
+ },
+ "TRAINER_BLACKBELT_KENJI_1": {
+  "class": "BLACKBELT_T",
+  "id": "KENJI1",
+  "slot": 411
+ },
+ "TRAINER_BLACKBELT_KENJI_2": {
+  "class": "BLACKBELT_T",
+  "id": "KENJI2",
+  "slot": 413
+ },
+ "TRAINER_BLACKBELT_KENJI_3": {
+  "class": "BLACKBELT_T",
+  "id": "KENJI3",
+  "slot": 418
+ },
+ "TRAINER_BLACKBELT_KIYO": {
+  "class": "BLACKBELT_T",
+  "id": "KIYO",
+  "slot": 416
+ },
+ "TRAINER_BLACKBELT_LAO": {
+  "class": "BLACKBELT_T",
+  "id": "LAO",
+  "slot": 414
+ },
+ "TRAINER_BLACKBELT_LUNG": {
+  "class": "BLACKBELT_T",
+  "id": "LUNG",
+  "slot": 417
+ },
+ "TRAINER_BLACKBELT_NOB": {
+  "class": "BLACKBELT_T",
+  "id": "NOB",
+  "slot": 415
+ },
+ "TRAINER_BLACKBELT_WAI": {
+  "class": "BLACKBELT_T",
+  "id": "WAI",
+  "slot": 419
+ },
+ "TRAINER_BLACKBELT_YOSHI": {
+  "class": "BLACKBELT_T",
+  "id": "YOSHI",
+  "slot": 412
+ },
+ "TRAINER_BLAINE": {
+  "class": "BLAINE",
+  "id": "BLAINE1",
+  "slot": 397
+ },
+ "TRAINER_BLUE": {
+  "class": "BLUE",
+  "id": "BLUE1",
+  "slot": 511
+ },
+ "TRAINER_BOARDER_BRAD": {
+  "class": "BOARDER",
+  "id": "BRAD",
+  "slot": 476
+ },
+ "TRAINER_BOARDER_DOUGLAS": {
+  "class": "BOARDER",
+  "id": "DOUGLAS",
+  "slot": 477
+ },
+ "TRAINER_BOARDER_RONALD": {
+  "class": "BOARDER",
+  "id": "RONALD",
+  "slot": 475
+ },
+ "TRAINER_BRANDON": {
+  "class": "POKEFANM",
+  "id": "BRANDON",
+  "slot": 46
+ },
+ "TRAINER_BRIDGET": {
+  "class": "LASS",
+  "id": "BRIDGET",
+  "slot": 51
+ },
+ "TRAINER_BROCK": {
+  "class": "BROCK",
+  "id": "BROCK1",
+  "slot": 98
+ },
+ "TRAINER_BROOKE": {
+  "class": "PICNICKER",
+  "id": "BROOKE",
+  "slot": 60
+ },
+ "TRAINER_BRUNO": {
+  "class": "BRUNO",
+  "id": "BRUNO1",
+  "slot": 94
+ },
+ "TRAINER_BRYAN": {
+  "class": "BIRD_KEEPER",
+  "id": "BRYAN",
+  "slot": 62
+ },
+ "TRAINER_BUGSY": {
+  "class": "BUGSY",
+  "id": "BUGSY1",
+  "slot": 266
+ },
+ "TRAINER_BUG_CATCHER_ARNIE_2": {
+  "class": "BUG_CATCHER",
+  "id": "ARNIE2",
+  "slot": 277
+ },
+ "TRAINER_BUG_CATCHER_ARNIE_3": {
+  "class": "BUG_CATCHER",
+  "id": "ARNIE3",
+  "slot": 278
+ },
+ "TRAINER_BUG_CATCHER_ARNIE_4": {
+  "class": "BUG_CATCHER",
+  "id": "ARNIE4",
+  "slot": 279
+ },
+ "TRAINER_BUG_CATCHER_ARNIE_5": {
+  "class": "BUG_CATCHER",
+  "id": "ARNIE5",
+  "slot": 280
+ },
+ "TRAINER_BUG_CATCHER_DOUG": {
+  "class": "BUG_CATCHER",
+  "id": "DOUG",
+  "slot": 276
+ },
+ "TRAINER_BUG_CATCHER_ED": {
+  "class": "BUG_CATCHER",
+  "id": "ED",
+  "slot": 274
+ },
+ "TRAINER_BUG_CATCHER_KEN": {
+  "class": "BUG_CATCHER",
+  "id": "KEN",
+  "slot": 275
+ },
+ "TRAINER_BUG_CATCHER_ROB": {
+  "class": "BUG_CATCHER",
+  "id": "ROB",
+  "slot": 273
+ },
+ "TRAINER_BURGLAR_COREY": {
+  "class": "BURGLAR",
+  "id": "COREY",
+  "slot": 400
+ },
+ "TRAINER_BURGLAR_DUNCAN": {
+  "class": "BURGLAR",
+  "id": "DUNCAN",
+  "slot": 398
+ },
+ "TRAINER_BURGLAR_EDDIE": {
+  "class": "BURGLAR",
+  "id": "EDDIE",
+  "slot": 399
+ },
+ "TRAINER_CALVIN": {
+  "class": "POKEMANIAC",
+  "id": "CALVIN",
+  "slot": 30
+ },
+ "TRAINER_CAL_CAL_1": {
+  "class": "CAL",
+  "id": "CAL1",
+  "slot": 91
+ },
+ "TRAINER_CAL_CAL_2": {
+  "class": "CAL",
+  "id": "CAL2",
+  "slot": 92
+ },
+ "TRAINER_CAL_CAL_3": {
+  "class": "CAL",
+  "id": "CAL3",
+  "slot": 93
+ },
+ "TRAINER_CAMPER_BARRY": {
+  "class": "CAMPER",
+  "id": "BARRY",
+  "slot": 448
+ },
+ "TRAINER_CAMPER_DALE": {
+  "class": "CAMPER",
+  "id": "DALE",
+  "slot": 453
+ },
+ "TRAINER_CAMPER_DAVID": {
+  "class": "CAMPER",
+  "id": "DAVID",
+  "slot": 456
+ },
+ "TRAINER_CAMPER_DEAN": {
+  "class": "CAMPER",
+  "id": "DEAN",
+  "slot": 450
+ },
+ "TRAINER_CAMPER_HARVEY": {
+  "class": "CAMPER",
+  "id": "HARVEY",
+  "slot": 452
+ },
+ "TRAINER_CAMPER_JERRY": {
+  "class": "CAMPER",
+  "id": "JERRY",
+  "slot": 458
+ },
+ "TRAINER_CAMPER_JOHN": {
+  "class": "CAMPER",
+  "id": "JOHN",
+  "slot": 457
+ },
+ "TRAINER_CAMPER_LEROY": {
+  "class": "CAMPER",
+  "id": "LEROY",
+  "slot": 455
+ },
+ "TRAINER_CAMPER_LLOYD": {
+  "class": "CAMPER",
+  "id": "LLOYD",
+  "slot": 449
+ },
+ "TRAINER_CAMPER_QUENTIN": {
+  "class": "CAMPER",
+  "id": "QUENTIN",
+  "slot": 460
+ },
+ "TRAINER_CAMPER_SID": {
+  "class": "CAMPER",
+  "id": "SID",
+  "slot": 451
+ },
+ "TRAINER_CAMPER_SPENCER": {
+  "class": "CAMPER",
+  "id": "SPENCER",
+  "slot": 459
+ },
+ "TRAINER_CAMPER_THOMAS": {
+  "class": "CAMPER",
+  "id": "THOMAS",
+  "slot": 454
+ },
+ "TRAINER_CARRIE": {
+  "class": "LASS",
+  "id": "CARRIE",
+  "slot": 50
+ },
+ "TRAINER_CHAMPION_LANCE": {
+  "class": "CHAMPION",
+  "id": "LANCE",
+  "slot": 97
+ },
+ "TRAINER_CHOW": {
+  "class": "SAGE",
+  "id": "CHOW",
+  "slot": 6
+ },
+ "TRAINER_CHUCK": {
+  "class": "CHUCK",
+  "id": "CHUCK1",
+  "slot": 79
+ },
+ "TRAINER_CLAIR": {
+  "class": "CLAIR",
+  "id": "CLAIR1",
+  "slot": 80
+ },
+ "TRAINER_COOLTRAINER_F_BETH_1": {
+  "class": "COOLTRAINERF",
+  "id": "BETH1",
+  "slot": 189
+ },
+ "TRAINER_COOLTRAINER_F_BETH_2": {
+  "class": "COOLTRAINERF",
+  "id": "BETH2",
+  "slot": 192
+ },
+ "TRAINER_COOLTRAINER_F_BETH_3": {
+  "class": "COOLTRAINERF",
+  "id": "BETH3",
+  "slot": 197
+ },
+ "TRAINER_COOLTRAINER_F_CARA": {
+  "class": "COOLTRAINERF",
+  "id": "CARA",
+  "slot": 200
+ },
+ "TRAINER_COOLTRAINER_F_CAROL": {
+  "class": "COOLTRAINERF",
+  "id": "CAROL",
+  "slot": 193
+ },
+ "TRAINER_COOLTRAINER_F_CYBIL": {
+  "class": "COOLTRAINERF",
+  "id": "CYBIL",
+  "slot": 196
+ },
+ "TRAINER_COOLTRAINER_F_EMMA": {
+  "class": "COOLTRAINERF",
+  "id": "EMMA",
+  "slot": 195
+ },
+ "TRAINER_COOLTRAINER_F_FRAN": {
+  "class": "COOLTRAINERF",
+  "id": "FRAN",
+  "slot": 185
+ },
+ "TRAINER_COOLTRAINER_F_GWEN": {
+  "class": "COOLTRAINERF",
+  "id": "GWEN",
+  "slot": 183
+ },
+ "TRAINER_COOLTRAINER_F_JOYCE": {
+  "class": "COOLTRAINERF",
+  "id": "JOYCE",
+  "slot": 188
+ },
+ "TRAINER_COOLTRAINER_F_KELLY": {
+  "class": "COOLTRAINERF",
+  "id": "KELLY",
+  "slot": 187
+ },
+ "TRAINER_COOLTRAINER_F_LOIS": {
+  "class": "COOLTRAINERF",
+  "id": "LOIS",
+  "slot": 184
+ },
+ "TRAINER_COOLTRAINER_F_LOLA": {
+  "class": "COOLTRAINERF",
+  "id": "LOLA",
+  "slot": 186
+ },
+ "TRAINER_COOLTRAINER_F_MEGAN": {
+  "class": "COOLTRAINERF",
+  "id": "MEGAN",
+  "slot": 191
+ },
+ "TRAINER_COOLTRAINER_F_QUINN": {
+  "class": "COOLTRAINERF",
+  "id": "QUINN",
+  "slot": 194
+ },
+ "TRAINER_COOLTRAINER_F_REENA_1": {
+  "class": "COOLTRAINERF",
+  "id": "REENA1",
+  "slot": 190
+ },
+ "TRAINER_COOLTRAINER_F_REENA_2": {
+  "class": "COOLTRAINERF",
+  "id": "REENA2",
+  "slot": 198
+ },
+ "TRAINER_COOLTRAINER_F_REENA_3": {
+  "class": "COOLTRAINERF",
+  "id": "REENA3",
+  "slot": 199
+ },
+ "TRAINER_COOLTRAINER_M_AARON": {
+  "class": "COOLTRAINERM",
+  "id": "AARON",
+  "slot": 164
+ },
+ "TRAINER_COOLTRAINER_M_ALLEN": {
+  "class": "COOLTRAINERM",
+  "id": "ALLEN",
+  "slot": 181
+ },
+ "TRAINER_COOLTRAINER_M_ANDY": {
+  "class": "COOLTRAINERM",
+  "id": "ANDY",
+  "slot": 176
+ },
+ "TRAINER_COOLTRAINER_M_BLAKE": {
+  "class": "COOLTRAINERM",
+  "id": "BLAKE",
+  "slot": 173
+ },
+ "TRAINER_COOLTRAINER_M_BRIAN": {
+  "class": "COOLTRAINERM",
+  "id": "BRIAN",
+  "slot": 174
+ },
+ "TRAINER_COOLTRAINER_M_CODY": {
+  "class": "COOLTRAINERM",
+  "id": "CODY",
+  "slot": 166
+ },
+ "TRAINER_COOLTRAINER_M_DARIN": {
+  "class": "COOLTRAINERM",
+  "id": "DARIN",
+  "slot": 182
+ },
+ "TRAINER_COOLTRAINER_M_ERICK": {
+  "class": "COOLTRAINERM",
+  "id": "ERICK",
+  "slot": 175
+ },
+ "TRAINER_COOLTRAINER_M_GAVEN_1": {
+  "class": "COOLTRAINERM",
+  "id": "GAVEN1",
+  "slot": 168
+ },
+ "TRAINER_COOLTRAINER_M_GAVEN_2": {
+  "class": "COOLTRAINERM",
+  "id": "GAVEN2",
+  "slot": 169
+ },
+ "TRAINER_COOLTRAINER_M_GAVEN_3": {
+  "class": "COOLTRAINERM",
+  "id": "GAVEN3",
+  "slot": 172
+ },
+ "TRAINER_COOLTRAINER_M_JAKE": {
+  "class": "COOLTRAINERM",
+  "id": "JAKE",
+  "slot": 171
+ },
+ "TRAINER_COOLTRAINER_M_KEVIN": {
+  "class": "COOLTRAINERM",
+  "id": "KEVIN",
+  "slot": 179
+ },
+ "TRAINER_COOLTRAINER_M_MIKE": {
+  "class": "COOLTRAINERM",
+  "id": "MIKE",
+  "slot": 167
+ },
+ "TRAINER_COOLTRAINER_M_NICK": {
+  "class": "COOLTRAINERM",
+  "id": "NICK",
+  "slot": 163
+ },
+ "TRAINER_COOLTRAINER_M_PAUL": {
+  "class": "COOLTRAINERM",
+  "id": "PAUL",
+  "slot": 165
+ },
+ "TRAINER_COOLTRAINER_M_RYAN": {
+  "class": "COOLTRAINERM",
+  "id": "RYAN",
+  "slot": 170
+ },
+ "TRAINER_COOLTRAINER_M_SEAN": {
+  "class": "COOLTRAINERM",
+  "id": "SEAN",
+  "slot": 178
+ },
+ "TRAINER_COOLTRAINER_M_STEVE": {
+  "class": "COOLTRAINERM",
+  "id": "STEVE",
+  "slot": 180
+ },
+ "TRAINER_COOLTRAINER_M_TYLER": {
+  "class": "COOLTRAINERM",
+  "id": "TYLER",
+  "slot": 177
+ },
+ "TRAINER_CRYSTAL_PHONE_ANTHONY_1": {
+  "class": "HIKER",
+  "id": "ANTHONY1",
+  "slot": 872
+ },
+ "TRAINER_CRYSTAL_PHONE_ANTHONY_2": {
+  "class": "HIKER",
+  "id": "ANTHONY3",
+  "slot": 873
+ },
+ "TRAINER_CRYSTAL_PHONE_ANTHONY_3": {
+  "class": "HIKER",
+  "id": "ANTHONY4",
+  "slot": 874
+ },
+ "TRAINER_CRYSTAL_PHONE_ANTHONY_4": {
+  "class": "HIKER",
+  "id": "ANTHONY5",
+  "slot": 875
+ },
+ "TRAINER_CRYSTAL_PHONE_GINA_1": {
+  "class": "PICNICKER",
+  "id": "GINA2",
+  "slot": 880
+ },
+ "TRAINER_CRYSTAL_PHONE_GINA_2": {
+  "class": "PICNICKER",
+  "id": "GINA3",
+  "slot": 881
+ },
+ "TRAINER_CRYSTAL_PHONE_GINA_3": {
+  "class": "PICNICKER",
+  "id": "GINA4",
+  "slot": 882
+ },
+ "TRAINER_CRYSTAL_PHONE_GINA_4": {
+  "class": "PICNICKER",
+  "id": "GINA5",
+  "slot": 883
+ },
+ "TRAINER_CRYSTAL_PHONE_JOEY_1": {
+  "class": "YOUNGSTER",
+  "id": "JOEY2",
+  "slot": 856
+ },
+ "TRAINER_CRYSTAL_PHONE_JOEY_2": {
+  "class": "YOUNGSTER",
+  "id": "JOEY3",
+  "slot": 857
+ },
+ "TRAINER_CRYSTAL_PHONE_JOEY_3": {
+  "class": "YOUNGSTER",
+  "id": "JOEY4",
+  "slot": 858
+ },
+ "TRAINER_CRYSTAL_PHONE_JOEY_4": {
+  "class": "YOUNGSTER",
+  "id": "JOEY5",
+  "slot": 859
+ },
+ "TRAINER_CRYSTAL_PHONE_LIZ_1": {
+  "class": "PICNICKER",
+  "id": "LIZ2",
+  "slot": 868
+ },
+ "TRAINER_CRYSTAL_PHONE_LIZ_2": {
+  "class": "PICNICKER",
+  "id": "LIZ3",
+  "slot": 869
+ },
+ "TRAINER_CRYSTAL_PHONE_LIZ_3": {
+  "class": "PICNICKER",
+  "id": "LIZ4",
+  "slot": 870
+ },
+ "TRAINER_CRYSTAL_PHONE_LIZ_4": {
+  "class": "PICNICKER",
+  "id": "LIZ5",
+  "slot": 871
+ },
+ "TRAINER_CRYSTAL_PHONE_RALPH_1": {
+  "class": "FISHER",
+  "id": "RALPH2",
+  "slot": 864
+ },
+ "TRAINER_CRYSTAL_PHONE_RALPH_2": {
+  "class": "FISHER",
+  "id": "RALPH3",
+  "slot": 865
+ },
+ "TRAINER_CRYSTAL_PHONE_RALPH_3": {
+  "class": "FISHER",
+  "id": "RALPH4",
+  "slot": 866
+ },
+ "TRAINER_CRYSTAL_PHONE_RALPH_4": {
+  "class": "FISHER",
+  "id": "RALPH5",
+  "slot": 867
+ },
+ "TRAINER_CRYSTAL_PHONE_TODD_1": {
+  "class": "CAMPER",
+  "id": "TODD2",
+  "slot": 876
+ },
+ "TRAINER_CRYSTAL_PHONE_TODD_2": {
+  "class": "CAMPER",
+  "id": "TODD3",
+  "slot": 877
+ },
+ "TRAINER_CRYSTAL_PHONE_TODD_3": {
+  "class": "CAMPER",
+  "id": "TODD4",
+  "slot": 878
+ },
+ "TRAINER_CRYSTAL_PHONE_TODD_4": {
+  "class": "CAMPER",
+  "id": "TODD5",
+  "slot": 879
+ },
+ "TRAINER_CRYSTAL_PHONE_WADE_1": {
+  "class": "BUG_CATCHER",
+  "id": "WADE2",
+  "slot": 860
+ },
+ "TRAINER_CRYSTAL_PHONE_WADE_2": {
+  "class": "BUG_CATCHER",
+  "id": "WADE3",
+  "slot": 861
+ },
+ "TRAINER_CRYSTAL_PHONE_WADE_3": {
+  "class": "BUG_CATCHER",
+  "id": "WADE4",
+  "slot": 862
+ },
+ "TRAINER_CRYSTAL_PHONE_WADE_4": {
+  "class": "BUG_CATCHER",
+  "id": "WADE5",
+  "slot": 863
+ },
+ "TRAINER_DANIEL": {
+  "class": "HIKER",
+  "id": "DANIEL",
+  "slot": 22
+ },
+ "TRAINER_DIRK": {
+  "class": "OFFICER",
+  "id": "DIRK",
+  "slot": 66
+ },
+ "TRAINER_DON": {
+  "class": "BUG_CATCHER",
+  "id": "DON",
+  "slot": 3
+ },
+ "TRAINER_DONALD": {
+  "class": "POKEMANIAC",
+  "id": "DONALD",
+  "slot": 57
+ },
+ "TRAINER_EDMOND": {
+  "class": "SAGE",
+  "id": "EDMOND",
+  "slot": 7
+ },
+ "TRAINER_ELLIOT": {
+  "class": "CAMPER",
+  "id": "ELLIOT",
+  "slot": 59
+ },
+ "TRAINER_ERIC": {
+  "class": "SUPER_NERD",
+  "id": "ERIC",
+  "slot": 54
+ },
+ "TRAINER_ERIKA": {
+  "class": "ERIKA",
+  "id": "ERIKA1",
+  "slot": 106
+ },
+ "TRAINER_ERIN": {
+  "class": "PICNICKER",
+  "id": "ERIN1",
+  "slot": 75
+ },
+ "TRAINER_EXECUTIVE_F_1": {
+  "class": "EXECUTIVEF",
+  "id": "EXECUTIVEF_1",
+  "slot": 461
+ },
+ "TRAINER_EXECUTIVE_F_2": {
+  "class": "EXECUTIVEF",
+  "id": "EXECUTIVEF_2",
+  "slot": 462
+ },
+ "TRAINER_EXECUTIVE_M_1": {
+  "class": "EXECUTIVEM",
+  "id": "EXECUTIVEM_1",
+  "slot": 420
+ },
+ "TRAINER_EXECUTIVE_M_2": {
+  "class": "EXECUTIVEM",
+  "id": "EXECUTIVEM_2",
+  "slot": 421
+ },
+ "TRAINER_EXECUTIVE_M_3": {
+  "class": "EXECUTIVEM",
+  "id": "EXECUTIVEM_3",
+  "slot": 422
+ },
+ "TRAINER_EXECUTIVE_M_4": {
+  "class": "EXECUTIVEM",
+  "id": "EXECUTIVEM_4",
+  "slot": 423
+ },
+ "TRAINER_FALKNER": {
+  "class": "FALKNER",
+  "id": "FALKNER1",
+  "slot": 265
+ },
+ "TRAINER_FIREBREATHER_BURT": {
+  "class": "FIREBREATHER",
+  "id": "BURT",
+  "slot": 404
+ },
+ "TRAINER_FIREBREATHER_DICK": {
+  "class": "FIREBREATHER",
+  "id": "DICK",
+  "slot": 402
+ },
+ "TRAINER_FIREBREATHER_LYLE": {
+  "class": "FIREBREATHER",
+  "id": "LYLE",
+  "slot": 405
+ },
+ "TRAINER_FIREBREATHER_NED": {
+  "class": "FIREBREATHER",
+  "id": "NED",
+  "slot": 403
+ },
+ "TRAINER_FIREBREATHER_OTIS": {
+  "class": "FIREBREATHER",
+  "id": "OTIS",
+  "slot": 401
+ },
+ "TRAINER_FISHER_ANDRE": {
+  "class": "FISHER",
+  "id": "ANDRE",
+  "slot": 285
+ },
+ "TRAINER_FISHER_ARNOLD": {
+  "class": "FISHER",
+  "id": "ARNOLD",
+  "slot": 281
+ },
+ "TRAINER_FISHER_BARNEY": {
+  "class": "FISHER",
+  "id": "BARNEY",
+  "slot": 293
+ },
+ "TRAINER_FISHER_EDGAR": {
+  "class": "FISHER",
+  "id": "EDGAR",
+  "slot": 289
+ },
+ "TRAINER_FISHER_JONAH": {
+  "class": "FISHER",
+  "id": "JONAH",
+  "slot": 290
+ },
+ "TRAINER_FISHER_KYLE": {
+  "class": "FISHER",
+  "id": "KYLE",
+  "slot": 282
+ },
+ "TRAINER_FISHER_MARTIN": {
+  "class": "FISHER",
+  "id": "MARTIN",
+  "slot": 291
+ },
+ "TRAINER_FISHER_MARVIN": {
+  "class": "FISHER",
+  "id": "MARVIN",
+  "slot": 283
+ },
+ "TRAINER_FISHER_RAYMOND": {
+  "class": "FISHER",
+  "id": "RAYMOND",
+  "slot": 286
+ },
+ "TRAINER_FISHER_SCOTT": {
+  "class": "FISHER",
+  "id": "SCOTT",
+  "slot": 297
+ },
+ "TRAINER_FISHER_STEPHEN": {
+  "class": "FISHER",
+  "id": "STEPHEN",
+  "slot": 292
+ },
+ "TRAINER_FISHER_TULLY_1": {
+  "class": "FISHER",
+  "id": "TULLY1",
+  "slot": 284
+ },
+ "TRAINER_FISHER_TULLY_2": {
+  "class": "FISHER",
+  "id": "TULLY2",
+  "slot": 294
+ },
+ "TRAINER_FISHER_TULLY_3": {
+  "class": "FISHER",
+  "id": "TULLY3",
+  "slot": 295
+ },
+ "TRAINER_FISHER_TULLY_4": {
+  "class": "FISHER",
+  "id": "TULLY4",
+  "slot": 299
+ },
+ "TRAINER_FISHER_WILTON_1": {
+  "class": "FISHER",
+  "id": "WILTON1",
+  "slot": 288
+ },
+ "TRAINER_FISHER_WILTON_2": {
+  "class": "FISHER",
+  "id": "WILTON2",
+  "slot": 296
+ },
+ "TRAINER_FISHER_WILTON_3": {
+  "class": "FISHER",
+  "id": "WILTON3",
+  "slot": 298
+ },
+ "TRAINER_GENTLEMAN_ALFRED": {
+  "class": "GENTLEMAN",
+  "id": "ALFRED",
+  "slot": 259
+ },
+ "TRAINER_GENTLEMAN_EDWARD": {
+  "class": "GENTLEMAN",
+  "id": "EDWARD",
+  "slot": 256
+ },
+ "TRAINER_GENTLEMAN_GREGORY": {
+  "class": "GENTLEMAN",
+  "id": "GREGORY",
+  "slot": 257
+ },
+ "TRAINER_GENTLEMAN_PRESTON": {
+  "class": "GENTLEMAN",
+  "id": "PRESTON",
+  "slot": 255
+ },
+ "TRAINER_GENTLEMAN_VIRGIL": {
+  "class": "GENTLEMAN",
+  "id": "VIRGIL",
+  "slot": 258
+ },
+ "TRAINER_GINA": {
+  "class": "PICNICKER",
+  "id": "GINA1",
+  "slot": 44
+ },
+ "TRAINER_GORDON": {
+  "class": "YOUNGSTER",
+  "id": "GORDON",
+  "slot": 20
+ },
+ "TRAINER_GRUNT_F_2": {
+  "class": "GRUNTF",
+  "id": "GRUNTF_2",
+  "slot": 512
+ },
+ "TRAINER_GRUNT_F_3": {
+  "class": "GRUNTF",
+  "id": "GRUNTF_3",
+  "slot": 513
+ },
+ "TRAINER_GRUNT_F_4": {
+  "class": "GRUNTF",
+  "id": "GRUNTF_4",
+  "slot": 514
+ },
+ "TRAINER_GRUNT_F_5": {
+  "class": "GRUNTF",
+  "id": "GRUNTF_5",
+  "slot": 515
+ },
+ "TRAINER_GRUNT_M_10": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_10",
+  "slot": 234
+ },
+ "TRAINER_GRUNT_M_11": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_11",
+  "slot": 235
+ },
+ "TRAINER_GRUNT_M_12": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_12",
+  "slot": 236
+ },
+ "TRAINER_GRUNT_M_13": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_13",
+  "slot": 237
+ },
+ "TRAINER_GRUNT_M_14": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_14",
+  "slot": 238
+ },
+ "TRAINER_GRUNT_M_15": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_15",
+  "slot": 239
+ },
+ "TRAINER_GRUNT_M_16": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_16",
+  "slot": 240
+ },
+ "TRAINER_GRUNT_M_17": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_17",
+  "slot": 241
+ },
+ "TRAINER_GRUNT_M_18": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_18",
+  "slot": 242
+ },
+ "TRAINER_GRUNT_M_19": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_19",
+  "slot": 243
+ },
+ "TRAINER_GRUNT_M_20": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_20",
+  "slot": 244
+ },
+ "TRAINER_GRUNT_M_21": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_21",
+  "slot": 245
+ },
+ "TRAINER_GRUNT_M_22": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_22",
+  "slot": 246
+ },
+ "TRAINER_GRUNT_M_23": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_23",
+  "slot": 247
+ },
+ "TRAINER_GRUNT_M_24": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_24",
+  "slot": 248
+ },
+ "TRAINER_GRUNT_M_25": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_25",
+  "slot": 249
+ },
+ "TRAINER_GRUNT_M_26": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_26",
+  "slot": 250
+ },
+ "TRAINER_GRUNT_M_27": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_27",
+  "slot": 251
+ },
+ "TRAINER_GRUNT_M_28": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_28",
+  "slot": 252
+ },
+ "TRAINER_GRUNT_M_3": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_3",
+  "slot": 226
+ },
+ "TRAINER_GRUNT_M_30": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_30",
+  "slot": 253
+ },
+ "TRAINER_GRUNT_M_31": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_31",
+  "slot": 254
+ },
+ "TRAINER_GRUNT_M_4": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_4",
+  "slot": 228
+ },
+ "TRAINER_GRUNT_M_5": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_5",
+  "slot": 229
+ },
+ "TRAINER_GRUNT_M_6": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_6",
+  "slot": 230
+ },
+ "TRAINER_GRUNT_M_7": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_7",
+  "slot": 231
+ },
+ "TRAINER_GRUNT_M_8": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_8",
+  "slot": 232
+ },
+ "TRAINER_GRUNT_M_9": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_9",
+  "slot": 233
+ },
+ "TRAINER_GUITARIST_CLYDE": {
+  "class": "GUITARIST",
+  "id": "CLYDE",
+  "slot": 374
+ },
+ "TRAINER_GUITARIST_VINCENT": {
+  "class": "GUITARIST",
+  "id": "VINCENT",
+  "slot": 375
+ },
+ "TRAINER_HENRY": {
+  "class": "FISHER",
+  "id": "HENRY",
+  "slot": 17
+ },
+ "TRAINER_HIKER_BENJAMIN": {
+  "class": "HIKER",
+  "id": "BENJAMIN",
+  "slot": 376
+ },
+ "TRAINER_HIKER_ERIK": {
+  "class": "HIKER",
+  "id": "ERIK",
+  "slot": 377
+ },
+ "TRAINER_HIKER_JIM": {
+  "class": "HIKER",
+  "id": "JIM",
+  "slot": 385
+ },
+ "TRAINER_HIKER_KENNY": {
+  "class": "HIKER",
+  "id": "KENNY",
+  "slot": 384
+ },
+ "TRAINER_HIKER_MICHAEL": {
+  "class": "HIKER",
+  "id": "MICHAEL",
+  "slot": 378
+ },
+ "TRAINER_HIKER_NOLAND": {
+  "class": "HIKER",
+  "id": "NOLAND",
+  "slot": 382
+ },
+ "TRAINER_HIKER_PARRY_1": {
+  "class": "HIKER",
+  "id": "PARRY1",
+  "slot": 379
+ },
+ "TRAINER_HIKER_PARRY_2": {
+  "class": "HIKER",
+  "id": "PARRY2",
+  "slot": 386
+ },
+ "TRAINER_HIKER_PARRY_3": {
+  "class": "HIKER",
+  "id": "PARRY3",
+  "slot": 387
+ },
+ "TRAINER_HIKER_SIDNEY": {
+  "class": "HIKER",
+  "id": "SIDNEY",
+  "slot": 383
+ },
+ "TRAINER_HIKER_TIM": {
+  "class": "HIKER",
+  "id": "TIM",
+  "slot": 381
+ },
+ "TRAINER_HIKER_TIMOTHY": {
+  "class": "HIKER",
+  "id": "TIMOTHY",
+  "slot": 380
+ },
+ "TRAINER_IAN": {
+  "class": "YOUNGSTER",
+  "id": "IAN",
+  "slot": 43
+ },
+ "TRAINER_IRENE": {
+  "class": "COOLTRAINERF",
+  "id": "IRENE",
+  "slot": 47
+ },
+ "TRAINER_IRWIN": {
+  "class": "JUGGLER",
+  "id": "IRWIN1",
+  "slot": 65
+ },
+ "TRAINER_ISAAC": {
+  "class": "POKEMANIAC",
+  "id": "ISSAC",
+  "slot": 56
+ },
+ "TRAINER_IVAN": {
+  "class": "CAMPER",
+  "id": "IVAN",
+  "slot": 58
+ },
+ "TRAINER_JACK": {
+  "class": "SCHOOLBOY",
+  "id": "JACK1",
+  "slot": 67
+ },
+ "TRAINER_JANINE": {
+  "class": "JANINE",
+  "id": "JANINE1",
+  "slot": 162
+ },
+ "TRAINER_JASMINE_JASMINE1": {
+  "class": "JASMINE",
+  "id": "JASMINE1",
+  "slot": 78
+ },
+ "TRAINER_JENN": {
+  "class": "COOLTRAINERF",
+  "id": "JENN",
+  "slot": 48
+ },
+ "TRAINER_JIN": {
+  "class": "SAGE",
+  "id": "JIN",
+  "slot": 8
+ },
+ "TRAINER_JOEY_1": {
+  "class": "YOUNGSTER",
+  "id": "JOEY1",
+  "slot": 1
+ },
+ "TRAINER_JOSH": {
+  "class": "BUG_CATCHER",
+  "id": "JOSH",
+  "slot": 40
+ },
+ "TRAINER_JUGGLER_FRITZ": {
+  "class": "JUGGLER",
+  "id": "FRITZ",
+  "slot": 406
+ },
+ "TRAINER_JUGGLER_HORTON": {
+  "class": "JUGGLER",
+  "id": "HORTON",
+  "slot": 407
+ },
+ "TRAINER_JUGGLER_IRWIN_2": {
+  "class": "JUGGLER",
+  "id": "IRWIN2",
+  "slot": 408
+ },
+ "TRAINER_JUGGLER_IRWIN_3": {
+  "class": "JUGGLER",
+  "id": "IRWIN3",
+  "slot": 409
+ },
+ "TRAINER_JUGGLER_IRWIN_4": {
+  "class": "JUGGLER",
+  "id": "IRWIN4",
+  "slot": 410
+ },
+ "TRAINER_JUSTIN": {
+  "class": "FISHER",
+  "id": "JUSTIN",
+  "slot": 18
+ },
+ "TRAINER_KAREN": {
+  "class": "KAREN",
+  "id": "KAREN1",
+  "slot": 95
+ },
+ "TRAINER_KATE": {
+  "class": "COOLTRAINERF",
+  "id": "KATE",
+  "slot": 49
+ },
+ "TRAINER_KEITH": {
+  "class": "OFFICER",
+  "id": "KEITH",
+  "slot": 45
+ },
+ "TRAINER_KIM": {
+  "class": "PICNICKER",
+  "id": "KIM",
+  "slot": 61
+ },
+ "TRAINER_KIMONO_GIRL_KUNI": {
+  "class": "KIMONO_GIRL",
+  "id": "KUNI",
+  "slot": 495
+ },
+ "TRAINER_KIMONO_GIRL_MIKI": {
+  "class": "KIMONO_GIRL",
+  "id": "MIKI",
+  "slot": 496
+ },
+ "TRAINER_KIMONO_GIRL_NAOKO": {
+  "class": "KIMONO_GIRL",
+  "id": "NAOKO",
+  "slot": 491
+ },
+ "TRAINER_KIMONO_GIRL_NAOKO_UNUSED": {
+  "class": "KIMONO_GIRL",
+  "id": "NAOKO_UNUSED",
+  "slot": 490
+ },
+ "TRAINER_KIMONO_GIRL_SAYO": {
+  "class": "KIMONO_GIRL",
+  "id": "SAYO",
+  "slot": 492
+ },
+ "TRAINER_KIMONO_GIRL_ZUKI": {
+  "class": "KIMONO_GIRL",
+  "id": "ZUKI",
+  "slot": 493
+ },
+ "TRAINER_KOGA": {
+  "class": "KOGA",
+  "id": "KOGA1",
+  "slot": 96
+ },
+ "TRAINER_KRISE": {
+  "class": "LASS",
+  "id": "KRISE",
+  "slot": 70
+ },
+ "TRAINER_LARRY": {
+  "class": "POKEMANIAC",
+  "id": "LARRY",
+  "slot": 23
+ },
+ "TRAINER_LASS_ALICE": {
+  "class": "LASS",
+  "id": "ALICE",
+  "slot": 148
+ },
+ "TRAINER_LASS_CONNIE_1": {
+  "class": "LASS",
+  "id": "CONNIE1",
+  "slot": 149
+ },
+ "TRAINER_LASS_CONNIE_2": {
+  "class": "LASS",
+  "id": "CONNIE2",
+  "slot": 156
+ },
+ "TRAINER_LASS_CONNIE_3": {
+  "class": "LASS",
+  "id": "CONNIE3",
+  "slot": 157
+ },
+ "TRAINER_LASS_DANA_1": {
+  "class": "LASS",
+  "id": "DANA1",
+  "slot": 154
+ },
+ "TRAINER_LASS_DANA_2": {
+  "class": "LASS",
+  "id": "DANA2",
+  "slot": 158
+ },
+ "TRAINER_LASS_DANA_3": {
+  "class": "LASS",
+  "id": "DANA3",
+  "slot": 159
+ },
+ "TRAINER_LASS_DANA_4": {
+  "class": "LASS",
+  "id": "DANA4",
+  "slot": 160
+ },
+ "TRAINER_LASS_DANA_5": {
+  "class": "LASS",
+  "id": "DANA5",
+  "slot": 161
+ },
+ "TRAINER_LASS_ELLEN": {
+  "class": "LASS",
+  "id": "ELLEN",
+  "slot": 155
+ },
+ "TRAINER_LASS_LAURA": {
+  "class": "LASS",
+  "id": "LAURA",
+  "slot": 151
+ },
+ "TRAINER_LASS_LINDA": {
+  "class": "LASS",
+  "id": "LINDA",
+  "slot": 150
+ },
+ "TRAINER_LASS_MICHELLE": {
+  "class": "LASS",
+  "id": "MICHELLE",
+  "slot": 153
+ },
+ "TRAINER_LASS_SHANNON": {
+  "class": "LASS",
+  "id": "SHANNON",
+  "slot": 152
+ },
+ "TRAINER_LEONARD": {
+  "class": "HIKER",
+  "id": "LEONARD",
+  "slot": 28
+ },
+ "TRAINER_LI": {
+  "class": "SAGE",
+  "id": "LI",
+  "slot": 11
+ },
+ "TRAINER_LIZ_1": {
+  "class": "PICNICKER",
+  "id": "LIZ1",
+  "slot": 15
+ },
+ "TRAINER_LT_SURGE": {
+  "class": "LT_SURGE",
+  "id": "LT_SURGE1",
+  "slot": 100
+ },
+ "TRAINER_MARK": {
+  "class": "PSYCHIC_T",
+  "id": "MARK",
+  "slot": 71
+ },
+ "TRAINER_MEDIUM_BETHANY": {
+  "class": "MEDIUM",
+  "id": "BETHANY",
+  "slot": 470
+ },
+ "TRAINER_MEDIUM_DORIS": {
+  "class": "MEDIUM",
+  "id": "DORIS",
+  "slot": 474
+ },
+ "TRAINER_MEDIUM_ETHEL": {
+  "class": "MEDIUM",
+  "id": "ETHEL",
+  "slot": 472
+ },
+ "TRAINER_MEDIUM_GRACE": {
+  "class": "MEDIUM",
+  "id": "GRACE",
+  "slot": 469
+ },
+ "TRAINER_MEDIUM_MARGRET": {
+  "class": "MEDIUM",
+  "id": "MARGRET",
+  "slot": 471
+ },
+ "TRAINER_MEDIUM_MARTHA": {
+  "class": "MEDIUM",
+  "id": "MARTHA",
+  "slot": 468
+ },
+ "TRAINER_MEDIUM_REBECCA": {
+  "class": "MEDIUM",
+  "id": "REBECCA",
+  "slot": 473
+ },
+ "TRAINER_MIKEY": {
+  "class": "YOUNGSTER",
+  "id": "MIKEY",
+  "slot": 2
+ },
+ "TRAINER_MISTY": {
+  "class": "MISTY",
+  "id": "MISTY1",
+  "slot": 99
+ },
+ "TRAINER_MORTY": {
+  "class": "MORTY",
+  "id": "MORTY1",
+  "slot": 76
+ },
+ "TRAINER_MYSTICALMAN_EUSINE": {
+  "class": "MYSTICALMAN",
+  "id": "EUSINE",
+  "slot": 516
+ },
+ "TRAINER_NEAL": {
+  "class": "SAGE",
+  "id": "NEAL",
+  "slot": 10
+ },
+ "TRAINER_NICO": {
+  "class": "SAGE",
+  "id": "NICO",
+  "slot": 5
+ },
+ "TRAINER_PETER": {
+  "class": "BIRD_KEEPER",
+  "id": "PETER",
+  "slot": 21
+ },
+ "TRAINER_PHILLIP": {
+  "class": "HIKER",
+  "id": "PHILLIP",
+  "slot": 27
+ },
+ "TRAINER_PICNICKER_CINDY": {
+  "class": "PICNICKER",
+  "id": "CINDY",
+  "slot": 435
+ },
+ "TRAINER_PICNICKER_DEBRA": {
+  "class": "PICNICKER",
+  "id": "DEBRA",
+  "slot": 438
+ },
+ "TRAINER_PICNICKER_EDNA": {
+  "class": "PICNICKER",
+  "id": "EDNA",
+  "slot": 440
+ },
+ "TRAINER_PICNICKER_ERIN_2": {
+  "class": "PICNICKER",
+  "id": "ERIN2",
+  "slot": 443
+ },
+ "TRAINER_PICNICKER_ERIN_3": {
+  "class": "PICNICKER",
+  "id": "ERIN3",
+  "slot": 446
+ },
+ "TRAINER_PICNICKER_HEIDI": {
+  "class": "PICNICKER",
+  "id": "HEIDI",
+  "slot": 439
+ },
+ "TRAINER_PICNICKER_HOPE": {
+  "class": "PICNICKER",
+  "id": "HOPE",
+  "slot": 436
+ },
+ "TRAINER_PICNICKER_SHARON": {
+  "class": "PICNICKER",
+  "id": "SHARON",
+  "slot": 437
+ },
+ "TRAINER_PICNICKER_TANYA": {
+  "class": "PICNICKER",
+  "id": "TANYA",
+  "slot": 444
+ },
+ "TRAINER_PICNICKER_TIFFANY_1": {
+  "class": "PICNICKER",
+  "id": "TIFFANY1",
+  "slot": 441
+ },
+ "TRAINER_PICNICKER_TIFFANY_2": {
+  "class": "PICNICKER",
+  "id": "TIFFANY2",
+  "slot": 442
+ },
+ "TRAINER_PICNICKER_TIFFANY_3": {
+  "class": "PICNICKER",
+  "id": "TIFFANY3",
+  "slot": 445
+ },
+ "TRAINER_PICNICKER_TIFFANY_4": {
+  "class": "PICNICKER",
+  "id": "TIFFANY4",
+  "slot": 447
+ },
+ "TRAINER_POKEFAN_F_BEVERLY_2": {
+  "class": "POKEFANF",
+  "id": "BEVERLY2",
+  "slot": 506
+ },
+ "TRAINER_POKEFAN_F_BEVERLY_3": {
+  "class": "POKEFANF",
+  "id": "BEVERLY3",
+  "slot": 507
+ },
+ "TRAINER_POKEFAN_F_GEORGIA": {
+  "class": "POKEFANF",
+  "id": "GEORGIA",
+  "slot": 508
+ },
+ "TRAINER_POKEFAN_F_JAIME": {
+  "class": "POKEFANF",
+  "id": "JAIME",
+  "slot": 509
+ },
+ "TRAINER_POKEFAN_F_RUTH": {
+  "class": "POKEFANF",
+  "id": "RUTH",
+  "slot": 505
+ },
+ "TRAINER_POKEFAN_M_ALEX": {
+  "class": "POKEFANM",
+  "id": "ALEX",
+  "slot": 487
+ },
+ "TRAINER_POKEFAN_M_ALLAN": {
+  "class": "POKEFANM",
+  "id": "ALLAN",
+  "slot": 489
+ },
+ "TRAINER_POKEFAN_M_CARTER": {
+  "class": "POKEFANM",
+  "id": "CARTER",
+  "slot": 481
+ },
+ "TRAINER_POKEFAN_M_COLIN": {
+  "class": "POKEFANM",
+  "id": "COLIN",
+  "slot": 484
+ },
+ "TRAINER_POKEFAN_M_DEREK_1": {
+  "class": "POKEFANM",
+  "id": "DEREK1",
+  "slot": 478
+ },
+ "TRAINER_POKEFAN_M_DEREK_2": {
+  "class": "POKEFANM",
+  "id": "DEREK2",
+  "slot": 485
+ },
+ "TRAINER_POKEFAN_M_DEREK_3": {
+  "class": "POKEFANM",
+  "id": "DEREK3",
+  "slot": 486
+ },
+ "TRAINER_POKEFAN_M_JEREMY": {
+  "class": "POKEFANM",
+  "id": "JEREMY",
+  "slot": 483
+ },
+ "TRAINER_POKEFAN_M_JOSHUA": {
+  "class": "POKEFANM",
+  "id": "JOSHUA",
+  "slot": 480
+ },
+ "TRAINER_POKEFAN_M_REX": {
+  "class": "POKEFANM",
+  "id": "REX",
+  "slot": 488
+ },
+ "TRAINER_POKEFAN_M_ROBERT": {
+  "class": "POKEFANM",
+  "id": "ROBERT",
+  "slot": 479
+ },
+ "TRAINER_POKEFAN_M_TREVOR": {
+  "class": "POKEFANM",
+  "id": "TREVOR",
+  "slot": 482
+ },
+ "TRAINER_POKEMANIAC_BEN": {
+  "class": "POKEMANIAC",
+  "id": "BEN",
+  "slot": 217
+ },
+ "TRAINER_POKEMANIAC_BRENT_1": {
+  "class": "POKEMANIAC",
+  "id": "BRENT1",
+  "slot": 218
+ },
+ "TRAINER_POKEMANIAC_BRENT_2": {
+  "class": "POKEMANIAC",
+  "id": "BRENT2",
+  "slot": 221
+ },
+ "TRAINER_POKEMANIAC_BRENT_3": {
+  "class": "POKEMANIAC",
+  "id": "BRENT3",
+  "slot": 222
+ },
+ "TRAINER_POKEMANIAC_BRENT_4": {
+  "class": "POKEMANIAC",
+  "id": "BRENT4",
+  "slot": 224
+ },
+ "TRAINER_POKEMANIAC_ETHAN": {
+  "class": "POKEMANIAC",
+  "id": "ETHAN",
+  "slot": 220
+ },
+ "TRAINER_POKEMANIAC_MILLER": {
+  "class": "POKEMANIAC",
+  "id": "MILLER",
+  "slot": 225
+ },
+ "TRAINER_POKEMANIAC_RON": {
+  "class": "POKEMANIAC",
+  "id": "RON",
+  "slot": 219
+ },
+ "TRAINER_POKEMANIAC_SHANE": {
+  "class": "POKEMANIAC",
+  "id": "SHANE",
+  "slot": 216
+ },
+ "TRAINER_POKEMANIAC_ZACH": {
+  "class": "POKEMANIAC",
+  "id": "ZACH",
+  "slot": 223
+ },
+ "TRAINER_PRYCE": {
+  "class": "PRYCE",
+  "id": "PRYCE1",
+  "slot": 77
+ },
+ "TRAINER_PSYCHIC_FIDEL": {
+  "class": "PSYCHIC_T",
+  "id": "FIDEL",
+  "slot": 427
+ },
+ "TRAINER_PSYCHIC_FRANKLIN": {
+  "class": "PSYCHIC_T",
+  "id": "FRANKLIN",
+  "slot": 425
+ },
+ "TRAINER_PSYCHIC_GILBERT": {
+  "class": "PSYCHIC_T",
+  "id": "GILBERT",
+  "slot": 432
+ },
+ "TRAINER_PSYCHIC_GREG": {
+  "class": "PSYCHIC_T",
+  "id": "GREG",
+  "slot": 428
+ },
+ "TRAINER_PSYCHIC_HERMAN": {
+  "class": "PSYCHIC_T",
+  "id": "HERMAN",
+  "slot": 426
+ },
+ "TRAINER_PSYCHIC_JARED": {
+  "class": "PSYCHIC_T",
+  "id": "JARED",
+  "slot": 433
+ },
+ "TRAINER_PSYCHIC_NATHAN": {
+  "class": "PSYCHIC_T",
+  "id": "NATHAN",
+  "slot": 424
+ },
+ "TRAINER_PSYCHIC_NORMAN": {
+  "class": "PSYCHIC_T",
+  "id": "NORMAN",
+  "slot": 429
+ },
+ "TRAINER_PSYCHIC_PHIL": {
+  "class": "PSYCHIC_T",
+  "id": "PHIL",
+  "slot": 430
+ },
+ "TRAINER_PSYCHIC_RICHARD": {
+  "class": "PSYCHIC_T",
+  "id": "RICHARD",
+  "slot": 431
+ },
+ "TRAINER_PSYCHIC_RODNEY": {
+  "class": "PSYCHIC_T",
+  "id": "RODNEY",
+  "slot": 434
+ },
+ "TRAINER_RALPH_1": {
+  "class": "FISHER",
+  "id": "RALPH1",
+  "slot": 19
+ },
+ "TRAINER_RAY": {
+  "class": "FIREBREATHER",
+  "id": "RAY",
+  "slot": 25
+ },
+ "TRAINER_RED_RED1": {
+  "class": "RED",
+  "id": "RED1",
+  "slot": 510
+ },
+ "TRAINER_RIVAL1_3_CHIKORITA": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_3_CHIKORITA",
+  "slot": 81
+ },
+ "TRAINER_RIVAL1_3_CYNDAQUIL": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_3_CYNDAQUIL",
+  "slot": 82
+ },
+ "TRAINER_RIVAL1_3_TOTODILE": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_3_TOTODILE",
+  "slot": 83
+ },
+ "TRAINER_RIVAL1_4_CHIKORITA": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_4_CHIKORITA",
+  "slot": 84
+ },
+ "TRAINER_RIVAL1_4_CYNDAQUIL": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_4_CYNDAQUIL",
+  "slot": 85
+ },
+ "TRAINER_RIVAL1_4_TOTODILE": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_4_TOTODILE",
+  "slot": 86
+ },
+ "TRAINER_RIVAL1_5_CHIKORITA": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_5_CHIKORITA",
+  "slot": 87
+ },
+ "TRAINER_RIVAL1_5_CYNDAQUIL": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_5_CYNDAQUIL",
+  "slot": 88
+ },
+ "TRAINER_RIVAL1_5_TOTODILE": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_5_TOTODILE",
+  "slot": 89
+ },
+ "TRAINER_RIVAL2_1_CHIKORITA": {
+  "class": "RIVAL2",
+  "id": "RIVAL2_1_CHIKORITA",
+  "slot": 367
+ },
+ "TRAINER_RIVAL2_1_CYNDAQUIL": {
+  "class": "RIVAL2",
+  "id": "RIVAL2_1_CYNDAQUIL",
+  "slot": 368
+ },
+ "TRAINER_RIVAL2_1_TOTODILE": {
+  "class": "RIVAL2",
+  "id": "RIVAL2_1_TOTODILE",
+  "slot": 370
+ },
+ "TRAINER_RIVAL2_2_CHIKORITA": {
+  "class": "RIVAL2",
+  "id": "RIVAL2_2_CHIKORITA",
+  "slot": 371
+ },
+ "TRAINER_RIVAL2_2_CYNDAQUIL": {
+  "class": "RIVAL2",
+  "id": "RIVAL2_2_CYNDAQUIL",
+  "slot": 372
+ },
+ "TRAINER_RIVAL2_2_TOTODILE": {
+  "class": "RIVAL2",
+  "id": "RIVAL2_2_TOTODILE",
+  "slot": 373
+ },
+ "TRAINER_RIVAL_AZALEA_CHIKORITA": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_2_CYNDAQUIL",
+  "slot": 522
+ },
+ "TRAINER_RIVAL_AZALEA_CYNDAQUIL": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_2_TOTODILE",
+  "slot": 524
+ },
+ "TRAINER_RIVAL_AZALEA_TOTODILE": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_2_CHIKORITA",
+  "slot": 523
+ },
+ "TRAINER_RIVAL_CHERRYGROVE_CHIKORITA": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_1_CYNDAQUIL",
+  "slot": 519
+ },
+ "TRAINER_RIVAL_CHERRYGROVE_CYNDAQUIL": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_1_TOTODILE",
+  "slot": 521
+ },
+ "TRAINER_RIVAL_CHERRYGROVE_TOTODILE": {
+  "class": "RIVAL1",
+  "id": "RIVAL1_1_CHIKORITA",
+  "slot": 520
+ },
+ "TRAINER_ROCKET_SLOWPOKE_WELL_1": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_29",
+  "slot": 33
+ },
+ "TRAINER_ROCKET_SLOWPOKE_WELL_2": {
+  "class": "GRUNTF",
+  "id": "GRUNTF_1",
+  "slot": 34
+ },
+ "TRAINER_ROCKET_SLOWPOKE_WELL_3": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_2",
+  "slot": 35
+ },
+ "TRAINER_ROCKET_SLOWPOKE_WELL_BOSS": {
+  "class": "GRUNTM",
+  "id": "GRUNTM_1",
+  "slot": 36
+ },
+ "TRAINER_ROD": {
+  "class": "BIRD_KEEPER",
+  "id": "ROD",
+  "slot": 13
+ },
+ "TRAINER_ROLAND": {
+  "class": "CAMPER",
+  "id": "ROLAND",
+  "slot": 16
+ },
+ "TRAINER_RUSSELL": {
+  "class": "HIKER",
+  "id": "RUSSELL",
+  "slot": 24
+ },
+ "TRAINER_SABRINA": {
+  "class": "SABRINA",
+  "id": "SABRINA1",
+  "slot": 272
+ },
+ "TRAINER_SAGE_GAKU": {
+  "class": "SAGE",
+  "id": "GAKU",
+  "slot": 465
+ },
+ "TRAINER_SAGE_JEFFREY": {
+  "class": "SAGE",
+  "id": "JEFFREY",
+  "slot": 463
+ },
+ "TRAINER_SAGE_KOJI": {
+  "class": "SAGE",
+  "id": "KOJI",
+  "slot": 467
+ },
+ "TRAINER_SAGE_MASA": {
+  "class": "SAGE",
+  "id": "MASA",
+  "slot": 466
+ },
+ "TRAINER_SAGE_PING": {
+  "class": "SAGE",
+  "id": "PING",
+  "slot": 464
+ },
+ "TRAINER_SAILOR_ERNEST": {
+  "class": "SAILOR",
+  "id": "ERNEST",
+  "slot": 344
+ },
+ "TRAINER_SAILOR_EUGENE": {
+  "class": "SAILOR",
+  "id": "EUGENE",
+  "slot": 340
+ },
+ "TRAINER_SAILOR_GARRETT": {
+  "class": "SAILOR",
+  "id": "GARRETT",
+  "slot": 346
+ },
+ "TRAINER_SAILOR_HARRY": {
+  "class": "SAILOR",
+  "id": "HARRY",
+  "slot": 349
+ },
+ "TRAINER_SAILOR_HUEY_1": {
+  "class": "SAILOR",
+  "id": "HUEY1",
+  "slot": 341
+ },
+ "TRAINER_SAILOR_HUEY_2": {
+  "class": "SAILOR",
+  "id": "HUEY2",
+  "slot": 350
+ },
+ "TRAINER_SAILOR_HUEY_3": {
+  "class": "SAILOR",
+  "id": "HUEY3",
+  "slot": 351
+ },
+ "TRAINER_SAILOR_HUEY_4": {
+  "class": "SAILOR",
+  "id": "HUEY4",
+  "slot": 352
+ },
+ "TRAINER_SAILOR_JEFF": {
+  "class": "SAILOR",
+  "id": "JEFF",
+  "slot": 345
+ },
+ "TRAINER_SAILOR_KENNETH": {
+  "class": "SAILOR",
+  "id": "KENNETH",
+  "slot": 347
+ },
+ "TRAINER_SAILOR_KENT": {
+  "class": "SAILOR",
+  "id": "KENT",
+  "slot": 343
+ },
+ "TRAINER_SAILOR_STANLY": {
+  "class": "SAILOR",
+  "id": "STANLY",
+  "slot": 348
+ },
+ "TRAINER_SAILOR_TERRELL": {
+  "class": "SAILOR",
+  "id": "TERRELL",
+  "slot": 342
+ },
+ "TRAINER_SAMANTHA": {
+  "class": "BEAUTY",
+  "id": "SAMANTHA",
+  "slot": 53
+ },
+ "TRAINER_SAMUEL": {
+  "class": "YOUNGSTER",
+  "id": "SAMUEL",
+  "slot": 42
+ },
+ "TRAINER_SCHOOLBOY_ALAN_2": {
+  "class": "SCHOOLBOY",
+  "id": "ALAN2",
+  "slot": 123
+ },
+ "TRAINER_SCHOOLBOY_ALAN_3": {
+  "class": "SCHOOLBOY",
+  "id": "ALAN3",
+  "slot": 124
+ },
+ "TRAINER_SCHOOLBOY_ALAN_4": {
+  "class": "SCHOOLBOY",
+  "id": "ALAN4",
+  "slot": 129
+ },
+ "TRAINER_SCHOOLBOY_ALAN_5": {
+  "class": "SCHOOLBOY",
+  "id": "ALAN5",
+  "slot": 130
+ },
+ "TRAINER_SCHOOLBOY_BILLY": {
+  "class": "SCHOOLBOY",
+  "id": "BILLY",
+  "slot": 117
+ },
+ "TRAINER_SCHOOLBOY_CHAD_1": {
+  "class": "SCHOOLBOY",
+  "id": "CHAD1",
+  "slot": 118
+ },
+ "TRAINER_SCHOOLBOY_CHAD_2": {
+  "class": "SCHOOLBOY",
+  "id": "CHAD2",
+  "slot": 125
+ },
+ "TRAINER_SCHOOLBOY_CHAD_3": {
+  "class": "SCHOOLBOY",
+  "id": "CHAD3",
+  "slot": 126
+ },
+ "TRAINER_SCHOOLBOY_CHAD_4": {
+  "class": "SCHOOLBOY",
+  "id": "CHAD4",
+  "slot": 131
+ },
+ "TRAINER_SCHOOLBOY_CHAD_5": {
+  "class": "SCHOOLBOY",
+  "id": "CHAD5",
+  "slot": 132
+ },
+ "TRAINER_SCHOOLBOY_DANNY": {
+  "class": "SCHOOLBOY",
+  "id": "DANNY",
+  "slot": 113
+ },
+ "TRAINER_SCHOOLBOY_DUDLEY": {
+  "class": "SCHOOLBOY",
+  "id": "DUDLEY",
+  "slot": 115
+ },
+ "TRAINER_SCHOOLBOY_JACK_2": {
+  "class": "SCHOOLBOY",
+  "id": "JACK2",
+  "slot": 121
+ },
+ "TRAINER_SCHOOLBOY_JACK_3": {
+  "class": "SCHOOLBOY",
+  "id": "JACK3",
+  "slot": 122
+ },
+ "TRAINER_SCHOOLBOY_JACK_4": {
+  "class": "SCHOOLBOY",
+  "id": "JACK4",
+  "slot": 127
+ },
+ "TRAINER_SCHOOLBOY_JACK_5": {
+  "class": "SCHOOLBOY",
+  "id": "JACK5",
+  "slot": 128
+ },
+ "TRAINER_SCHOOLBOY_JOE": {
+  "class": "SCHOOLBOY",
+  "id": "JOE",
+  "slot": 116
+ },
+ "TRAINER_SCHOOLBOY_JOHNNY": {
+  "class": "SCHOOLBOY",
+  "id": "JOHNNY",
+  "slot": 112
+ },
+ "TRAINER_SCHOOLBOY_KIPP": {
+  "class": "SCHOOLBOY",
+  "id": "KIPP",
+  "slot": 111
+ },
+ "TRAINER_SCHOOLBOY_NATE": {
+  "class": "SCHOOLBOY",
+  "id": "NATE",
+  "slot": 119
+ },
+ "TRAINER_SCHOOLBOY_RICKY": {
+  "class": "SCHOOLBOY",
+  "id": "RICKY",
+  "slot": 120
+ },
+ "TRAINER_SCHOOLBOY_TOMMY": {
+  "class": "SCHOOLBOY",
+  "id": "TOMMY",
+  "slot": 114
+ },
+ "TRAINER_SCIENTIST_JED": {
+  "class": "SCIENTIST",
+  "id": "JED",
+  "slot": 103
+ },
+ "TRAINER_SCIENTIST_MARC": {
+  "class": "SCIENTIST",
+  "id": "MARC",
+  "slot": 104
+ },
+ "TRAINER_SCIENTIST_MITCH": {
+  "class": "SCIENTIST",
+  "id": "MITCH",
+  "slot": 102
+ },
+ "TRAINER_SCIENTIST_RICH": {
+  "class": "SCIENTIST",
+  "id": "RICH",
+  "slot": 105
+ },
+ "TRAINER_SCIENTIST_ROSS": {
+  "class": "SCIENTIST",
+  "id": "ROSS",
+  "slot": 101
+ },
+ "TRAINER_SKIER_CLARISSA": {
+  "class": "SKIER",
+  "id": "CLARISSA",
+  "slot": 268
+ },
+ "TRAINER_SKIER_ROXANNE": {
+  "class": "SKIER",
+  "id": "ROXANNE",
+  "slot": 260
+ },
+ "TRAINER_SUPER_NERD_DAVE": {
+  "class": "SUPER_NERD",
+  "id": "DAVE",
+  "slot": 356
+ },
+ "TRAINER_SUPER_NERD_GREGG": {
+  "class": "SUPER_NERD",
+  "id": "GREGG",
+  "slot": 354
+ },
+ "TRAINER_SUPER_NERD_HUGH": {
+  "class": "SUPER_NERD",
+  "id": "HUGH",
+  "slot": 365
+ },
+ "TRAINER_SUPER_NERD_JAY": {
+  "class": "SUPER_NERD",
+  "id": "JAY",
+  "slot": 355
+ },
+ "TRAINER_SUPER_NERD_MARKUS": {
+  "class": "SUPER_NERD",
+  "id": "MARKUS",
+  "slot": 366
+ },
+ "TRAINER_SUPER_NERD_NORTON": {
+  "class": "SUPER_NERD",
+  "id": "NORTON",
+  "slot": 363
+ },
+ "TRAINER_SUPER_NERD_PAT": {
+  "class": "SUPER_NERD",
+  "id": "PAT",
+  "slot": 360
+ },
+ "TRAINER_SUPER_NERD_RUSS": {
+  "class": "SUPER_NERD",
+  "id": "RUSS",
+  "slot": 362
+ },
+ "TRAINER_SUPER_NERD_SAM": {
+  "class": "SUPER_NERD",
+  "id": "SAM",
+  "slot": 357
+ },
+ "TRAINER_SUPER_NERD_SHAWN": {
+  "class": "SUPER_NERD",
+  "id": "SHAWN",
+  "slot": 361
+ },
+ "TRAINER_SUPER_NERD_STAN": {
+  "class": "SUPER_NERD",
+  "id": "STAN",
+  "slot": 353
+ },
+ "TRAINER_SUPER_NERD_TOM": {
+  "class": "SUPER_NERD",
+  "id": "TOM",
+  "slot": 358
+ },
+ "TRAINER_SWIMMER_F_BRIANA": {
+  "class": "SWIMMERF",
+  "id": "BRIANA",
+  "slot": 339
+ },
+ "TRAINER_SWIMMER_F_DAWN": {
+  "class": "SWIMMERF",
+  "id": "DAWN",
+  "slot": 332
+ },
+ "TRAINER_SWIMMER_F_DENISE": {
+  "class": "SWIMMERF",
+  "id": "DENISE",
+  "slot": 325
+ },
+ "TRAINER_SWIMMER_F_DIANA": {
+  "class": "SWIMMERF",
+  "id": "DIANA",
+  "slot": 338
+ },
+ "TRAINER_SWIMMER_F_ELAINE": {
+  "class": "SWIMMERF",
+  "id": "ELAINE",
+  "slot": 321
+ },
+ "TRAINER_SWIMMER_F_JILL": {
+  "class": "SWIMMERF",
+  "id": "JILL",
+  "slot": 329
+ },
+ "TRAINER_SWIMMER_F_JODY": {
+  "class": "SWIMMERF",
+  "id": "JODY",
+  "slot": 336
+ },
+ "TRAINER_SWIMMER_F_KARA": {
+  "class": "SWIMMERF",
+  "id": "KARA",
+  "slot": 326
+ },
+ "TRAINER_SWIMMER_F_KATIE": {
+  "class": "SWIMMERF",
+  "id": "KATIE",
+  "slot": 331
+ },
+ "TRAINER_SWIMMER_F_KAYLEE": {
+  "class": "SWIMMERF",
+  "id": "KAYLEE",
+  "slot": 323
+ },
+ "TRAINER_SWIMMER_F_LISA": {
+  "class": "SWIMMERF",
+  "id": "LISA",
+  "slot": 328
+ },
+ "TRAINER_SWIMMER_F_LORI": {
+  "class": "SWIMMERF",
+  "id": "LORI",
+  "slot": 335
+ },
+ "TRAINER_SWIMMER_F_MARY": {
+  "class": "SWIMMERF",
+  "id": "MARY",
+  "slot": 330
+ },
+ "TRAINER_SWIMMER_F_NICOLE": {
+  "class": "SWIMMERF",
+  "id": "NICOLE",
+  "slot": 334
+ },
+ "TRAINER_SWIMMER_F_NIKKI": {
+  "class": "SWIMMERF",
+  "id": "NIKKI",
+  "slot": 337
+ },
+ "TRAINER_SWIMMER_F_PAULA": {
+  "class": "SWIMMERF",
+  "id": "PAULA",
+  "slot": 322
+ },
+ "TRAINER_SWIMMER_F_SUSIE": {
+  "class": "SWIMMERF",
+  "id": "SUSIE",
+  "slot": 324
+ },
+ "TRAINER_SWIMMER_F_TARA": {
+  "class": "SWIMMERF",
+  "id": "TARA",
+  "slot": 333
+ },
+ "TRAINER_SWIMMER_F_WENDY": {
+  "class": "SWIMMERF",
+  "id": "WENDY",
+  "slot": 327
+ },
+ "TRAINER_SWIMMER_M_BERKE": {
+  "class": "SWIMMERM",
+  "id": "BERKE",
+  "slot": 305
+ },
+ "TRAINER_SWIMMER_M_CAMERON": {
+  "class": "SWIMMERM",
+  "id": "CAMERON",
+  "slot": 316
+ },
+ "TRAINER_SWIMMER_M_CHARLIE": {
+  "class": "SWIMMERM",
+  "id": "CHARLIE",
+  "slot": 303
+ },
+ "TRAINER_SWIMMER_M_DARYL": {
+  "class": "SWIMMERM",
+  "id": "DARYL",
+  "slot": 310
+ },
+ "TRAINER_SWIMMER_M_GEORGE": {
+  "class": "SWIMMERM",
+  "id": "GEORGE",
+  "slot": 304
+ },
+ "TRAINER_SWIMMER_M_HAL": {
+  "class": "SWIMMERM",
+  "id": "HAL",
+  "slot": 308
+ },
+ "TRAINER_SWIMMER_M_HAROLD": {
+  "class": "SWIMMERM",
+  "id": "HAROLD",
+  "slot": 300
+ },
+ "TRAINER_SWIMMER_M_JAMES": {
+  "class": "SWIMMERM",
+  "id": "JAMES",
+  "slot": 318
+ },
+ "TRAINER_SWIMMER_M_JEROME": {
+  "class": "SWIMMERM",
+  "id": "JEROME",
+  "slot": 313
+ },
+ "TRAINER_SWIMMER_M_KIRK": {
+  "class": "SWIMMERM",
+  "id": "KIRK",
+  "slot": 306
+ },
+ "TRAINER_SWIMMER_M_LEWIS": {
+  "class": "SWIMMERM",
+  "id": "LEWIS",
+  "slot": 319
+ },
+ "TRAINER_SWIMMER_M_MATHEW": {
+  "class": "SWIMMERM",
+  "id": "MATHEW",
+  "slot": 307
+ },
+ "TRAINER_SWIMMER_M_PARKER": {
+  "class": "SWIMMERM",
+  "id": "PARKER",
+  "slot": 320
+ },
+ "TRAINER_SWIMMER_M_PATON": {
+  "class": "SWIMMERM",
+  "id": "PATON",
+  "slot": 309
+ },
+ "TRAINER_SWIMMER_M_RANDALL": {
+  "class": "SWIMMERM",
+  "id": "RANDALL",
+  "slot": 302
+ },
+ "TRAINER_SWIMMER_M_RICK": {
+  "class": "SWIMMERM",
+  "id": "RICK",
+  "slot": 315
+ },
+ "TRAINER_SWIMMER_M_SETH": {
+  "class": "SWIMMERM",
+  "id": "SETH",
+  "slot": 317
+ },
+ "TRAINER_SWIMMER_M_SIMON": {
+  "class": "SWIMMERM",
+  "id": "SIMON",
+  "slot": 301
+ },
+ "TRAINER_SWIMMER_M_TONY": {
+  "class": "SWIMMERM",
+  "id": "TONY",
+  "slot": 312
+ },
+ "TRAINER_SWIMMER_M_TUCKER": {
+  "class": "SWIMMERM",
+  "id": "TUCKER",
+  "slot": 314
+ },
+ "TRAINER_SWIMMER_M_WALTER": {
+  "class": "SWIMMERM",
+  "id": "WALTER",
+  "slot": 311
+ },
+ "TRAINER_TEACHER_COLETTE": {
+  "class": "TEACHER",
+  "id": "COLETTE",
+  "slot": 269
+ },
+ "TRAINER_TEACHER_HILLARY": {
+  "class": "TEACHER",
+  "id": "HILLARY",
+  "slot": 270
+ },
+ "TRAINER_TEACHER_SHIRLEY": {
+  "class": "TEACHER",
+  "id": "SHIRLEY",
+  "slot": 271
+ },
+ "TRAINER_TED": {
+  "class": "CAMPER",
+  "id": "TED",
+  "slot": 74
+ },
+ "TRAINER_TERU": {
+  "class": "SUPER_NERD",
+  "id": "TERU",
+  "slot": 55
+ },
+ "TRAINER_TODD": {
+  "class": "CAMPER",
+  "id": "TODD1",
+  "slot": 41
+ },
+ "TRAINER_TROY": {
+  "class": "SAGE",
+  "id": "TROY",
+  "slot": 9
+ },
+ "TRAINER_TWINS_ANNANDANNE_1": {
+  "class": "TWINS",
+  "id": "ANNANDANNE1",
+  "slot": 497
+ },
+ "TRAINER_TWINS_ANNANDANNE_2": {
+  "class": "TWINS",
+  "id": "ANNANDANNE2",
+  "slot": 498
+ },
+ "TRAINER_TWINS_JOANDZOE_1": {
+  "class": "TWINS",
+  "id": "JOANDZOE1",
+  "slot": 499
+ },
+ "TRAINER_TWINS_JOANDZOE_2": {
+  "class": "TWINS",
+  "id": "JOANDZOE2",
+  "slot": 500
+ },
+ "TRAINER_TWINS_LEAANDPIA_1": {
+  "class": "TWINS",
+  "id": "LEAANDPIA1",
+  "slot": 503
+ },
+ "TRAINER_TWINS_LEAANDPIA_2": {
+  "class": "TWINS",
+  "id": "LEAANDPIA2",
+  "slot": 504
+ },
+ "TRAINER_TWINS_MEGANDPEG_1": {
+  "class": "TWINS",
+  "id": "MEGANDPEG1",
+  "slot": 501
+ },
+ "TRAINER_TWINS_MEGANDPEG_2": {
+  "class": "TWINS",
+  "id": "MEGANDPEG2",
+  "slot": 502
+ },
+ "TRAINER_VICTORIA": {
+  "class": "BEAUTY",
+  "id": "VICTORIA",
+  "slot": 52
+ },
+ "TRAINER_WADE_1": {
+  "class": "BUG_CATCHER",
+  "id": "WADE1",
+  "slot": 4
+ },
+ "TRAINER_WALT": {
+  "class": "FIREBREATHER",
+  "id": "WALT",
+  "slot": 63
+ },
+ "TRAINER_WAYNE": {
+  "class": "BUG_CATCHER",
+  "id": "WAYNE",
+  "slot": 32
+ },
+ "TRAINER_WHITNEY": {
+  "class": "WHITNEY",
+  "id": "WHITNEY1",
+  "slot": 267
+ },
+ "TRAINER_WILL": {
+  "class": "WILL",
+  "id": "WILL1",
+  "slot": 90
+ },
+ "TRAINER_WILLIAM": {
+  "class": "POKEFANM",
+  "id": "WILLIAM",
+  "slot": 69
+ },
+ "TRAINER_YOUNGSTER_JASON": {
+  "class": "YOUNGSTER",
+  "id": "JASON",
+  "slot": 110
+ },
+ "TRAINER_YOUNGSTER_JIMMY": {
+  "class": "YOUNGSTER",
+  "id": "JIMMY",
+  "slot": 108
+ },
+ "TRAINER_YOUNGSTER_OWEN": {
+  "class": "YOUNGSTER",
+  "id": "OWEN",
+  "slot": 109
+ },
+ "TRAINER_YOUNGSTER_WARREN": {
+  "class": "YOUNGSTER",
+  "id": "WARREN",
+  "slot": 107
+ }
+}

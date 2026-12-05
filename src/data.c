@@ -8,6 +8,7 @@
 #include "constants/species.h"
 #include "constants/trainers.h"
 #include "constants/battle_ai.h"
+#include "crystal_trainers.h"
 
 const u16 gUnknown_082FF1D8[] = INCBIN_U16("graphics/link/minigame_digits.gbapal");
 const u32 gUnknown_082FF1F8[] = INCBIN_U32("graphics/link/minigame_digits.4bpp.lz");
@@ -453,7 +454,9 @@ const u32 gUnknown830AF4C[] =
 };
 
 #include "data/trainer_parties.h"
+#include "data/crystal_trainer_parties.h"
 #include "data/text/trainer_class_names.h"
 #include "data/trainers.h"
+#include "data/crystal_trainer_classes.h"
 #include "data/text/species_names.h"
 #include "data/text/move_names.h"

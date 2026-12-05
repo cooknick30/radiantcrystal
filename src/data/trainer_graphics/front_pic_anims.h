@@ -378,6 +378,11 @@ const union AnimCmd *const sAnims_EmMay[] ={
     sAnim_GeneralFrame0,
 };
 
+// Crystal pics are a single frame.
+static const union AnimCmd *const sAnims_Crystal[] ={
+    sAnim_GeneralFrame0,
+};
+
 const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
 {
     [TRAINER_PIC_HIKER] = sAnims_Hiker,
@@ -475,4 +480,36 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_RS_MAY] = sAnims_RubySapphireMay,
     [TRAINER_PIC_EM_BRENDAN] = sAnims_EmBrendan,
     [TRAINER_PIC_EM_MAY] = sAnims_EmMay,
+    [TRAINER_PIC_LEADER_MORTY] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_PRYCE] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_JASMINE] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_CHUCK] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_CLAIR] = sAnims_Crystal,
+    [TRAINER_PIC_PROF_OAK] = sAnims_Crystal,
+    [TRAINER_PIC_ELITE_FOUR_WILL] = sAnims_Crystal,
+    [TRAINER_PIC_CAL] = sAnims_Crystal,
+    [TRAINER_PIC_ELITE_FOUR_BRUNO] = sAnims_Crystal,
+    [TRAINER_PIC_ELITE_FOUR_KAREN] = sAnims_Crystal,
+    [TRAINER_PIC_ELITE_FOUR_KOGA] = sAnims_Crystal,
+    [TRAINER_PIC_CHAMPION_LANCE] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_BROCK] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_MISTY] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_LT_SURGE] = sAnims_Crystal,
+    [TRAINER_PIC_SCIENTIST] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_ERIKA] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_JANINE] = sAnims_Crystal,
+    [TRAINER_PIC_SKIER] = sAnims_Crystal,
+    [TRAINER_PIC_TEACHER] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_SABRINA] = sAnims_Crystal,
+    [TRAINER_PIC_RIVAL2] = sAnims_Crystal,
+    [TRAINER_PIC_BIKER] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_BLAINE] = sAnims_Crystal,
+    [TRAINER_PIC_BURGLAR] = sAnims_Crystal,
+    [TRAINER_PIC_EXECUTIVE_M] = sAnims_Crystal,
+    [TRAINER_PIC_EXECUTIVE_F] = sAnims_Crystal,
+    [TRAINER_PIC_MEDIUM] = sAnims_Crystal,
+    [TRAINER_PIC_BOARDER] = sAnims_Crystal,
+    [TRAINER_PIC_KIMONO_GIRL] = sAnims_Crystal,
+    [TRAINER_PIC_LEADER_BLUE] = sAnims_Crystal,
+    [TRAINER_PIC_MYSTICALMAN] = sAnims_Crystal,
 };

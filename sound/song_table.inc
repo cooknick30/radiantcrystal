@@ -697,5 +697,8 @@ gGBSSongTable::
 	song_gbs MUS_VS_JOHTO_TRAINER,		gbs_johtotrainerbattle_Header,	0, 0	@ Battle! (Trainer - Johto)
 	song_gbs MUS_VS_JOHTO_LEADER,		gbs_johtogymbattle_Header,		0, 0	@ Battle! (Gym Leader - Johto)
 	song_gbs MUS_VS_RIVAL,				gbs_rivalbattle_Header,			0, 0	@ Battle! (Rival)
+	song_gbs MUS_VS_CHAMPION,			gbs_championbattle_Header,		0, 0	@ Battle! (Champion / Red)
+	song_gbs MUS_VS_KANTO_LEADER,		gbs_kantogymbattle_Header,		0, 0	@ Battle! (Gym Leader - Kanto)
+	song_gbs MUS_VS_KANTO_TRAINER,		gbs_kantotrainerbattle_Header,	0, 0	@ Battle! (Trainer - Kanto)
 	song_gbs MUS_RG_CAUGHT_INTRO,		gbs_sfx_caughtmon_Header,		2, 2	@ You Caught a Pokémon!
 	.4byte 0xFFFFFFFF

@@ -1,0 +1,109 @@
+// Converted from pret/pokecrystal maps/Route39Barn.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts Route39Barn_MapScripts {}
+
+script Route39BarnTwin1Script {
+    // TODO: port from pokecrystal maps/Route39Barn.asm (object 1)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_HEALED_MOOMOO
+    // 	iftrue .FeedingMooMoo
+    // 	writetext Route39BarnTwinMoomooIsSickText
+    // 	waitbutton
+    // 	closetext
+    // 	turnobject ROUTE39BARN_TWIN1, RIGHT
+    // 	end
+    // .FeedingMooMoo:
+    // 	writetext Route39BarnTwinWereFeedingMoomooText
+    // 	waitbutton
+    // 	closetext
+    // 	turnobject ROUTE39BARN_TWIN1, RIGHT
+    // 	end
+    end
+}
+
+script Route39BarnTwin2Script {
+    // TODO: port from pokecrystal maps/Route39Barn.asm (object 2)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_HEALED_MOOMOO
+    // 	iftrue .FeedingMooMoo
+    // 	writetext Route39BarnTwinMoomooIsSickText
+    // 	waitbutton
+    // 	closetext
+    // 	turnobject ROUTE39BARN_TWIN2, LEFT
+    // 	end
+    // .FeedingMooMoo:
+    // 	writetext Route39BarnTwinWereFeedingMoomooText
+    // 	waitbutton
+    // 	closetext
+    // 	turnobject ROUTE39BARN_TWIN2, LEFT
+    // 	end
+    end
+}
+
+script MoomooScript {
+    // TODO: port from pokecrystal maps/Route39Barn.asm (object 3)
+    // 	opentext
+    // 	checkevent EVENT_HEALED_MOOMOO
+    // 	iftrue .HappyCow
+    // 	writetext MoomooWeakMooText
+    // 	setval MILTANK
+    // 	special PlaySlowCry
+    // 	promptbutton
+    // 	writetext Route39BarnItsCryIsWeakText
+    // 	checkevent EVENT_TALKED_TO_FARMER_ABOUT_MOOMOO
+    // 	iftrue .GiveBerry
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .GiveBerry:
+    // 	promptbutton
+    // 	writetext Route39BarnAskGiveBerryText
+    // 	yesorno
+    // 	iffalse .Refused
+    // 	checkitem BERRY
+    // 	iffalse .NoBerriesInBag
+    // 	takeitem BERRY
+    // 	readmem wMooMooBerries
+    // 	addval 1
+    // 	writemem wMooMooBerries
+    // 	ifequal 3, .ThreeBerries
+    // 	ifequal 5, .FiveBerries
+    // 	ifequal 7, .SevenBerries
+    // 	writetext Route39BarnGaveBerryText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .ThreeBerries:
+    // 	writetext Route39BarnGaveBerryText
+    // 	promptbutton
+    // 	writetext Route39BarnLittleHealthierText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .FiveBerries:
+    // 	writetext Route39BarnGaveBerryText
+    // 	promptbutton
+    // 	writetext Route39BarnQuiteHealthyText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .SevenBerries:
+    // 	playmusic MUSIC_HEAL
+    // 	writetext Route39BarnGaveBerryText
+    // 	pause 60
+    // 	promptbutton
+    // 	special RestartMapMusic
+    // 	writetext Route39BarnTotallyHealthyText
+    // 	waitbutton
+    // 	closetext
+    // 	setevent EVENT_HEALED_MOOMOO
+    // 	end
+    // .NoBerriesInBag:
+    // 	writetext Route39BarnNoBerriesText
+    // 	waitbutton
+    // 	closetext
+    end
+}

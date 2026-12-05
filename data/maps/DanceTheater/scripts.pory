@@ -1,0 +1,168 @@
+// Converted from pret/pokecrystal maps/DanceTheater.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts DanceTheater_MapScripts {}
+
+script TrainerKimonoGirlNaoko {
+    // TODO: trainer battle, see pokecrystal maps/DanceTheater.asm
+    // 	trainer KIMONO_GIRL, NAOKO, EVENT_BEAT_KIMONO_GIRL_NAOKO, KimonoGirlNaokoSeenText, KimonoGirlNaokoBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext KimonoGirlNaokoAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("You have lovely\n"
+           "POKéMON. May I see\l"
+           "them in battle?", MSGBOX_NPC)
+}
+
+script TrainerKimonoGirlSayo {
+    // TODO: trainer battle, see pokecrystal maps/DanceTheater.asm
+    // 	trainer KIMONO_GIRL, SAYO, EVENT_BEAT_KIMONO_GIRL_SAYO, KimonoGirlSayoSeenText, KimonoGirlSayoBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext KimonoGirlSayoAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("I always dance\n"
+           "with my POKéMON.\p"
+           "Of course, I also\n"
+           "train them.", MSGBOX_NPC)
+}
+
+script TrainerKimonoGirlZuki {
+    // TODO: trainer battle, see pokecrystal maps/DanceTheater.asm
+    // 	trainer KIMONO_GIRL, ZUKI, EVENT_BEAT_KIMONO_GIRL_ZUKI, KimonoGirlZukiSeenText, KimonoGirlZukiBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext KimonoGirlZukiAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Isn't my barrette\n"
+           "pretty?\p"
+           "Oh. A POKéMON\n"
+           "battle?", MSGBOX_NPC)
+}
+
+script TrainerKimonoGirlKuni {
+    // TODO: trainer battle, see pokecrystal maps/DanceTheater.asm
+    // 	trainer KIMONO_GIRL, KUNI, EVENT_BEAT_KIMONO_GIRL_KUNI, KimonoGirlKuniSeenText, KimonoGirlKuniBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext KimonoGirlKuniAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Oh, you're a cute\n"
+           "trainer. Would you\l"
+           "like to battle?", MSGBOX_NPC)
+}
+
+script TrainerKimonoGirlMiki {
+    // TODO: trainer battle, see pokecrystal maps/DanceTheater.asm
+    // 	trainer KIMONO_GIRL, MIKI, EVENT_BEAT_KIMONO_GIRL_MIKI, KimonoGirlMikiSeenText, KimonoGirlMikiBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext KimonoGirlMikiAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Do you like my\n"
+           "dancing? I'm good\l"
+           "at POKéMON too.", MSGBOX_NPC)
+}
+
+script DanceTheaterSurfGuy {
+    // TODO: port from pokecrystal maps/DanceTheater.asm (object 6)
+    // 	faceplayer
+    // 	opentext
+    // 	writetext SurfGuyNeverLeftAScratchText
+    // 	promptbutton
+    // 	checkevent EVENT_GOT_HM03_SURF
+    // 	iftrue SurfGuyAlreadyGaveSurf
+    // 	checkevent EVENT_BEAT_KIMONO_GIRL_NAOKO
+    // 	iffalse .KimonoGirlsUndefeated
+    // 	checkevent EVENT_BEAT_KIMONO_GIRL_SAYO
+    // 	iffalse .KimonoGirlsUndefeated
+    // 	checkevent EVENT_BEAT_KIMONO_GIRL_ZUKI
+    // 	iffalse .KimonoGirlsUndefeated
+    // 	checkevent EVENT_BEAT_KIMONO_GIRL_KUNI
+    // 	iffalse .KimonoGirlsUndefeated
+    // 	checkevent EVENT_BEAT_KIMONO_GIRL_MIKI
+    // 	iffalse .KimonoGirlsUndefeated
+    // 	sjump .GetSurf
+    // .KimonoGirlsUndefeated:
+    // 	checkflag ENGINE_PLAYER_IS_FEMALE
+    // 	iftrue .PlayerIsFemale
+    // 	writetext SurfGuyLadGiftText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .PlayerIsFemale:
+    // 	writetext SurfGuyLassieGiftText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .GetSurf:
+    // 	writetext SurfGuyLikeADanceText
+    // 	promptbutton
+    // 	verbosegiveitem HM_SURF
+    // 	setevent EVENT_GOT_HM03_SURF
+    // 	writetext SurfGuySurfExplanationText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script DanceTheaterRhydon {
+    // TODO: port from pokecrystal maps/DanceTheater.asm (object 7)
+    // 	opentext
+    // 	writetext RhydonText
+    // 	cry RHYDON
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script DanceTheaterCooltrainerMScript {
+    msgbox("That man's always\n"
+           "with his RHYDON.\p"
+           "Says he wants a\n"
+           "POKéMON that can\l"
+           "SURF and dance.\p"
+           "Is he trying to\n"
+           "make a synchro-\l"
+           "nized swimming\l"
+           "POKéMON?", MSGBOX_NPC)
+}
+
+script DanceTheaterGrannyScript {
+    msgbox("The KIMONO GIRLS\n"
+           "are so beautiful…\p"
+           "But they have to\n"
+           "go through rigor-\l"
+           "ous training.\p"
+           "And they have to\n"
+           "learn to follow\p"
+           "customs before ap-\n"
+           "pearing in public.\p"
+           "But if you love\n"
+           "something, any-\l"
+           "thing is possible.", MSGBOX_NPC)
+}
+
+script DanceTheaterFancyPanel {
+    msgbox("It's a fancy panel\n"
+           "that's decorated\l"
+           "with flowers.", MSGBOX_SIGN)
+}

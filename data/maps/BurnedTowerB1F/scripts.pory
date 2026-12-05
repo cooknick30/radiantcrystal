@@ -1,0 +1,107 @@
+// Converted from pret/pokecrystal maps/BurnedTowerB1F.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts BurnedTowerB1F_MapScripts {}
+
+script BurnedTowerB1FBoulder {
+    // TODO: port from pokecrystal maps/BurnedTowerB1F.asm (object 1)
+    // 	jumpstd StrengthBoulderScript
+    end
+}
+
+script BurnedTowerB1F_ObjectEvent {
+    // TODO: port from pokecrystal maps/BurnedTowerB1F.asm (object 2)
+    end
+}
+
+script BurnedTowerB1FTMEndure {
+    // TODO: port from pokecrystal maps/BurnedTowerB1F.asm (object 8)
+    // 	itemball TM_ENDURE
+    end
+}
+
+script BurnedTowerB1FEusine {
+    // TODO: port from pokecrystal maps/BurnedTowerB1F.asm (object 9)
+    // 	faceplayer
+    // 	opentext
+    // 	writetext BurnedTowerB1FEusineText
+    // 	waitbutton
+    // 	closetext
+    // 	readvar VAR_FACING
+    // 	ifequal UP, .Movement2
+    // 	applymovement BURNEDTOWERB1F_EUSINE, BurnedTowerB1FEusineMovement1
+    // 	sjump .Finish
+    // .Movement2:
+    // 	applymovement BURNEDTOWERB1F_EUSINE, BurnedTowerB1FEusineMovement2
+    // .Finish:
+    // 	disappear BURNEDTOWERB1F_EUSINE
+    // 	playsound SFX_EXIT_BUILDING
+    // 	waitsfx
+    // 	end
+    end
+}
+
+script ReleaseTheBeasts {
+    // TODO: port from pokecrystal maps/BurnedTowerB1F.asm (coord event)
+    // 	playmusic MUSIC_NONE
+    // 	pause 30
+    // 	appear BURNEDTOWERB1F_RAIKOU1
+    // 	turnobject PLAYER, UP
+    // 	pause 5
+    // 	disappear BURNEDTOWERB1F_RAIKOU2
+    // 	pause 15
+    // 	cry RAIKOU
+    // 	appear BURNEDTOWERB1F_ENTEI1
+    // 	turnobject PLAYER, UP
+    // 	pause 5
+    // 	disappear BURNEDTOWERB1F_ENTEI2
+    // 	pause 15
+    // 	cry ENTEI
+    // 	appear BURNEDTOWERB1F_SUICUNE1
+    // 	turnobject PLAYER, UP
+    // 	pause 5
+    // 	disappear BURNEDTOWERB1F_SUICUNE2
+    // 	pause 15
+    // 	cry SUICUNE
+    // 	pause 15
+    // 	playsound SFX_WARP_FROM
+    // 	turnobject PLAYER, LEFT
+    // 	applymovement BURNEDTOWERB1F_RAIKOU1, BurnedTowerRaikouMovement
+    // 	disappear BURNEDTOWERB1F_RAIKOU1
+    // 	waitsfx
+    // 	playsound SFX_WARP_FROM
+    // 	turnobject PLAYER, RIGHT
+    // 	applymovement BURNEDTOWERB1F_ENTEI1, BurnedTowerEnteiMovement
+    // 	disappear BURNEDTOWERB1F_ENTEI1
+    // 	waitsfx
+    // 	pause 15
+    // 	playsound SFX_WARP_FROM
+    // 	turnobject PLAYER, UP
+    // 	applymovement BURNEDTOWERB1F_SUICUNE1, BurnedTowerSuicuneMovement1
+    // 	playsound SFX_WARP_FROM
+    // 	turnobject PLAYER, DOWN
+    // 	applymovement BURNEDTOWERB1F_SUICUNE1, BurnedTowerSuicuneMovement2
+    // 	turnobject PLAYER, UP
+    // 	pause 20
+    // 	cry SUICUNE
+    // 	pause 30
+    // 	playsound SFX_WARP_FROM
+    // 	applymovement BURNEDTOWERB1F_SUICUNE1, BurnedTowerSuicuneMovement3
+    // 	turnobject PLAYER, DOWN
+    // 	disappear BURNEDTOWERB1F_SUICUNE1
+    // 	waitsfx
+    // 	special RestartMapMusic
+    // 	setscene SCENE_BURNEDTOWERB1F_NOOP
+    // 	setevent EVENT_RELEASED_THE_BEASTS
+    // 	special InitRoamMons
+    // 	setmapscene ECRUTEAK_GYM, SCENE_ECRUTEAKGYM_NOOP
+    // 	setmapscene CIANWOOD_CITY, SCENE_CIANWOODCITY_SUICUNE_AND_EUSINE
+    // 	clearevent EVENT_SAW_SUICUNE_AT_CIANWOOD_CITY
+    // 	setevent EVENT_ECRUTEAK_GYM_GRAMPS
+    // 	clearevent EVENT_ECRUTEAK_CITY_GRAMPS
+    // 	setevent EVENT_BURNED_TOWER_MORTY
+    // 	setevent EVENT_BURNED_TOWER_1F_EUSINE
+    // 	appear BURNEDTOWERB1F_EUSINE
+    // 	reanchormap
+    end
+}

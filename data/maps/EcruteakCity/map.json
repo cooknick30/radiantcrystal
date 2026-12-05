@@ -19,6 +19,11 @@
       "direction": "down",
       "offset": 10,
       "map": "MAP_ROUTE_37"
+    },
+    {
+      "direction": "left",
+      "offset": 10,
+      "map": "MAP_ROUTE_38"
     }
   ],
   "object_events": [
@@ -133,78 +138,78 @@
       "x": 35,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_map": "MAP_ROUTE_42_ECRUTEAK_GATE",
       "dest_warp_id": 0
     },
     {
       "x": 35,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_map": "MAP_ROUTE_42_ECRUTEAK_GATE",
       "dest_warp_id": 1
     },
     {
       "x": 18,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 2
+      "dest_map": "MAP_ECRUTEAK_TIN_TOWER_ENTRANCE",
+      "dest_warp_id": 0
     },
     {
       "x": 20,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 3
+      "dest_map": "MAP_WISE_TRIOS_ROOM",
+      "dest_warp_id": 0
     },
     {
       "x": 20,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 4
+      "dest_map": "MAP_WISE_TRIOS_ROOM",
+      "dest_warp_id": 1
     },
     {
       "x": 23,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 5
+      "dest_map": "MAP_ECRUTEAK_POKECENTER_1F",
+      "dest_warp_id": 0
     },
     {
       "x": 5,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 6
+      "dest_map": "MAP_ECRUTEAK_LUGIA_SPEECH_HOUSE",
+      "dest_warp_id": 0
     },
     {
       "x": 23,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 7
+      "dest_map": "MAP_DANCE_THEATER",
+      "dest_warp_id": 0
     },
     {
       "x": 29,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 8
+      "dest_map": "MAP_ECRUTEAK_MART",
+      "dest_warp_id": 1
     },
     {
       "x": 6,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 9
+      "dest_map": "MAP_ECRUTEAK_GYM",
+      "dest_warp_id": 0
     },
     {
       "x": 13,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 10
+      "dest_map": "MAP_ECRUTEAK_ITEMFINDER_HOUSE",
+      "dest_warp_id": 0
     },
     {
       "x": 37,
@@ -217,22 +222,22 @@
       "x": 5,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 12
+      "dest_map": "MAP_BURNED_TOWER_1F",
+      "dest_warp_id": 0
     },
     {
       "x": 0,
       "y": 18,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 13
+      "dest_map": "MAP_ROUTE_38_ECRUTEAK_GATE",
+      "dest_warp_id": 2
     },
     {
       "x": 0,
       "y": 19,
       "elevation": 0,
-      "dest_map": "MAP_ECRUTEAK_CITY",
-      "dest_warp_id": 14
+      "dest_map": "MAP_ROUTE_38_ECRUTEAK_GATE",
+      "dest_warp_id": 3
     }
   ],
   "coord_events": [],

@@ -1,0 +1,107 @@
+// Converted from pret/pokecrystal maps/EcruteakTinTowerEntrance.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts EcruteakTinTowerEntrance_MapScripts {}
+
+script EcruteakTinTowerEntranceSageScript {
+    // TODO: port from pokecrystal maps/EcruteakTinTowerEntrance.asm (object 1)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_CLEARED_RADIO_TOWER
+    // 	iftrue .CheckForClearBell
+    // 	checkflag ENGINE_FOGBADGE
+    // 	iftrue .BlockPassage_GotFogBadge
+    // 	writetext EcruteakTinTowerEntranceSageText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .BlockPassage_GotFogBadge:
+    // 	writetext EcruteakTinTowerEntranceSageText_GotFogBadge
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .CheckForClearBell:
+    // 	checkevent EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER
+    // 	iftrue .AllowedThrough
+    // 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+    // 	iftrue .RangClearBell
+    // 	checkitem CLEAR_BELL
+    // 	iftrue .GotClearBell
+    // 	writetext EcruteakTinTowerEntranceSageText_NoClearBell
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .GotClearBell:
+    // 	writetext EcruteakTinTowerEntranceSageText_HearsClearBell
+    // 	waitbutton
+    // 	closetext
+    // 	setscene SCENE_ECRUTEAKTINTOWERENTRANCE_NOOP
+    // 	setevent EVENT_RANG_CLEAR_BELL_2
+    // 	clearevent EVENT_RANG_CLEAR_BELL_1
+    // 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+    // 	end
+    // .AllowedThrough:
+    // 	writetext EcruteakTinTowerEntranceSageText_PleaseDoGoOn
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .RangClearBell:
+    // 	writetext EcruteakTinTowerEntranceSageText_HeardClearBell
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakTinTowerEntranceWanderingSageScript {
+    // TODO: port from pokecrystal maps/EcruteakTinTowerEntrance.asm (object 3)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_GOT_CLEAR_BELL
+    // 	iftrue .GotClearBell
+    // 	writetext EcruteakTinTowerEntranceWanderingSageText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .GotClearBell:
+    // 	writetext EcruteakTinTowerEntranceWanderingSageText_GotClearBell
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakTinTowerEntranceGrampsScript {
+    msgbox("Two towers…\n"
+           "Two POKéMON…\p"
+           "But when one\n"
+           "burned down, both\p"
+           "POKéMON flew away,\n"
+           "never to return.", MSGBOX_NPC)
+}
+
+script EcruteakTinTowerEntranceSageBlocksLeft {
+    // TODO: port from pokecrystal maps/EcruteakTinTowerEntrance.asm (coord event)
+    // 	checkevent EVENT_RANG_CLEAR_BELL_2
+    // 	iftrue EcruteakTinTowerEntranceAlreadyBlocked
+    // 	applymovement ECRUTEAKTINTOWERENTRANCE_SAGE2, EcruteakTinTowerEntranceSageBlocksLeftMovement
+    // 	moveobject ECRUTEAKTINTOWERENTRANCE_SAGE1, 4, 6
+    // 	appear ECRUTEAKTINTOWERENTRANCE_SAGE1
+    // 	pause 5
+    // 	disappear ECRUTEAKTINTOWERENTRANCE_SAGE2
+    // 	end
+    end
+}
+
+script EcruteakTinTowerEntranceSageBlocksRight {
+    // TODO: port from pokecrystal maps/EcruteakTinTowerEntrance.asm (coord event)
+    // 	checkevent EVENT_RANG_CLEAR_BELL_1
+    // 	iftrue EcruteakTinTowerEntranceAlreadyBlocked
+    // 	applymovement ECRUTEAKTINTOWERENTRANCE_SAGE1, EcruteakTinTowerEntranceSageBlocksRightMovement
+    // 	moveobject ECRUTEAKTINTOWERENTRANCE_SAGE2, 5, 6
+    // 	appear ECRUTEAKTINTOWERENTRANCE_SAGE2
+    // 	pause 5
+    // 	disappear ECRUTEAKTINTOWERENTRANCE_SAGE1
+    // 	end
+    end
+}

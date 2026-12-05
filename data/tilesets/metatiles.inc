@@ -581,3 +581,75 @@ gMetatiles_CrystalJohtoVioletOutG10::
 	.align 1
 gMetatileAttributes_CrystalJohtoVioletOutG10::
 	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoOlivineOutG1::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g1/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoOlivineOutG1::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g1/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalGateIn::
+	.incbin "data/tilesets/secondary/crystal_gate_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalGateIn::
+	.incbin "data/tilesets/secondary/crystal_gate_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTraditionalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTraditionalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_house_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_house_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPokecenterIn::
+	.incbin "data/tilesets/secondary/crystal_pokecenter_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPokecenterIn::
+	.incbin "data/tilesets/secondary/crystal_pokecenter_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalMartIn::
+	.incbin "data/tilesets/secondary/crystal_mart_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalMartIn::
+	.incbin "data/tilesets/secondary/crystal_mart_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTowerIn::
+	.incbin "data/tilesets/secondary/crystal_tower_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTowerIn::
+	.incbin "data/tilesets/secondary/crystal_tower_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTowerCave::
+	.incbin "data/tilesets/secondary/crystal_tower_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTowerCave::
+	.incbin "data/tilesets/secondary/crystal_tower_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalCaveCave::
+	.incbin "data/tilesets/secondary/crystal_cave_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalCaveCave::
+	.incbin "data/tilesets/secondary/crystal_cave_cave/metatile_attributes.bin"

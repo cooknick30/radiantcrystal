@@ -604,8 +604,25 @@
 #define MAP_ROUTE124_DIVING_TREASURE_HUNTERS_HOUSE (0 | (33 << 8))
 
 // Map Group 34
-#define MAP_ECRUTEAK_CITY (0 | (34 << 8))
-#define MAP_ROUTE_37      (1 | (34 << 8))
+#define MAP_ECRUTEAK_CITY               (0 | (34 << 8))
+#define MAP_ROUTE_37                    (1 | (34 << 8))
+#define MAP_ROUTE_38                    (2 | (34 << 8))
+#define MAP_ROUTE_38_ECRUTEAK_GATE      (3 | (34 << 8))
+#define MAP_ROUTE_39                    (4 | (34 << 8))
+#define MAP_ROUTE_39_BARN               (5 | (34 << 8))
+#define MAP_ROUTE_39_FARMHOUSE          (6 | (34 << 8))
+#define MAP_ROUTE_42_ECRUTEAK_GATE      (7 | (34 << 8))
+#define MAP_ECRUTEAK_POKECENTER_1F      (8 | (34 << 8))
+#define MAP_POKECENTER_2F               (9 | (34 << 8))
+#define MAP_ECRUTEAK_LUGIA_SPEECH_HOUSE (10 | (34 << 8))
+#define MAP_DANCE_THEATER               (11 | (34 << 8))
+#define MAP_ECRUTEAK_MART               (12 | (34 << 8))
+#define MAP_ECRUTEAK_GYM                (13 | (34 << 8))
+#define MAP_ECRUTEAK_ITEMFINDER_HOUSE   (14 | (34 << 8))
+#define MAP_ECRUTEAK_TIN_TOWER_ENTRANCE (15 | (34 << 8))
+#define MAP_WISE_TRIOS_ROOM             (16 | (34 << 8))
+#define MAP_BURNED_TOWER_1F             (17 | (34 << 8))
+#define MAP_BURNED_TOWER_B1F            (18 | (34 << 8))
 
 #define MAP_GROUPS_COUNT 35
 

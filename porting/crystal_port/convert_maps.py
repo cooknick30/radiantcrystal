@@ -587,6 +587,10 @@ class MapConverter:
 
         warps = []
         for i, w in enumerate(ev.warps):
+            if w['idx'] == -1:  # Crystal: back to the map the player came from
+                warps.append(OrderedDict([('x', w['x']), ('y', w['y']), ('elevation', 0),
+                                          ('dest_map', 'MAP_NONE'), ('dest_warp_id', 127)]))
+                continue
             mid, name = self.map_id(w['dest'])
             if mid is None:
                 rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {w["dest"]}: map not converted yet, '
@@ -680,6 +684,10 @@ class ScriptWriter:
         self.n_auto = 0
         self.n_stubs = 0
 
+    def name(self, label):
+        """Shared Crystal labels (e.g. ObjectEvent) get a per-map name."""
+        return label if label in self.labels else f'{self.map}_{label}'
+
     def body(self, label):
         lines = []
         for raw in self.labels.get(label, []):
@@ -725,13 +733,13 @@ class ScriptWriter:
 
     def stub(self, label, why):
         if label in self.out:
-            return label
-        lines = [f'script {label} {{', f'    // TODO: port from pokecrystal maps/{self.map}.asm ({why})']
+            return self.name(label)
+        lines = [f'script {self.name(label)} {{', f'    // TODO: port from pokecrystal maps/{self.map}.asm ({why})']
         lines += self._comment_block(label)
         lines += ['    end', '}']
         self.out[label] = lines
         self.n_stubs += 1
-        return label
+        return self.name(label)
 
     def _simple(self, label, mode):
         """jumptext / jumptextfaceplayer / jumpstd / itemball -> pory, or None."""
@@ -763,14 +771,14 @@ class ScriptWriter:
         return None
 
     def _emit(self, label, lines):
-        self.out[label] = [f'script {label} {{'] + lines + ['}']
+        self.out[label] = [f'script {self.name(label)} {{'] + lines + ['}']
         self.n_auto += 1
-        return label
+        return self.name(label)
 
     def object_script(self, o, i):
         label = o['script']
         if label in self.out:
-            return label
+            return self.name(label)
         mode = 'MSGBOX_DEFAULT'
         lines = self._simple(label, mode)
         if lines:
@@ -797,13 +805,13 @@ class ScriptWriter:
             lines.append(f'    msgbox({self.pory_str(seen)}, MSGBOX_NPC)')
         else:
             lines.append('    end')
-        self.out[label] = [f'script {label} {{'] + lines + ['}']
+        self.out[label] = [f'script {self.name(label)} {{'] + lines + ['}']
         self.n_stubs += 1
-        return label
+        return self.name(label)
 
     def sign_script(self, label):
         if label in self.out:
-            return label
+            return self.name(label)
         lines = self._simple(label, 'MSGBOX_SIGN')
         if lines:
             return self._emit(label, lines)

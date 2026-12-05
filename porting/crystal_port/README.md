@@ -16,7 +16,7 @@ make
 - **Map header:** music, region map section, map type, cycling, escape rope, phone service and connections.
 - **Scripts:** `jumptext`, `jumptextfaceplayer`, `jumpstd` sign text and `itemball` become Poryscript. Everything else is written as a stub that keeps the original Crystal source as comments, ready to port.
 
-`render_layout.py` draws the converted layout from the engine's own files and, with `--crystal`, compares it pixel by pixel against a render straight from pokecrystal. Ecruteak City and Route 37 match exactly.
+`render_layout.py` draws the converted layout from the engine's own files and, with `--crystal`, compares it pixel by pixel against a render straight from pokecrystal. All 19 Ecruteak-chapter maps match exactly.
 
 ## What it leaves for a person
 
@@ -28,3 +28,13 @@ Each converted map gets `reports/<Map>.md` listing what is left, for example:
 - seams with maps that still use CrystalDust's enlarged layouts
 - sprites and music with no GBA version yet (stand-ins are listed)
 - time-of-day NPCs, fruit trees, Cut trees and whirlpools
+
+## Converted so far
+
+Ecruteak chapter: EcruteakCity, EcruteakPokecenter1F, Pokecenter2F, EcruteakMart, EcruteakGym, EcruteakLugiaSpeechHouse, EcruteakItemfinderHouse, DanceTheater, EcruteakTinTowerEntrance, WiseTriosRoom, BurnedTower1F, BurnedTowerB1F, Route37, Route38, Route38EcruteakGate, Route39, Route39Barn, Route39Farmhouse, Route42EcruteakGate.
+
+Regenerate them all with:
+
+```sh
+python3 porting/crystal_port/convert_maps.py --crystal ../pokecrystal EcruteakCity Route37 Route38 Route38EcruteakGate Route39 Route39Barn Route39Farmhouse Route42EcruteakGate EcruteakPokecenter1F Pokecenter2F EcruteakLugiaSpeechHouse DanceTheater EcruteakMart EcruteakGym EcruteakItemfinderHouse EcruteakTinTowerEntrance WiseTriosRoom BurnedTower1F BurnedTowerB1F
+```

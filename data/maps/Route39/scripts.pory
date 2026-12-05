@@ -1,0 +1,191 @@
+// Converted from pret/pokecrystal maps/Route39.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts Route39_MapScripts {}
+
+script TrainerSailorEugene {
+    // TODO: trainer battle, see pokecrystal maps/Route39.asm
+    // 	trainer SAILOR, EUGENE, EVENT_BEAT_SAILOR_EUGENE, SailorEugeneSeenText, SailorEugeneBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext SailorEugeneAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("I just got back to\n"
+           "OLIVINE.\p"
+           "So how about a\n"
+           "POKéMON battle?", MSGBOX_NPC)
+}
+
+script TrainerPokefanmDerek {
+    // TODO: trainer battle, see pokecrystal maps/Route39.asm
+    // 	trainer POKEFANM, DEREK1, EVENT_BEAT_POKEFANM_DEREK, PokefanmDerekSeenText, PokefanmDerekBeatenText, 0, .Script
+    // .Script:
+    // 	loadvar VAR_CALLERID, PHONE_POKEFANM_DEREK
+    // 	endifjustbattled
+    // 	opentext
+    // 	checkflag ENGINE_DEREK_HAS_NUGGET
+    // 	iftrue .HasNugget
+    // 	checkcellnum PHONE_POKEFANM_DEREK
+    // 	iftrue .NumberAccepted
+    // 	checkpoke PIKACHU
+    // 	iffalse .WantsPikachu
+    // 	checkevent EVENT_DEREK_ASKED_FOR_PHONE_NUMBER
+    // 	iftrue .AskedAlready
+    // 	writetext PokefanMDerekText_NotBragging
+    // 	promptbutton
+    // 	setevent EVENT_DEREK_ASKED_FOR_PHONE_NUMBER
+    // 	scall .AskNumber1
+    // 	sjump .AskForNumber
+    // .AskedAlready:
+    // 	scall .AskNumber2
+    // .AskForNumber:
+    // 	askforphonenumber PHONE_POKEFANM_DEREK
+    // 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
+    // 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+    // 	gettrainername STRING_BUFFER_3, POKEFANM, DEREK1
+    // 	scall .RegisteredNumber
+    // 	sjump .NumberAccepted
+    // .HasNugget:
+    // 	scall .Gift
+    // 	verbosegiveitem NUGGET
+    // 	iffalse .NoRoom
+    // 	clearflag ENGINE_DEREK_HAS_NUGGET
+    // 	sjump .NumberAccepted
+    // .NoRoom:
+    // 	sjump .PackFull
+    // .WantsPikachu:
+    // 	writetext PokefanMDerekPikachuIsItText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .AskNumber1:
+    // 	jumpstd AskNumber1MScript
+    // 	end
+    // .AskNumber2:
+    // 	jumpstd AskNumber2MScript
+    // 	end
+    // .RegisteredNumber:
+    // 	jumpstd RegisteredNumberMScript
+    // 	end
+    // .NumberAccepted:
+    // 	jumpstd NumberAcceptedMScript
+    // 	end
+    // .NumberDeclined:
+    // 	jumpstd NumberDeclinedMScript
+    // 	end
+    // .PhoneFull:
+    // 	jumpstd PhoneFullMScript
+    // 	end
+    // .Gift:
+    // 	jumpstd GiftMScript
+    msgbox("This is a good\n"
+           "time to brag about\l"
+           "my PIKACHU!", MSGBOX_NPC)
+}
+
+script TrainerPokefanfRuth {
+    // TODO: trainer battle, see pokecrystal maps/Route39.asm
+    // 	trainer POKEFANF, RUTH, EVENT_BEAT_POKEFANF_RUTH, PokefanfRuthSeenText, PokefanfRuthBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext PokefanfRuthAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Such darling\n"
+           "POKéMON.\p"
+           "Let's show our\n"
+           "POKéMON together\l"
+           "at the same time.", MSGBOX_NPC)
+}
+
+script Route39Miltank {
+    // TODO: port from pokecrystal maps/Route39.asm (object 4)
+    // 	opentext
+    // 	writetext Route39MiltankText
+    // 	cry MILTANK
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script TrainerPsychicNorman {
+    // TODO: trainer battle, see pokecrystal maps/Route39.asm
+    // 	trainer PSYCHIC_T, NORMAN, EVENT_BEAT_PSYCHIC_NORMAN, PsychicNormanSeenText, PsychicNormanBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext PsychicNormanAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Let me see what\n"
+           "your POKéMON are\l"
+           "capable of.", MSGBOX_NPC)
+}
+
+script Route39FruitTree {
+    // TODO: port from pokecrystal maps/Route39.asm (object 9)
+    // 	fruittree FRUITTREE_ROUTE_39
+    end
+}
+
+script TrainerPokefanfJaime {
+    // TODO: port from pokecrystal maps/Route39.asm (object 10)
+    // 	faceplayer
+    // 	opentext
+    // 	checktime NITE
+    // 	iffalse .NotNight
+    // 	checkevent EVENT_BEAT_POKEFANF_JAIME
+    // 	iftrue .Beaten
+    // 	writetext PokefanfJaimeSeenText
+    // 	waitbutton
+    // 	closetext
+    // 	winlosstext PokefanfJaimeBeatenText, 0
+    // 	loadtrainer POKEFANF, JAIME
+    // 	startbattle
+    // 	reloadmapafterbattle
+    // 	setevent EVENT_BEAT_POKEFANF_JAIME
+    // 	closetext
+    // 	end
+    // .Beaten:
+    // 	writetext PokefanfJaimeAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .NotNight:
+    // 	writetext PokefanfJaimeHopeItGetsDarkText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script Route39TrainerTips {
+    msgbox("TRAINER TIPS\p"
+           "Use HEADBUTT on\n"
+           "trees to shake\l"
+           "POKéMON out.\p"
+           "Different kinds of\n"
+           "POKéMON drop out\l"
+           "of trees.\p"
+           "Use HEADBUTT on\n"
+           "any tree you see!", MSGBOX_SIGN)
+}
+
+script MoomooFarmSign {
+    msgbox("MOOMOO FARM\p"
+           "Enjoy Our Fresh\n"
+           "and Tasty Milk", MSGBOX_SIGN)
+}
+
+script Route39Sign {
+    msgbox("ROUTE 39\p"
+           "OLIVINE CITY -\n"
+           "ECRUTEAK CITY", MSGBOX_SIGN)
+}

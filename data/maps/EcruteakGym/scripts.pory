@@ -1,0 +1,151 @@
+// Converted from pret/pokecrystal maps/EcruteakGym.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts EcruteakGym_MapScripts {}
+
+script EcruteakGymMortyScript {
+    // TODO: port from pokecrystal maps/EcruteakGym.asm (object 1)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_BEAT_MORTY
+    // 	iftrue .FightDone
+    // 	writetext MortyIntroText
+    // 	waitbutton
+    // 	closetext
+    // 	winlosstext MortyWinLossText, 0
+    // 	loadtrainer MORTY, MORTY1
+    // 	startbattle
+    // 	reloadmapafterbattle
+    // 	setevent EVENT_BEAT_MORTY
+    // 	opentext
+    // 	writetext Text_ReceivedFogBadge
+    // 	playsound SFX_GET_BADGE
+    // 	waitsfx
+    // 	setflag ENGINE_FOGBADGE
+    // 	readvar VAR_BADGES
+    // 	scall EcruteakGymActivateRockets
+    // 	setmapscene ECRUTEAK_TIN_TOWER_ENTRANCE, SCENE_ECRUTEAKTINTOWERENTRANCE_NOOP
+    // 	setevent EVENT_RANG_CLEAR_BELL_1
+    // 	setevent EVENT_RANG_CLEAR_BELL_2
+    // .FightDone:
+    // 	checkevent EVENT_GOT_TM30_SHADOW_BALL
+    // 	iftrue .GotShadowBall
+    // 	setevent EVENT_BEAT_SAGE_JEFFREY
+    // 	setevent EVENT_BEAT_SAGE_PING
+    // 	setevent EVENT_BEAT_MEDIUM_MARTHA
+    // 	setevent EVENT_BEAT_MEDIUM_GRACE
+    // 	writetext MortyText_FogBadgeSpeech
+    // 	promptbutton
+    // 	verbosegiveitem TM_SHADOW_BALL
+    // 	iffalse .NoRoomForShadowBall
+    // 	setevent EVENT_GOT_TM30_SHADOW_BALL
+    // 	writetext MortyText_ShadowBallSpeech
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .GotShadowBall:
+    // 	writetext MortyFightDoneText
+    // 	waitbutton
+    // .NoRoomForShadowBall:
+    // 	closetext
+    // 	end
+    end
+}
+
+script TrainerSageJeffrey {
+    // TODO: trainer battle, see pokecrystal maps/EcruteakGym.asm
+    // 	trainer SAGE, JEFFREY, EVENT_BEAT_SAGE_JEFFREY, SageJeffreySeenText, SageJeffreyBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext SageJeffreyAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("I spent the spring\n"
+           "with my POKéMON.\p"
+           "Then summer, fall\n"
+           "and winter…\p"
+           "Then spring came\n"
+           "again. We have\p"
+           "lived together\n"
+           "for a long time.", MSGBOX_NPC)
+}
+
+script TrainerSagePing {
+    // TODO: trainer battle, see pokecrystal maps/EcruteakGym.asm
+    // 	trainer SAGE, PING, EVENT_BEAT_SAGE_PING, SagePingSeenText, SagePingBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext SagePingAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Can you inflict\n"
+           "any damage on our\l"
+           "POKéMON?", MSGBOX_NPC)
+}
+
+script TrainerMediumMartha {
+    // TODO: trainer battle, see pokecrystal maps/EcruteakGym.asm
+    // 	trainer MEDIUM, MARTHA, EVENT_BEAT_MEDIUM_MARTHA, MediumMarthaSeenText, MediumMarthaBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext MediumMarthaAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("I shall win!", MSGBOX_NPC)
+}
+
+script TrainerMediumGrace {
+    // TODO: trainer battle, see pokecrystal maps/EcruteakGym.asm
+    // 	trainer MEDIUM, GRACE, EVENT_BEAT_MEDIUM_GRACE, MediumGraceSeenText, MediumGraceBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext MediumGraceAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Stumped by our in-\n"
+           "visible floor?\p"
+           "Defeat me if you\n"
+           "want a hint!", MSGBOX_NPC)
+}
+
+script EcruteakGymGuideScript {
+    // TODO: port from pokecrystal maps/EcruteakGym.asm (object 6)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_BEAT_MORTY
+    // 	iftrue .EcruteakGymGuideWinScript
+    // 	writetext EcruteakGymGuideText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .EcruteakGymGuideWinScript:
+    // 	writetext EcruteakGymGuideWinText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakGym_ObjectEvent {
+    // TODO: port from pokecrystal maps/EcruteakGym.asm (object 7)
+    end
+}
+
+script EcruteakGymStatue {
+    // TODO: port from pokecrystal maps/EcruteakGym.asm (sign)
+    // 	checkflag ENGINE_FOGBADGE
+    // 	iftrue .Beaten
+    // 	jumpstd GymStatue1Script
+    // .Beaten:
+    // 	gettrainername STRING_BUFFER_4, MORTY, MORTY1
+    // 	jumpstd GymStatue2Script
+    end
+}

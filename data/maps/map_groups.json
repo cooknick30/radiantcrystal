@@ -637,6 +637,23 @@
   ],
   "gMapGroup_CrystalPort": [
     "EcruteakCity",
-    "Route37"
+    "Route37",
+    "Route38",
+    "Route38EcruteakGate",
+    "Route39",
+    "Route39Barn",
+    "Route39Farmhouse",
+    "Route42EcruteakGate",
+    "EcruteakPokecenter1F",
+    "Pokecenter2F",
+    "EcruteakLugiaSpeechHouse",
+    "DanceTheater",
+    "EcruteakMart",
+    "EcruteakGym",
+    "EcruteakItemfinderHouse",
+    "EcruteakTinTowerEntrance",
+    "WiseTriosRoom",
+    "BurnedTower1F",
+    "BurnedTowerB1F"
   ]
 }

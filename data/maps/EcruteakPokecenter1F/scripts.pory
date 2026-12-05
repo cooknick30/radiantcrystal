@@ -1,0 +1,41 @@
+// Converted from pret/pokecrystal maps/EcruteakPokecenter1F.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts EcruteakPokecenter1F_MapScripts {}
+
+script EcruteakPokecenter1FNurseScript {
+    // TODO: port from pokecrystal maps/EcruteakPokecenter1F.asm (object 1)
+    // 	jumpstd PokecenterNurseScript
+    end
+}
+
+script EcruteakPokecenter1FPokefanMScript {
+    // TODO: port from pokecrystal maps/EcruteakPokecenter1F.asm (object 2)
+    // 	special CheckMobileAdapterStatusSpecial
+    // 	iftrue .mobile
+    // 	jumptextfaceplayer EcruteakPokecenter1FPokefanMText
+    // .mobile
+    // 	jumptextfaceplayer EcruteakPokecenter1FPokefanMTextMobile
+    end
+}
+
+script EcruteakPokecenter1FCooltrainerFScript {
+    msgbox("MORTY, the GYM\n"
+           "LEADER, is soooo\l"
+           "cool.\p"
+           "His POKéMON are\n"
+           "really tough too.", MSGBOX_NPC)
+}
+
+script EcruteakPokecenter1FGymGuideScript {
+    msgbox("LAKE OF RAGE…\p"
+           "The appearance of\n"
+           "a GYARADOS swarm…\p"
+           "I smell a conspir-\n"
+           "acy. I know it!", MSGBOX_NPC)
+}
+
+script EcruteakPokecenter1F_ObjectEvent {
+    // TODO: port from pokecrystal maps/EcruteakPokecenter1F.asm (object 5)
+    end
+}

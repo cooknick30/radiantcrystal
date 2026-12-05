@@ -1,0 +1,107 @@
+// Converted from pret/pokecrystal maps/BurnedTower1F.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts BurnedTower1F_MapScripts {}
+
+script BurnedTower1FRock {
+    // TODO: port from pokecrystal maps/BurnedTower1F.asm (object 1)
+    // 	jumpstd SmashRockScript
+    end
+}
+
+script BurnedTower1FEusineScript {
+    msgbox("EUSINE: I heard\n"
+           "that SUICUNE is in\p"
+           "this BURNED TOWER,\n"
+           "so I came to look.\p"
+           "But where exactly\n"
+           "could it be?", MSGBOX_NPC)
+}
+
+script BurnedTower1F_ObjectEvent {
+    // TODO: trainer battle, see pokecrystal maps/BurnedTower1F.asm
+    end
+}
+
+script BurnedTower1FMortyScript {
+    msgbox("MORTY: ECRUTEAK's\n"
+           "GYM LEADER has to\p"
+           "study what are\n"
+           "said to be the\p"
+           "legendary POKéMON\n"
+           "--SUICUNE, ENTEI\l"
+           "and RAIKOU.\p"
+           "EUSINE is here, so\n"
+           "I've decided to\p"
+           "investigate the\n"
+           "TOWER with him.", MSGBOX_NPC)
+}
+
+script BurnedTower1FHPUp {
+    finditem(ITEM_HP_UP)
+}
+
+script BurnedTowerRivalBattleScript {
+    // TODO: port from pokecrystal maps/BurnedTower1F.asm (coord event)
+    // 	showemote EMOTE_SHOCK, BURNEDTOWER1F_RIVAL, 15
+    // 	special FadeOutMusic
+    // 	pause 15
+    // 	turnobject BURNEDTOWER1F_RIVAL, RIGHT
+    // 	pause 15
+    // 	applymovement PLAYER, BurnedTowerMovement_PlayerWalksToRival
+    // 	applymovement BURNEDTOWER1F_RIVAL, BurnedTowerMovement_RivalWalksToPlayer
+    // 	playmusic MUSIC_RIVAL_ENCOUNTER
+    // 	opentext
+    // 	writetext BurnedTowerRival_BeforeText
+    // 	waitbutton
+    // 	closetext
+    // 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+    // 	iftrue .totodile
+    // 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+    // 	iftrue .chikorita
+    // 	winlosstext BurnedTowerRival_WinText, BurnedTowerRival_LossText
+    // 	setlasttalked BURNEDTOWER1F_RIVAL
+    // 	loadtrainer RIVAL1, RIVAL1_3_TOTODILE
+    // 	startbattle
+    // 	dontrestartmapmusic
+    // 	reloadmapafterbattle
+    // 	sjump .returnfrombattle
+    // .totodile
+    // 	winlosstext BurnedTowerRival_WinText, BurnedTowerRival_LossText
+    // 	setlasttalked BURNEDTOWER1F_RIVAL
+    // 	loadtrainer RIVAL1, RIVAL1_3_CHIKORITA
+    // 	startbattle
+    // 	dontrestartmapmusic
+    // 	reloadmapafterbattle
+    // 	sjump .returnfrombattle
+    // .chikorita
+    // 	winlosstext BurnedTowerRival_WinText, BurnedTowerRival_LossText
+    // 	setlasttalked BURNEDTOWER1F_RIVAL
+    // 	loadtrainer RIVAL1, RIVAL1_3_CYNDAQUIL
+    // 	startbattle
+    // 	dontrestartmapmusic
+    // 	reloadmapafterbattle
+    // 	sjump .returnfrombattle
+    // .returnfrombattle
+    // 	playmusic MUSIC_RIVAL_AFTER
+    // 	opentext
+    // 	writetext BurnedTowerRival_AfterText1
+    // 	waitbutton
+    // 	closetext
+    // 	setscene SCENE_BURNEDTOWER1F_NOOP
+    // 	setevent EVENT_RIVAL_BURNED_TOWER
+    // 	special FadeOutMusic
+    // 	pause 15
+    // 	earthquake 50
+    // 	showemote EMOTE_SHOCK, PLAYER, 15
+    // 	playsound SFX_ENTER_DOOR
+    // 	waitsfx
+    // 	changeblock 10, 8, $25 ; hole
+    // 	refreshmap
+    // 	pause 15
+    // 	applymovement PLAYER, BurnedTower1FMovement_PlayerStartsToFall
+    // 	playsound SFX_KINESIS
+    // 	showemote EMOTE_SHOCK, BURNEDTOWER1F_RIVAL, 20
+    // 	opentext
+    end
+}

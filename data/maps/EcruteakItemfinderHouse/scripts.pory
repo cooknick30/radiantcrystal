@@ -1,0 +1,58 @@
+// Converted from pret/pokecrystal maps/EcruteakItemfinderHouse.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts EcruteakItemfinderHouse_MapScripts {}
+
+script EcruteakItemfinderGuy {
+    // TODO: port from pokecrystal maps/EcruteakItemfinderHouse.asm (object 1)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_GOT_ITEMFINDER
+    // 	iftrue .itemfinder
+    // 	writetext EcruteakItemfinderAdventureText
+    // 	yesorno
+    // 	iffalse .no
+    // 	writetext EcruteakItemfinderTrueSpiritText
+    // 	promptbutton
+    // 	verbosegiveitem ITEMFINDER
+    // 	setevent EVENT_GOT_ITEMFINDER
+    // .itemfinder:
+    // 	writetext ItemfinderExplanationText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .no:
+    // 	writetext EcruteakItemfinderToEachHisOwnText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakHistoryBook {
+    // TODO: port from pokecrystal maps/EcruteakItemfinderHouse.asm (object 2)
+    // 	opentext
+    // 	writetext EcruteakHistoryBookText
+    // 	yesorno
+    // 	iftrue .ReadBook
+    // 	closetext
+    // 	end
+    // .ReadBook:
+    // 	writetext EcruteakTwoTowersText
+    // 	yesorno
+    // 	iftrue .KeepReading
+    // 	closetext
+    // 	end
+    // .KeepReading:
+    // 	writetext EcruteakThreeMonText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script ItemFinderHouseRadio {
+    // TODO: port from pokecrystal maps/EcruteakItemfinderHouse.asm (sign)
+    // 	jumpstd Radio2Script
+    end
+}

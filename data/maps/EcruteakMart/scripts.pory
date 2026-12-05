@@ -1,0 +1,32 @@
+// Converted from pret/pokecrystal maps/EcruteakMart.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts EcruteakMart_MapScripts {}
+
+script EcruteakMartClerkScript {
+    // TODO: port from pokecrystal maps/EcruteakMart.asm (object 1)
+    // 	opentext
+    // 	pokemart MARTTYPE_STANDARD, MART_ECRUTEAK
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakMartSuperNerdScript {
+    msgbox("My EEVEE evolved\n"
+           "into an ESPEON.\p"
+           "But my friend's\n"
+           "EEVEE turned into\l"
+           "an UMBREON.\p"
+           "I wonder why? We\n"
+           "both were raising\p"
+           "our EEVEE in the\n"
+           "same way…", MSGBOX_NPC)
+}
+
+script EcruteakMartGrannyScript {
+    msgbox("If you use REVIVE,\n"
+           "a POKéMON that's\p"
+           "fainted will wake\n"
+           "right up.", MSGBOX_NPC)
+}

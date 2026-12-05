@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/Route38EcruteakGate.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts Route38EcruteakGate_MapScripts {}
+
+script Route38EcruteakGateOfficerScript {
+    msgbox("Where did you say\n"
+           "you're from?\p"
+           "NEW BARK TOWN?\p"
+           "PROF.ELM lives\n"
+           "over there, right?\p"
+           "You've come a long\n"
+           "way to get here.", MSGBOX_NPC)
+}

@@ -1,0 +1,227 @@
+// Converted from pret/pokecrystal maps/Route38.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts Route38_MapScripts {}
+
+script TrainerSchoolboyChad1 {
+    // TODO: trainer battle, see pokecrystal maps/Route38.asm
+    // 	trainer SCHOOLBOY, CHAD1, EVENT_BEAT_SCHOOLBOY_CHAD, SchoolboyChad1SeenText, SchoolboyChad1BeatenText, 0, .Script
+    // .Script
+    // 	loadvar VAR_CALLERID, PHONE_SCHOOLBOY_CHAD
+    // 	endifjustbattled
+    // 	opentext
+    // 	checkflag ENGINE_CHAD_READY_FOR_REMATCH
+    // 	iftrue .ChadRematch
+    // 	checkcellnum PHONE_SCHOOLBOY_CHAD
+    // 	iftrue .HaveChadsNumber
+    // 	checkevent EVENT_CHAD_ASKED_FOR_PHONE_NUMBER
+    // 	iftrue .SecondTimeAsking
+    // 	writetext SchoolboyChadSoManyTestsText
+    // 	promptbutton
+    // 	setevent EVENT_CHAD_ASKED_FOR_PHONE_NUMBER
+    // 	scall .AskPhoneNumber1
+    // 	sjump .AskToRegisterNumber
+    // .SecondTimeAsking:
+    // 	scall .AskPhoneNumber2
+    // .AskToRegisterNumber:
+    // 	askforphonenumber PHONE_SCHOOLBOY_CHAD
+    // 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
+    // 	ifequal PHONE_CONTACT_REFUSED, .SaidNo
+    // 	gettrainername STRING_BUFFER_3, SCHOOLBOY, CHAD1
+    // 	scall .RegisteredChad
+    // 	sjump .HaveChadsNumber
+    // .ChadRematch:
+    // 	scall .Rematch
+    // 	winlosstext SchoolboyChad1BeatenText, 0
+    // 	readmem wChadFightCount
+    // 	ifequal 4, .Fight4
+    // 	ifequal 3, .Fight3
+    // 	ifequal 2, .Fight2
+    // 	ifequal 1, .Fight1
+    // 	ifequal 0, .LoadFight0
+    // .Fight4:
+    // 	checkevent EVENT_RESTORED_POWER_TO_KANTO
+    // 	iftrue .LoadFight4
+    // .Fight3:
+    // 	checkevent EVENT_BEAT_ELITE_FOUR
+    // 	iftrue .LoadFight3
+    // .Fight2:
+    // 	checkevent EVENT_CLEARED_RADIO_TOWER
+    // 	iftrue .LoadFight2
+    // .Fight1:
+    // 	checkflag ENGINE_FLYPOINT_MAHOGANY
+    // 	iftrue .LoadFight1
+    // .LoadFight0:
+    // 	loadtrainer SCHOOLBOY, CHAD1
+    // 	startbattle
+    // 	reloadmapafterbattle
+    // 	loadmem wChadFightCount, 1
+    // 	clearflag ENGINE_CHAD_READY_FOR_REMATCH
+    // 	end
+    // .LoadFight1:
+    // 	loadtrainer SCHOOLBOY, CHAD2
+    // 	startbattle
+    // 	reloadmapafterbattle
+    // 	loadmem wChadFightCount, 2
+    // 	clearflag ENGINE_CHAD_READY_FOR_REMATCH
+    // 	end
+    msgbox("Let me try some-\n"
+           "thing I learned\l"
+           "today.", MSGBOX_NPC)
+}
+
+script TrainerLassDana1 {
+    // TODO: trainer battle, see pokecrystal maps/Route38.asm
+    // 	trainer LASS, DANA1, EVENT_BEAT_LASS_DANA, LassDana1SeenText, LassDana1BeatenText, 0, .Script
+    // .Script
+    // 	loadvar VAR_CALLERID, PHONE_LASS_DANA
+    // 	endifjustbattled
+    // 	opentext
+    // 	checkflag ENGINE_DANA_READY_FOR_REMATCH
+    // 	iftrue .DanaRematch
+    // 	checkflag ENGINE_DANA_HAS_THUNDERSTONE
+    // 	iftrue .TryGiveThunderstone
+    // 	checkcellnum PHONE_LASS_DANA
+    // 	iftrue .NumberAccepted
+    // 	checkevent EVENT_DANA_ASKED_FOR_PHONE_NUMBER
+    // 	iftrue .SecondTimeAsking
+    // 	writetext LassDanaMoomooMilkText
+    // 	promptbutton
+    // 	setevent EVENT_DANA_ASKED_FOR_PHONE_NUMBER
+    // 	scall .AskNumber1F
+    // 	sjump .AskForPhoneNumber
+    // .SecondTimeAsking:
+    // 	scall .AskNumber2F
+    // .AskForPhoneNumber:
+    // 	askforphonenumber PHONE_LASS_DANA
+    // 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
+    // 	ifequal PHONE_CONTACT_REFUSED, .DeclinedPhoneNumber
+    // 	gettrainername STRING_BUFFER_3, LASS, DANA1
+    // 	scall .RegisteredPhoneNumber
+    // 	sjump .NumberAccepted
+    // .DanaRematch:
+    // 	scall .Rematch
+    // 	winlosstext LassDana1BeatenText, 0
+    // 	readmem wDanaFightCount
+    // 	ifequal 4, .Fight4
+    // 	ifequal 3, .Fight3
+    // 	ifequal 2, .Fight2
+    // 	ifequal 1, .Fight1
+    // 	ifequal 0, .LoadFight0
+    // .Fight4:
+    // 	checkevent EVENT_RESTORED_POWER_TO_KANTO
+    // 	iftrue .LoadFight4
+    // .Fight3:
+    // 	checkevent EVENT_BEAT_ELITE_FOUR
+    // 	iftrue .LoadFight3
+    // .Fight2:
+    // 	checkevent EVENT_CLEARED_RADIO_TOWER
+    // 	iftrue .LoadFight2
+    // .Fight1:
+    // 	checkflag ENGINE_FLYPOINT_CIANWOOD
+    // 	iftrue .LoadFight1
+    // .LoadFight0:
+    // 	loadtrainer LASS, DANA1
+    // 	startbattle
+    // 	reloadmapafterbattle
+    // 	loadmem wDanaFightCount, 1
+    // 	clearflag ENGINE_DANA_READY_FOR_REMATCH
+    // 	end
+    // .LoadFight1:
+    // 	loadtrainer LASS, DANA2
+    // 	startbattle
+    // 	reloadmapafterbattle
+    // 	loadmem wDanaFightCount, 2
+    msgbox("You seem to be\n"
+           "good at POKéMON.\p"
+           "If you are, how\n"
+           "about giving me\l"
+           "some advice?", MSGBOX_NPC)
+}
+
+script TrainerBirdKeeperToby {
+    // TODO: trainer battle, see pokecrystal maps/Route38.asm
+    // 	trainer BIRD_KEEPER, TOBY, EVENT_BEAT_BIRD_KEEPER_TOBY, BirdKeeperTobySeenText, BirdKeeperTobyBeatenText, 0, .Script
+    // .Script
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext BirdKeeperTobyAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Fly high into the\n"
+           "sky, my beloved\l"
+           "bird POKéMON!", MSGBOX_NPC)
+}
+
+script TrainerBeautyValerie {
+    // TODO: trainer battle, see pokecrystal maps/Route38.asm
+    // 	trainer BEAUTY, VALERIE, EVENT_BEAT_BEAUTY_VALERIE, BeautyValerieSeenText, BeautyValerieBeatenText, 0, .Script
+    // .Script
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext BeautyValerieAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Hi! Aren't you a\n"
+           "cute trainer!\p"
+           "May I see your\n"
+           "POKéMON?", MSGBOX_NPC)
+}
+
+script TrainerSailorHarry {
+    // TODO: trainer battle, see pokecrystal maps/Route38.asm
+    // 	trainer SAILOR, HARRY, EVENT_BEAT_SAILOR_HARRY, SailorHarrySeenText, SailorHarryBeatenText, 0, .Script
+    // .Script
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext SailorHarryAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("I've been over-\n"
+           "seas, so I know\p"
+           "about all sorts of\n"
+           "POKéMON!", MSGBOX_NPC)
+}
+
+script Route38FruitTree {
+    // TODO: port from pokecrystal maps/Route38.asm (object 6)
+    // 	fruittree FRUITTREE_ROUTE_38
+    end
+}
+
+script TrainerBeautyOlivia {
+    // TODO: trainer battle, see pokecrystal maps/Route38.asm
+    // 	trainer BEAUTY, OLIVIA, EVENT_BEAT_BEAUTY_OLIVIA, BeautyOliviaSeenText, BeautyOliviaBeatenText, 0, .Script
+    // .Script
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext BeautyOliviaAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("Don't you think my\n"
+           "POKéMON and I are\l"
+           "beautiful?", MSGBOX_NPC)
+}
+
+script Route38Sign {
+    msgbox("ROUTE 38\p"
+           "OLIVINE CITY -\n"
+           "ECRUTEAK CITY", MSGBOX_SIGN)
+}
+
+script Route38TrainerTips {
+    msgbox("TRAINER TIPS\p"
+           "If a POKéMON is\n"
+           "trying to evolve,\l"
+           "you can stop it.\p"
+           "Press the B But-\n"
+           "ton during evolu-\l"
+           "tion.\p"
+           "That startles the\n"
+           "POKéMON and stops\l"
+           "its evolution.", MSGBOX_SIGN)
+}

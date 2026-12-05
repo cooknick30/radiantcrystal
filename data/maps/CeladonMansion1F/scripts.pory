@@ -1,0 +1,68 @@
+// Converted from pret/pokecrystal maps/CeladonMansion1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonMansion1F_MapScripts {
+}
+
+script CeladonMansionManager {
+    msgbox("My dear POKéMON\n"
+           "keep me company,\p"
+           "so I don't ever\n"
+           "feel lonely.\p"
+           "MEOWTH even brings\n"
+           "money home.", MSGBOX_NPC)
+}
+
+script CeladonMansionManagersSuiteSign {
+    msgbox("CELADON MANSION\n"
+           "MANAGER'S SUITE", MSGBOX_SIGN)
+}
+
+raw `
+CeladonMansion1FMeowth::
+	lock
+	message CeladonMansion1FMeowthText
+	waitmessage
+	playmoncry SPECIES_MEOWTH, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonMansion1FMeowthText:
+	.string "MEOWTH: Meow!$"
+
+CeladonMansion1FClefairy::
+	lock
+	message CeladonMansion1FClefairyText
+	waitmessage
+	playmoncry SPECIES_CLEFAIRY, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonMansion1FClefairyText:
+	.string "CLEFAIRY: Clef\n"
+	.string "cleff!$"
+
+CeladonMansion1FNidoranF::
+	lock
+	message CeladonMansion1FNidoranFText
+	waitmessage
+	playmoncry SPECIES_NIDORAN_F, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonMansion1FNidoranFText:
+	.string "NIDORAN: Kya\n"
+	.string "kyaoo!$"
+
+CeladonMansion1FBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

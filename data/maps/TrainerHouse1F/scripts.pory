@@ -1,0 +1,88 @@
+// Converted from pret/pokecrystal maps/TrainerHouse1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TrainerHouse1F_MapScripts {
+}
+
+script TrainerHouse1FReceptionistScript {
+    msgbox("Welcome to TRAINER\n"
+           "HOUSE, the newest\p"
+           "and most happening\n"
+           "place in VIRIDIAN.\p"
+           "We're open to\n"
+           "trainers only.\p"
+           "You can battle\n"
+           "against the best\p"
+           "of the best right\n"
+           "downstairs.", MSGBOX_NPC)
+}
+
+script TrainerHouse1FCooltrainerMScript {
+    msgbox("VIRIDIAN is the\n"
+           "town closest to\l"
+           "INDIGO PLATEAU.\p"
+           "They built this\n"
+           "place because so\p"
+           "many trainers pass\n"
+           "through on their\p"
+           "way up to INDIGO\n"
+           "PLATEAU.", MSGBOX_NPC)
+}
+
+script TrainerHouse1FCooltrainerFScript {
+    msgbox("They hold practice\n"
+           "battles downstairs\l"
+           "here.\p"
+           "I would love to\n"
+           "see how well a\p"
+           "trainer from JOHTO\n"
+           "battles.", MSGBOX_NPC)
+}
+
+script TrainerHouse1FYoungsterScript {
+    msgbox("I guess you can't\n"
+           "become the CHAMP\p"
+           "unless you go all\n"
+           "over the place and\p"
+           "battle all kinds\n"
+           "of people.\p"
+           "The CHAMPION from\n"
+           "PALLET traveled to\p"
+           "all the cities and\n"
+           "towns in KANTO.", MSGBOX_NPC)
+}
+
+script TrainerHouse1FGentlemanScript {
+    msgbox("Whew… I'm taking a\n"
+           "rest from POKéMON\l"
+           "battles.", MSGBOX_NPC)
+}
+
+script TrainerHouseSign1 {
+    msgbox("Practice battles\n"
+           "are held in the\p"
+           "TRAINING HALL\n"
+           "downstairs.\p"
+           "Skilled trainers\n"
+           "are invited to\l"
+           "participate.", MSGBOX_SIGN)
+}
+
+script TrainerHouseSign2 {
+    msgbox("There are no rules\n"
+           "or regulations for\p"
+           "practice matches.\n"
+           "Just like in field\p"
+           "battles, anything\n"
+           "goes!", MSGBOX_SIGN)
+}
+
+script TrainerHouseIllegibleBook {
+    msgbox("…What's this?\n"
+           "A strategy memo?\p"
+           "This writing looks\n"
+           "like ONIX tracks…\p"
+           "It's completely\n"
+           "illegible…", MSGBOX_SIGN)
+}

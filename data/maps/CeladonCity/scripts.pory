@@ -1,0 +1,157 @@
+// Converted from pret/pokecrystal maps/CeladonCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: CeladonCityFlypointCallback_Callback
+}
+
+script CeladonCityFisherScript {
+    msgbox("This POLIWRATH is\n"
+           "my partner.\p"
+           "I wonder if it'll\n"
+           "ever evolve into a\l"
+           "frog POKéMON.", MSGBOX_NPC)
+}
+
+script CeladonCityGramps1Script {
+    msgbox("GRIMER have been\n"
+           "appearing lately.\p"
+           "See that pond out\n"
+           "in front of the\p"
+           "house? GRIMER live\n"
+           "there now.\p"
+           "Where did they\n"
+           "come from? This is\l"
+           "a serious problem…", MSGBOX_NPC)
+}
+
+script CeladonCityGramps2Script {
+    msgbox("Nihihi! This GYM\n"
+           "is great! Only\p"
+           "girls are allowed\n"
+           "here!", MSGBOX_NPC)
+}
+
+script CeladonCityYoungster1Script {
+    msgbox("Want to know a\n"
+           "secret?\p"
+           "CELADON MANSION\n"
+           "has a hidden back\l"
+           "door.", MSGBOX_NPC)
+}
+
+script CeladonCityYoungster2Script {
+    msgbox("They're holding an\n"
+           "eating contest at\l"
+           "the restaurant.\p"
+           "Just watching them\n"
+           "go at it makes me\l"
+           "feel bloated…", MSGBOX_NPC)
+}
+
+script CeladonCityTeacher2Script {
+    msgbox("CELADON DEPT.STORE\n"
+           "has the biggest\p"
+           "and best selection\n"
+           "of merchandise.\p"
+           "If you can't get\n"
+           "it there, you\p"
+           "can't get it any-\n"
+           "where.\p"
+           "Gee… I sound like\n"
+           "a sales clerk.", MSGBOX_NPC)
+}
+
+script CeladonCityLassScript {
+    msgbox("Looking at the\n"
+           "ground while I was\p"
+           "walking made me\n"
+           "dizzy.", MSGBOX_NPC)
+}
+
+script CeladonCitySign {
+    msgbox("CELADON CITY\p"
+           "The City of\n"
+           "Rainbow Dreams", MSGBOX_SIGN)
+}
+
+script CeladonGymSign {
+    msgbox("CELADON CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: ERIKA\p"
+           "The Nature-Loving\n"
+           "Princess", MSGBOX_SIGN)
+}
+
+script CeladonCityDeptStoreSign {
+    msgbox("Find What You\n"
+           "Need at CELADON\l"
+           "DEPT.STORE!", MSGBOX_SIGN)
+}
+
+script CeladonCityMansionSign {
+    msgbox("CELADON MANSION", MSGBOX_SIGN)
+}
+
+script CeladonCityTrainerTips {
+    msgbox("TRAINER TIPS\p"
+           "GUARD SPEC.\n"
+           "protects POKéMON\p"
+           "against SPECIAL\n"
+           "attacks such as\l"
+           "fire and water.\p"
+           "Get your items at\n"
+           "CELADON DEPT.\l"
+           "STORE!", MSGBOX_SIGN)
+}
+
+script CeladonCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+raw `
+CeladonCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_CELADON
+	end
+
+CeladonCityPoliwrath::
+	lock
+	message CeladonCityPoliwrathText
+	waitmessage
+	playmoncry SPECIES_POLIWRATH, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonCityPoliwrathText:
+	.string "POLIWRATH: Croak!$"
+
+CeladonCityTeacher1Script::
+	lock
+	faceplayer
+	message CeladonCityTeacher1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonCityTeacher1Text:
+	.string "(CeladonCityTeacher1Text: text not ported yet)$"
+
+CeladonCityGameCornerSign::
+	lockall
+	message CeladonCityGameCornerSignText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonCityGameCornerSignText:
+	.string "(CeladonCityGameCornerSignText: text not ported yet)$"
+
+`

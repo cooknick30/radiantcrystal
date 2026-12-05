@@ -175,8 +175,8 @@
       "x": 13,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_VICTORY_ROAD",
-      "dest_warp_id": 9
+      "dest_map": "MAP_ROUTE_23",
+      "dest_warp_id": 2
     }
   ],
   "coord_events": [

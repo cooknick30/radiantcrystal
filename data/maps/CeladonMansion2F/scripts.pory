@@ -1,0 +1,39 @@
+// Converted from pret/pokecrystal maps/CeladonMansion2F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonMansion2F_MapScripts {
+}
+
+script CeladonMansion2FComputer {
+    msgbox("{PLAYER} turned on\n"
+           "the PC.\p"
+           "…\p"
+           "Someone was in the\n"
+           "middle of compos-\l"
+           "ing an e-mail.\p"
+           "…I hope you'll\n"
+           "come visit KANTO.\p"
+           "I think you'll be\n"
+           "surprised at how\p"
+           "much things have\n"
+           "changed here.\p"
+           "You'll also see\n"
+           "many POKéMON that\p"
+           "aren't native to\n"
+           "JOHTO.\p"
+           "To the PRODUCER\p"
+           "…", MSGBOX_SIGN)
+}
+
+script CeladonMansion2FMeetingRoomSign {
+    msgbox("GAME FREAK\n"
+           "MEETING ROOM", MSGBOX_SIGN)
+}
+
+raw `
+CeladonMansion2FBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

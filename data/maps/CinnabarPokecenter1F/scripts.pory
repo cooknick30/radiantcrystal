@@ -1,0 +1,27 @@
+// Converted from pret/pokecrystal maps/CinnabarPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CinnabarPokecenter1F_MapScripts {
+}
+
+script CinnabarPokecenter1FCooltrainerFScript {
+    msgbox("CINNABAR GYM's\n"
+           "BLAINE apparently\p"
+           "lives alone in the\n"
+           "SEAFOAM ISLANDS\l"
+           "cave…", MSGBOX_NPC)
+}
+
+script CinnabarPokecenter1FFisherScript {
+    msgbox("It's been a year\n"
+           "since the volcano\l"
+           "erupted.", MSGBOX_NPC)
+}
+
+raw `
+CinnabarPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+`

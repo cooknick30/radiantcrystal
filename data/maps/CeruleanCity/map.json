@@ -26,6 +26,11 @@
       "map": "MAP_ROUTE_5"
     },
     {
+      "direction": "left",
+      "offset": 10,
+      "map": "MAP_ROUTE_4"
+    },
+    {
       "direction": "right",
       "offset": 18,
       "map": "MAP_ROUTE_9"

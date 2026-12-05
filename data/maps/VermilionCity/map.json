@@ -19,6 +19,11 @@
       "direction": "up",
       "offset": 10,
       "map": "MAP_ROUTE_6"
+    },
+    {
+      "direction": "right",
+      "offset": 0,
+      "map": "MAP_ROUTE_11"
     }
   ],
   "object_events": [
@@ -132,8 +137,8 @@
       "x": 7,
       "y": 13,
       "elevation": 0,
-      "dest_map": "MAP_VERMILION_CITY",
-      "dest_warp_id": 2
+      "dest_map": "MAP_POKEMON_FAN_CLUB",
+      "dest_warp_id": 0
     },
     {
       "x": 13,

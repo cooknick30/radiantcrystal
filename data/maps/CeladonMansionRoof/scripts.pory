@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/CeladonMansionRoof.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonMansionRoof_MapScripts {
+}
+
+script CeladonMansionRoofFisherScript {
+    msgbox("High places--I do\n"
+           "love them so!\p"
+           "I'd say the only\n"
+           "thing that loves\p"
+           "heights as much as\n"
+           "me is smoke!", MSGBOX_NPC)
+}
+
+script CeladonMansionRoofGraffiti {
+    msgbox("There's graffiti\n"
+           "on the wall…\p"
+           "{PLAYER} added a\n"
+           "moustache!", MSGBOX_SIGN)
+}

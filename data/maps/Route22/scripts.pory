@@ -1,0 +1,12 @@
+// Converted from pret/pokecrystal maps/Route22.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route22_MapScripts {
+}
+
+script VictoryRoadEntranceSign {
+    msgbox("POKéMON LEAGUE\p"
+           "VICTORY ROAD\n"
+           "ENTRANCE", MSGBOX_SIGN)
+}

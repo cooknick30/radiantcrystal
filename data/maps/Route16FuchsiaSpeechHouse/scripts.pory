@@ -1,0 +1,20 @@
+// Converted from pret/pokecrystal maps/Route16FuchsiaSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route16FuchsiaSpeechHouse_MapScripts {
+}
+
+script Route16FuchsiaSpeechHouseSuperNerdScript {
+    msgbox("If you cruise down\n"
+           "CYCLING ROAD, you\p"
+           "will end up in\n"
+           "FUCHSIA CITY.", MSGBOX_NPC)
+}
+
+raw `
+Route16FuchsiaSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

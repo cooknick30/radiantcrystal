@@ -1,0 +1,52 @@
+// Converted from pret/pokecrystal maps/ViridianNicknameSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts ViridianNicknameSpeechHouse_MapScripts {
+}
+
+script ViridianNicknameSpeechHousePokefanMScript {
+    msgbox("Do you put a lot\n"
+           "of thought into\p"
+           "naming your\n"
+           "POKéMON?\p"
+           "Giving them good\n"
+           "nicknames adds to\p"
+           "the fun of trading\n"
+           "with others.", MSGBOX_NPC)
+}
+
+script ViridianNicknameSpeechHouseLassScript {
+    msgbox("They're SPEARY--\n"
+           "a SPEAROW--and\l"
+           "RATTEY--a RATTATA.", MSGBOX_NPC)
+}
+
+raw `
+ViridianNicknameSpeechHouse_Speary::
+	lock
+	message ViridianNicknameSpeechHouse_SpearyText
+	waitmessage
+	playmoncry SPECIES_SPEAROW, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ViridianNicknameSpeechHouse_SpearyText:
+	.string "SPEARY: Ch-chun!$"
+
+ViridianNicknameSpeechHouse_Rattey::
+	lock
+	message ViridianNicknameSpeechHouse_RatteyText
+	waitmessage
+	playmoncry SPECIES_RATTATA, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ViridianNicknameSpeechHouse_RatteyText:
+	.string "RATTEY: Kikiii!$"
+
+`

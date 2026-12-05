@@ -21,6 +21,11 @@
       "map": "MAP_ROUTE_10_SOUTH"
     },
     {
+      "direction": "down",
+      "offset": 0,
+      "map": "MAP_ROUTE_12"
+    },
+    {
       "direction": "left",
       "offset": 0,
       "map": "MAP_ROUTE_8"

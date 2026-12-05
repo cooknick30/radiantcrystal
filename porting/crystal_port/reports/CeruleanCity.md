@@ -1,9 +1,5 @@
 # CeruleanCity: items left to port by hand
 
-## Connections
-
-- west to Route4: map not converted yet, connection left out
-
 ## Sprites
 
 - object 1 (CeruleanCityCooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3

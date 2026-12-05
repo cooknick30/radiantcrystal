@@ -1,0 +1,75 @@
+// Converted from pret/pokecrystal maps/FuchsiaPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FuchsiaPokecenter1F_MapScripts {
+}
+
+script FuchsiaPokecenter1FCooltrainerMScript {
+    msgbox("Hey! You have a\n"
+           "brand new kind of\l"
+           "POKéDEX.\p"
+           "Did PROF.OAK give\n"
+           "that to you?", MSGBOX_NPC)
+}
+
+script FuchsiaPokecenter1FCooltrainerFScript {
+    msgbox("I got quite a\n"
+           "shock at the GYM.\p"
+           "There were all\n"
+           "these girls who\l"
+           "looked identical.", MSGBOX_NPC)
+}
+
+raw `
+FuchsiaPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+FuchsiaPokecenter1FJanineImpersonatorScript::
+	lock
+	faceplayer
+	message FuchsiaPokecenter1FJanineImpersonatorText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 4, FuchsiaPokecenter1FJanineImpersonatorSpinMovement
+	waitmovement 0
+	faceplayer
+	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_JANINE: variable sprites keep their first look for now
+	message FuchsiaPokecenter1FJanineImpersonatorText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 4, FuchsiaPokecenter1FJanineImpersonatorSpinMovement
+	waitmovement 0
+	faceplayer
+	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: variable sprites keep their first look for now
+	releaseall
+	end
+
+FuchsiaPokecenter1FJanineImpersonatorText1:
+	.string "I'm JANINE! Hocus-\n"
+	.string "pocus… Poof!$"
+
+FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	step_end
+
+FuchsiaPokecenter1FJanineImpersonatorText2:
+	.string "See? I look just\n"
+	.string "like her now!$"
+
+`

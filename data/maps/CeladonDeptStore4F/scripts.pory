@@ -1,0 +1,48 @@
+// Converted from pret/pokecrystal maps/CeladonDeptStore4F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonDeptStore4F_MapScripts {
+}
+
+script CeladonDeptStore4FSuperNerdScript {
+    msgbox("I'm here to buy\n"
+           "SURF MAIL to send\l"
+           "to my girlfriend.", MSGBOX_NPC)
+}
+
+script CeladonDeptStore4FYoungsterScript {
+    msgbox("This is the only\n"
+           "place where you\p"
+           "can buy LOVELY\n"
+           "MAIL.", MSGBOX_NPC)
+}
+
+script CeladonDeptStore4FDirectory {
+    msgbox("Express Yourself\n"
+           "With Gifts!\p"
+           "4F: WISEMAN GIFTS", MSGBOX_SIGN)
+}
+
+raw `
+	.align 2
+CeladonDeptStore4F_MartCeladon4F:
+	.2byte ITEM_POKE_DOLL
+	.2byte ITEM_NONE
+
+CeladonDeptStore4FClerkScript::
+	lock
+	faceplayer
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart CeladonDeptStore4F_MartCeladon4F
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+CeladonDeptStore4FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
+
+`

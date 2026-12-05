@@ -1,0 +1,30 @@
+// Converted from pret/pokecrystal maps/Route16.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route16_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: Route16AlwaysOnBikeCallback_Callback
+}
+
+script CyclingRoadSign {
+    msgbox("CYCLING ROAD\p"
+           "DOWNHILL COASTING\n"
+           "ALL THE WAY!", MSGBOX_SIGN)
+}
+
+raw `
+Route16AlwaysOnBikeCallback_Callback::
+	@ TODO: readvar VAR_YCOORD
+	compare VAR_RESULT, 5
+	goto_if_lt Route16AlwaysOnBikeCallback_CanWalk_Callback
+	@ TODO: readvar VAR_XCOORD
+	compare VAR_RESULT, 13
+	goto_if_gt Route16AlwaysOnBikeCallback_CanWalk_Callback
+	setflag FLAG_ENGINE_ALWAYS_ON_BIKE
+	end
+
+Route16AlwaysOnBikeCallback_CanWalk_Callback::
+	clearflag FLAG_ENGINE_ALWAYS_ON_BIKE
+	end
+
+`

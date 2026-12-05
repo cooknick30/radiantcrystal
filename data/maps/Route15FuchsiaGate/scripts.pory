@@ -1,0 +1,13 @@
+// Converted from pret/pokecrystal maps/Route15FuchsiaGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route15FuchsiaGate_MapScripts {
+}
+
+script Route15FuchsiaGateOfficerScript {
+    msgbox("You're working on\n"
+           "a POKéDEX? That's\p"
+           "really something.\n"
+           "Don't give up!", MSGBOX_NPC)
+}

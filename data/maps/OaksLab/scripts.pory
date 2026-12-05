@@ -1,0 +1,199 @@
+// Converted from pret/pokecrystal maps/OaksLab.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OaksLab_MapScripts {
+}
+
+script OaksAssistant1Script {
+    msgbox("The PROF's POKéMON\n"
+           "TALK radio program\p"
+           "isn't aired here\n"
+           "in KANTO.\p"
+           "It's a shame--I'd\n"
+           "like to hear it.", MSGBOX_NPC)
+}
+
+script OaksAssistant2Script {
+    msgbox("Thanks to your\n"
+           "work on the POKé-\l"
+           "DEX, the PROF's\p"
+           "research is coming\n"
+           "along great.", MSGBOX_NPC)
+}
+
+script OaksAssistant3Script {
+    msgbox("Don't tell anyone,\n"
+           "but PROF.OAK'S\p"
+           "POKéMON TALK isn't\n"
+           "a live broadcast.", MSGBOX_NPC)
+}
+
+script OaksLabPoster1 {
+    msgbox("Press START to\n"
+           "open the MENU.", MSGBOX_SIGN)
+}
+
+script OaksLabPoster2 {
+    msgbox("The SAVE option is\n"
+           "on the MENU.\p"
+           "Use it in a timely\n"
+           "manner.", MSGBOX_SIGN)
+}
+
+script OaksLabTrashcan {
+    msgbox("There's nothing in\n"
+           "here…", MSGBOX_SIGN)
+}
+
+script OaksLabPC {
+    msgbox("There's an e-mail\n"
+           "message on the PC.\p"
+           "…\p"
+           "PROF.OAK, how is\n"
+           "your research\l"
+           "coming along?\p"
+           "I'm still plugging\n"
+           "away.\p"
+           "I heard rumors\n"
+           "that {PLAYER} is\p"
+           "getting quite a\n"
+           "reputation.\p"
+           "I'm delighted to\n"
+           "hear that.\p"
+           "ELM in NEW BARK\n"
+           "TOWN 8-)", MSGBOX_SIGN)
+}
+
+raw `
+OaksLab_Oak::
+	lock
+	faceplayer
+	goto_if_set FLAG_OPENED_MT_SILVER, OaksLab_Oak_CheckPokedex
+	goto_if_set FLAG_TALKED_TO_OAK_IN_KANTO, OaksLab_Oak_CheckBadges
+	message OaksLab_OakWelcomeKantoText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_TALKED_TO_OAK_IN_KANTO
+	goto OaksLab_Oak_CheckBadges
+
+OaksLab_Oak_CheckPokedex::
+	message OaksLab_OakLabDexCheckText
+	waitmessage
+	waitbuttonpress
+	@ TODO: special ProfOaksPCBoot
+	message OaksLab_OakLabGoodbyeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+OaksLab_Oak_CheckBadges::
+	specialvar VAR_RESULT, Crystal_CountBadges
+	compare VAR_RESULT, 16
+	goto_if_eq OaksLab_Oak_OpenMtSilver
+	compare VAR_RESULT, 8
+	goto_if_eq OaksLab_Oak_Complain
+	goto OaksLab_Oak_AhGood
+
+OaksLab_OakWelcomeKantoText:
+	.string "OAK: Ah, {PLAYER}!\n"
+	.string "It's good of you\p"
+	.string "to come all this\n"
+	.string "way to KANTO.\p"
+	.string "What do you think\n"
+	.string "of the trainers\p"
+	.string "out here?\n"
+	.string "Pretty tough, huh?$"
+
+OaksLab_OakLabDexCheckText:
+	.string "How is your POKé-\n"
+	.string "DEX coming?\p"
+	.string "Let's see…$"
+
+OaksLab_OakLabGoodbyeText:
+	.string "If you're in the\n"
+	.string "area, I hope you\l"
+	.string "come visit again.$"
+
+OaksLab_Oak_OpenMtSilver::
+	message OaksLab_OakOpenMtSilverText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_OPENED_MT_SILVER
+	goto OaksLab_Oak_CheckPokedex
+
+OaksLab_Oak_Complain::
+	message OaksLab_OakNoKantoBadgesText
+	waitmessage
+	waitbuttonpress
+	goto OaksLab_Oak_CheckPokedex
+
+OaksLab_Oak_AhGood::
+	message OaksLab_OakYesKantoBadgesText
+	waitmessage
+	waitbuttonpress
+	goto OaksLab_Oak_CheckPokedex
+
+OaksLab_OakOpenMtSilverText:
+	.string "OAK: Wow! That's\n"
+	.string "excellent!\p"
+	.string "You collected the\n"
+	.string "BADGES of GYMS in\l"
+	.string "KANTO. Well done!\p"
+	.string "I was right in my\n"
+	.string "assessment of you.\p"
+	.string "Tell you what,\n"
+	.string "{PLAYER}. I'll make\p"
+	.string "arrangements so\n"
+	.string "that you can go to\l"
+	.string "MT.SILVER.\p"
+	.string "MT.SILVER is a big\n"
+	.string "mountain that is\p"
+	.string "home to many wild\n"
+	.string "POKéMON.\p"
+	.string "It's too dangerous\n"
+	.string "for your average\p"
+	.string "trainer, so it's\n"
+	.string "off limits. But\p"
+	.string "we can make an\n"
+	.string "exception in your\l"
+	.string "case, {PLAYER}.\p"
+	.string "Go up to INDIGO\n"
+	.string "PLATEAU. You can\p"
+	.string "reach MT.SILVER\n"
+	.string "from there.$"
+
+OaksLab_OakNoKantoBadgesText:
+	.string "OAK: Hmm? You're\n"
+	.string "not collecting\l"
+	.string "KANTO GYM BADGES?\p"
+	.string "The GYM LEADERS in\n"
+	.string "KANTO are as tough\p"
+	.string "as any you battled\n"
+	.string "in JOHTO.\p"
+	.string "I recommend that\n"
+	.string "you challenge\l"
+	.string "them.$"
+
+OaksLab_OakYesKantoBadgesText:
+	.string "OAK: Ah, you're\n"
+	.string "collecting KANTO\l"
+	.string "GYM BADGES.\p"
+	.string "I imagine that\n"
+	.string "it's hard, but the\p"
+	.string "experience is sure\n"
+	.string "to help you.\p"
+	.string "Come see me when\n"
+	.string "you get them all.\p"
+	.string "I'll have a gift\n"
+	.string "for you.\p"
+	.string "Keep trying hard,\n"
+	.string "{PLAYER}!$"
+
+OaksLabBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

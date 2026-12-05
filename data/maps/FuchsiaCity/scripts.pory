@@ -1,0 +1,89 @@
+// Converted from pret/pokecrystal maps/FuchsiaCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FuchsiaCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: FuchsiaCityFlypointCallback_Callback
+}
+
+script FuchsiaCityYoungster {
+    msgbox("One of the ELITE\n"
+           "FOUR used to be\p"
+           "the LEADER of\n"
+           "FUCHSIA's GYM.", MSGBOX_NPC)
+}
+
+script FuchsiaCityPokefanM {
+    msgbox("KOGA's daughter\n"
+           "succeeded him as\p"
+           "the GYM LEADER\n"
+           "after he joined\l"
+           "the ELITE FOUR.", MSGBOX_NPC)
+}
+
+script FuchsiaCityTeacher {
+    msgbox("The SAFARI ZONE is\n"
+           "closed… It's sad,\p"
+           "considering it's\n"
+           "FUCHSIA's main\l"
+           "attraction.", MSGBOX_NPC)
+}
+
+script FuchsiaCitySign {
+    msgbox("FUCHSIA CITY\p"
+           "Behold! It's\n"
+           "Passion Pink!", MSGBOX_SIGN)
+}
+
+script FuchsiaGymSign {
+    msgbox("FUCHSIA CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: JANINE\p"
+           "The Poisonous\n"
+           "Ninja Master", MSGBOX_SIGN)
+}
+
+script SafariZoneOfficeSign {
+    msgbox("There's a notice\n"
+           "here…\p"
+           "SAFARI ZONE OFFICE\n"
+           "is closed until\l"
+           "further notice.", MSGBOX_SIGN)
+}
+
+script WardensHomeSign {
+    msgbox("SAFARI ZONE\n"
+           "WARDEN'S HOME", MSGBOX_SIGN)
+}
+
+script SafariZoneClosedSign {
+    msgbox("The WARDEN is\n"
+           "traveling abroad.\p"
+           "Therefore, the\n"
+           "SAFARI ZONE is\l"
+           "closed.", MSGBOX_SIGN)
+}
+
+script NoLitteringSign {
+    msgbox("No littering.\p"
+           "Please take your\n"
+           "waste with you.", MSGBOX_SIGN)
+}
+
+script FuchsiaCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script FuchsiaCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+FuchsiaCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_FUCHSIA
+	end
+
+`

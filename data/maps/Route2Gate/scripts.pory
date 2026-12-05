@@ -1,0 +1,17 @@
+// Converted from pret/pokecrystal maps/Route2Gate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route2Gate_MapScripts {
+}
+
+script Route2GateScientistScript {
+    msgbox("Are you {PLAYER}?\p"
+           "I work as PROF.\n"
+           "OAK's AIDE.\p"
+           "I had no idea that\n"
+           "you were out here.\p"
+           "PROF.OAK's LAB is\n"
+           "nearby in PALLET\l"
+           "TOWN.", MSGBOX_NPC)
+}

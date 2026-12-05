@@ -1,0 +1,45 @@
+// Converted from pret/pokecrystal maps/ViridianMart.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts ViridianMart_MapScripts {
+}
+
+script ViridianMartLassScript {
+    msgbox("The GYM LEADER\n"
+           "here is totally\l"
+           "cool.", MSGBOX_NPC)
+}
+
+script ViridianMartCooltrainerMScript {
+    msgbox("Have you been to\n"
+           "CINNABAR?\p"
+           "It's an island way\n"
+           "south of here.", MSGBOX_NPC)
+}
+
+raw `
+	.align 2
+ViridianMart_MartViridian:
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_FLOWER_MAIL
+	.2byte ITEM_NONE
+
+ViridianMartClerkScript::
+	lock
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart ViridianMart_MartViridian
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+`

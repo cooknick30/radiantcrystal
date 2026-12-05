@@ -1,0 +1,48 @@
+// Converted from pret/pokecrystal maps/PalletTown.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts PalletTown_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PalletTownFlypointCallback_Callback
+}
+
+script PalletTownTeacherScript {
+    msgbox("I'm raising POKé-\n"
+           "MON too.\p"
+           "They serve as my\n"
+           "private guards.", MSGBOX_NPC)
+}
+
+script PalletTownFisherScript {
+    msgbox("Technology is\n"
+           "incredible!\p"
+           "You can now trade\n"
+           "POKéMON across\l"
+           "time like e-mail.", MSGBOX_NPC)
+}
+
+script PalletTownSign {
+    msgbox("PALLET TOWN\p"
+           "A Tranquil Setting\n"
+           "of Peace & Purity", MSGBOX_SIGN)
+}
+
+script RedsHouseSign {
+    msgbox("RED'S HOUSE", MSGBOX_SIGN)
+}
+
+script OaksLabSign {
+    msgbox("OAK POKéMON\n"
+           "RESEARCH LAB", MSGBOX_SIGN)
+}
+
+script BluesHouseSign {
+    msgbox("BLUE'S HOUSE", MSGBOX_SIGN)
+}
+
+raw `
+PalletTownFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_PALLET
+	end
+
+`

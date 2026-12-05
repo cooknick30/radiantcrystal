@@ -1,0 +1,19 @@
+// Converted from pret/pokecrystal maps/RedsHouse2F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RedsHouse2F_MapScripts {
+}
+
+script RedsHouse2FN64Script {
+    msgbox("{PLAYER} played the\n"
+           "N64.\p"
+           "Better get going--\n"
+           "no time to lose!", MSGBOX_SIGN)
+}
+
+script RedsHouse2FPCScript {
+    msgbox("It looks like it\n"
+           "hasn't been used\l"
+           "in a long time…", MSGBOX_SIGN)
+}

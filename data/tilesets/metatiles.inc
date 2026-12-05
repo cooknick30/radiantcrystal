@@ -1037,3 +1037,75 @@ gMetatiles_CrystalPortIn::
 	.align 1
 gMetatileAttributes_CrystalPortIn::
 	.incbin "data/tilesets/secondary/crystal_port_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalMansionIn::
+	.incbin "data/tilesets/secondary/crystal_mansion_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalMansionIn::
+	.incbin "data/tilesets/secondary/crystal_mansion_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG17::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g17/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG17::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g17/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG6::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g6/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG6::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g6/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalCaveIn::
+	.incbin "data/tilesets/secondary/crystal_cave_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalCaveIn::
+	.incbin "data/tilesets/secondary/crystal_cave_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG13::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g13/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG13::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g13/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG23::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g23/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG23::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g23/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG16::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g16/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG16::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g16/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG14::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g14/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG14::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g14/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG15::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG15::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/metatile_attributes.bin"

@@ -1,0 +1,26 @@
+// Converted from pret/pokecrystal maps/PewterNidoranSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts PewterNidoranSpeechHouse_MapScripts {
+}
+
+script PewterNidoranSpeechHouseSuperNerdScript {
+    msgbox("NIDORAN, shake!", MSGBOX_NPC)
+}
+
+raw `
+PewterNidoranSpeechHouse_PewterNidoran::
+	lock
+	message PewterNidoranSpeechHouse_PewterNidoranText
+	waitmessage
+	playmoncry SPECIES_NIDORAN_M, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+PewterNidoranSpeechHouse_PewterNidoranText:
+	.string "NIDORAN: Gau gau!$"
+
+`

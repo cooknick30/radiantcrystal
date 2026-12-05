@@ -1,0 +1,91 @@
+// Converted from pret/pokecrystal maps/CeladonDeptStore3F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonDeptStore3F_MapScripts {
+}
+
+script CeladonDeptStore3FYoungsterScript {
+    msgbox("I can't decide\n"
+           "which POKéMON I\p"
+           "should use this TM\n"
+           "on…", MSGBOX_NPC)
+}
+
+script CeladonDeptStore3FSuperNerdScript {
+    msgbox("The TM SHOP sells\n"
+           "some rare moves.", MSGBOX_NPC)
+}
+
+script CeladonDeptStore3FDirectory {
+    msgbox("3F: TM SHOP\p"
+           "Make Your POKéMON\n"
+           "Stronger!", MSGBOX_SIGN)
+}
+
+raw `
+	.align 2
+CeladonDeptStore3F_MartCeladon3F:
+	.2byte ITEM_TM10_HIDDEN_POWER
+	.2byte ITEM_TM11_SUNNY_DAY
+	.2byte ITEM_TM17_PROTECT
+	.2byte ITEM_TM18_RAIN_DANCE
+	.2byte ITEM_TM37_SANDSTORM
+	.2byte ITEM_NONE
+
+CeladonDeptStore3FClerkScript::
+	lock
+	faceplayer
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart CeladonDeptStore3F_MartCeladon3F
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+CeladonDeptStore3FGameboyKid1Script::
+	lock
+	faceplayer
+	message CeladonDeptStore3FGameboyKid1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 3, DIR_SOUTH
+	releaseall
+	end
+
+CeladonDeptStore3FGameboyKid1Text:
+	.string "Uh-oh! I traded my\n"
+	.string "POKéMON without\p"
+	.string "removing the UP-\n"
+	.string "GRADE from it.$"
+
+CeladonDeptStore3FGameboyKid2Script::
+	lock
+	faceplayer
+	message CeladonDeptStore3FGameboyKid2Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 4, DIR_SOUTH
+	releaseall
+	end
+
+CeladonDeptStore3FGameboyKid2Text:
+	.string "Yeah! I'm finally\n"
+	.string "getting a PORYGON!\p"
+	.string "I'm no good at the\n"
+	.string "slots, so I could\p"
+	.string "never get enough\n"
+	.string "coins…\p"
+	.string "…Huh?\p"
+	.string "The traded PORYGON\n"
+	.string "turned into a dif-\l"
+	.string "ferent POKéMON!$"
+
+CeladonDeptStore3FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
+
+`

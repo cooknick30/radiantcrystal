@@ -129,38 +129,38 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route34_DayCareManScript_Outside",
-      "flag": "FLAG_DAY_CARE_MAN_ON_ROUTE_34"
+      "script": "Route34_DayCare_EventScript_DaycareManOutside",
+      "flag": "FLAG_HIDE_ROUTE_34_DAYCARE_MAN_OUTSIDE"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_E",
       "in_connection": false,
       "x": 14,
       "y": 18,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route34_DayCareMon1Script",
-      "flag": "FLAG_DAY_CARE_MON_1"
+      "script": "Route34_EventScript_CrystalDaycareMon1",
+      "flag": "FLAG_HIDE_CRYSTAL_DAYCARE_MON_1"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_F",
       "in_connection": false,
       "x": 17,
       "y": 19,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route34_DayCareMon2Script",
-      "flag": "FLAG_DAY_CARE_MON_2"
+      "script": "Route34_EventScript_CrystalDaycareMon2",
+      "flag": "FLAG_HIDE_CRYSTAL_DAYCARE_MON_2"
     },
     {
       "type": "original",

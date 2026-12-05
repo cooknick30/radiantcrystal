@@ -1,5 +1,5 @@
 Route34_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route34EggCheckCallback_Callback
+	map_script MAP_SCRIPT_ON_TRANSITION, Route34_EngineTransition
 	.byte 0
 
 
@@ -51,6 +51,10 @@ Route34EggCheckCallback_CheckMon2_Callback::
 Route34EggCheckCallback_HideMon2_Callback::
 	setflag FLAG_DAY_CARE_MON_2
 	end
+
+Route34_EngineTransition::
+	call Route34_LegacyMapScripts_MAP_SCRIPT_ON_TRANSITION
+	goto Route34EggCheckCallback_Callback
 
 Route34_TrainerCamperTodd1::
 	trainerbattle_single TRAINER_TODD, Route34_CamperTodd1SeenText, Route34_CamperTodd1BeatenText

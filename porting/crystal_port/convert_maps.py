@@ -666,6 +666,7 @@ class MapConverter:
         scripts = ScriptWriter(c, r, label, labels, rep, self.std_labels)
         scripts.dest = dest
         scripts.setup(self.src, info, ev, ts, self.map_id)
+        scripts.add_transition(BRIDGES.get(label, {}).get('transition'))
 
         objs = []
         for i, o in enumerate(ev.objects, 1):
@@ -690,6 +691,12 @@ class MapConverter:
                 trainer_type = 'TRAINER_TYPE_NORMAL'
                 sight = o['sight']
             flag = scripts.flag(o['flag'], f'object {i}')
+            bridge = BRIDGES.get(label, {}).get('objects', {}).get(o['script'])
+            if bridge:
+                script_label = bridge[0]
+                gfx = bridge[1] or gfx
+                flag = bridge[2] or flag
+                move = bridge[3] or move
             objs.append(OrderedDict([
                 ('type', 'original'), ('graphics_id', gfx), ('in_connection', False),
                 ('x', o['x']), ('y', o['y']), ('elevation', 3), ('movement_type', move),
@@ -901,6 +908,20 @@ class ScriptWriter:
                     name = chain
                 self.mapscripts[kind] = name
 
+    def add_transition(self, engine_label):
+        """Also run an engine ON_TRANSITION script (see BRIDGES)."""
+        if not engine_label:
+            return
+        kind = 'MAP_SCRIPT_ON_TRANSITION'
+        name = f'{self.map}_EngineTransition'
+        lines = [f'{name}::', f'\tcall {engine_label}']
+        if kind in self.mapscripts:
+            lines.append(f'\tgoto {self.mapscripts[kind]}')
+        else:
+            lines.append('\tend')
+        self.tr.out[name] = lines
+        self.mapscripts[kind] = name
+
     def name(self, label):
         """Shared Crystal labels (e.g. ObjectEvent) get a per-map name."""
         return label if label in self.labels else f'{self.map}_{label}'
@@ -1062,6 +1083,33 @@ def update_heal_locations(c, conv, targets):
         text = re.sub(r'(\{MAP_GROUP\(%s\), MAP_NUM\(%s\), )-?\d+, -?\d+\}' % (mid, mid),
                       r'\g<1>%s, %s}' % (x, y), text)
     open(path, 'w').write(text)
+
+
+# Objects whose Crystal script is replaced by the engine's own working script, because the
+# engine already implements the feature (Day-Care) in C. Crystal map label ->
+#   'objects': Crystal script label -> (engine script, graphics or None, flag or None, movement or None)
+#   'transition': engine ON_TRANSITION script to run as well (from legacy_scripts.inc)
+BRIDGES = {
+    'Route34': {
+        'objects': {
+            'DayCareManScript_Outside': ('Route34_DayCare_EventScript_DaycareManOutside', None,
+                                         'FLAG_HIDE_ROUTE_34_DAYCARE_MAN_OUTSIDE', None),
+            'DayCareMon1Script': ('Route34_EventScript_CrystalDaycareMon1', 'OBJ_EVENT_GFX_VAR_E',
+                                  'FLAG_HIDE_CRYSTAL_DAYCARE_MON_1', 'MOVEMENT_TYPE_WANDER_AROUND'),
+            'DayCareMon2Script': ('Route34_EventScript_CrystalDaycareMon2', 'OBJ_EVENT_GFX_VAR_F',
+                                  'FLAG_HIDE_CRYSTAL_DAYCARE_MON_2', 'MOVEMENT_TYPE_WANDER_AROUND'),
+        },
+        'transition': 'Route34_LegacyMapScripts_MAP_SCRIPT_ON_TRANSITION',
+    },
+    'DayCare': {
+        'objects': {
+            'DayCareManScript_Inside': ('Route34_DayCare_EventScript_DaycareManInside', None,
+                                        'FLAG_HIDE_ROUTE_34_DAYCARE_MAN_INSIDE', None),
+            'DayCareLadyScript': ('Route34_DayCare_EventScript_DaycareWoman', None, '0', None),
+        },
+        'transition': 'Route34_DayCare_LegacyMapScripts_MAP_SCRIPT_ON_TRANSITION',
+    },
+}
 
 
 def update_exact_layouts(c, repo, maps):

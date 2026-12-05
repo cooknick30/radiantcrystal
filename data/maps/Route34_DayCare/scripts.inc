@@ -1,5 +1,5 @@
 Route34_DayCare_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, DayCareEggCheckCallback_Callback
+	map_script MAP_SCRIPT_ON_TRANSITION, DayCare_EngineTransition
 	.byte 0
 
 
@@ -13,6 +13,10 @@ DayCareEggCheckCallback_PutDayCareManOutside_Callback::
 	setflag FLAG_DAY_CARE_MAN_IN_DAY_CARE
 	clearflag FLAG_DAY_CARE_MAN_ON_ROUTE_34
 	end
+
+DayCare_EngineTransition::
+	call Route34_DayCare_LegacyMapScripts_MAP_SCRIPT_ON_TRANSITION
+	goto DayCareEggCheckCallback_Callback
 
 DayCareManScript_Inside::
 	lock

@@ -473,14 +473,14 @@ TeamRocketBaseB2F_RocketBaseBossFScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special FadeOutToBlack
+	fadescreen FADE_TO_BLACK
 	removeobject 1
 	removeobject 2
 	removeobject 11
 	removeobject 12
 	removeobject 13
 	delay 30
-	@ TODO: special FadeInFromBlack
+	fadescreen FADE_FROM_BLACK
 	setvar VAR_SCENE_TEAM_ROCKET_BASE_B2F, SCENE_TEAMROCKETBASEB2F_ELECTRODES
 	clearflag FLAG_TEAM_ROCKET_BASE_B2F_LANCE
 	turnobject 3, DIR_SOUTH

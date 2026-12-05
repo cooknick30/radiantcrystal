@@ -1,9 +1,10 @@
 Route36_NationalParkGatehouse_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route36NationalParkGate_MAP_SCRIPT_ON_TRANSITION_Chain
+	map_script MAP_SCRIPT_ON_TRANSITION, Route36NationalParkGate_EngineTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
 Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
+	map_script_2 VAR_BUG_CATCHING_CONTEST_STATE, 2, Crystal_EventScript_BugContestAfterWarp
 	map_script_2 VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_LEAVE_CONTEST_EARLY, Route36NationalParkGateLeaveContestEarlyScene
 	.2byte 0
 
@@ -14,9 +15,9 @@ Route36NationalParkGateLeaveContestEarlyScene::
 
 Route36NationalParkGateLeavingContestEarlyScript::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
-	@ TODO: readvar VAR_CONTESTMINUTES
+	specialvar VAR_RESULT, Crystal_GetContestMinutes
 	addvar VAR_RESULT, 1
-	@ TODO: getnum STRING_BUFFER_3
+	buffernumberstring 0, VAR_RESULT
 	message Route36NationalParkGateOfficer1WantToFinishText
 	waitmessage
 	yesnobox 20, 8
@@ -26,7 +27,7 @@ Route36NationalParkGateLeavingContestEarlyScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special FadeOutToBlack
+	fadescreen FADE_TO_BLACK
 	call Route36NationalParkGateLeavingContestEarlyScript_CopyContestants_Call
 	removeobject 1
 	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
@@ -34,7 +35,7 @@ Route36NationalParkGateLeavingContestEarlyScript::
 	applymovement OBJ_EVENT_ID_PLAYER, Route36NationalParkGatePlayerWaitWithContestantsMovement
 	waitmovement 0
 	delay 30
-	@ TODO: special FadeInFromBlack
+	fadescreen FADE_FROM_BLACK
 	goto Crystal_Std_BugContestResultsScript
 
 Route36NationalParkGateOfficer1WantToFinishText:
@@ -135,7 +136,6 @@ Route36NationalParkGateLeavingContestEarlyScript_Not9_Call::
 	goto Route36NationalParkGateLeavingContestEarlyScript_Not10_Call
 
 Route36NationalParkGateLeavingContestEarlyScript_Not10_Call::
-	@ TODO: special UpdateSprites
 	return
 
 Route36NationalParkGateCheckIfContestRunningCallback_Callback::
@@ -177,6 +177,10 @@ Route36NationalParkGateCheckIfContestRunningCallback_Callback_Ret::
 	call Route36NationalParkGateCheckIfContestRunningCallback_Callback
 	return
 
+Route36NationalParkGate_EngineTransition::
+	call Crystal_EventScript_BugContestGateTransition
+	goto Route36NationalParkGate_MAP_SCRIPT_ON_TRANSITION_Chain
+
 Route36NationalParkGate_Route36OfficerScriptContest::
 	lock
 	specialvar VAR_RESULT, Crystal_GetWeekday
@@ -199,7 +203,7 @@ Route36NationalParkGate_Route36OfficerScriptContest::
 	getpartysize
 	compare VAR_RESULT, 1
 	goto_if_gt Route36NationalParkGate_Route36OfficerScriptContest_LeaveMonsWithOfficer
-	@ TODO: special ContestDropOffMons
+	specialvar VAR_RESULT, Crystal_ContestDropOffMons
 	clearflag FLAG_LEFT_MONS_WITH_CONTEST_OFFICER
 	goto Route36NationalParkGate_Route36OfficerScriptContest_ResumeStartingContest
 
@@ -253,7 +257,7 @@ Route36NationalParkGate_Route36OfficerScriptContest_LeaveMonsWithOfficer::
 	getpartysize
 	compare VAR_RESULT, 6
 	goto_if_lt Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons
-	@ TODO: readvar VAR_BOXSPACE
+	specialvar VAR_RESULT, Crystal_GetBoxSpace
 	compare VAR_RESULT, 0
 	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_BoxFull
 	goto Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons
@@ -274,12 +278,12 @@ Route36NationalParkGate_Route36OfficerScriptContest_ResumeStartingContest::
 	waitbuttonpress
 	closemessage
 	setflag FLAG_ENGINE_BUG_CONTEST_TIMER
-	@ TODO: special GiveParkBalls
+	special Crystal_GiveParkBalls
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	playse SE_EXIT
 	fadescreen FADE_TO_WHITE
 	waitse
-	@ TODO: special SelectRandomBugContestContestants
+	special Crystal_SelectRandomBugContestContestants
 	warp MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, 255, 33, 18
 	waitstate
 	releaseall
@@ -350,7 +354,7 @@ Route36NationalParkGateOfficer1TakePartInFutureText:
 	.string "future.$"
 
 Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons::
-	@ TODO: special CheckFirstMonIsEgg
+	specialvar VAR_RESULT, Crystal_CheckFirstMonIsEgg
 	compare VAR_RESULT, 1
 	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_FirstMonIsEgg
 	message Route36NationalParkGateOfficer1AskToUseFirstMonText
@@ -358,7 +362,7 @@ Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_RefusedToLeaveMons
-	@ TODO: special ContestDropOffMons
+	specialvar VAR_RESULT, Crystal_ContestDropOffMons
 	compare VAR_RESULT, FALSE
 	goto_if_ne Route36NationalParkGate_Route36OfficerScriptContest_FirstMonIsFainted
 	setflag FLAG_LEFT_MONS_WITH_CONTEST_OFFICER

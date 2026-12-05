@@ -667,6 +667,7 @@ class MapConverter:
         scripts.dest = dest
         scripts.setup(self.src, info, ev, ts, self.map_id)
         scripts.add_transition(BRIDGES.get(label, {}).get('transition'))
+        scripts.frame_table[:0] = BRIDGES.get(label, {}).get('frames', [])
 
         objs = []
         for i, o in enumerate(ev.objects, 1):
@@ -1057,8 +1058,9 @@ class ScriptWriter:
             ms.append(f'    {kind}: {name}')
         if self.frame_table:
             ms.append('    MAP_SCRIPT_ON_FRAME_TABLE [')
-            for value, name in self.frame_table:
-                ms.append(f'        {self.scene_var}, {value}: {name}')
+            for entry in self.frame_table:
+                var, value, name = entry if len(entry) == 3 else (self.scene_var, *entry)
+                ms.append(f'        {var}, {value}: {name}')
             ms.append('    ]')
         ms.append('}')
         out += ms + ['']
@@ -1100,6 +1102,12 @@ BRIDGES = {
                                   'FLAG_HIDE_CRYSTAL_DAYCARE_MON_2', 'MOVEMENT_TYPE_WANDER_AROUND'),
         },
         'transition': 'Route34_LegacyMapScripts_MAP_SCRIPT_ON_TRANSITION',
+    },
+    # Bug-Catching Contest: the engine's contest ends by warping here with
+    # VAR_BUG_CATCHING_CONTEST_STATE 2; Crystal's results ceremony then runs.
+    'Route36NationalParkGate': {
+        'frames': [('VAR_BUG_CATCHING_CONTEST_STATE', '2', 'Crystal_EventScript_BugContestAfterWarp')],
+        'transition': 'Crystal_EventScript_BugContestGateTransition',
     },
     'DayCare': {
         'objects': {

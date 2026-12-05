@@ -189,11 +189,11 @@ RadioTower5FRocketBossScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special FadeOutToBlack
+	fadescreen FADE_TO_BLACK
 	removeobject 2
 	removeobject 3
 	delay 30
-	@ TODO: special FadeInFromBlack
+	fadescreen FADE_FROM_BLACK
 	setflag FLAG_BEAT_ROCKET_EXECUTIVEM_1
 	setflag FLAG_CLEARED_RADIO_TOWER
 	clearflag FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER

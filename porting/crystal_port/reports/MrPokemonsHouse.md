@@ -3,9 +3,7 @@
 ## Scripts
 
 - MrPokemonsHouseMrPokemonEventScript: `blackoutmod CHERRYGROVE_CITY` needs the heal location table; skipped
-- MrPokemonsHouse_OakScript: `special FadeOutToBlack` has no equivalent yet; skipped
 - MrPokemonsHouse_OakScript: `special StubbedTrainerRankings_Healings` has no equivalent yet; skipped
-- MrPokemonsHouse_OakScript: `special FadeInFromBlack` has no equivalent yet; skipped
 - MrPokemonsHouse_OakScript: `specialphonecall SPECIALCALL_ROBBED` has no equivalent yet; skipped
 
 ## Text

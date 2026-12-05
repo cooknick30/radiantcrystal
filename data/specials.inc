@@ -592,4 +592,12 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_GetPlayerFacing
 	def_special Crystal_GetTimeOfDay
 	def_special Crystal_GetWeekday
+	def_special Crystal_CheckFirstMonIsEgg
+	def_special Crystal_ContestDropOffMons
+	def_special Crystal_GiveParkBalls
+	def_special Crystal_SelectRandomBugContestContestants
+	def_special Crystal_GetContestMinutes
+	def_special Crystal_GetBoxSpace
+	def_special Crystal_ContestReturnMons
+	def_special Crystal_CheckPartyFullAfterContest
 	def_special Crystal_BufferLandmarkName

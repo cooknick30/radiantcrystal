@@ -72,13 +72,13 @@ SlowpokeWellB1F_TrainerGruntM1_Script::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special FadeOutToBlack
+	fadescreen FADE_TO_BLACK
 	removeobject 1
 	removeobject 2
 	removeobject 3
 	removeobject 4
 	delay 30
-	@ TODO: special FadeInFromBlack
+	fadescreen FADE_FROM_BLACK
 	removeobject 7
 	setobjectxyperm 7, 11, 6
 	clearflag FLAG_SLOWPOKE_WELL_KURT

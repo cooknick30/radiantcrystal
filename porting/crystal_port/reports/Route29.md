@@ -15,7 +15,6 @@
 
 ## Scripts
 
-- CatchingTutorialDudeScript: `readvar VAR_BOXSPACE` has no equivalent yet; skipped
 - CatchingTutorialDudeScript: `catchtutorial BATTLETYPE_TUTORIAL` has no equivalent yet; skipped
 - Route29Tutorial1: `follow ROUTE29_COOLTRAINER_M1, PLAYER`: the follower stays put (no follow in this engine yet)
 - Route29Tutorial1: `catchtutorial BATTLETYPE_TUTORIAL` has no equivalent yet; skipped

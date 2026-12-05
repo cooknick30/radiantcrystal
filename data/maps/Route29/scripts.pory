@@ -67,7 +67,7 @@ Route29TuscanyCallback_TuscanyDisappears_Callback::
 Route29_CatchingTutorialDudeScript::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_BOXSPACE
+	specialvar VAR_RESULT, Crystal_GetBoxSpace
 	compare VAR_RESULT, 0
 	goto_if_eq Route29_CatchingTutorialDudeScript_BoxFull
 	goto_if_set FLAG_LEARNED_TO_CATCH_POKEMON, Route29_CatchingTutorialDudeScript_BoxFull

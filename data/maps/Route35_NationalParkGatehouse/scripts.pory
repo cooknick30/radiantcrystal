@@ -39,9 +39,9 @@ Route35NationalParkGateLeavingContestEarlyScript::
 	applymovement OBJ_EVENT_ID_PLAYER, Route35NationalParkGatePlayerApproachOfficer1Movement
 	waitmovement 0
 	turnobject 1, DIR_EAST
-	@ TODO: readvar VAR_CONTESTMINUTES
+	specialvar VAR_RESULT, Crystal_GetContestMinutes
 	addvar VAR_RESULT, 1
-	@ TODO: getnum STRING_BUFFER_3
+	buffernumberstring 0, VAR_RESULT
 	message Route35NationalParkGateOfficer1WantToFinishText
 	waitmessage
 	yesnobox 20, 8
@@ -171,7 +171,7 @@ Route35NationalParkGate_Route35OfficerScriptContest::
 	getpartysize
 	compare VAR_RESULT, 1
 	goto_if_gt Route35NationalParkGate_LeaveTheRestBehind
-	@ TODO: special ContestDropOffMons
+	specialvar VAR_RESULT, Crystal_ContestDropOffMons
 	clearflag FLAG_LEFT_MONS_WITH_CONTEST_OFFICER
 	goto Route35NationalParkGate_OkayToProceed
 
@@ -221,7 +221,7 @@ Route35NationalParkGate_LeaveTheRestBehind::
 	getpartysize
 	compare VAR_RESULT, 6
 	goto_if_lt Route35NationalParkGate_LessThanFullParty
-	@ TODO: readvar VAR_BOXSPACE
+	specialvar VAR_RESULT, Crystal_GetBoxSpace
 	compare VAR_RESULT, 0
 	goto_if_eq Route35NationalParkGate_NoRoomInBox
 	goto Route35NationalParkGate_LessThanFullParty
@@ -240,12 +240,12 @@ Route35NationalParkGate_OkayToProceed::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special GiveParkBalls
+	special Crystal_GiveParkBalls
 	call Route35NationalParkGate_EnterContest_Call
 	playse SE_DOOR
 	fadescreen FADE_TO_WHITE
 	waitse
-	@ TODO: special SelectRandomBugContestContestants
+	special Crystal_SelectRandomBugContestContestants
 	warp MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, 255, 10, 47
 	waitstate
 	releaseall
@@ -269,7 +269,7 @@ Route35NationalParkGateOfficer1TakePartInFutureText:
 	.string "future.$"
 
 Route35NationalParkGate_LessThanFullParty::
-	@ TODO: special CheckFirstMonIsEgg
+	specialvar VAR_RESULT, Crystal_CheckFirstMonIsEgg
 	compare VAR_RESULT, 1
 	goto_if_eq Route35NationalParkGate_FirstMonIsEgg
 	message Route35NationalParkGateOfficer1AskToUseFirstMonText
@@ -277,7 +277,7 @@ Route35NationalParkGate_LessThanFullParty::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route35NationalParkGate_DeclinedToLeaveMonsBehind
-	@ TODO: special ContestDropOffMons
+	specialvar VAR_RESULT, Crystal_ContestDropOffMons
 	compare VAR_RESULT, FALSE
 	goto_if_ne Route35NationalParkGate_FirstMonIsFainted
 	setflag FLAG_LEFT_MONS_WITH_CONTEST_OFFICER

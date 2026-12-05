@@ -234,10 +234,10 @@ SproutTower3FRivalScene::
 	delay 30
 	closemessage
 	playse SE_WARP_IN
-	@ TODO: special FadeOutToBlack
+	fadescreen FADE_TO_BLACK
 	removeobject 7
 	waitse
-	@ TODO: special FadeInFromBlack
+	fadescreen FADE_FROM_BLACK
 	setvar VAR_SCENE_SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
 	fadedefaultbgm
 	releaseall

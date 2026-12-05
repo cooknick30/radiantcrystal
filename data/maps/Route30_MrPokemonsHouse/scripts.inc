@@ -135,12 +135,12 @@ MrPokemonsHouse_OakScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special FadeOutToBlack
+	fadescreen FADE_TO_BLACK
 	playbgm MUS_HEAL, FALSE
 	@ TODO: special StubbedTrainerRankings_Healings
 	special HealPlayerParty
 	delay 120
-	@ TODO: special FadeInFromBlack
+	fadescreen FADE_FROM_BLACK
 	fadedefaultbgm
 	message MrPokemonsHouse_MrPokemonText_ImDependingOnYou
 	waitmessage

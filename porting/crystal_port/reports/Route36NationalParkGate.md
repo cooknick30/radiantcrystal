@@ -2,18 +2,7 @@
 
 ## Scripts
 
-- Route36NationalParkGateLeavingContestEarlyScript: `readvar VAR_CONTESTMINUTES` has no equivalent yet; skipped
-- Route36NationalParkGateLeavingContestEarlyScript: `getnum STRING_BUFFER_3` has no equivalent yet; skipped
-- Route36NationalParkGateLeavingContestEarlyScript: `special FadeOutToBlack` has no equivalent yet; skipped
-- Route36NationalParkGateLeavingContestEarlyScript: `special FadeInFromBlack` has no equivalent yet; skipped
-- Route36NationalParkGateLeavingContestEarlyScript.Not10: `special UpdateSprites` has no equivalent yet; skipped
 - two MAPCALLBACK_OBJECTS callbacks; check the order of Route36NationalParkGateCheckIfContestRunningCallback_Callback and Route36NationalParkGateCheckIfContestAvailableCallback_Callback
-- Route36OfficerScriptContest: `special ContestDropOffMons` has no equivalent yet; skipped
-- Route36OfficerScriptContest.LeaveMonsWithOfficer: `readvar VAR_BOXSPACE` has no equivalent yet; skipped
-- Route36OfficerScriptContest.ResumeStartingContest: `special GiveParkBalls` has no equivalent yet; skipped
-- Route36OfficerScriptContest.ResumeStartingContest: `special SelectRandomBugContestContestants` has no equivalent yet; skipped
-- Route36OfficerScriptContest.ContinueLeavingMons: `special CheckFirstMonIsEgg` has no equivalent yet; skipped
-- Route36OfficerScriptContest.ContinueLeavingMons: `special ContestDropOffMons` has no equivalent yet; skipped
 
 ## Sound
 

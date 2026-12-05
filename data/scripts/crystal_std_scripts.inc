@@ -306,7 +306,6 @@ Crystal_Std_DayToTextScript_Call::
 	return
 
 Crystal_Std_BugContestResultsWarpScript::
-	@ TODO: special ClearBGPalettes
 	call Crystal_Std_BugContestResults_CopyContestantsToResults_Call
 	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
 	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
@@ -318,7 +317,6 @@ Crystal_Std_BugContestResultsWarpScript::
 	goto Crystal_Std_BugContestResultsScript
 
 Crystal_Std_BugContestResultsWarpScript_Call::
-	@ TODO: special ClearBGPalettes
 	call Crystal_Std_BugContestResults_CopyContestantsToResults_Call
 	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
 	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
@@ -339,8 +337,8 @@ Crystal_Std_BugContestResultsScript::
 	message Crystal_Std_ContestResults_ReadyToJudgeText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special BugContestJudging
-	@ TODO: getnum STRING_BUFFER_3
+	call Crystal_EventScript_BugContestJudging
+	buffernumberstring 0, VAR_RESULT
 	compare VAR_RESULT, 1
 	goto_if_eq Crystal_Std_BugContestResults_FirstPlace
 	compare VAR_RESULT, 2
@@ -366,8 +364,8 @@ Crystal_Std_BugContestResultsScript_Call::
 	message Crystal_Std_ContestResults_ReadyToJudgeText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special BugContestJudging
-	@ TODO: getnum STRING_BUFFER_3
+	call Crystal_EventScript_BugContestJudging
+	buffernumberstring 0, VAR_RESULT
 	compare VAR_RESULT, 1
 	goto_if_eq Crystal_Std_BugContestResults_FirstPlace_Call
 	compare VAR_RESULT, 2
@@ -4836,7 +4834,7 @@ Crystal_Std_BugContestResults_FinishUp::
 	message Crystal_Std_ContestResults_ReturnPartyText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special ContestReturnMons
+	special Crystal_ContestReturnMons
 	goto Crystal_Std_BugContestResults_DidNotLeaveMons
 
 Crystal_Std_BugContestResults_NoRoomForSunStone_Call::
@@ -4871,7 +4869,7 @@ Crystal_Std_BugContestResults_FinishUp_Call::
 	message Crystal_Std_ContestResults_ReturnPartyText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special ContestReturnMons
+	special Crystal_ContestReturnMons
 	goto Crystal_Std_BugContestResults_DidNotLeaveMons_Call
 
 Crystal_Std_JackAskNumber1Text:
@@ -6256,9 +6254,11 @@ Crystal_Std_ContestResults_JoinUsNextTimeText:
 	.string "the next Contest!$"
 
 Crystal_Std_BugContestResults_DidNotLeaveMons::
-	@ TODO: special CheckPartyFullAfterContest
-	goto_if_unset FLAG_LEFT_MONS_WITH_CONTEST_OFFICER, Crystal_Std_BugContestResults_CleanUp
-	goto_if_unset FLAG_LEFT_MONS_WITH_CONTEST_OFFICER, Crystal_Std_BugContestResults_CleanUp
+	specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest
+	compare VAR_RESULT, 0
+	goto_if_eq Crystal_Std_BugContestResults_CleanUp
+	compare VAR_RESULT, 2
+	goto_if_eq Crystal_Std_BugContestResults_CleanUp
 	message Crystal_Std_ContestResults_PartyFullText
 	waitmessage
 	waitbuttonpress
@@ -6271,9 +6271,11 @@ Crystal_Std_ContestResults_ReturnPartyText:
 	.string "Here you go!$"
 
 Crystal_Std_BugContestResults_DidNotLeaveMons_Call::
-	@ TODO: special CheckPartyFullAfterContest
-	goto_if_unset FLAG_LEFT_MONS_WITH_CONTEST_OFFICER, Crystal_Std_BugContestResults_CleanUp_Call
-	goto_if_unset FLAG_LEFT_MONS_WITH_CONTEST_OFFICER, Crystal_Std_BugContestResults_CleanUp_Call
+	specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest
+	compare VAR_RESULT, 0
+	goto_if_eq Crystal_Std_BugContestResults_CleanUp_Call
+	compare VAR_RESULT, 2
+	goto_if_eq Crystal_Std_BugContestResults_CleanUp_Call
 	message Crystal_Std_ContestResults_PartyFullText
 	waitmessage
 	waitbuttonpress

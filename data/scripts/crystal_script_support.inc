@@ -71,3 +71,71 @@ Crystal_Text_DSTOff:
 	.string "The clock is set\n"
 	.string "for standard time.\p"
 	.string "Is that right?$"
+
+@ special BugContestJudging: the engine judges the contest and announces the
+@ top three with its own ceremony texts; VAR_RESULT is the player's place.
+Crystal_EventScript_BugContestJudging::
+	special DetermineBugCatchingContestStandings
+	setvar VAR_0x8004, 3
+	special BuildBugContestPlacementString
+	message gStringVar4
+	waitmessage
+	playfanfare MUS_SLOTS_WIN
+	waitfanfare
+	special CopyBugContestPlacementScoreToVar1
+	msgbox Route36_NationalParkGatehouse_Text_TheScoreWas
+	setvar VAR_0x8004, 2
+	special BuildBugContestPlacementString
+	message gStringVar4
+	waitmessage
+	playfanfare MUS_SLOTS_WIN
+	waitfanfare
+	special CopyBugContestPlacementScoreToVar1
+	msgbox Route36_NationalParkGatehouse_Text_TheScoreWas
+	setvar VAR_0x8004, 1
+	special BuildBugContestPlacementString
+	message gStringVar4
+	waitmessage
+	special GetWinningBugContestSpecies
+	showmonpic VAR_0x8004, 10, 3, TRUE
+	playfanfare MUS_EVOLVED
+	waitfanfare
+	waitbuttonpress
+	setvar VAR_0x8004, 1
+	special CopyBugContestPlacementScoreToVar1
+	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_3
+	hidemonpic
+	specialvar VAR_RESULT, GetPlayerBugContestPlace
+	return
+
+@ The engine's contest ends here (time up, out of Park Balls, quit from the
+@ menu): Crystal's BugContestResultsWarpScript, split around the warp.
+Crystal_EventScript_BugContestWarpToResults::
+	setvar VAR_BUG_CATCHING_CONTEST_STATE, 2
+	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4
+	waitstate
+	end
+
+@ Runs from the gatehouse's frame table once the player arrives.
+Crystal_EventScript_BugContestAfterWarp::
+	lockall
+	setvar VAR_BUG_CATCHING_CONTEST_STATE, 3
+	setvar VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_NOOP
+	clearflag FLAG_ENGINE_BUG_CONTEST_TIMER
+	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
+	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Std_Movement_ContestResults_WalkAfterWarp
+	waitmovement 0
+	goto Crystal_Std_BugContestResultsScript
+
+@ Before the gatehouse's objects load: show the contestants who took part.
+Crystal_EventScript_BugContestGateTransition::
+	compare VAR_BUG_CATCHING_CONTEST_STATE, 2
+	goto_if_ne Crystal_EventScript_BugContestGateTransition_Done
+	clearflag FLAG_ENGINE_BUG_CONTEST_TIMER
+	setflag FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
+	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
+	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	call Crystal_Std_BugContestResults_CopyContestantsToResults_Call
+Crystal_EventScript_BugContestGateTransition_Done:
+	return

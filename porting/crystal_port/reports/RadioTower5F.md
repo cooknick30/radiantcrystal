@@ -15,6 +15,4 @@
 
 ## Scripts
 
-- RadioTower5FRocketBossScript: `special FadeOutToBlack` has no equivalent yet; skipped
-- RadioTower5FRocketBossScript: `special FadeInFromBlack` has no equivalent yet; skipped
 - RadioTower5FRocketBossScript: `verbosegiveitem CLEAR_BELL` item CLEAR_BELL is not in the engine yet; treated as not there

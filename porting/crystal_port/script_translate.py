@@ -263,6 +263,16 @@ SPECIALS = {
     'SetDayOfWeek': [],
     'InitialSetDSTFlag': ['message Crystal_Text_DSTOn', 'waitmessage'],
     'InitialClearDSTFlag': ['message Crystal_Text_DSTOff', 'waitmessage'],
+    'FadeOutToBlack': ['fadescreen FADE_TO_BLACK'], 'FadeInFromBlack': ['fadescreen FADE_FROM_BLACK'],
+    'UpdateSprites': [], 'ClearBGPalettes': [],
+    # Bug-Catching Contest: wrappers around the engine's contest (src/crystal_bug_contest_bridge.c)
+    'CheckFirstMonIsEgg': ['specialvar VAR_RESULT, Crystal_CheckFirstMonIsEgg'],
+    'ContestDropOffMons': ['specialvar VAR_RESULT, Crystal_ContestDropOffMons'],
+    'GiveParkBalls': ['special Crystal_GiveParkBalls'],
+    'SelectRandomBugContestContestants': ['special Crystal_SelectRandomBugContestContestants'],
+    'BugContestJudging': ['call Crystal_EventScript_BugContestJudging'],
+    'ContestReturnMons': ['special Crystal_ContestReturnMons'],
+    'CheckPartyFullAfterContest': ['specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest'],
 }
 # Crystal phone contacts that this engine has a phone card flag for.
 PHONE_CARDS = {'PHONE_MOM': 'FLAG_PHONE_CARD_MOM', 'PHONE_ELM': 'FLAG_PHONE_CARD_ELM',
@@ -744,6 +754,10 @@ class Translator:
                 return ['\tspecialvar VAR_RESULT, Crystal_GetWeekday'], False
             if v == 'VAR_PARTYCOUNT':
                 return ['\tgetpartysize'], False
+            if v == 'VAR_CONTESTMINUTES':
+                return ['\tspecialvar VAR_RESULT, Crystal_GetContestMinutes'], False
+            if v == 'VAR_BOXSPACE':
+                return ['\tspecialvar VAR_RESULT, Crystal_GetBoxSpace'], False
             return self.todo_line(ins, full), False
         if cmd == 'checktime':
             st['cond'] = ('time', TIMES.get(a[0], 'TIME_DAY'))
@@ -789,6 +803,8 @@ class Translator:
             if cmd == 'getstring':
                 t = self.text_ref(a[1], full)
                 return ([f'\tbufferstring {buf}, {t}'] if t else []), False
+            if cmd == 'getnum':
+                return [f'\tbuffernumberstring {buf}, VAR_RESULT'], False
             if cmd == 'getcurlandmarkname' and buf == '0':
                 return ['\tspecial Crystal_BufferLandmarkName'], False
             if cmd == 'gettrainername' and len(a) > 2:
@@ -881,6 +897,8 @@ class Translator:
                 lines = SPECIALS[a[0]]
                 if a[0] == 'PlaceMoneyTopRight':
                     st['money_box'] = True
+                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or lines[-1].startswith('call Crystal_EventScript_BugContest')):
+                    st['cond'] = ('var',)
                 return [f'\t{l}' for l in lines], False
             if a[0] in LINK_SPECIALS:
                 return [f'\t@ TODO(link): {ins}'], False

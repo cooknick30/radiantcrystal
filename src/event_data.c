@@ -204,6 +204,8 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+    else if (id >= CRYSTAL_FLAGS_START && id < CRYSTAL_FLAGS_START + CRYSTAL_FLAGS_COUNT)
+        return &gSaveBlock1Ptr->crystalFlags[(id - CRYSTAL_FLAGS_START) / 8];
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
     else

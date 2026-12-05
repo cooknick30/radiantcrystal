@@ -1616,4 +1616,6 @@
 // FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
 
+#include "constants/crystal_flags.h"
+
 #endif // GUARD_CONSTANTS_FLAGS_H

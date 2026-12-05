@@ -100,7 +100,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SunnyScript",
-      "flag": "0"
+      "flag": "FLAG_ROUTE_37_SUNNY_OF_SUNDAY"
     },
     {
       "type": "original",
@@ -145,12 +145,12 @@
       "script": "Route37Sign"
     },
     {
-      "type": "sign",
+      "type": "hidden_item",
       "x": 4,
       "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route37HiddenEther"
+      "elevation": 3,
+      "item": "ITEM_ETHER",
+      "flag": "FLAG_ROUTE_37_HIDDEN_ETHER"
     }
   ]
 }

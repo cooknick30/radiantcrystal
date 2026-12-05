@@ -210,7 +210,10 @@ class Repo:
             if os.path.exists(f):
                 self.map_ids[name] = json.load(open(f))['id']
         self.items = set(re.findall(r'#define (ITEM_\w+)', open(self.p('include/constants/items.h')).read()))
-        self.flags = set(re.findall(r'#define (FLAG_\w+)', open(self.p('include/constants/flags.h')).read()))
+        self.flags = set()
+        for fh in ('include/constants/flags.h', 'include/constants/crystal_flags.h'):
+            if os.path.exists(self.p(fh)):
+                self.flags |= set(re.findall(r'#define (FLAG_\w+)', open(self.p(fh)).read()))
         self.gfx = set(re.findall(r'#define (OBJ_EVENT_GFX_\w+)', open(self.p('include/constants/event_objects.h')).read()))
         self.songs = set(re.findall(r'#define (MUS_\w+)', open(self.p('include/constants/songs.h')).read()))
         self.mapsecs = set(re.findall(r'(MAPSEC_\w+)', open(self.p('include/constants/region_map_sections.h')).read()))
@@ -586,12 +589,15 @@ class MapConverter:
         for i, w in enumerate(ev.warps):
             mid, name = self.map_id(w['dest'])
             if mid is None:
-                rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {w["dest"]}: map not converted yet, points at MAP_UNDEFINED')
-                mid = 'MAP_UNDEFINED'
+                rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {w["dest"]}: map not converted yet, '
+                        f'loops back to this door for now')
+                warps.append(OrderedDict([('x', w['x']), ('y', w['y']), ('elevation', 0),
+                                          ('dest_map', 'MAP_' + info.const), ('dest_warp_id', i)]))
+                continue
             elif name not in self.targets and not self._is_converted(name):
                 rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {name}: check the warp number, that map was laid out separately')
             warps.append(OrderedDict([('x', w['x']), ('y', w['y']), ('elevation', 0),
-                                      ('dest_map', mid), ('dest_warp_id', str(w['idx'] - 1))]))
+                                      ('dest_map', mid), ('dest_warp_id', w['idx'] - 1)]))
         mj['warp_events'] = warps
 
         coords = []

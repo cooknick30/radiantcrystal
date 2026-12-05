@@ -38,10 +38,6 @@ Route37Sign::
 	return
 
 
-Route37HiddenEther::
-	end
-
-
 TrainerTwinsAnnandanne1_Text_0:
 	.string "ANN: ANNE and I\n"
 	.string "are in this to-\l"

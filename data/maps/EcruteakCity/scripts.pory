@@ -139,9 +139,3 @@ script EcruteakCityMartSign {
            "POKéMON Needs\p"
            "POKéMON MART", MSGBOX_SIGN)
 }
-
-script EcruteakCityHiddenHyperPotion {
-    // TODO: port from pokecrystal maps/EcruteakCity.asm (sign)
-    // 	hiddenitem HYPER_POTION, EVENT_ECRUTEAK_CITY_HIDDEN_HYPER_POTION
-    end
-}

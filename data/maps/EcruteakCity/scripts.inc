@@ -70,10 +70,6 @@ EcruteakCityMartSign::
 	return
 
 
-EcruteakCityHiddenHyperPotion::
-	end
-
-
 EcruteakCityGramps1Script_Text_0:
 	.string "ECRUTEAK used to\n"
 	.string "have two towers:\p"

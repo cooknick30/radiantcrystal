@@ -24,7 +24,7 @@ Each converted map gets `reports/<Map>.md` listing what is left, for example:
 
 - trainers, which need the trainer data converter
 - event flags, hidden-item flags and scene variables, which need flag allocation
-- warps to maps that are not converted yet (`MAP_UNDEFINED`)
+- warps to maps that are not converted yet (they loop back to the same door for now)
 - seams with maps that still use CrystalDust's enlarged layouts
 - sprites and music with no GBA version yet (stand-ins are listed)
 - time-of-day NPCs, fruit trees, Cut trees and whirlpools

@@ -27,9 +27,3 @@
 ## Scripts
 
 - object 5: SunnyScript needs porting by hand
-- sign Route37HiddenEther needs porting by hand
-
-## Flags
-
-- object 5: EVENT_ROUTE_37_SUNNY_OF_SUNDAY has no engine flag yet; object/item never hides
-- hidden item Route37HiddenEther: EVENT_ROUTE_37_HIDDEN_ETHER has no engine flag yet; object/item never hides

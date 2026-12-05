@@ -125,7 +125,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EcruteakCityGramps3Script",
-      "flag": "0"
+      "flag": "FLAG_ECRUTEAK_CITY_GRAMPS"
     }
   ],
   "warp_events": [
@@ -133,106 +133,106 @@
       "x": 35,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 0
     },
     {
       "x": 35,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 1
     },
     {
       "x": 18,
       "y": 11,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 2
     },
     {
       "x": 20,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 3
     },
     {
       "x": 20,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 4
     },
     {
       "x": 23,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 5
     },
     {
       "x": 5,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 6
     },
     {
       "x": 23,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 7
     },
     {
       "x": 29,
       "y": 21,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 8
     },
     {
       "x": 6,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 9
     },
     {
       "x": 13,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 10
     },
     {
       "x": 37,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 11
     },
     {
       "x": 5,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 12
     },
     {
       "x": 0,
       "y": 18,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 13
     },
     {
       "x": 0,
       "y": 19,
       "elevation": 0,
-      "dest_map": "MAP_UNDEFINED",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_ECRUTEAK_CITY",
+      "dest_warp_id": 14
     }
   ],
   "coord_events": [],
@@ -294,12 +294,12 @@
       "script": "EcruteakCityMartSign"
     },
     {
-      "type": "sign",
+      "type": "hidden_item",
       "x": 23,
       "y": 14,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EcruteakCityHiddenHyperPotion"
+      "elevation": 3,
+      "item": "ITEM_HYPER_POTION",
+      "flag": "FLAG_ECRUTEAK_CITY_HIDDEN_HYPER_POTION"
     }
   ]
 }

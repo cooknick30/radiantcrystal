@@ -1,0 +1,17 @@
+// Converted from pret/pokecrystal maps/IcePathB1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts IcePathB1F_MapScripts {
+}
+
+script IcePathB1FIron {
+    finditem(ITEM_IRON)
+}
+
+raw `
+IcePathB1FBoulder::
+	lock
+	goto Crystal_Std_StrengthBoulderScript
+
+`

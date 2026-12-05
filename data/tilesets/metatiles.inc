@@ -909,3 +909,35 @@ gMetatiles_CrystalEliteFourRoomCave::
 	.align 1
 gMetatileAttributes_CrystalEliteFourRoomCave::
 	.incbin "data/tilesets/secondary/crystal_elite_four_room_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoAzaleaOutG2::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g2/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoAzaleaOutG2::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g2/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoAzaleaOutG9::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g9/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoAzaleaOutG9::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g9/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalFacilityCave::
+	.incbin "data/tilesets/secondary/crystal_facility_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalFacilityCave::
+	.incbin "data/tilesets/secondary/crystal_facility_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalIcePathCave::
+	.incbin "data/tilesets/secondary/crystal_ice_path_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalIcePathCave::
+	.incbin "data/tilesets/secondary/crystal_ice_path_cave/metatile_attributes.bin"

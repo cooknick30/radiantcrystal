@@ -1,0 +1,21 @@
+// Converted from pret/pokecrystal maps/IcePathB2FMahoganySide.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts IcePathB2FMahoganySide_MapScripts {
+}
+
+script IcePathB2FMahoganySideBoulder {
+    lock
+    msgbox("It's immovably\n"
+           "imbedded in ice.")
+    release
+}
+
+script IcePathB2FMahoganySideFullHeal {
+    finditem(ITEM_FULL_HEAL)
+}
+
+script IcePathB2FMahoganySideMaxPotion {
+    finditem(ITEM_MAX_POTION)
+}

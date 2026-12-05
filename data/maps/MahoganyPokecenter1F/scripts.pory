@@ -1,0 +1,40 @@
+// Converted from pret/pokecrystal maps/MahoganyPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MahoganyPokecenter1F_MapScripts {
+}
+
+script MahoganyPokecenter1FPokefanMScript {
+    msgbox("What's this? TEAM\n"
+           "ROCKET has come\l"
+           "back?\p"
+           "I saw some men in\n"
+           "black at LAKE OF\l"
+           "RAGE…", MSGBOX_NPC)
+}
+
+script MahoganyPokecenter1FYoungsterScript {
+    msgbox("I stop my POKéMON\n"
+           "from evolving too\l"
+           "early.\p"
+           "I make them learn\n"
+           "certain moves be-\l"
+           "fore I let them\l"
+           "evolve.", MSGBOX_NPC)
+}
+
+script MahoganyPokecenter1FCooltrainerFScript {
+    msgbox("POKéMON do become\n"
+           "stronger when they\p"
+           "evolve, but they\n"
+           "also learn moves\l"
+           "more slowly.", MSGBOX_NPC)
+}
+
+raw `
+MahoganyPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+`

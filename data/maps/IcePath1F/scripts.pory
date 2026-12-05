@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/IcePath1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts IcePath1F_MapScripts {
+}
+
+script IcePath1FHMWaterfall {
+    finditem(ITEM_HM07_WATERFALL)
+}
+
+script IcePath1FPPUp {
+    finditem(ITEM_PP_UP)
+}
+
+script IcePath1FProtein {
+    finditem(ITEM_PROTEIN)
+}

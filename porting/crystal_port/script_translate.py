@@ -54,6 +54,13 @@ class Source:
 
     DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone', 'home')
 
+    def scene_maps(self):
+        """Map constants that have a scene variable (data/maps/scenes.asm)."""
+        if not hasattr(self, '_scene_maps'):
+            text = open(os.path.join(self.root, 'data/maps/scenes.asm')).read()
+            self._scene_maps = set(re.findall(r'^\s*scene_var\s+(\w+)', text, re.M))
+        return self._scene_maps
+
     def __init__(self, root):
         self.root = root
         self.blocks = OrderedDict()   # full name -> list of instruction strings
@@ -711,6 +718,8 @@ class Translator:
         if cmd == 'setscene':
             return [f'\tsetvar {self.scene_var(None)}, {self.num(a[0])}'], False
         if cmd == 'setmapscene':
+            if a[0] not in self.src.scene_maps():
+                return [f'\t@ {ins} (that map has no scene variable in Crystal either)'], False
             return [f'\tsetvar VAR_SCENE_{a[0]}, {self.num(a[1])}'], False
         if cmd == 'checkmapscene':
             st['cond'] = ('var',)

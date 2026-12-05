@@ -1,0 +1,49 @@
+// Converted from pret/pokecrystal maps/MahoganyRedGyaradosSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MahoganyRedGyaradosSpeechHouse_MapScripts {
+}
+
+script MahoganyRedGyaradosSpeechHouseBlackBeltScript {
+    msgbox("I heard that a red\n"
+           "GYARADOS appeared\l"
+           "at the LAKE.\p"
+           "That's odd, since\n"
+           "even ordinary\p"
+           "GYARADOS are rare\n"
+           "in that lake…", MSGBOX_NPC)
+}
+
+raw `
+MahoganyRedGyaradosSpeechHouseTeacherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, MahoganyRedGyaradosSpeechHouseTeacherScript_RocketsInRadioTower
+	message MahoganyRedGyaradosSpeechHouseTeacherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MahoganyRedGyaradosSpeechHouseTeacherScript_RocketsInRadioTower::
+	message MahoganyRedGyaradosSpeechHouseTeacherText_RocketsInRadioTower
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MahoganyRedGyaradosSpeechHouseTeacherText:
+	.string "My favorite radio\n"
+	.string "program? I'd say\l"
+	.string "POKéMON MUSIC.$"
+
+MahoganyRedGyaradosSpeechHouseTeacherText_RocketsInRadioTower:
+	.string "I've been hearing\n"
+	.string "laughter on the\p"
+	.string "radio…\n"
+	.string "It's creepy.$"
+
+`

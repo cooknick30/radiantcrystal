@@ -1,0 +1,39 @@
+// Converted from pret/pokecrystal maps/Route43MahoganyGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route43MahoganyGate_MapScripts {
+}
+
+raw `
+Route43MahoganyGateOfficer::
+	lock
+	faceplayer
+	goto_if_set FLAG_CLEARED_ROCKET_HIDEOUT, Route43MahoganyGateOfficer_RocketsCleared
+	message Route43MahoganyGateOfficerText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route43MahoganyGateOfficer_RocketsCleared::
+	message Route43MahoganyGateOfficerRocketsClearedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route43MahoganyGateOfficerText:
+	.string "Only people headed\n"
+	.string "up to LAKE OF RAGE\p"
+	.string "have been through\n"
+	.string "here lately.$"
+
+Route43MahoganyGateOfficerRocketsClearedText:
+	.string "Nobody goes up to\n"
+	.string "LAKE OF RAGE these\l"
+	.string "days.$"
+
+`

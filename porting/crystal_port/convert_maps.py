@@ -30,6 +30,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from crystal import Crystal  # noqa: E402
+import script_translate as st  # noqa: E402
 
 NUM_TILES_IN_PRIMARY = 640
 NUM_METATILES_IN_PRIMARY = 640
@@ -44,7 +45,7 @@ COLLISION = {
     'FLOOR': ('MB_NORMAL', False, 3),
     'WALL': ('MB_NORMAL', True, 3),
     'TALL_GRASS': ('MB_TALL_GRASS', False, 3),
-    'LONG_GRASS': ('MB_TALL_GRASS', False, 3),
+    'LONG_GRASS': ('MB_LONG_GRASS', False, 3),
     'WATER': WATER, 'WATER_21': WATER,
     'BUOY': ('MB_NORMAL', True, 1),
     'WHIRLPOOL': ('MB_NORMAL', True, 1),  # needs Whirlpool support
@@ -218,6 +219,8 @@ class Repo:
         self.songs = set(re.findall(r'#define (MUS_\w+)', open(self.p('include/constants/songs.h')).read()))
         self.mapsecs = set(re.findall(r'(MAPSEC_\w+)', open(self.p('include/constants/region_map_sections.h')).read()))
         self.fruit = set(re.findall(r'#define (FRUIT_TREE_\w+)', open(self.p('include/constants/fruit_trees.h')).read()))
+        tj = self.p('porting/crystal_trainers/trainer_ids.json')
+        self.trainer_ids = json.load(open(tj)) if os.path.exists(tj) else {}
 
     def p(self, *a):
         return os.path.join(self.root, *a)
@@ -440,6 +443,7 @@ class MapConverter:
         self.tilesets = TilesetBuilder(crystal, repo)
         self.targets = set(targets)
         self.std_labels = crystal_std_labels(crystal)
+        self.src = st.Source(crystal.root)
 
     # Map id for a Crystal map constant, whether converted now, before, or
     # already present in the engine under another name.
@@ -554,6 +558,7 @@ class MapConverter:
         mj['connections'] = conns or None
 
         scripts = ScriptWriter(c, r, label, labels, rep, self.std_labels)
+        scripts.setup(self.src, info, ev, ts, self.map_id)
 
         objs = []
         for i, o in enumerate(ev.objects, 1):
@@ -574,8 +579,9 @@ class MapConverter:
             trainer_type = 'TRAINER_TYPE_NONE'
             sight = 0
             script_label = scripts.object_script(o, i)
-            if o['type'] == 'OBJECTTYPE_TRAINER':
-                rep.add('Trainers', f'object {i} {o["script"]}: battle not wired yet (needs the trainer data converter); talks only')
+            if o['type'] == 'OBJECTTYPE_TRAINER' and scripts.is_real_trainer(o['script']):
+                trainer_type = 'TRAINER_TYPE_NORMAL'
+                sight = o['sight']
             flag = scripts.flag(o['flag'], f'object {i}')
             objs.append(OrderedDict([
                 ('type', 'original'), ('graphics_id', gfx), ('in_connection', False),
@@ -606,10 +612,14 @@ class MapConverter:
 
         coords = []
         for i, ce in enumerate(ev.coords):
-            var = f'VAR_{info.const}_SCENE'
-            rep.add('Scenes', f'coord event {i} at ({ce["x"]},{ce["y"]}) runs {ce["script"]} in {ce["scene"]}: '
-                    f'needs a scene variable ({var}) and the script ported')
-            scripts.stub(ce['script'], 'coord event')
+            var = scripts.scene_var
+            script = scripts.coord_script(ce['script'])
+            if not var or not script:
+                rep.add('Scenes', f'coord event {i} at ({ce["x"]},{ce["y"]}) runs {ce["script"]} in {ce["scene"]}: '
+                        f'left out ({"no scene variable" if not var else "script not found"})')
+                continue
+            coords.append(OrderedDict([('type', 'trigger'), ('x', ce['x']), ('y', ce['y']), ('elevation', 0),
+                                       ('var', var), ('var_value', ce['scene']), ('script', script)]))
         mj['coord_events'] = coords
 
         bgs = []
@@ -675,7 +685,11 @@ def crystal_std_labels(c):
 
 
 class ScriptWriter:
-    """Writes scripts.pory, translating the simple Crystal script shapes."""
+    """Writes scripts.pory: simple scripts as Poryscript, the rest translated
+    command by command (script_translate.py) into a raw assembly block."""
+
+    CALLBACKS = {'MAPCALLBACK_OBJECTS': 'MAP_SCRIPT_ON_TRANSITION', 'MAPCALLBACK_NEWMAP': 'MAP_SCRIPT_ON_TRANSITION',
+                 'MAPCALLBACK_SPRITES': 'MAP_SCRIPT_ON_TRANSITION', 'MAPCALLBACK_TILES': 'MAP_SCRIPT_ON_LOAD'}
 
     def __init__(self, c, repo, label, labels, rep, std_labels):
         self.c, self.r, self.map, self.labels, self.rep = c, repo, label, labels, rep
@@ -683,6 +697,76 @@ class ScriptWriter:
         self.out = OrderedDict()
         self.n_auto = 0
         self.n_stubs = 0
+        self.mapscripts = OrderedDict()
+        self.frame_table = []
+        self.scene_var = None
+
+    def setup(self, src, info, ev, ts, map_id):
+        consts = []
+        in_objs = False
+        for line in self.c.map_source(self.map).splitlines():
+            line = line.split(';')[0].strip()
+            if line == 'object_const_def':
+                in_objs = True
+            elif in_objs and line.startswith('const '):
+                consts.append(line.split()[1])
+            elif in_objs and line:
+                break
+        obj_flags = {str(i): self.flag(o['flag'], f'object {i}', quiet=True) for i, o in enumerate(ev.objects, 1)}
+
+        def block_metatiles(b, qi):
+            mid, cname = ts['block_quads'][b][qi]
+            return NUM_METATILES_IN_PRIMARY + mid, collision(cname)[1]
+
+        def item_name(n):
+            return self.item(n)
+
+        def flag_name(e):
+            return self.flag(e, 'script')
+
+        rel = f'maps/{self.map}.asm'
+        self.tr = st.Translator(src, self.map, rel, objects=consts, obj_flags=obj_flags,
+                                map_id=lambda const: map_id(const)[0], report=self.rep.add,
+                                flag_name=flag_name, item_name=item_name, block_metatiles=block_metatiles,
+                                trainer_ids=self.r.trainer_ids)
+        scenes_src = open(self.c.path('data/maps/scenes.asm')).read()
+        if re.search(r'scene_var\s+%s\s*,' % info.const, scenes_src):
+            self.scene_var = f'VAR_SCENE_{info.const}'
+            self.tr.map_scene_var = self.scene_var
+        self._map_scripts(src)
+
+    def _map_scripts(self, src):
+        body = src.blocks.get(f'{self.map}_MapScripts', [])
+        n_scene = 0
+        for ins in body:
+            cmd, args = st.parse(ins)
+            if cmd == 'scene_script':
+                idx = n_scene
+                n_scene += 1
+                full = src.resolve(args[0], args[0], f'maps/{self.map}.asm')
+                b = src.blocks.get(full, [])
+                if not b or b == ['end'] or b[0] == 'end':
+                    continue
+                if not self.scene_var:
+                    self.rep.add('Scenes', f'scene script {args[0]} has no scene variable; left out')
+                    continue
+                name = self.tr.entry(args[0], 'scene')
+                self.frame_table.append((args[1] if len(args) > 1 else str(idx), name))
+            elif cmd == 'callback':
+                kind = self.CALLBACKS.get(args[0])
+                if not kind:
+                    self.rep.add('Scripts', f'callback {args[0]} {args[1]} needs porting by hand')
+                    continue
+                name = self.tr.entry(args[1], 'callback')
+                if kind in self.mapscripts:
+                    # two callbacks of one kind: chain them
+                    prev = self.mapscripts[kind]
+                    chain = f'{self.map}_{kind}_Chain'
+                    self.tr.out[chain] = [f'{chain}::', f'\tcall {prev}_Ret', f'\tgoto {name}']
+                    self.tr.out[prev + '_Ret'] = [f'{prev}_Ret::', f'\tcall {prev}', '\treturn']
+                    self.rep.add('Scripts', f'two {args[0]} callbacks; check the order of {prev} and {name}')
+                    name = chain
+                self.mapscripts[kind] = name
 
     def name(self, label):
         """Shared Crystal labels (e.g. ObjectEvent) get a per-map name."""
@@ -718,31 +802,18 @@ class ScriptWriter:
         it = 'ITEM_' + name
         return it if it in self.r.items else None
 
-    def flag(self, event, where):
+    def flag(self, event, where, quiet=False):
         if event in ('-1', '0', ''):
             return '0'
         cand = 'FLAG_' + event[len('EVENT_'):] if event.startswith('EVENT_') else event
         if cand in self.r.flags:
             return cand
-        self.rep.add('Flags', f'{where}: {event} has no engine flag yet; object/item never hides')
-        return '0'
-
-    def _comment_block(self, label):
-        src = self.labels.get(label, [])
-        return [f'    // {l.rstrip()}' for l in src if l.strip()][:60]
-
-    def stub(self, label, why):
-        if label in self.out:
-            return self.name(label)
-        lines = [f'script {self.name(label)} {{', f'    // TODO: port from pokecrystal maps/{self.map}.asm ({why})']
-        lines += self._comment_block(label)
-        lines += ['    end', '}']
-        self.out[label] = lines
-        self.n_stubs += 1
-        return self.name(label)
+        if not quiet:
+            self.rep.add('Flags', f'{where}: {event} has no engine flag yet')
+        return '0' if where.startswith('object') else cand
 
     def _simple(self, label, mode):
-        """jumptext / jumptextfaceplayer / jumpstd / itemball -> pory, or None."""
+        """jumptext / jumptextfaceplayer / jumpstd sign / itemball -> pory, or None."""
         body = self.body(label)
         if not body:
             return None
@@ -756,8 +827,8 @@ class ScriptWriter:
             if box == 'MSGBOX_DEFAULT':
                 return ['    lock', f'    msgbox({self.pory_str(t)})', '    release']
             return [f'    msgbox({self.pory_str(t)}, {box})']
-        if cmd == 'jumpstd':
-            t = self.text(STD_TEXT.get(arg.strip(), arg.strip()))
+        if cmd == 'jumpstd' and arg.strip() in STD_TEXT:
+            t = self.text(STD_TEXT[arg.strip()])
             if t is None:
                 return None
             return [f'    msgbox({self.pory_str(t)}, MSGBOX_SIGN)']
@@ -775,39 +846,30 @@ class ScriptWriter:
         self.n_auto += 1
         return self.name(label)
 
+    def _translated(self, label, kind):
+        before = self.tr.todo
+        name = self.tr.entry(label, kind)
+        if name is None:
+            self.rep.add('Scripts', f'{label}: not found in the Crystal source')
+            return None
+        if self.tr.todo > before:
+            self.n_stubs += 1
+        else:
+            self.n_auto += 1
+        return name
+
     def object_script(self, o, i):
         label = o['script']
         if label in self.out:
             return self.name(label)
-        mode = 'MSGBOX_DEFAULT'
-        lines = self._simple(label, mode)
+        lines = self._simple(label, 'MSGBOX_DEFAULT')
         if lines:
             return self._emit(label, lines)
         body = self.body(label)
         if body and body[0].startswith('fruittree'):
             self.rep.add('Fruit trees', f'object {i}: {body[0]} needs a fruit tree entry')
-        elif o['type'] != 'OBJECTTYPE_TRAINER':
-            self.rep.add('Scripts', f'object {i}: {label} needs porting by hand')
-        if o['type'] == 'OBJECTTYPE_TRAINER':
-            return self._trainer_stub(label)
-        return self.stub(label, f'object {i}')
-
-    def _trainer_stub(self, label):
-        body = self.body(label)
-        seen = None
-        if body and body[0].startswith('trainer'):
-            a = [x.strip() for x in body[0].split(None, 1)[1].split(',')]
-            if len(a) >= 4:
-                seen = self.text(a[3])
-        lines = [f'    // TODO: trainer battle, see pokecrystal maps/{self.map}.asm']
-        lines += self._comment_block(label)
-        if seen:
-            lines.append(f'    msgbox({self.pory_str(seen)}, MSGBOX_NPC)')
-        else:
-            lines.append('    end')
-        self.out[label] = [f'script {self.name(label)} {{'] + lines + ['}']
-        self.n_stubs += 1
-        return self.name(label)
+            return '0x0'
+        return self._translated(label, 'object') or '0x0'
 
     def sign_script(self, label):
         if label in self.out:
@@ -815,8 +877,14 @@ class ScriptWriter:
         lines = self._simple(label, 'MSGBOX_SIGN')
         if lines:
             return self._emit(label, lines)
-        self.rep.add('Scripts', f'sign {label} needs porting by hand')
-        return self.stub(label, 'sign')
+        return self._translated(label, 'sign') or '0x0'
+
+    def is_real_trainer(self, label):
+        full = self.tr.src.resolve(label, label, f'maps/{self.map}.asm')
+        return self.tr.is_real_trainer(full)
+
+    def coord_script(self, label):
+        return self._translated(label, 'coord')
 
     def hidden_item(self, label):
         body = self.body(label)
@@ -827,7 +895,7 @@ class ScriptWriter:
                 ev = a[1]
                 cand = 'FLAG_HIDDEN_ITEM_' + self.c.maps[self.map].const + '_' + a[0]
                 flag = cand if cand in self.r.flags else self.flag(ev, f'hidden item {label}')
-                if flag == '0':
+                if flag == '0' or flag not in self.r.flags:
                     return None, None  # Emerald needs a real flag for hidden items
                 return it, flag
         self.rep.add('Hidden items', f'{label}: needs a hidden-item flag before it can be placed')
@@ -835,10 +903,23 @@ class ScriptWriter:
 
     def write(self, path):
         out = [f'// Converted from pret/pokecrystal maps/{self.map}.asm by porting/crystal_port.',
-               f'// Scripts marked TODO keep the original Crystal source as comments.', '',
-               f'mapscripts {self.map}_MapScripts {{}}', '']
+               '// The raw block is translated command by command; "@ TODO" lines keep the',
+               '// Crystal commands that have no equivalent yet.', '']
+        ms = [f'mapscripts {self.map}_MapScripts {{']
+        for kind, name in self.mapscripts.items():
+            ms.append(f'    {kind}: {name}')
+        if self.frame_table:
+            ms.append('    MAP_SCRIPT_ON_FRAME_TABLE [')
+            for value, name in self.frame_table:
+                ms.append(f'        {self.scene_var}, {value}: {name}')
+            ms.append('    ]')
+        ms.append('}')
+        out += ms + ['']
         for lines in self.out.values():
             out += lines + ['']
+        raw = self.tr.lines()
+        if raw:
+            out += ['raw `'] + raw + ['`', '']
         open(path, 'w').write('\n'.join(out))
 
 
@@ -855,6 +936,17 @@ def main():
     repo = Repo(a.repo)
     conv = MapConverter(c, repo, a.maps)
     results = [conv.convert(m) for m in a.maps]
+    issues = st.write_std(conv.src, repo.p('data/scripts/crystal_std_scripts.inc'),
+                          map_id=lambda const: conv.map_id(const)[0], trainer_ids=repo.trainer_ids,
+                          item_name=lambda n: ('ITEM_' + n) if ('ITEM_' + n) in repo.items else None)
+    es = repo.p('data/event_scripts.s')
+    text = open(es).read()
+    for inc in ('crystal_script_support.inc', 'crystal_std_scripts.inc'):
+        line = f'\t.include "data/scripts/{inc}"\n'
+        if line not in text:
+            anchor = '\t.include "data/scripts/crystal_init_events.inc"\n'
+            text = text.replace(anchor, anchor + line, 1)
+    open(es, 'w').write(text)
     repo.save()
     for res in results:
         print('{label}: {size} metatiles, tileset {tileset}, {objects} objects, {warps} warps, '

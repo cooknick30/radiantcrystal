@@ -587,3 +587,9 @@ gSpecials:: @ 81DBA64
 	def_special CrystalDaycareRefreshYard
 	def_special CrystalDaycarePrepareYardTalk
 	def_special CrystalDaycarePrepareYardCompatibility
+
+	def_special Crystal_CountBadges
+	def_special Crystal_GetPlayerFacing
+	def_special Crystal_GetTimeOfDay
+	def_special Crystal_GetWeekday
+	def_special Crystal_BufferLandmarkName

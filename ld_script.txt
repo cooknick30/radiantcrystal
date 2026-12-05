@@ -92,6 +92,7 @@ SECTIONS {
         src/pokemon.o(.text);
         src/crystal_rules.o(.text);
         src/crystal_phone.o(.text);
+        src/crystal_script_specials.o(.text);
         src/trig.o(.text);
         src/random.o(.text);
         src/util.o(.text);

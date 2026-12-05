@@ -172,6 +172,8 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
+    else if (id >= CRYSTAL_VARS_START && id < CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT)
+        return &gSaveBlock1Ptr->crystalVars[id - CRYSTAL_VARS_START];
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
     else

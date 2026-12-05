@@ -5,6 +5,7 @@
 #ifndef GUARD_CRYSTAL_HEADBUTT_DATA_H
 #define GUARD_CRYSTAL_HEADBUTT_DATA_H
 #include "crystal_headbutt_rules.h"
+#include "crystal_exact_layouts.h"
 
 #include "crystal_treemon_data.h"
 
@@ -16,8 +17,8 @@ const u16 gCrystalHeadbuttAsleepSpecies[3][12] = {
 
 
 const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
-// Legacy CrystalDust geometry; drops out once the map is reconverted as MAP_ROUTE_29.
-#ifdef MAP_ROUTE29
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE29) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_29)
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 13, 2, 11, 0},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 14, 2, 12, 0},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 15, 2, 13, 0},
@@ -90,8 +91,8 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 32, 21, 24, 17},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 33, 21, 25, 17},
 #endif
-// Legacy CrystalDust geometry; drops out once the map is reconverted as MAP_ROUTE_30.
-#ifdef MAP_ROUTE30
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE30) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_30)
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 14, 2, 12, 2},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 15, 2, 13, 2},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 16, 2, 14, 2},
@@ -106,8 +107,8 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 13, 16, 10, 16},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 14, 16, 11, 16},
 #endif
-// Legacy CrystalDust geometry; drops out once the map is reconverted as MAP_ROUTE_31.
-#ifdef MAP_ROUTE31
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE31) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_31)
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 15, 4, 13, 4},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 16, 4, 14, 4},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 17, 4, 15, 4},
@@ -121,8 +122,8 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 25, 16, 21, 14},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 25, 17, 21, 15},
 #endif
-// Legacy CrystalDust geometry; drops out once the map is reconverted as MAP_ROUTE_32.
-#ifdef MAP_ROUTE32
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE32) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_32)
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 12, 24, 11, 19},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 12, 25, 9, 22},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 10, 28, 8, 23},
@@ -152,8 +153,8 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 12, 83, 13, 76},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 16, 90, 12, 77},
 #endif
-// Legacy CrystalDust geometry; drops out once the map is reconverted as MAP_ROUTE_33.
-#ifdef MAP_ROUTE33
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE33) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_33)
     {MAP_GROUP(ROUTE33), MAP_NUM(ROUTE33), 4, 10, 4, 10},
     {MAP_GROUP(ROUTE33), MAP_NUM(ROUTE33), 5, 10, 5, 10},
 #endif

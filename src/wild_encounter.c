@@ -162,6 +162,56 @@ static bool8 IsCrystalChapterLandMap(void)
     return CrystalCurrentGrassMap() != NULL;
 }
 
+// FindNest: a map is a nest if the species is in its grass table at any time
+// of day or in its surf table. Swarm tables don't count, as in Crystal.
+bool8 CrystalMapIsNest(u8 group, u8 number, u16 species)
+{
+    const struct CrystalGrassMap *grass = CrystalFindGrassMap(sCrystalGrassMaps, group, number);
+    const struct CrystalWaterMap *water = CrystalWaterMapData(group, number);
+    u8 i, j;
+
+    if (grass != NULL)
+    {
+        for (i = 0; i < 3; i++)
+            for (j = 0; j < CRYSTAL_GRASS_SLOTS; j++)
+                if (grass->mons[i][j].species == species)
+                    return TRUE;
+    }
+    if (water != NULL && water->surfRate != 0)
+    {
+        for (i = 0; i < 3; i++)
+            if (water->surfMons[i].species == species)
+                return TRUE;
+    }
+    return FALSE;
+}
+
+// Calls mark() for every Crystal map that is a nest of species.
+void CrystalForEachNest(u16 species, void (*mark)(u16 group, u16 number))
+{
+    u16 i;
+
+    for (i = 0; sCrystalWaterMaps[i].group != 0xFF; i++)
+    {
+        if (CrystalMapIsNest(sCrystalWaterMaps[i].group, sCrystalWaterMaps[i].number, species))
+            mark(sCrystalWaterMaps[i].group, sCrystalWaterMaps[i].number);
+    }
+    // Grass maps with no water entry (Crystal maps without a fishing group).
+    for (i = 0; sCrystalGrassMaps[i].group != 0xFF; i++)
+    {
+        if (CrystalWaterMapData(sCrystalGrassMaps[i].group, sCrystalGrassMaps[i].number) == NULL
+         && CrystalMapIsNest(sCrystalGrassMaps[i].group, sCrystalGrassMaps[i].number, species))
+            mark(sCrystalGrassMaps[i].group, sCrystalGrassMaps[i].number);
+    }
+}
+
+// TRUE for maps whose encounters come from Crystal's tables, not the JSON.
+bool8 CrystalMapHasEncounterData(u8 group, u8 number)
+{
+    return CrystalFindGrassMap(sCrystalGrassMaps, group, number) != NULL
+        || CrystalWaterMapData(group, number) != NULL;
+}
+
 bool8 CrystalIsWhitneyLandMap(void)
 {
     return (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ILEX_FOREST)

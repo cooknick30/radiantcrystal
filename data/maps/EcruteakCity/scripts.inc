@@ -1,4 +1,5 @@
 EcruteakCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EcruteakCityFlypointCallback_Callback
 	.byte 0
 
 
@@ -15,14 +16,6 @@ EcruteakCityGramps2Script::
 EcruteakCityLass1Script::
 	msgbox EcruteakCityLass1Script_Text_0, MSGBOX_NPC
 	return
-
-
-EcruteakCityLass2Script::
-	end
-
-
-EcruteakCityFisherScript::
-	end
 
 
 EcruteakCityYoungsterScript::
@@ -69,6 +62,79 @@ EcruteakCityMartSign::
 	msgbox EcruteakCityMartSign_Text_0, MSGBOX_SIGN
 	return
 
+
+EcruteakCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_ECRUTEAK
+	end
+
+EcruteakCityLass2Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_RELEASED_THE_BEASTS, EcruteakCityLass2Script_ReleasedBeasts
+	message EcruteakCityLass2Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+EcruteakCityLass2Script_ReleasedBeasts::
+	message EcruteakCityLass2Text_ReleasedBeasts
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+EcruteakCityLass2Text:
+	.string "The tower that\n"
+	.string "used to be here…\p"
+	.string "My grandma told me\n"
+	.string "it used to be much\l"
+	.string "taller.$"
+
+EcruteakCityLass2Text_ReleasedBeasts:
+	.string "Three big POKéMON\n"
+	.string "ran off in differ-\l"
+	.string "ent directions.\l"
+	.string "What were they?$"
+
+EcruteakCityFisherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_JASMINE_RETURNED_TO_GYM, EcruteakCityFisherScript_JasmineReturned
+	message EcruteakCityFisherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+EcruteakCityFisherScript_JasmineReturned::
+	message EcruteakCityFisherText_JasmineReturned
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+EcruteakCityFisherText:
+	.string "I heard a rumor\n"
+	.string "about OLIVINE\l"
+	.string "LIGHTHOUSE.\p"
+	.string "The POKéMON that\n"
+	.string "serves as the\p"
+	.string "beacon fell ill.\n"
+	.string "Sounds like they\l"
+	.string "are in trouble.$"
+
+EcruteakCityFisherText_JasmineReturned:
+	.string "The POKéMON at\n"
+	.string "OLIVINE LIGHTHOUSE\l"
+	.string "has been cured.\p"
+	.string "Boats can safely\n"
+	.string "sail out to sea at\l"
+	.string "night again.$"
 
 EcruteakCityGramps1Script_Text_0:
 	.string "ECRUTEAK used to\n"

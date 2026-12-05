@@ -1,7 +1,9 @@
 // Converted from pret/pokecrystal maps/Route42EcruteakGate.asm by porting/crystal_port.
-// Scripts marked TODO keep the original Crystal source as comments.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-mapscripts Route42EcruteakGate_MapScripts {}
+mapscripts Route42EcruteakGate_MapScripts {
+}
 
 script Route42EcruteakGateOfficerScript {
     msgbox("MT.MORTAR is like\n"

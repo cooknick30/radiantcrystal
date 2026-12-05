@@ -12,9 +12,9 @@ EcruteakLugiaSpeechHouseYoungsterScript::
 	return
 
 
-LugiaSpeechHouseRadio::
-	end
-
+EcruteakLugiaSpeechHouse_LugiaSpeechHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
 
 EcruteakLugiaSpeechHouseGrampsScript_Text_0:
 	.string "This happened when\n"

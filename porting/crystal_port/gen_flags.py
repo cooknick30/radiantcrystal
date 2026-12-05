@@ -68,6 +68,10 @@ def main():
         name = 'FLAG_' + ev[len('EVENT_'):]
         if name in existing:
             continue
+        m = re.fullmatch(r'FLAG_TEMPORARY_UNTIL_MAP_RELOAD_(\d+)', name)
+        if m:  # Crystal clears these on every map load, as Emerald does its temp flags
+            out.append(f'#define {name:<60} FLAG_TEMP_{int(m.group(1)):X}')
+            continue
         out.append(f'#define {name:<60} (CRYSTAL_FLAGS_START + 0x{n:03X})')
         n += 1
     n_events = n
@@ -106,6 +110,16 @@ def main():
           f'{len(sets)} set on a new game')
 
 
+# WRAM bytes Crystal's map scripts keep state in (phone rematch counters
+# belong to the engine's phone system and are not listed here).
+WRAM_VARS = ['wMooMooBerries', 'wFarfetchdPosition', 'wUndergroundSwitchPositions']
+
+
+def wram_var(w):
+    """wMooMooBerries -> VAR_CRYSTAL_MOO_MOO_BERRIES"""
+    return 'VAR_CRYSTAL_' + re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', w[1:]).upper()
+
+
 def scene_constants(crystal):
     """{SCENE_NAME: value} from every map's scene_script list."""
     out = {}
@@ -139,6 +153,10 @@ def gen_vars(crystal, R):
         if wram not in slot:
             slot[wram] = len(slot)
         out.append(f'#define VAR_SCENE_{const:<45} (CRYSTAL_VARS_START + 0x{slot[wram]:02X}) // {wram}')
+    out += ['', '// Crystal WRAM bytes that map scripts read and write (readmem/writemem/loadmem)']
+    for w in WRAM_VARS:
+        out.append(f'#define {wram_var(w):<55} (CRYSTAL_VARS_START + 0x{len(slot):02X})')
+        slot[w] = len(slot)
     if len(slot) > CRYSTAL_VARS_COUNT:
         raise SystemExit(f'{len(slot)} scene variables exceed {CRYSTAL_VARS_COUNT}')
     out += ['', '// Scene values (Crystal numbers them by their order in each map)']

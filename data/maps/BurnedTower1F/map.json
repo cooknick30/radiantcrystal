@@ -192,7 +192,17 @@
       "dest_warp_id": 5
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_SCENE_BURNED_TOWER_1F",
+      "var_value": "SCENE_BURNEDTOWER1F_RIVAL_BATTLE",
+      "script": "BurnedTower1F_BurnedTowerRivalBattleScript"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

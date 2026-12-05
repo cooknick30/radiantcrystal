@@ -1,13 +1,23 @@
 # Route38: items left to port by hand
 
-## Trainers
+## Scripts
 
-- object 1 TrainerSchoolboyChad1: battle not wired yet (needs the trainer data converter); talks only
-- object 2 TrainerLassDana1: battle not wired yet (needs the trainer data converter); talks only
-- object 3 TrainerBirdKeeperToby: battle not wired yet (needs the trainer data converter); talks only
-- object 4 TrainerBeautyValerie: battle not wired yet (needs the trainer data converter); talks only
-- object 5 TrainerSailorHarry: battle not wired yet (needs the trainer data converter); talks only
-- object 7 TrainerBeautyOlivia: battle not wired yet (needs the trainer data converter); talks only
+- TrainerSchoolboyChad1.Script: `loadvar VAR_CALLERID, PHONE_SCHOOLBOY_CHAD` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.Script: `checkcellnum PHONE_SCHOOLBOY_CHAD` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.ChadRematch: `readmem wChadFightCount` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.AskToRegisterNumber: `askforphonenumber PHONE_SCHOOLBOY_CHAD` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.LoadFight0: `loadmem wChadFightCount, 1` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.LoadFight3: `loadmem wChadFightCount, 4` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.LoadFight2: `loadmem wChadFightCount, 3` has no equivalent yet; skipped
+- TrainerSchoolboyChad1.LoadFight1: `loadmem wChadFightCount, 2` has no equivalent yet; skipped
+- TrainerLassDana1.Script: `loadvar VAR_CALLERID, PHONE_LASS_DANA` has no equivalent yet; skipped
+- TrainerLassDana1.Script: `checkcellnum PHONE_LASS_DANA` has no equivalent yet; skipped
+- TrainerLassDana1.DanaRematch: `readmem wDanaFightCount` has no equivalent yet; skipped
+- TrainerLassDana1.AskForPhoneNumber: `askforphonenumber PHONE_LASS_DANA` has no equivalent yet; skipped
+- TrainerLassDana1.LoadFight0: `loadmem wDanaFightCount, 1` has no equivalent yet; skipped
+- TrainerLassDana1.LoadFight3: `loadmem wDanaFightCount, 4` has no equivalent yet; skipped
+- TrainerLassDana1.LoadFight2: `loadmem wDanaFightCount, 3` has no equivalent yet; skipped
+- TrainerLassDana1.LoadFight1: `loadmem wDanaFightCount, 2` has no equivalent yet; skipped
 
 ## Sprites
 

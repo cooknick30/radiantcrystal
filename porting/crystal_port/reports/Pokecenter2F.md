@@ -6,11 +6,16 @@
 
 ## Scripts
 
-- object 1: LinkReceptionistScript_Trade needs porting by hand
-- object 2: LinkReceptionistScript_Battle needs porting by hand
-- object 3: LinkReceptionistScript_TimeCapsule needs porting by hand
-- object 4: Pokecenter2FOfficerScript needs porting by hand
-- sign Pokecenter2FLinkRecordSign needs porting by hand
+- LinkReceptionistScript_Trade.NoMobile: `readmem wOtherPlayerLinkMode` has no equivalent yet; skipped
+- LinkReceptionistScript_Battle.NoMobile: `readmem wOtherPlayerLinkMode` has no equivalent yet; skipped
+- LinkReceptionistScript_TimeCapsule: `readmem wOtherPlayerLinkMode` has no equivalent yet; skipped
+- TimeCapsuleScript_CheckPlayerGender.FemaleChangeApperance: `faceobject PLAYER, POKECENTER2F_TIME_CAPSULE_RECEPTIONIST` has no equivalent yet; skipped
+
+## Text
+
+- Text_RejectNewMon: text uses commands that need porting by hand; shows a placeholder
+- Text_RejectMonWithNewMove: text uses commands that need porting by hand; shows a placeholder
+- Text_RejectMonWithMail: text uses commands that need porting by hand; shows a placeholder
 
 ## Warps
 

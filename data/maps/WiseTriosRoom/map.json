@@ -71,9 +71,9 @@
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TrainerSageGaku",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "WiseTriosRoom_TrainerSageGaku",
       "flag": "FLAG_WISE_TRIOS_ROOM_WISE_TRIO_2"
     },
     {
@@ -86,9 +86,9 @@
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TrainerSageMasa",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "WiseTriosRoom_TrainerSageMasa",
       "flag": "FLAG_WISE_TRIOS_ROOM_WISE_TRIO_2"
     },
     {
@@ -101,9 +101,9 @@
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TrainerSageKoji",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "WiseTriosRoom_TrainerSageKoji",
       "flag": "FLAG_WISE_TRIOS_ROOM_WISE_TRIO_2"
     }
   ],
@@ -130,6 +130,16 @@
       "dest_warp_id": 4
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_SCENE_WISE_TRIOS_ROOM",
+      "var_value": "SCENE_WISETRIOSROOM_SAGE_BLOCKS",
+      "script": "WiseTriosRoom_CannotEnterTinTowerScript"
+    }
+  ],
   "bg_events": []
 }

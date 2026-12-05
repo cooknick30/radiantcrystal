@@ -17,6 +17,13 @@ Crystal_Std_PokecenterNurseScript_Call::
 	waitbuttonpress
 	return
 
+@ jumpstd SmashRockScript / StrengthBoulderScript: the engine's field moves.
+Crystal_Std_SmashRockScript::
+	goto EventScript_RockSmash
+
+Crystal_Std_StrengthBoulderScript::
+	goto EventScript_StrengthBoulder
+
 @ Stands in for a trainer battle until the trainer data converter lands:
 @ the battle counts as won and the script carries on.
 Crystal_EventScript_BattlePlaceholder::

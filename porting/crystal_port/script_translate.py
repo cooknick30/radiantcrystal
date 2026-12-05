@@ -14,7 +14,7 @@ import os
 import re
 from collections import OrderedDict
 
-from gen_flags import engine_flag  # noqa: E402
+from gen_flags import engine_flag, wram_var, WRAM_VARS  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Crystal source index
@@ -52,7 +52,7 @@ def split_args(s):
 class Source:
     """Every label block in pokecrystal's script, text and map files."""
 
-    DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone')
+    DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone', 'home')
 
     def __init__(self, root):
         self.root = root
@@ -60,6 +60,7 @@ class Source:
         self.order = {}               # full name -> (file, index)
         self.files = {}               # file -> [full names in order]
         self.consts = {}
+        self.load_constants()
         for d in self.DIRS:
             for dp, _, fs in os.walk(os.path.join(root, d)):
                 for f in sorted(fs):
@@ -100,6 +101,37 @@ class Source:
             if s:
                 self.blocks[cur].append(s)
 
+    def load_constants(self):
+        """Values of Crystal's const_def/const tables (constants/*.asm)."""
+        self.cvalues = {}
+        d = os.path.join(self.root, 'constants')
+        for f in sorted(os.listdir(d)):
+            if not f.endswith('.asm'):
+                continue
+            val, step = 0, 1
+            for raw in open(os.path.join(d, f), errors='ignore'):
+                line = strip_comment(raw)
+                m = re.match(r'const_def\s*(-?\$?\w+)?\s*(?:,\s*(-?\d+))?$', line)
+                if m:
+                    val = parse_int(m.group(1)) if m.group(1) else 0
+                    step = int(m.group(2)) if m.group(2) else 1
+                    continue
+                m = re.match(r'const\s+(\w+)$', line)
+                if m:
+                    self.cvalues[m.group(1)] = val
+                    val += step
+                    continue
+                m = re.match(r'const_skip\s*(\d*)$', line)
+                if m:
+                    val += step * (int(m.group(1)) if m.group(1) else 1)
+                    continue
+                m = re.match(r'DEF\s+(\w+)\s+EQU\s+(-?\$?[0-9A-Fa-f]+)$', line)
+                if m:
+                    try:
+                        self.cvalues[m.group(1)] = parse_int(m.group(2))
+                    except ValueError:
+                        pass
+
     def resolve(self, name, parent, rel):
         """Full name for a reference written as `name` inside `parent`."""
         if name.startswith('.'):
@@ -115,6 +147,14 @@ class Source:
 
     def file_of(self, full):
         return self.order[full][0] if full in self.order else None
+
+
+def parse_int(v):
+    v = v.strip()
+    neg = v.startswith('-')
+    v = v.lstrip('-')
+    n = int(v[1:], 16) if v.startswith('$') else int(v, 0)
+    return -n if neg else n
 
 
 def parse(instr):
@@ -140,7 +180,7 @@ MOVEMENT_CMDS = {'step', 'slow_step', 'big_step', 'jump_step', 'fast_jump_step',
 DIRS = {'UP': 'up', 'DOWN': 'down', 'LEFT': 'left', 'RIGHT': 'right'}
 EMERALD_DIR = {'UP': 'DIR_NORTH', 'DOWN': 'DIR_SOUTH', 'LEFT': 'DIR_WEST', 'RIGHT': 'DIR_EAST'}
 CRYSTAL_DIR_VALUE = {'DOWN': 0, 'UP': 1, 'LEFT': 2, 'RIGHT': 3}
-STRING_BUFFERS = {'STRING_BUFFER_3': 'STR_VAR_1', 'STRING_BUFFER_4': 'STR_VAR_2', 'STRING_BUFFER_5': 'STR_VAR_3'}
+STRING_BUFFERS = {'STRING_BUFFER_3': '0', 'STRING_BUFFER_4': '1', 'STRING_BUFFER_5': '2'}  # STR_VAR_1..3
 TEXT_RAM = {'wStringBuffer3': '{STR_VAR_1}', 'wStringBuffer4': '{STR_VAR_2}', 'wStringBuffer5': '{STR_VAR_3}',
             'wPlayerName': '{PLAYER}', 'wRivalName': '{RIVAL}'}
 TIMES = {'MORN': 'TIME_MORNING', 'DAY': 'TIME_DAY', 'NITE': 'TIME_NIGHT'}
@@ -207,6 +247,13 @@ LINK_SPECIALS = {'WaitForOtherPlayerToExit', 'CloseLink', 'WaitForLinkedFriend',
                  'SetBitsForLinkTradeRequest', 'SetBitsForBattleRequest', 'Mobile_SelectThreeMons',
                  'GetMysteryGiftItem', 'Function103780', 'EnterTimeCapsule', 'DisplayLinkRecord',
                  'CheckTimeCapsuleCompatibility', 'CheckMysteryGift', 'TradeCenter', 'Colosseum'}
+
+# Crystal events this engine already tracks another way: event -> (var, value)
+VAR_ALIASES = {
+    'EVENT_GOT_CHIKORITA_FROM_ELM': ('VAR_STARTER_MON', 0),
+    'EVENT_GOT_TOTODILE_FROM_ELM': ('VAR_STARTER_MON', 1),
+    'EVENT_GOT_CYNDAQUIL_FROM_ELM': ('VAR_STARTER_MON', 2),
+}
 
 TERMINATORS = {'end', 'endall', 'endcallback', 'sjump', 'farsjump', 'jumptext', 'farjumptext',
                'jumptextfaceplayer', 'jumpstd', 'return', 'sdefer_end', 'jumpopenedtext', 'warpcheck_end'}
@@ -311,8 +358,13 @@ class Translator:
         v = v.strip()
         if v in self.src.consts:
             return self.num(self.src.consts[v])
-        if v.startswith('$'):
+        if v.startswith('$') and re.fullmatch(r'\$[0-9A-Fa-f]+', v):
             return str(int(v[1:], 16))
+        if re.search(r'[()<>+*|&-]', v):
+            e = re.sub(r'\$([0-9A-Fa-f]+)', lambda m: str(int(m.group(1), 16)), v)
+            e = re.sub(r'[A-Za-z_]\w*', lambda m: str(self.src.cvalues.get(m.group(0), self.src.consts.get(m.group(0), m.group(0)))), e)
+            if re.fullmatch(r'[0-9()<>+*|&\s-]+', e):
+                return str(eval(e))
         return v
 
     # ---- text -------------------------------------------------------------
@@ -322,9 +374,16 @@ class Translator:
             m = re.match(r'(text|line|cont|para|next|page)\s+"(.*)"\s*$', ins)
             if m:
                 cmd, s = m.groups()
+                s = re.sub(r'\{d:(\w+)\}', lambda mm: self.num(mm.group(1)), s)
                 s = convert_chars(s)
                 parts.append({'text': '', 'line': '\\n', 'next': '\\n', 'cont': '\\l', 'para': '\\p',
                               'page': '\\p'}[cmd] + s)
+                continue
+            m = re.match(r'db\s+"(.*)"\s*$', ins)
+            if m:
+                parts.append(convert_chars(m.group(1).replace('@', '')))
+                if '@' in m.group(1):
+                    return ''.join(parts)
                 continue
             cmd, args = parse(ins)
             if cmd in ('text', 'text_start'):
@@ -358,7 +417,7 @@ class Translator:
         t = self.text_string(full)
         if t is None:
             self.report('Text', f'{full}: text uses commands that need porting by hand; shows a placeholder')
-            t = f'[{full.split("@")[0]}: text not ported yet]'
+            t = "(" + re.sub(r"[^A-Za-z0-9 ]", " ", full.split("@")[0]) + ": text not ported yet)"
         name = self.label(full)
         parts = [p for p in re.split(r'(?<=\\n|\\l|\\p)', t) if p != ''] or ['']
         parts[-1] += '$'
@@ -476,6 +535,8 @@ class Translator:
         if not b:
             return False
         c = parse(b[0])[0]
+        if re.match(r'db\s+"', b[0]):
+            return False
         return c not in TEXT_CMDS and c not in MOVEMENT_CMDS and c not in ('db', 'dw', 'dbw', 'object_event')
 
     def end_lines(self, ctx):
@@ -504,6 +565,8 @@ class Translator:
         c = st['cond']
         if c and c[0] == 'flag':
             return [f'\tgoto_if_{"set" if truth else "unset"} {c[1]}, {dest}']
+        if c and c[0] == 'alias':
+            return [f'\tcompare {c[1]}, {c[2]}', f'\tgoto_if_{"eq" if truth else "ne"} {dest}']
         if c and c[0] == 'trainer':
             return [f'\tgoto_if_{"defeated" if truth else "not_defeated"} {c[1]}, {dest}']
         if c and c[0] == 'time':
@@ -519,7 +582,10 @@ class Translator:
             return MONEY[v]
         if v in WEEKDAYS:
             return str(WEEKDAYS[v])
-        return self.num(v)
+        n = self.num(v)
+        if n in self.src.cvalues:
+            return str(self.src.cvalues[n])
+        return n
 
     def command(self, cmd, a, ins, full, ctx, st):
         """Return (lines, terminated)."""
@@ -594,6 +660,11 @@ class Translator:
             return [f'\tcompare VAR_RESULT, {v}', f'\tgoto_if_{op} {d}'], False
 
         # ---- flags and variables
+        if cmd == 'checkevent' and a[0] in VAR_ALIASES:
+            st['cond'] = ('alias',) + VAR_ALIASES[a[0]]
+            return [], False
+        if cmd == 'setevent' and a[0] in VAR_ALIASES:
+            return [f'\tsetvar {VAR_ALIASES[a[0]][0]}, {VAR_ALIASES[a[0]][1]}'], False
         if cmd == 'checkevent' and a[0] in self.trainer_events:
             st['cond'] = ('trainer', self.trainer_events[a[0]])
             return [], False
@@ -655,7 +726,9 @@ class Translator:
             it = self.item_name(a[0])
             q = self.num(a[1]) if len(a) > 1 else '1'
             if not it:
-                return self.todo_line(ins, full, f'item {a[0]} is not in the engine yet'), False
+                st['cond'] = ('var',)
+                return self.todo_line(ins, full, f'item {a[0]} is not in the engine yet; treated as not '
+                                      'there') + ['\tsetvar VAR_RESULT, FALSE'], False
             st['cond'] = ('var',)
             return [{'checkitem': f'\tcheckitem {it}, {q}', 'verbosegiveitem': f'\tgiveitem {it}, {q}',
                      'giveitem': f'\tadditem {it}, {q}', 'takeitem': f'\tremoveitem {it}, {q}'}[cmd]], False
@@ -666,17 +739,17 @@ class Translator:
                 return [f'\tcheckmoney {amount}, 0'], False
             if cmd == 'givemoney':
                 return [f'\taddmoney {amount}, 0'], False
-            return [f'\tremovemoney {amount}, 0', '\tupdatemoneybox 0, 0, 0'] if st['money_box'] else \
+            return [f'\tremovemoney {amount}, 0', '\tupdatemoneybox 0, 0'] if st['money_box'] else \
                 [f'\tremovemoney {amount}, 0'], False
         if cmd == 'pokemart':
             mart = self.mart(a[1])
             if not mart:
                 return self.todo_line(ins, full), False
-            return ['\tmessage gText_HowMayIServeYou', '\twaitmessage', f'\tpokemart {mart}',
+            return ['\tmessage gText_HowMayIHelpYou', '\twaitmessage', f'\tpokemart {mart}',
                     '\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT'], False
         if cmd in ('getmonname', 'getitemname', 'getstring', 'getcurlandmarkname', 'gettrainername',
                    'getnum', 'getlandmarkname'):
-            buf = STRING_BUFFERS.get(a[0], 'STR_VAR_1')
+            buf = STRING_BUFFERS.get(a[0], '0')
             if cmd == 'getmonname':
                 return [f'\tbufferspeciesname {buf}, SPECIES_{a[1]}'], False
             if cmd == 'getitemname':
@@ -685,8 +758,13 @@ class Translator:
             if cmd == 'getstring':
                 t = self.text_ref(a[1], full)
                 return ([f'\tbufferstring {buf}, {t}'] if t else []), False
-            if cmd == 'getcurlandmarkname' and buf == 'STR_VAR_1':
+            if cmd == 'getcurlandmarkname' and buf == '0':
                 return ['\tspecial Crystal_BufferLandmarkName'], False
+            if cmd == 'gettrainername' and len(a) > 2:
+                nm = '{RIVAL}' if a[1].startswith('RIVAL') else re.sub(r'\d+$', '', a[2])
+                lab = f'{self.prefix}{"" if self.standalone else "_"}TrainerName_{a[2]}'
+                self.out.setdefault(lab, [f'{lab}:', f'\t.string "{nm}$"'])
+                return [f'\tbufferstring {buf}, {lab}'], False
             return self.todo_line(ins, full), False
 
         # ---- objects and movement
@@ -753,8 +831,10 @@ class Translator:
         if cmd == 'waitsfx':
             return [{'fanfare': '\twaitfanfare', 'cry': '\twaitmoncry'}.get(st['sound'], '\twaitse')], False
         if cmd == 'cry':
+            if not re.fullmatch(r'[A-Z][A-Z_0-9]*', a[0]) or a[0][0].isdigit():
+                return self.todo_line(ins, full), False
             st['sound'] = 'cry'
-            return [f'\tplaymoncry SPECIES_{a[0]}, CRY_MODE_NORMAL'], False
+            return [f'\tplaymoncry SPECIES_{a[0]}, 0'], False
         if cmd == 'playmusic':
             song = SCRIPT_MUSIC.get(a[0])
             if not song:
@@ -826,6 +906,14 @@ class Translator:
                     '\tsetvar VAR_0x8007, 4', '\tspecial ShakeCamera', '\twaitstate'], False
         if cmd == 'blackoutmod':
             return self.todo_line(ins, full, 'needs the heal location table; skipped'), False
+        if cmd in ('readmem', 'writemem', 'loadmem') and a and a[0] in WRAM_VARS:
+            v = wram_var(a[0])
+            if cmd == 'readmem':
+                st['cond'] = ('var',)
+                return [f'\tcopyvar VAR_RESULT, {v}'], False
+            if cmd == 'writemem':
+                return [f'\tcopyvar {v}, VAR_RESULT'], False
+            return [f'\tsetvar {v}, {self.num(a[1])}'], False
         if cmd in ('givepoke', 'checkpoke', 'giveegg', 'pokepic', 'checkpokemail', 'givepokemail',
                    'loadwildmon', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
@@ -853,23 +941,14 @@ class Translator:
     def mart(self, const):
         if const in self.marts:
             return self.marts[const]
-        try:
-            src = open(os.path.join(self.src.root, 'data/items/marts.asm')).read()
-        except OSError:
+        src = open(os.path.join(self.src.root, 'data/items/marts.asm')).read()
+        consts = re.findall(r'const (MART_\w+)', open(os.path.join(self.src.root, 'constants/mart_constants.asm')).read())
+        table = re.findall(r'^\s*dw\s+(\w+)', src.split('Marts:')[1].split('.End')[0], re.M)
+        if const not in consts or consts.index(const) >= len(table):
             return None
-        lab = re.search(r'dw\s+(\w+)\s*;\s*' + re.escape(const) + r'\b', src)
-        label = lab.group(1) if lab else None
-        if not label:
-            # MartTable order matches the MART_* constants
-            consts = re.findall(r'const (MART_\w+)', open(os.path.join(self.src.root, 'constants/mart_constants.asm')).read())
-            table = re.findall(r'^\s*dw\s+(\w+)', src.split('MartTable:')[1].split('assert_table_length')[0], re.M)
-            if const in consts and consts.index(const) < len(table):
-                label = table[consts.index(const)]
-        if not label:
-            return None
+        label = table[consts.index(const)]
         body = src.split(f'\n{label}:')[1].split('\n\n')[0]
         items = re.findall(r'^\s*db\s+(\w+)', body, re.M)[1:]
-        items = [i for i in items if i != '-1']
         name = self.label(label)
         lines = ['\t.align 2', f'{name}:']
         for i in items:
@@ -957,7 +1036,7 @@ def convert_chars(s):
 
 
 # Std scripts written by hand in data/scripts/crystal_script_support.inc
-STD_OVERRIDES = {'PokecenterNurseScript'}
+STD_OVERRIDES = {'PokecenterNurseScript', 'SmashRockScript', 'StrengthBoulderScript'}
 
 
 def write_std(src, path, **kw):

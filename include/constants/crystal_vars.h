@@ -87,6 +87,11 @@
 #define VAR_SCENE_MOBILE_TRADE_ROOM                             (CRYSTAL_VARS_START + 0x4D) // wMobileTradeRoomSceneID
 #define VAR_SCENE_MOBILE_BATTLE_ROOM                            (CRYSTAL_VARS_START + 0x4E) // wMobileBattleRoomSceneID
 
+// Crystal WRAM bytes that map scripts read and write (readmem/writemem/loadmem)
+#define VAR_CRYSTAL_MOO_MOO_BERRIES                             (CRYSTAL_VARS_START + 0x4F)
+#define VAR_CRYSTAL_FARFETCHD_POSITION                          (CRYSTAL_VARS_START + 0x50)
+#define VAR_CRYSTAL_UNDERGROUND_SWITCH_POSITIONS                (CRYSTAL_VARS_START + 0x51)
+
 // Scene values (Crystal numbers them by their order in each map)
 #define SCENE_AZALEATOWN_NOOP                                   0
 #define SCENE_AZALEATOWN_RIVAL_BATTLE                           1

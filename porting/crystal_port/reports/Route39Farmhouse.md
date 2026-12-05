@@ -6,6 +6,4 @@
 
 ## Scripts
 
-- object 1: PokefanM_DairyFarmer needs porting by hand
-- object 2: PokefanF_SnoreFarmer needs porting by hand
-- sign FarmhouseBookshelf needs porting by hand
+- FarmerFScript_GiveSnore: `verbosegiveitem TM_SNORE` item TM_SNORE is not in the engine yet; treated as not there

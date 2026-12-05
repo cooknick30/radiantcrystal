@@ -12,18 +12,8 @@
 - object 6 (Route37FruitTree2): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 7 (Route37FruitTree3): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
-## Trainers
-
-- object 1 TrainerTwinsAnnandanne1: battle not wired yet (needs the trainer data converter); talks only
-- object 2 TrainerTwinsAnnandanne2: battle not wired yet (needs the trainer data converter); talks only
-- object 3 TrainerPsychicGreg: battle not wired yet (needs the trainer data converter); talks only
-
 ## Fruit trees
 
 - object 4: fruittree FRUITTREE_ROUTE_37_1 needs a fruit tree entry
 - object 6: fruittree FRUITTREE_ROUTE_37_2 needs a fruit tree entry
 - object 7: fruittree FRUITTREE_ROUTE_37_3 needs a fruit tree entry
-
-## Scripts
-
-- object 5: SunnyScript needs porting by hand

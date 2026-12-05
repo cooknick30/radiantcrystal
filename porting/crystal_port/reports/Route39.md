@@ -4,12 +4,12 @@
 
 - south to OlivineCity: map not converted yet, connection left out
 
-## Trainers
+## Scripts
 
-- object 1 TrainerSailorEugene: battle not wired yet (needs the trainer data converter); talks only
-- object 2 TrainerPokefanmDerek: battle not wired yet (needs the trainer data converter); talks only
-- object 3 TrainerPokefanfRuth: battle not wired yet (needs the trainer data converter); talks only
-- object 8 TrainerPsychicNorman: battle not wired yet (needs the trainer data converter); talks only
+- TrainerPokefanmDerek.Script: `loadvar VAR_CALLERID, PHONE_POKEFANM_DEREK` has no equivalent yet; skipped
+- TrainerPokefanmDerek.Script: `checkcellnum PHONE_POKEFANM_DEREK` has no equivalent yet; skipped
+- TrainerPokefanmDerek.Script: `checkpoke PIKACHU` has no equivalent yet; skipped
+- TrainerPokefanmDerek.AskForNumber: `askforphonenumber PHONE_POKEFANM_DEREK` has no equivalent yet; skipped
 
 ## Sprites
 
@@ -18,11 +18,6 @@
 - object 6 (Route39Miltank): SPRITE_TAUROS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 7 (Route39Miltank): SPRITE_TAUROS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 9 (Route39FruitTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-
-## Scripts
-
-- object 4: Route39Miltank needs porting by hand
-- object 10: TrainerPokefanfJaime needs porting by hand
 
 ## Fruit trees
 

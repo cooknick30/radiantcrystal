@@ -175,6 +175,12 @@ MAP_TYPES = {'TOWN': 'MAP_TYPE_TOWN', 'ROUTE': 'MAP_TYPE_ROUTE', 'INDOOR': 'MAP_
              'GATE': 'MAP_TYPE_INDOOR', 'CAVE': 'MAP_TYPE_UNDERGROUND',
              'DUNGEON': 'MAP_TYPE_UNDERGROUND', 'ENVIRONMENT_5': 'MAP_TYPE_INDOOR'}
 
+# Crystal item names that the engine spells differently
+ITEM_ALIASES = {'PARLYZ_HEAL': 'PARALYZE_HEAL', 'X_SPCL_ATK': 'X_SPECIAL', 'EXP_SHARE': 'EXP_SHARE',
+                'BRIGHTPOWDER': 'BRIGHT_POWDER', 'TWISTEDSPOON': 'TWISTED_SPOON', 'BLACKGLASSES': 'BLACK_GLASSES',
+                'SILVERPOWDER': 'SILVER_POWDER', 'NEVERMELTICE': 'NEVER_MELT_ICE', 'DEEPSEASCALE': 'DEEP_SEA_SCALE',
+                'DEEPSEATOOTH': 'DEEP_SEA_TOOTH', 'ELIXER': 'ELIXIR', 'MAX_ELIXER': 'MAX_ELIXIR'}
+
 STD_TEXT = {'PokecenterSignScript': 'PokecenterSignText', 'MartSignScript': 'MartSignText'}
 
 
@@ -684,6 +690,26 @@ def crystal_std_labels(c):
     return out
 
 
+def item_const(repo, name):
+    """Engine ITEM_ constant for a Crystal item name, or None."""
+    name = name.strip()
+    if name.startswith('TM_') or name.startswith('HM_'):
+        move = name[3:]
+        for it in repo.items:
+            if re.fullmatch(r'ITEM_%s\d\d_%s' % (name[:2], move), it):
+                return it
+        return None
+    name = ITEM_ALIASES.get(name, name)
+    it = 'ITEM_' + name
+    if it in repo.items:
+        return it
+    flat = name.replace('_', '')
+    for cand in sorted(repo.items):
+        if cand[len('ITEM_'):].replace('_', '') == flat:
+            return cand
+    return None
+
+
 class ScriptWriter:
     """Writes scripts.pory: simple scripts as Poryscript, the rest translated
     command by command (script_translate.py) into a raw assembly block."""
@@ -793,14 +819,7 @@ class ScriptWriter:
         return '"' + '"\n           "'.join(p for p in parts if p != '') + '"'
 
     def item(self, name):
-        name = name.strip()
-        if name.startswith('TM_') or name.startswith('HM_'):
-            move = name[3:]
-            for it in self.r.items:
-                if re.fullmatch(r'ITEM_%s\d\d_%s' % (name[:2], move), it):
-                    return it
-        it = 'ITEM_' + name
-        return it if it in self.r.items else None
+        return item_const(self.r, name)
 
     def flag(self, event, where, quiet=False):
         if event in ('-1', '0', ''):
@@ -938,7 +957,7 @@ def main():
     results = [conv.convert(m) for m in a.maps]
     issues = st.write_std(conv.src, repo.p('data/scripts/crystal_std_scripts.inc'),
                           map_id=lambda const: conv.map_id(const)[0], trainer_ids=repo.trainer_ids,
-                          item_name=lambda n: ('ITEM_' + n) if ('ITEM_' + n) in repo.items else None)
+                          item_name=lambda n: item_const(repo, n))
     es = repo.p('data/event_scripts.s')
     text = open(es).read()
     for inc in ('crystal_script_support.inc', 'crystal_std_scripts.inc'):

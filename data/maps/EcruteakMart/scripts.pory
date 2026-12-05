@@ -1,15 +1,8 @@
 // Converted from pret/pokecrystal maps/EcruteakMart.asm by porting/crystal_port.
-// Scripts marked TODO keep the original Crystal source as comments.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-mapscripts EcruteakMart_MapScripts {}
-
-script EcruteakMartClerkScript {
-    // TODO: port from pokecrystal maps/EcruteakMart.asm (object 1)
-    // 	opentext
-    // 	pokemart MARTTYPE_STANDARD, MART_ECRUTEAK
-    // 	closetext
-    // 	end
-    end
+mapscripts EcruteakMart_MapScripts {
 }
 
 script EcruteakMartSuperNerdScript {
@@ -30,3 +23,30 @@ script EcruteakMartGrannyScript {
            "fainted will wake\n"
            "right up.", MSGBOX_NPC)
 }
+
+raw `
+	.align 2
+EcruteakMart_MartEcruteak:
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_NONE
+
+EcruteakMartClerkScript::
+	lock
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart EcruteakMart_MartEcruteak
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+`

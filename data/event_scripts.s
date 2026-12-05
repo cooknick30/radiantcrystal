@@ -590,6 +590,8 @@ gStdScripts_End:: @ 81DC2CC
 	.include "data/scripts/trainer_battle.inc"
 	.include "data/scripts/new_game.inc"
 	.include "data/scripts/crystal_init_events.inc"
+	.include "data/scripts/crystal_std_scripts.inc"
+	.include "data/scripts/crystal_script_support.inc"
 
 ClearPokepicAndTextboxForEarlyScriptExit::
 	special PrintNullStringAndClearPokemonPicWindow

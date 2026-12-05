@@ -8,13 +8,6 @@
 
 - LANDMARK_BURNED_TOWER has no region map section; using MAPSEC_NONE
 
-## Scripts
-
-- object 1: BurnedTowerB1FBoulder needs porting by hand
-- object 2: ObjectEvent needs porting by hand
-- object 8: BurnedTowerB1FTMEndure needs porting by hand
-- object 9: BurnedTowerB1FEusine needs porting by hand
-
 ## Sprites
 
 - object 2 (ObjectEvent): SPRITE_RAIKOU has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
@@ -24,6 +17,6 @@
 - object 6 (ObjectEvent): SPRITE_ENTEI has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 7 (ObjectEvent): SPRITE_SUICUNE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
-## Scenes
+## Scripts
 
-- coord event 0 at (10,6) runs ReleaseTheBeasts in SCENE_BURNEDTOWERB1F_RELEASE_THE_BEASTS: needs a scene variable (VAR_BURNED_TOWER_B1F_SCENE) and the script ported
+- BurnedTowerB1FTMEndure: `itemball TM_ENDURE` has no equivalent yet; skipped

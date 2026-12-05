@@ -114,6 +114,25 @@
       "dest_warp_id": 2
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_SCENE_ECRUTEAK_TIN_TOWER_ENTRANCE",
+      "var_value": "SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS",
+      "script": "EcruteakTinTowerEntranceSageBlocksLeft"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_SCENE_ECRUTEAK_TIN_TOWER_ENTRANCE",
+      "var_value": "SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS",
+      "script": "EcruteakTinTowerEntranceSageBlocksRight"
+    }
+  ],
   "bg_events": []
 }

@@ -63,6 +63,11 @@ const u8 gItemEffect_FreshWater[7] = {
     [6] = 50,
 };
 
+const u8 gItemEffect_RageCandyBar[7] = {
+    [4] = ITEM4_HEAL_HP,
+    [6] = 20,
+};
+
 const u8 gItemEffect_SodaPop[7] = {
     [4] = ITEM4_HEAL_HP,
     [6] = 60,
@@ -418,6 +423,7 @@ const u8 *const gItemEffectTable[] =
     [ITEM_MAX_REVIVE - ITEM_POTION] = gItemEffect_MaxRevive,
     [ITEM_FRESH_WATER - ITEM_POTION] = gItemEffect_FreshWater,
     [ITEM_SODA_POP - ITEM_POTION] = gItemEffect_SodaPop,
+    [ITEM_RAGECANDYBAR - ITEM_POTION] = gItemEffect_RageCandyBar,
     [ITEM_LEMONADE - ITEM_POTION] = gItemEffect_Lemonade,
     [ITEM_MOOMOO_MILK - ITEM_POTION] = gItemEffect_MoomooMilk,
     [ITEM_ENERGY_POWDER - ITEM_POTION] = gItemEffect_EnergyPowder,

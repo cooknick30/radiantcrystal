@@ -51,6 +51,8 @@ static void ApplyMusicEncounterRateMod(u32 *encRate);
 static bool8 TryGetAbilityInfluencedWildMonIndex(const struct WildPokemon *wildMon, u8 type, u8 ability, u8 *monIndex);
 static bool8 IsAbilityAllowingEncounter(u8 level);
 static u32 GenerateUnownPersonality(u32 otId, bool8 forceShiny);
+static u8 CrystalApplyRateModifiers(u8 threshold);
+static void CreateWildMon(u16 species, u8 level, bool8 forceShiny);
 
 /* ROUTE29_CANONICAL_RULES_BEGIN */
 /*
@@ -118,23 +120,46 @@ static bool8 IsCrystalRoute29Map(void)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ROUTE29);
 }
 
-#include "crystal_chapter_encounters.h"
+// crystal_wild_data.h (generated from pokecrystal) arrives via crystal_water_fishing.h.
 
-static const struct CrystalChapterLandRates *CrystalChapterLandRateData(void)
+static const struct CrystalGrassMap *CrystalFindGrassMap(const struct CrystalGrassMap *table, u8 group, u8 number)
 {
-    u8 i;
-    for (i = 0; i < ARRAY_COUNT(sCrystalChapterLandRates); i++)
+    u16 i;
+    for (i = 0; table[i].group != 0xFF; i++)
     {
-        if (gSaveBlock1Ptr->location.mapGroup == sCrystalChapterLandRates[i].group
-         && gSaveBlock1Ptr->location.mapNum == sCrystalChapterLandRates[i].number)
-            return &sCrystalChapterLandRates[i];
+        if (table[i].group == group && table[i].number == number)
+            return &table[i];
     }
     return NULL;
 }
 
+static bool8 CrystalSwarmActive(const struct CrystalGrassMap *swarm)
+{
+    switch (swarm->swarm)
+    {
+    case CRYSTAL_SWARM_DUNSPARCE:
+        return CrystalPhoneDunsparceSwarmActive(swarm->group, swarm->number);
+    case CRYSTAL_SWARM_YANMA:
+        return CrystalPhoneYanmaSwarmActive();
+    }
+    return FALSE;
+}
+
+// _GrassWildmonLookup: an active swarm replaces the whole table, rates included.
+static const struct CrystalGrassMap *CrystalCurrentGrassMap(void)
+{
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 number = gSaveBlock1Ptr->location.mapNum;
+    const struct CrystalGrassMap *swarm = CrystalFindGrassMap(sCrystalSwarmGrassMaps, group, number);
+
+    if (swarm != NULL && CrystalSwarmActive(swarm))
+        return swarm;
+    return CrystalFindGrassMap(sCrystalGrassMaps, group, number);
+}
+
 static bool8 IsCrystalChapterLandMap(void)
 {
-    return CrystalChapterLandRateData() != NULL;
+    return CrystalCurrentGrassMap() != NULL;
 }
 
 bool8 CrystalIsWhitneyLandMap(void)
@@ -147,10 +172,12 @@ bool8 CrystalIsWhitneyLandMap(void)
 
 static bool8 CrystalLandTileHasEncounters(u8 behavior)
 {
-    // Crystal treats Ilex as CAVE: ordinary walkable floor also has encounters.
+    const struct CrystalGrassMap *grass = CrystalCurrentGrassMap();
+
+    // CanEncounterWildMon: CAVE and DUNGEON maps (Ilex Forest included) roll on
+    // every walkable non-ice tile; other maps only in grass.
     // Warps/coordinate scripts take precedence in the field input dispatcher.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ILEX_FOREST)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ILEX_FOREST))
+    if (grass != NULL && (grass->flags & CRYSTAL_GRASS_CAVE))
         return !MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
             && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
             && !MetatileBehavior_IsIce(behavior);
@@ -168,15 +195,20 @@ static u8 CrystalChapterAdjustedLandThreshold(u8 threshold, u8 musicMode, bool8 
     return threshold;
 }
 
-static u8 ChooseCrystalRoute29WildMonIndex(void)
+// GrassMonProbTable: 30/30/20/10/5/4/1, rejecting bytes 100..255.
+static u8 ChooseCrystalGrassSlot(void)
 {
-    u8 slot;
+    u8 sample, slot;
 
-    // Crystal rejects samples 100..255, rather than taking a modulo 100.
     do
     {
-        slot = CrystalRoute29SlotForByte((u8)Random());
-    } while (slot == CRYSTAL_ROUTE29_REJECTED_SLOT);
+        sample = Random();
+    } while (sample >= 100);
+    for (slot = 0; slot < CRYSTAL_GRASS_SLOTS - 1; slot++)
+    {
+        if (sample < sCrystalRoute29CumulativeSlots[slot])
+            break;
+    }
     return slot;
 }
 
@@ -209,35 +241,16 @@ static bool8 CrystalRoute29EncounterRateTest(void)
 
 static bool8 CrystalChapterLandRateTest(void)
 {
-    const struct CrystalChapterLandRates *rates = CrystalChapterLandRateData();
-    u8 i, threshold, musicMode = CRYSTAL_ROUTE29_MUSIC_NORMAL;
-    bool8 cleanseTag = FALSE;
+    const struct CrystalGrassMap *grass = CrystalCurrentGrassMap();
+    u8 threshold;
 
-    if (IsCrystalRoute29Map())
+    if (IsCrystalRoute29Map() && grass != NULL && grass->swarm == CRYSTAL_SWARM_NONE)
         return CrystalRoute29EncounterRateTest();
-    if (rates == NULL)
+    if (grass == NULL)
         return FALSE;
     RtcCalcLocalTime();
-    threshold = rates->thresholds[CrystalRoute29TimeOfDay(gLocalTime.hours)];
-    switch (GetCurrentMapMusic())
-    {
-    case MUS_POKEMON_MARCH:
-    case MUS_UNOWN_RADIO:
-        musicMode = CRYSTAL_ROUTE29_MUSIC_DOUBLE;
-        break;
-    case MUS_POKEMON_LULLABY:
-        musicMode = CRYSTAL_ROUTE29_MUSIC_HALF;
-        break;
-    }
-    for (i = 0; i < gPlayerPartyCount; i++)
-    {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == ITEM_CLEANSE_TAG)
-        {
-            cleanseTag = TRUE;
-            break;
-        }
-    }
-    threshold = CrystalChapterAdjustedLandThreshold(threshold, musicMode, cleanseTag);
+    threshold = grass->rates[CrystalRoute29TimeOfDay(gLocalTime.hours)];
+    threshold = CrystalApplyRateModifiers(threshold);
     return (u8)Random() < threshold;
 }
 
@@ -258,6 +271,93 @@ static bool8 CrystalRoute29LevelAllowedByRepel(u8 wildLevel)
     return FALSE;
 }
 /* ROUTE29_REPEL_RULE_END */
+
+static u8 CrystalApplyRateModifiers(u8 threshold)
+{
+    u8 i, musicMode = CRYSTAL_ROUTE29_MUSIC_NORMAL;
+    bool8 cleanseTag = FALSE;
+
+    switch (GetCurrentMapMusic())
+    {
+    case MUS_POKEMON_MARCH:
+    case MUS_UNOWN_RADIO:
+        musicMode = CRYSTAL_ROUTE29_MUSIC_DOUBLE;
+        break;
+    case MUS_POKEMON_LULLABY:
+        musicMode = CRYSTAL_ROUTE29_MUSIC_HALF;
+        break;
+    }
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == ITEM_CLEANSE_TAG)
+        {
+            cleanseTag = TRUE;
+            break;
+        }
+    }
+    return CrystalChapterAdjustedLandThreshold(threshold, musicMode, cleanseTag);
+}
+
+/* BUG_CONTEST_RULES_BEGIN: engine/overworld/events.asm */
+// TryWildEncounter_BugContest: 40% in super tall grass, 20% elsewhere.
+static bool8 CrystalBugContestRateTest(u8 behavior)
+{
+    u8 threshold = MetatileBehavior_IsLongGrass(behavior) ? (40 * 255 / 100) : (20 * 255 / 100);
+    return (u8)Random() < CrystalApplyRateModifiers(threshold);
+}
+
+// ChooseWildEncounter_BugContest: weights out of 100 from ContestMons, then a
+// level from min to max inclusive.
+static void CrystalBugContestChooseMon(u16 *species, u8 *level)
+{
+    const struct CrystalContestMon *mon = sCrystalContestMons;
+    u8 roll, range;
+
+    do
+    {
+        roll = Random();
+    } while (roll >= 200);
+    roll >>= 1;
+    while (mon->weight != 0xFF && roll >= mon->weight)
+    {
+        roll -= mon->weight;
+        mon++;
+    }
+    *species = mon->species;
+    range = mon->maxLevel - mon->minLevel;
+    if (range == 0)
+        *level = mon->minLevel;
+    else
+        *level = mon->minLevel + Random() % (range + 1);
+}
+/* BUG_CONTEST_RULES_END */
+
+static bool8 CrystalBugContestEncounter(u8 behavior, bool8 sweetScent)
+{
+    u16 species;
+    u8 level;
+
+    if (!sweetScent && !CrystalBugContestRateTest(behavior))
+        return FALSE;
+    CrystalBugContestChooseMon(&species, &level);
+    if (!sweetScent && !CrystalRoute29LevelAllowedByRepel(level))
+        return FALSE;
+    CreateWildMon(species, level, FALSE);
+    BattleSetup_StartWildBattle(0); // routes to the contest battle while it runs
+    return TRUE;
+}
+
+static bool8 CrystalIsRockSmashMap(void)
+{
+    u8 i;
+    for (i = 0; sCrystalRockSmashMaps[i].group != 0xFF; i++)
+    {
+        if (sCrystalRockSmashMaps[i].group == gSaveBlock1Ptr->location.mapGroup
+         && sCrystalRockSmashMaps[i].number == gSaveBlock1Ptr->location.mapNum)
+            return TRUE;
+    }
+    return FALSE;
+}
 
 // EWRAM vars
 EWRAM_DATA static u8 sWildEncountersDisabled = 0;
@@ -757,23 +857,17 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, u8 ar
 
     if (area == WILD_AREA_LAND && IsCrystalChapterLandMap())
     {
-        u8 originalSlot;
+        const struct CrystalGrassMap *grass = CrystalCurrentGrassMap();
+        u8 slot;
         timeOfDay = CrystalRoute29TimeOfDay(gLocalTime.hours);
-        wildMonIndex = ChooseCrystalRoute29WildMonIndex();
+        slot = ChooseCrystalGrassSlot();
         // Crystal grass levels are fixed; do not consume an extra level roll.
-        level = wildMonInfo->wildPokemon[timeOfDay][wildMonIndex].minLevel;
-        species = wildMonInfo->wildPokemon[timeOfDay][wildMonIndex].species;
-        if (CrystalPhoneDunsparceSwarmActive(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
-        {
-            for (originalSlot = 0; originalSlot < 7; originalSlot++)
-                if (sCrystalRoute29GbaSlots[originalSlot] == wildMonIndex)
-                    break;
-            if (originalSlot >= 7)
-                return FALSE;
-            level = sCrystalDunsparceSwarm[originalSlot].level;
-            species = sCrystalDunsparceSwarm[originalSlot].species;
-        }
+        level = grass->mons[timeOfDay][slot].level;
+        species = grass->mons[timeOfDay][slot].species;
         if (flags & WILD_CHECK_REPEL && !CrystalRoute29LevelAllowedByRepel(level))
+            return FALSE;
+        // ChooseWildEncounter: no Unown until a Ruins puzzle is solved.
+        if (species == SPECIES_UNOWN && !FlagGet(FLAG_MADE_UNOWN_APPEAR_IN_RUINS))
             return FALSE;
         CreateWildMon(species, level, FALSE);
         return TRUE;
@@ -999,6 +1093,34 @@ bool8 StandardWildEncounter(u16 currMetaTileBehavior, u16 previousMetaTileBehavi
         return TRUE;
     }
 
+    // RandomEncounter: the contest timer swaps in the contest table everywhere.
+    if (InBugCatchingContest())
+    {
+        if (!CrystalLandTileHasEncounters(currMetaTileBehavior))
+            return FALSE;
+        return CrystalBugContestEncounter(currMetaTileBehavior, FALSE);
+    }
+
+    // Crystal grass/cave tables (generated), independent of wild_encounters.json.
+    if (IsCrystalChapterLandMap() && CrystalLandTileHasEncounters(currMetaTileBehavior))
+    {
+        // Crystal has no extra 60% roll when entering a grass tile.
+        if (!CrystalChapterLandRateTest())
+            return FALSE;
+        if (TryStartRoamerEncounter() == TRUE)
+        {
+            roamer = &gSaveBlock1Ptr->roamer;
+            if (!IsWildLevelAllowedByRepel(roamer->level))
+                return FALSE;
+            BattleSetup_StartRoamerBattle();
+            return TRUE;
+        }
+        if (TryGenerateWildMon(NULL, WILD_AREA_LAND, WILD_CHECK_REPEL) != TRUE)
+            return FALSE;
+        BattleSetup_StartWildBattle(0);
+        return TRUE;
+    }
+
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == 0xFFFF)
     {
@@ -1124,7 +1246,36 @@ bool8 StandardWildEncounter(u16 currMetaTileBehavior, u16 previousMetaTileBehavi
 
 void RockSmashWildEncounter(void)
 {
-    u16 headerId = GetCurrentMapWildMonHeaderId();
+    u16 headerId;
+
+    // RockMonEncounter: only Crystal's RockMonMaps have rock encounters.
+    if (CrystalIsRockSmashMap())
+    {
+        struct CrystalHeadbuttMon mon;
+        u8 roll;
+
+        gSpecialVar_Result = FALSE;
+        do { roll = CrystalHeadbuttRangeForByte((u8)Random(), 10); }
+        while (roll == CRYSTAL_HEADBUTT_REJECTED);
+        if (roll >= 4) // 40% chance of an encounter
+            return;
+        do { roll = CrystalHeadbuttRangeForByte((u8)Random(), 100); }
+        while (roll == CRYSTAL_HEADBUTT_REJECTED);
+        if (!CrystalHeadbuttSelect(CRYSTAL_HEADBUTT_SET_ROCK, FALSE, roll, &mon))
+            return;
+        CreateWildMon(mon.species, mon.level, FALSE);
+        BattleSetup_StartWildBattle(0);
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+    if (CrystalFishingMapIsScoped())
+    {
+        // Any other map from Crystal: smashing a rock never starts a battle.
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+
+    headerId = GetCurrentMapWildMonHeaderId();
 
     if (headerId != 0xFFFF)
     {
@@ -1245,6 +1396,29 @@ bool8 SweetScentWildEncounter(void)
         BattleSetup_StartWildBattle(0);
         return TRUE;
     }
+    if (InBugCatchingContest())
+    {
+        if (!CrystalLandTileHasEncounters(MapGridGetMetatileBehaviorAt(x, y)))
+            return FALSE;
+        return CrystalBugContestEncounter(MapGridGetMetatileBehaviorAt(x, y), TRUE);
+    }
+    if (IsCrystalChapterLandMap() && CrystalLandTileHasEncounters(MapGridGetMetatileBehaviorAt(x, y)))
+    {
+        // SweetScentEncounter: nothing if this period's rate is zero; no rate roll.
+        RtcCalcLocalTime();
+        if (CrystalCurrentGrassMap()->rates[CrystalRoute29TimeOfDay(gLocalTime.hours)] == 0)
+            return FALSE;
+        if (TryStartRoamerEncounter() == TRUE)
+        {
+            BattleSetup_StartRoamerBattle();
+            return TRUE;
+        }
+        if (TryGenerateWildMon(NULL, WILD_AREA_LAND, 0) != TRUE)
+            return FALSE;
+        BattleSetup_StartWildBattle(0);
+        return TRUE;
+    }
+
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == 0xFFFF)
     {

@@ -1008,6 +1008,10 @@ class ScriptWriter:
 
     def object_script(self, o, i):
         label = o['script']
+        if label.endswith('_MapEvents'):
+            # Crystal points this object at its map's event data, so talking to it does nothing.
+            self.rep.add('Scripts', f'object {i}: script is {label} (map data); left without a script')
+            return '0x0'
         if label in self.out:
             return self.name(label)
         lines = self._simple(label, 'MSGBOX_DEFAULT')

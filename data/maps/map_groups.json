@@ -761,6 +761,21 @@
     "BrunosRoom",
     "KarensRoom",
     "LancesRoom",
-    "HallOfFame"
+    "HallOfFame",
+    "FastShip1F",
+    "FastShipB1F",
+    "FastShipCabins_NNW_NNE_NE",
+    "FastShipCabins_SE_SSE_CaptainsCabin",
+    "FastShipCabins_SW_SSW_NW",
+    "BattleTower1F",
+    "BattleTowerBattleRoom",
+    "BattleTowerElevator",
+    "BattleTowerHallway",
+    "SilverCaveOutside",
+    "SilverCavePokecenter1F",
+    "SilverCaveRoom1",
+    "SilverCaveRoom2",
+    "SilverCaveRoom3",
+    "SilverCaveItemRooms"
   ]
 }

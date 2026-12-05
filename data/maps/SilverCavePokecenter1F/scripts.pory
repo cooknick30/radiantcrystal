@@ -1,0 +1,24 @@
+// Converted from pret/pokecrystal maps/SilverCavePokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SilverCavePokecenter1F_MapScripts {
+}
+
+script SilverCavePokecenter1FGrannyScript {
+    msgbox("Trainers who seek\n"
+           "power climb MT.\p"
+           "SILVER despite its\n"
+           "many dangers…\p"
+           "With their trusted\n"
+           "POKéMON, they must\p"
+           "feel they can go\n"
+           "anywhere…", MSGBOX_NPC)
+}
+
+raw `
+SilverCavePokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+`

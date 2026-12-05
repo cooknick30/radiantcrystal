@@ -1576,3 +1576,27 @@ gTileset_CrystalIcePathIn::
 	.4byte gMetatileAttributes_CrystalIcePathIn
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalLighthouseIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalLighthouseIn
+	.4byte gTilesetPalettes_CrystalLighthouseIn
+	.4byte gMetatiles_CrystalLighthouseIn
+	.4byte gMetatileAttributes_CrystalLighthouseIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalBattleTowerInsideIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalBattleTowerInsideIn
+	.4byte gTilesetPalettes_CrystalBattleTowerInsideIn
+	.4byte gMetatiles_CrystalBattleTowerInsideIn
+	.4byte gMetatileAttributes_CrystalBattleTowerInsideIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

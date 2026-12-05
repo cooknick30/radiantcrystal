@@ -14,7 +14,13 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "direction": "left",
+      "offset": -18,
+      "map": "MAP_SILVER_CAVE_OUTSIDE"
+    }
+  ],
   "object_events": [],
   "warp_events": [
     {

@@ -1,0 +1,126 @@
+BattleTowerHallway_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleTowerHallway_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
+	.byte 0
+
+BattleTowerHallway_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
+	map_script_2 VAR_SCENE_BATTLE_TOWER_HALLWAY, SCENE_BATTLETOWERHALLWAY_ENTER, BattleTowerHallwayEnterScene
+	.2byte 0
+
+
+BattleTowerHallwayEnterScene::
+	lockall
+	goto BattleTowerHallwayChooseBattleRoomScript
+
+BattleTowerHallwayChooseBattleRoomScript::
+	@ TODO: follow BATTLETOWERHALLWAY_RECEPTIONIST, PLAYER (no follow in this engine yet)
+	@ TODO: callasm .asm_load_battle_room
+	goto BattleTowerHallwayChooseBattleRoomScript_WalkToChosenBattleRoom
+
+BattleTowerHallwayChooseBattleRoomScript_WalkToChosenBattleRoom::
+	compare VAR_RESULT, 3
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L30L40
+	compare VAR_RESULT, 4
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L30L40
+	compare VAR_RESULT, 5
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L50L60
+	compare VAR_RESULT, 6
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L50L60
+	compare VAR_RESULT, 7
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L70L80
+	compare VAR_RESULT, 8
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L70L80
+	compare VAR_RESULT, 9
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L90L100
+	compare VAR_RESULT, 10
+	goto_if_eq BattleTowerHallwayChooseBattleRoomScript_L90L100
+	applymovement 1, BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo1020Room
+	waitmovement 0
+	goto BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom
+
+BattleTowerHallwayChooseBattleRoomScript_L30L40::
+	applymovement 1, BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo3040Room
+	waitmovement 0
+	goto BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom
+
+BattleTowerHallwayChooseBattleRoomScript_L50L60::
+	applymovement 1, BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo5060Room
+	waitmovement 0
+	goto BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom
+
+BattleTowerHallwayChooseBattleRoomScript_L70L80::
+	applymovement 1, BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo7080Room
+	waitmovement 0
+	goto BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom
+
+BattleTowerHallwayChooseBattleRoomScript_L90L100::
+	applymovement 1, BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo90100Room
+	waitmovement 0
+	goto BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom
+
+BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo1020Room:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	face_left
+	step_end
+
+BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom::
+	@ TODO: faceobject PLAYER, BATTLETOWERHALLWAY_RECEPTIONIST
+	message BattleTowerHallway_Text_PleaseStepThisWay
+	waitmessage
+	waitbuttonpress
+	closemessage
+	@ TODO: stopfollow (no follow in this engine yet)
+	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerHallway_MovementData_BattleTowerHallwayPlayerEntersBattleRoom
+	waitmovement 0
+	releaseall
+	end
+
+BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo3040Room:
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	face_left
+	step_end
+
+BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo5060Room:
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo7080Room:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo90100Room:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	face_right
+	step_end
+
+BattleTowerHallway_Text_PleaseStepThisWay:
+	.string "Please step this\n"
+	.string "way.$"
+
+BattleTowerHallway_MovementData_BattleTowerHallwayPlayerEntersBattleRoom:
+	walk_up
+	step_end

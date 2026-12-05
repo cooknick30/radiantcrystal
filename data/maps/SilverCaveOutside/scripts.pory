@@ -1,0 +1,23 @@
+// Converted from pret/pokecrystal maps/SilverCaveOutside.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SilverCaveOutside_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: SilverCaveOutsideFlypointCallback_Callback
+}
+
+script MtSilverPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script MtSilverSign {
+    msgbox("MT.SILVER", MSGBOX_SIGN)
+}
+
+raw `
+SilverCaveOutsideFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_SILVER_CAVE
+	end
+
+`

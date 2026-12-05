@@ -621,6 +621,8 @@ class Translator:
             return MONEY[v]
         if v in WEEKDAYS:
             return str(WEEKDAYS[v])
+        if self.objects and v in self.objects:
+            return str(self.objects.index(v) + 1)
         n = self.num(v)
         if n in self.src.cvalues:
             return str(self.src.cvalues[n])

@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/SilverCaveRoom1.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SilverCaveRoom1_MapScripts {
+}
+
+script SilverCaveRoom1MaxElixer {
+    finditem(ITEM_MAX_ELIXIR)
+}
+
+script SilverCaveRoom1Protein {
+    finditem(ITEM_PROTEIN)
+}
+
+script SilverCaveRoom1EscapeRope {
+    finditem(ITEM_ESCAPE_ROPE)
+}
+
+script SilverCaveRoom1UltraBall {
+    finditem(ITEM_ULTRA_BALL)
+}

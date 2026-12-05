@@ -96,15 +96,15 @@
       "x": 8,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_BATTLE_TOWER_OUTSIDE",
-      "dest_warp_id": 2
+      "dest_map": "MAP_BATTLE_TOWER_1F",
+      "dest_warp_id": 0
     },
     {
       "x": 9,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_BATTLE_TOWER_OUTSIDE",
-      "dest_warp_id": 3
+      "dest_map": "MAP_BATTLE_TOWER_1F",
+      "dest_warp_id": 1
     }
   ],
   "coord_events": [],

@@ -973,3 +973,19 @@ gMetatiles_CrystalIcePathIn::
 	.align 1
 gMetatileAttributes_CrystalIcePathIn::
 	.incbin "data/tilesets/secondary/crystal_ice_path_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalLighthouseIn::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalLighthouseIn::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalBattleTowerInsideIn::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_inside_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalBattleTowerInsideIn::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_inside_in/metatile_attributes.bin"

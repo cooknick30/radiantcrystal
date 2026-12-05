@@ -730,6 +730,21 @@
 #define MAP_KARENS_ROOM                                 (123 | (34 << 8))
 #define MAP_LANCES_ROOM                                 (124 | (34 << 8))
 #define MAP_HALL_OF_FAME                                (125 | (34 << 8))
+#define MAP_FAST_SHIP_1F                                (126 | (34 << 8))
+#define MAP_FAST_SHIP_B1F                               (127 | (34 << 8))
+#define MAP_FAST_SHIP_CABINS_NNW_NNE_NE                 (128 | (34 << 8))
+#define MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN      (129 | (34 << 8))
+#define MAP_FAST_SHIP_CABINS_SW_SSW_NW                  (130 | (34 << 8))
+#define MAP_BATTLE_TOWER_1F                             (131 | (34 << 8))
+#define MAP_BATTLE_TOWER_BATTLE_ROOM                    (132 | (34 << 8))
+#define MAP_BATTLE_TOWER_ELEVATOR                       (133 | (34 << 8))
+#define MAP_BATTLE_TOWER_HALLWAY                        (134 | (34 << 8))
+#define MAP_SILVER_CAVE_OUTSIDE                         (135 | (34 << 8))
+#define MAP_SILVER_CAVE_POKECENTER_1F                   (136 | (34 << 8))
+#define MAP_SILVER_CAVE_ROOM_1                          (137 | (34 << 8))
+#define MAP_SILVER_CAVE_ROOM_2                          (138 | (34 << 8))
+#define MAP_SILVER_CAVE_ROOM_3                          (139 | (34 << 8))
+#define MAP_SILVER_CAVE_ITEM_ROOMS                      (140 | (34 << 8))
 
 #define MAP_GROUPS_COUNT 35
 

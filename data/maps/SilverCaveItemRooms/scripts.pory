@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/SilverCaveItemRooms.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SilverCaveItemRooms_MapScripts {
+}
+
+script SilverCaveItemRoomsMaxRevive {
+    finditem(ITEM_MAX_REVIVE)
+}
+
+script SilverCaveItemRoomsFullRestore {
+    finditem(ITEM_FULL_RESTORE)
+}

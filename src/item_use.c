@@ -35,6 +35,8 @@
 #include "script.h"
 #include "sound.h"
 #include "strings.h"
+#include "decoration_inventory.h"
+#include "constants/decorations.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
@@ -671,6 +673,24 @@ void ItemUseOutOfBattle_CoinCase(u8 taskId)
     {
         DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
     }
+}
+
+// Crystal's NORMAL BOX and GORGEOUS BOX hold the Silver and Gold Trophy, which are
+// sent to the player's room. The Emerald shields stand in for the trophies.
+void ItemUseOutOfBattle_TrophyBox(u8 taskId)
+{
+    u8 decor = (gSpecialVar_ItemId == ITEM_GORGEOUS_BOX) ? DECOR_GOLD_SHIELD : DECOR_SILVER_SHIELD;
+
+    if (DecorationAdd(decor))
+    {
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        StringExpandPlaceholders(gStringVar4, gText_SentTrophyHome);
+    }
+    else
+    {
+        StringExpandPlaceholders(gStringVar4, gText_NoRoomForTrophy);
+    }
+    DisplayItemMessage(taskId, 1, gStringVar4, BagMenu_InitListsMenu);
 }
 
 void ItemUseOutOfBattle_PowderJar(u8 taskId)

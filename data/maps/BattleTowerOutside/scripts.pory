@@ -1,0 +1,63 @@
+// Converted from pret/pokecrystal maps/BattleTowerOutside.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BattleTowerOutside_MapScripts {
+    MAP_SCRIPT_ON_LOAD: BattleTowerOutsideNoopCallback_Callback
+    MAP_SCRIPT_ON_TRANSITION: BattleTowerOutsideShowCiviliansCallback_Callback
+}
+
+script BattleTowerOutsideYoungsterScript {
+    msgbox("Wow, the BATTLE\n"
+           "TOWER is huge!\p"
+           "There must be many\n"
+           "kinds of POKéMON\l"
+           "in there!", MSGBOX_NPC)
+}
+
+script BattleTowerOutsideBeautyScript {
+    msgbox("You can use only\n"
+           "three POKéMON.\p"
+           "It's so hard to\n"
+           "decide which three\p"
+           "should go into\n"
+           "battle…", MSGBOX_NPC)
+}
+
+script BattleTowerOutsideSailorScript {
+    msgbox("Hehehe, I snuck\n"
+           "out from work.\p"
+           "I can't bail out\n"
+           "until I've won!\p"
+           "I have to win it\n"
+           "all. That I must!", MSGBOX_NPC)
+}
+
+script BattleTowerOutsideSign {
+    msgbox("BATTLE TOWER\p"
+           "Take the Ultimate\n"
+           "Trainer Challenge!", MSGBOX_SIGN)
+}
+
+raw `
+BattleTowerOutsideNoopCallback_Callback::
+	end
+
+BattleTowerOutsideShowCiviliansCallback_Callback::
+	clearflag FLAG_BATTLE_TOWER_OPEN_CIVILIANS
+	end
+
+BattleTowerOutside_ObjectEvent::
+	lock
+	faceplayer
+	message BattleTowerOutside_ObjectEventText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BattleTowerOutside_ObjectEventText:
+	.string "Object event$"
+
+`

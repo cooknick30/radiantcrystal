@@ -701,3 +701,19 @@ gMetatiles_CrystalJohtoOlivineOutG22::
 	.align 1
 gMetatileAttributes_CrystalJohtoOlivineOutG22::
 	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalDarkCaveCave::
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalDarkCaveCave::
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalBattleTowerOutsideOutG22::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalBattleTowerOutsideOutG22::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/metatile_attributes.bin"

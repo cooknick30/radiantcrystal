@@ -16,6 +16,11 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
+      "direction": "down",
+      "offset": -30,
+      "map": "MAP_ROUTE_41"
+    },
+    {
       "direction": "right",
       "offset": -18,
       "map": "MAP_OLIVINE_CITY"

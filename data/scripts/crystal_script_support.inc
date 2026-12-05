@@ -35,6 +35,17 @@ Crystal_Text_BattlePlaceholder:
 	.string "(This battle isn't ported yet.\n"
 	.string "It counts as a win for now.)$"
 
+@ givepoke: Crystal's result is TRUE when the Pokémon was received.
+Crystal_EventScript_GivePokeResult::
+	compare VAR_RESULT, 2
+	goto_if_eq Crystal_EventScript_GivePokeFailed
+	setvar VAR_RESULT, TRUE
+	return
+
+Crystal_EventScript_GivePokeFailed::
+	setvar VAR_RESULT, FALSE
+	return
+
 @ showemote
 Crystal_Movement_EmoteShock:
 	emote_exclamation_mark

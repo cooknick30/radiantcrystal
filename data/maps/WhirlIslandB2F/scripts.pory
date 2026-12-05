@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/WhirlIslandB2F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts WhirlIslandB2F_MapScripts {
+}
+
+script WhirlIslandB2FFullRestore {
+    finditem(ITEM_FULL_RESTORE)
+}
+
+script WhirlIslandB2FMaxRevive {
+    finditem(ITEM_MAX_REVIVE)
+}
+
+script WhirlIslandB2FMaxElixer {
+    finditem(ITEM_MAX_ELIXIR)
+}

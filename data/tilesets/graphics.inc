@@ -2198,3 +2198,43 @@ gTilesetPalettes_CrystalJohtoOlivineOutG22::
 	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/10.gbapal"
 	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/11.gbapal"
 	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalDarkCaveCave::
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalDarkCaveCave::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalBattleTowerOutsideOutG22::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalBattleTowerOutsideOutG22::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/palettes/12.gbapal"

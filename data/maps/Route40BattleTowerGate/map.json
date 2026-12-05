@@ -66,15 +66,15 @@
       "x": 4,
       "y": 0,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE_40_BATTLE_TOWER_GATE",
-      "dest_warp_id": 2
+      "dest_map": "MAP_BATTLE_TOWER_OUTSIDE",
+      "dest_warp_id": 0
     },
     {
       "x": 5,
       "y": 0,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE_40_BATTLE_TOWER_GATE",
-      "dest_warp_id": 3
+      "dest_map": "MAP_BATTLE_TOWER_OUTSIDE",
+      "dest_warp_id": 1
     }
   ],
   "coord_events": [],

@@ -1168,3 +1168,27 @@ gTileset_CrystalJohtoOlivineOutG22::
 	.4byte gMetatileAttributes_CrystalJohtoOlivineOutG22
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalDarkCaveCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalDarkCaveCave
+	.4byte gTilesetPalettes_CrystalDarkCaveCave
+	.4byte gMetatiles_CrystalDarkCaveCave
+	.4byte gMetatileAttributes_CrystalDarkCaveCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalBattleTowerOutsideOutG22::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalBattleTowerOutsideOutG22
+	.4byte gTilesetPalettes_CrystalBattleTowerOutsideOutG22
+	.4byte gMetatiles_CrystalBattleTowerOutsideOutG22
+	.4byte gMetatileAttributes_CrystalBattleTowerOutsideOutG22
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

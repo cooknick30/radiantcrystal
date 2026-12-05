@@ -1,0 +1,5 @@
+# Maps converted so far, by chapter. Regenerate everything with:
+#   python3 porting/crystal_port/convert_maps.py --crystal ../pokecrystal $(grep -v '^#' porting/crystal_port/chapters.txt)
+EcruteakCity Route37 Route38 Route38EcruteakGate Route39 Route39Barn Route39Farmhouse Route42EcruteakGate EcruteakPokecenter1F Pokecenter2F EcruteakLugiaSpeechHouse DanceTheater EcruteakMart EcruteakGym EcruteakItemfinderHouse EcruteakTinTowerEntrance WiseTriosRoom BurnedTower1F BurnedTowerB1F
+OlivineCity OlivinePokecenter1F OlivineGym OlivineTimsHouse OlivineHouseBeta OlivinePunishmentSpeechHouse OlivineGoodRodHouse OlivineCafe OlivineMart OlivineLighthouse1F OlivineLighthouse2F OlivineLighthouse3F OlivineLighthouse4F OlivineLighthouse5F OlivineLighthouse6F OlivinePort OlivinePortPassage Route40 Route40BattleTowerGate
+Route41 CianwoodCity ManiasHouse CianwoodGym CianwoodPokecenter1F CianwoodPharmacy CianwoodPhotoStudio CianwoodLugiaSpeechHouse PokeSeersHouse WhirlIslandNW WhirlIslandNE WhirlIslandSW WhirlIslandCave WhirlIslandSE WhirlIslandB1F WhirlIslandB2F WhirlIslandLugiaChamber BattleTowerOutside

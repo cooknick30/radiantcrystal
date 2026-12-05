@@ -1,0 +1,33 @@
+// Converted from pret/pokecrystal maps/WhirlIslandB1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts WhirlIslandB1F_MapScripts {
+}
+
+script WhirlIslandB1FFullRestore {
+    finditem(ITEM_FULL_RESTORE)
+}
+
+script WhirlIslandB1FCarbos {
+    finditem(ITEM_CARBOS)
+}
+
+script WhirlIslandB1FCalcium {
+    finditem(ITEM_CALCIUM)
+}
+
+script WhirlIslandB1FNugget {
+    finditem(ITEM_NUGGET)
+}
+
+script WhirlIslandB1FEscapeRope {
+    finditem(ITEM_ESCAPE_ROPE)
+}
+
+raw `
+WhirlIslandB1FBoulder::
+	lock
+	goto Crystal_Std_StrengthBoulderScript
+
+`

@@ -673,6 +673,24 @@
     "OlivinePort",
     "OlivinePortPassage",
     "Route40",
-    "Route40BattleTowerGate"
+    "Route40BattleTowerGate",
+    "Route41",
+    "CianwoodCity",
+    "ManiasHouse",
+    "CianwoodGym",
+    "CianwoodPokecenter1F",
+    "CianwoodPharmacy",
+    "CianwoodPhotoStudio",
+    "CianwoodLugiaSpeechHouse",
+    "PokeSeersHouse",
+    "WhirlIslandNW",
+    "WhirlIslandNE",
+    "WhirlIslandSW",
+    "WhirlIslandCave",
+    "WhirlIslandSE",
+    "WhirlIslandB1F",
+    "WhirlIslandB2F",
+    "WhirlIslandLugiaChamber",
+    "BattleTowerOutside"
   ]
 }

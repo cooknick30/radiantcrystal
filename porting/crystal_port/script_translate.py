@@ -864,6 +864,20 @@ class Translator:
         if cmd == 'loadtrainer':
             st['trainer'] = f'{a[0]}, {a[1]}'
             return [], False
+        if cmd == 'loadwildmon':
+            st['wild'] = (a[0], self.num(a[1]))
+            return [], False
+        if cmd == 'loadvar' and a and a[0] == 'VAR_BATTLETYPE':
+            return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
+        if cmd == 'givepoke':
+            it = self.item_name(a[2]) if len(a) > 2 and a[2] not in ('0', 'NO_ITEM') else None
+            st['cond'] = ('var',)
+            self.report('Scripts', f'{full.split("@")[0]}: `{ins}` gives the Pokémon without the nickname prompt')
+            return [f'\tgivemon SPECIES_{a[0]}, {self.num(a[1])}, {it or "ITEM_NONE"}',
+                    '\tcall Crystal_EventScript_GivePokeResult'], False
+        if cmd == 'startbattle' and st.get('wild'):
+            mon, lvl = st.pop('wild')
+            return [f'\tsetwildbattle SPECIES_{mon}, {lvl}, ITEM_NONE', '\tdowildbattle'], False
         if cmd == 'startbattle' and st['trainer'] and st['trainer'].replace(' ', '') in self.trainer_ids:
             tid = self.trainer_ids[st['trainer'].replace(' ', '')]
             win = self.text_ref(st['winloss'], full) if st['winloss'] and st['winloss'] != '0' else None
@@ -915,8 +929,7 @@ class Translator:
             if cmd == 'writemem':
                 return [f'\tcopyvar {v}, VAR_RESULT'], False
             return [f'\tsetvar {v}, {self.num(a[1])}'], False
-        if cmd in ('givepoke', 'checkpoke', 'giveegg', 'pokepic', 'checkpokemail', 'givepokemail',
-                   'loadwildmon', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
+        if cmd in ('checkpoke', 'giveegg', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
                    'checkphonecall', 'trainertext', 'trainerflagaction', 'talkaftercancel', 'scripttalkafter',
                    'gettrainerclassname', 'halloffame', 'credits', 'newloadmap', 'warpsound', 'givecoins',

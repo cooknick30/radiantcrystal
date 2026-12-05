@@ -1038,6 +1038,7 @@ EventScript_ElevatorButton::
 	.include "data/scripts/repel.inc"
 	.include "data/scripts/safari_zone.inc"
 	.include "data/scripts/bug_catching_contest.inc"
+	.include "data/scripts/crystal_move_tutor.inc"
 	.include "data/scripts/roulette.inc"
 	.include "data/text/pokedex_rating.inc"
 	.include "data/text/lottery_corner.inc"

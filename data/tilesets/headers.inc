@@ -1528,3 +1528,27 @@ gTileset_CrystalIcePathCave::
 	.4byte gMetatileAttributes_CrystalIcePathCave
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoCave
+	.4byte gTilesetPalettes_CrystalJohtoCave
+	.4byte gMetatiles_CrystalJohtoCave
+	.4byte gMetatileAttributes_CrystalJohtoCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalTowerOutG15::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalTowerOutG15
+	.4byte gTilesetPalettes_CrystalTowerOutG15
+	.4byte gMetatiles_CrystalTowerOutG15
+	.4byte gMetatileAttributes_CrystalTowerOutG15
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

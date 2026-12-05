@@ -941,3 +941,19 @@ gMetatiles_CrystalIcePathCave::
 	.align 1
 gMetatileAttributes_CrystalIcePathCave::
 	.incbin "data/tilesets/secondary/crystal_ice_path_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoCave::
+	.incbin "data/tilesets/secondary/crystal_johto_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoCave::
+	.incbin "data/tilesets/secondary/crystal_johto_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTowerOutG15::
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTowerOutG15::
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/metatile_attributes.bin"

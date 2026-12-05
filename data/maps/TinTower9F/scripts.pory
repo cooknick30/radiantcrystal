@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/TinTower9F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TinTower9F_MapScripts {
+}
+
+script TinTower9FHPUp {
+    finditem(ITEM_HP_UP)
+}

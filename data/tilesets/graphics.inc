@@ -2798,3 +2798,43 @@ gTilesetPalettes_CrystalIcePathCave::
 	.incbin "data/tilesets/secondary/crystal_ice_path_cave/palettes/10.gbapal"
 	.incbin "data/tilesets/secondary/crystal_ice_path_cave/palettes/11.gbapal"
 	.incbin "data/tilesets/secondary/crystal_ice_path_cave/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalJohtoCave::
+	.incbin "data/tilesets/secondary/crystal_johto_cave/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalJohtoCave::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_cave/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_cave/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_cave/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_cave/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_cave/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_cave/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalTowerOutG15::
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalTowerOutG15::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/palettes/12.gbapal"

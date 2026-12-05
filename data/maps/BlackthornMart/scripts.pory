@@ -1,0 +1,52 @@
+// Converted from pret/pokecrystal maps/BlackthornMart.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BlackthornMart_MapScripts {
+}
+
+script BlackthornMartCooltrainerMScript {
+    msgbox("You can't buy MAX\n"
+           "REVIVE, but it\p"
+           "fully restores a\n"
+           "fainted POKéMON.\p"
+           "Beware--it won't\n"
+           "restore PP, the\p"
+           "POWER POINTS\n"
+           "needed for moves.", MSGBOX_NPC)
+}
+
+script BlackthornMartBlackBeltScript {
+    msgbox("MAX REPEL keeps\n"
+           "weak POKéMON away\l"
+           "from you.\p"
+           "It's the longest\n"
+           "lasting of the\l"
+           "REPEL sprays.", MSGBOX_NPC)
+}
+
+raw `
+	.align 2
+BlackthornMart_MartBlackthorn:
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_MAX_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_X_DEFEND
+	.2byte ITEM_X_ATTACK
+	.2byte ITEM_NONE
+
+BlackthornMartClerkScript::
+	lock
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart BlackthornMart_MartBlackthorn
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+`

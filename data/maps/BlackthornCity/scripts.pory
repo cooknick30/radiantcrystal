@@ -1,0 +1,274 @@
+// Converted from pret/pokecrystal maps/BlackthornCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BlackthornCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: BlackthornCity_MAP_SCRIPT_ON_TRANSITION_Chain
+}
+
+script BlackthornGramps1Script {
+    msgbox("No. Only chosen\n"
+           "trainers may train\p"
+           "here.\n"
+           "Please leave.", MSGBOX_NPC)
+}
+
+script BlackthornGramps2Script {
+    msgbox("If CLAIR allows\n"
+           "it, her grand-\l"
+           "father--our MASTER\l"
+           "--will also.\p"
+           "You may enter.", MSGBOX_NPC)
+}
+
+script BlackthornCooltrainerF1Script {
+    msgbox("Are you going to\n"
+           "make your POKéMON\l"
+           "forget some moves?", MSGBOX_NPC)
+}
+
+script BlackthornYoungsterScript {
+    msgbox("Dragon masters all\n"
+           "come from the city\l"
+           "of BLACKTHORN.", MSGBOX_NPC)
+}
+
+script BlackthornCooltrainerF2Script {
+    msgbox("Wow, you came\n"
+           "through the ICE\l"
+           "PATH?\p"
+           "You must be a real\n"
+           "hotshot trainer!", MSGBOX_NPC)
+}
+
+script BlackthornCitySign {
+    msgbox("BLACKTHORN CITY\p"
+           "A Quiet Mountain\n"
+           "Retreat", MSGBOX_SIGN)
+}
+
+script BlackthornGymSign {
+    msgbox("BLACKTHORN CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: CLAIR\p"
+           "The Blessed User\n"
+           "of Dragon POKéMON", MSGBOX_SIGN)
+}
+
+script MoveDeletersHouseSign {
+    msgbox("MOVE DELETER'S\n"
+           "HOUSE", MSGBOX_SIGN)
+}
+
+script DragonDensSign {
+    msgbox("DRAGON'S DEN\n"
+           "AHEAD", MSGBOX_SIGN)
+}
+
+script BlackthornCityTrainerTips {
+    msgbox("TRAINER TIPS\p"
+           "A POKéMON holding\n"
+           "a MIRACLEBERRY\p"
+           "will cure itself\n"
+           "of any status\l"
+           "problem.", MSGBOX_SIGN)
+}
+
+script BlackthornCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+script BlackthornCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+raw `
+BlackthornCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_BLACKTHORN
+	end
+
+BlackthornCitySantosCallback_Callback::
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 6
+	goto_if_eq BlackthornCitySantosCallback_SantosAppears_Callback
+	setflag FLAG_BLACKTHORN_CITY_SANTOS_OF_SATURDAY
+	end
+
+BlackthornCitySantosCallback_SantosAppears_Callback::
+	clearflag FLAG_BLACKTHORN_CITY_SANTOS_OF_SATURDAY
+	end
+
+BlackthornCity_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call BlackthornCityFlypointCallback_Callback_Ret
+	goto BlackthornCitySantosCallback_Callback
+
+BlackthornCityFlypointCallback_Callback_Ret::
+	call BlackthornCityFlypointCallback_Callback
+	return
+
+BlackthornCity_BlackthornSuperNerdScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_BEAT_CLAIR, BlackthornCity_BlackthornSuperNerdScript_BeatClair
+	goto_if_set FLAG_CLEARED_RADIO_TOWER, BlackthornCity_BlackthornSuperNerdScript_ClearedRadioTower
+	message BlackthornCity_Text_ClairIsOut
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_BlackthornSuperNerdScript_BeatClair::
+	message BlackthornCity_Text_ClairIsBeaten
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_BlackthornSuperNerdScript_ClearedRadioTower::
+	message BlackthornCity_Text_ClairIsIn
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_Text_ClairIsOut:
+	.string "I am sorry.\p"
+	.string "CLAIR, our GYM\n"
+	.string "LEADER, entered\p"
+	.string "the DRAGON'S DEN\n"
+	.string "behind the GYM.\p"
+	.string "I have no idea\n"
+	.string "when our LEADER\l"
+	.string "will return.$"
+
+BlackthornCity_Text_ClairIsBeaten:
+	.string "You defeated\n"
+	.string "CLAIR?\p"
+	.string "That's amazing!\p"
+	.string "I've never heard\n"
+	.string "of her losing to\p"
+	.string "anyone other than\n"
+	.string "LANCE.$"
+
+BlackthornCity_Text_ClairIsIn:
+	.string "CLAIR, our GYM\n"
+	.string "LEADER, is waiting\l"
+	.string "for you.\p"
+	.string "However, it would\n"
+	.string "be impossible for\p"
+	.string "a run-of-the-mill\n"
+	.string "trainer to win.$"
+
+BlackthornCity_BlackthornBlackBeltScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_CLEARED_RADIO_TOWER, BlackthornCity_BlackthornBlackBeltScript_ClearedRadioTower
+	message BlackthornCity_BlackBeltText_WeirdRadio
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_BlackthornBlackBeltScript_ClearedRadioTower::
+	message BlackthornCity_BlackBeltText_VoicesInMyHead
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_BlackBeltText_WeirdRadio:
+	.string "My radio's busted?\n"
+	.string "Lately, I only get\l"
+	.string "this weird signal.$"
+
+BlackthornCity_BlackBeltText_VoicesInMyHead:
+	.string "Arooo! Voices in\n"
+	.string "my head!\p"
+	.string "Huh? I'm listening\n"
+	.string "to my radio!$"
+
+BlackthornCity_SantosScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_SPELL_TAG_FROM_SANTOS, BlackthornCity_SantosScript_Saturday
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 6
+	goto_if_ne BlackthornCity_SantosScript_NotSaturday
+	goto_if_set FLAG_MET_SANTOS_OF_SATURDAY, BlackthornCity_SantosScript_MetSantos
+	message BlackthornCity_MeetSantosText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_MET_SANTOS_OF_SATURDAY
+	goto BlackthornCity_SantosScript_MetSantos
+
+BlackthornCity_SantosScript_Saturday::
+	message BlackthornCity_SantosSaturdayText
+	waitmessage
+	waitbuttonpress
+	goto BlackthornCity_SantosScript_Done
+
+BlackthornCity_SantosScript_NotSaturday::
+	message BlackthornCity_SantosNotSaturdayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_SantosScript_MetSantos::
+	message BlackthornCity_SantosGivesGiftText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_SPELL_TAG, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq BlackthornCity_SantosScript_Done
+	setflag FLAG_GOT_SPELL_TAG_FROM_SANTOS
+	message BlackthornCity_SantosGaveGiftText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_MeetSantosText:
+	.string "SANTOS: …\p"
+	.string "It's Saturday…\p"
+	.string "I'm SANTOS of\n"
+	.string "Saturday…$"
+
+BlackthornCity_SantosSaturdayText:
+	.string "SANTOS: …\p"
+	.string "See you again on\n"
+	.string "another Saturday…\p"
+	.string "I won't have any\n"
+	.string "more gifts…$"
+
+BlackthornCity_SantosScript_Done::
+	closemessage
+	releaseall
+	end
+
+BlackthornCity_SantosNotSaturdayText:
+	.string "SANTOS: Today's\n"
+	.string "not Saturday…$"
+
+BlackthornCity_SantosGivesGiftText:
+	.string "You can have this…$"
+
+BlackthornCity_SantosGaveGiftText:
+	.string "SANTOS: …\p"
+	.string "SPELL TAG…\p"
+	.string "Ghost-type moves\n"
+	.string "get stronger…\p"
+	.string "It will frighten\n"
+	.string "you…$"
+
+`

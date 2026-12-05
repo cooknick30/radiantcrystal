@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/TinTower4F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TinTower4F_MapScripts {
+}
+
+script TinTower4FUltraBall {
+    finditem(ITEM_ULTRA_BALL)
+}
+
+script TinTower4FPPUp {
+    finditem(ITEM_PP_UP)
+}
+
+script TinTower4FEscapeRope {
+    finditem(ITEM_ESCAPE_ROPE)
+}

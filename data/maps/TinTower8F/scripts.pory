@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/TinTower8F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TinTower8F_MapScripts {
+}
+
+script TinTower8FNugget {
+    finditem(ITEM_NUGGET)
+}
+
+script TinTower8FMaxElixer {
+    finditem(ITEM_MAX_ELIXIR)
+}
+
+script TinTower8FFullRestore {
+    finditem(ITEM_FULL_RESTORE)
+}

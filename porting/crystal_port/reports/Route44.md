@@ -4,10 +4,6 @@
 
 - MUSIC_LAKE_OF_RAGE has no GBA arrangement yet; using MUS_ROUTE30
 
-## Connections
-
-- east to BlackthornCity: map not converted yet, connection left out
-
 ## Scripts
 
 - TrainerFisherWilton1.Script: `loadvar VAR_CALLERID, PHONE_FISHER_WILTON` has no equivalent yet; skipped

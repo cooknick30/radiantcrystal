@@ -1,0 +1,34 @@
+// Converted from pret/pokecrystal maps/BlackthornDragonSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BlackthornDragonSpeechHouse_MapScripts {
+}
+
+script BlackthornDragonSpeechHouseGrannyScript {
+    msgbox("A clan of trainers\n"
+           "who can freely\p"
+           "command dragons\n"
+           "live right here in\l"
+           "BLACKTHORN.\p"
+           "As a result, there\n"
+           "are many legends\p"
+           "about dragons in\n"
+           "this town.", MSGBOX_NPC)
+}
+
+raw `
+BlackthornDragonSpeechHouseDratiniScript::
+	lock
+	message BlackthornDragonSpeechHouseDratiniText
+	waitmessage
+	playmoncry SPECIES_DRATINI, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornDragonSpeechHouseDratiniText:
+	.string "DRATINI: Draa!$"
+
+`

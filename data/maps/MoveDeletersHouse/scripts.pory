@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/MoveDeletersHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MoveDeletersHouse_MapScripts {
+}
+
+raw `
+MoveDeletersHouse_MoveDeleter::
+	lock
+	faceplayer
+	@ TODO: special MoveDeletion
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MoveDeletersHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

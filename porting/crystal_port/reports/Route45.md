@@ -1,9 +1,5 @@
 # Route45: items left to port by hand
 
-## Connections
-
-- north to BlackthornCity: map not converted yet, connection left out
-
 ## Scripts
 
 - TrainerHikerParry.Script: `loadvar VAR_CALLERID, PHONE_HIKER_PARRY` has no equivalent yet; skipped

@@ -723,6 +723,27 @@
     "IcePathB1F",
     "IcePathB2FMahoganySide",
     "IcePathB2FBlackthornSide",
-    "IcePathB3F"
+    "IcePathB3F",
+    "BlackthornCity",
+    "BlackthornDragonSpeechHouse",
+    "BlackthornEmysHouse",
+    "BlackthornGym1F",
+    "BlackthornGym2F",
+    "BlackthornMart",
+    "BlackthornPokecenter1F",
+    "MoveDeletersHouse",
+    "DragonsDen1F",
+    "DragonsDenB1F",
+    "DragonShrine",
+    "TinTower1F",
+    "TinTower2F",
+    "TinTower3F",
+    "TinTower4F",
+    "TinTower5F",
+    "TinTower6F",
+    "TinTower7F",
+    "TinTower8F",
+    "TinTower9F",
+    "TinTowerRoof"
   ]
 }

@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/Route5SaffronGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route5SaffronGate_MapScripts {
+}
+
+script Route5SaffronGateOfficerScript {
+    msgbox("You're from JOHTO,\n"
+           "aren't you?\p"
+           "How do you like\n"
+           "KANTO? It's nice,\l"
+           "don't you agree?", MSGBOX_NPC)
+}

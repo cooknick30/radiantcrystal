@@ -1,0 +1,242 @@
+// Converted from pret/pokecrystal maps/VermilionCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: VermilionCityFlypointCallback_Callback
+}
+
+script VermilionCityTeacherScript {
+    msgbox("VERMILION PORT is\n"
+           "KANTO's seaside\l"
+           "gateway.\p"
+           "Luxury liners from\n"
+           "around the world\l"
+           "dock here.", MSGBOX_NPC)
+}
+
+script VermilionMachopOwner {
+    msgbox("My POKéMON is\n"
+           "preparing the land\l"
+           "for construction.\p"
+           "But I have no\n"
+           "money to start the\l"
+           "project…", MSGBOX_NPC)
+}
+
+script VermilionCitySuperNerdScript {
+    msgbox("There are eight\n"
+           "GYMS in KANTO.\p"
+           "That big building\n"
+           "is VERMILION's\l"
+           "POKéMON GYM.", MSGBOX_NPC)
+}
+
+script VermilionCitySign {
+    msgbox("VERMILION CITY\p"
+           "The Port of\n"
+           "Exquisite Sunsets", MSGBOX_SIGN)
+}
+
+script VermilionGymSign {
+    msgbox("VERMILION CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: LT.SURGE\p"
+           "The Lightning\n"
+           "American", MSGBOX_SIGN)
+}
+
+script PokemonFanClubSign {
+    msgbox("POKéMON FAN CLUB\p"
+           "All POKéMON Fans\n"
+           "Welcome!", MSGBOX_SIGN)
+}
+
+script VermilionCityDiglettsCaveSign {
+    msgbox("DIGLETT'S CAVE", MSGBOX_SIGN)
+}
+
+script VermilionCityPortSign {
+    msgbox("VERMILION PORT\n"
+           "ENTRANCE", MSGBOX_SIGN)
+}
+
+script VermilionCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script VermilionCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+VermilionCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_VERMILION
+	end
+
+VermilionCity_VermilionMachop::
+	lock
+	message VermilionCity_VermilionMachopText1
+	waitmessage
+	playmoncry SPECIES_MACHOP, 0
+	waitbuttonpress
+	closemessage
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 7
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	message VermilionCity_VermilionMachopText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VermilionCity_VermilionMachopText1:
+	.string "MACHOP: Guooh\n"
+	.string "gogogoh!$"
+
+VermilionCity_VermilionMachopText2:
+	.string "A MACHOP is growl-\n"
+	.string "ing while stomping\l"
+	.string "the ground flat.$"
+
+VermilionCity_VermilionSnorlax::
+	lock
+	@ TODO: special SnorlaxAwake
+	compare VAR_RESULT, FALSE
+	goto_if_ne VermilionCity_VermilionSnorlax_Awake
+	message VermilionCitySnorlaxSleepingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VermilionCity_VermilionSnorlax_Awake::
+	message VermilionCityRadioNearSnorlaxText
+	waitmessage
+	delay 30
+	playmoncry SPECIES_SNORLAX, 0
+	closemessage
+	@ loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM: Emerald scripted wild battles cannot be run from
+	setwildbattle SPECIES_SNORLAX, 50, ITEM_NONE
+	dowildbattle
+	removeobject 5
+	setflag FLAG_FOUGHT_SNORLAX
+	releaseall
+	end
+
+VermilionCitySnorlaxSleepingText:
+	.string "SNORLAX is snoring\n"
+	.string "peacefully…$"
+
+VermilionCityRadioNearSnorlaxText:
+	.string "The POKéGEAR was\n"
+	.string "placed near the\l"
+	.string "sleeping SNORLAX…\p"
+	.string "…\p"
+	.string "SNORLAX woke up!$"
+
+VermilionCity_VermilionGymBadgeGuy::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_HP_UP_FROM_VERMILION_GUY, VermilionCity_VermilionGymBadgeGuy_AlreadyGotItem
+	specialvar VAR_RESULT, Crystal_CountBadges
+	compare VAR_RESULT, 16
+	goto_if_eq VermilionCity_VermilionGymBadgeGuy_AllBadges
+	compare VAR_RESULT, 13
+	goto_if_gt VermilionCity_VermilionGymBadgeGuy_MostBadges
+	compare VAR_RESULT, 9
+	goto_if_gt VermilionCity_VermilionGymBadgeGuy_SomeBadges
+	message VermilionCityBadgeGuyTrainerText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VermilionCity_VermilionGymBadgeGuy_AlreadyGotItem::
+	message VermilionCityBadgeGuyBattleEdgeText
+	waitmessage
+	waitbuttonpress
+	goto VermilionCity_VermilionGymBadgeGuy_Done
+
+VermilionCity_VermilionGymBadgeGuy_AllBadges::
+	message VermilionCityBadgeGuyAllBadgesText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_HP_UP, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq VermilionCity_VermilionGymBadgeGuy_Done
+	setflag FLAG_GOT_HP_UP_FROM_VERMILION_GUY
+	goto VermilionCity_VermilionGymBadgeGuy_AlreadyGotItem
+
+VermilionCity_VermilionGymBadgeGuy_MostBadges::
+	message VermilionCityBadgeGuyMostBadgesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VermilionCity_VermilionGymBadgeGuy_SomeBadges::
+	message VermilionCityBadgeGuySomeBadgesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VermilionCityBadgeGuyTrainerText:
+	.string "Skilled trainers\n"
+	.string "gather in KANTO.\p"
+	.string "GYM LEADERS are\n"
+	.string "especially strong.\p"
+	.string "They won't be easy\n"
+	.string "to defeat.$"
+
+VermilionCityBadgeGuyBattleEdgeText:
+	.string "Having a variety\n"
+	.string "of POKéMON types\p"
+	.string "should give you an\n"
+	.string "edge in battle.\p"
+	.string "I'm sure the KANTO\n"
+	.string "GYM BADGES will\l"
+	.string "help you.$"
+
+VermilionCity_VermilionGymBadgeGuy_Done::
+	closemessage
+	releaseall
+	end
+
+VermilionCityBadgeGuyAllBadgesText:
+	.string "Congratulations!\p"
+	.string "You got all the\n"
+	.string "KANTO GYM BADGES.\p"
+	.string "I've got a reward\n"
+	.string "for your efforts.$"
+
+VermilionCityBadgeGuyMostBadgesText:
+	.string "I guess you'll be\n"
+	.string "finished with your\p"
+	.string "conquest of KANTO\n"
+	.string "GYMS soon.\p"
+	.string "Let me know if\n"
+	.string "you get all eight\l"
+	.string "BADGES.$"
+
+VermilionCityBadgeGuySomeBadgesText:
+	.string "You've started to\n"
+	.string "collect KANTO GYM\l"
+	.string "BADGES?\p"
+	.string "Don't you agree\n"
+	.string "that the trainers\l"
+	.string "here are tough?$"
+
+`

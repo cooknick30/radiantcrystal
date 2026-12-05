@@ -1,0 +1,13 @@
+// Converted from pret/pokecrystal maps/DiglettsCave.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts DiglettsCave_MapScripts {
+}
+
+script DiglettsCavePokefanMScript {
+    msgbox("A bunch of DIGLETT\n"
+           "popped out of the\p"
+           "ground! That was\n"
+           "shocking.", MSGBOX_NPC)
+}

@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/VermilionDiglettsCaveSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionDiglettsCaveSpeechHouse_MapScripts {
+}
+
+script VermilionDiglettsCaveSpeechHouseGentlemanScript {
+    msgbox("Over many years,\n"
+           "DIGLETT dug a\l"
+           "large tunnel.\p"
+           "That tunnel goes\n"
+           "to a distant town.", MSGBOX_NPC)
+}

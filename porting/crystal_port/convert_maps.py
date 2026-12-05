@@ -37,6 +37,28 @@ NUM_METATILES_IN_PRIMARY = 640
 MAX_SECONDARY = 1024 - 640
 FIRST_PAL_SLOT = 7  # secondary palettes are 7..12
 PORT_GROUP = 'gMapGroup_CrystalPort'
+# A map group holds at most 128 maps: warps store the map number as a signed byte.
+MAX_GROUP_MAPS = 128
+
+
+def port_groups(groups):
+    """gMapGroup_CrystalPort, gMapGroup_CrystalPort2, ... in group order."""
+    return [g for g in groups['group_order'] if g == PORT_GROUP or re.fullmatch(PORT_GROUP + r'\d+', g)]
+
+
+def split_port_groups(groups):
+    """Keep every port group within MAX_GROUP_MAPS; maps past the limit move to the next group."""
+    names = port_groups(groups)
+    maps = [m for g in names for m in groups[g]]
+    n = 0
+    while maps or n < len(names):
+        name = PORT_GROUP if n == 0 else f'{PORT_GROUP}{n + 1}'
+        if name not in groups:
+            groups[name] = []
+            groups['group_order'].append(name)
+        groups[name] = maps[:MAX_GROUP_MAPS]
+        maps = maps[MAX_GROUP_MAPS:]
+        n += 1
 
 # ---------------------------------------------------------------------------
 # Crystal collision -> (behavior, impassable, elevation)
@@ -781,8 +803,9 @@ class MapConverter:
             if g not in ('group_order', 'layouts_table_label') and dest in maps and g != PORT_GROUP:
                 break
         else:
-            if dest not in r.groups[PORT_GROUP]:
+            if not any(dest in r.groups[g] for g in port_groups(r.groups)):
                 r.groups[PORT_GROUP].append(dest)
+            split_port_groups(r.groups)
         r.map_ids[dest] = mj['id']
 
         os.makedirs(r.p('porting/crystal_port/reports'), exist_ok=True)

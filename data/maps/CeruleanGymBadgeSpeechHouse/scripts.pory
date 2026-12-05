@@ -1,0 +1,11 @@
+// Converted from pret/pokecrystal maps/CeruleanGymBadgeSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeruleanGymBadgeSpeechHouse_MapScripts {
+}
+
+script CeruleanGymBadgeSpeechHousePokefanMScript {
+    msgbox("Are you collecting\n"
+           "KANTO GYM BADGES?", MSGBOX_NPC)
+}

@@ -1,0 +1,212 @@
+// Converted from pret/pokecrystal maps/SaffronCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SaffronCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: SaffronCityFlypointCallback_Callback
+}
+
+script SaffronCityCooltrainerMScript {
+    msgbox("I went to the GYM,\n"
+           "raring for battles\l"
+           "against trainers…\p"
+           "It turns out, I\n"
+           "stumbled into the\p"
+           "unused GYM next\n"
+           "door.\p"
+           "Boy, I was pretty\n"
+           "embarrassed.", MSGBOX_NPC)
+}
+
+script SaffronCityCooltrainerFScript {
+    msgbox("This is SILPH CO.,\n"
+           "famous for POKéMON\l"
+           "merchandise.\p"
+           "In the past, TEAM\n"
+           "ROCKET wanted the\p"
+           "company because of\n"
+           "that.", MSGBOX_NPC)
+}
+
+script SaffronCityYoungster1Script {
+    msgbox("Going into an\n"
+           "alley for the\p"
+           "first time makes\n"
+           "me sorta anxious.", MSGBOX_NPC)
+}
+
+script SaffronCityYoungster2Script {
+    msgbox("There's a place\n"
+           "called TRAINER\p"
+           "HOUSE in VIRIDIAN\n"
+           "where trainers\p"
+           "gather from all\n"
+           "over the place.", MSGBOX_NPC)
+}
+
+script SaffronCityLass2Script {
+    msgbox("Our city was\n"
+           "featured on a\l"
+           "radio program.\p"
+           "It's nice to hear\n"
+           "praise for your\p"
+           "city, but it's a\n"
+           "bit embarrassing\l"
+           "too.", MSGBOX_NPC)
+}
+
+script SaffronCitySign {
+    msgbox("SAFFRON CITY\p"
+           "Shining, Golden\n"
+           "Land of Commerce", MSGBOX_SIGN)
+}
+
+script SaffronGymSign {
+    msgbox("SAFFRON CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: SABRINA\p"
+           "The Master of\n"
+           "Psychic POKéMON!", MSGBOX_SIGN)
+}
+
+script FightingDojoSign {
+    msgbox("Everyone Welcome!\n"
+           "FIGHTING DOJO", MSGBOX_SIGN)
+}
+
+script SilphCoSign {
+    msgbox("SILPH CO.\n"
+           "OFFICE BUILDING", MSGBOX_SIGN)
+}
+
+script MrPsychicsHouseSign {
+    msgbox("MR.PSYCHIC'S\n"
+           "HOUSE", MSGBOX_SIGN)
+}
+
+script SaffronCityMagnetTrainStationSign {
+    msgbox("SAFFRON CITY\n"
+           "MAGNET TRAIN\l"
+           "STATION", MSGBOX_SIGN)
+}
+
+script SaffronCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script SaffronCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+SaffronCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_SAFFRON
+	end
+
+SaffronCityLass1Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCityLass1Script_ReturnedMachinePart
+	message SaffronCityLass1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityLass1Script_ReturnedMachinePart::
+	message SaffronCityLass1Text_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityLass1Text:
+	.string "A little girl who\n"
+	.string "is an expert at\p"
+	.string "mimicking people\n"
+	.string "lives here.\p"
+	.string "She even mimics\n"
+	.string "the people she's\p"
+	.string "conversing with.\n"
+	.string "It's confusing.$"
+
+SaffronCityLass1Text_ReturnedMachinePart:
+	.string "The COPYCAT girl\n"
+	.string "looked unhappy.\p"
+	.string "She said she lost\n"
+	.string "her favorite POKé\l"
+	.string "DOLL--CLEFAIRY.$"
+
+SaffronCityPokefanMScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCityPokefanMScript_ReturnedMachinePart
+	message SaffronCityPokefanMText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityPokefanMScript_ReturnedMachinePart::
+	message SaffronCityPokefanMText_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityPokefanMText:
+	.string "You came out from\n"
+	.string "JOHTO?\p"
+	.string "You can zip back\n"
+	.string "home if the MAGNET\l"
+	.string "TRAIN's running.$"
+
+SaffronCityPokefanMText_ReturnedMachinePart:
+	.string "You came out from\n"
+	.string "JOHTO?\p"
+	.string "You can zip back\n"
+	.string "home by hopping on\l"
+	.string "the MAGNET TRAIN.$"
+
+SaffronCityFisherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCityFisherScript_ReturnedMachinePart
+	message SaffronCityFisherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityFisherScript_ReturnedMachinePart::
+	message SaffronCityFisherText_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityFisherText:
+	.string "Chew… Chew…\p"
+	.string "I hear there's big\n"
+	.string "trouble brewing at\l"
+	.string "the POWER PLANT.\p"
+	.string "Chew… Chew…$"
+
+SaffronCityFisherText_ReturnedMachinePart:
+	.string "Chew… Chew…\p"
+	.string "I hear there was\n"
+	.string "big trouble at the\l"
+	.string "POWER PLANT.\p"
+	.string "Chew… Chew…\n"
+	.string "Haaah, I'm full!$"
+
+`

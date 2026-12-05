@@ -1,0 +1,25 @@
+// Converted from pret/pokecrystal maps/Route7.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route7_MapScripts {
+}
+
+script Route7UndergroundPathSign {
+    msgbox("What's this flyer?\p"
+           "… Uncouth trainers\n"
+           "have been holding\p"
+           "battles in the\n"
+           "UNDERGROUND PATH.\p"
+           "Because of rising\n"
+           "complaints by lo-\l"
+           "cal residents, the\l"
+           "UNDERGROUND PATH\l"
+           "has been sealed\l"
+           "indefinitely.\p"
+           "CELADON POLICE", MSGBOX_SIGN)
+}
+
+script Route7LockedDoor {
+    msgbox("It's locked…", MSGBOX_SIGN)
+}

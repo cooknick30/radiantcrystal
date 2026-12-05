@@ -1,0 +1,13 @@
+// Converted from pret/pokecrystal maps/Route5UndergroundPathEntrance.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route5UndergroundPathEntrance_MapScripts {
+}
+
+script Route5UndergroundPathEntranceTeacherScript {
+    msgbox("Many cities in\n"
+           "JOHTO have long\p"
+           "histories. I'd\n"
+           "love to visit!", MSGBOX_NPC)
+}

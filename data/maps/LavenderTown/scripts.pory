@@ -1,0 +1,78 @@
+// Converted from pret/pokecrystal maps/LavenderTown.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts LavenderTown_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: LavenderTownFlypointCallback_Callback
+}
+
+script LavenderTownPokefanMScript {
+    msgbox("That's quite some\n"
+           "building, eh?\p"
+           "It's KANTO's RADIO\n"
+           "TOWER.", MSGBOX_NPC)
+}
+
+script LavenderTownTeacherScript {
+    msgbox("KANTO has many\n"
+           "good radio shows.", MSGBOX_NPC)
+}
+
+script LavenderTownGrampsScript {
+    msgbox("People come from\n"
+           "all over to pay\p"
+           "their respects to\n"
+           "the departed souls\l"
+           "of POKéMON.", MSGBOX_NPC)
+}
+
+script LavenderTownYoungsterScript {
+    msgbox("You need a POKé\n"
+           "FLUTE to wake\l"
+           "sleeping POKéMON.\p"
+           "Every trainer has\n"
+           "to know that!", MSGBOX_NPC)
+}
+
+script LavenderTownSign {
+    msgbox("LAVENDER TOWN\p"
+           "The Noble Purple\n"
+           "Town", MSGBOX_SIGN)
+}
+
+script KantoRadioStationSign {
+    msgbox("KANTO RADIO\n"
+           "STATION\p"
+           "Your Favorite\n"
+           "Programs On-Air\l"
+           "Around the Clock!", MSGBOX_SIGN)
+}
+
+script VolunteerPokemonHouseSign {
+    msgbox("LAVENDER VOLUNTEER\n"
+           "POKéMON HOUSE", MSGBOX_SIGN)
+}
+
+script SoulHouseSign {
+    msgbox("SOUL HOUSE\p"
+           "May the Souls of\n"
+           "POKéMON Rest Easy", MSGBOX_SIGN)
+}
+
+script LavenderPokecenterSignText {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script LavenderMartSignText {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+LavenderTownFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_LAVENDER
+	end
+
+`

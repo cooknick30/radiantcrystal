@@ -1,0 +1,27 @@
+// Converted from pret/pokecrystal maps/VermilionMagnetTrainSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionMagnetTrainSpeechHouse_MapScripts {
+}
+
+script VermilionMagnetTrainSpeechHousePokefanFScript {
+    msgbox("Do you know about\n"
+           "the MAGNET TRAIN?\p"
+           "It's a railway\n"
+           "that goes to GOL-\l"
+           "DENROD in JOHTO.", MSGBOX_NPC)
+}
+
+script VermilionMagnetTrainSpeechHouseYoungsterScript {
+    msgbox("I want to go to\n"
+           "SAFFRON to see\l"
+           "the MAGNET TRAIN.", MSGBOX_NPC)
+}
+
+raw `
+VermilionMagnetTrainSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

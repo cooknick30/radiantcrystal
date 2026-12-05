@@ -1,0 +1,36 @@
+// Converted from pret/pokecrystal maps/CeruleanPoliceStation.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeruleanPoliceStation_MapScripts {
+}
+
+script CeruleanPoliceStationFishingGuruScript {
+    msgbox("I heard that some\n"
+           "shady character is\l"
+           "skulking about.\p"
+           "I won't stand for\n"
+           "it if he turns out\l"
+           "to be a thief.", MSGBOX_NPC)
+}
+
+script CeruleanPoliceStationPokefanFScript {
+    msgbox("We were held up by\n"
+           "robbers before.", MSGBOX_NPC)
+}
+
+raw `
+CeruleanPoliceStation_CeruleanDiglett::
+	lock
+	message CeruleanPoliceStation_CeruleanDiglettText
+	waitmessage
+	playmoncry SPECIES_DIGLETT, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanPoliceStation_CeruleanDiglettText:
+	.string "DIGLETT: Dug dug.$"
+
+`

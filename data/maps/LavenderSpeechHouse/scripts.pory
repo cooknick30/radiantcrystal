@@ -1,0 +1,24 @@
+// Converted from pret/pokecrystal maps/LavenderSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts LavenderSpeechHouse_MapScripts {
+}
+
+script LavenderSpeechHousePokefanFScript {
+    msgbox("LAVENDER is a\n"
+           "tiny, quiet town\p"
+           "at the foot of the\n"
+           "mountains.\p"
+           "It's gotten a bit\n"
+           "busier since the\p"
+           "RADIO TOWER was\n"
+           "built.", MSGBOX_NPC)
+}
+
+raw `
+LavenderSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

@@ -1,0 +1,59 @@
+// Converted from pret/pokecrystal maps/Route5CleanseTagHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route5CleanseTagHouse_MapScripts {
+}
+
+script Route5CleanseTagHouseTeacherScript {
+    msgbox("My grandma is into\n"
+           "warding off what\p"
+           "she believes to be\n"
+           "evil spirits.\p"
+           "I'm sorry that she\n"
+           "startled you.", MSGBOX_NPC)
+}
+
+raw `
+Route5CleanseTagHouseGrannyScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_CLEANSE_TAG, Route5CleanseTagHouseGrannyScript_GotCleanseTag
+	message Route5CleanseTagHouseGrannyText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_CLEANSE_TAG, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route5CleanseTagHouseGrannyScript_NoRoom
+	setflag FLAG_GOT_CLEANSE_TAG
+	goto Route5CleanseTagHouseGrannyScript_GotCleanseTag
+
+Route5CleanseTagHouseGrannyScript_GotCleanseTag::
+	message Route5CleanseTagHouseGrannyText2
+	waitmessage
+	waitbuttonpress
+	goto Route5CleanseTagHouseGrannyScript_NoRoom
+
+Route5CleanseTagHouseGrannyText1:
+	.string "Eeyaaaah!\p"
+	.string "I sense a sinister\n"
+	.string "shadow hovering\l"
+	.string "over you.\p"
+	.string "Take this to ward\n"
+	.string "it off!$"
+
+Route5CleanseTagHouseGrannyScript_NoRoom::
+	closemessage
+	releaseall
+	end
+
+Route5CleanseTagHouseGrannyText2:
+	.string "You were in mortal\n"
+	.string "danger, but you\l"
+	.string "are protected now.$"
+
+Route5CleanseTagHouse_HouseForSaleBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

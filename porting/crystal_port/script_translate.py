@@ -811,6 +811,7 @@ class Translator:
                 return ['\tspecial Crystal_BufferLandmarkName'], False
             if cmd == 'gettrainername' and len(a) > 2:
                 nm = '{RIVAL}' if a[1].startswith('RIVAL') else re.sub(r'\d+$', '', a[2])
+                nm = nm.replace('LT_', 'LT.').replace('_', ' ')
                 lab = f'{self.prefix}{"" if self.standalone else "_"}TrainerName_{a[2]}'
                 self.out.setdefault(lab, [f'{lab}:', f'\t.string "{nm}$"'])
                 return [f'\tbufferstring {buf}, {lab}'], False

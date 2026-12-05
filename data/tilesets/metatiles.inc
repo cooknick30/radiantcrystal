@@ -989,3 +989,51 @@ gMetatiles_CrystalBattleTowerInsideIn::
 	.align 1
 gMetatileAttributes_CrystalBattleTowerInsideIn::
 	.incbin "data/tilesets/secondary/crystal_battle_tower_inside_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG12::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g12/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG12::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g12/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG25::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g25/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG25::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g25/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG21::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g21/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG21::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g21/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG18::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g18/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG18::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g18/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG7::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g7/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG7::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g7/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPortIn::
+	.incbin "data/tilesets/secondary/crystal_port_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPortIn::
+	.incbin "data/tilesets/secondary/crystal_port_in/metatile_attributes.bin"

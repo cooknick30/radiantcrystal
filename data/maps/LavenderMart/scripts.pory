@@ -1,0 +1,51 @@
+// Converted from pret/pokecrystal maps/LavenderMart.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts LavenderMart_MapScripts {
+}
+
+script LavenderMartPokefanMScript {
+    msgbox("REPEL is a neces-\n"
+           "sity if you are\p"
+           "going to explore a\n"
+           "cave.\p"
+           "Even though I like\n"
+           "exploring, I still\p"
+           "haven't made it to\n"
+           "all the caves.", MSGBOX_NPC)
+}
+
+script LavenderMartRockerScript {
+    msgbox("I heard about a\n"
+           "craftsman who\p"
+           "makes custom BALLS\n"
+           "in the JOHTO town\p"
+           "of AZALEA. I wish\n"
+           "I had some.", MSGBOX_NPC)
+}
+
+raw `
+	.align 2
+LavenderMart_MartLavender:
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_NONE
+
+LavenderMartClerkScript::
+	lock
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart LavenderMart_MartLavender
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+`

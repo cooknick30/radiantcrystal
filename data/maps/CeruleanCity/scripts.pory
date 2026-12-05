@@ -1,0 +1,247 @@
+// Converted from pret/pokecrystal maps/CeruleanCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeruleanCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: CeruleanCityFlypointCallback_Callback
+}
+
+script CeruleanCitySuperNerdScript {
+    msgbox("The CAPE in the\n"
+           "north is a good\p"
+           "place for dates.\n"
+           "Girls like it!", MSGBOX_NPC)
+}
+
+script CeruleanCitySign {
+    msgbox("CERULEAN CITY\p"
+           "A Mysterious Blue\n"
+           "Aura Surrounds It", MSGBOX_SIGN)
+}
+
+script CeruleanGymSign {
+    msgbox("CERULEAN CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: MISTY\p"
+           "The Tomboyish\n"
+           "Mermaid", MSGBOX_SIGN)
+}
+
+script CeruleanBikeShopSign {
+    msgbox("There's a notice\n"
+           "here…\p"
+           "The BIKE SHOP has\n"
+           "moved to GOLDENROD\l"
+           "CITY in JOHTO…", MSGBOX_SIGN)
+}
+
+script CeruleanPoliceSign {
+    msgbox("There's a notice\n"
+           "here…\p"
+           "Stamp out thievery\n"
+           "and make the city\p"
+           "a friendlier, more\n"
+           "cheerful place!\p"
+           "CERULEAN POLICE", MSGBOX_SIGN)
+}
+
+script CeruleanCapeSign {
+    msgbox("CERULEAN CAPE\n"
+           "AHEAD", MSGBOX_SIGN)
+}
+
+script CeruleanLockedDoor {
+    msgbox("It's locked…", MSGBOX_SIGN)
+}
+
+script CeruleanCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script CeruleanCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+CeruleanCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_CERULEAN
+	end
+
+CeruleanCityCooltrainerMScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, CeruleanCityCooltrainerMScript_ReturnedMachinePart
+	message CeruleanCityCooltrainerMText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCityCooltrainerMScript_ReturnedMachinePart::
+	message CeruleanCityCooltrainerMText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCityCooltrainerMText1:
+	.string "KANTO's POWER\n"
+	.string "PLANT?\p"
+	.string "It's near the end\n"
+	.string "of ROUTE 9, the\p"
+	.string "road that heads\n"
+	.string "east from here.\p"
+	.string "I think there was\n"
+	.string "an accident of\l"
+	.string "some sort there.$"
+
+CeruleanCityCooltrainerMText2:
+	.string "You're collecting\n"
+	.string "every single kind\l"
+	.string "of POKéMON?\p"
+	.string "That must be quite\n"
+	.string "a challenge, but\l"
+	.string "it sounds fun too.$"
+
+CeruleanCitySlowbro::
+	lock
+	message CeruleanCitySlowbroText
+	waitmessage
+	playmoncry SPECIES_SLOWBRO, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCitySlowbroText:
+	.string "SLOWBRO: Yarah?$"
+
+CeruleanCityCooltrainerFScript::
+	lock
+	faceplayer
+	message CeruleanCityCooltrainerFText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 4, DIR_WEST
+	message CeruleanCityCooltrainerFText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	message CeruleanCitySlowbroText
+	waitmessage
+	playmoncry SPECIES_SLOWBRO, 0
+	waitbuttonpress
+	closemessage
+	message CeruleanCityCooltrainerFText3
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCityCooltrainerFText1:
+	.string "My SLOWBRO and I\n"
+	.string "make an awesome\l"
+	.string "combination!$"
+
+CeruleanCityCooltrainerFText2:
+	.string "SLOWBRO, show me\n"
+	.string "your CONFUSION!$"
+
+CeruleanCityCooltrainerFText3:
+	.string "…$"
+
+CeruleanCityFisherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, CeruleanCityFisherScript_ReturnedMachinePart
+	goto_if_set FLAG_MET_ROCKET_GRUNT_AT_CERULEAN_GYM, CeruleanCityFisherScript_MetCeruleanRocket
+	goto CeruleanCityFisherScript_ReturnedMachinePart
+
+CeruleanCityFisherScript_ReturnedMachinePart::
+	message CeruleanCityFisherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCityFisherScript_MetCeruleanRocket::
+	message CeruleanCityFisherRocketTipText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCityFisherText:
+	.string "I'm a huge fan of\n"
+	.string "CERULEAN GYM's\l"
+	.string "MISTY.$"
+
+CeruleanCityFisherRocketTipText:
+	.string "I saw this shady\n"
+	.string "guy go off toward\l"
+	.string "CERULEAN's CAPE.$"
+
+CeruleanCityYoungsterScript::
+	lock
+	faceplayer
+	message CeruleanCityYoungsterText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	goto_if_unset FLAG_FOUND_BERSERK_GENE_IN_CERULEAN_CITY, CeruleanCityYoungsterScript_BerserkGenePingsItemfinder
+	releaseall
+	end
+
+CeruleanCityYoungsterText1:
+	.string "There used to be a\n"
+	.string "cave here that had\p"
+	.string "horribly powerful\n"
+	.string "POKéMON in it.$"
+
+CeruleanCityYoungsterScript_BerserkGenePingsItemfinder::
+	waitse
+	playse SE_SELECT
+	waitse
+	playse SE_SHOP
+	waitse
+	playse SE_SELECT
+	waitse
+	playse SE_SHOP
+	waitse
+	playse SE_SELECT
+	waitse
+	playse SE_SHOP
+	waitse
+	playse SE_SELECT
+	waitse
+	playse SE_SHOP
+	waitse
+	applymovement 6, Crystal_Movement_EmoteShock
+	waitmovement 0
+	turnobject 6, DIR_WEST
+	message CeruleanCityYoungsterText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeruleanCityYoungsterText2:
+	.string "Ayuh?\p"
+	.string "My ITEMFINDER is\n"
+	.string "responding…$"
+
+CeruleanCityHiddenBerserkGene::
+	lockall
+	@ TODO: hiddenitem BERSERK_GENE, EVENT_FOUND_BERSERK_GENE_IN_CERULEAN_CITY
+
+`

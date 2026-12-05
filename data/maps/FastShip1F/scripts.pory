@@ -88,7 +88,8 @@ FastShip1FSailor1Script_Arrived::
 	waitse
 	setflag FLAG_VERMILION_PORT_SAILOR_AT_GANGWAY
 	setvar VAR_SCENE_VERMILION_PORT, SCENE_VERMILIONPORT_LEAVE_SHIP
-	@ TODO: warp VERMILION_PORT, 7, 17 (map not converted yet)
+	warp MAP_VERMILION_PORT, 255, 7, 17
+	waitstate
 	releaseall
 	end
 

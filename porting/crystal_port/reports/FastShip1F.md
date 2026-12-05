@@ -16,7 +16,3 @@
 ## Scripts
 
 - FastShip1FEnterShipScript: `blackoutmod FAST_SHIP_CABINS_SW_SSW_NW` needs the heal location table; skipped
-
-## Warps
-
-- FastShip1FSailor1Script.Arrived: `warp VERMILION_PORT, 7, 17` goes to a map not converted yet; skipped

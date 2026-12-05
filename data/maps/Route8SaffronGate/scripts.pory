@@ -1,0 +1,13 @@
+// Converted from pret/pokecrystal maps/Route8SaffronGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route8SaffronGate_MapScripts {
+}
+
+script Route8SaffronGateOfficerScript {
+    msgbox("Have you been to\n"
+           "LAVENDER TOWN?\p"
+           "There's a tall\n"
+           "RADIO TOWER there.", MSGBOX_NPC)
+}

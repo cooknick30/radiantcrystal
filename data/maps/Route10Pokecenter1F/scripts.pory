@@ -1,0 +1,66 @@
+// Converted from pret/pokecrystal maps/Route10Pokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route10Pokecenter1F_MapScripts {
+}
+
+script Route10Pokecenter1FGentlemanScript {
+    msgbox("A POKéMON CENTER\n"
+           "near a cave?\p"
+           "That's mighty\n"
+           "convenient.", MSGBOX_NPC)
+}
+
+script Route10Pokecenter1FCooltrainerFScript {
+    msgbox("When you go out-\n"
+           "side, you can see\p"
+           "the roof of a big\n"
+           "building.\p"
+           "That's the POWER\n"
+           "PLANT.", MSGBOX_NPC)
+}
+
+raw `
+Route10Pokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+Route10Pokecenter1FGymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, Route10Pokecenter1FGymGuideScript_ReturnedMachinePart
+	message Route10Pokecenter1FGymGuideText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route10Pokecenter1FGymGuideScript_ReturnedMachinePart::
+	message Route10Pokecenter1FGymGuideText_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route10Pokecenter1FGymGuideText:
+	.string "The POWER PLANT's\n"
+	.string "MANAGER is looking\p"
+	.string "for a strong POKé-\n"
+	.string "MON trainer.\p"
+	.string "He needs help\n"
+	.string "getting back\p"
+	.string "something that\n"
+	.string "was stolen.$"
+
+Route10Pokecenter1FGymGuideText_ReturnedMachinePart:
+	.string "I hear TEAM ROCKET\n"
+	.string "got back together\p"
+	.string "in JOHTO but fell\n"
+	.string "apart right away.\p"
+	.string "I didn't know any-\n"
+	.string "thing about that.$"
+
+`

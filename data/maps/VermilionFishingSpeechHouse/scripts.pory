@@ -1,0 +1,32 @@
+// Converted from pret/pokecrystal maps/VermilionFishingSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionFishingSpeechHouse_MapScripts {
+}
+
+script FishingDude {
+    msgbox("I am the FISHING\n"
+           "DUDE, the elder of\l"
+           "the FISHING BROS.\p"
+           "Have you met the\n"
+           "FISHING GURU at\l"
+           "LAKE OF RAGE?\p"
+           "He dreams about\n"
+           "seeing the world's\l"
+           "greatest MAGIKARP.\p"
+           "If you don't mind,\n"
+           "could you show him\p"
+           "any MAGIKARP you\n"
+           "catch?\p"
+           "Who knows, you may\n"
+           "catch the MAGIKARP\l"
+           "of his dreams.", MSGBOX_NPC)
+}
+
+script FishingDudesHousePhoto {
+    msgbox("It's a photo of\n"
+           "people fishing…\p"
+           "They're having a\n"
+           "great time…", MSGBOX_SIGN)
+}

@@ -1,0 +1,15 @@
+// Converted from pret/pokecrystal maps/Route10North.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route10North_MapScripts {
+}
+
+script PowerPlantSign {
+    msgbox("KANTO POWER PLANT", MSGBOX_SIGN)
+}
+
+script Route10PokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}

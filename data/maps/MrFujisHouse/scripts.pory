@@ -1,0 +1,70 @@
+// Converted from pret/pokecrystal maps/MrFujisHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MrFujisHouse_MapScripts {
+}
+
+script MrFujisHouseSuperNerdScript {
+    msgbox("MR.FUJI does live\n"
+           "here, but he's not\p"
+           "home now.\p"
+           "He should be at\n"
+           "the SOUL HOUSE.", MSGBOX_NPC)
+}
+
+script MrFujisHouseLassScript {
+    msgbox("Some cold-hearted\n"
+           "people stop caring\l"
+           "for their POKéMON.\p"
+           "Grandpa takes in\n"
+           "the poor homeless\p"
+           "POKéMON and takes\n"
+           "care of them.", MSGBOX_NPC)
+}
+
+raw `
+MrFujisHouse_MrFujisPsyduck::
+	lock
+	message MrFujisHouse_MrFujisPsyduckText
+	waitmessage
+	playmoncry SPECIES_PSYDUCK, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MrFujisHouse_MrFujisPsyduckText:
+	.string "PSYDUCK: Gu-guwa?$"
+
+MrFujisHouse_MrFujisNidorino::
+	lock
+	message MrFujisHouse_MrFujisNidorinoText
+	waitmessage
+	playmoncry SPECIES_NIDORINO, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MrFujisHouse_MrFujisNidorinoText:
+	.string "NIDORINO: Gyun!$"
+
+MrFujisHouse_MrFujisPidgey::
+	lock
+	message MrFujisHouse_MrFujisPidgeyText
+	waitmessage
+	playmoncry SPECIES_PIDGEY, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MrFujisHouse_MrFujisPidgeyText:
+	.string "PIDGEY: Pijji!$"
+
+MrFujisHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

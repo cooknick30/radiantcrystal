@@ -1600,3 +1600,75 @@ gTileset_CrystalBattleTowerInsideIn::
 	.4byte gMetatileAttributes_CrystalBattleTowerInsideIn
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKantoOutG12::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKantoOutG12
+	.4byte gTilesetPalettes_CrystalKantoOutG12
+	.4byte gMetatiles_CrystalKantoOutG12
+	.4byte gMetatileAttributes_CrystalKantoOutG12
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKantoOutG25::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKantoOutG25
+	.4byte gTilesetPalettes_CrystalKantoOutG25
+	.4byte gMetatiles_CrystalKantoOutG25
+	.4byte gMetatileAttributes_CrystalKantoOutG25
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKantoOutG21::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKantoOutG21
+	.4byte gTilesetPalettes_CrystalKantoOutG21
+	.4byte gMetatiles_CrystalKantoOutG21
+	.4byte gMetatileAttributes_CrystalKantoOutG21
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKantoOutG18::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKantoOutG18
+	.4byte gTilesetPalettes_CrystalKantoOutG18
+	.4byte gMetatiles_CrystalKantoOutG18
+	.4byte gMetatileAttributes_CrystalKantoOutG18
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKantoOutG7::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKantoOutG7
+	.4byte gTilesetPalettes_CrystalKantoOutG7
+	.4byte gMetatiles_CrystalKantoOutG7
+	.4byte gMetatileAttributes_CrystalKantoOutG7
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalPortIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalPortIn
+	.4byte gTilesetPalettes_CrystalPortIn
+	.4byte gMetatiles_CrystalPortIn
+	.4byte gMetatileAttributes_CrystalPortIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

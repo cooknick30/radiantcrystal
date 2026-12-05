@@ -1,0 +1,29 @@
+// Converted from pret/pokecrystal maps/FightingDojo.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FightingDojo_MapScripts {
+}
+
+script FightingDojoBlackBelt {
+    msgbox("Hello!\p"
+           "KARATE KING, the\n"
+           "FIGHTING DOJO's\p"
+           "master, is in a\n"
+           "cave in JOHTO for\l"
+           "training.", MSGBOX_NPC)
+}
+
+script FightingDojoFocusBand {
+    finditem(ITEM_FOCUS_BAND)
+}
+
+script FightingDojoSign1 {
+    msgbox("What goes around\n"
+           "comes around!", MSGBOX_SIGN)
+}
+
+script FightingDojoSign2 {
+    msgbox("Enemies on every\n"
+           "side!", MSGBOX_SIGN)
+}

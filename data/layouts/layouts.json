@@ -8,7 +8,7 @@
       "height": 40,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_Violet",
       "border_filepath": "data/layouts/VioletCity/border.bin",
       "blockdata_filepath": "data/layouts/VioletCity/map.bin"
@@ -116,8 +116,8 @@
       "height": 22,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NewBark",
+      "primary_tileset": "gTileset_RecoloredGeneral",
+      "secondary_tileset": "gTileset_RecoloredNewBark",
       "border_filepath": "data/layouts/NewBarkTown/border.bin",
       "blockdata_filepath": "data/layouts/NewBarkTown/map.bin"
     },
@@ -128,7 +128,7 @@
       "height": 30,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_NewBark",
       "border_filepath": "data/layouts/CherrygroveCity/border.bin",
       "blockdata_filepath": "data/layouts/CherrygroveCity/map.bin"
@@ -140,8 +140,8 @@
       "height": 24,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Azalea",
+      "primary_tileset": "gTileset_RecoloredGeneral",
+      "secondary_tileset": "gTileset_RecoloredAzalea",
       "border_filepath": "data/layouts/AzaleaTown/border.bin",
       "blockdata_filepath": "data/layouts/AzaleaTown/map.bin"
     },
@@ -200,8 +200,8 @@
       "height": 24,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NewBark",
+      "primary_tileset": "gTileset_RecoloredGeneral",
+      "secondary_tileset": "gTileset_RecoloredNewBark",
       "border_filepath": "data/layouts/Route29/border.bin",
       "blockdata_filepath": "data/layouts/Route29/map.bin"
     },
@@ -212,7 +212,7 @@
       "height": 60,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_NewBark",
       "border_filepath": "data/layouts/Route30/border.bin",
       "blockdata_filepath": "data/layouts/Route30/map.bin"
@@ -224,7 +224,7 @@
       "height": 20,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_NewBark",
       "border_filepath": "data/layouts/Route31/border.bin",
       "blockdata_filepath": "data/layouts/Route31/map.bin"
@@ -236,7 +236,7 @@
       "height": 120,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_Violet",
       "border_filepath": "data/layouts/Route32/border.bin",
       "blockdata_filepath": "data/layouts/Route32/map.bin"
@@ -248,7 +248,7 @@
       "height": 26,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_Violet",
       "border_filepath": "data/layouts/Route33/border.bin",
       "blockdata_filepath": "data/layouts/Route33/map.bin"
@@ -777,7 +777,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_AzaleaGym",
+      "secondary_tileset": "gTileset_RecoloredAzaleaGym",
       "border_filepath": "data/layouts/AzaleaTown_Gym/border.bin",
       "blockdata_filepath": "data/layouts/AzaleaTown_Gym/map.bin"
     },
@@ -1544,7 +1544,7 @@
       "height": 40,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/UnionCave_1F/border.bin",
       "blockdata_filepath": "data/layouts/UnionCave_1F/map.bin"
@@ -1604,7 +1604,7 @@
       "height": 40,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/UnionCave_B1F/border.bin",
       "blockdata_filepath": "data/layouts/UnionCave_B1F/map.bin"
@@ -1628,7 +1628,7 @@
       "height": 20,
       "border_width": 2,
       "border_height": 2,
-      "primary_tileset": "gTileset_General",
+      "primary_tileset": "gTileset_RecoloredGeneral",
       "secondary_tileset": "gTileset_RockTunnel",
       "border_filepath": "data/layouts/SlowpokeWell_B1F/border.bin",
       "blockdata_filepath": "data/layouts/SlowpokeWell_B1F/map.bin"
@@ -5412,6 +5412,18 @@
       "secondary_tileset": "gTileset_RadioTower",
       "border_filepath": "data/layouts/GoldenrodCity_DeptStore_B1F/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DeptStore_B1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE30_BERRY_MANS_HOUSE",
+      "name": "Route30_BerryMansHouse_Layout",
+      "width": 11,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Route30_BerryMansHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Route30_BerryMansHouse/map.bin"
     }
   ]
 }

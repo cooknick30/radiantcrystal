@@ -181,6 +181,11 @@
 #define MON_DATA_SPEED2            86
 #define MON_DATA_SPATK2            87
 #define MON_DATA_SPDEF2            88
+#define MON_DATA_HP_STAT_EXP       89
+#define MON_DATA_ATK_STAT_EXP      90
+#define MON_DATA_DEF_STAT_EXP      91
+#define MON_DATA_SPEED_STAT_EXP    92
+#define MON_DATA_SPECIAL_STAT_EXP  93
 
 #define MIN_LEVEL 1
 #define MAX_LEVEL 100

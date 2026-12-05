@@ -4048,7 +4048,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 4,
             "mons": [
               [
                 {
@@ -5322,7 +5322,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 20,
+            "encounter_rate": 4,
             "mons": [
               [
                 {
@@ -5466,7 +5466,7 @@
                 },
                 {
                   "min_level": 5,
-                  "max_level": 2,
+                  "max_level": 5,
                   "species": "SPECIES_VENONAT"
                 },
                 {
@@ -11635,7 +11635,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 20,
+            "encounter_rate": 10,
             "mons": [
               [
                 {
@@ -21004,7 +21004,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 20,
+            "encounter_rate": 10,
             "mons": [
               [
                 {
@@ -21476,7 +21476,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 20,
+            "encounter_rate": 10,
             "mons": [
               [
                 {
@@ -21535,8 +21535,8 @@
                   "species": "SPECIES_WEEDLE"
                 },
                 {
-                  "min_level": 5,
-                  "max_level": 5,
+                  "min_level": 4,
+                  "max_level": 4,
                   "species": "SPECIES_HOPPIP"
                 }
               ],
@@ -21597,8 +21597,8 @@
                   "species": "SPECIES_WEEDLE"
                 },
                 {
-                  "min_level": 5,
-                  "max_level": 5,
+                  "min_level": 4,
+                  "max_level": 4,
                   "species": "SPECIES_HOPPIP"
                 }
               ],
@@ -21659,8 +21659,8 @@
                   "species": "SPECIES_ZUBAT"
                 },
                 {
-                  "min_level": 5,
-                  "max_level": 5,
+                  "min_level": 4,
+                  "max_level": 4,
                   "species": "SPECIES_HOOTHOOT"
                 }
               ]
@@ -22109,7 +22109,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 20,
+            "encounter_rate": 10,
             "mons": [
               [
                 {
@@ -22742,7 +22742,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 4,
+            "encounter_rate": 10,
             "mons": [
               [
                 {
@@ -23289,7 +23289,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 20,
+            "encounter_rate": 10,
             "mons": [
               [
                 {
@@ -31481,7 +31481,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 2,
             "mons": [
               [
                 {
@@ -32744,7 +32744,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 6,
             "mons": [
               [
                 {
@@ -33186,7 +33186,7 @@
             ]
           },
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 6,
             "mons": [
               [
                 {

@@ -1571,20 +1571,11 @@ static void InitCardFlipTable(u8 taskId)
 static void DisplayInitialPlayMessage(void)
 {
     DrawDialogueFrame(WIN_TEXT, 0);
-
-    if (GetCoins() >= sCardFlip->numCoinsEntry)
-    {
-        ConvertIntToDecimalStringN(gStringVar1, sCardFlip->numCoinsEntry, 0, 3);
-        StringExpandPlaceholders(gStringVar2, sPlayTheGamePromptText);
-        AddTextPrinterParameterized(WIN_TEXT, 2, gStringVar2, 0, 1, 0, NULL);
-
-        CopyWindowToVram(WIN_TEXT, 3);
-        sCardFlip->state = CARD_FLIP_STATE_PLAY_PROMPT;
-    }
-    else
-    {
-        sCardFlip->state = CARD_FLIP_NOT_ENOUGH_COINS;
-    }
+    ConvertIntToDecimalStringN(gStringVar1, sCardFlip->numCoinsEntry, 0, 3);
+    StringExpandPlaceholders(gStringVar2, sPlayTheGamePromptText);
+    AddTextPrinterParameterized(WIN_TEXT, 2, gStringVar2, 0, 1, 0, NULL);
+    CopyWindowToVram(WIN_TEXT, 3);
+    sCardFlip->state = CARD_FLIP_STATE_PLAY_PROMPT;
 }
 
 static void DisplayInitialPlayPrompt(void)
@@ -1615,6 +1606,12 @@ static void ProcessPlayPromptInput(void)
 
 static void DealCards(u8 taskId)
 {
+    // Original DeductCoins runs after the initial/12-round shuffle.
+    if (GetCoins() < sCardFlip->numCoinsEntry)
+    {
+        sCardFlip->state = CARD_FLIP_NOT_ENOUGH_COINS;
+        return;
+    }
     ShowHelpBar(sHelpBar_Select);
     ChangeCoinAmount(-sCardFlip->numCoinsEntry, 0);
 
@@ -1627,7 +1624,7 @@ static void DealCards(u8 taskId)
     gSprites[sCardFlip->cardBackSpriteIds[0]].data[0] = taskId;
     gSprites[sCardFlip->cardBackSpriteIds[0]].data[1] = 0;
     gSprites[sCardFlip->cardBackSpriteIds[1]].data[0] = taskId;
-    gSprites[sCardFlip->cardBackSpriteIds[0]].data[1] = 1;
+    gSprites[sCardFlip->cardBackSpriteIds[1]].data[1] = 1;
 
     StartUIAnim(taskId, CARD_FLIP_STATE_CHOOSE_CARD);
 }
@@ -1677,14 +1674,8 @@ static void PlaceBet(void)
 
 static bool8 IsValidBetType(u8 betType)
 {
-    int i;
-    for (i = 0; i < NUM_CARDS; i++)
-    {
-        if (sBetTypeCards[betType][i] && !gSprites[sCardFlip->cardNumberSpriteIds[i]].invisible)
-            return TRUE;
-    }
-
-    return FALSE;
+    // Crystal accepts every real cursor bet, even a discarded exact card.
+    return betType < ARRAY_COUNT(sBetTypeCards);
 }
 
 static const struct SpriteTemplate *const sBetSpriteTemplates[] = {
@@ -1809,19 +1800,12 @@ static void ProcessPlayAgainPromptInput(u8 taskId)
     {
         ClearDialogWindowAndFrame(0, TRUE);
         RemoveCardNumberFromBoard(CARD_ID(sCardFlip->drawnCard));
-        if (GetCoins() >= sCardFlip->numCoinsEntry)
-        {
-            gSprites[sCardFlip->cardFrontSpriteId].data[0] = taskId;
-            gSprites[sCardFlip->cardFrontSpriteId].callback = SlideOutCard;
-            if (sCardFlip->deckTop >= NUM_CARDS)
-                StartUIAnim(taskId, CARD_FLIP_STATE_SHUFFLE_DECK_MESSAGE);
-            else
-                StartUIAnim(taskId, CARD_FLIP_STATE_PLAY_DEAL_CARDS);
-        }
+        gSprites[sCardFlip->cardFrontSpriteId].data[0] = taskId;
+        gSprites[sCardFlip->cardFrontSpriteId].callback = SlideOutCard;
+        if (sCardFlip->deckTop >= NUM_CARDS)
+            StartUIAnim(taskId, CARD_FLIP_STATE_SHUFFLE_DECK_MESSAGE);
         else
-        {
-            sCardFlip->state = CARD_FLIP_NOT_ENOUGH_COINS;
-        }
+            StartUIAnim(taskId, CARD_FLIP_STATE_PLAY_DEAL_CARDS);
     }
     else if (selection == 1 || selection == MENU_B_PRESSED)
     {
@@ -1886,7 +1870,7 @@ static void InitCoinDigitSprites(void)
 
 static void InitMonIcons(void)
 {
-    sCardFlip->suitSpriteIds[2] = CreateMonIcon(SPECIES_PIKACHU, SpriteCallbackDummy, 136, 40, 3, 0, 0);
+    sCardFlip->suitSpriteIds[0] = CreateMonIcon(SPECIES_PIKACHU, SpriteCallbackDummy, 136, 40, 3, 0, 0);
     sCardFlip->suitSpriteIds[1] = CreateMonIcon(SPECIES_JIGGLYPUFF, SpriteCallbackDummy, 166, 40, 3, 0, 0);
     sCardFlip->suitSpriteIds[2] = CreateMonIcon(SPECIES_POLIWAG, SpriteCallbackDummy, 196, 40, 3, 0, 0);
     sCardFlip->suitSpriteIds[3] = CreateMonIcon(SPECIES_ODDISH, SpriteCallbackDummy, 226, 40, 3, 0, 0);
@@ -2018,30 +2002,28 @@ static void ExitCardFlip(void)
 
 static void ResetAndShuffleCardDeck(void)
 {
-    int i, suit;
-    int cardIndex, swapIndex;
-    u8 temp;
+    int i;
+    u8 card = NUM_CARDS - 1;
+    u8 slot;
 
-    for (i = 0; i < NUM_NUMBERS; i++)
+    // Crystal CardFlip_ShuffleDeck places23..1 into random empty slots.
+    // Zero is both the empty sentinel and the final unplaced card.
+    for (i = 0; i < NUM_CARDS; i++)
+        sCardFlip->cardDeck[i] = 0;
+    while (card != 0)
     {
-        for (suit = 0; suit < NUM_SUITS; suit++)
-            sCardFlip->cardDeck[suit * NUM_NUMBERS + i] = CARD(i, suit);
+        slot = Random() & 31;
+        if (slot >= NUM_CARDS || sCardFlip->cardDeck[slot] != 0)
+            continue;
+        sCardFlip->cardDeck[slot] = card--;
     }
-
-    // Swap the place of cards twice each.
-    // This probably isn't the most sound shuffling algorithm, but
-    // it's probably good enough.
-    for (i = 0; i < NUM_CARDS * 2; i++)
+    // Original IDs are rank*4+suit; retain the GBA graphics encoding only.
+    for (i = 0; i < NUM_CARDS; i++)
     {
-        cardIndex = i % NUM_CARDS;
-        swapIndex = Random() % NUM_CARDS;
-        temp = sCardFlip->cardDeck[cardIndex];
-        sCardFlip->cardDeck[cardIndex] = sCardFlip->cardDeck[swapIndex];
-        sCardFlip->cardDeck[swapIndex] = temp;
+        card = sCardFlip->cardDeck[i];
+        sCardFlip->cardDeck[i] = CARD(card / NUM_SUITS, card % NUM_SUITS);
     }
-
     sCardFlip->deckTop = 0;
-
     ShowAllCardNumbers();
     ResetAllRoundCounters();
 }
@@ -2214,9 +2196,8 @@ static void FlipOverCardStart(struct Sprite *sprite)
 
     if (sprite->affineAnimEnded)
     {
-        // Randomly choose one of the top two cards.  The actual card the player
-        // selected does not matter.
-        card = sCardFlip->cardDeck[sCardFlip->deckTop + (Random() & 1)];
+        // Original wDeck[round*2 + wCardFlipWhichCard], with no RNG draw.
+        card = sCardFlip->cardDeck[sCardFlip->deckTop + sCardFlip->selectedCardIndex];
         sCardFlip->deckTop += 2; // Two cards were drawn fromm the deck.
         sCardFlip->drawnCard = card;
         LoadCardGfx(CARD_ID(card));

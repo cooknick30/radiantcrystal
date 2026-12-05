@@ -1,11 +1,11 @@
-const OBJ_TAUNT_WOMAN = 1
+const OBJ_SWEET_SCENT_WOMAN = 1
 
 mapscripts Route34_IlexNorthGatehouse_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_FOREST_IS_RESTLESS))
         {
-            setobjectxyperm(OBJ_TAUNT_WOMAN, 4, 9)
-            setobjectmovementtype(OBJ_TAUNT_WOMAN, MOVEMENT_TYPE_FACE_UP)
+            setobjectxyperm(OBJ_SWEET_SCENT_WOMAN, 4, 9)
+            setobjectmovementtype(OBJ_SWEET_SCENT_WOMAN, MOVEMENT_TYPE_FACE_UP)
         }
     }
 }
@@ -17,29 +17,27 @@ script Route34_IlexNorthGatehouse_EventScript_TauntWoman {
     {
         msgbox("Something's wrong in ILEX FOREST…\n"
                "You should stay away right now.")
+        release
+        end
     }
-	elif (!flag(FLAG_RECEIVED_TM12_TAUNT))
+	if (!flag(FLAG_RECEIVED_TM12_SWEET_SCENT))
 	{
-		msgbox("Oh, honey.\n"
-               "You're making a POKéDEX?\p"
-               "It must be hard battling so many\n"
-               "different kinds of POKéMON.\p"
-               "Try using this TM on them.")
-		giveitem(ITEM_TM12)
+		msgbox("Oh, honey. You're making a POKéDEX?\p"
+               "It must be hard if POKéMON won't\n"
+               "appear. Try using this TM.")
+		giveitem(ITEM_TM12_SWEET_SCENT)
 		if (!var(VAR_RESULT))
 		{
 			goto(Common_EventScript_ShowBagIsFull)
 		}
 		else
 		{
-			setflag(FLAG_RECEIVED_TM12_TAUNT)
+			setflag(FLAG_RECEIVED_TM12_SWEET_SCENT)
 		}
 	}
-	msgbox("It's TAUNT, which I think is a\n"
-           "pretty sweet move.\p"
-           "Use it in battle, and the opponent\n"
-           "can only use moves that damage\l"
-           "your POKéMON for a bit.")
+	msgbox("It's SWEET SCENT.\p"
+           "Use it wherever POKéMON appear.\p"
+           "POKéMON will be enticed by it.")
 	release
 }
 

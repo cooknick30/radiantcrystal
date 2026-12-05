@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_build.h"
 #include "rtc.h"
 #include "overworld.h"
 #include "random.h"
@@ -3482,7 +3483,17 @@ void BufferMonNickname(void)
 
 void IsMonOTIDNotPlayers(void)
 {
-    if (GetPlayerIDAsU32() == GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_OT_ID, NULL))
+    u32 playerId = GetPlayerIDAsU32();
+    u32 monId = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_OT_ID, NULL);
+    if (CheckSaveBlockMagic()
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(GOLDENROD_CITY_NAME_RATERS_HOUSE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(GOLDENROD_CITY_NAME_RATERS_HOUSE))
+    {
+        // Original CheckIfMonIsYourOT compares the two public ID bytes.
+        playerId &= 0xFFFF;
+        monId &= 0xFFFF;
+    }
+    if (playerId == monId)
         gSpecialVar_Result = FALSE;
     else
         gSpecialVar_Result = TRUE;

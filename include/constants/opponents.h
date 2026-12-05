@@ -856,12 +856,44 @@
 #define TRAINER_LEAF                        852
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_AMY_AND_MAY_REVERSED         855
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
-//       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
-//       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
+// CRYSTAL_PHONE_REMATCH_BEGIN
+#define TRAINER_CRYSTAL_PHONE_JOEY_1 856
+#define TRAINER_CRYSTAL_PHONE_JOEY_2 857
+#define TRAINER_CRYSTAL_PHONE_JOEY_3 858
+#define TRAINER_CRYSTAL_PHONE_JOEY_4 859
+#define TRAINER_CRYSTAL_PHONE_WADE_1 860
+#define TRAINER_CRYSTAL_PHONE_WADE_2 861
+#define TRAINER_CRYSTAL_PHONE_WADE_3 862
+#define TRAINER_CRYSTAL_PHONE_WADE_4 863
+#define TRAINER_CRYSTAL_PHONE_RALPH_1 864
+#define TRAINER_CRYSTAL_PHONE_RALPH_2 865
+#define TRAINER_CRYSTAL_PHONE_RALPH_3 866
+#define TRAINER_CRYSTAL_PHONE_RALPH_4 867
+#define TRAINER_CRYSTAL_PHONE_LIZ_1 868
+#define TRAINER_CRYSTAL_PHONE_LIZ_2 869
+#define TRAINER_CRYSTAL_PHONE_LIZ_3 870
+#define TRAINER_CRYSTAL_PHONE_LIZ_4 871
+#define TRAINER_CRYSTAL_PHONE_ANTHONY_1 872
+#define TRAINER_CRYSTAL_PHONE_ANTHONY_2 873
+#define TRAINER_CRYSTAL_PHONE_ANTHONY_3 874
+#define TRAINER_CRYSTAL_PHONE_ANTHONY_4 875
+#define TRAINER_CRYSTAL_PHONE_TODD_1 876
+#define TRAINER_CRYSTAL_PHONE_TODD_2 877
+#define TRAINER_CRYSTAL_PHONE_TODD_3 878
+#define TRAINER_CRYSTAL_PHONE_TODD_4 879
+#define TRAINER_CRYSTAL_PHONE_GINA_1 880
+#define TRAINER_CRYSTAL_PHONE_GINA_2 881
+#define TRAINER_CRYSTAL_PHONE_GINA_3 882
+#define TRAINER_CRYSTAL_PHONE_GINA_4 883
+// CRYSTAL_PHONE_REMATCH_END
 
-#define TRAINERS_COUNT                      855
+// Data-only phone rematch IDs856..875 share their tier0 defeated flags.
+// Do not expand MAX_TRAINERS_COUNT or shift save flags; normalize IDs
+// through CrystalPhoneBaseTrainerId at every trainer-flag boundary.
+
+#define TRAINERS_COUNT                      884
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

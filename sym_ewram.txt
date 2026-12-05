@@ -95,6 +95,7 @@
 	.include "src/region_map.o"
 	.include "src/decoration.o"
 	.include "src/slot_machine.o"
+	.include "src/crystal_slots.o"
 	.include "src/battle_ai_script_commands.o"
 	.include "src/fldeff_misc.o"
 	.include "src/pokeblock.o"
@@ -161,3 +162,4 @@
 	.include "src/bug_catching_contest.o"
 	.include "src/phone_script.o"
 	.include "src/buenas_password.o"
+	.include "src/crystal_phone.o"

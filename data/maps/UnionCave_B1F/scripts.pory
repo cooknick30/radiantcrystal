@@ -23,3 +23,9 @@ script UnionCave_B1F_EventScript_Calvin {
 	msgbox(UnionCave_B1F_Text_CalvinPostBattle, MSGBOX_DEFAULT)
 	release
 }
+
+// Original Crystal pickup; retain the map object's existing collected flag.
+script UnionCave_B1F_EventScript_ItemTM39 {
+    finditem(ITEM_TM39_SWIFT)
+    end
+}

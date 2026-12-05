@@ -574,3 +574,16 @@ gSpecials:: @ 81DBA64
 	def_special CheckForGiftMonAndTakeMail
 	def_special GiveOddEgg
 	def_special DoMiniCredits
+	def_special CrystalTutorialCurrentBoxSpace
+
+	def_special GoldenrodRooftopSale
+
+	def_special GetLeadMonIndex
+	def_special CrystalDaycareServicesReady
+	def_special CrystalDaycareValidateDeposit
+	def_special CrystalDaycareGetSlotState
+	def_special CrystalExchangeEonMail
+
+	def_special CrystalDaycareRefreshYard
+	def_special CrystalDaycarePrepareYardTalk
+	def_special CrystalDaycarePrepareYardCompatibility

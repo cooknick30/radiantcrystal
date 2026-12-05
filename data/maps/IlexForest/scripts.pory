@@ -24,9 +24,11 @@ const POS10_Y = 37
 mapscripts IlexForest_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_LANDMARK_ILEX_FOREST)
+        if (!flag(FLAG_RECEIVED_HM01))
+        {
 		switch (var(VAR_ILEX_FARFETCHD_STATE))
 		{
-		default:
+		case 1:
 			setobjectxyperm(OBJ_FARFETCHD, POS1_X, POS1_Y)
 		case 2:
 			setobjectxyperm(OBJ_FARFETCHD, POS2_X, POS2_Y)
@@ -47,6 +49,7 @@ mapscripts IlexForest_MapScripts {
 		case 10:
 			setobjectxyperm(OBJ_FARFETCHD, POS10_X, POS10_Y)
 		}
+        }
     }
 }
 
@@ -232,8 +235,7 @@ script IlexForest_EventScript_Farfetchd {
 			setflag(FLAG_HIDE_AZALEA_TOWN_CHARCOAL_KILN_MASTER)
 			setflag(FLAG_FETCHED_FARFETCHD)
 		case DIR_SOUTH:
-		case DIR_NORTH:
-			applymovement(OBJ_FARFETCHD, IlexForest_Movement_Farfetchd_9to8NorthSouth)
+			applymovement(OBJ_FARFETCHD, IlexForest_Movement_Farfetchd_9to8South)
 			delay(18)
 			playse(SE_WALL_HIT)
 			waitmovement(0)
@@ -377,7 +379,7 @@ movement IlexForest_Movement_Farfetchd_9to10 {
 	walk_fast_up * 6
 }
 
-movement IlexForest_Movement_Farfetchd_9to8NorthSouth {
+movement IlexForest_Movement_Farfetchd_9to8South {
 	walk_fast_left * 3
 	lock_facing_direction
 	jump_2_right
@@ -436,6 +438,10 @@ script IlexForest_EventScript_Master {
 			   "I know!\n"
 			   "Here, take this.")
 		giveitem(ITEM_HM01)
+        if (!var(VAR_RESULT))
+        {
+            goto(Common_EventScript_ShowBagIsFull)
+        }
 		setflag(FLAG_RECEIVED_HM01)
 		msgbox("That's the CUT HM. Teach that to a\n"
 			   "POKéMON to clear small trees.\p"
@@ -447,6 +453,27 @@ script IlexForest_EventScript_Master {
 		clearflag(FLAG_HIDE_AZALEA_TOWN_CHARCOAL_KILN_APPRENTICE_FARFETCHD)
 	}
 	release
+}
+
+// Original one-time item reward. The inherited repeat tutor is not bound here.
+script IlexForest_EventScript_HeadbuttGift {
+    lock
+    faceplayer
+    if (!flag(FLAG_RECEIVED_TM02_HEADBUTT))
+    {
+        msgbox("What am I doing?\p"
+               "I'm shaking trees using HEADBUTT.\p"
+               "It's fun. Here, you try it too!")
+        giveitem(ITEM_TM02_HEADBUTT)
+        if (!var(VAR_RESULT))
+        {
+            goto(Common_EventScript_ShowBagIsFull)
+        }
+        setflag(FLAG_RECEIVED_TM02_HEADBUTT)
+    }
+    msgbox("Rattle trees with HEADBUTT.\n"
+           "Sometimes, sleeping POKéMON fall out.")
+    release
 }
 
 script IlexForest_EventScript_Wayne {

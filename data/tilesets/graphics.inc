@@ -1,4 +1,30 @@
 	.align 2
+gTilesetPalettes_RecoloredGeneral::
+	.incbin "data/tilesets/primary/recolored_general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/recolored_general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/recolored_general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/recolored_general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/recolored_general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/recolored_general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/recolored_general/palettes/06.gbapal"
+
+	.align 2
+gTilesetPalettes_RecoloredNewBark::
+	.incbin "data/tilesets/secondary/new_bark/palettes/00.gbapal"
+	.incbin "data/tilesets/secondary/new_bark/palettes/01.gbapal"
+	.incbin "data/tilesets/secondary/new_bark/palettes/02.gbapal"
+	.incbin "data/tilesets/secondary/new_bark/palettes/03.gbapal"
+	.incbin "data/tilesets/secondary/new_bark/palettes/04.gbapal"
+	.incbin "data/tilesets/secondary/new_bark/palettes/05.gbapal"
+	.incbin "data/tilesets/secondary/new_bark/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/recolored_new_bark/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/recolored_new_bark/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/recolored_new_bark/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/recolored_new_bark/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/recolored_new_bark/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/recolored_new_bark/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_NewBark:: @ 8339E08
 	.incbin "data/tilesets/secondary/new_bark/tiles.4bpp.lz"
 
@@ -1800,3 +1826,35 @@ gTilesetPalOverride_DeptStore09NoWin::
 	.align 2
 gTilesetPalOverride_DeptStore09Win::
 	.incbin "data/tilesets/secondary/department_store/palettes/09_over_win.gbapal"
+
+	.align 2
+gTilesetPalettes_RecoloredAzalea::
+	.incbin "data/tilesets/secondary/azalea/palettes/00.gbapal"
+	.incbin "data/tilesets/secondary/azalea/palettes/01.gbapal"
+	.incbin "data/tilesets/secondary/azalea/palettes/02.gbapal"
+	.incbin "data/tilesets/secondary/azalea/palettes/03.gbapal"
+	.incbin "data/tilesets/secondary/azalea/palettes/04.gbapal"
+	.incbin "data/tilesets/secondary/azalea/palettes/05.gbapal"
+	.incbin "data/tilesets/secondary/azalea/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea/palettes/12.gbapal"
+
+	.align 2
+gTilesetPalettes_RecoloredAzaleaGym::
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/00.gbapal"
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/01.gbapal"
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/02.gbapal"
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/03.gbapal"
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/04.gbapal"
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/05.gbapal"
+	.incbin "data/tilesets/secondary/azalea_gym/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/12.gbapal"

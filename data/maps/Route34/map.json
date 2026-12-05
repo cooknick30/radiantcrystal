@@ -38,7 +38,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "6",
+      "trainer_sight_or_berry_tree_id": "5",
       "script": "Route34_EventScript_Todd",
       "flag": "0"
     },
@@ -53,7 +53,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "Route34_EventScript_Samuel",
       "flag": "0"
     },
@@ -68,7 +68,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "Route34_EventScript_Ian",
       "flag": "0"
     },
@@ -83,7 +83,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "Route34_EventScript_Gina",
       "flag": "0"
     },
@@ -134,33 +134,33 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_SENTRET",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_E",
       "in_connection": false,
       "x": 21,
       "y": 24,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "Route34_EventScript_CrystalDaycareMon1",
+      "flag": "FLAG_HIDE_CRYSTAL_DAYCARE_MON_1"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MARILL",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_F",
       "in_connection": false,
       "x": 23,
       "y": 23,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "Route34_EventScript_CrystalDaycareMon2",
+      "flag": "FLAG_HIDE_CRYSTAL_DAYCARE_MON_2"
     },
     {
       "type": "original",
@@ -174,7 +174,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "Route34_EventScript_LegacyDecorationDormant",
       "flag": "0"
     },
     {
@@ -268,9 +268,7 @@
       "dest_warp_id": 1
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",

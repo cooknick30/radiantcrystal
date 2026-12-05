@@ -11,7 +11,7 @@ AzaleaTown_Gym_EventScript_Bugsy_1:
 	return
 
 AzaleaTown_Gym_EventScript_Bugsy_2:
-	goto AzaleaTown_Gym_EventScript_GiveSteelWing
+	goto AzaleaTown_Gym_EventScript_GiveFuryCutter
 	goto AzaleaTown_Gym_EventScript_Bugsy_1
 
 
@@ -24,25 +24,25 @@ AzaleaTown_Gym_EventScript_BugsyDefeated::
 	setflag FLAG_DEFEATED_AZALEA_GYM
 	setflag FLAG_BADGE02_GET
 	setgymtrainers 2
-	goto AzaleaTown_Gym_EventScript_GiveSteelWing
+	goto AzaleaTown_Gym_EventScript_GiveFuryCutter
 	return
 
 
-AzaleaTown_Gym_EventScript_GiveSteelWing::
-	msgbox AzaleaTown_Gym_EventScript_GiveSteelWing_Text_0
-	checkitemspace ITEM_TM47, 1
+AzaleaTown_Gym_EventScript_GiveFuryCutter::
+	msgbox AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_0
+	checkitemspace ITEM_TM49_FURY_CUTTER, 1
 	compare VAR_RESULT, 0
-	goto_if_eq AzaleaTown_Gym_EventScript_GiveSteelWing_2
-	givetmhm_msg AzaleaTown_Gym_EventScript_GiveSteelWing_Text_1, ITEM_TM47
+	goto_if_eq AzaleaTown_Gym_EventScript_GiveFuryCutter_2
+	givetmhm_msg AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_1, ITEM_TM49_FURY_CUTTER
 	setflag FLAG_GOT_TM47_FROM_BUGSY
-	msgbox AzaleaTown_Gym_EventScript_GiveSteelWing_Text_2
-AzaleaTown_Gym_EventScript_GiveSteelWing_1:
+	msgbox AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_2
+AzaleaTown_Gym_EventScript_GiveFuryCutter_1:
 	release
 	return
 
-AzaleaTown_Gym_EventScript_GiveSteelWing_2:
+AzaleaTown_Gym_EventScript_GiveFuryCutter_2:
 	goto Common_EventScript_ShowBagIsFull
-	goto AzaleaTown_Gym_EventScript_GiveSteelWing_1
+	goto AzaleaTown_Gym_EventScript_GiveFuryCutter_1
 
 
 AzaleaTown_Gym_EventScript_GymGuide::
@@ -91,15 +91,27 @@ AzaleaTown_Gym_EventScript_Josh::
 
 
 AzaleaTown_Gym_EventScript_Amy::
-	trainerbattle_double TRAINER_AMY_AND_MAY, AzaleaTown_Gym_Text_AmyIntro, AzaleaTown_Gym_Text_AmyAndMayDefeat, AzaleaTown_Gym_Text_AmyNotEnoughMons
+	trainerbattle_single TRAINER_AMY_AND_MAY, AzaleaTown_Gym_Text_AmyIntro, AzaleaTown_Gym_Text_AmyAndMayDefeat, AzaleaTown_Gym_EventScript_AmyVictory
 	msgbox AzaleaTown_Gym_Text_AmyPostBattle, MSGBOX_AUTOCLOSE
 	return
 
 
 AzaleaTown_Gym_EventScript_May::
-	trainerbattle_double TRAINER_AMY_AND_MAY, AzaleaTown_Gym_Text_MayIntro, AzaleaTown_Gym_Text_AmyAndMayDefeat, AzaleaTown_Gym_Text_MayNotEnoughMons
+	trainerbattle_single TRAINER_AMY_AND_MAY_REVERSED, AzaleaTown_Gym_Text_MayIntro, AzaleaTown_Gym_Text_AmyAndMayDefeat, AzaleaTown_Gym_EventScript_MayVictory
 	msgbox AzaleaTown_Gym_Text_MayPostBattle, MSGBOX_AUTOCLOSE
 	return
+
+
+AzaleaTown_Gym_EventScript_AmyVictory::
+	settrainerflag TRAINER_AMY_AND_MAY_REVERSED
+	releaseall
+	end
+
+
+AzaleaTown_Gym_EventScript_MayVictory::
+	settrainerflag TRAINER_AMY_AND_MAY
+	releaseall
+	end
 
 
 AzaleaTown_Gym_EventScript_Bugsy_Text_0:
@@ -111,7 +123,7 @@ AzaleaTown_Gym_EventScript_BugsyDefeated_Text_0:
 	.string "{PLAYER} received the HIVEBADGE\n"
 	.string "from BUGSY.$"
 
-AzaleaTown_Gym_EventScript_GiveSteelWing_Text_0:
+AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_0:
 	.string "Do you know the benefits of the\n"
 	.string "HIVEBADGE?\p"
 	.string "If you have it, POKéMON up to Lv.\n"
@@ -120,15 +132,17 @@ AzaleaTown_Gym_EventScript_GiveSteelWing_Text_0:
 	.string "to use it outside of battle, too.\p"
 	.string "Here, I also want you to have this.$"
 
-AzaleaTown_Gym_EventScript_GiveSteelWing_Text_1:
-	.string "{PLAYER} received TM47\n"
+AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_1:
+	.string "{PLAYER} received TM49\n"
 	.string "from BUGSY.$"
 
-AzaleaTown_Gym_EventScript_GiveSteelWing_Text_2:
-	.string "TM47 contains STEEL WING.\p"
-	.string "After attacking, it has a one-in-ten\n"
-	.string "chance of raising your DEFENSE.\l"
-	.string "Isn't that great?$"
+AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_2:
+	.string "TM49 contains FURY CUTTER.\p"
+	.string "If you don't miss, it gets stronger\n"
+	.string "every turn.\p"
+	.string "The longer your battle goes, the\n"
+	.string "better it gets.\p"
+	.string "Isn't that great? I discovered it!$"
 
 AzaleaTown_Gym_EventScript_GymGuide_Text_0:
 	.string "Well done! That was a great clash\n"

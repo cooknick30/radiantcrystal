@@ -25,112 +25,72 @@ script RadioTower_1F_EventScript_LuckyNumberMan {
     lock
     faceplayer
     dotimebasedevents
-    if (var(VAR_POKELOT_PRIZE_ITEM) != ITEM_NONE)
-    {
-        goto(RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier)
-    }
-    elif (flag(FLAG_DAILY_PICKED_LOTO_TICKET))
+    msgbox("Hi, are you here for the LUCKY\n"
+           "NUMBER SHOW?\p"
+           "Want me to check the ID numbers\n"
+           "of your POKéMON?\p"
+           "If you get lucky, you win a prize.")
+    special(RetrieveLotteryNumber)
+    if (!var(VAR_0x8007) || flag(FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED))
     {
         goto(RadioTower_1F_EventScript_LuckyNumberMan_GameEnded)
     }
+    copyvar(VAR_0x8008, VAR_RESULT)
+    special(BufferLottoTicketNumber)
+    msgbox("This week's ID number is {STR_VAR_1}.")
+    closemessage
+    applymovement(LUCKY_NUMBER_MAN, RadioTower_1F_Movement_LuckyNumberManToPC)
+    waitmovement(0)
+    msgbox("Let's see if you have a match.")
+    closemessage
+    message("…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…")
+    playfanfare(MUS_RG_DEX_RATING)
+    waitfanfare
+    special(PickLotteryCornerTicket)
+    waitmessage
+    closemessage
+    applymovement(LUCKY_NUMBER_MAN, RadioTower_1F_Movement_LuckyNumberManToPlayer)
+    waitmovement(0)
+    if (!var(VAR_0x8004))
+    {
+        msgbox("Nope, none of your ID numbers match.")
+    }
     else
     {
-        msgbox("Hi, are you here for the LUCKY\n"
-               "NUMBER SHOW?\p"
-               "Want me to check the ID numbers\n"
-               "of your POKéMON?\p"
-               "If you get lucky, you win a prize.\n"
-               "How about it?", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES)
+        if (var(VAR_0x8006) == 0)
         {
-            setflag(FLAG_DAILY_PICKED_LOTO_TICKET)
-            special(RetrieveLotteryNumber)
-            copyvar(VAR_0x8008, VAR_RESULT)
-            special(BufferLottoTicketNumber)
-            msgbox("Today's ID number is {STR_VAR_1}.")
-            closemessage
-            applymovement(LUCKY_NUMBER_MAN, RadioTower_1F_Movement_LuckyNumberManToPC)
-            waitmovement(0)
-            msgbox("Let's see if you have a match.")
-            closemessage
-            playse(SE_PC_ON)
-            waitse
-            message("…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}")
-            playfanfare(MUS_RG_DEX_RATING)
-            waitfanfare
-            special(PickLotteryCornerTicket)
-            waitmessage
-            closemessage
-            playse(SE_PC_OFF)
-            waitse
-            applymovement(LUCKY_NUMBER_MAN, RadioTower_1F_Movement_LuckyNumberManToPlayer)
-            waitmovement(0)
-            if (var(VAR_0x8004) == 0)
-            {
-                msgbox("Nope, none of your ID numbers match.\n"
-                       "Please try again tomorrow!")
-            }
-            else
-            {
-                incrementgamestat(GAME_STAT_WON_POKEMON_LOTTERY)
-                if (var(VAR_0x8006) == 0)
-                {
-                    msgbox("Congratulations!\p"
-                           "The ID number of your team's\n"
-                           "{STR_VAR_1} matches today's\l"
-                           "LUCKY NUMBER!")
-                }
-                elif (var(VAR_0x8006) == 1)
-                {
-                    msgbox("Congratulations!\p"
-                           "The ID number of your PC-boxed\n"
-                           "{STR_VAR_1} matches today's\l"
-                           "LUCKY NUMBER!")
-                }
-                bufferitemname(0, VAR_0x8005)
-                switch (var(VAR_0x8004))
-                {
-                    case 1:
-                        msgbox("Ooh, two digits matched.\p"
-                               "You've won the third prize,\n"
-                               "the {STR_VAR_1}!")
-                        break
-                    case 2:
-                        msgbox("Hey!\n"
-                               "You matched three digits!\p"
-                               "You've won the second prize,\n"
-                               "the {STR_VAR_1}!")
-                        break
-                    case 3:
-                        msgbox("Nice!\n"
-                               "Four digits matched up!\p"
-                               "You've won the first prize,\n"
-                               "the {STR_VAR_1}!")
-                        break
-                    case 4:
-                        msgbox("Wow! You have a perfect match\n"
-                               "of all five digits!\p"
-                               "We have a grand prize winner!\n"
-                               "You've won the {STR_VAR_1}!")
-                        break
-                }
-                giveitem(VAR_0x8005)
-                if (var(VAR_RESULT) == FALSE)
-                {
-                    copyvar(VAR_POKELOT_PRIZE_PLACE, VAR_0x8004)
-	                copyvar(VAR_POKELOT_PRIZE_ITEM, VAR_0x8005)
-                    goto(RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize)
-                }
-                else
-                {
-                    goto(RadioTower_1F_EventScript_LuckyNumberMan_GameEnded)
-                }
-            }
+            msgbox("The ID number of your party's\n"
+                   "{STR_VAR_1} matches the LUCKY NUMBER!")
         }
         else
         {
-            msgbox("Please do visit again.")
+            msgbox("The ID number of your PC BOX's\n"
+                   "{STR_VAR_1} matches the LUCKY NUMBER!")
         }
+        switch (var(VAR_0x8004))
+        {
+            case 1:
+                msgbox("Wow! You have a perfect match of\n"
+                       "all five numbers!\p"
+                       "We have a grand prize winner!\p"
+                       "You have won a MASTER BALL!")
+            case 2:
+                msgbox("Hey! You've matched the last three\n"
+                       "numbers!\p"
+                       "You've won second prize,\n"
+                       "an EXP. SHARE!")
+            case 3:
+                msgbox("Ooh, you've matched the last two\n"
+                       "numbers.\p"
+                       "You've won third prize, a PP UP.")
+        }
+        giveitem(VAR_0x8005)
+        if (!var(VAR_RESULT))
+        {
+            goto(RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize)
+        }
+        setflag(FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED)
+        goto(RadioTower_1F_EventScript_LuckyNumberMan_GameEnded)
     }
     release
 }
@@ -145,23 +105,6 @@ movement RadioTower_1F_Movement_LuckyNumberManToPlayer {
     face_up
 }
 
-script RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier {
-    msgbox("Ah, {PLAYER}!\n"
-           "Yes, I've been expecting you.\p"
-           "This is the prize we've been holding\n"
-           "for you.")
-    giveitem(VAR_POKELOT_PRIZE_ITEM)
-    if (var(VAR_RESULT) == FALSE)
-    {
-        goto(RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize)
-    }
-    else
-    {
-	    setvar(VAR_POKELOT_PRIZE_ITEM, ITEM_NONE)
-	    setvar(VAR_POKELOT_PRIZE_PLACE, 0)
-        goto(RadioTower_1F_EventScript_LuckyNumberMan_GameEnded)
-    }
-}
 
 script RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize {
     msgbox("You've got no room for your prize.\n"
@@ -170,7 +113,7 @@ script RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize {
 }
 
 script RadioTower_1F_EventScript_LuckyNumberMan_GameEnded {
-    msgbox("Please come back tomorrow for\n"
+    msgbox("Please come back next week for\n"
            "the next LUCKY NUMBER.")
     release
 }
@@ -278,17 +221,6 @@ script RadioTower_1F_EventScript_BenLoverGirl {
            "His sweet voice makes me melt!", MSGBOX_NPC)
 }
 
-script RadioTower_1F_EventScript_GBPlayerMan {
-    msgbox("The music here is fine, but I wish\n"
-           "they played songs from the '90s.\p"
-           "You know, they're giving away retro\n"
-           "music players at POKéMON MARTS if\l"
-           "you know the right password.\p"
-           "Uh… I think it was something like\n"
-           "“GAME BOY WAS BETTER”.\p"
-           "Because it was!\n"
-           "Get'n sync with me!", MSGBOX_NPC)
-}
 
 script RadioTower_1F_EventScript_DirectorySign {
     msgbox("1F RECEPTION\n"

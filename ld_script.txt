@@ -90,6 +90,8 @@ SECTIONS {
         src/battle_ai_switch_items.o(.text);
         src/battle_controller_link_opponent.o(.text);
         src/pokemon.o(.text);
+        src/crystal_rules.o(.text);
+        src/crystal_phone.o(.text);
         src/trig.o(.text);
         src/random.o(.text);
         src/util.o(.text);
@@ -206,6 +208,8 @@ SECTIONS {
         src/image_processing_effects.o(.text);
         src/decoration.o(.text);
         src/slot_machine.o(.text);
+        src/crystal_slots_core.o(.text);
+        src/crystal_slots.o(.text);
         src/contest_painting.o(.text);
         src/battle_ai_script_commands.o(.text);
         src/trader.o(.text);
@@ -493,6 +497,8 @@ SECTIONS {
         src/battle_ai_switch_items.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
         src/pokemon.o(.rodata);
+        src/crystal_rules.o(.rodata);
+        src/crystal_phone.o(.rodata);
         src/trig.o(.rodata);
         src/util.o(.rodata);
         src/daycare.o(.rodata);
@@ -543,6 +549,7 @@ SECTIONS {
         src/pokemon_storage_system.o(.rodata);
         src/pokemon_icon.o(.rodata);
         src/fldeff_cut.o(.rodata);
+        src/fldeff_headbutt.o(.rodata);
         src/map_name_popup.o(.rodata);
         src/item_menu_icons.o(.rodata);
         src/battle_anim_mon_movement.o(.rodata);
@@ -598,6 +605,8 @@ SECTIONS {
         data/image_processing_effects.o(.rodata);
         src/decoration.o(.rodata);
         src/slot_machine.o(.rodata);
+        src/crystal_slots_core.o(.rodata);
+        src/crystal_slots.o(.rodata);
         src/contest_painting.o(.rodata);
         src/battle_ai_script_commands.o(.rodata);
         src/trader.o(.rodata);

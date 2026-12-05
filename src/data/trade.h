@@ -1036,7 +1036,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otId = 1001,
         .conditions = {5, 5, 5, 5, 30},
         .personality = 0x7F,
-        .heldItem = ITEM_TROPIC_MAIL, 
+        .heldItem = ITEM_FLOWER_MAIL,
         .mailNum = 0,
         .otName = _("RANDY"), 
         .otGender = MALE,
@@ -1048,15 +1048,7 @@ static const struct InGameTrade sIngameTrades[] =
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =
 {
     {
-        EC_WORD_DARK,
-        EC_WORD_PLACE,
-        EC_WORD_NEAR,
-        EC_WORD_YOU,
-        EC_WORD_LET_S,
-        EC_WORD_GO,
-        EC_WORD_HAVE,
-        EC_WORD_AN,
-        EC_WORD_ADVENTURE
+        CRYSTAL_KENYA_MAIL_WORDS
     }, {
         EC_WORD_I,
         EC_WORD_WILL,

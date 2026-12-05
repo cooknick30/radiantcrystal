@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_build.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -743,7 +744,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u16 index, s32 item, u8 y)
         {
             ConvertIntToDecimalStringN(
                 gStringVar1,
-                price >> GetPriceReduction(POKENEWS_SLATEPORT),
+                price >> (CheckSaveBlockMagic() ? 0 : GetPriceReduction(POKENEWS_SLATEPORT)),
                 STR_CONV_MODE_LEFT_ALIGN,
                 5);
         }
@@ -1167,7 +1168,7 @@ static void Task_BuyMenu(u8 taskId)
 
                 if (gMartInfo.martType < MART_TYPE_DECOR)
                 {
-                    gShopDataPtr->totalCost = price >> GetPriceReduction(POKENEWS_SLATEPORT);
+                    gShopDataPtr->totalCost = price >> (CheckSaveBlockMagic() ? 0 : GetPriceReduction(POKENEWS_SLATEPORT));
                 }
                 else
                 {
@@ -1279,7 +1280,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
             price = gMartInfo.customItemPrices[gShopDataPtr->scrollOffset + gShopDataPtr->selectedRow];
         }
 
-        gShopDataPtr->totalCost = (price >> GetPriceReduction(POKENEWS_SLATEPORT)) * tItemCount;
+        gShopDataPtr->totalCost = (price >> (CheckSaveBlockMagic() ? 0 : GetPriceReduction(POKENEWS_SLATEPORT))) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else
@@ -1408,7 +1409,7 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (tItemId == ITEM_POKE_BALL && tItemCount > 9 && AddBagItem(ITEM_PREMIER_BALL, 1) == TRUE)
+        if (!CheckSaveBlockMagic() && tItemId == ITEM_POKE_BALL && tItemCount > 9 && AddBagItem(ITEM_PREMIER_BALL, 1) == TRUE)
         {
             BuyMenuDisplayMessage(taskId, gText_ThrowInPremierBall, BuyMenuReturnToItemList);
         }
@@ -1521,6 +1522,14 @@ void CreatePokemartMenu(const u16 *itemsForSale)
 {
     SetShopItemsForSale(itemsForSale, NULL);
     CreateShopMenu(MART_TYPE_NORMAL);
+    ClearItemPurchases();
+    SetShopMenuCallback(EnableBothScriptContexts);
+}
+
+void CreateCrystalSaleShopMenu(const u16 *itemsForSale, const u16 *prices)
+{
+    SetShopItemsForSale(itemsForSale, prices);
+    CreateShopMenuSkipOptions(MART_TYPE_NORMAL);
     ClearItemPurchases();
     SetShopMenuCallback(EnableBothScriptContexts);
 }

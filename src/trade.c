@@ -18,6 +18,7 @@
 #include "link_rfu.h"
 #include "load_save.h"
 #include "mail.h"
+#include "crystal_kenya_mail.h"
 #include "main.h"
 #include "mevent2.h"
 #include "mystery_gift.h"
@@ -4477,9 +4478,45 @@ static void _CreateInGameTradePokemon(u8 whichPlayerMon, u8 whichInGameTrade)
     CalculateMonStats(&gEnemyParty[0]);
 }
 
+static bool8 GiveCrystalKenya(void)
+{
+    const struct InGameTrade *trade = &sIngameTrades[INGAME_TRADE_GIFT_SPEAROW];
+    struct MailStruct mail;
+    struct Pokemon *mon;
+    u8 partyIdx;
+
+    for (partyIdx = 0; partyIdx < PARTY_SIZE; partyIdx++)
+        if (GetMonData(&gPlayerParty[partyIdx], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
+            break;
+    if (partyIdx == PARTY_SIZE)
+        return FALSE;
+
+    mon = &gPlayerParty[partyIdx];
+    /* GivePoke generates ordinary random DVs before assigning RANDY's name/ID.
+     * CreateMon's scoped Crystal branch already stores those four-bit DVs. */
+    CreateMon(mon, trade->species, trade->requestedSpecies, 32, PERSONALITY_RANDOM, 0, OT_ID_PRESET, trade->otId);
+    SetMonData(mon, MON_DATA_NICKNAME, trade->nickname);
+    SetMonData(mon, MON_DATA_OT_NAME, trade->otName);
+    SetMonData(mon, MON_DATA_OT_GENDER, &trade->otGender);
+    SetInGameTradeMail(&mail, trade);
+    if (GiveMailToMon2(mon, &mail) == 0xFF)
+    {
+        ZeroMonData(mon);
+        return FALSE;
+    }
+    CalculateMonStats(mon);
+    CalculatePlayerPartyCount();
+    UpdatePokedexForReceivedMon(partyIdx);
+    return TRUE;
+}
+
 bool8 _GivePlayerSpecialGiftMon(u8 whichSpecialMon)
 {
     u8 partyIdx;
+
+    if (whichSpecialMon == INGAME_TRADE_GIFT_SPEAROW)
+        return GiveCrystalKenya();
+
     for (partyIdx = 0; partyIdx < PARTY_SIZE; partyIdx++)
     {
         if (GetMonData(&gPlayerParty[partyIdx], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
@@ -4564,13 +4601,49 @@ static bool8 IsMonGiftMon(const struct Pokemon *mon, const struct InGameTrade *t
     return TRUE;
 }
 
+static u8 CheckCrystalRoute31Mail(u8 partyIdx)
+{
+    struct Pokemon *mon;
+    u8 mailId, other;
+
+    /* The party menu handles refusal; guard its cancel sentinel before access. */
+    if (partyIdx >= gPlayerPartyCount || partyIdx >= PARTY_SIZE)
+        return GIFTMON_NO_MAIL;
+    mon = &gPlayerParty[partyIdx];
+    if (!MonHasMail(mon))
+        return GIFTMON_NO_MAIL;
+    mailId = GetMonData(mon, MON_DATA_MAIL, NULL);
+    if (mailId >= MAIL_COUNT)
+        return GIFTMON_NO_MAIL;
+    if (!CrystalMailHasRoute31Prefix(gSaveBlock1Ptr->mail[mailId].words))
+        return GIFTMON_WRONG_MAIL;
+
+    /* Original CheckCurPartyMonFainted tests any other party HP, including Eggs.
+     * No carrier, sender, held-mail-kind, nickname, OT, ID or PID identity check. */
+    for (other = 0; other < gPlayerPartyCount; other++)
+        if (other != partyIdx && GetMonData(&gPlayerParty[other], MON_DATA_HP, NULL) != 0)
+            break;
+    if (other == gPlayerPartyCount)
+        return GIFTMON_LAST_MON;
+
+    TakeMailFromMon(mon);
+    ZeroMonData(mon);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    return GIFTMON_MATCH;
+}
+
 static u8 _CheckForGiftMonAndTakeMail(u8 partyIdx, u8 whichGiftMon)
 {
     const struct InGameTrade *trade = &sIngameTrades[whichGiftMon];
-    struct Pokemon *mon = &gPlayerParty[partyIdx];
+    struct Pokemon *mon;
     struct MailStruct *mail;
     u32 mailTID;
     int i;
+
+    if (whichGiftMon == INGAME_TRADE_GIFT_SPEAROW)
+        return CheckCrystalRoute31Mail(partyIdx);
+    mon = &gPlayerParty[partyIdx];
     
     if (!MonHasMail(mon))
     {

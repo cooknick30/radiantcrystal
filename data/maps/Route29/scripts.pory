@@ -14,16 +14,16 @@ script Route29_EventScript_Tuscany {
                        "myself.\p"
                        "I am TUSCANY of TUESDAY.\p"
                        "By way of introduction, please\n"
-                       "accept this gift, a SILK SCARF.")
+                       "accept this gift, a PINK BOW.")
 				setflag(FLAG_MET_TUSCANY_OF_TUESDAY)
 			}
 			else
 			{
 				msgbox("TUSCANY: By way of introduction,\n"
                        "please accept this gift, a\l"
-                       "SILK SCARF.")
+                       "PINK BOW.")
 			}
-			giveitem(ITEM_SILK_SCARF)
+			giveitem(ITEM_PINK_BOW)
 			if (!var(VAR_RESULT))
 			{
 				goto(Common_EventScript_ShowBagIsFull)
@@ -109,6 +109,9 @@ Route29_EventScript_DirectionSign::
 Route29_EventScript_Dude::
 	lock
 	faceplayer
+	specialvar VAR_RESULT, CrystalTutorialCurrentBoxSpace
+	compare VAR_RESULT, 0
+	goto_if_eq Route29_EventScript_Dude_NothingToTeach
 	goto_if_set FLAG_LEARNED_TO_CATCH_POKEMON, Route29_EventScript_Dude_NothingToTeach
 	goto_if_unset FLAG_GAVE_MYSTERY_EGG_TO_ELM, Route29_EventScript_Dude_NothingToTeach
 	msgbox Route29_Text_Dude_HowAboutNow, MSGBOX_YESNO

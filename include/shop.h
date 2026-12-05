@@ -50,6 +50,7 @@ struct ShopData
 };
 
 void CreatePokemartMenu(const u16 *);
+void CreateCrystalSaleShopMenu(const u16 *, const u16 *);
 void CreateBargainShopMenu(const u16 *, const u16 *);
 void CreateHerbShopMenu(const u16 *);
 void CreateDecorationShop1Menu(const u16 *);

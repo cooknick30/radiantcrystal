@@ -35,6 +35,8 @@ extern struct BagPocket gBagPockets[];
 void ApplyNewEncryptionKeyToBagItems(u32 newKey);
 void ApplyNewEncryptionKeyToBagItems_(u32 newKey);
 void SetBagItemsPointers(void);
+bool8 CrystalTryMigrateBag(void);
+bool8 CrystalBagUsesOriginalLayout(void);
 u8 *CopyItemName(u16 itemId, u8 *dst);
 u8 *CopyItemNameHandlePlural(u16 itemId, u8 *dst, u32 quantity);
 u8 *GetBerryCountString(u8 *dst, const u8 *berryName, u32 quantity);

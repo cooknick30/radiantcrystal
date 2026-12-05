@@ -25,28 +25,12 @@ RadioTower_1F_EventScript_LuckyNumberMan::
 	lock
 	faceplayer
 	dotimebasedevents
-	compare VAR_POKELOT_PRIZE_ITEM, ITEM_NONE
-	goto_if_ne RadioTower_1F_EventScript_LuckyNumberMan_2
-	goto_if_set FLAG_DAILY_PICKED_LOTO_TICKET, RadioTower_1F_EventScript_LuckyNumberMan_3
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_7
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_11
-RadioTower_1F_EventScript_LuckyNumberMan_1:
-	release
-	return
-
-RadioTower_1F_EventScript_LuckyNumberMan_2:
-	goto RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier
-	goto RadioTower_1F_EventScript_LuckyNumberMan_1
-
-RadioTower_1F_EventScript_LuckyNumberMan_3:
-	goto RadioTower_1F_EventScript_LuckyNumberMan_GameEnded
-	goto RadioTower_1F_EventScript_LuckyNumberMan_1
-
-RadioTower_1F_EventScript_LuckyNumberMan_7:
-	setflag FLAG_DAILY_PICKED_LOTO_TICKET
+	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_0
 	special RetrieveLotteryNumber
+	compare VAR_0x8007, 0
+	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_2
+	goto_if_set FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED, RadioTower_1F_EventScript_LuckyNumberMan_2
+RadioTower_1F_EventScript_LuckyNumberMan_1:
 	copyvar VAR_0x8008, VAR_RESULT
 	special BufferLottoTicketNumber
 	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_1
@@ -55,72 +39,62 @@ RadioTower_1F_EventScript_LuckyNumberMan_7:
 	waitmovement 0
 	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_2
 	closemessage
-	playse SE_PC_ON
-	waitse
 	message RadioTower_1F_EventScript_LuckyNumberMan_Text_3
 	playfanfare MUS_RG_DEX_RATING
 	waitfanfare
 	special PickLotteryCornerTicket
 	waitmessage
 	closemessage
-	playse SE_PC_OFF
-	waitse
 	applymovement 5, RadioTower_1F_Movement_LuckyNumberManToPlayer
 	waitmovement 0
 	compare VAR_0x8004, 0
-	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_10
-	incrementgamestat GAME_STAT_WON_POKEMON_LOTTERY
+	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_7
 	compare VAR_0x8006, 0
-	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_14
-	compare VAR_0x8006, 1
-	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_15
-RadioTower_1F_EventScript_LuckyNumberMan_13:
-	bufferitemname 0, VAR_0x8005
+	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_11
+	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_6
+RadioTower_1F_EventScript_LuckyNumberMan_10:
 	switch VAR_0x8004
-	case 1, RadioTower_1F_EventScript_LuckyNumberMan_20
-	case 2, RadioTower_1F_EventScript_LuckyNumberMan_21
-	case 3, RadioTower_1F_EventScript_LuckyNumberMan_22
-	case 4, RadioTower_1F_EventScript_LuckyNumberMan_23
-RadioTower_1F_EventScript_LuckyNumberMan_18:
+	case 1, RadioTower_1F_EventScript_LuckyNumberMan_16
+	case 2, RadioTower_1F_EventScript_LuckyNumberMan_17
+	case 3, RadioTower_1F_EventScript_LuckyNumberMan_18
+RadioTower_1F_EventScript_LuckyNumberMan_14:
 	giveitem VAR_0x8005
-	compare VAR_RESULT, FALSE
-	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_24
+	compare VAR_RESULT, 0
+	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_20
+RadioTower_1F_EventScript_LuckyNumberMan_19:
+	setflag FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED
+	goto RadioTower_1F_EventScript_LuckyNumberMan_GameEnded
+RadioTower_1F_EventScript_LuckyNumberMan_6:
+	release
+	return
+
+RadioTower_1F_EventScript_LuckyNumberMan_2:
 	goto RadioTower_1F_EventScript_LuckyNumberMan_GameEnded
 	goto RadioTower_1F_EventScript_LuckyNumberMan_1
 
-RadioTower_1F_EventScript_LuckyNumberMan_10:
+RadioTower_1F_EventScript_LuckyNumberMan_7:
 	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_4
-	goto RadioTower_1F_EventScript_LuckyNumberMan_1
+	goto RadioTower_1F_EventScript_LuckyNumberMan_6
 
-RadioTower_1F_EventScript_LuckyNumberMan_14:
+RadioTower_1F_EventScript_LuckyNumberMan_11:
 	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_5
-	goto RadioTower_1F_EventScript_LuckyNumberMan_13
+	goto RadioTower_1F_EventScript_LuckyNumberMan_10
 
-RadioTower_1F_EventScript_LuckyNumberMan_15:
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_6
-	goto RadioTower_1F_EventScript_LuckyNumberMan_13
+RadioTower_1F_EventScript_LuckyNumberMan_16:
+	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_7
+	goto RadioTower_1F_EventScript_LuckyNumberMan_14
+
+RadioTower_1F_EventScript_LuckyNumberMan_17:
+	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_8
+	goto RadioTower_1F_EventScript_LuckyNumberMan_14
+
+RadioTower_1F_EventScript_LuckyNumberMan_18:
+	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_9
+	goto RadioTower_1F_EventScript_LuckyNumberMan_14
 
 RadioTower_1F_EventScript_LuckyNumberMan_20:
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_7
-	goto RadioTower_1F_EventScript_LuckyNumberMan_18
-
-RadioTower_1F_EventScript_LuckyNumberMan_21:
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_8
-	goto RadioTower_1F_EventScript_LuckyNumberMan_18
-
-RadioTower_1F_EventScript_LuckyNumberMan_22:
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_9
-	goto RadioTower_1F_EventScript_LuckyNumberMan_18
-
-RadioTower_1F_EventScript_LuckyNumberMan_23:
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_Text_10
-	goto RadioTower_1F_EventScript_LuckyNumberMan_18
-
-RadioTower_1F_EventScript_LuckyNumberMan_24:
-	copyvar VAR_POKELOT_PRIZE_PLACE, VAR_0x8004
-	copyvar VAR_POKELOT_PRIZE_ITEM, VAR_0x8005
 	goto RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize
-	goto RadioTower_1F_EventScript_LuckyNumberMan_1
+	goto RadioTower_1F_EventScript_LuckyNumberMan_19
 
 
 RadioTower_1F_Movement_LuckyNumberManToPC:
@@ -132,21 +106,6 @@ RadioTower_1F_Movement_LuckyNumberManToPlayer:
 	walk_left
 	face_up
 	step_end
-
-RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier::
-	msgbox RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier_Text_0
-	giveitem VAR_POKELOT_PRIZE_ITEM
-	compare VAR_RESULT, FALSE
-	goto_if_eq RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier_1
-	setvar VAR_POKELOT_PRIZE_ITEM, ITEM_NONE
-	setvar VAR_POKELOT_PRIZE_PLACE, 0
-	goto RadioTower_1F_EventScript_LuckyNumberMan_GameEnded
-	return
-
-RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier_1:
-	goto RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize
-	return
-
 
 RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize::
 	msgbox RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize_Text_0
@@ -248,11 +207,6 @@ RadioTower_1F_EventScript_BenLoverGirl::
 	return
 
 
-RadioTower_1F_EventScript_GBPlayerMan::
-	msgbox RadioTower_1F_EventScript_GBPlayerMan_Text_0, MSGBOX_NPC
-	return
-
-
 RadioTower_1F_EventScript_DirectorySign::
 	msgbox RadioTower_1F_EventScript_DirectorySign_Text_0, MSGBOX_SIGN
 	return
@@ -275,72 +229,51 @@ RadioTower_1F_EventScript_LuckyNumberMan_Text_0:
 	.string "NUMBER SHOW?\p"
 	.string "Want me to check the ID numbers\n"
 	.string "of your POKéMON?\p"
-	.string "If you get lucky, you win a prize.\n"
-	.string "How about it?$"
+	.string "If you get lucky, you win a prize.$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_1:
-	.string "Today's ID number is {STR_VAR_1}.$"
+	.string "This week's ID number is {STR_VAR_1}.$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_2:
 	.string "Let's see if you have a match.$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_3:
-	.string "…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}$"
+	.string "…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_4:
-	.string "Nope, none of your ID numbers match.\n"
-	.string "Please try again tomorrow!$"
+	.string "Nope, none of your ID numbers match.$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_5:
-	.string "Congratulations!\p"
-	.string "The ID number of your team's\n"
-	.string "{STR_VAR_1} matches today's\l"
-	.string "LUCKY NUMBER!$"
+	.string "The ID number of your party's\n"
+	.string "{STR_VAR_1} matches the LUCKY NUMBER!$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_6:
-	.string "Congratulations!\p"
-	.string "The ID number of your PC-boxed\n"
-	.string "{STR_VAR_1} matches today's\l"
-	.string "LUCKY NUMBER!$"
+	.string "The ID number of your PC BOX's\n"
+	.string "{STR_VAR_1} matches the LUCKY NUMBER!$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_7:
-	.string "Ooh, two digits matched.\p"
-	.string "You've won the third prize,\n"
-	.string "the {STR_VAR_1}!$"
+	.string "Wow! You have a perfect match of\n"
+	.string "all five numbers!\p"
+	.string "We have a grand prize winner!\p"
+	.string "You have won a MASTER BALL!$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_8:
-	.string "Hey!\n"
-	.string "You matched three digits!\p"
-	.string "You've won the second prize,\n"
-	.string "the {STR_VAR_1}!$"
+	.string "Hey! You've matched the last three\n"
+	.string "numbers!\p"
+	.string "You've won second prize,\n"
+	.string "an EXP. SHARE!$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_Text_9:
-	.string "Nice!\n"
-	.string "Four digits matched up!\p"
-	.string "You've won the first prize,\n"
-	.string "the {STR_VAR_1}!$"
-
-RadioTower_1F_EventScript_LuckyNumberMan_Text_10:
-	.string "Wow! You have a perfect match\n"
-	.string "of all five digits!\p"
-	.string "We have a grand prize winner!\n"
-	.string "You've won the {STR_VAR_1}!$"
-
-RadioTower_1F_EventScript_LuckyNumberMan_Text_11:
-	.string "Please do visit again.$"
-
-RadioTower_1F_EventScript_LuckyNumberMan_GivePrizeFromEarlier_Text_0:
-	.string "Ah, {PLAYER}!\n"
-	.string "Yes, I've been expecting you.\p"
-	.string "This is the prize we've been holding\n"
-	.string "for you.$"
+	.string "Ooh, you've matched the last two\n"
+	.string "numbers.\p"
+	.string "You've won third prize, a PP UP.$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize_Text_0:
 	.string "You've got no room for your prize.\n"
 	.string "Make room and come back right away!$"
 
 RadioTower_1F_EventScript_LuckyNumberMan_GameEnded_Text_0:
-	.string "Please come back tomorrow for\n"
+	.string "Please come back next week for\n"
 	.string "the next LUCKY NUMBER.$"
 
 RadioTower_1F_EventScript_RadioCardWoman_Text_0:
@@ -415,17 +348,6 @@ RadioTower_1F_EventScript_MaryLoverBoy_Text_0:
 RadioTower_1F_EventScript_BenLoverGirl_Text_0:
 	.string "BEN is a fabulous DJ.\n"
 	.string "His sweet voice makes me melt!$"
-
-RadioTower_1F_EventScript_GBPlayerMan_Text_0:
-	.string "The music here is fine, but I wish\n"
-	.string "they played songs from the '90s.\p"
-	.string "You know, they're giving away retro\n"
-	.string "music players at POKéMON MARTS if\l"
-	.string "you know the right password.\p"
-	.string "Uh… I think it was something like\n"
-	.string "“GAME BOY WAS BETTER”.\p"
-	.string "Because it was!\n"
-	.string "Get'n sync with me!$"
 
 RadioTower_1F_EventScript_DirectorySign_Text_0:
 	.string "1F RECEPTION\n"

@@ -42,7 +42,7 @@ GoldenrodCity_DeptStore_2F_Pokemart_LeftClerk:
 	.2byte ITEM_REVIVE
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_POKE_DOLL
-	.2byte ITEM_FAB_MAIL
+	.2byte ITEM_FLOWER_MAIL
 	.2byte ITEM_NONE
 
 GoldenrodCity_DeptStore_2F_EventScript_Youngster::

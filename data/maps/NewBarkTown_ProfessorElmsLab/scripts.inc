@@ -357,7 +357,7 @@ NewBarkTown_ProfessorElmsLab_EventScript_Cyndaquil::
 
 NewBarkTown_EventScript_PokeBallMain::
 	goto_if_set FLAG_SYS_POKEMON_GET, NewBarkTown_EventScript_PokeBallMain_2
-	turnobject 2, DIR_EAST
+	turnobject 2, DIR_SOUTH
 	showmonpic VAR_TEMP_2, 10, 3
 	playmoncry VAR_TEMP_2, 0
 	textcolor MSG_COLOR_BLUE
@@ -463,8 +463,8 @@ NewBarkTown_EventScript_PokeBallMain_24:
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 NewBarkTown_EventScript_PokeBallMain_26:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom83
+	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay64FaceDown
+	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom103
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 NewBarkTown_EventScript_PokeBallMain_27:
@@ -473,13 +473,13 @@ NewBarkTown_EventScript_PokeBallMain_27:
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 NewBarkTown_EventScript_PokeBallMain_28:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay64FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom103
+	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown
+	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom83
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 NewBarkTown_EventScript_PokeBallMain_30:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay16FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom85
+	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown
+	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom105
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 NewBarkTown_EventScript_PokeBallMain_31:
@@ -488,8 +488,8 @@ NewBarkTown_EventScript_PokeBallMain_31:
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 NewBarkTown_EventScript_PokeBallMain_32:
-	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom105
+	applymovement 2, NewBarkTown_ProfessorElmsLab_Movement_Delay16FaceDown
+	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom85
 	goto NewBarkTown_EventScript_PokeBallMain_20
 
 
@@ -1093,22 +1093,16 @@ NewBarkTown_EventScript_PokeBallMain_Text_0:
 	.string "PROF. ELM.$"
 
 NewBarkTown_EventScript_PokeBallMain_Text_1:
-	.string "ELM: Hm! CHIKORITA is your choice.\n"
-	.string "Take your time raising it.\p"
-	.string "So, {PLAYER}, do you like CHIKORITA,\n"
-	.string "the GRASS POKéMON?$"
+	.string "ELM: So, you like CHIKORITA,\n"
+	.string "the grass POKéMON?$"
 
 NewBarkTown_EventScript_PokeBallMain_Text_2:
-	.string "ELM: Ah! TOTODILE is your choice.\n"
-	.string "It would be rewarding to raise.\p"
-	.string "So, {PLAYER}, do you want TOTODILE,\n"
-	.string "the WATER POKéMON?$"
+	.string "ELM: Do you want TOTODILE,\n"
+	.string "the water POKéMON?$"
 
 NewBarkTown_EventScript_PokeBallMain_Text_3:
-	.string "ELM: Oh! CYNDAQUIL is your choice.\n"
-	.string "Raising it would be a cinch.\p"
-	.string "So, {PLAYER}, you'll take CYNDAQUIL,\n"
-	.string "the FIRE POKéMON?$"
+	.string "ELM: You'll take CYNDAQUIL,\n"
+	.string "the fire POKéMON?$"
 
 NewBarkTown_EventScript_PokeBallMain_Text_4:
 	.string "ELM: Think it over carefully.\n"
@@ -1119,8 +1113,8 @@ NewBarkTown_EventScript_PokeBallMain_Text_5:
 	.string "POKéMON too!$"
 
 NewBarkTown_EventScript_PokeBallMain_Text_6:
-	.string "{PLAYER} received the {STR_VAR_1}\n"
-	.string "from PROF. ELM!$"
+	.string "{PLAYER} received\n"
+	.string "{STR_VAR_1}!$"
 
 NewBarkTown_EventScript_PokeBallMain_Text_7:
 	.string "MR. POKéMON lives a bit beyond\n"

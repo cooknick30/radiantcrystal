@@ -19,16 +19,51 @@ GoldenrodCity_DeptStore_5F_EventScript_Clerk::
 	faceplayer
 	message gText_HowMayIHelpYou
 	waitmessage
+	goto_if_set FLAG_RECEIVED_TM02_HEADBUTT, GoldenrodCity_DeptStore_5F_EventScript_Clerk_2
+	goto_if_set FLAG_RECEIVED_TM08_ROCK_SMASH, GoldenrodCity_DeptStore_5F_EventScript_Clerk_3
 	pokemart GoldenrodCity_DeptStore_5F_Pokemart_Clerk
+GoldenrodCity_DeptStore_5F_EventScript_Clerk_1:
 	msgbox gText_PleaseComeAgain
 	release
 	return
 
+GoldenrodCity_DeptStore_5F_EventScript_Clerk_2:
+	goto_if_set FLAG_RECEIVED_TM08_ROCK_SMASH, GoldenrodCity_DeptStore_5F_EventScript_Clerk_7
+	pokemart GoldenrodCity_DeptStore_5F_Pokemart_Headbutt
+	goto GoldenrodCity_DeptStore_5F_EventScript_Clerk_1
+
+GoldenrodCity_DeptStore_5F_EventScript_Clerk_3:
+	pokemart GoldenrodCity_DeptStore_5F_Pokemart_RockSmash
+	goto GoldenrodCity_DeptStore_5F_EventScript_Clerk_1
+
+GoldenrodCity_DeptStore_5F_EventScript_Clerk_7:
+	pokemart GoldenrodCity_DeptStore_5F_Pokemart_Both
+	goto GoldenrodCity_DeptStore_5F_EventScript_Clerk_1
+
 
 GoldenrodCity_DeptStore_5F_Pokemart_Clerk:
-	.2byte ITEM_TM25_THUNDER
-	.2byte ITEM_TM38_FIRE_BLAST
-	.2byte ITEM_TM14_BLIZZARD
+	.2byte ITEM_TM41_THUNDERPUNCH
+	.2byte ITEM_TM48_FIRE_PUNCH
+	.2byte ITEM_TM33_ICE_PUNCH
+	.2byte ITEM_NONE
+GoldenrodCity_DeptStore_5F_Pokemart_Headbutt:
+	.2byte ITEM_TM41_THUNDERPUNCH
+	.2byte ITEM_TM48_FIRE_PUNCH
+	.2byte ITEM_TM33_ICE_PUNCH
+	.2byte ITEM_TM02_HEADBUTT
+	.2byte ITEM_NONE
+GoldenrodCity_DeptStore_5F_Pokemart_RockSmash:
+	.2byte ITEM_TM41_THUNDERPUNCH
+	.2byte ITEM_TM48_FIRE_PUNCH
+	.2byte ITEM_TM33_ICE_PUNCH
+	.2byte ITEM_TM08_ROCK_SMASH
+	.2byte ITEM_NONE
+GoldenrodCity_DeptStore_5F_Pokemart_Both:
+	.2byte ITEM_TM41_THUNDERPUNCH
+	.2byte ITEM_TM48_FIRE_PUNCH
+	.2byte ITEM_TM33_ICE_PUNCH
+	.2byte ITEM_TM02_HEADBUTT
+	.2byte ITEM_TM08_ROCK_SMASH
 	.2byte ITEM_NONE
 
 GoldenrodCity_DeptStore_5F_EventScript_ReturnFrustrationLady::

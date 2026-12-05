@@ -28,6 +28,7 @@
 #include "constants/battle.h"
 #include "constants/metatile_labels.h"
 	.include "asm/macros.inc"
+	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
 
 	.section script_data, "aw", %progbits
@@ -191,13 +192,7 @@ Text_Pokegear_Mom_GaveEggToElm:
 	.string "come on home, dear.$"
 
 Text_Pokegear_Mom_PhoneBanking_Question:
-	.string "Hello?\n"
-	.string "…… {PLAYER}?\p"
-	.string "I heard from PROF. ELM that you\n"
-	.string "went on a long trip.\p"
-	.string "I wish you would have told me…\p"
-	.string "What about money?\n"
-	.string "Do you want me to save it?$"
+	.string "Hello?\p…… {PLAYER}?\nI heard from PROF.\pELM that you went\non a long trip.\pI wish you would\nhave told me…\pWhat about money?\nShould I save it?$"
 
 Text_Pokegear_Mom_RegularCall_WorkingHard:
 	.string "Hello?\n"
@@ -554,3 +549,76 @@ PhoneScript_StandardMatchCallTrainer::
 	phone_callnativecontext SelectMessage_StandardMatchCallTrainer
 	phone_stdcall gStringVar4
 	phone_end
+
+PhoneScript_CrystalTrainer::
+	phone_initcall
+	phone_end_if_not_available
+	phone_callnativecontext CrystalPhoneStartCanonicalScript
+PhoneScript_CrystalTrainer_Next:
+	phone_callnativecontext CrystalPhoneNextMessage
+	phone_compare VAR_RESULT, FALSE
+	phone_goto_if_eq PhoneScript_CrystalTrainer_End
+	phone_crystalmessage
+	phone_waitbuttonpress
+	phone_goto PhoneScript_CrystalTrainer_Next
+PhoneScript_CrystalTrainer_End:
+	phone_hangup
+	phone_end
+
+@ Called only from the five already-defeated trainer interaction blocks.
+@ VAR_0x8008 is the original contact index; mail/reward blocks stay separate.
+CrystalPhoneNpcScript::
+	callnative CrystalPhoneNpcPrepare
+	compare VAR_RESULT, 1
+	goto_if_eq CrystalPhoneNpc_Rematch
+	compare VAR_RESULT, 2
+	goto_if_eq CrystalPhoneNpc_Gift
+	compare VAR_RESULT, 3
+	goto_if_eq CrystalPhoneNpc_FirstAsk
+	compare VAR_RESULT, 4
+	goto_if_eq CrystalPhoneNpc_Ask
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+
+CrystalPhoneNpc_FirstAsk:
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	callnative CrystalPhoneNpcAdvance
+CrystalPhoneNpc_Ask:
+	msgbox gStringVar4, MSGBOX_YESNO
+	callnative CrystalPhoneNpcRegister
+	compare VAR_RESULT, 2
+	goto_if_eq CrystalPhoneNpc_Registered
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+CrystalPhoneNpc_Registered:
+	message gStringVar4
+	waitmessage
+	playfanfare MUS_REGISTER_PHONE
+	waitfanfare
+	waitbuttonpress
+	callnative CrystalPhoneNpcAdvance
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+
+CrystalPhoneNpc_Rematch:
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	callnative CrystalPhoneStartRematch
+	compare VAR_RESULT, TRUE
+	goto_if_ne CrystalPhoneNpc_Return
+	waitstate
+	callnative CrystalPhoneFinishRematch
+	compare VAR_RESULT, 1
+	goto_if_eq CrystalPhoneNpc_Gift
+	return
+
+CrystalPhoneNpc_Gift:
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	giveitem VAR_0x8009
+	callnative CrystalPhoneNpcItemResult
+	msgbox gStringVar4, MSGBOX_DEFAULT
+CrystalPhoneNpc_Return:
+	return
+
+PhoneScript_CrystalMomWorried::
+	phone_goto PhoneScript_Mom_BeginPhoneBanking

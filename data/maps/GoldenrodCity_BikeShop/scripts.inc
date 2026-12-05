@@ -11,6 +11,9 @@ GoldenrodCity_BikeShop_EventScript_Owner::
 	goto_if_eq GoldenrodCity_BikeShop_EventScript_Owner_5
 	msgbox GoldenrodCity_BikeShop_EventScript_Owner_Text_2
 	giveitem_msg GoldenrodCity_BikeShop_EventScript_Owner_Text_3, ITEM_BICYCLE
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodCity_BikeShop_EventScript_Owner_9
+GoldenrodCity_BikeShop_EventScript_Owner_8:
 	setflag FLAG_RECEIVED_BIKE
 	setflag FLAG_BIKE_SHOP_LOAN_ACTIVE
 	msgbox GoldenrodCity_BikeShop_Text_OwnerPostGiveBike
@@ -25,6 +28,10 @@ GoldenrodCity_BikeShop_EventScript_Owner_2:
 GoldenrodCity_BikeShop_EventScript_Owner_5:
 	msgbox GoldenrodCity_BikeShop_EventScript_Owner_Text_1
 	goto GoldenrodCity_BikeShop_EventScript_Owner_1
+
+GoldenrodCity_BikeShop_EventScript_Owner_9:
+	goto Common_EventScript_ShowBagIsFull
+	goto GoldenrodCity_BikeShop_EventScript_Owner_8
 
 
 GoldenrodCity_BikeShop_EventScript_Bicycles::

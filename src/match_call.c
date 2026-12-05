@@ -2,6 +2,11 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
+#include "bug_catching_contest.h"
+#include "crystal_phone.h"
+#include "fieldmap.h"
+#include "link.h"
+#include "metatile_behavior.h"
 #include "bg.h"
 #include "day_night.h"
 #include "data.h"
@@ -46,7 +51,10 @@ struct MatchCallState
 {
     u32 minutes;
     u16 callerId;
-    u8 stepCounter;
+    u8 minutesRemaining;
+    u8 receiveCycle;
+    u16 phoneDay;
+    bool8 initialized;
     u8 triggeredFromScript:1;
     u8 forcedPhoneCallId:7;
     const u8 *script;
@@ -93,8 +101,6 @@ EWRAM_DATA struct MatchCallState gMatchCallState = {0};
 EWRAM_DATA struct BattleFrontierStreakInfo gBattleFrontierStreakInfo = {0};
 
 static u32 GetCurrentTotalMinutes(struct Time *);
-static u32 GetNumRegisteredNPCs(void);
-static u32 GetActiveMatchCallTrainerId(u32);
 static int GetTrainerMatchCallId(int);
 static u16 GetRematchTrainerLocation(int);
 static bool32 TrainerIsEligibleForRematch(int);
@@ -1007,34 +1013,37 @@ extern const u8 gPokedexRatingText_OnANationwideBasis[];
 void InitMatchCallCounters(void)
 {
     RtcCalcLocalTime();
-    gMatchCallState.minutes = GetTotalMinutes(&gLocalTime) + 10;
-    gMatchCallState.stepCounter = 0;
+    gMatchCallState.minutes = GetTotalMinutes(&gLocalTime) % (140 * 24 * 60);
+    gMatchCallState.minutesRemaining = 20;
+    gMatchCallState.receiveCycle = 0;
+    if (!gMatchCallState.initialized)
+        gMatchCallState.phoneDay = VarGet(VAR_DAYS) % 140;
+    gMatchCallState.initialized = TRUE;
 }
 
 static bool32 UpdateMatchCallMinutesCounter(void)
 {
-    int curMinutes;
+    static const u8 delays[] = {20, 10, 5, 3};
+    u32 now, elapsed;
     RtcCalcLocalTime();
-    curMinutes = GetTotalMinutes(&gLocalTime);
-    if (gMatchCallState.minutes > curMinutes || curMinutes - gMatchCallState.minutes > 9)
+    now = GetTotalMinutes(&gLocalTime) % (140 * 24 * 60);
+    elapsed = (now + 140 * 24 * 60 - gMatchCallState.minutes) % (140 * 24 * 60);
+    gMatchCallState.minutes = now;
+    // Original byte day/hour/min subtraction treats >=1hour as expired.
+    if (elapsed >= 60 || elapsed >= gMatchCallState.minutesRemaining)
     {
-        gMatchCallState.minutes = curMinutes;
+        if (gMatchCallState.receiveCycle < 3)
+            gMatchCallState.receiveCycle++;
+        gMatchCallState.minutesRemaining = delays[gMatchCallState.receiveCycle];
         return TRUE;
     }
-
+    gMatchCallState.minutesRemaining -= elapsed;
     return FALSE;
 }
 
 static bool32 CheckMatchCallChance(void)
 {
-    int callChance = 1;
-    if (!GetMonData(&gPlayerParty[0], MON_DATA_SANITY_IS_EGG) && GetMonAbility(&gPlayerParty[0]) == ABILITY_LIGHTNING_ROD)
-        callChance = 2;
-    
-    if (Random() % 10 < callChance * 3) 
-        return TRUE;
-    else
-        return FALSE;
+    return (CrystalPhoneRandomByte() & 128) == 0;
 }
 
 bool32 MapAllowsMatchCall(void)
@@ -1042,36 +1051,25 @@ bool32 MapAllowsMatchCall(void)
     return (gMapHeader.flags & MAP_HAS_PHONE_SERVICE) != 0;
 }
 
-static bool32 UpdateMatchCallStepCounter(void)
+static bool32 CrystalPhoneStandingOnEntrance(void)
 {
-    if (++gMatchCallState.stepCounter >= 10)
-    {
-        gMatchCallState.stepCounter = 0;
-        return TRUE;
-    }
-    else
-    {
-        return FALSE;
-    }
+    s16 x, y;
+    u8 behavior;
+    PlayerGetDestCoords(&x, &y);
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    return MetatileBehavior_IsDoor(behavior) || MetatileBehavior_IsNonAnimDoor(behavior)
+        || MetatileBehavior_IsWarpDoor(behavior) || MetatileBehavior_IsLadder(behavior)
+        || MetatileBehavior_IsStaircase(behavior) || MetatileBehavior_IsEscalator(behavior)
+        || MetatileBehavior_IsLavaridgeB1FWarp(behavior)
+        || MetatileBehavior_IsLavaridge1FWarp(behavior);
 }
 
 static bool32 SelectMatchCallTrainer(void)
 {
-    u32 matchCallId;
-    u32 numRegistered = GetNumRegisteredNPCs();
-    if (!numRegistered)
-        return FALSE;
-
-    gMatchCallState.callerId = GetActiveMatchCallTrainerId(Random() % numRegistered);
-    gMatchCallState.triggeredFromScript = 0;
-    if (gMatchCallState.callerId == PHONE_CONTACT_COUNT)
-        return FALSE;
-
-    matchCallId = GetTrainerMatchCallId(gRematchTable[gPhoneContacts[gMatchCallState.callerId].rematchTrainerId].trainerIds[0]);
-    if (GetRematchTrainerLocation(matchCallId) == gMapHeader.regionMapSectionId && !TrainerIsEligibleForRematch(matchCallId))
-        return FALSE;
-
-    return TRUE;
+    gMatchCallState.callerId = CrystalPhoneSelectCaller();
+    gMatchCallState.triggeredFromScript = FALSE;
+    gMatchCallState.forcedPhoneCallId = 0;
+    return gMatchCallState.callerId != PHONE_CONTACT_COUNT;
 }
 
 static bool32 SelectForcedPhoneCall(void)
@@ -1101,62 +1099,52 @@ static bool8 ReceiveCallWhenOutside(void)
     return IsMapTypeOutdoors(gMapHeader.mapType);
 }
 
-static u32 GetNumRegisteredNPCs(void)
-{
-    u32 i, count;
-    for (i = 0, count = 0; i < REMATCH_TABLE_ENTRIES; i++)
-    {
-        if (gPhoneContacts[gRematchTable[i].phoneContactId].rematchTrainerId != 0xFF &&
-            FlagGet(gPhoneContacts[gRematchTable[i].phoneContactId].registeredFlag))
-        {
-            count++;
-        }
-    }
 
-    return count;
-}
 
-static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
-{
-    u32 i;
-    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
-    {
-        if (gPhoneContacts[gRematchTable[i].phoneContactId].rematchTrainerId != 0xFF &&
-            FlagGet(gPhoneContacts[gRematchTable[i].phoneContactId].registeredFlag))
-        {
-            if (!activeMatchCallId)
-                return gRematchTable[i].phoneContactId;
 
-            activeMatchCallId--;
-        }
-    }
-
-    return REMATCH_TABLE_ENTRIES;
-}
 
 bool32 TryStartForcedMatchCall(void)
 {
-    if (MapAllowsMatchCall() && SelectForcedPhoneCall())
+    if (!gReceivedRemoteLinkPlayers && !IsUpdateLinkStateCBActive()
+        && MapAllowsMatchCall() && SelectForcedPhoneCall())
     {
         StartMatchCall();
         return TRUE;
     }
-
     return FALSE;
 }
 
 bool32 TryStartMatchCall(void)
 {
+    u16 day;
+    u16 flag;
+    if (gReceivedRemoteLinkPlayers || IsUpdateLinkStateCBActive())
+        return FALSE;
     if (TryStartForcedMatchCall())
         return TRUE;
-
-    if (UpdateMatchCallStepCounter() && UpdateMatchCallMinutesCounter()
-     && CheckMatchCallChance() && MapAllowsMatchCall() && SelectMatchCallTrainer())
+    if (InBugCatchingContest())
+        return FALSE;
+    if (!gMatchCallState.initialized)
+        InitMatchCallCounters();
+    RtcCalcLocalTime();
+    day = gLocalTime.days % 140;
+    if (day != gMatchCallState.phoneDay)
+    {
+        // Original CheckTimeEvents resets daily phone state before checking
+        // calls, including indoors. Do not advance the shared daily marker:
+        // the other daily systems must still observe their own rollover.
+        for (flag = FLAG_CRYSTAL_PHONE_READY_JOEY; flag <= FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE; flag++)
+            FlagClear(flag);
+        gMatchCallState.phoneDay = day;
+    }
+    if (CrystalPhoneStandingOnEntrance())
+        return FALSE;
+    if (UpdateMatchCallMinutesCounter() && CheckMatchCallChance()
+        && MapAllowsMatchCall() && SelectMatchCallTrainer())
     {
         StartMatchCall();
         return TRUE;
     }
-
     return FALSE;
 }
 
@@ -1429,6 +1417,7 @@ bool32 CleanupAfterMatchCallHangup(void)
             // this allows waitstate to continue
             EnableBothScriptContexts();
         }
+        InitMatchCallCounters();
         gMatchCallState.triggeredFromScript = 0;
 
         return TRUE;

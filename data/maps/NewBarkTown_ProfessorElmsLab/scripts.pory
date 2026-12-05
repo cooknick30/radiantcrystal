@@ -423,27 +423,21 @@ script NewBarkTown_EventScript_PokeBallMain {
     }
     else
     {
-        turnobject(OBJ_EVENT_ID_ELM, DIR_EAST)
+        turnobject(OBJ_EVENT_ID_ELM, DIR_SOUTH)
         showmonpic(PLAYER_STARTER_SPECIES, 10, 3)
         playmoncry(PLAYER_STARTER_SPECIES, 0)
         textcolor(MSG_COLOR_BLUE)
         switch (var(PLAYER_STARTER_NUM))
         {
             case STARTER_CHIKORITA:
-                msgbox("ELM: Hm! CHIKORITA is your choice.\n"
-                       "Take your time raising it.\p"
-                       "So, {PLAYER}, do you like CHIKORITA,\n"
-                       "the GRASS POKéMON?", MSGBOX_YESNO)
+                msgbox("ELM: So, you like CHIKORITA,\n"
+                       "the grass POKéMON?", MSGBOX_YESNO)
             case STARTER_TOTODILE:
-                msgbox("ELM: Ah! TOTODILE is your choice.\n"
-                       "It would be rewarding to raise.\p"
-                       "So, {PLAYER}, do you want TOTODILE,\n"
-                       "the WATER POKéMON?", MSGBOX_YESNO)
+                msgbox("ELM: Do you want TOTODILE,\n"
+                       "the water POKéMON?", MSGBOX_YESNO)
             case STARTER_CYNDAQUIL:
-                msgbox("ELM: Oh! CYNDAQUIL is your choice.\n"
-                       "Raising it would be a cinch.\p"
-                       "So, {PLAYER}, you'll take CYNDAQUIL,\n"
-                       "the FIRE POKéMON?", MSGBOX_YESNO)
+                msgbox("ELM: You'll take CYNDAQUIL,\n"
+                       "the fire POKéMON?", MSGBOX_YESNO)
         }
         hidemonpic
         if (var(VAR_RESULT) != YES)
@@ -461,8 +455,8 @@ script NewBarkTown_EventScript_PokeBallMain {
             givemon(PLAYER_STARTER_SPECIES, 5, ITEM_ORAN_BERRY)
             copyvar(VAR_STARTER_MON, PLAYER_STARTER_NUM) // 0=Chikorita, 1=Totodile, 2=Cyndaquil
             bufferspeciesname(0, PLAYER_STARTER_SPECIES)
-            message("{PLAYER} received the {STR_VAR_1}\n"
-                    "from PROF. ELM!")
+            message("{PLAYER} received\n"
+                    "{STR_VAR_1}!")
             waitmessage
             if (flag(FLAG_SYS_GBS_ENABLED))
             {
@@ -486,27 +480,27 @@ script NewBarkTown_EventScript_PokeBallMain {
                     switch (var(PLAYER_STARTER_NUM))
                     {
                         case STARTER_CHIKORITA:
-                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown)
-                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom83)
+                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay64FaceDown)
+                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom103)
                         case STARTER_TOTODILE:
                             applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown)
                             applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom93)
                         case STARTER_CYNDAQUIL:
-                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay64FaceDown)
-                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom103)
+                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown)
+                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom83)
                     }
                 case DIR_NORTH:
                     switch (var(PLAYER_STARTER_NUM))
                     {
                         case STARTER_CHIKORITA:
-                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay16FaceDown)
-                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom85)
+                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown)
+                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom105)
                         case STARTER_TOTODILE:
                             applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay32FaceDown)
                             applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom95)
                         case STARTER_CYNDAQUIL:
-                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay48FaceDown)
-                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom105)
+                            applymovement(OBJ_EVENT_ID_ELM, NewBarkTown_ProfessorElmsLab_Movement_Delay16FaceDown)
+                            applymovement(OBJ_EVENT_ID_PLAYER, NewBarkTown_ProfessorElmsLab_Movement_WalkToElmFrom85)
                     }
                 case DIR_EAST:
                     applymovement(OBJ_EVENT_ID_ELM, Common_Movement_WalkInPlaceFastestDown)

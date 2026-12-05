@@ -11,7 +11,7 @@ VioletCity_Gym_EventScript_Falkner_1:
 	return
 
 VioletCity_Gym_EventScript_Falkner_2:
-	goto VioletCity_Gym_EventScript_GiveAerialAce
+	goto VioletCity_Gym_EventScript_GiveMudSlap
 	goto VioletCity_Gym_EventScript_Falkner_1
 
 
@@ -25,25 +25,25 @@ VioletCity_Gym_EventScript_FalknerDefeated::
 	setflag FLAG_BADGE01_GET
 	setflag FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET
 	setgymtrainers 1
-	goto VioletCity_Gym_EventScript_GiveAerialAce
+	goto VioletCity_Gym_EventScript_GiveMudSlap
 	return
 
 
-VioletCity_Gym_EventScript_GiveAerialAce::
-	msgbox VioletCity_Gym_EventScript_GiveAerialAce_Text_0
-	checkitemspace ITEM_TM40, 1
+VioletCity_Gym_EventScript_GiveMudSlap::
+	msgbox VioletCity_Gym_EventScript_GiveMudSlap_Text_0
+	checkitemspace ITEM_TM31_MUD_SLAP, 1
 	compare VAR_RESULT, 0
-	goto_if_eq VioletCity_Gym_EventScript_GiveAerialAce_2
-	givetmhm_msg VioletCity_Gym_EventScript_GiveAerialAce_Text_1, ITEM_TM40
+	goto_if_eq VioletCity_Gym_EventScript_GiveMudSlap_2
+	givetmhm_msg VioletCity_Gym_EventScript_GiveMudSlap_Text_1, ITEM_TM31_MUD_SLAP
 	setflag FLAG_GOT_TM40_FROM_FALKNER
-	msgbox VioletCity_Gym_EventScript_GiveAerialAce_Text_2
-VioletCity_Gym_EventScript_GiveAerialAce_1:
+	msgbox VioletCity_Gym_EventScript_GiveMudSlap_Text_2
+VioletCity_Gym_EventScript_GiveMudSlap_1:
 	release
 	return
 
-VioletCity_Gym_EventScript_GiveAerialAce_2:
+VioletCity_Gym_EventScript_GiveMudSlap_2:
 	goto Common_EventScript_ShowBagIsFull
-	goto VioletCity_Gym_EventScript_GiveAerialAce_1
+	goto VioletCity_Gym_EventScript_GiveMudSlap_1
 
 
 VioletCity_Gym_EventScript_Abe::
@@ -99,26 +99,27 @@ VioletCity_Gym_EventScript_FalknerDefeated_Text_0:
 	.string "{PLAYER} received the ZEPHYRBADGE\n"
 	.string "from FALKNER.$"
 
-VioletCity_Gym_EventScript_GiveAerialAce_Text_0:
+VioletCity_Gym_EventScript_GiveMudSlap_Text_0:
 	.string "The ZEPHYRBADGE raises the ATTACK\n"
 	.string "power of POKéMON.\p"
 	.string "It also enables POKéMON to use\n"
 	.string "FLASH, if they have it, anytime.\p"
 	.string "Here--take this too.$"
 
-VioletCity_Gym_EventScript_GiveAerialAce_Text_1:
-	.string "{PLAYER} received TM40\n"
+VioletCity_Gym_EventScript_GiveMudSlap_Text_1:
+	.string "{PLAYER} received TM31\n"
 	.string "from FALKNER.$"
 
-VioletCity_Gym_EventScript_GiveAerialAce_Text_2:
+VioletCity_Gym_EventScript_GiveMudSlap_Text_2:
 	.string "By using a TM, a POKéMON will\n"
 	.string "instantly learn a new move.\p"
 	.string "Think before you act--a TM can\n"
 	.string "be used only once.\p"
-	.string "TM40 contains AERIAL ACE.\p"
-	.string "It lets you attack with unparalleled\n"
-	.string "speed and precision.\p"
-	.string "In other words, it never misses.$"
+	.string "TM31 contains MUD-SLAP.\p"
+	.string "It reduces the enemy's accuracy\n"
+	.string "while it causes damage.\p"
+	.string "In other words, it is both\n"
+	.string "defensive and offensive.$"
 
 VioletCity_Gym_EventScript_GymStatue_Text_0:
 	.string "VIOLET CITY POKéMON GYM\n"

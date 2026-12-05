@@ -330,7 +330,7 @@ const u8 gItemEffect_AspearBerry[6] = {
 
 const u8 gItemEffect_LeppaBerry[7] = {
     [4] = ITEM4_HEAL_PP_ONE | ITEM4_HEAL_PP_ALL,
-    [6] = 10,
+    [6] = 5,
 };
 
 const u8 gItemEffect_OranBerry[7] = {

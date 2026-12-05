@@ -2,6 +2,7 @@
 #define GUARD_CONSTANTS_FLAGS_H
 
 #include "constants/opponents.h"
+#include "constants/crystal_phone.h"
 
 // Temporary Flags
 // These temporary flags are are cleared every time a map is loaded. They are used
@@ -152,6 +153,7 @@
 #define FLAG_FOREST_IS_RESTLESS              0x8A
 #define FLAG_HATCHED_ELMS_EGG                0x8B
 #define FLAG_RECEIVED_TM12_TAUNT             0x8C
+#define FLAG_RECEIVED_TM12_SWEET_SCENT       FLAG_RECEIVED_TM12_TAUNT
 #define FLAG_RECEIVED_SOFT_SAND_FROM_KATE    0x8D
 #define FLAG_RECEIVED_EGG_TICKET             0x8E
 #define FLAG_TALKED_TO_DAYCARE_LADY          0x8F
@@ -1504,10 +1506,17 @@
 #define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
 #define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
 #define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
+#define FLAG_RECEIVED_TM02_HEADBUTT                 FLAG_UNUSED_0x8F0
+#define FLAG_RECEIVED_TM08_ROCK_SMASH               (SYSTEM_FLAGS + 0x91)
+#define FLAG_HIDE_GOLDENROD_PC_DORMANT_LINK          (SYSTEM_FLAGS + 0x94)
 #define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
 #define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
+#define FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR FLAG_UNUSED_0x8F2
 #define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
+#define FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED          FLAG_UNUSED_0x8F3
 #define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
+#define FLAG_HIDE_CRYSTAL_DAYCARE_MON_1 0x8F5
+#define FLAG_HIDE_CRYSTAL_DAYCARE_MON_2 0x8F6
 #define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
 #define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
 #define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
@@ -1569,6 +1578,7 @@
 #define FLAG_UNUSED_0x946                           				(DAILY_FLAGS_START + 0x46) // Unused Flag
 #define FLAG_UNUSED_0x947                           				(DAILY_FLAGS_START + 0x47) // Unused Flag
 #define FLAG_UNUSED_0x948                           				(DAILY_FLAGS_START + 0x48) // Unused Flag
+#define FLAG_DAILY_GOLDENROD_MOVE_TUTOR              FLAG_UNUSED_0x948
 #define FLAG_UNUSED_0x949                           				(DAILY_FLAGS_START + 0x49) // Unused Flag
 #define FLAG_UNUSED_0x94A                           				(DAILY_FLAGS_START + 0x4A) // Unused Flag
 #define FLAG_UNUSED_0x94B                           				(DAILY_FLAGS_START + 0x4B) // Unused Flag

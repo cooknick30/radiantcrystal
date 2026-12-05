@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_setup.h"
+#include "crystal_phone.h"
 #include "data.h"
 #include "day_night.h"
 #include "event_data.h"
@@ -68,6 +69,83 @@ const struct PhoneContact gPhoneContacts[PHONE_CONTACT_COUNT] =
         .mapNum = MAP_NUM(UNDEFINED),
         .mapGroup = MAP_GROUP(UNDEFINED),
         .registeredFlag = FLAG_PHONE_CARD_BILL,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_JOEY] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE30),
+        .mapGroup = MAP_GROUP(ROUTE30),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_JOEY,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_WADE] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE31),
+        .mapGroup = MAP_GROUP(ROUTE31),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_WADE,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_RALPH] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE32),
+        .mapGroup = MAP_GROUP(ROUTE32),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_RALPH,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_LIZ] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE32),
+        .mapGroup = MAP_GROUP(ROUTE32),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_LIZ,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_ANTHONY] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE33),
+        .mapGroup = MAP_GROUP(ROUTE33),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_ANTHONY,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_TODD] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE34),
+        .mapGroup = MAP_GROUP(ROUTE34),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_TODD,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_GINA] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE34),
+        .mapGroup = MAP_GROUP(ROUTE34),
+        .registeredFlag = FLAG_CRYSTAL_PHONE_GINA,
         .rematchTrainerId = 0xFF,
         .availability = PHONE_AVAILABILITY_ALWAYS,
         .isPermanent = FALSE,
@@ -954,6 +1032,15 @@ bool8 IsPhoneContactAvailable(const struct PhoneContact *phoneContact, s8 dayOfW
     }
 }
 
+static u16 CrystalPhoneDisplayTrainer(const struct PhoneContact *contact)
+{
+    static const u16 trainers[] = {TRAINER_JOEY_1, TRAINER_WADE_1, TRAINER_RALPH_1, TRAINER_LIZ_1, TRAINER_ANTHONY_1, TRAINER_TODD, TRAINER_GINA};
+    u8 index = CrystalPhoneEarlyIndex(contact - gPhoneContacts);
+    if (index < ARRAY_COUNT(trainers))
+        return trainers[index];
+    return gRematchTable[contact->rematchTrainerId].trainerIds[0];
+}
+
 static const u8 sPhoneContactName_UnknownContact[] = _("UNKNOWN CONTACT");
 
 const u8 *BuildPhoneContactDisplayName(const struct PhoneContact *phoneContact, u8 *dest)
@@ -966,9 +1053,10 @@ const u8 *BuildPhoneContactDisplayName(const struct PhoneContact *phoneContact, 
     {
         return phoneContact->customDisplayName;
     }
-    else if (phoneContact->rematchTrainerId != 0xFF)
+    else if (phoneContact->rematchTrainerId != 0xFF
+        || CrystalPhoneEarlyIndex(phoneContact - gPhoneContacts) < CRYSTAL_PHONE_EARLY_COUNT)
     {
-        int trainerId = gRematchTable[phoneContact->rematchTrainerId].trainerIds[0];
+        int trainerId = CrystalPhoneDisplayTrainer(phoneContact);
         src = gTrainers[trainerId].trainerName;
         i = 0;
         for (j = 0; src[j] != EOS; j++)
@@ -1007,9 +1095,10 @@ const u8 *BuildPhoneContactDisplayNameForCall(const struct PhoneContact *phoneCo
     {
         return phoneContact->customDisplayName;
     }
-    else if (phoneContact->rematchTrainerId != 0xFF)
+    else if (phoneContact->rematchTrainerId != 0xFF
+        || CrystalPhoneEarlyIndex(phoneContact - gPhoneContacts) < CRYSTAL_PHONE_EARLY_COUNT)
     {
-        int trainerId = gRematchTable[phoneContact->rematchTrainerId].trainerIds[0];
+        int trainerId = CrystalPhoneDisplayTrainer(phoneContact);
         src = gTrainers[trainerId].trainerName;
         i = 0;
         for (j = 0; src[j] != EOS; j++)

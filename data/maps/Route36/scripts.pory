@@ -1,6 +1,5 @@
 const OBJ_EVENT_ID_SUDOWOODO = 3
 const OBJ_EVENT_ID_FLORIA = 7
-const OBJ_EVENT_ID_SIERRA = 9
 
 mapscripts Route36_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -95,7 +94,7 @@ script Route36_EventScript_BlockedGirl {
 script Route36_EventScript_RockSmashGuy {
     lock
     faceplayer
-    if (!flag(FLAG_RECEIVED_HM06))
+    if (!flag(FLAG_RECEIVED_TM08_ROCK_SMASH))
     {
         if (!flag(FLAG_DEFEATED_SUDOWOODO))
         {
@@ -112,8 +111,12 @@ script Route36_EventScript_RockSmashGuy {
             msgbox("Did you clear that wretched tree?\n"
                    "I'm impressed!\l"
                    "I want you to have this.")
-            giveitem(ITEM_HM06)
-            setflag(FLAG_RECEIVED_HM06)
+            giveitem(ITEM_TM08_ROCK_SMASH)
+            if (!var(VAR_RESULT))
+            {
+                goto(Common_EventScript_ShowBagIsFull)
+            }
+            setflag(FLAG_RECEIVED_TM08_ROCK_SMASH)
             msgbox(Route36_Text_RockSmashGuy_PostHM)
         }
     }
@@ -125,7 +128,7 @@ script Route36_EventScript_RockSmashGuy {
 }
 
 text Route36_Text_RockSmashGuy_PostHM {
-    "That HM happens to be ROCK SMASH.\n"
+    "That TM happens to be ROCK SMASH.\n"
     "You can shatter rocks with just a\l"
     "single well-aimed smack.\p"
     "If any rocks are in your way, just\n"
@@ -303,129 +306,4 @@ movement Route36_Movement_FloriaLeaveFromBelow {
     walk_left
     walk_down * 3
     walk_left * 7
-}
-
-script Route36_EventScript_SierraPoopsTheParty {
-    lockall
-    setobjectxyperm(OBJ_EVENT_ID_SIERRA, 25, 7)
-    addobject(OBJ_EVENT_ID_SIERRA)
-    specialvar(VAR_FACING, GetPlayerFacingDirection)
-    if (var(VAR_FACING) == DIR_NORTH)
-    {
-        applymovement(OBJ_EVENT_ID_PLAYER, Route36_Movement_NoticeSierra)
-    }
-    applymovement(OBJ_EVENT_ID_SIERRA, Route36_Movement_SierraToPlayerBelow)
-    waitmovement(0)
-    setobjectxyperm(OBJ_EVENT_ID_SIERRA, 30, 13)
-    textcolor(MSG_COLOR_RED)
-    msgbox("SIERRA: Hey, hold up! The road\n"
-           "ahead is still under construction.\p"
-           "It's going to take a while before\n"
-           "you can come through safely.\p"
-           "The construction crew is hard at\n"
-           "work, doing… construction-y things.\p"
-           "Taking things out of the ground…\n"
-           "Putting other things in…\l"
-           "It's a whole process.\p"
-           "Hey, don't ask me, I'm just a simple\n"
-           "programmer who do thing with code.\p"
-           "Anyway…")
-    closemessage
-    special(SpawnCameraObject)
-    applymovement(OBJ_EVENT_ID_SIERRA, Route36_Movement_SierraBulliesPlayer)
-    applymovement(OBJ_EVENT_ID_PLAYER, Route36_Movement_PlayerStepsBack)
-    waitmovement(0)
-    playbgm(MUS_RG_HALL_OF_FAME, 0)
-    msgbox("Thank you so much for playing!\p"
-           "I know it's been a while, and I know\n"
-           "this isn't much, but I'm proud of\l"
-           "what I've done so far.\p"
-           "Thank you to everyone who has stuck\n"
-           "with me for the past decade!\p"
-           "Now… let's roll the credits!")
-    special(DoMiniCredits)
-    waitstate
-    message("A particularly big thanks to all the\n"
-            "people who have contributed to the\l"
-            "project in one way or another, be\l"
-            "it art or music or… well, anything.\p"
-            "This project would not be where it\n"
-            "is today without you.\p"
-            "And…")
-    waitmessage
-    special(DoMiniCredits)
-    waitstate
-    msgbox("Of course, a huge shout-out to my\n"
-           "Patrons and alpha testers, past\l"
-           "and present, who are super cool.\p"
-           "Thanks for putting up with my awful\n"
-           "ability to get out alpha builds.")
-    special(DoMiniCredits)
-    waitstate
-    msgbox("And again, to you, the player…\p"
-           "{PLAYER}…\p"
-           "Thank you so much-a for to playing\n"
-           "my game.\p"
-           "Now, for my last task…\n"
-           "To stand here, on guard.\p"
-           "Until the end of time, or so it\n"
-           "might seem…")
-    closemessage
-    applymovement(OBJ_EVENT_ID_SIERRA, Route36_Movement_SierraToGuardPosition)
-    applymovement(OBJ_EVENT_ID_CAMERA, Route36_Movement_CameraBackToPlayer)
-    waitmovement(0)
-    special(RemoveCameraObject)
-    fadedefaultbgm
-    setvar(VAR_ROUTE36_STATE, 1)
-    clearflag(FLAG_HIDE_ROUTE_36_SIERRA)
-    releaseall
-}
-
-movement Route36_Movement_NoticeSierra {
-    delay_16 * 3
-    walk_in_place_fastest_left
-}
-
-movement Route36_Movement_SierraToPlayerBelow {
-    walk_down * 4
-    walk_right * 2
-    walk_down * 2
-    walk_right * 3
-}
-
-movement Route36_Movement_SierraBulliesPlayer {
-    walk_right
-    face_down
-}
-
-movement Route36_Movement_PlayerStepsBack {
-    lock_facing_direction
-    walk_right
-    unlock_facing_direction
-}
-
-movement Route36_Movement_SierraToGuardPosition {
-    walk_left
-    face_right
-}
-
-movement Route36_Movement_CameraBackToPlayer {
-    walk_right
-}
-
-script Route36_EventScript_Sierra {
-    msgbox("SIERRA: Hey, {PLAYER}!\n"
-           "How goes the, erm, playing?\p"
-           "The construction crew is definitely\n"
-           "hard at work back here, yes.\p"
-           "If you want to know when it's done\n"
-           "as soon as possible, you should\l"
-           "check out my website!\p"
-           "https://domoreaweso.me\p"
-           "It may not be updated frequently,\n"
-           "but there's probably a link you can\l"
-           "click there for a Discord server\l"
-           "or whatever the kids use nowadays.\p"
-           "And please don't bother the other\n"
-           "SIERRA about the release… okay?", MSGBOX_NPC)
 }

@@ -35,6 +35,14 @@ struct PokemonSubstruct2
     u8 sheen;
 };
 
+/* Crystal species replace the unrelated Gen III EV/contest block with five
+ * full 16-bit stat-experience values. The encrypted block remains 12 bytes. */
+struct PokemonSubstructCrystal
+{
+    u16 statExp[5]; /* HP, Attack, Defense, Speed, shared Special */
+    u8 reserved[2];
+};
+
 struct PokemonSubstruct3
 {
  /* 0x00 */ u8 pokerus;
@@ -80,9 +88,12 @@ union PokemonSubstruct
     struct PokemonSubstruct0 type0;
     struct PokemonSubstruct1 type1;
     struct PokemonSubstruct2 type2;
+    struct PokemonSubstructCrystal crystal;
     struct PokemonSubstruct3 type3;
     u16 raw[6];
 };
+
+typedef char CrystalSubstructSizeCheck[(sizeof(union PokemonSubstruct) == 12) ? 1 : -1];
 
 struct BoxPokemon
 {
@@ -106,6 +117,8 @@ struct BoxPokemon
         union PokemonSubstruct substructs[4];
     } secure;
 };
+
+typedef char CrystalBoxPokemonSizeCheck[(sizeof(struct BoxPokemon) == 80) ? 1 : -1];
 
 struct Pokemon
 {
@@ -319,6 +332,7 @@ u32 GetMonData();
 u32 GetBoxMonData();
 
 void SetMonData(struct Pokemon *mon, s32 field, const void *dataArg);
+bool8 CrystalReassignMonTrainer(struct Pokemon *mon, u32 otId, const u8 *name, u8 gender);
 void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg);
 void CopyMon(void *dest, void *src, size_t size);
 u8 GiveMonToPlayer(struct Pokemon *mon);

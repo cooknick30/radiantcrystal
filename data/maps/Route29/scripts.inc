@@ -18,7 +18,7 @@ Route29_EventScript_Tuscany_5:
 	goto_if_unset FLAG_MET_TUSCANY_OF_TUESDAY, Route29_EventScript_Tuscany_9
 	msgbox Route29_EventScript_Tuscany_Text_1
 Route29_EventScript_Tuscany_8:
-	giveitem ITEM_SILK_SCARF
+	giveitem ITEM_PINK_BOW
 	compare VAR_RESULT, 0
 	goto_if_eq Route29_EventScript_Tuscany_13
 Route29_EventScript_Tuscany_12:
@@ -94,6 +94,9 @@ Route29_EventScript_DirectionSign::
 Route29_EventScript_Dude::
 	lock
 	faceplayer
+	specialvar VAR_RESULT, CrystalTutorialCurrentBoxSpace
+	compare VAR_RESULT, 0
+	goto_if_eq Route29_EventScript_Dude_NothingToTeach
 	goto_if_set FLAG_LEARNED_TO_CATCH_POKEMON, Route29_EventScript_Dude_NothingToTeach
 	goto_if_unset FLAG_GAVE_MYSTERY_EGG_TO_ELM, Route29_EventScript_Dude_NothingToTeach
 	msgbox Route29_Text_Dude_HowAboutNow, MSGBOX_YESNO
@@ -414,12 +417,12 @@ Route29_EventScript_Tuscany_Text_0:
 	.string "myself.\p"
 	.string "I am TUSCANY of TUESDAY.\p"
 	.string "By way of introduction, please\n"
-	.string "accept this gift, a SILK SCARF.$"
+	.string "accept this gift, a PINK BOW.$"
 
 Route29_EventScript_Tuscany_Text_1:
 	.string "TUSCANY: By way of introduction,\n"
 	.string "please accept this gift, a\l"
-	.string "SILK SCARF.$"
+	.string "PINK BOW.$"
 
 Route29_EventScript_Tuscany_Text_2:
 	.string "TUSCANY: Wouldn't you agree that\n"

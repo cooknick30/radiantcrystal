@@ -5,6 +5,7 @@
 #include "sound.h"
 #include "main.h"
 #include "slot_machine.h"
+#include "crystal_slots.h"
 #include "string_util.h"
 #include "decompress.h"
 #include "trig.h"
@@ -892,6 +893,12 @@ static void Task_FadeToSlotMachine(u8 taskId)
 void PlaySlotMachine(u8 slotMachineIndex, MainCallback exitCallback)
 {
     u8 taskId;
+
+    if (CrystalSlotsApplies())
+    {
+        PlayCrystalSlots(slotMachineIndex != 0, exitCallback);
+        return;
+    }
 
     sSlotMachine = AllocZeroed(sizeof(*sSlotMachine));
     PlaySlotMachine_Internal(slotMachineIndex, exitCallback);

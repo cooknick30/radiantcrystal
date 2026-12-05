@@ -2,6 +2,9 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
+#include "battle_script_commands.h"
+#include "crystal_battle_math.h"
+#include "crystal_whitney_ai.h"
 #include "battle_factory.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -15,6 +18,7 @@
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "constants/opponents.h"
 
 #define AI_ACTION_DONE          0x0001
 #define AI_ACTION_FLEE          0x0002
@@ -27,6 +31,191 @@
 
 #define AI_THINKING_STRUCT ((struct AI_ThinkingStruct *)(gBattleResources->ai))
 #define BATTLE_HISTORY ((struct BattleHistory *)(gBattleResources->battleHistory))
+
+static u8 CrystalWhitneyAIRandom(void *unused)
+{
+    (void)unused;
+    return (u8)Random();
+}
+
+static u8 CrystalWhitneyTypeMatchup(u8 type, u8 type1, u8 type2)
+{
+    u16 i;
+    u8 result = 10;
+    for (i = 0; gTypeEffectiveness[i] != TYPE_ENDTABLE; i += 3)
+    {
+        if (gTypeEffectiveness[i] == TYPE_FORESIGHT)
+            continue;
+        if (gTypeEffectiveness[i] == type)
+        {
+            if (gTypeEffectiveness[i + 1] == type1
+                || gTypeEffectiveness[i + 1] == type2)
+                result = result * gTypeEffectiveness[i + 2] / 10;
+        }
+    }
+    return result;
+}
+
+static bool8 CrystalWhitneyAIContext(u8 battler)
+{
+    u8 target = battler ^ BIT_SIDE;
+    u8 i;
+    if (gTrainerBattleOpponent_A != TRAINER_WHITNEY || GetBattlerSide(battler) != B_SIDE_OPPONENT
+        || !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        || (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER
+            | BATTLE_TYPE_TWO_OPPONENTS | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL))
+        || gBattleMons[battler].species < SPECIES_BULBASAUR || gBattleMons[battler].species > SPECIES_CELEBI
+        || gBattleMons[target].species < SPECIES_BULBASAUR || gBattleMons[target].species > SPECIES_CELEBI
+        || gBattleMons[battler].ability != ABILITY_NONE || gBattleMons[target].ability != ABILITY_NONE
+        || ((gBattleMons[battler].status2 | gBattleMons[target].status2) & (STATUS2_TRANSFORMED | STATUS2_FORESIGHT))
+        || gBattleWeather || (gSideStatuses[0] | gSideStatuses[1]) & (SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN))
+        return FALSE;
+    // A copied noncanonical move needs its own original SMART/effect handler.
+    for (i = 0; i < 4; i++)
+    {
+        switch (gBattleMons[battler].moves[i])
+        {
+        case MOVE_DOUBLE_SLAP: case MOVE_MIMIC: case MOVE_ENCORE: case MOVE_METRONOME:
+        case MOVE_ROLLOUT: case MOVE_ATTRACT: case MOVE_STOMP: case MOVE_MILK_DRINK:
+            break;
+        default:
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+bool8 CrystalWhitneyCanSkipSwitch(u8 battler)
+{
+    u8 target = battler ^ BIT_SIDE;
+    u8 i, alive = 0;
+    if (!CrystalWhitneyAIContext(battler))
+        return FALSE;
+    if (gBattleMons[battler].status2 & (STATUS2_MULTIPLETURNS | STATUS2_RECHARGE | STATUS2_WRAPPED)
+        || gDisableStructs[battler].encoredMove || (gBattleMons[target].status2 & STATUS2_ESCAPE_PREVENTION))
+        return TRUE;
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES, NULL) != SPECIES_NONE
+            && GetMonData(&gEnemyParty[i], MON_DATA_HP, NULL))
+            alive++;
+    if (alive <= 1)
+        return TRUE; // FindAliveEnemyMons returns carry before any RNG.
+    if (gStatuses3[battler] & STATUS3_PERISH_SONG)
+        return FALSE;
+    if (gBattleMons[battler].type1 != TYPE_NORMAL || gBattleMons[battler].type2 != TYPE_NORMAL)
+        return FALSE;
+    // Preserve the original CheckTypeMatchup bug: switch.asm passes types in
+    // A, but CheckTypeMatchup replaces A with the selected enemy move type.
+    // All canonical Whitney choices are Normal/Rock and both party members
+    // are pure Normal. Thus current and candidate defensive checks are
+    // neutral, while every offensive candidate check has the SAME matchup
+    // as the active mon. If that matchup is neutral+, score>=10 returns;
+    // if resisted/immune, no candidate has the required super-effective
+    // check. No voluntary switch is reachable outside Perish in this scope.
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES, NULL);
+        if (species != SPECIES_NONE && species != SPECIES_CLEFAIRY && species != SPECIES_MILTANK)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+bool8 CrystalWhitneyChooseMove(u8 battler, u8 *chosen)
+{
+    struct CrystalWhitneyAIState state;
+    u8 scores[4];
+    u8 target = battler ^ BIT_SIDE;
+    u8 i;
+    u32 speedEnemy, speedPlayer;
+    u8 enemyGender, playerGender;
+    u16 savedMove, savedPower, savedDynamic;
+    s32 savedDamage;
+    u8 savedType, savedCrit, savedMultiplier, savedFlags;
+    bool8 usable = FALSE;
+    if (!CrystalWhitneyCanSkipSwitch(battler))
+        return FALSE;
+    if (gBattleMons[battler].status2 & (STATUS2_MULTIPLETURNS | STATUS2_RECHARGE))
+    {
+        for (i = 0; i < 4; i++)
+            if (gBattleMons[battler].moves[i] == gLockedMoves[battler])
+            {
+                *chosen = i;
+                gBattlerTarget = target;
+                return TRUE;
+            }
+        return FALSE;
+    }
+    if (gDisableStructs[battler].encoredMove)
+    {
+        *chosen = gDisableStructs[battler].encoredMovePos;
+        gBattlerTarget = target;
+        return TRUE;
+    }
+    if (!CrystalGetEffectiveSpeed(battler, &speedEnemy) || !CrystalGetEffectiveSpeed(target, &speedPlayer))
+        return FALSE;
+    memset(&state, 0, sizeof(state));
+    for (i = 0; i < 4; i++)
+    {
+        u16 move = gBattleMons[battler].moves[i];
+        state.moves[i] = move;
+        state.pp[i] = gBattleMons[battler].pp[i];
+        state.power[i] = gBattleMoves[move].power;
+        if (state.pp[i] && move != gDisableStructs[battler].disabledMove)
+            usable = TRUE;
+        if (state.power[i] && !CrystalUsesOpeningBaseDamage(&gBattleMons[battler], &gBattleMons[target],
+            move, gSideStatuses[GetBattlerSide(target)], 0, 0, battler, target))
+            return FALSE;
+        state.matchup[i] = CrystalWhitneyTypeMatchup(gBattleMoves[move].type,
+            gBattleMons[target].type1, gBattleMons[target].type2);
+    }
+    if (!usable)
+        return FALSE; // Upstream Struggle/zero-PP path remains responsible.
+    state.disabledMove = gDisableStructs[battler].disabledMove;
+    state.enemyHP = gBattleMons[battler].hp;
+    state.enemyMaxHP = gBattleMons[battler].maxHP;
+    state.playerHP = gBattleMons[target].hp;
+    state.enemyFaster = speedEnemy > speedPlayer;
+    state.playerTurnsTaken = gDisableStructs[target].crystalTurnsTaken;
+    state.lastPlayerMove = gLastMoves[target] <= MOVE_BEAT_UP ? gLastMoves[target] : MOVE_NONE;
+    state.lastPlayerCounter = gLastResultingMoves[target] <= MOVE_BEAT_UP ? gLastResultingMoves[target] : MOVE_NONE;
+    state.lastPower = gBattleMoves[state.lastPlayerMove].power;
+    state.mimicMatchup = CrystalWhitneyTypeMatchup(gBattleMoves[state.lastPlayerCounter].type,
+        gBattleMons[target].type1, gBattleMons[target].type2);
+    state.encoreMatchup = CrystalWhitneyTypeMatchup(gBattleMoves[state.lastPlayerMove].type,
+        gBattleMons[battler].type1, gBattleMons[battler].type2);
+    enemyGender = GetMonGender(&gEnemyParty[gBattlerPartyIndexes[battler]]);
+    playerGender = GetMonGender(&gPlayerParty[gBattlerPartyIndexes[target]]);
+    state.oppositeGender = enemyGender != MON_GENDERLESS && playerGender != MON_GENDERLESS && enemyGender != playerGender;
+    state.playerEncored = gDisableStructs[target].encoredMove != MOVE_NONE;
+    state.playerInLove = (gBattleMons[target].status2 & STATUS2_INFATUATION) != 0;
+    state.enemyInLove = (gBattleMons[battler].status2 & STATUS2_INFATUATION) != 0;
+    state.enemyConfused = (gBattleMons[battler].status2 & STATUS2_CONFUSION) != 0;
+    state.enemyParalysed = (gBattleMons[battler].status1 & STATUS1_PARALYSIS) != 0;
+    state.enemyAccuracy = gBattleMons[battler].statStages[STAT_ACC];
+    state.playerEvasion = gBattleMons[target].statStages[STAT_EVASION];
+    savedMove = gCurrentMove; savedPower = gBattleMovePower; savedDynamic = gDynamicBasePower;
+    savedDamage = gBattleMoveDamage; savedType = gBattleStruct->dynamicMoveType;
+    savedCrit = gCritMultiplier; savedMultiplier = gBattleScripting.dmgMultiplier; savedFlags = gMoveResultFlags;
+    for (i = 0; i < 4; i++)
+    {
+        if (state.power[i])
+        {
+            gCurrentMove = state.moves[i]; gDynamicBasePower = 0; gBattleStruct->dynamicMoveType = 0;
+            gCritMultiplier = 1; gBattleScripting.dmgMultiplier = 1; gMoveResultFlags = 0;
+            AI_CalcDmg(battler, target);
+            TypeCalc(gCurrentMove, battler, target);
+            state.damage[i] = state.matchup[i] ? gBattleMoveDamage : 0;
+        }
+    }
+    gCurrentMove = savedMove; gBattleMovePower = savedPower; gDynamicBasePower = savedDynamic;
+    gBattleMoveDamage = savedDamage; gBattleStruct->dynamicMoveType = savedType;
+    gCritMultiplier = savedCrit; gBattleScripting.dmgMultiplier = savedMultiplier; gMoveResultFlags = savedFlags;
+    CrystalWhitneyAIScores(&state, scores, CrystalWhitneyAIRandom, NULL);
+    *chosen = CrystalWhitneyAIPick(&state, scores, CrystalWhitneyAIRandom, NULL);
+    gBattlerTarget = target;
+    return TRUE;
+}
 
 // AI states
 enum

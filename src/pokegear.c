@@ -18,6 +18,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "phone_contact.h"
+#include "crystal_phone.h"
 #include "phone_script.h"
 #include "radio.h"
 #include "random.h"
@@ -1310,7 +1311,7 @@ static void LoadPhoneCard(void)
     LoadSpritePalette(&sSpritePalette_PhoneSignal);
     tSignalSpriteId = CreateSprite(&sSpriteTemplate_PhoneSignal, 200, 25, 0);
 
-    if (!MapAllowsMatchCall())
+    if (!MapAllowsMatchCall() || IsUpdateLinkStateCBActive())
     {
         animNum = 0;
     }
@@ -1508,7 +1509,7 @@ static void PhoneCard_ConfirmDeleteProcessInput(u8 taskId)
             PlaySE(SE_SELECT);
             ClearStdWindowAndFrameToTransparent(sPokegearStruct.phoneCallActionWindowId, FALSE);
             RemoveWindow(sPokegearStruct.phoneCallActionWindowId);
-            FlagClear(gPhoneContacts[sPokegearStruct.phoneContactIds[sPokegearStruct.phoneSelectedItem + sPokegearStruct.phoneScrollOffset]].registeredFlag);
+            CrystalPhoneDeleteContact(sPokegearStruct.phoneContactIds[sPokegearStruct.phoneSelectedItem + sPokegearStruct.phoneScrollOffset]);
             InitPhoneCardData();
             DestroyListMenuTask(gTasks[taskId].tListMenuTaskId, &sPokegearStruct.phoneScrollOffset, &sPokegearStruct.phoneSelectedItem);
             LoadPhoneCardContactList(taskId);
@@ -1542,7 +1543,7 @@ void Task_InitPokegearPhoneCall(u8 taskId)
         DrawPhoneCallTextBoxBorder(gPhoneCallWindowId, 0x143, 14);
         CopyWindowToVram(gPhoneCallWindowId, 2);
         CopyBgTilemapBufferToVram(0);
-        if (!MapAllowsMatchCall())
+        if (!MapAllowsMatchCall() || IsUpdateLinkStateCBActive())
         {
             AddTextPrinterParameterized5(gPhoneCallWindowId, 2, sPhoneCallText_OutOfService_Ellipsis, 2, 1, 0, NULL, 1, 2);
             gTasks[taskId].tPhoneCallInitState = 3;
@@ -1899,13 +1900,11 @@ static void InitPhoneCardData(void)
     u8 contacts[PHONE_CONTACT_COUNT];
     int contactCount = 0;
 
-    for (i = 0; i < PHONE_CONTACT_COUNT; i++)
+    for (i = 0; i < CRYSTAL_PHONE_CAPACITY; i++)
     {
-        if (FlagGet(gPhoneContacts[i].registeredFlag))
-        {
-            contacts[contactCount] = i;
-            contactCount++;
-        }
+        u8 contact = CrystalPhoneGetContact(i);
+        if (contact != PHONE_CONTACT_COUNT)
+            contacts[contactCount++] = contact;
     }
 
     // Generate the phone contact list.

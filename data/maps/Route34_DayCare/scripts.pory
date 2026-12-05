@@ -10,3 +10,7 @@ mapscripts Route34_DayCare_MapScripts {
         }
     }
 }
+
+script Route34_DayCare_EventScript_DifficultBooks {
+    msgbox("It's full of difficult books.", MSGBOX_SIGN)
+}

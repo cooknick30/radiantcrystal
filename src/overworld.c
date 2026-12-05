@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_build.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -26,6 +27,7 @@
 #include "gpu_regs.h"
 #include "heal_location.h"
 #include "io_reg.h"
+#include "item.h"
 #include "link.h"
 #include "link_rfu.h"
 #include "load_save.h"
@@ -396,10 +398,23 @@ void DoWhiteOut(void)
 
 u32 ComputeWhiteOutMoneyLoss(void)
 {
-    u8 nbadges = CountBadgesForWhiteOutLossCalculation();
-    u8 toplevel = GetPlayerPartyHighestLevel();
-    u32 losings = toplevel * 4 * sWhiteOutMoneyLossMultipliers[nbadges];
-    u32 money = GetMoney(&gSaveBlock1Ptr->money);
+    u8 nbadges;
+    u8 toplevel;
+    u32 losings;
+    u32 money;
+
+    if (CheckSaveBlockMagic())
+    {
+        /* Crystal HalveMoney keeps floor(wallet/2), including odd wallets.
+         * Return the amount removed; the caller uses encrypted RemoveMoney. */
+        money = GetMoney(&gSaveBlock1Ptr->money);
+        return money - money / 2;
+    }
+
+    nbadges = CountBadgesForWhiteOutLossCalculation();
+    toplevel = GetPlayerPartyHighestLevel();
+    losings = toplevel * 4 * sWhiteOutMoneyLossMultipliers[nbadges];
+    money = GetMoney(&gSaveBlock1Ptr->money);
     if (losings > money)
         losings = money;
     return losings;
@@ -564,6 +579,17 @@ void LoadSaveblockObjEventScripts(void)
     struct ObjectEventTemplate *mapHeaderObjTemplates = gMapHeader.events->objectEvents;
     struct ObjectEventTemplate *savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
     s32 i;
+
+    /* Preserve saved positions/IDs/flags. Only refresh available ROM scripts. */
+    if (CheckSaveBlockMagic()
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ROUTE34)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ROUTE34))
+    {
+        for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+            savObjTemplates[i].script = i < gMapHeader.events->objectEventCount
+                ? mapHeaderObjTemplates[i].script : NULL;
+        return;
+    }
 
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
         savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
@@ -862,6 +888,12 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
     s32 paletteIndex;
+    const void *previousPrimaryPalettes = NULL;
+
+    // Connected outdoor maps can share tile graphics but use different colors.
+    // Capture the old palette before LoadCurrentMapData replaces the header.
+    if (gMapHeader.mapLayout != NULL && gMapHeader.mapLayout->primaryTileset != NULL)
+        previousPrimaryPalettes = gMapHeader.mapLayout->primaryTileset->palettes;
 
     SetWarpDestination(mapGroup, mapNum, -1, -1, -1);
 
@@ -885,9 +917,20 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RunOnTransitionMapScript();
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
-    LoadSecondaryTilesetPalette(gMapHeader.mapLayout);
+    if (gMapHeader.mapLayout->primaryTileset != NULL
+     && gMapHeader.mapLayout->primaryTileset->palettes != previousPrimaryPalettes)
+    {
+        // Use the normal loader so day/night source colors and overrides update.
+        LoadMapTilesetPalettes(gMapHeader.mapLayout);
+        paletteIndex = 0;
+    }
+    else
+    {
+        LoadSecondaryTilesetPalette(gMapHeader.mapLayout);
+        paletteIndex = NUM_PALS_IN_PRIMARY - 1;
+    }
 
-    for (paletteIndex = 6; paletteIndex < 13; paletteIndex++)
+    for (; paletteIndex < NUM_PALS_TOTAL; paletteIndex++)
         ApplyWeatherGammaShiftToPal(paletteIndex);
 
     InitSecondaryTilesetAnimation();
@@ -1813,6 +1856,8 @@ static void sub_8086204(void)
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
+
+    CrystalTryMigrateBag();
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "battle.h"
+#include "crystal_whitney_battle.h"
+#include "crystal_freeze.h"
 #include "bug_catching_contest.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_script_commands.h"
@@ -56,6 +58,10 @@
 #include "constants/rgb.h"
 #include "data.h"
 #include "constants/party_menu.h"
+#include "crystal_battle_checks.h"
+#include "crystal_battle_math.h"
+#include "crystal_capture.h"
+#include "crystal_chapter_rewards.h"
 
 extern struct MusicPlayerInfo gMPlayInfo_BGM;
 
@@ -1098,9 +1104,58 @@ static bool8 AccuracyCalcHelper(u16 move)
     return FALSE;
 }
 
+static bool8 IsCrystalSingleBattle(void)
+{
+    return gBattleMons[gBattlerAttacker].species >= SPECIES_BULBASAUR
+        && gBattleMons[gBattlerAttacker].species <= SPECIES_CELEBI
+        && gBattleMons[gBattlerTarget].species >= SPECIES_BULBASAUR
+        && gBattleMons[gBattlerTarget].species <= SPECIES_CELEBI
+        && gBattleMons[gBattlerAttacker].ability == ABILITY_NONE
+        && gBattleMons[gBattlerTarget].ability == ABILITY_NONE
+        && !(gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK
+                              | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_DUDE_TUTORIAL));
+}
+
+static bool8 TryCrystalOpeningAccuracyCheck(u16 move)
+{
+    u8 threshold;
+
+    /* Ordinary original move accuracy uses the canonical byte, including
+     * primary status and multi-hit moves through the Bugsy chapter. Special
+     * OHKO and weather-dependent Thunder paths remain under the old engine.
+     * Protect, perfect-hit and semi-invulnerable handling runs before here. */
+    if (!IsCrystalSingleBattle()
+     || move == MOVE_NONE || move > MOVE_BEAT_UP
+     || move == MOVE_GUILLOTINE || move == MOVE_HORN_DRILL
+     || move == MOVE_FISSURE || move == MOVE_THUNDER)
+        return FALSE;
+
+    threshold = CrystalAccuracyThresholdFromByte(CrystalOriginalMoveAccuracy(move),
+        gBattleMons[gBattlerAttacker].statStages[STAT_ACC],
+        gBattleMons[gBattlerTarget].statStages[STAT_EVASION],
+        (gBattleMons[gBattlerTarget].status2 & STATUS2_FORESIGHT) != 0,
+        gBattleMons[gBattlerTarget].item == ITEM_BRIGHT_POWDER);
+    gPotentialItemEffectBattler = gBattlerTarget;
+
+    /* Original CheckHit bypasses the draw only for the final255 value. */
+    if (threshold != 255 && (u8)Random() >= threshold)
+    {
+        gBattleMoveDamage = 0;
+        gMoveResultFlags |= MOVE_RESULT_MISSED;
+        gBattleCommunication[6] = 0;
+        CheckWonderGuardAndLevitate();
+    }
+    JumpIfMoveFailed(7, move);
+    return TRUE;
+}
+
 static void Cmd_accuracycheck(void)
 {
     u16 move = T2_READ_16(gBattlescriptCurrInstr + 5);
+
+    // Original Mimic runs CheckHit, including accuracy/evasion stages.
+    if (move == NO_ACC_CALC_CHECK_LOCK_ON && gCurrentMove == MOVE_MIMIC && IsCrystalSingleBattle())
+        move = MOVE_MIMIC;
 
     if (move == NO_ACC_CALC || move == NO_ACC_CALC_CHECK_LOCK_ON)
     {
@@ -1125,6 +1180,8 @@ static void Cmd_accuracycheck(void)
         if (JumpIfMoveAffectedByProtect(move))
             return;
         if (AccuracyCalcHelper(move))
+            return;
+        if (TryCrystalOpeningAccuracyCheck(move))
             return;
 
         if (gBattleMons[gBattlerTarget].status2 & STATUS2_FORESIGHT)
@@ -1210,6 +1267,9 @@ static void Cmd_ppreduce(void)
     if (gBattleControllerExecFlags)
         return;
 
+    if (IsCrystalSingleBattle())
+        gDisableStructs[gBattlerAttacker].crystalTurnsTaken++;
+
     if (!gSpecialStatuses[gBattlerAttacker].ppNotAffectedByPressure)
     {
         switch (gBattleMoves[gCurrentMove].target)
@@ -1264,6 +1324,24 @@ static void Cmd_critcalc(void)
 
     gPotentialItemEffectBattler = gBattlerAttacker;
 
+    if (IsCrystalSingleBattle() && gCurrentMove > MOVE_NONE && gCurrentMove <= MOVE_BEAT_UP
+     && !(gStatuses3[gBattlerAttacker] & STATUS3_CANT_SCORE_A_CRIT))
+    {
+        gCritMultiplier = 1;
+        // Original Critical returns without a draw for a zero-power move.
+        if (gBattleMoves[gCurrentMove].power != 0)
+        {
+            u8 threshold = CrystalCriticalThreshold(gBattleMons[gBattlerAttacker].species,
+                item, gCurrentMove,
+                (gBattleMons[gBattlerAttacker].status2 & STATUS2_FOCUS_ENERGY) != 0,
+                holdEffect == HOLD_EFFECT_SCOPE_LENS);
+            if ((u8)Random() < threshold)
+                gCritMultiplier = 2;
+        }
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
     critChance  = 2 * ((gBattleMons[gBattlerAttacker].status2 & STATUS2_FOCUS_ENERGY) != 0)
                 + (gBattleMoves[gCurrentMove].effect == EFFECT_HIGH_CRITICAL)
                 + (gBattleMoves[gCurrentMove].effect == EFFECT_SKY_ATTACK)
@@ -1290,10 +1368,15 @@ static void Cmd_critcalc(void)
 static void Cmd_damagecalc(void)
 {
     u16 sideStatus = gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)];
+    bool8 crystalBaseDamage = CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker],
+        &gBattleMons[gBattlerTarget], gCurrentMove, sideStatus, gDynamicBasePower,
+        gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget);
     gBattleMoveDamage = CalculateBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget], gCurrentMove,
                                             sideStatus, gDynamicBasePower,
                                             gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget);
-    gBattleMoveDamage = gBattleMoveDamage * gCritMultiplier * gBattleScripting.dmgMultiplier;
+    // Original Stomp doubles after damage variation, not at base damage.
+    gBattleMoveDamage = gBattleMoveDamage * (crystalBaseDamage ? 1 : gCritMultiplier)
+        * ((crystalBaseDamage && gCurrentMove == MOVE_STOMP) ? 1 : gBattleScripting.dmgMultiplier);
 
     if (gStatuses3[gBattlerAttacker] & STATUS3_CHARGED_UP && gBattleMoves[gCurrentMove].type == TYPE_ELECTRIC)
         gBattleMoveDamage *= 2;
@@ -1306,11 +1389,14 @@ static void Cmd_damagecalc(void)
 void AI_CalcDmg(u8 attacker, u8 defender)
 {
     u16 sideStatus = gSideStatuses[GET_BATTLER_SIDE(defender)];
+    bool8 crystalBaseDamage = CrystalUsesOpeningBaseDamage(&gBattleMons[attacker],
+        &gBattleMons[defender], gCurrentMove, sideStatus, gDynamicBasePower,
+        gBattleStruct->dynamicMoveType, attacker, defender);
     gBattleMoveDamage = CalculateBaseDamage(&gBattleMons[attacker], &gBattleMons[defender], gCurrentMove,
                                             sideStatus, gDynamicBasePower,
                                             gBattleStruct->dynamicMoveType, attacker, defender);
     gDynamicBasePower = 0;
-    gBattleMoveDamage = gBattleMoveDamage * gCritMultiplier * gBattleScripting.dmgMultiplier;
+    gBattleMoveDamage = gBattleMoveDamage * (crystalBaseDamage ? 1 : gCritMultiplier) * gBattleScripting.dmgMultiplier;
 
     if (gStatuses3[attacker] & STATUS3_CHARGED_UP && gBattleMoves[gCurrentMove].type == TYPE_ELECTRIC)
         gBattleMoveDamage *= 2;
@@ -1364,6 +1450,11 @@ static void Cmd_typecalc(void)
     }
 
     GET_MOVE_TYPE(gCurrentMove, moveType);
+
+    if (CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
+            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], gDynamicBasePower,
+            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
+        gBattleMoveDamage = CrystalApplyBadgeTypeDamage(gBattleMoveDamage, moveType, gBattlerAttacker);
 
     // check stab
     if (IS_BATTLER_OF_TYPE(gBattlerAttacker, moveType))
@@ -1543,6 +1634,11 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
 
     moveType = gBattleMoves[move].type;
 
+    if (CrystalUsesOpeningBaseDamage(&gBattleMons[attacker], &gBattleMons[defender],
+            move, gSideStatuses[GET_BATTLER_SIDE(defender)], gDynamicBasePower,
+            gBattleStruct->dynamicMoveType, attacker, defender))
+        gBattleMoveDamage = CrystalApplyBadgeTypeDamage(gBattleMoveDamage, moveType, attacker);
+
     // check stab
     if (IS_BATTLER_OF_TYPE(attacker, moveType))
     {
@@ -1634,11 +1730,39 @@ u8 AI_TypeCalc(u16 move, u16 targetSpecies, u8 targetAbility)
     return flags;
 }
 
-// Multiplies the damage by a random factor between 85% to 100% inclusive
+// Crystal's ordinary damage uses a rotated-byte rejection draw, then /255.
+// The RNG generator itself is still the GBA foundation's implementation.
 static inline void ApplyRandomDmgMultiplier(void)
 {
-    u16 rand = Random();
-    u16 randPercent = 100 - (rand % 16);
+    u16 rand;
+    u16 randPercent;
+
+    if (gBattleMons[gBattlerAttacker].species >= SPECIES_BULBASAUR
+     && gBattleMons[gBattlerAttacker].species <= SPECIES_CELEBI
+     && gBattleMoveDamage >= 0)
+    {
+        u8 factor;
+
+        // BattleCommand_DamageVariation does not draw RNG for 0 or 1 damage.
+        if (gBattleMoveDamage < 2)
+            return;
+
+        do
+        {
+            factor = (u8)Random();
+            factor = (factor >> 1) | (factor << 7); // RRCA
+        } while (factor < 217);
+
+        gBattleMoveDamage *= factor;
+        gBattleMoveDamage /= 255;
+        if (gBattleMoveDamage == 0)
+            gBattleMoveDamage = 1;
+        return;
+    }
+
+    // Preserve the foundation's behavior for out-of-scope species and healing.
+    rand = Random();
+    randPercent = 100 - (rand % 16);
 
     if (gBattleMoveDamage != 0)
     {
@@ -1654,11 +1778,48 @@ static void Unused_ApplyRandomDmgMultiplier(void)
     ApplyRandomDmgMultiplier();
 }
 
+static void ApplyCrystalComboDamage(void)
+{
+    if (gCurrentMove == MOVE_ROLLOUT && gBattleMoveDamage >= 0 && IsCrystalSingleBattle()
+        && CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
+            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], gDynamicBasePower,
+            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
+    {
+        gBattleMoveDamage = CrystalRolloutDamage(gBattleMoveDamage,
+            5 - gDisableStructs[gBattlerAttacker].rolloutTimer,
+            (gBattleMons[gBattlerAttacker].status2 & STATUS2_DEFENSE_CURL) != 0);
+    }
+    if ((gCurrentMove == MOVE_FURY_CUTTER || gCurrentMove == MOVE_RAGE)
+     && gBattleMoveDamage >= 0 && IsCrystalSingleBattle())
+    {
+        if (gCurrentMove == MOVE_RAGE)
+            gBattleMoveDamage = CrystalRageDamage(gBattleMoveDamage,
+                gDisableStructs[gBattlerAttacker].crystalRageCounter);
+        else if (CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
+            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], gDynamicBasePower,
+            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
+            gBattleMoveDamage = CrystalFuryCutterDamage(gBattleMoveDamage,
+                gDisableStructs[gBattlerAttacker].furyCutterCounter);
+    }
+}
+
+static void ApplyCrystalStompDamage(void)
+{
+    if (gCurrentMove == MOVE_STOMP && gBattleMoveDamage >= 0 && IsCrystalSingleBattle()
+        && (gStatuses3[gBattlerTarget] & STATUS3_MINIMIZED)
+        && CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
+            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], gDynamicBasePower,
+            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
+        gBattleMoveDamage = CrystalWhitneyDoubleDamage(gBattleMoveDamage);
+}
+
 static void Cmd_adjustnormaldamage(void)
 {
     u8 holdEffect, param;
 
+    ApplyCrystalComboDamage();
     ApplyRandomDmgMultiplier();
+    ApplyCrystalStompDamage();
 
     if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
     {
@@ -1700,7 +1861,9 @@ static void Cmd_adjustnormaldamage2(void) // The same as adjustnormaldamage exce
 {
     u8 holdEffect, param;
 
+    ApplyCrystalComboDamage();
     ApplyRandomDmgMultiplier();
+    ApplyCrystalStompDamage();
 
     if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
     {
@@ -2362,7 +2525,8 @@ void SetMoveEffect(bool8 primary, u8 certain)
             if (gBattleMons[gEffectBattler].ability == ABILITY_MAGMA_ARMOR)
                 break;
 
-            CancelMultiTurnMoves(gEffectBattler);
+            if (!CrystalFreezeBattle())
+                CancelMultiTurnMoves(gEffectBattler);
             statusChanged = TRUE;
             break;
         case STATUS1_PARALYSIS:
@@ -2452,6 +2616,13 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 gBattleMons[gEffectBattler].status1 |= STATUS1_SLEEP_TURN((Random() & 3) + 2); // 2-5 turns
             else
                 gBattleMons[gEffectBattler].status1 |= sStatusFlagsForMoveEffects[gBattleCommunication[MOVE_EFFECT_BYTE]];
+
+            if (gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_FREEZE)
+                CrystalFreezeOnApplied(gEffectBattler);
+
+            if (gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_BURN
+             || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_PARALYSIS)
+                CrystalMarkBattlerStatusApplied(gEffectBattler);
 
             gBattlescriptCurrInstr = sMoveEffectBS_Ptrs[gBattleCommunication[MOVE_EFFECT_BYTE]];
 
@@ -2882,6 +3053,41 @@ static void Cmd_seteffectwithchance(void)
 {
     u32 percentChance;
 
+    if (IsCrystalSingleBattle()
+     && ((gCurrentMove == MOVE_MUD_SLAP && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_ACC_MINUS_1)
+      || ((gCurrentMove == MOVE_EMBER || gCurrentMove == MOVE_FIRE_PUNCH
+           || gCurrentMove == MOVE_FLAME_WHEEL || gCurrentMove == MOVE_SACRED_FIRE)
+           && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_BURN)
+      || (gCurrentMove == MOVE_ICE_PUNCH && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_FREEZE)
+      || ((gCurrentMove == MOVE_POISON_STING || gCurrentMove == MOVE_SMOG || gCurrentMove == MOVE_SLUDGE
+           || gCurrentMove == MOVE_TWINEEDLE) && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_POISON)
+      || ((gCurrentMove == MOVE_THUNDER_SHOCK || gCurrentMove == MOVE_LICK || gCurrentMove == MOVE_THUNDER_PUNCH)
+           && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_PARALYSIS)
+      || ((gCurrentMove == MOVE_BITE || gCurrentMove == MOVE_HEADBUTT || gCurrentMove == MOVE_STOMP)
+           && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_FLINCH)
+      || (gCurrentMove == MOVE_CONFUSION && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_CONFUSION)
+      || (gCurrentMove == MOVE_ACID && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_DEF_MINUS_1)
+      || (gCurrentMove == MOVE_BUBBLE && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_SPD_MINUS_1)))
+    {
+        // Original EffectChance tests Substitute before drawing a byte. Its
+        // chance uses floor(percent * 255 / 100), including the original
+        // 1/256 failure for nominal100% effects such as Mud-Slap.
+        percentChance = CrystalOriginalSecondaryChance(gCurrentMove);
+        if (!(gBattleMons[gBattlerTarget].status2 & STATUS2_SUBSTITUTE)
+         && (u8)Random() < percentChance
+         && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT))
+        {
+            SetMoveEffect(FALSE, percentChance == 255 ? MOVE_EFFECT_CERTAIN : 0);
+        }
+        else
+        {
+            gBattlescriptCurrInstr++;
+        }
+        gBattleCommunication[MOVE_EFFECT_BYTE] = 0;
+        gBattleScripting.multihitMoveEffect = 0;
+        return;
+    }
+
     if (gBattleMons[gBattlerAttacker].ability == ABILITY_SERENE_GRACE)
         percentChance = gBattleMoves[gCurrentMove].secondaryEffectChance * 2;
     else
@@ -2927,7 +3133,8 @@ static void Cmd_clearstatusfromeffect(void)
 
     if (gBattleCommunication[MOVE_EFFECT_BYTE] <= PRIMARY_STATUS_MOVE_EFFECT)
         gBattleMons[gActiveBattler].status1 &= (~sStatusFlagsForMoveEffects[gBattleCommunication[MOVE_EFFECT_BYTE]]);
-    else
+    else if (!(IsCrystalSingleBattle() && gCurrentMove == MOVE_RAGE
+               && gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_RAGE))
         gBattleMons[gActiveBattler].status2 &= (~sStatusFlagsForMoveEffects[gBattleCommunication[MOVE_EFFECT_BYTE]]);
 
     gBattleCommunication[MOVE_EFFECT_BYTE] = 0;
@@ -3068,6 +3275,14 @@ static void Cmd_jumpifstatus2(void)
     u8 battlerId = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
     u32 flags = T2_READ_32(gBattlescriptCurrInstr + 2);
     const u8* jumpPtr = T2_READ_PTR(gBattlescriptCurrInstr + 6);
+
+    // Crystal Mimic is blocked by Fly/Dig, but not by Substitute.
+    if (gCurrentMove == MOVE_MIMIC && IsCrystalSingleBattle()
+        && battlerId == gBattlerTarget && flags == STATUS2_SUBSTITUTE)
+    {
+        gBattlescriptCurrInstr += 10;
+        return;
+    }
 
     if (gBattleMons[battlerId].status2 & flags && gBattleMons[battlerId].hp)
         gBattlescriptCurrInstr = jumpPtr;
@@ -3317,6 +3532,11 @@ static void Cmd_getexp(void)
             }
             else if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_LEVEL) == MAX_LEVEL)
             {
+                // Crystal awards stat experience before applying the level cap.
+                if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPECIES) >= SPECIES_BULBASAUR
+                 && GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPECIES) <= SPECIES_CELEBI
+                 && GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HP))
+                    MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
                 *(&gBattleStruct->sentInPokes) >>= 1;
                 gBattleScripting.getexpState = 5;
                 gBattleMoveDamage = 0; // used for exp
@@ -3446,6 +3666,7 @@ static void Cmd_getexp(void)
 
                     gBattleMons[0].spAttack = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPATK);
                     gBattleMons[0].spDefense = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPDEF);
+                    CrystalMarkBattlerStatsInitialized(0);
                 }
                 // What is else if?
                 if (gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId && gBattleMons[2].hp && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
@@ -3460,6 +3681,7 @@ static void Cmd_getexp(void)
                     gBattleMons[2].speed = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPEED);
 
                     gBattleMons[2].spAttack = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPATK);
+                    CrystalMarkBattlerStatsInitialized(2);
                 }
                 gBattleScripting.getexpState = 5;
             }
@@ -3603,6 +3825,20 @@ static void Cmd_setmultihit(void)
 
 static void Cmd_decrementmultihit(void)
 {
+    // Crystal chooses DoubleSlap's total only after the first surviving hit.
+    if (gCurrentMove == MOVE_DOUBLE_SLAP && IsCrystalSingleBattle()
+        && gBattleScripting.multihitString[4] == 1)
+    {
+        if (gBattleMons[gBattlerTarget].hp == 0)
+            gMultiHitCounter = 1;
+        else
+        {
+            gMultiHitCounter = Random() & 3;
+            if (gMultiHitCounter > 1)
+                gMultiHitCounter = Random() & 3;
+            gMultiHitCounter += 2;
+        }
+    }
     if (--gMultiHitCounter == 0)
         gBattlescriptCurrInstr += 5;
     else
@@ -4202,7 +4438,22 @@ static void Cmd_moveend(void)
         switch (gBattleScripting.moveendState)
         {
         case MOVEEND_RAGE: // rage check
-            if (gBattleMons[gBattlerTarget].status2 & STATUS2_RAGE
+            if (IsCrystalSingleBattle() && gCurrentMove > MOVE_NONE && gCurrentMove <= MOVE_BEAT_UP)
+            {
+                // Crystal's Rage builds a separate damage counter. It does
+                // not raise Attack or trigger a badge/stat recalculation.
+                if (gBattleMons[gBattlerTarget].status2 & STATUS2_RAGE
+                 && gBattleMons[gBattlerTarget].hp != 0 && gBattlerAttacker != gBattlerTarget
+                 && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT) && gBattleMoves[gCurrentMove].power
+                 && gDisableStructs[gBattlerTarget].crystalRageCounter != 255)
+                {
+                    gDisableStructs[gBattlerTarget].crystalRageCounter++;
+                    BattleScriptPushCursor();
+                    gBattlescriptCurrInstr = BattleScript_RageIsBuilding;
+                    effect = TRUE;
+                }
+            }
+            else if (gBattleMons[gBattlerTarget].status2 & STATUS2_RAGE
                 && gBattleMons[gBattlerTarget].hp != 0 && gBattlerAttacker != gBattlerTarget
                 && GetBattlerSide(gBattlerAttacker) != GetBattlerSide(gBattlerTarget)
                 && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT) && TARGET_TURN_DAMAGED
@@ -4219,7 +4470,9 @@ static void Cmd_moveend(void)
             if (gBattleMons[gBattlerTarget].status1 & STATUS1_FREEZE
                 && gBattleMons[gBattlerTarget].hp != 0 && gBattlerAttacker != gBattlerTarget
                 && gSpecialStatuses[gBattlerTarget].specialDmg
-                && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT) && moveType == TYPE_FIRE)
+                && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT) && moveType == TYPE_FIRE
+                && (!CrystalFreezeBattle() || gBattleMoves[gCurrentMove].effect == EFFECT_BURN_HIT
+                    || gCurrentMove == MOVE_FLAME_WHEEL || gCurrentMove == MOVE_SACRED_FIRE))
             {
                 gBattleMons[gBattlerTarget].status1 &= ~(STATUS1_FREEZE);
                 gActiveBattler = gBattlerTarget;
@@ -4365,6 +4618,16 @@ static void Cmd_moveend(void)
                 {
                     gLastMoves[gBattlerAttacker] = gChosenMove;
                     gLastResultingMoves[gBattlerAttacker] = gCurrentMove;
+                    if (IsCrystalSingleBattle())
+                    {
+                        if (gCurrentMove == MOVE_MIMIC)
+                        {
+                            gLastMoves[gBattlerAttacker] = MOVE_NONE;
+                            gLastResultingMoves[gBattlerAttacker] = MOVE_NONE;
+                        }
+                        else if (gChosenMove == MOVE_METRONOME)
+                            gLastMoves[gBattlerAttacker] = gCurrentMove;
+                    }
                 }
                 else
                 {
@@ -5546,6 +5809,7 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     u32 i = 0;
     u32 moneyReward;
     u8 lastMonLevel = 0;
+    u8 crystalBase;
 
     if (trainerId == TRAINER_SECRET_BASE)
     {
@@ -5580,6 +5844,12 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
             }
             break;
         }
+
+        // Crystal's reward is four quarters of the last party level times
+        // its original class base. These scoped trainer battles are singles.
+        if (CrystalChapterMoneyBase(trainerId, &crystalBase)
+            || CrystalWhitneyMoneyBase(trainerId, &crystalBase))
+            return 4 * lastMonLevel * crystalBase * gBattleStruct->moneyMultiplier;
 
         for (; gTrainerMoneyTable[i].classId != 0xFF; i++)
         {
@@ -6907,11 +7177,13 @@ static u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr)
     bool8 certain = FALSE;
     bool8 notProtectAffected = FALSE;
     u32 index;
+    u8 previousStage;
 
     if (flags & MOVE_EFFECT_AFFECTS_USER)
         gActiveBattler = gBattlerAttacker;
     else
         gActiveBattler = gBattlerTarget;
+    previousStage = gBattleMons[gActiveBattler].statStages[statId];
 
     flags &= ~(MOVE_EFFECT_AFFECTS_USER);
 
@@ -7063,6 +7335,10 @@ static u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr)
     if (gBattleMons[gActiveBattler].statStages[statId] > MAX_STAT_STAGE)
         gBattleMons[gActiveBattler].statStages[statId] = MAX_STAT_STAGE;
 
+    if (statId >= STAT_ATK && statId <= STAT_SPDEF
+     && previousStage != gBattleMons[gActiveBattler].statStages[statId])
+        CrystalMarkBattlerStatsRecalculated(gActiveBattler);
+
     if (gBattleCommunication[MULTISTRING_CHOOSER] == 2 && flags & STAT_BUFF_ALLOW_PTR)
         gMoveResultFlags |= MOVE_RESULT_MISSED;
 
@@ -7087,6 +7363,7 @@ static void Cmd_normalisebuffs(void) // haze
     {
         for (j = 0; j < NUM_BATTLE_STATS; j++)
             gBattleMons[i].statStages[j] = DEFAULT_STAT_STAGE;
+        CrystalMarkBattlerStatsRecalculated(i);
     }
 
     gBattlescriptCurrInstr++;
@@ -7112,7 +7389,14 @@ static void Cmd_confuseifrepeatingattackends(void)
 
 static void Cmd_setmultihitcounter(void)
 {
-    if (gBattlescriptCurrInstr[1])
+    if (gCurrentMove == MOVE_DOUBLE_SLAP && IsCrystalSingleBattle()
+        && gBattlescriptCurrInstr[1] == 0)
+    {
+        // No RNG until EndLoop after strike1. Two is a temporary count, not
+        // the sampled total; animation receives an ordinary multi-hit count.
+        gMultiHitCounter = 2;
+    }
+    else if (gBattlescriptCurrInstr[1])
     {
         gMultiHitCounter = gBattlescriptCurrInstr[1];
     }
@@ -7606,10 +7890,21 @@ static void Cmd_tryinfatuating(void)
     }
     else
     {
-        if (GetGenderFromSpeciesAndPersonality(speciesAttacker, personalityAttacker) == GetGenderFromSpeciesAndPersonality(speciesTarget, personalityTarget)
+        u8 genderAttacker, genderTarget;
+        if (IsCrystalSingleBattle())
+        {
+            // Original party identity survives Transform; gender is from DVs.
+            genderAttacker = GetMonGender(monAttacker);
+            genderTarget = GetMonGender(monTarget);
+        }
+        else
+        {
+            genderAttacker = GetGenderFromSpeciesAndPersonality(speciesAttacker, personalityAttacker);
+            genderTarget = GetGenderFromSpeciesAndPersonality(speciesTarget, personalityTarget);
+        }
+        if (genderAttacker == genderTarget
             || gBattleMons[gBattlerTarget].status2 & STATUS2_INFATUATION
-            || GetGenderFromSpeciesAndPersonality(speciesAttacker, personalityAttacker) == MON_GENDERLESS
-            || GetGenderFromSpeciesAndPersonality(speciesTarget, personalityTarget) == MON_GENDERLESS)
+            || genderAttacker == MON_GENDERLESS || genderTarget == MON_GENDERLESS)
         {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         }
@@ -7770,6 +8065,39 @@ static void Cmd_mimicattackcopy(void)
 {
     gChosenMove = 0xFFFF;
 
+    if (IsCrystalSingleBattle())
+    {
+        u16 move = gLastResultingMoves[gBattlerTarget];
+        s32 i, slot = -1;
+        if (move == MOVE_NONE || move > MOVE_BEAT_UP || move == MOVE_STRUGGLE
+            || (gStatuses3[gBattlerTarget] & (STATUS3_ON_AIR | STATUS3_UNDERGROUND)))
+        {
+            gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+            return;
+        }
+        for (i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (gBattleMons[gBattlerAttacker].moves[i] == move)
+            {
+                gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+                return;
+            }
+            if (gBattleMons[gBattlerAttacker].moves[i] == MOVE_MIMIC)
+                slot = i; // Original scans backward to the final Mimic slot.
+        }
+        if (slot < 0)
+        {
+            gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+            return;
+        }
+        gBattleMons[gBattlerAttacker].moves[slot] = move;
+        gBattleMons[gBattlerAttacker].pp[slot] = 5;
+        gDisableStructs[gBattlerAttacker].mimickedMoves |= gBitTable[slot];
+        PREPARE_MOVE_BUFFER(gBattleTextBuff1, move)
+        gBattlescriptCurrInstr += 5;
+        return;
+    }
+
     if (IsMoveUncopyableByMimic(gLastMoves[gBattlerTarget])
         || gBattleMons[gBattlerAttacker].status2 & STATUS2_TRANSFORMED
         || gLastMoves[gBattlerTarget] == 0
@@ -7810,6 +8138,17 @@ static void Cmd_mimicattackcopy(void)
 
 static void Cmd_metronome(void)
 {
+    if (IsCrystalSingleBattle())
+    {
+        do
+        {
+            gCurrentMove = (u8)Random();
+        } while (!CrystalMetronomeCanSelect(gCurrentMove, gBattleMons[gBattlerAttacker].moves));
+        gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
+        gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
+        gBattlerTarget = GetMoveTarget(gCurrentMove, 0);
+        return;
+    }
     while (1)
     {
         s32 i;
@@ -8444,6 +8783,32 @@ static void Cmd_trysetperishsong(void)
 
 static void Cmd_rolloutdamagecalculation(void)
 {
+    if (IsCrystalSingleBattle()
+        && CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
+            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], 0,
+            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
+    {
+        gDynamicBasePower = 0;
+        if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+        {
+            CancelMultiTurnMoves(gBattlerAttacker);
+            gBattlescriptCurrInstr = BattleScript_MoveMissedPause;
+            return;
+        }
+        if (!(gBattleMons[gBattlerAttacker].status2 & STATUS2_MULTIPLETURNS))
+        {
+            gDisableStructs[gBattlerAttacker].rolloutTimer = 5;
+            gDisableStructs[gBattlerAttacker].rolloutTimerStartValue = 5;
+            gBattleMons[gBattlerAttacker].status2 |= STATUS2_MULTIPLETURNS;
+            gLockedMoves[gBattlerAttacker] = gCurrentMove;
+        }
+        else
+            gDisableStructs[gBattlerAttacker].crystalTurnsTaken++;
+        if (--gDisableStructs[gBattlerAttacker].rolloutTimer == 0)
+            gBattleMons[gBattlerAttacker].status2 &= ~STATUS2_MULTIPLETURNS;
+        gBattlescriptCurrInstr++;
+        return;
+    }
     if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
     {
         CancelMultiTurnMoves(gBattlerAttacker);
@@ -8488,6 +8853,25 @@ static void Cmd_jumpifconfusedandstatmaxed(void)
 
 static void Cmd_furycuttercalc(void)
 {
+    if (gCurrentMove == MOVE_FURY_CUTTER && IsCrystalSingleBattle()
+     && CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
+            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], 0,
+            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
+    {
+        gDynamicBasePower = 0;
+        if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+        {
+            gDisableStructs[gBattlerAttacker].furyCutterCounter = 0;
+            gBattlescriptCurrInstr = BattleScript_MoveMissedPause;
+        }
+        else
+        {
+            // Crystal keeps its byte counter; growth itself stops at16x.
+            gDisableStructs[gBattlerAttacker].furyCutterCounter++;
+            gBattlescriptCurrInstr++;
+        }
+        return;
+    }
     if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
     {
         gDisableStructs[gBattlerAttacker].furyCutterCounter = 0;
@@ -8788,23 +9172,41 @@ static void Cmd_hiddenpowercalc(void)
     u8 powerBits;
     u8 typeBits;
 
-    powerBits = ((gBattleMons[gBattlerAttacker].hpIV & 2) >> 1)
-              | ((gBattleMons[gBattlerAttacker].attackIV & 2) << 0)
-              | ((gBattleMons[gBattlerAttacker].defenseIV & 2) << 1)
-              | ((gBattleMons[gBattlerAttacker].speedIV & 2) << 2)
-              | ((gBattleMons[gBattlerAttacker].spAttackIV & 2) << 3)
-              | ((gBattleMons[gBattlerAttacker].spDefenseIV & 2) << 4);
+    if (gBattleMons[gBattlerAttacker].species >= SPECIES_BULBASAUR
+     && gBattleMons[gBattlerAttacker].species <= SPECIES_CELEBI)
+    {
+        /* Crystal's four stored DVs, as used by HiddenPowerDamage in
+         * reference/pokecrystal/engine/battle/hidden_power.asm. The HP and
+         * separate Special Defense fields are not independent DVs. */
+        powerBits = (gBattleMons[gBattlerAttacker].attackIV & 8)
+                  | ((gBattleMons[gBattlerAttacker].defenseIV & 8) >> 1)
+                  | ((gBattleMons[gBattlerAttacker].speedIV & 8) >> 2)
+                  | ((gBattleMons[gBattlerAttacker].spAttackIV & 8) >> 3);
+        gDynamicBasePower = (5 * powerBits + (gBattleMons[gBattlerAttacker].spAttackIV & 3)) / 2 + 31;
 
-    typeBits  = ((gBattleMons[gBattlerAttacker].hpIV & 1) << 0)
-              | ((gBattleMons[gBattlerAttacker].attackIV & 1) << 1)
-              | ((gBattleMons[gBattlerAttacker].defenseIV & 1) << 2)
-              | ((gBattleMons[gBattlerAttacker].speedIV & 1) << 3)
-              | ((gBattleMons[gBattlerAttacker].spAttackIV & 1) << 4)
-              | ((gBattleMons[gBattlerAttacker].spDefenseIV & 1) << 5);
+        typeBits = ((gBattleMons[gBattlerAttacker].attackIV & 3) << 2)
+                 | (gBattleMons[gBattlerAttacker].defenseIV & 3);
+        gBattleStruct->dynamicMoveType = typeBits + 1;
+    }
+    else
+    {
+        powerBits = ((gBattleMons[gBattlerAttacker].hpIV & 2) >> 1)
+                  | ((gBattleMons[gBattlerAttacker].attackIV & 2) << 0)
+                  | ((gBattleMons[gBattlerAttacker].defenseIV & 2) << 1)
+                  | ((gBattleMons[gBattlerAttacker].speedIV & 2) << 2)
+                  | ((gBattleMons[gBattlerAttacker].spAttackIV & 2) << 3)
+                  | ((gBattleMons[gBattlerAttacker].spDefenseIV & 2) << 4);
 
-    gDynamicBasePower = (40 * powerBits) / 63 + 30;
+        typeBits  = ((gBattleMons[gBattlerAttacker].hpIV & 1) << 0)
+                  | ((gBattleMons[gBattlerAttacker].attackIV & 1) << 1)
+                  | ((gBattleMons[gBattlerAttacker].defenseIV & 1) << 2)
+                  | ((gBattleMons[gBattlerAttacker].speedIV & 1) << 3)
+                  | ((gBattleMons[gBattlerAttacker].spAttackIV & 1) << 4)
+                  | ((gBattleMons[gBattlerAttacker].spDefenseIV & 1) << 5);
 
-    gBattleStruct->dynamicMoveType = (15 * typeBits) / 63 + 1;
+        gDynamicBasePower = (40 * powerBits) / 63 + 30;
+        gBattleStruct->dynamicMoveType = (15 * typeBits) / 63 + 1;
+    }
     if (gBattleStruct->dynamicMoveType >= TYPE_MYSTERY)
         gBattleStruct->dynamicMoveType++;
     gBattleStruct->dynamicMoveType |= 0xC0;
@@ -9806,6 +10208,8 @@ static void Cmd_handleballthrow(void)
         u32 odds;
         u8 catchRate;
         u16 ball = ITEM_ID_TO_BALL_ID(gLastUsedItem);
+        bool8 useCrystalPokeBall = FALSE;
+        u8 crystalCatchThreshold = 0;
 
         if (ball == BALL_SAFARI)
             catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
@@ -9970,14 +10374,31 @@ static void Cmd_handleballthrow(void)
         else
             ballMultiplier = sBallCatchBonuses[ball - BALL_ULTRA];
 
-        odds = (catchRate * ballMultiplier / 10)
-            * (gBattleMons[gBattlerTarget].maxHP * 3 - gBattleMons[gBattlerTarget].hp * 2)
-            / (3 * gBattleMons[gBattlerTarget].maxHP);
+        if (ball == BALL_POKE
+         && !(gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
+         && gBattleMons[gBattlerTarget].species >= SPECIES_BULBASAUR
+         && gBattleMons[gBattlerTarget].species <= SPECIES_CELEBI
+         && CrystalPokeBallCatchThreshold(catchRate, gBattleMons[gBattlerTarget].hp,
+              gBattleMons[gBattlerTarget].maxHP,
+              (gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE)) != 0,
+              &crystalCatchThreshold))
+        {
+            useCrystalPokeBall = TRUE;
+            // Even threshold255 must consume Crystal's decision byte. Route
+            // it through the shakes branch instead of GBA's automatic catch.
+            odds = 0;
+        }
+        else
+        {
+            odds = (catchRate * ballMultiplier / 10)
+                * (gBattleMons[gBattlerTarget].maxHP * 3 - gBattleMons[gBattlerTarget].hp * 2)
+                / (3 * gBattleMons[gBattlerTarget].maxHP);
 
-        if (gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
-            odds *= 2;
-        if (gBattleMons[gBattlerTarget].status1 & (STATUS1_POISON | STATUS1_BURN | STATUS1_PARALYSIS | STATUS1_TOXIC_POISON))
-            odds = (odds * 15) / 10;
+            if (gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
+                odds *= 2;
+            if (gBattleMons[gBattlerTarget].status1 & (STATUS1_POISON | STATUS1_BURN | STATUS1_PARALYSIS | STATUS1_TOXIC_POISON))
+                odds = (odds * 15) / 10;
+        }
 
         if (ball != BALL_SAFARI)
         {
@@ -10028,6 +10449,10 @@ static void Cmd_handleballthrow(void)
             if (ball == BALL_MASTER)
             {
                 shakes = BALL_3_SHAKES_SUCCESS;
+            }
+            else if (useCrystalPokeBall)
+            {
+                shakes = CrystalPokeBallThrowResult(crystalCatchThreshold, Random);
             }
             else
             {

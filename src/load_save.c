@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "berry_powder.h"
 #include "item.h"
+#include "event_data.h"
 #include "load_save.h"
 #include "main.h"
 #include "overworld.h"
@@ -40,6 +41,7 @@ EWRAM_DATA u8 gSaveblock3_DMA[SAVEBLOCK_MOVE_RANGE] = {0};
 
 EWRAM_DATA struct LoadedSaveData gLoadedSaveData = {0};
 EWRAM_DATA u32 gLastEncryptionKey = 0;
+EWRAM_DATA u16 gLastBagLayoutMarker = 0;
 
 // IWRAM common
 bool32 gFlashMemoryPresent;
@@ -120,6 +122,9 @@ void MoveSaveBlocks_ResetHeap(void)
     // restore saveblock data since the pointers changed
     *gSaveBlock2Ptr = *saveBlock2Copy;
     *gSaveBlock1Ptr = *saveBlock1Copy;
+    // The logical pocket capacities depend on the restored marker, not the
+    // stale bytes at the randomized destination before the copy.
+    SetBagItemsPointers();
     *gPokemonStoragePtr = *pokemonStorageCopy;
 
     // heap was destroyed in the copying process, so reset it
@@ -238,6 +243,7 @@ void LoadPlayerBag(void)
         gLoadedSaveData.mail[i] = gSaveBlock1Ptr->mail[i];
 
     gLastEncryptionKey = gSaveBlock2Ptr->encryptionKey;
+    gLastBagLayoutMarker = VarGet(VAR_CRYSTAL_ITEM_LAYOUT);
 }
 
 void SavePlayerBag(void)
@@ -273,6 +279,8 @@ void SavePlayerBag(void)
     gSaveBlock2Ptr->encryptionKey = gLastEncryptionKey;
     ApplyNewEncryptionKeyToBagItems(encryptionKeyBackup);
     gSaveBlock2Ptr->encryptionKey = encryptionKeyBackup; // updated twice?
+    VarSet(VAR_CRYSTAL_ITEM_LAYOUT, gLastBagLayoutMarker);
+    SetBagItemsPointers();
 }
 
 void ApplyNewEncryptionKeyToHword(u16 *hWord, u32 newKey)

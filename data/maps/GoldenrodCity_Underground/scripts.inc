@@ -173,6 +173,9 @@ GoldenrodCity_Underground_EventScript_OlderHaircutBrother_16:
 	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_12
 
 GoldenrodCity_Underground_EventScript_OlderHaircutBrother_19:
+	specialvar VAR_RESULT, IsSelectedMonEgg
+	compare VAR_RESULT, 0
+	goto_if_ne GoldenrodCity_Underground_EventScript_OlderHaircutBrother_23
 	removemoney 500, FALSE
 	showmoneybox 0, 0, FALSE
 	playse SE_RG_SHOP
@@ -188,6 +191,12 @@ GoldenrodCity_Underground_EventScript_OlderHaircutBrother_19:
 	call GoldenrodCity_Underground_EventScript_Haircut_Result
 	setflag FLAG_DAILY_GOLDENROD_UNDERGROUND_HAIRCUT
 	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_12
+
+GoldenrodCity_Underground_EventScript_OlderHaircutBrother_23:
+	call GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected
+	hidemoneybox
+	release
+	end
 
 
 GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected::
@@ -243,6 +252,9 @@ GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_16:
 	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_12
 
 GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_19:
+	specialvar VAR_RESULT, IsSelectedMonEgg
+	compare VAR_RESULT, 0
+	goto_if_ne GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_23
 	removemoney 300, FALSE
 	showmoneybox 0, 0, FALSE
 	playse SE_RG_SHOP
@@ -258,6 +270,12 @@ GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_19:
 	call GoldenrodCity_Underground_EventScript_Haircut_Result
 	setflag FLAG_DAILY_GOLDENROD_UNDERGROUND_HAIRCUT
 	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_12
+
+GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_23:
+	call GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected
+	hidemoneybox
+	release
+	end
 
 
 GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected::

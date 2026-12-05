@@ -1,5 +1,6 @@
 #include "global.h"
 #include "mail.h"
+#include "crystal_kenya_mail.h"
 #include "constants/items.h"
 #include "main.h"
 #include "overworld.h"
@@ -112,6 +113,9 @@ struct MailRead
 // Static RAM declarations
 
 static EWRAM_DATA struct MailRead *sMailRead = NULL;
+
+static const u8 sCrystalKenyaMailLine1[] = _("DARK CAVE leads");
+static const u8 sCrystalKenyaMailLine2[] = _("to another road");
 
 // Static ROM declarations
 
@@ -447,11 +451,21 @@ static void sub_8121A1C(void)
     u8 total;
     u8 *ptr;
 
-    total = 0;
-    for (i = 0; i < sMailRead->layout->numSubStructs; i ++)
+    if (CrystalMailHasRoute31Prefix(sMailRead->mail->words))
     {
-        ConvertEasyChatWordsToString(sMailRead->strbuf[i], &sMailRead->mail->words[total], sMailRead->layout->var8[i].numEasyChatWords, 1);
-        total += sMailRead->layout->var8[i].numEasyChatWords;
+        for (i = 0; i < sMailRead->layout->numSubStructs; i++)
+            sMailRead->strbuf[i][0] = EOS;
+        StringCopy(sMailRead->strbuf[0], sCrystalKenyaMailLine1);
+        StringCopy(sMailRead->strbuf[1], sCrystalKenyaMailLine2);
+    }
+    else
+    {
+        total = 0;
+        for (i = 0; i < sMailRead->layout->numSubStructs; i ++)
+        {
+            ConvertEasyChatWordsToString(sMailRead->strbuf[i], &sMailRead->mail->words[total], sMailRead->layout->var8[i].numEasyChatWords, 1);
+            total += sMailRead->layout->var8[i].numEasyChatWords;
+        }
     }
     ptr = StringCopy(sMailRead->playerName, sMailRead->mail->playerName);
     if (!sMailRead->playerIsSender)

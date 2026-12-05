@@ -98,6 +98,15 @@ enum {
     PHONE_CONTACT_GLACIA,
     PHONE_CONTACT_DRAKE,
     PHONE_CONTACT_WALLACE,
+    // Keep inherited IDs stable; only these original early trainer contacts
+    // become obtainable through the restored Crystal phone path.
+    PHONE_CONTACT_JOEY,
+    PHONE_CONTACT_WADE,
+    PHONE_CONTACT_RALPH,
+    PHONE_CONTACT_LIZ,
+    PHONE_CONTACT_ANTHONY,
+    PHONE_CONTACT_TODD,
+    PHONE_CONTACT_GINA,
     PHONE_CONTACT_COUNT,
 };
 

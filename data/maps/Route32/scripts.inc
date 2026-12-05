@@ -289,7 +289,8 @@ Route32_EventScript_Albert::
 
 Route32_EventScript_Liz::
 	trainerbattle_single TRAINER_LIZ_1, Route32_Text_LizIntro, Route32_Text_LizDefeat
-	msgbox Route32_Text_LizPostBattle, MSGBOX_DEFAULT
+	setvar VAR_0x8008, 3
+	call CrystalPhoneNpcScript
 	release
 	return
 
@@ -317,7 +318,8 @@ Route32_EventScript_Justin::
 
 Route32_EventScript_Ralph::
 	trainerbattle_single TRAINER_RALPH_1, Route32_Text_RalphIntro, Route32_Text_RalphDefeat
-	msgbox Route32_Text_RalphPostBattle, MSGBOX_DEFAULT
+	setvar VAR_0x8008, 2
+	call CrystalPhoneNpcScript
 	release
 	return
 

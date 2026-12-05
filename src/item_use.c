@@ -1,4 +1,5 @@
 #include "global.h"
+#include "wild_encounter.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_pyramid.h"
@@ -246,6 +247,9 @@ static bool32 CanFish(void)
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (CrystalFishingMapIsScoped() && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        return FALSE;
 
     if (MetatileBehavior_IsWaterfall(tileBehavior))
         return FALSE;
@@ -1074,6 +1078,21 @@ void ItemUseInBattle_Medicine(u8 taskId)
 {
     gItemUseCB = ItemUseCB_Medicine;
     ItemUseInBattle_ShowPartyMenu(taskId);
+}
+
+void ItemUseInBattle_BitterBerry(u8 taskId)
+{
+    static const u8 curedText[] = _("The BITTER BERRY cured confusion.");
+    u16 partyId = gBattlerPartyIndexes[gBattlerInMenuId];
+    // Crystal targets the active player directly; no party-selection benefit.
+    if (ExecuteTableBasedItemEffect(&gPlayerParty[partyId], gSpecialVar_ItemId, partyId, 0))
+        DisplayItemMessage(taskId, 2, gText_WontHaveEffect, BagMenu_InitListsMenu);
+    else
+    {
+        PlaySE(SE_USE_ITEM);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        DisplayItemMessage(taskId, 2, curedText, Task_CloseStatIncreaseMessage);
+    }
 }
 
 // Unused. Sacred Ash cannot be used in battle

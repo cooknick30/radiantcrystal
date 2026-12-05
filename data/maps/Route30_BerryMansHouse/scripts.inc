@@ -1,6 +1,17 @@
 Route30_BerryMansHouse_MapScripts::
 	.byte 0
 
+@ Original Route30BerryHouseBookshelf -> MagazineBookshelfScript.
+Route30_BerryMansHouse_EventScript_Magazines::
+	msgbox Route30_BerryMansHouse_Text_Magazines, MSGBOX_SIGN
+	end
+
+Route30_BerryMansHouse_Text_Magazines:
+	.string "POKéMON magazines…\n"
+	.string "POKéMON PAL,\p"
+	.string "POKéMON HANDBOOK,\n"
+	.string "POKéMON GRAPH…$"
+
 Route30_BerryMansHouse_EventScript_Man::
 	lock
 	faceplayer

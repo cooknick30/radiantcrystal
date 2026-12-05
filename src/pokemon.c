@@ -24,6 +24,8 @@
 #include "pokeball.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "crystal_rules.h"
+#include "crystal_battle_math.h"
 #include "pokemon_animation.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
@@ -65,6 +67,15 @@ static void sub_806E6CC(u8 taskId);
 static bool8 ShouldGetStatBadgeBoost(u16 flagId, u8 battlerId);
 static u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move);
 static bool8 ShouldSkipFriendshipChange(void);
+static bool8 IsCrystalSpecies(u16 species);
+static bool8 IsCrystalLegacyTrainingField(s32 field);
+static void NormalizeCrystalDVs(struct PokemonSubstruct3 *substruct);
+static bool8 CrystalDVsAreShiny(u8 attack, u8 defense, u8 speed, u8 special);
+static u32 CrystalPersonalityFromDVs(u32 personality, u32 otId, u8 attack, u8 defense, u8 speed, u8 special);
+static void SynchronizeCrystalPersonality(struct BoxPokemon *boxMon);
+static void CrystalGainStatExperience(struct Pokemon *mon, u16 defeatedSpecies);
+static s32 CrystalVitaminField(u16 item);
+static bool8 CrystalUseVitamin(struct Pokemon *mon, s32 field);
 
 // EWRAM vars
 #if DEBUG
@@ -2221,12 +2232,107 @@ void CreateMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 person
     CalculateMonStats(mon);
 }
 
+static bool8 IsCrystalSpecies(u16 species)
+{
+    return species >= SPECIES_BULBASAUR && species <= SPECIES_CELEBI;
+}
+
+static bool8 IsCrystalLegacyTrainingField(s32 field)
+{
+    return (field >= MON_DATA_HP_EV && field <= MON_DATA_SPDEF_EV)
+        || field == MON_DATA_COOL || field == MON_DATA_BEAUTY
+        || field == MON_DATA_CUTE || field == MON_DATA_SMART
+        || field == MON_DATA_TOUGH || field == MON_DATA_SHEEN;
+}
+
+static void NormalizeCrystalDVs(struct PokemonSubstruct3 *substruct)
+{
+    substruct->attackIV &= 15;
+    substruct->defenseIV &= 15;
+    substruct->speedIV &= 15;
+    substruct->spAttackIV &= 15;
+    substruct->spDefenseIV = substruct->spAttackIV;
+    substruct->hpIV = CrystalHpDV(substruct->attackIV, substruct->defenseIV,
+                                 substruct->speedIV, substruct->spAttackIV);
+    substruct->abilityNum = 0;
+}
+
+static bool8 CrystalDVsAreShiny(u8 attack, u8 defense, u8 speed, u8 special)
+{
+    return (attack & 2) && defense == 10 && speed == 10 && special == 10;
+}
+
+static u32 CrystalPersonalityFromDVs(u32 personality, u32 otId, u8 attack, u8 defense, u8 speed, u8 special)
+{
+    u32 shinyValue;
+
+    /* Gen III's generic palette/gender helpers receive only PID and OT ID.
+     * Encode the DV-derived identity in this presentation metadata. Crystal's
+     * mixed-gender thresholds are multiples of 16 minus one. */
+    personality = (personality & 0xFFFFFF00) | ((attack & 15) << 4);
+    shinyValue = HIHALF(otId) ^ LOHALF(otId) ^ HIHALF(personality) ^ LOHALF(personality);
+    if (CrystalDVsAreShiny(attack, defense, speed, special))
+        personality ^= (shinyValue & 0xFFF8) << 16;
+    else if (shinyValue < SHINY_ODDS)
+        personality ^= 8 << 16;
+    return personality;
+}
+
+/* Called only while the secure payload is decrypted. A PID change also
+ * changes substructure order, so preserve logical blocks before reordering. */
+static void SynchronizeCrystalPersonality(struct BoxPokemon *boxMon)
+{
+    union PokemonSubstruct saved[4];
+    struct PokemonSubstruct3 *dvs = &GetSubstruct(boxMon, boxMon->personality, 3)->type3;
+    u32 personality = CrystalPersonalityFromDVs(boxMon->personality, boxMon->otId,
+        dvs->attackIV, dvs->defenseIV, dvs->speedIV, dvs->spAttackIV);
+    s32 i;
+
+    if (personality == boxMon->personality)
+        return;
+    for (i = 0; i < 4; i++)
+        saved[i] = *GetSubstruct(boxMon, boxMon->personality, i);
+    boxMon->personality = personality;
+    for (i = 0; i < 4; i++)
+        *GetSubstruct(boxMon, personality, i) = saved[i];
+}
+
 void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, u8 personalityType, u32 fixedPersonality, u8 otIdType, u32 fixedOtId)
 {
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
     u32 personality;
     u32 value;
     u16 checksum;
+    u8 crystalDVs[4];
+    bool8 crystal = IsCrystalSpecies(species);
+
+    if (crystal)
+    {
+        if (fixedIV < 32)
+        {
+            /* Existing field names are retained for binary compatibility;
+             * intended Crystal species now store literal four-bit DVs. */
+            crystalDVs[0] = crystalDVs[1] = fixedIV & 15;
+            crystalDVs[2] = crystalDVs[3] = fixedIV & 15;
+        }
+        else
+        {
+            value = Random() & 0xFF;
+            crystalDVs[0] = value >> 4;
+            crystalDVs[1] = value & 15;
+            value = Random() & 0xFF;
+            crystalDVs[2] = value >> 4;
+            crystalDVs[3] = value & 15;
+        }
+        if (personalityType == PERSONALITY_SHINY && otIdType != OT_ID_RANDOM_NO_SHINY)
+        {
+            crystalDVs[0] = (crystalDVs[0] & 13) | 2;
+            crystalDVs[1] = crystalDVs[2] = crystalDVs[3] = 10;
+        }
+        if (otIdType == OT_ID_RANDOM_NO_SHINY
+         && CrystalDVsAreShiny(crystalDVs[0], crystalDVs[1], crystalDVs[2], crystalDVs[3]))
+            crystalDVs[1] = 9;
+    }
 
     ZeroBoxMonData(boxMon);
 
@@ -2248,8 +2354,6 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
         personality = GenerateMonPersonality(value, (personalityType == PERSONALITY_SHINY) && (otIdType != OT_ID_RANDOM_NO_SHINY));
     }
 
-    SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
-
     //Determine original trainer ID
     if (otIdType == OT_ID_RANDOM_NO_SHINY) //Pokemon cannot be shiny
     {
@@ -2269,6 +2373,10 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
         value = T1_READ_32(gSaveBlock2Ptr->playerTrainerId);
     }
 
+    if (crystal)
+        personality = CrystalPersonalityFromDVs(personality, value,
+            crystalDVs[0], crystalDVs[1], crystalDVs[2], crystalDVs[3]);
+    SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
     SetBoxMonData(boxMon, MON_DATA_OT_ID, &value);
 
     checksum = CalculateBoxMonChecksum(boxMon);
@@ -2289,7 +2397,14 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     SetBoxMonData(boxMon, MON_DATA_POKEBALL, &value);
     SetBoxMonData(boxMon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
 
-    if (fixedIV < 32)
+    if (crystal)
+    {
+        SetBoxMonData(boxMon, MON_DATA_ATK_IV, &crystalDVs[0]);
+        SetBoxMonData(boxMon, MON_DATA_DEF_IV, &crystalDVs[1]);
+        SetBoxMonData(boxMon, MON_DATA_SPEED_IV, &crystalDVs[2]);
+        SetBoxMonData(boxMon, MON_DATA_SPATK_IV, &crystalDVs[3]);
+    }
+    else if (fixedIV < 32)
     {
         SetBoxMonData(boxMon, MON_DATA_HP_IV, &fixedIV);
         SetBoxMonData(boxMon, MON_DATA_ATK_IV, &fixedIV);
@@ -2320,7 +2435,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
         SetBoxMonData(boxMon, MON_DATA_SPDEF_IV, &iv);
     }
 
-    if (gBaseStats[species].abilities[1])
+    if (!crystal && gBaseStats[species].abilities[1])
     {
         value = personality & 1;
         SetBoxMonData(boxMon, MON_DATA_ABILITY_NUM, &value);
@@ -2332,6 +2447,16 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
 void CreateMonWithNature(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 nature, bool8 forceShiny)
 {
     u32 personality;
+
+    if (IsCrystalSpecies(species))
+    {
+        /* Wild encounters use this entry point. Nature has no Gen II role;
+         * carry the shiny request into DV generation instead of only a PID. */
+        CreateMon(mon, species, level, fixedIV,
+                  forceShiny ? PERSONALITY_SHINY : PERSONALITY_RANDOM,
+                  0, OT_ID_PLAYER_ID, 0);
+        return;
+    }
 
     do
     {
@@ -2850,10 +2975,34 @@ void CalculateMonStats(struct Pokemon *mon)
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     s32 level = GetLevelFromMonExp(mon);
     s32 newMaxHP;
+    struct CrystalStatInputs crystalInput;
+    struct CrystalStats crystalStats;
 
     SetMonData(mon, MON_DATA_LEVEL, &level);
 
-    if (species == SPECIES_SHEDINJA)
+    if (IsCrystalSpecies(species))
+    {
+        crystalInput.baseHP = gBaseStats[species].baseHP;
+        crystalInput.baseAttack = gBaseStats[species].baseAttack;
+        crystalInput.baseDefense = gBaseStats[species].baseDefense;
+        crystalInput.baseSpeed = gBaseStats[species].baseSpeed;
+        crystalInput.baseSpAttack = gBaseStats[species].baseSpAttack;
+        crystalInput.baseSpDefense = gBaseStats[species].baseSpDefense;
+        crystalInput.attackDV = attackIV;
+        crystalInput.defenseDV = defenseIV;
+        crystalInput.speedDV = speedIV;
+        crystalInput.specialDV = spAttackIV;
+        crystalInput.hpExp = GetMonData(mon, MON_DATA_HP_STAT_EXP, NULL);
+        crystalInput.attackExp = GetMonData(mon, MON_DATA_ATK_STAT_EXP, NULL);
+        crystalInput.defenseExp = GetMonData(mon, MON_DATA_DEF_STAT_EXP, NULL);
+        crystalInput.speedExp = GetMonData(mon, MON_DATA_SPEED_STAT_EXP, NULL);
+        crystalInput.specialExp = GetMonData(mon, MON_DATA_SPECIAL_STAT_EXP, NULL);
+        crystalInput.level = level;
+        crystalInput.useStatExp = TRUE;
+        CrystalCalculateStats(&crystalInput, &crystalStats);
+        newMaxHP = crystalStats.hp;
+    }
+    else if (species == SPECIES_SHEDINJA)
     {
         newMaxHP = 1;
     }
@@ -2869,11 +3018,22 @@ void CalculateMonStats(struct Pokemon *mon)
 
     SetMonData(mon, MON_DATA_MAX_HP, &newMaxHP);
 
-    CALC_STAT(baseAttack, attackIV, attackEV, STAT_ATK, MON_DATA_ATK)
-    CALC_STAT(baseDefense, defenseIV, defenseEV, STAT_DEF, MON_DATA_DEF)
-    CALC_STAT(baseSpeed, speedIV, speedEV, STAT_SPEED, MON_DATA_SPEED)
-    CALC_STAT(baseSpAttack, spAttackIV, spAttackEV, STAT_SPATK, MON_DATA_SPATK)
-    CALC_STAT(baseSpDefense, spDefenseIV, spDefenseEV, STAT_SPDEF, MON_DATA_SPDEF)
+    if (IsCrystalSpecies(species))
+    {
+        SetMonData(mon, MON_DATA_ATK, &crystalStats.attack);
+        SetMonData(mon, MON_DATA_DEF, &crystalStats.defense);
+        SetMonData(mon, MON_DATA_SPEED, &crystalStats.speed);
+        SetMonData(mon, MON_DATA_SPATK, &crystalStats.spAttack);
+        SetMonData(mon, MON_DATA_SPDEF, &crystalStats.spDefense);
+    }
+    else
+    {
+        CALC_STAT(baseAttack, attackIV, attackEV, STAT_ATK, MON_DATA_ATK)
+        CALC_STAT(baseDefense, defenseIV, defenseEV, STAT_DEF, MON_DATA_DEF)
+        CALC_STAT(baseSpeed, speedIV, speedEV, STAT_SPEED, MON_DATA_SPEED)
+        CALC_STAT(baseSpAttack, spAttackIV, spAttackEV, STAT_SPATK, MON_DATA_SPATK)
+        CALC_STAT(baseSpDefense, spDefenseIV, spDefenseEV, STAT_SPDEF, MON_DATA_SPDEF)
+    }
 
     if (species == SPECIES_SHEDINJA)
     {
@@ -3097,6 +3257,152 @@ void DeleteFirstMoveAndGiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)
     SetBoxMonData(boxMon, MON_DATA_PP_BONUSES, &ppBonuses);
 }
 
+u8 CrystalGetJohtoBadgeMask(void)
+{
+    u8 badges = 0;
+    u32 i;
+    for (i = 0; i < 8; i++)
+    {
+        if (FlagGet(FLAG_BADGE01_GET + i))
+            badges |= 1 << i;
+    }
+    return badges;
+}
+
+static struct CrystalBattleStats CrystalCurrentBattleStats(struct BattlePokemon *mon, u8 battler)
+{
+    struct CrystalBattleStats original;
+    u8 stages[5];
+    u8 badges = GetBattlerSide(battler) == B_SIDE_PLAYER ? CrystalGetJohtoBadgeMask() : 0;
+    original.attack = mon->attack;
+    original.defense = mon->defense;
+    original.speed = mon->speed;
+    original.spAttack = mon->spAttack;
+    original.spDefense = mon->spDefense;
+    stages[0] = mon->statStages[STAT_ATK];
+    stages[1] = mon->statStages[STAT_DEF];
+    stages[2] = mon->statStages[STAT_SPEED];
+    stages[3] = mon->statStages[STAT_SPATK];
+    stages[4] = mon->statStages[STAT_SPDEF];
+    return CrystalCalculateBattleStats(&original, stages, badges, gCrystalBattleStatPolicy[battler],
+                                       (mon->status1 & STATUS1_BURN) != 0,
+                                       (mon->status1 & STATUS1_PARALYSIS) != 0);
+}
+
+u16 CrystalApplyBadgeTypeDamage(u16 damage, u8 type, u8 battler)
+{
+    static const u8 badgeTypes[8] =
+    {
+        TYPE_FLYING, TYPE_BUG, TYPE_NORMAL, TYPE_GHOST,
+        TYPE_STEEL, TYPE_FIGHTING, TYPE_ICE, TYPE_DRAGON
+    };
+    u8 badges;
+    u32 i;
+    if ((gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
+        || GetBattlerSide(battler) != B_SIDE_PLAYER)
+        return damage;
+    badges = CrystalGetJohtoBadgeMask();
+    for (i = 0; i < ARRAY_COUNT(badgeTypes); i++)
+    {
+        if ((badges & (1 << i)) && type == badgeTypes[i])
+            return CrystalBoostBadgeTypeDamage(damage);
+    }
+    return damage;
+}
+
+bool8 CrystalGetEffectiveSpeed(u8 battler, u32 *speed)
+{
+    struct BattlePokemon *mon = &gBattleMons[battler];
+    u8 holdEffect;
+    struct CrystalBattleStats stats;
+    if (!IsCrystalSpecies(mon->species)
+        || (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
+        || mon->ability != ABILITY_NONE || gBattleWeather != 0
+        || (mon->status2 & STATUS2_TRANSFORMED)
+        || gCrystalBattleStatPolicy[battler] == CRYSTAL_STATS_UNSUPPORTED)
+        return FALSE;
+    if (mon->item == ITEM_ENIGMA_BERRY)
+        holdEffect = gEnigmaBerries[battler].holdEffect;
+    else
+        holdEffect = ItemId_GetHoldEffect(mon->item);
+    if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
+        return FALSE;
+    stats = CrystalCurrentBattleStats(mon, battler);
+    *speed = stats.speed;
+    return TRUE;
+}
+
+bool8 CrystalUsesOpeningBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *defender,
+                                      u32 move, u16 sideStatus, u16 powerOverride, u8 typeOverride,
+                                      u8 battlerIdAtk, u8 battlerIdDef)
+{
+    u32 i;
+    u8 attackerHoldEffect;
+    u8 defenderHoldEffect;
+    u8 type;
+
+    if (!IsCrystalSpecies(attacker->species) || !IsCrystalSpecies(defender->species)
+        || move == MOVE_NONE || move > MOVE_BEAT_UP
+        || powerOverride != 0 || typeOverride != 0
+        || (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
+        || attacker->ability != ABILITY_NONE || defender->ability != ABILITY_NONE
+        || ((attacker->status2 | defender->status2) & STATUS2_TRANSFORMED)
+        || gCrystalBattleStatPolicy[battlerIdAtk] == CRYSTAL_STATS_UNSUPPORTED
+        || gCrystalBattleStatPolicy[battlerIdDef] == CRYSTAL_STATS_UNSUPPORTED
+        || (sideStatus & (SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN))
+        || gBattleWeather != 0)
+        return FALSE;
+
+    type = gBattleMoves[move].type;
+    if (type == TYPE_MYSTERY || type > TYPE_DARK || gBattleMoves[move].power == 0
+        || (gBattleMoves[move].effect != EFFECT_HIT && gBattleMoves[move].effect != EFFECT_HIGH_CRITICAL
+            && gBattleMoves[move].effect != EFFECT_ACCURACY_DOWN_HIT && gBattleMoves[move].effect != EFFECT_BURN_HIT
+            && gBattleMoves[move].effect != EFFECT_GUST && gBattleMoves[move].effect != EFFECT_FURY_CUTTER
+            && gBattleMoves[move].effect != EFFECT_QUICK_ATTACK && gBattleMoves[move].effect != EFFECT_POISON_HIT
+            && gBattleMoves[move].effect != EFFECT_PARALYZE_HIT && gBattleMoves[move].effect != EFFECT_CONFUSE_HIT
+            && gBattleMoves[move].effect != EFFECT_FLINCH_HIT && gBattleMoves[move].effect != EFFECT_MULTI_HIT
+            && gBattleMoves[move].effect != EFFECT_DOUBLE_HIT && gBattleMoves[move].effect != EFFECT_ABSORB
+            && gBattleMoves[move].effect != EFFECT_TRAP && gBattleMoves[move].effect != EFFECT_RAGE
+            && gBattleMoves[move].effect != EFFECT_ROLLOUT && gBattleMoves[move].effect != EFFECT_FLINCH_MINIMIZE_HIT
+            && gBattleMoves[move].effect != EFFECT_FREEZE_HIT && gBattleMoves[move].effect != EFFECT_THAW_HIT))
+        return FALSE;
+    // Gust against Fly has a separate late damage multiplier in Crystal.
+    // Only its ordinary grounded-target calculation is restored here.
+    if (gBattleMoves[move].effect == EFFECT_GUST && (gStatuses3[battlerIdDef] & STATUS3_ON_AIR))
+        return FALSE;
+
+    if (attacker->item == ITEM_ENIGMA_BERRY)
+        attackerHoldEffect = gEnigmaBerries[battlerIdAtk].holdEffect;
+    else
+        attackerHoldEffect = ItemId_GetHoldEffect(attacker->item);
+    if (defender->item == ITEM_ENIGMA_BERRY)
+        defenderHoldEffect = gEnigmaBerries[battlerIdDef].holdEffect;
+    else
+        defenderHoldEffect = ItemId_GetHoldEffect(defender->item);
+
+    // Inert held items, including the starter's Berry, must not bypass this
+    // path. Damage-altering effects need an explicitly restored item point.
+    for (i = 0; i < ARRAY_COUNT(sHoldEffectToType); i++)
+    {
+        if (attackerHoldEffect == sHoldEffectToType[i][0] && type == sHoldEffectToType[i][1])
+        {
+            // Pink Bow/Charcoal use Crystal's post-/50 item point. Other
+            // matching type boosts, including Enigma effects, remain gated.
+            if (!((attacker->item == ITEM_PINK_BOW && type == TYPE_NORMAL)
+                || (attacker->item == ITEM_CHARCOAL && type == TYPE_FIRE)))
+                return FALSE;
+        }
+    }
+    if (attackerHoldEffect == HOLD_EFFECT_CHOICE_BAND
+        || (IS_TYPE_PHYSICAL(type) && attackerHoldEffect == HOLD_EFFECT_THICK_CLUB
+            && (attacker->species == SPECIES_CUBONE || attacker->species == SPECIES_MAROWAK))
+        || (IS_TYPE_SPECIAL(type) && attackerHoldEffect == HOLD_EFFECT_LIGHT_BALL && attacker->species == SPECIES_PIKACHU)
+        || (defenderHoldEffect == HOLD_EFFECT_METAL_POWDER && defender->species == SPECIES_DITTO))
+        return FALSE;
+
+    return TRUE;
+}
+
 #define APPLY_STAT_MOD(var, mon, stat, statIndex)                                   \
 {                                                                                   \
     (var) = (stat) * (gStatStageRatios)[(mon)->statStages[(statIndex)]][0];         \
@@ -3125,6 +3431,30 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         type = gBattleMoves[move].type;
     else
         type = typeOverride & 0x3F;
+
+    if (CrystalUsesOpeningBaseDamage(attacker, defender, move, sideStatus, powerOverride,
+                                    typeOverride, battlerIdAtk, battlerIdDef))
+    {
+        bool8 physical = IS_TYPE_PHYSICAL(type);
+        u8 attackStage = attacker->statStages[physical ? STAT_ATK : STAT_SPATK];
+        u8 defenseStage = defender->statStages[physical ? STAT_DEF : STAT_SPDEF];
+        if (gCritMultiplier == 2 && attackStage <= defenseStage)
+        {
+            attack = physical ? attacker->attack : attacker->spAttack;
+            defense = physical ? defender->defense : defender->spDefense;
+        }
+        else
+        {
+            struct CrystalBattleStats attackerStats = CrystalCurrentBattleStats(attacker, battlerIdAtk);
+            struct CrystalBattleStats defenderStats = CrystalCurrentBattleStats(defender, battlerIdDef);
+            attack = physical ? attackerStats.attack : attackerStats.spAttack;
+            defense = physical ? defenderStats.defense : defenderStats.spDefense;
+        }
+        return CrystalBaseDamageFromSelectedStatsWithTypeBoost(attacker->level, gBattleMovePower, attack, defense,
+                                                  gCritMultiplier == 2,
+                                                  (attacker->item == ITEM_PINK_BOW && type == TYPE_NORMAL)
+                                                  || (attacker->item == ITEM_CHARCOAL && type == TYPE_FIRE));
+    }
 
     attack = attacker->attack;
     defense = defender->defense;
@@ -3444,6 +3774,13 @@ u8 GetBoxMonGender(struct BoxPokemon *boxMon)
         return gBaseStats[species].genderRatio;
     }
 
+    if (IsCrystalSpecies(species))
+    {
+        u8 attackDV = GetBoxMonData(boxMon, MON_DATA_ATK_IV, NULL);
+        u8 speedDV = GetBoxMonData(boxMon, MON_DATA_SPEED_IV, NULL);
+        return ((attackDV << 4) | speedDV) <= gBaseStats[species].genderRatio ? MON_FEMALE : MON_MALE;
+    }
+
     if (gBaseStats[species].genderRatio > (personality & 0xFF))
         return MON_FEMALE;
     else
@@ -3693,6 +4030,7 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
     struct PokemonSubstruct1 *substruct1 = NULL;
     struct PokemonSubstruct2 *substruct2 = NULL;
     struct PokemonSubstruct3 *substruct3 = NULL;
+    struct PokemonSubstructCrystal *crystal2 = NULL;
 
     // Any field greater than MON_DATA_ENCRYPT_SEPARATOR is encrypted and must be treated as such
     if (field > MON_DATA_ENCRYPT_SEPARATOR)
@@ -3701,6 +4039,7 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
         substruct1 = &(GetSubstruct(boxMon, boxMon->personality, 1)->type1);
         substruct2 = &(GetSubstruct(boxMon, boxMon->personality, 2)->type2);
         substruct3 = &(GetSubstruct(boxMon, boxMon->personality, 3)->type3);
+        crystal2 = &(GetSubstruct(boxMon, boxMon->personality, 2)->crystal);
 
         DecryptBoxMon(boxMon);
 
@@ -3710,6 +4049,13 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
             boxMon->isEgg = 1;
             substruct3->isEgg = 1;
         }
+    }
+
+    if (field > MON_DATA_ENCRYPT_SEPARATOR && IsCrystalSpecies(substruct0->species)
+     && IsCrystalLegacyTrainingField(field))
+    {
+        EncryptBoxMon(boxMon);
+        return 0;
     }
 
     switch (field)
@@ -3807,6 +4153,14 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
     case MON_DATA_FRIENDSHIP:
         retVal = substruct0->friendship;
         break;
+    case MON_DATA_HP_STAT_EXP:
+    case MON_DATA_ATK_STAT_EXP:
+    case MON_DATA_DEF_STAT_EXP:
+    case MON_DATA_SPEED_STAT_EXP:
+    case MON_DATA_SPECIAL_STAT_EXP:
+        if (IsCrystalSpecies(substruct0->species))
+            retVal = crystal2->statExp[field - MON_DATA_HP_STAT_EXP];
+        break;
     case MON_DATA_MOVE1:
     case MON_DATA_MOVE2:
     case MON_DATA_MOVE3:
@@ -3878,7 +4232,9 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
         retVal = substruct3->otGender;
         break;
     case MON_DATA_HP_IV:
-        retVal = substruct3->hpIV;
+        retVal = IsCrystalSpecies(substruct0->species)
+            ? CrystalHpDV(substruct3->attackIV, substruct3->defenseIV, substruct3->speedIV, substruct3->spAttackIV)
+            : substruct3->hpIV;
         break;
     case MON_DATA_ATK_IV:
         retVal = substruct3->attackIV;
@@ -3893,7 +4249,7 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
         retVal = substruct3->spAttackIV;
         break;
     case MON_DATA_SPDEF_IV:
-        retVal = substruct3->spDefenseIV;
+        retVal = IsCrystalSpecies(substruct0->species) ? substruct3->spAttackIV : substruct3->spDefenseIV;
         break;
     case MON_DATA_IS_EGG:
         retVal = substruct3->isEgg;
@@ -4096,6 +4452,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
     struct PokemonSubstruct1 *substruct1 = NULL;
     struct PokemonSubstruct2 *substruct2 = NULL;
     struct PokemonSubstruct3 *substruct3 = NULL;
+    struct PokemonSubstructCrystal *crystal2 = NULL;
 
     if (field > MON_DATA_ENCRYPT_SEPARATOR)
     {
@@ -4103,6 +4460,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         substruct1 = &(GetSubstruct(boxMon, boxMon->personality, 1)->type1);
         substruct2 = &(GetSubstruct(boxMon, boxMon->personality, 2)->type2);
         substruct3 = &(GetSubstruct(boxMon, boxMon->personality, 3)->type3);
+        crystal2 = &(GetSubstruct(boxMon, boxMon->personality, 2)->crystal);
 
         DecryptBoxMon(boxMon);
 
@@ -4114,6 +4472,15 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             EncryptBoxMon(boxMon);
             return;
         }
+    }
+
+    /* Do not let unrelated Gen III EV or contest writes overwrite the five
+     * 16-bit Crystal values occupying this same encrypted block. */
+    if (field > MON_DATA_ENCRYPT_SEPARATOR && IsCrystalSpecies(substruct0->species)
+     && IsCrystalLegacyTrainingField(field))
+    {
+        EncryptBoxMon(boxMon);
+        return;
     }
 
     switch (field)
@@ -4179,6 +4546,14 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         break;
     case MON_DATA_FRIENDSHIP:
         SET8(substruct0->friendship);
+        break;
+    case MON_DATA_HP_STAT_EXP:
+    case MON_DATA_ATK_STAT_EXP:
+    case MON_DATA_DEF_STAT_EXP:
+    case MON_DATA_SPEED_STAT_EXP:
+    case MON_DATA_SPECIAL_STAT_EXP:
+        if (IsCrystalSpecies(substruct0->species))
+            SET16(crystal2->statExp[field - MON_DATA_HP_STAT_EXP]);
         break;
     case MON_DATA_MOVE1:
     case MON_DATA_MOVE2:
@@ -4362,9 +4737,43 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
 
     if (field > MON_DATA_ENCRYPT_SEPARATOR)
     {
+        if (IsCrystalSpecies(substruct0->species)
+         && ((field >= MON_DATA_HP_IV && field <= MON_DATA_SPDEF_IV) || field == MON_DATA_IVS))
+        {
+            NormalizeCrystalDVs(substruct3);
+            SynchronizeCrystalPersonality(boxMon);
+        }
         boxMon->checksum = CalculateBoxMonChecksum(boxMon);
         EncryptBoxMon(boxMon);
     }
+}
+
+/* Hatch changes OT ownership without recreating a Pokemon or drawing RNG.
+ * Header-key and personality changes require decrypt/reorder/re-encrypt;
+ * calling the legacy raw OT_ID setter on an encrypted record corrupts it. */
+bool8 CrystalReassignMonTrainer(struct Pokemon *mon, u32 otId, const u8 *name, u8 gender)
+{
+    struct BoxPokemon *boxMon = &mon->box;
+    struct PokemonSubstruct0 *growth;
+    DecryptBoxMon(boxMon);
+    if (CalculateBoxMonChecksum(boxMon) != boxMon->checksum)
+    {
+        EncryptBoxMon(boxMon);
+        return FALSE;
+    }
+    growth = &GetSubstruct(boxMon, boxMon->personality, 0)->type0;
+    if (!IsCrystalSpecies(growth->species))
+    {
+        EncryptBoxMon(boxMon);
+        return FALSE;
+    }
+    boxMon->otId = otId;
+    SynchronizeCrystalPersonality(boxMon);
+    boxMon->checksum = CalculateBoxMonChecksum(boxMon);
+    EncryptBoxMon(boxMon);
+    SetMonData(mon, MON_DATA_OT_NAME, name);
+    SetMonData(mon, MON_DATA_OT_GENDER, &gender);
+    return TRUE;
 }
 
 void CopyMon(void *dest, void *src, size_t size)
@@ -4497,6 +4906,11 @@ u8 GetMonsStateToDoubles_2(void)
 
 u8 GetAbilityBySpecies(u16 species, u8 abilityNum)
 {
+    if (IsCrystalSpecies(species))
+    {
+        gLastUsedAbility = ABILITY_NONE;
+        return ABILITY_NONE;
+    }
     if (abilityNum)
         gLastUsedAbility = gBaseStats[species].abilities[1];
     else
@@ -4677,6 +5091,41 @@ bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, u16 item, u8 partyIndex, 
     return PokemonUseItemEffects(mon, item, partyIndex, moveIndex, 0);
 }
 
+static s32 CrystalVitaminField(u16 item)
+{
+    switch (item)
+    {
+    case ITEM_HP_UP: return MON_DATA_HP_STAT_EXP;
+    case ITEM_PROTEIN: return MON_DATA_ATK_STAT_EXP;
+    case ITEM_IRON: return MON_DATA_DEF_STAT_EXP;
+    case ITEM_CARBOS: return MON_DATA_SPEED_STAT_EXP;
+    case ITEM_CALCIUM: return MON_DATA_SPECIAL_STAT_EXP;
+    }
+    return -1;
+}
+
+static bool8 CrystalUseVitamin(struct Pokemon *mon, s32 field)
+{
+    u16 experience = GetMonData(mon, field, NULL);
+    u16 currentHP = GetMonData(mon, MON_DATA_HP, NULL);
+    u16 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP, NULL);
+
+    if (gMain.inBattle || GetMonData(mon, MON_DATA_IS_EGG, NULL) || (experience >> 8) >= 100)
+        return TRUE;
+    /* Original VitaminEffect tests only the high byte, then adds ten to
+     * that byte; retain the low byte and the possible high-byte overshoot. */
+    experience += 10 * 256;
+    SetMonData(mon, field, &experience);
+    CalculateMonStats(mon);
+    /* Crystal's UpdateStatsAfterItem recalculates stats without healing HP. */
+    SetMonData(mon, MON_DATA_HP, &currentHP);
+    friendship += friendship < 100 ? 5 : friendship < 200 ? 3 : 2;
+    if (friendship > 255)
+        friendship = 255;
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    return FALSE;
+}
+
 bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 moveIndex, u8 e)
 {
     u32 dataUnsigned;
@@ -4697,6 +5146,19 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
     u32 r5;
     s8 r2;
     u16 evCount;
+
+    if (IsCrystalSpecies(GetMonData(mon, MON_DATA_SPECIES, NULL)))
+    {
+        s32 crystalField = CrystalVitaminField(item);
+        if (crystalField >= 0)
+            return CrystalUseVitamin(mon, crystalField);
+        /* These Gen III training effects are not part of Crystal and must
+         * never be interpreted as writes into the new stat-experience block. */
+        if (item == ITEM_ZINC || item == ITEM_POMEG_BERRY || item == ITEM_KELPSY_BERRY
+         || item == ITEM_QUALOT_BERRY || item == ITEM_HONDEW_BERRY
+         || item == ITEM_GREPA_BERRY || item == ITEM_TAMATO_BERRY)
+            return TRUE;
+    }
 
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
     if (heldItem == ITEM_ENIGMA_BERRY)
@@ -5883,6 +6345,78 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
     }
 }
 
+static u16 CrystalStatAward(u8 base, u8 participants, u8 holders, bool8 participated, bool8 heldShare, bool8 pokerus)
+{
+    u16 award = 0;
+    if (holders)
+    {
+        if (participated && participants)
+            award += (base / 2) / participants;
+        if (heldShare)
+            award += (base / 2) / holders;
+    }
+    else if (participated && participants)
+    {
+        award = base / participants;
+    }
+    return pokerus ? award * 2 : award;
+}
+
+static void CrystalGainStatExperience(struct Pokemon *mon, u16 defeatedSpecies)
+{
+    u8 bases[5];
+    u8 participants = 1;
+    u8 holders = 0;
+    u8 sentMask = 0;
+    bool8 participated = TRUE;
+    bool8 heldShare = FALSE;
+    bool8 pokerus = GetMonData(mon, MON_DATA_POKERUS, NULL) != 0;
+    s32 recipient = -1;
+    s32 i;
+
+    if (!IsCrystalSpecies(defeatedSpecies))
+        return;
+    bases[0] = gBaseStats[defeatedSpecies].baseHP;
+    bases[1] = gBaseStats[defeatedSpecies].baseAttack;
+    bases[2] = gBaseStats[defeatedSpecies].baseDefense;
+    bases[3] = gBaseStats[defeatedSpecies].baseSpeed;
+    bases[4] = gBaseStats[defeatedSpecies].baseSpAttack;
+
+    if (gMain.inBattle)
+    {
+        for (i = 0; i < PARTY_SIZE; i++)
+            if (mon == &gPlayerParty[i])
+                recipient = i;
+        if (recipient >= 0)
+        {
+            participants = 0;
+            sentMask = gSentPokesToOpponent[(gBattlerFainted & 2) >> 1];
+            for (i = 0; i < PARTY_SIZE; i++)
+            {
+                if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE
+                 || GetMonData(&gPlayerParty[i], MON_DATA_HP, NULL) == 0
+                 || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG, NULL))
+                    continue;
+                if (sentMask & gBitTable[i])
+                    participants++;
+                if (GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, NULL) == ITEM_EXP_SHARE)
+                    holders++;
+            }
+            participated = (sentMask & gBitTable[recipient]) != 0;
+            heldShare = GetMonData(mon, MON_DATA_HELD_ITEM, NULL) == ITEM_EXP_SHARE;
+        }
+    }
+
+    for (i = 0; i < 5; i++)
+    {
+        u32 experience = GetMonData(mon, MON_DATA_HP_STAT_EXP + i, NULL);
+        u16 result;
+        experience += CrystalStatAward(bases[i], participants, holders, participated, heldShare, pokerus);
+        result = experience > 65535 ? 65535 : experience;
+        SetMonData(mon, MON_DATA_HP_STAT_EXP + i, &result);
+    }
+}
+
 void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
 {
     u8 evs[NUM_STATS];
@@ -5891,6 +6425,12 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
     u16 heldItem;
     u8 holdEffect;
     int i, multiplier;
+
+    if (IsCrystalSpecies(GetMonData(mon, MON_DATA_SPECIES, NULL)))
+    {
+        CrystalGainStatExperience(mon, defeatedSpecies);
+        return;
+    }
 
     for (i = 0; i < NUM_STATS; i++)
     {
@@ -6588,6 +7128,10 @@ bool8 IsMonShiny(struct Pokemon *mon)
 {
     u32 otId = GetMonData(mon, MON_DATA_OT_ID, 0);
     u32 personality = GetMonData(mon, MON_DATA_PERSONALITY, 0);
+    if (IsCrystalSpecies(GetMonData(mon, MON_DATA_SPECIES, NULL)))
+        return CrystalDVsAreShiny(GetMonData(mon, MON_DATA_ATK_IV, NULL),
+            GetMonData(mon, MON_DATA_DEF_IV, NULL), GetMonData(mon, MON_DATA_SPEED_IV, NULL),
+            GetMonData(mon, MON_DATA_SPATK_IV, NULL));
     return IsShinyOtIdPersonality(otId, personality);
 }
 

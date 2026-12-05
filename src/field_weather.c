@@ -811,6 +811,9 @@ void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex)
     u16 paletteIndex = 16 + spritePaletteIndex;
     u16 i;
 
+    // Failed sprite-palette allocation returns0xFF, not a buffer index.
+    if (spritePaletteIndex >= 16) return;
+
     switch (gWeatherPtr->palProcessingState)
     {
     case WEATHER_PAL_STATE_SCREEN_FADING_IN:

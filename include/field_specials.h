@@ -1,6 +1,8 @@
 #ifndef GUARD_FIELD_SPECIALS_H
 #define GUARD_FIELD_SPECIALS_H
 
+u16 CrystalTutorialCurrentBoxSpace(void);
+
 extern bool8 gBikeCyclingChallenge;
 extern u8 gBikeCollisions;
 

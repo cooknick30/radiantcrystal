@@ -3834,6 +3834,7 @@ extern const u32 gItemIconPalette_NormalTMHM[];
 extern const u32 gItemIconPalette_PoisonTMHM[];
 extern const u32 gItemIconPalette_IceTMHM[];
 extern const u32 gItemIconPalette_GrassTMHM[];
+extern const u32 gItemIconPalette_BugTMHM[];
 extern const u32 gItemIconPalette_FireTMHM[];
 extern const u32 gItemIconPalette_DarkTMHM[];
 extern const u32 gItemIconPalette_SteelTMHM[];
@@ -4198,12 +4199,8 @@ extern const u32 gUnknown_08D9AF44[];
 extern const u16 gUnknown_0860F074[];
 
 extern const u32 gTitleScreenEmeraldVersionGfx[];
-extern const u32 gTitleScreenPressStartGfx[];
-extern const u32 gTitleScreenPokemonLogoGfx[];
 extern const u32 gUnknown_08DE0644[];
 extern const u32 gUnknown_08DDE458[];
-extern const u16 gTitleScreenBgPalettes[];
-extern const u16 gTitleScreenPressStartPal[];
 extern const u16 gTitleScreenEmeraldVersionPal[];
 
 // Battle Dome

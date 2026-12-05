@@ -84,7 +84,7 @@ Route36_EventScript_BlockedGirl_2:
 Route36_EventScript_RockSmashGuy::
 	lock
 	faceplayer
-	goto_if_unset FLAG_RECEIVED_HM06, Route36_EventScript_RockSmashGuy_2
+	goto_if_unset FLAG_RECEIVED_TM08_ROCK_SMASH, Route36_EventScript_RockSmashGuy_2
 	msgbox Route36_Text_RockSmashGuy_PostHM
 Route36_EventScript_RockSmashGuy_1:
 	release
@@ -93,8 +93,11 @@ Route36_EventScript_RockSmashGuy_1:
 Route36_EventScript_RockSmashGuy_2:
 	goto_if_unset FLAG_DEFEATED_SUDOWOODO, Route36_EventScript_RockSmashGuy_5
 	msgbox Route36_EventScript_RockSmashGuy_Text_1
-	giveitem ITEM_HM06
-	setflag FLAG_RECEIVED_HM06
+	giveitem ITEM_TM08_ROCK_SMASH
+	compare VAR_RESULT, 0
+	goto_if_eq Route36_EventScript_RockSmashGuy_9
+Route36_EventScript_RockSmashGuy_8:
+	setflag FLAG_RECEIVED_TM08_ROCK_SMASH
 	msgbox Route36_Text_RockSmashGuy_PostHM
 	goto Route36_EventScript_RockSmashGuy_1
 
@@ -102,6 +105,10 @@ Route36_EventScript_RockSmashGuy_5:
 	msgbox Route36_EventScript_RockSmashGuy_Text_0
 	release
 	end
+
+Route36_EventScript_RockSmashGuy_9:
+	goto Common_EventScript_ShowBagIsFull
+	goto Route36_EventScript_RockSmashGuy_8
 
 
 Route36_EventScript_Sudowoodo::
@@ -295,98 +302,6 @@ Route36_Movement_FloriaLeaveFromBelow:
 	walk_left
 	step_end
 
-Route36_EventScript_SierraPoopsTheParty::
-	lockall
-	setobjectxyperm 9, 25, 7
-	addobject 9
-	specialvar VAR_FACING, GetPlayerFacingDirection
-	compare VAR_FACING, DIR_NORTH
-	goto_if_eq Route36_EventScript_SierraPoopsTheParty_2
-Route36_EventScript_SierraPoopsTheParty_1:
-	applymovement 9, Route36_Movement_SierraToPlayerBelow
-	waitmovement 0
-	setobjectxyperm 9, 30, 13
-	textcolor MSG_COLOR_RED
-	msgbox Route36_EventScript_SierraPoopsTheParty_Text_0
-	closemessage
-	special SpawnCameraObject
-	applymovement 9, Route36_Movement_SierraBulliesPlayer
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_Movement_PlayerStepsBack
-	waitmovement 0
-	playbgm MUS_RG_HALL_OF_FAME, 0
-	msgbox Route36_EventScript_SierraPoopsTheParty_Text_1
-	special DoMiniCredits
-	waitstate
-	message Route36_EventScript_SierraPoopsTheParty_Text_2
-	waitmessage
-	special DoMiniCredits
-	waitstate
-	msgbox Route36_EventScript_SierraPoopsTheParty_Text_3
-	special DoMiniCredits
-	waitstate
-	msgbox Route36_EventScript_SierraPoopsTheParty_Text_4
-	closemessage
-	applymovement 9, Route36_Movement_SierraToGuardPosition
-	applymovement OBJ_EVENT_ID_CAMERA, Route36_Movement_CameraBackToPlayer
-	waitmovement 0
-	special RemoveCameraObject
-	fadedefaultbgm
-	setvar VAR_ROUTE36_STATE, 1
-	clearflag FLAG_HIDE_ROUTE_36_SIERRA
-	releaseall
-	return
-
-Route36_EventScript_SierraPoopsTheParty_2:
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_Movement_NoticeSierra
-	goto Route36_EventScript_SierraPoopsTheParty_1
-
-
-Route36_Movement_NoticeSierra:
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_fastest_left
-	step_end
-
-Route36_Movement_SierraToPlayerBelow:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	step_end
-
-Route36_Movement_SierraBulliesPlayer:
-	walk_right
-	face_down
-	step_end
-
-Route36_Movement_PlayerStepsBack:
-	lock_facing_direction
-	walk_right
-	unlock_facing_direction
-	step_end
-
-Route36_Movement_SierraToGuardPosition:
-	walk_left
-	face_right
-	step_end
-
-Route36_Movement_CameraBackToPlayer:
-	walk_right
-	step_end
-
-Route36_EventScript_Sierra::
-	msgbox Route36_EventScript_Sierra_Text_0, MSGBOX_NPC
-	return
-
-
 Route36_EventScript_Arthur_Text_0:
 	.string "ARTHUR: Who are you?\n"
 	.string "I'm ARTHUR of THURSDAY.\p"
@@ -480,73 +395,8 @@ Route36_EventScript_Floria_Text_1:
 	.string "I know! I'll tell my sis and borrow\n"
 	.string "her water bottle!$"
 
-Route36_EventScript_SierraPoopsTheParty_Text_0:
-	.string "SIERRA: Hey, hold up! The road\n"
-	.string "ahead is still under construction.\p"
-	.string "It's going to take a while before\n"
-	.string "you can come through safely.\p"
-	.string "The construction crew is hard at\n"
-	.string "work, doing… construction-y things.\p"
-	.string "Taking things out of the ground…\n"
-	.string "Putting other things in…\l"
-	.string "It's a whole process.\p"
-	.string "Hey, don't ask me, I'm just a simple\n"
-	.string "programmer who do thing with code.\p"
-	.string "Anyway…$"
-
-Route36_EventScript_SierraPoopsTheParty_Text_1:
-	.string "Thank you so much for playing!\p"
-	.string "I know it's been a while, and I know\n"
-	.string "this isn't much, but I'm proud of\l"
-	.string "what I've done so far.\p"
-	.string "Thank you to everyone who has stuck\n"
-	.string "with me for the past decade!\p"
-	.string "Now… let's roll the credits!$"
-
-Route36_EventScript_SierraPoopsTheParty_Text_2:
-	.string "A particularly big thanks to all the\n"
-	.string "people who have contributed to the\l"
-	.string "project in one way or another, be\l"
-	.string "it art or music or… well, anything.\p"
-	.string "This project would not be where it\n"
-	.string "is today without you.\p"
-	.string "And…$"
-
-Route36_EventScript_SierraPoopsTheParty_Text_3:
-	.string "Of course, a huge shout-out to my\n"
-	.string "Patrons and alpha testers, past\l"
-	.string "and present, who are super cool.\p"
-	.string "Thanks for putting up with my awful\n"
-	.string "ability to get out alpha builds.$"
-
-Route36_EventScript_SierraPoopsTheParty_Text_4:
-	.string "And again, to you, the player…\p"
-	.string "{PLAYER}…\p"
-	.string "Thank you so much-a for to playing\n"
-	.string "my game.\p"
-	.string "Now, for my last task…\n"
-	.string "To stand here, on guard.\p"
-	.string "Until the end of time, or so it\n"
-	.string "might seem…$"
-
-Route36_EventScript_Sierra_Text_0:
-	.string "SIERRA: Hey, {PLAYER}!\n"
-	.string "How goes the, erm, playing?\p"
-	.string "The construction crew is definitely\n"
-	.string "hard at work back here, yes.\p"
-	.string "If you want to know when it's done\n"
-	.string "as soon as possible, you should\l"
-	.string "check out my website!\p"
-	.string "https://domoreaweso.me\p"
-	.string "It may not be updated frequently,\n"
-	.string "but there's probably a link you can\l"
-	.string "click there for a Discord server\l"
-	.string "or whatever the kids use nowadays.\p"
-	.string "And please don't bother the other\n"
-	.string "SIERRA about the release… okay?$"
-
 Route36_Text_RockSmashGuy_PostHM::
-	.string "That HM happens to be ROCK SMASH.\n"
+	.string "That TM happens to be ROCK SMASH.\n"
 	.string "You can shatter rocks with just a\l"
 	.string "single well-aimed smack.\p"
 	.string "If any rocks are in your way, just\n"

@@ -3,6 +3,7 @@ Route34_MapScripts::
 	.byte 0
 
 Route34_MapScripts_MAP_SCRIPT_ON_TRANSITION:
+	special CrystalDaycareRefreshYard
 	goto_if_set FLAG_PENDING_DAYCARE_EGG, Route34_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	setflag FLAG_HIDE_ROUTE_34_DAYCARE_MAN_OUTSIDE
 	return
@@ -14,7 +15,9 @@ Route34_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 
 Route34_EventScript_Todd::
 	trainerbattle_single TRAINER_TODD, Route34_Text_ToddIntro, Route34_Text_ToddDefeated
-	msgbox Route34_Text_ToddPostBattle, MSGBOX_AUTOCLOSE
+	setvar VAR_0x8008, 5
+	call CrystalPhoneNpcScript
+	release
 	return
 
 
@@ -32,7 +35,9 @@ Route34_EventScript_Ian::
 
 Route34_EventScript_Gina::
 	trainerbattle_single TRAINER_GINA, Route34_Text_GinaIntro, Route34_Text_GinaDefeated
-	msgbox Route34_Text_GinaPostBattle, MSGBOX_AUTOCLOSE
+	setvar VAR_0x8008, 6
+	call CrystalPhoneNpcScript
+	release
 	return
 
 
@@ -121,6 +126,73 @@ Route34_EventScript_TrainerTipsSign::
 Route34_EventScript_DaycareSign::
 	msgbox Route34_EventScript_DaycareSign_Text_0, MSGBOX_SIGN
 	return
+
+
+Route34_EventScript_CrystalDaycareMon1::
+	lock
+	setvar VAR_0x8006, 0
+	goto Route34_EventScript_CrystalDaycareMonCommon
+	return
+
+
+Route34_EventScript_CrystalDaycareMon2::
+	lock
+	setvar VAR_0x8006, 1
+	goto Route34_EventScript_CrystalDaycareMonCommon
+	return
+
+
+Route34_EventScript_CrystalDaycareMonCommon::
+	specialvar VAR_0x8008, CrystalDaycarePrepareYardTalk
+	compare VAR_0x8008, SPECIES_NONE
+	goto_if_ne Route34_EventScript_CrystalDaycareMonCommon_2
+Route34_EventScript_CrystalDaycareMonCommon_1:
+	release
+	return
+
+Route34_EventScript_CrystalDaycareMonCommon_2:
+	compare VAR_0x8006, 0
+	goto_if_eq Route34_EventScript_CrystalDaycareMonCommon_5
+	msgbox CrystalDaycare_Text_LeftWithDayCareLadyText, MSGBOX_DEFAULT
+Route34_EventScript_CrystalDaycareMonCommon_4:
+	playmoncry VAR_0x8008, 0
+	waitmoncry
+	specialvar VAR_RESULT, CrystalDaycarePrepareYardCompatibility
+	switch VAR_RESULT
+	case 0, Route34_EventScript_CrystalDaycareMonCommon_9
+	case 1, Route34_EventScript_CrystalDaycareMonCommon_10
+	case 2, Route34_EventScript_CrystalDaycareMonCommon_11
+	case 3, Route34_EventScript_CrystalDaycareMonCommon_12
+	case 4, Route34_EventScript_CrystalDaycareMonCommon_13
+	goto Route34_EventScript_CrystalDaycareMonCommon_1
+
+Route34_EventScript_CrystalDaycareMonCommon_5:
+	msgbox CrystalDaycare_Text_LeftWithDayCareManText, MSGBOX_DEFAULT
+	goto Route34_EventScript_CrystalDaycareMonCommon_4
+
+Route34_EventScript_CrystalDaycareMonCommon_9:
+	msgbox CrystalDaycare_Text_BreedBrimmingWithEnergyText, MSGBOX_DEFAULT
+	goto Route34_EventScript_CrystalDaycareMonCommon_1
+
+Route34_EventScript_CrystalDaycareMonCommon_10:
+	msgbox CrystalDaycare_Text_BreedNoInterestText, MSGBOX_DEFAULT
+	goto Route34_EventScript_CrystalDaycareMonCommon_1
+
+Route34_EventScript_CrystalDaycareMonCommon_11:
+	msgbox CrystalDaycare_Text_BreedAppearsToCareForText, MSGBOX_DEFAULT
+	goto Route34_EventScript_CrystalDaycareMonCommon_1
+
+Route34_EventScript_CrystalDaycareMonCommon_12:
+	msgbox CrystalDaycare_Text_BreedFriendlyText, MSGBOX_DEFAULT
+	goto Route34_EventScript_CrystalDaycareMonCommon_1
+
+Route34_EventScript_CrystalDaycareMonCommon_13:
+	msgbox CrystalDaycare_Text_BreedShowsInterestText, MSGBOX_DEFAULT
+	goto Route34_EventScript_CrystalDaycareMonCommon_1
+
+
+Route34_EventScript_LegacyDecorationDormant::
+	end
 
 
 Route34_EventScript_Keith_Text_0:

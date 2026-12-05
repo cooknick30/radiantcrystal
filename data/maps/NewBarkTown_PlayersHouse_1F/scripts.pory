@@ -379,19 +379,9 @@ script NewBarkTown_PlayersHouse_1F_TV {
 }
 
 script NewBarkTown_PlayersHouse_1F_Stove {
-    lock
-    random(1000)
-    if (var(VAR_RESULT) == 0)
-    {
-        msgbox("A ADEPT ARRANGING FOR MOTHER\n"
-               "VOLCANO BAKEMEAT.")
-    }
-    else
-    {
-        msgbox("It's Mom's specialty, the\n"
-               "CINNABAR VOLCANO BURGER!")
-    }
-    release
+    // Crystal's stove interaction is deterministic and does not consume RNG.
+    msgbox("Mom's specialty!\p"
+           "CINNABAR VOLCANO BURGER!", MSGBOX_SIGN)
 }
 
 script NewBarkTown_PlayersHouse_1F_Sink {

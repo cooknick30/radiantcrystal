@@ -284,8 +284,6 @@ extern const union AffineAnimCmd *const gUnknown_082FF694[];
 
 // .rodata
 
-static const u8 sMainMenu_UpdateQrCode[] = INCBIN_U8("graphics/misc/qr/domoreawesomecdupdate.4bpp");
-
 static const u16 sOakSpeechBgPal[] = INCBIN_U16("graphics/oak_speech/bg0.gbapal");
 
 static const u32 sOakSpeechBgGfx[] = INCBIN_U32("graphics/oak_speech/bg0.4bpp.lz");
@@ -556,48 +554,16 @@ static const struct MenuAction sMenuActions_Gender[] = {
 
 static const u8 *const gMalePresetNames[] = {
     gText_DefaultNameChris,
-	gText_DefaultNameMat,
-	gText_DefaultNameAllan,
-	gText_DefaultNameJon,
-	gText_DefaultNameGold,
-	gText_DefaultNameHiro,
-	gText_DefaultNameTaylor,
-	gText_DefaultNameKarl,
-	gText_DefaultNameSilver,
-	gText_DefaultNameKamon,
-	gText_DefaultNameOscar,
-	gText_DefaultNameMax,
-	gText_DefaultNameJimmy,
-	gText_DefaultNameDiego,
-	gText_DefaultNameAdam,
-	gText_DefaultNameRaymond,
-	gText_DefaultNameIan,
-	gText_DefaultNameRutvik,
-	gText_DefaultNameKamron,
-	gText_DefaultNameTanek
+    gText_DefaultNameMat,
+    gText_DefaultNameAllan,
+    gText_DefaultNameJon
 };
 
 static const u8 *const gFemalePresetNames[] = {
     gText_DefaultNameKris,
     gText_DefaultNameAmanda,
     gText_DefaultNameJuana,
-    gText_DefaultNameJodi,
-    gText_DefaultNameCrystal,
-    gText_DefaultNameMarina,
-    gText_DefaultNameSierra,
-    gText_DefaultNameJenny,
-    gText_DefaultNameLorrie,
-    gText_DefaultNameHannah,
-    gText_DefaultNameGina,
-    gText_DefaultNameColette,
-    gText_DefaultNameKatie,
-    gText_DefaultNameSarah,
-    gText_DefaultNameAlyx,
-    gText_DefaultNameEllie,
-    gText_DefaultNameJoyce,
-    gText_DefaultNameNancy,
-    gText_DefaultNameBarbara,
-    gText_DefaultNameJill
+    gText_DefaultNameJodi
 };
 
 static const struct CompressedSpriteSheet sCompressedSpriteSheet_OakPlatform = 
@@ -1427,7 +1393,7 @@ static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
             {
                 GetSaveVersionString(gStringVar1);
                 StringExpandPlaceholders(gStringVar4, gText_BuildVersionMismatch);
-                CreateMainMenuBigErrorWindow(gStringVar4, sMainMenu_UpdateQrCode);
+                CreateMainMenuBigErrorWindow(gStringVar4, NULL);
             }
             gTasks[taskId].tCurrItem++;
             break;
@@ -2045,7 +2011,8 @@ static void Task_NewGameOakSpeech_StartNamingScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeAllWindowBuffers();
-        NewGameOakSpeech_SetDefaultPlayerName(Random() % 20);
+        // Crystal's new-name fallback is CHRIS or KRIS, not a developer preset.
+        NewGameOakSpeech_SetDefaultPlayerName(0);
         DestroyTask(taskId);
         DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender, 0, 0, CB2_NewGameOakSpeech_ReturnFromNamingScreen);
     }

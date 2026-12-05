@@ -16,6 +16,7 @@
 #include "constants/items.h"
 #include "constants/hold_effects.h"
 #include "constants/tv.h"
+#include "crystal_bag_rules.h"
 
 extern u16 gUnknown_0203CF30[];
 
@@ -56,9 +57,12 @@ void SetPCItemQuantity(u16 *quantity, u16 newValue)
 void ApplyNewEncryptionKeyToBagItems(u32 newKey)
 {
     u32 pocket, item;
+    static const u8 physicalCapacity[POCKETS_COUNT] = {
+        BAG_ITEMS_COUNT, BAG_POKEBALLS_COUNT, BAG_TMHM_COUNT, BAG_BERRIES_COUNT, BAG_KEYITEMS_COUNT
+    };
     for (pocket = 0; pocket < POCKETS_COUNT; pocket++)
     {
-        for (item = 0; item < gBagPockets[pocket].capacity; item++)
+        for (item = 0; item < physicalCapacity[pocket]; item++)
             ApplyNewEncryptionKeyToHword(&(gBagPockets[pocket].itemSlots[item].quantity), newKey);
     }
 }
@@ -84,6 +88,77 @@ void SetBagItemsPointers(void)
 
     gBagPockets[BERRIES_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_Berries;
     gBagPockets[BERRIES_POCKET].capacity = BAG_BERRIES_COUNT;
+    if (CrystalBagUsesOriginalLayout())
+    {
+        gBagPockets[ITEMS_POCKET].capacity = CRYSTAL_ITEM_CAPACITY;
+        gBagPockets[BALLS_POCKET].capacity = CRYSTAL_BALL_CAPACITY;
+        gBagPockets[KEYITEMS_POCKET].capacity = CRYSTAL_KEY_CAPACITY;
+    }
+}
+
+bool8 CrystalBagUsesOriginalLayout(void)
+{
+    return VarGet(VAR_CRYSTAL_ITEM_LAYOUT) == CRYSTAL_BAG_LAYOUT_MARKER;
+}
+
+static bool8 CrystalStagePocket(struct CrystalBagSlot *dest, u8 capacity,
+                               const struct ItemSlot *source, u8 sourceCount, bool8 berriesOnly)
+{
+    u8 i;
+    for (i = 0; i < sourceCount; i++)
+    {
+        if (source[i].itemId == ITEM_NONE)
+            continue;
+        if (berriesOnly && !CrystalIsOriginalBerry(source[i].itemId))
+            return FALSE;
+        if (!CrystalAppendBagSlots(dest, capacity, source[i].itemId,
+                                   GetBagItemQuantity((u16 *)&source[i].quantity)))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static void CrystalCommitPocket(struct ItemSlot *dest, u8 physicalCount,
+                                const struct CrystalBagSlot *source, u8 count)
+{
+    u8 i;
+    for (i = 0; i < physicalCount; i++)
+    {
+        dest[i].itemId = i < count ? source[i].itemId : ITEM_NONE;
+        SetBagItemQuantity(&dest[i].quantity, i < count ? source[i].quantity : 0);
+    }
+}
+
+bool8 CrystalTryMigrateBag(void)
+{
+    struct CrystalBagMigration *staged;
+    bool8 ready;
+    if (CrystalBagUsesOriginalLayout())
+    {
+        SetBagItemsPointers();
+        return TRUE;
+    }
+    // Unknown data in this reserved word is not ours to reinterpret.
+    if (VarGet(VAR_CRYSTAL_ITEM_LAYOUT) != 0)
+        return FALSE;
+    staged = AllocZeroed(sizeof(*staged));
+    if (staged == NULL)
+        return FALSE;
+    ready = CrystalStagePocket(staged->items, CRYSTAL_ITEM_CAPACITY, gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT, FALSE)
+         && CrystalStagePocket(staged->items, CRYSTAL_ITEM_CAPACITY, gSaveBlock1Ptr->bagPocket_Berries, BAG_BERRIES_COUNT, TRUE)
+         && CrystalStagePocket(staged->balls, CRYSTAL_BALL_CAPACITY, gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT, FALSE)
+         && CrystalStagePocket(staged->keys, CRYSTAL_KEY_CAPACITY, gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT, FALSE);
+    if (ready)
+    {
+        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT, staged->items, CRYSTAL_ITEM_CAPACITY);
+        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT, staged->balls, CRYSTAL_BALL_CAPACITY);
+        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT, staged->keys, CRYSTAL_KEY_CAPACITY);
+        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_Berries, BAG_BERRIES_COUNT, NULL, 0);
+        VarSet(VAR_CRYSTAL_ITEM_LAYOUT, CRYSTAL_BAG_LAYOUT_MARKER);
+        SetBagItemsPointers();
+    }
+    Free(staged);
+    return ready;
 }
 
 u8 *CopyItemName(u16 itemId, u8 *dst)
@@ -99,7 +174,7 @@ u8 *CopyItemNameHandlePlural(u16 itemId, u8 *dst, u32 quantity)
         *(dst++) = CHAR_S;
         *dst = EOS;
     }
-    else if (itemId >= ITEM_CHERI_BERRY && itemId <= ITEM_ENIGMA_BERRY)
+    else if (itemId >= ITEM_CHERI_BERRY && itemId <= ITEM_ENIGMA_BERRY && !CrystalIsOriginalBerry(itemId))
     {
         dst = GetBerryCountString(dst, gBerries[itemId - ITEM_CHERI_BERRY].name, quantity);
     }
@@ -942,6 +1017,8 @@ u8 ItemId_GetUnknownValue(u16 itemId)
 
 u8 ItemId_GetPocket(u16 itemId)
 {
+    if (CrystalIsOriginalBerry(itemId) && !CrystalBagUsesOriginalLayout())
+        return POCKET_BERRIES;
     return gItems[SanitizeItemId(itemId)].pocket;
 }
 

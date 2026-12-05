@@ -3,7 +3,6 @@ RadioTower_2F_MapScripts::
 	.byte 0
 
 RadioTower_2F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setrespawn HEAL_LOCATION_GOLDENROD_CITY
 	goto_if_set FLAG_CLEARED_RADIO_TOWER, RadioTower_2F_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	return
 
@@ -69,13 +68,13 @@ RadioTower_2F_EventScript_Buena::
 	goto_if_unset FLAG_BUENAS_PASSWORD_SET, RadioTower_2F_EventScript_Buena_6
 	checkitem ITEM_BLUE_CARD, 1
 	compare VAR_RESULT, 0
-	goto_if_eq RadioTower_2F_EventScript_Buena_13
+	goto_if_eq RadioTower_2F_EventScript_Buena_16
 	compare VAR_BLUE_CARD_BALANCE, BUENAS_PASSWORD_MAX_POINTS
-	goto_if_ge RadioTower_2F_EventScript_Buena_14
+	goto_if_ge RadioTower_2F_EventScript_Buena_17
 	playbgm MUS_BUENAS_THEME, 0
 	msgbox RadioTower_2F_EventScript_Buena_Text_6, MSGBOX_YESNO
 	compare VAR_RESULT, YES
-	goto_if_eq RadioTower_2F_EventScript_Buena_18
+	goto_if_eq RadioTower_2F_EventScript_Buena_21
 	msgbox RadioTower_2F_EventScript_Buena_Text_14
 	fadedefaultbgm
 	closemessage
@@ -90,9 +89,12 @@ RadioTower_2F_EventScript_Buena_2:
 	goto RadioTower_2F_EventScript_Buena_1
 
 RadioTower_2F_EventScript_Buena_3:
-	setflag FLAG_MET_BUENA
 	msgbox RadioTower_2F_EventScript_Buena_Text_1
 	giveitem ITEM_BLUE_CARD
+	compare VAR_RESULT, 0
+	goto_if_eq RadioTower_2F_EventScript_Buena_14
+RadioTower_2F_EventScript_Buena_13:
+	setflag FLAG_MET_BUENA
 	call RadioTower_2F_EventScript_Buena_TuneIn
 	goto RadioTower_2F_EventScript_Buena_1
 
@@ -110,26 +112,30 @@ RadioTower_2F_EventScript_Buena_6:
 	call RadioTower_2F_EventScript_Buena_TuneIn
 	goto RadioTower_2F_EventScript_Buena_1
 
-RadioTower_2F_EventScript_Buena_13:
+RadioTower_2F_EventScript_Buena_14:
+	goto Common_EventScript_ShowBagIsFull
+	goto RadioTower_2F_EventScript_Buena_13
+
+RadioTower_2F_EventScript_Buena_16:
 	msgbox RadioTower_2F_EventScript_Buena_Text_4
 	call RadioTower_2F_EventScript_Buena_OfferNumberIfNotGiven
 	goto RadioTower_2F_EventScript_Buena_1
 
-RadioTower_2F_EventScript_Buena_14:
+RadioTower_2F_EventScript_Buena_17:
 	msgbox RadioTower_2F_EventScript_Buena_Text_5
 	call RadioTower_2F_EventScript_Buena_OfferNumberIfNotGiven
 	goto RadioTower_2F_EventScript_Buena_1
 
-RadioTower_2F_EventScript_Buena_18:
+RadioTower_2F_EventScript_Buena_21:
 	msgbox RadioTower_2F_EventScript_Buena_Text_7
 	closemessage
 	applymovement 9, Common_Movement_WalkInPlaceFastestRight
 	waitmovement 0
 	compare VAR_FACING, DIR_EAST
-	goto_if_eq RadioTower_2F_EventScript_Buena_22
+	goto_if_eq RadioTower_2F_EventScript_Buena_25
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestRight
 	waitmovement 0
-RadioTower_2F_EventScript_Buena_21:
+RadioTower_2F_EventScript_Buena_24:
 	msgbox RadioTower_2F_EventScript_Buena_Text_8
 	applymovement 9, Common_Movement_WalkInPlaceFastestDown
 	waitmovement 0
@@ -139,47 +145,47 @@ RadioTower_2F_EventScript_Buena_21:
 	waitstate
 	setflag FLAG_DAILY_PLAYED_BUENAS_PASSWORD
 	compare VAR_RESULT, FALSE
-	goto_if_eq RadioTower_2F_EventScript_Buena_26
+	goto_if_eq RadioTower_2F_EventScript_Buena_29
 	message RadioTower_2F_EventScript_Buena_Text_11
 	waitmessage
 	addvar VAR_BLUE_CARD_BALANCE, 1
 	playse SE_SHOP
 	waitse
 	waitbuttonpress
-RadioTower_2F_EventScript_Buena_25:
+RadioTower_2F_EventScript_Buena_28:
 	applymovement 9, Common_Movement_WalkInPlaceFastestRight
 	waitmovement 0
 	msgbox RadioTower_2F_EventScript_Buena_Text_12
 	fadedefaultbgm
 	closemessage
 	compare VAR_BLUE_CARD_BALANCE, BUENAS_PASSWORD_MAX_POINTS
-	goto_if_ge RadioTower_2F_EventScript_Buena_29
+	goto_if_ge RadioTower_2F_EventScript_Buena_32
 	goto RadioTower_2F_EventScript_Buena_1
 
-RadioTower_2F_EventScript_Buena_22:
+RadioTower_2F_EventScript_Buena_25:
 	applymovement OBJ_EVENT_ID_PLAYER, RadioTower_2F_Movement_PlayerToBuenasMic
 	waitmovement 0
-	goto RadioTower_2F_EventScript_Buena_21
-
-RadioTower_2F_EventScript_Buena_26:
-	msgbox RadioTower_2F_EventScript_Buena_Text_10
-	goto RadioTower_2F_EventScript_Buena_25
+	goto RadioTower_2F_EventScript_Buena_24
 
 RadioTower_2F_EventScript_Buena_29:
+	msgbox RadioTower_2F_EventScript_Buena_Text_10
+	goto RadioTower_2F_EventScript_Buena_28
+
+RadioTower_2F_EventScript_Buena_32:
 	delay 20
 	applymovement 9, Common_Movement_WalkInPlaceFastestDown
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestUp
 	waitmovement 0
-	goto_if_unset FLAG_BUENA_OFFERED_NUMBER, RadioTower_2F_EventScript_Buena_32
+	goto_if_unset FLAG_BUENA_OFFERED_NUMBER, RadioTower_2F_EventScript_Buena_35
 	call RadioTower_2F_EventScript_Buena_OfferNumberAgain
-RadioTower_2F_EventScript_Buena_31:
+RadioTower_2F_EventScript_Buena_34:
 	closemessage
 	applymovement 9, Common_Movement_WalkInPlaceFastestRight
 	waitmovement 0
 	goto RadioTower_2F_EventScript_Buena_1
 
-RadioTower_2F_EventScript_Buena_32:
+RadioTower_2F_EventScript_Buena_35:
 	playse SE_PIN
 	applymovement 9, Common_Movement_ExclamationMark
 	waitmovement 0
@@ -188,7 +194,7 @@ RadioTower_2F_EventScript_Buena_32:
 	setflag FLAG_BUENA_OFFERED_NUMBER
 	msgbox RadioTower_2F_EventScript_Buena_Text_13, MSGBOX_YESNO
 	call RadioTower_2F_EventScript_Buena_OfferNumber
-	goto RadioTower_2F_EventScript_Buena_31
+	goto RadioTower_2F_EventScript_Buena_34
 
 
 RadioTower_2F_Movement_PlayerToBuenasMic:

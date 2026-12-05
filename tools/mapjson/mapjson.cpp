@@ -32,7 +32,8 @@ using json11::Json;
 string version;
 
 string read_text_file(string filepath) {
-    ifstream in_file(filepath);
+    // Match the byte count from tellg() on Windows as well as POSIX.
+    ifstream in_file(filepath, std::ifstream::binary);
 
     if (!in_file.is_open())
         FATAL_ERROR("Cannot open file %s for reading.\n", filepath.c_str());

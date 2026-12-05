@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_goldenrod_rules.h"
 #include "item_menu.h"
 #include "battle.h"
 #include "battle_controllers.h"
@@ -647,6 +648,11 @@ void QuizLadyOpenBagMenu(void)
 
 void GoToBagMenu(u8 location, u8 pocketId, void ( *postExitMenuMainCallback2)())
 {
+    CrystalTryMigrateBag();
+    if (CrystalBagUsesOriginalLayout() && pocketId == BERRIES_POCKET)
+        pocketId = ITEMS_POCKET;
+    if (CrystalBagUsesOriginalLayout() && gBagPositionStruct.pocket == BERRIES_POCKET)
+        gBagPositionStruct.pocket = ITEMS_POCKET;
     NullBagMenuBufferPtrs();
     gBagMenu = AllocZeroed(sizeof(struct BagMenuStruct));
     if (gBagMenu == NULL)
@@ -1437,6 +1443,8 @@ static void ChangeBagPocketId(u8 *bagPocketId, s8 deltaBagPocketId)
         *bagPocketId = POCKETS_COUNT - 1;
     else
         *bagPocketId += deltaBagPocketId;
+    if (CrystalBagUsesOriginalLayout() && *bagPocketId == BERRIES_POCKET)
+        *bagPocketId = deltaBagPocketId > 0 ? KEYITEMS_POCKET : TMHM_POCKET;
 }
 
 static void SwitchBagPocket(u8 taskId, s16 deltaBagPocketId, u16 a3)
@@ -2237,7 +2245,7 @@ static void DisplaySellItemPriceAndConfirm(u8 taskId)
 {
     s16* data = gTasks[taskId].data;
 
-    ConvertIntToDecimalStringN(gStringVar3, (ItemId_GetPrice(gSpecialVar_ItemId) / 2) * tItemCount, STR_CONV_MODE_LEFT_ALIGN, 6);
+    ConvertIntToDecimalStringN(gStringVar3, CrystalSellTotal(ItemId_GetPrice(gSpecialVar_ItemId), tItemCount), STR_CONV_MODE_LEFT_ALIGN, 6);
     StringExpandPlaceholders(gStringVar4, gText_ICanPayVar1);
     DisplayItemMessage(taskId, 2, gStringVar4, sub_81AD6E4);
 }
@@ -2265,7 +2273,7 @@ void sub_81AD730(u8 taskId)
     s16* data = gTasks[taskId].data;
     u8 windowId = BagMenu_AddWindow(0, 1);
 
-    PrintItemSoldAmount(windowId, 1, (ItemId_GetPrice(gSpecialVar_ItemId) / 2) * tItemCount);
+    PrintItemSoldAmount(windowId, 1, CrystalSellTotal(ItemId_GetPrice(gSpecialVar_ItemId), tItemCount));
     DisplayCurrentMoneyWindow();
     CreatePocketScrollArrowPair_SellQuantity();
     gTasks[taskId].func = Task_SellHowManyDialogueHandleInput;
@@ -2277,7 +2285,7 @@ static void Task_SellHowManyDialogueHandleInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, data[2]) == TRUE)
     {
-        PrintItemSoldAmount(GetBagWindow(0), tItemCount, (ItemId_GetPrice(gSpecialVar_ItemId) / 2) * tItemCount);
+        PrintItemSoldAmount(GetBagWindow(0), tItemCount, CrystalSellTotal(ItemId_GetPrice(gSpecialVar_ItemId), tItemCount));
     }
     else if (JOY_NEW(A_BUTTON))
     {
@@ -2310,7 +2318,7 @@ void BagMenu_ConfirmSell(u8 taskId)
     PutWindowTilemap(0);
     ScheduleBgCopyTilemapToVram(0);
     CopyItemName(gSpecialVar_ItemId, gStringVar1);
-    ConvertIntToDecimalStringN(gStringVar3, (ItemId_GetPrice(gSpecialVar_ItemId) / 2) * tItemCount, STR_CONV_MODE_LEFT_ALIGN, 6);
+    ConvertIntToDecimalStringN(gStringVar3, CrystalSellTotal(ItemId_GetPrice(gSpecialVar_ItemId), tItemCount), STR_CONV_MODE_LEFT_ALIGN, 6);
     StringExpandPlaceholders(gStringVar4, gText_TurnedOverVar1ForVar2);
     DisplayItemMessage(taskId, 2, gStringVar4, BagMenu_Sell_UpdateItemListAndMoney);
 }
@@ -2323,7 +2331,7 @@ static void BagMenu_Sell_UpdateItemListAndMoney(u8 taskId)
 
     PlaySE(SE_RG_SHOP);
     RemoveBagItem(gSpecialVar_ItemId, tItemCount);
-    AddMoney(&gSaveBlock1Ptr->money, (ItemId_GetPrice(gSpecialVar_ItemId) / 2) * tItemCount);
+    AddMoney(&gSaveBlock1Ptr->money, CrystalSellTotal(ItemId_GetPrice(gSpecialVar_ItemId), tItemCount));
     DestroyListMenuTask(data[0], scrollPos, cursorPos);
     UpdatePocketItemList(gBagPositionStruct.pocket);
     SetInitialScrollAndCursorPositions(gBagPositionStruct.pocket);

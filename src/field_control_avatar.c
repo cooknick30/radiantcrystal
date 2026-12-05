@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_headbutt_rules.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "bug_catching_contest.h"
@@ -194,6 +195,10 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         if (TryStartForcedMatchCall())
             return TRUE;
     }
+
+    // Crystal polls incoming calls during ordinary idle input, not just steps.
+    if (TryStartMatchCall())
+        return TRUE;
 
     if (input->checkStandardWildEncounter)
     {
@@ -563,7 +568,9 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
 
 static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
 {
-    if (PartyHasMonWithHeadbutt() && MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE)
+    if (PartyHasMonWithHeadbutt()
+     && (CrystalIsOpeningHeadbuttMap() ? CrystalGetOpeningHeadbuttInfo(NULL, NULL)
+                                    : MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE))
         return EventScript_HeadbuttTree;
 
     if (FlagGet(FLAG_BADGE05_GET) == TRUE && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
@@ -607,9 +614,9 @@ static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileB
         return TRUE;
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
         return TRUE;
-    if (TryStartStepCountScript(metatileBehavior) == TRUE)
-        return TRUE;
     if (UpdateRepelCounter() == TRUE)
+        return TRUE;
+    if (TryStartStepCountScript(metatileBehavior) == TRUE)
         return TRUE;
     return FALSE;
 }
@@ -660,20 +667,25 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     IncrementRematchStepCounter();
-    UpdateHappinessStepCounter();
+    if (!CrystalDaycareUsesOriginalRules())
+        UpdateHappinessStepCounter();
     UpdateFarawayIslandStepCounter();
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {
-        if (UpdatePoisonStepCounter() == TRUE)
-        {
-            ScriptContext1_SetupScript(EventScript_FieldPoison);
-            return TRUE;
-        }
+        // Original CountStep increments poison before testing the first ready Egg.
+        // A hatch interrupts the later damage phase but retains this increment.
+        if (CrystalDaycareUsesOriginalRules())
+            VarSet(VAR_POISON_STEP_COUNTER, (VarGet(VAR_POISON_STEP_COUNTER) + 1) & 255);
         if (ShouldEggHatch())
         {
             IncrementGameStat(GAME_STAT_HATCHED_EGGS);
             ScriptContext1_SetupScript(EventScript_EggHatch);
+            return TRUE;
+        }
+        if (UpdatePoisonStepCounter() == TRUE)
+        {
+            ScriptContext1_SetupScript(EventScript_FieldPoison);
             return TRUE;
         }
         if (AbnormalWeatherHasExpired() == TRUE)
@@ -700,8 +712,6 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         ScriptContext1_SetupScript(SSTidalCorridor_EventScript_ReachedStepCount);
         return TRUE;
     }
-    if (TryStartMatchCall())
-        return TRUE;
     return FALSE;
 }
 
@@ -740,10 +750,14 @@ static bool8 UpdatePoisonStepCounter(void)
     if (gMapHeader.mapType != MAP_TYPE_SECRET_BASE)
     {
         ptr = GetVarPointer(VAR_POISON_STEP_COUNTER);
-        (*ptr)++;
-        (*ptr) %= 4;
-        if (*ptr == 0)
+        if (!CrystalDaycareUsesOriginalRules())
         {
+            (*ptr)++;
+            (*ptr) %= 4;
+        }
+        if (CrystalDaycareUsesOriginalRules() ? *ptr >= 4 : *ptr == 0)
+        {
+            *ptr = 0;
             switch (DoPoisonFieldEffect())
             {
             case FLDPSN_NONE:
@@ -766,7 +780,7 @@ void RestartWildEncounterImmunitySteps(void)
 
 static bool8 CheckStandardWildEncounter(u16 metatileBehavior)
 {
-    if (sWildEncounterImmunitySteps < 4)
+    if (!CrystalIsWhitneyLandMap() && sWildEncounterImmunitySteps < 4)
     {
         sWildEncounterImmunitySteps++;
         sPreviousPlayerMetatileBehavior = metatileBehavior;

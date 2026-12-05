@@ -11,11 +11,60 @@
 #include "sound.h"
 #include "constants/field_effects.h"
 #include "constants/songs.h"
+#include "crystal_headbutt_data.h"
 
-// TODO: This is the exact formula from GSC. Should this be tweaked?
+bool8 CrystalIsOpeningHeadbuttMap(void)
+{
+    return CrystalHeadbuttMapSet(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum) != CRYSTAL_HEADBUTT_SET_NONE;
+}
+
+bool8 CrystalGetOpeningHeadbuttInfo(u8 *set, u8 *score)
+{
+    s16 x, y;
+    u8 originalX, originalY;
+    u8 mapSet = CrystalHeadbuttMapSet(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+
+    if (mapSet == CRYSTAL_HEADBUTT_SET_NONE)
+        return FALSE;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (mapSet == CRYSTAL_HEADBUTT_SET_FOREST
+     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ROUTE34)
+      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ROUTE34)))
+    {
+        if (!MetatileBehavior_IsHeadbuttTree(MapGridGetMetatileBehaviorAt(x, y)))
+            return FALSE;
+        if (set != NULL)
+            *set = mapSet;
+        if (score != NULL)
+            *score = CrystalHeadbuttScore(x - 7 + 4, y - 7 + 4, GetPlayerTrainerIdOnesDigit());
+        // These two maps still use adapted GBA geometry. The byte algorithm,
+        // source encounter sets and levels are restored; source tree identity
+        // equivalence requires a reviewed terrain mapping, not a stretch guess.
+        return TRUE;
+    }
+    // GBA currentCoords include a seven-tile border. Crystal's scoring uses
+    // its original map coordinate plus four; the mapping helper adds only +4.
+    if (!CrystalHeadbuttMapCoordinate(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, x - 7, y - 7, &originalX, &originalY))
+        return FALSE;
+    if (set != NULL)
+        *set = mapSet;
+    if (score != NULL)
+        *score = CrystalHeadbuttScore(originalX, originalY, GetPlayerTrainerIdOnesDigit());
+    return TRUE;
+}
+
+// Preserve the foundation formula outside the five explicitly audited maps.
 u32 HeadbuttTreeScoreCalc(void)
 {
     u32 treeIndex, pivot;
+    u8 score;
+
+    if (CrystalIsOpeningHeadbuttMap())
+    {
+        if (CrystalGetOpeningHeadbuttInfo(NULL, &score))
+            return score;
+        return TREEMON_SCORE_BAD; // The scoped encounter/availability guards deny it.
+    }
 
     GetXYCoordsOneStepInFrontOfPlayer(&gPlayerFacingPosition.x, &gPlayerFacingPosition.y);
     treeIndex = (((gPlayerFacingPosition.x * gPlayerFacingPosition.y) + (gPlayerFacingPosition.x + gPlayerFacingPosition.y)) / 5) % 10;
@@ -49,7 +98,11 @@ bool8 SetUpFieldMove_Headbutt(void)
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
-    if (MetatileBehavior_IsHeadbuttTree(metatileBehavior))
+    // Scoped lookup also permits four reviewed existing Route32 forest faces
+    // with native NORMAL behavior. Global metatile behavior/collision is unchanged.
+    if (CrystalIsOpeningHeadbuttMap()
+        ? CrystalGetOpeningHeadbuttInfo(NULL, NULL)
+        : MetatileBehavior_IsHeadbuttTree(metatileBehavior))
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Headbutt;

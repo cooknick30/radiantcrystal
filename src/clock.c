@@ -55,7 +55,7 @@ static void UpdatePerDay(struct Time *localTime)
         UpdateFrontierManiac(daysSince);
         UpdateFrontierGambler(daysSince);
         SetShoalItemFlag(daysSince);
-        SetRandomLotteryNumber(daysSince);
+        // Original Lucky Number updates lazily on clerk/radio queries.
         *days = localTime->days;
     }
 }

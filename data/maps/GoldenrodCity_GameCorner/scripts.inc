@@ -5,12 +5,38 @@ GoldenrodCity_GameCorner_MapScripts::
 GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 	gettime
 	compare VAR_0x8002, TIME_MORNING
-	goto_if_eq GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+	goto_if_eq GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
 	clearflag FLAG_HIDE_GOLDENROD_CITY_GAME_CORNER_NERD
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
+	goto_if_unset FLAG_SYS_GAME_CLEAR, GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+	checkitem ITEM_COIN_CASE, 1
+	compare VAR_RESULT, 0
+	goto_if_ne GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
+	clearflag FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR
 	return
 
-GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
 	setflag FLAG_HIDE_GOLDENROD_CITY_GAME_CORNER_NERD
+	goto GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
+	setflag FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR
+	return
+
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
+	goto_if_unset FLAG_DAILY_GOLDENROD_MOVE_TUTOR, GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
+	return
+
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
+	compare VAR_0x8003, DAY_WEDNESDAY
+	goto_if_eq GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+	compare VAR_0x8003, DAY_SATURDAY
+	goto_if_eq GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+	goto GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
+
+GoldenrodCity_GameCorner_MapScripts_MAP_SCRIPT_ON_TRANSITION_15:
+	setflag FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR
 	return
 
 
@@ -146,52 +172,49 @@ GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice::
 	return
 
 GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice_2:
-	setvar VAR_TEMP_1, ITEM_TM24_THUNDERBOLT
+	setvar VAR_TEMP_1, ITEM_TM25_THUNDER
 	call GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize
 	return
 
 GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice_3:
-	setvar VAR_TEMP_1, ITEM_TM13_ICE_BEAM
+	setvar VAR_TEMP_1, ITEM_TM14_BLIZZARD
 	call GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize
 	return
 
 GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice_4:
-	setvar VAR_TEMP_1, ITEM_TM35_FLAMETHROWER
+	setvar VAR_TEMP_1, ITEM_TM38_FIRE_BLAST
 	call GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize
 	return
 
 
 GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize::
+	checkcoins VAR_RESULT
+	compare VAR_RESULT, 5500
+	goto_if_lt GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_1
 	bufferitemname 0, VAR_TEMP_1
-	copyvar VAR_0x8004, VAR_TEMP_1
-	special BufferTMHMMoveName
 	msgbox GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_Text_0, MSGBOX_YESNO
 	compare VAR_RESULT, YES
-	goto_if_eq GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_1
-	goto GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_4
+	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorOutro
 	return
 
 GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_1:
-	checkcoins VAR_RESULT
-	compare VAR_RESULT, 5500
-	goto_if_lt GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_4
-	checkitemspace VAR_TEMP_1, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_7
-	removecoins 5500
-	additem VAR_TEMP_1
-	updatecoinsbox 0, 0
-	playse SE_SHOP
-	msgbox GoldenrodCity_GameCorner_EventScript_PrizeVendorHereYouGo
-	return
-
-GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_4:
 	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins
 	return
 
-GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_7:
-	call Common_EventScript_BagIsFull
+GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_4:
+	additem VAR_TEMP_1
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_7
+	removecoins 5500
+	updatecoinsbox 0, 0
+	playse SE_SHOP
+	msgbox GoldenrodCity_GameCorner_EventScript_PrizeVendorHereYouGo
 	goto GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice
+	return
+
+GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_7:
+	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom
 	return
 
 
@@ -252,26 +275,42 @@ GoldenrodCity_GameCorner_EventScript_MonClerk_ShowChoice_4:
 
 
 GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize::
-	bufferspeciesname 0, VAR_TEMP_1
-	msgbox GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_2
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1:
-	textcolor MSG_COLOR_PREV
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice
-	return
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_2:
 	checkcoins VAR_RESULT
 	compare VAR_RESULT, VAR_TEMP_2
-	goto_if_lt GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_4
-	switch VAR_TEMP_1
-	case SPECIES_ABRA, GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_9
-	givemon VAR_TEMP_1, 15, ITEM_NONE
+	goto_if_lt GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_ge GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_4
+	bufferspeciesname 0, VAR_TEMP_1
+	msgbox GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_Text_0, MSGBOX_YESNO
+	compare VAR_RESULT, YES
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_7
+	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorOutro
+	return
+
+GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1:
+	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins
+	return
+
+GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_4:
+	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom
+	return
+
 GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_7:
-	copyvar VAR_TEMP_3, VAR_RESULT
-	switch VAR_TEMP_3
-	case 2, GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_12
+	switch VAR_TEMP_1
+	case SPECIES_ABRA, GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_12
+	givemon VAR_TEMP_1, 15, ITEM_NONE
+GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_10:
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_14
+	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom
+	return
+
+GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_12:
+	givemon VAR_TEMP_1, 5, ITEM_NONE
+	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_10
+
+GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_14:
 	removecoins VAR_TEMP_2
 	updatecoinsbox 0, 0
 	playse SE_SHOP
@@ -283,46 +322,18 @@ GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_7:
 	waitmessage
 	waitfanfare
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-	switch VAR_TEMP_3
-	case 0, GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_15
-	case 1, GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_16
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_4:
-	msgbox GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_9:
-	givemon VAR_TEMP_1, 5, ITEM_NONE
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_7
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_12:
-	call Common_EventScript_BagIsFull
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_15:
 	compare VAR_RESULT, YES
-	goto_if_eq GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_17
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_16:
-	compare VAR_RESULT, YES
-	goto_if_eq GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_20
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_19:
-	call Common_EventScript_TransferredToPC
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
-
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_18
 GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_17:
+	textcolor MSG_COLOR_PREV
+	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice
+	return
+
+GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_18:
 	call Common_EventScript_GetGiftMonPartySlot
 	call Common_EventScript_NameReceivedPartyMon
 	showcoinsbox 0, 0
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_1
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_20:
-	call Common_EventScript_NameReceivedBoxMon
-	showcoinsbox 0, 0
-	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_19
+	goto GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_17
 
 
 GoldenrodCity_GameCorner_EventScript_Nerd::
@@ -584,11 +595,14 @@ GoldenrodCity_GameCorner_EventScript_CardFlip9::
 
 
 GoldenrodCity_GameCorner_EventScript_SlotMachine::
-	checkitem ITEM_COIN_CASE, 1
+	specialvar VAR_TEMP_4, GetSlotMachineId
+	checkcoins VAR_RESULT
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodCity_GameCorner_EventScript_SlotMachine_2
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
+	checkitem ITEM_COIN_CASE, 1
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_SlotMachine_5
+	playslotmachine VAR_TEMP_4
 GoldenrodCity_GameCorner_EventScript_SlotMachine_1:
 	releaseall
 	return
@@ -597,11 +611,18 @@ GoldenrodCity_GameCorner_EventScript_SlotMachine_2:
 	msgbox GoldenrodCity_GameCorner_EventScript_SlotMachine_Text_0
 	goto GoldenrodCity_GameCorner_EventScript_SlotMachine_1
 
+GoldenrodCity_GameCorner_EventScript_SlotMachine_5:
+	msgbox GoldenrodCity_GameCorner_EventScript_SlotMachine_Text_1
+	goto GoldenrodCity_GameCorner_EventScript_SlotMachine_1
+
 
 GoldenrodCity_GameCorner_EventScript_CardFlip::
-	checkitem ITEM_COIN_CASE, 1
+	checkcoins VAR_RESULT
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodCity_GameCorner_EventScript_CardFlip_2
+	checkitem ITEM_COIN_CASE, 1
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodCity_GameCorner_EventScript_CardFlip_5
 	special PlayCardFlip
 	waitstate
 GoldenrodCity_GameCorner_EventScript_CardFlip_1:
@@ -610,6 +631,10 @@ GoldenrodCity_GameCorner_EventScript_CardFlip_1:
 
 GoldenrodCity_GameCorner_EventScript_CardFlip_2:
 	msgbox GoldenrodCity_GameCorner_EventScript_SlotMachine_Text_0
+	goto GoldenrodCity_GameCorner_EventScript_CardFlip_1
+
+GoldenrodCity_GameCorner_EventScript_CardFlip_5:
+	msgbox GoldenrodCity_GameCorner_EventScript_SlotMachine_Text_1
 	goto GoldenrodCity_GameCorner_EventScript_CardFlip_1
 
 
@@ -647,12 +672,7 @@ GoldenrodCity_GameCorner_EventScript_CoinClerk_NotEnoughMoney_Text_0:
 	.string "You don't have enough money.$"
 
 GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize_Text_0:
-	.string "So you want the {STR_VAR_1} {STR_VAR_2}.\n"
-	.string "Is that right?$"
-
-GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize_Text_0:
-	.string "So you want the {STR_VAR_1}.\n"
-	.string "Is that right?$"
+	.string "{STR_VAR_1}.\nIs that right?$"
 
 GoldenrodCity_GameCorner_EventScript_Nerd_Text_0:
 	.string "I always play this slot machine. It\n"
@@ -696,10 +716,16 @@ GoldenrodCity_GameCorner_EventScript_Drink_Text_0:
 	.string "It smells sweet.$"
 
 GoldenrodCity_GameCorner_EventScript_SlotMachine_Text_0:
-	.string "You can't play without a COIN CASE.$"
+	.string "You have no coins.$"
+
+GoldenrodCity_GameCorner_EventScript_SlotMachine_Text_1:
+	.string "You don't have a COIN CASE.$"
 
 GoldenrodCity_GameCorner_Text_PrizeClerk_WhichPrize::
 	.string "Which prize would you like?$"
+
+GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom::
+	.string "Sorry. You can't carry any more.$"
 
 GoldenrodCity_GameCorner_Text_PrizeVendorIntro::
 	.string "Welcome!\p"

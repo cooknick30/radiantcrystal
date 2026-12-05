@@ -73,8 +73,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_ProfessorElmsLab_EventScript_Chikorita",
-      "flag": "FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_POKEBALL_CHIKORITA"
+      "script": "NewBarkTown_ProfessorElmsLab_EventScript_Cyndaquil",
+      "flag": "FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_POKEBALL_CYNDAQUIL"
     },
     {
       "type": "original",
@@ -103,8 +103,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_ProfessorElmsLab_EventScript_Cyndaquil",
-      "flag": "FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_POKEBALL_CYNDAQUIL"
+      "script": "NewBarkTown_ProfessorElmsLab_EventScript_Chikorita",
+      "flag": "FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_POKEBALL_CHIKORITA"
     }
   ],
   "warp_events": [

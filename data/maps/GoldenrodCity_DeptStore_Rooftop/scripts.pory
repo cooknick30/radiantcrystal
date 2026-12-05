@@ -1,6 +1,6 @@
 mapscripts GoldenrodCity_DeptStore_Rooftop_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_GOLDENROD_DEPT_STORE_SALE_HAPPENING))
+        if (flag(FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE))
         {
             setflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON)
             clearflag(FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF)
@@ -14,7 +14,14 @@ mapscripts GoldenrodCity_DeptStore_Rooftop_MapScripts {
 }
 
 script GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk {
-    
+    lock
+    faceplayer
+    if (flag(FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE))
+    {
+        special(GoldenrodRooftopSale)
+        waitstate
+    }
+    release
 }
 
 script GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman {

@@ -29,3 +29,8 @@ UnionCave_B1F_EventScript_Calvin::
 	release
 	return
 
+
+UnionCave_B1F_EventScript_ItemTM39::
+	finditem ITEM_TM39_SWIFT
+	end
+

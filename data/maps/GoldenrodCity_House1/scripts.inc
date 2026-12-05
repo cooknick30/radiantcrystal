@@ -5,7 +5,8 @@ GoldenrodCity_House1_MapScripts::
 GoldenrodCity_House1_EventScript_HappinessRater::
 	lock
 	faceplayer
-	bufferpartymonnick 0, 0
+	specialvar VAR_RESULT, GetLeadMonIndex
+	bufferpartymonnick 0, VAR_RESULT
 	msgbox GoldenrodCity_House1_EventScript_HappinessRater_Text_0
 	specialvar VAR_RESULT, GetLeadMonFriendshipScore
 	switch VAR_RESULT
@@ -50,6 +51,11 @@ GoldenrodCity_House1_EventScript_ItemGirl::
 	return
 
 
+GoldenrodCity_House1_EventScript_DifficultBooks::
+	msgbox GoldenrodCity_House1_EventScript_DifficultBooks_Text_0, MSGBOX_SIGN
+	return
+
+
 GoldenrodCity_House1_EventScript_HappinessRater_Text_0:
 	.string "If you treat your POKéMON nicely,\n"
 	.string "they will love you in return.\p"
@@ -88,3 +94,6 @@ GoldenrodCity_House1_EventScript_LoserWoman_Text_0:
 GoldenrodCity_House1_EventScript_ItemGirl_Text_0:
 	.string "When I use an item on my POKéMON,\n"
 	.string "it acts really glad!$"
+
+GoldenrodCity_House1_EventScript_DifficultBooks_Text_0:
+	.string "It's full of difficult books.$"

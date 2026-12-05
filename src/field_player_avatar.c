@@ -630,17 +630,9 @@ static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
         return;
     }
 
-    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER) && (heldKeys & B_BUTTON) && FlagGet(FLAG_SYS_B_DASH)
-     && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0)
-    {
-        PlayerRun(direction);
-        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_DASH;
-        return;
-    }
-    else
-    {
-        PlayerGoSpeed1(direction);
-    }
+    // Original Crystal has no B-button running. Cycling and Surfing retain
+    // their separate movement paths; a retained foundation flag grants no dash.
+    PlayerGoSpeed1(direction);
 }
 
 static u8 CheckForPlayerAvatarCollision(u8 direction)
@@ -1701,6 +1693,8 @@ static void Task_WaitStopSurfing(u8 taskId)
 #define tFrameCounter      data[1]
 #define tNumDots           data[2]
 #define tDotsRequired      data[3]
+#define tCrystalScope      data[4]
+#define tCrystalFishResult data[5]
 #define tRoundsPlayed      data[12]
 #define tMinRoundsRequired data[13]
 #define tPlayerGfxId       data[14]
@@ -1733,6 +1727,9 @@ void StartFishing(u8 rod)
 {
     u8 taskId = CreateTask(Task_Fishing, 0xFF);
 
+    gTasks[taskId].tCrystalScope = CrystalFishingMapIsScoped();
+    if (gTasks[taskId].tCrystalScope)
+        gTasks[taskId].tCrystalFishResult = CrystalPrepareFishingEncounter(rod);
     gTasks[taskId].tFishingRod = rod;
     Task_Fishing(taskId);
 }
@@ -1766,7 +1763,7 @@ static bool8 Fishing_GetRodOut(struct Task *task)
     };
 
     task->tRoundsPlayed = 0;
-    task->tMinRoundsRequired = minRounds1[task->tFishingRod] + (Random() % minRounds2[task->tFishingRod]);
+    task->tMinRoundsRequired = task->tCrystalScope ? 1 : minRounds1[task->tFishingRod] + (Random() % minRounds2[task->tFishingRod]);
     task->tPlayerGfxId = gObjectEvents[gPlayerAvatar.objectEventId].graphicsId;
     playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     ObjectEventClearHeldMovementIfActive(playerObjEvent);
@@ -1795,7 +1792,7 @@ static bool8 Fishing_InitDots(struct Task *task)
     task->tStep++;
     task->tFrameCounter = 0;
     task->tNumDots = 0;
-    randVal = Random();
+    randVal = task->tCrystalScope ? 0 : Random();
     randVal %= 10;
     task->tDotsRequired = randVal + 1;
     if (task->tRoundsPlayed == 0)
@@ -1836,6 +1833,15 @@ static bool8 Fishing_CheckForBite(struct Task *task)
     AlignFishingAnimationFrames();
     task->tStep = FISHING_ON_HOOK;
     bite = FALSE;
+
+    if (task->tCrystalScope)
+    {
+        if (task->tCrystalFishResult == CRYSTAL_FISHING_RESULT_BITE)
+            StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingBiteDirectionAnimNum(GetPlayerFacingDirection()));
+        else
+            task->tStep = FISHING_NO_BITE;
+        return TRUE;
+    }
 
     if (!DoesCurrentMapHaveFishingMons())
     {
@@ -1907,7 +1913,8 @@ static bool8 Fishing_StartEncounter(struct Task *task)
         gPlayerAvatar.preventStep = FALSE;
         ScriptContext2_Disable();
         FishingWildEncounter(task->tFishingRod);
-        RecordFishingAttemptForTV(TRUE);
+        if (!task->tCrystalScope)
+            RecordFishingAttemptForTV(TRUE);
         DestroyTask(FindTaskIdByFunc(Task_Fishing));
     }
     return FALSE;
@@ -1957,7 +1964,8 @@ static bool8 Fishing_EndNoMon(struct Task *task)
         ScriptContext2_Disable();
         UnfreezeObjectEvents();
         ClearDialogWindowAndFrame(0, TRUE);
-        RecordFishingAttemptForTV(FALSE);
+        if (!task->tCrystalScope)
+            RecordFishingAttemptForTV(FALSE);
         DestroyTask(FindTaskIdByFunc(Task_Fishing));
     }
     return FALSE;
@@ -1966,6 +1974,8 @@ static bool8 Fishing_EndNoMon(struct Task *task)
 #undef tStep
 #undef tFrameCounter
 #undef tFishingRod
+#undef tCrystalScope
+#undef tCrystalFishResult
 
 static void AlignFishingAnimationFrames(void)
 {

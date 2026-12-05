@@ -20,6 +20,7 @@ AzaleaTown_Gym_SetGymTrainers:: @ 8271FAB
 	settrainerflag TRAINER_AL
 	settrainerflag TRAINER_JOSH
 	settrainerflag TRAINER_AMY_AND_MAY
+	settrainerflag TRAINER_AMY_AND_MAY_REVERSED
 	return
 
 GoldenrodCity_Gym_SetGymTrainers:: @ 8271FBE

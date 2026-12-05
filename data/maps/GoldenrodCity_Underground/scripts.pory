@@ -143,6 +143,14 @@ script GoldenrodCity_Underground_EventScript_OlderHaircutBrother {
 					waitstate
 					if (var(VAR_0x8004) != 0xFF)
             		{
+                        specialvar(VAR_RESULT, IsSelectedMonEgg)
+                        if (var(VAR_RESULT))
+                        {
+                            call(GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected)
+                            hidemoneybox
+                            release
+                            end
+                        }
 						removemoney(500, FALSE)
 						showmoneybox(0, 0, FALSE)
                     	playse(SE_RG_SHOP)
@@ -222,6 +230,14 @@ script GoldenrodCity_Underground_EventScript_YoungerHaircutBrother {
 					waitstate
 					if (var(VAR_0x8004) != 0xFF)
             		{
+                        specialvar(VAR_RESULT, IsSelectedMonEgg)
+                        if (var(VAR_RESULT))
+                        {
+                            call(GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected)
+                            hidemoneybox
+                            release
+                            end
+                        }
 						removemoney(300, FALSE)
 						showmoneybox(0, 0, FALSE)
                     	playse(SE_RG_SHOP)

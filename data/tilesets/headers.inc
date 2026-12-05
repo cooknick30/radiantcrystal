@@ -11,6 +11,30 @@ gTileset_General:: @ 83DF704
 	.4byte gTilesetPalOverrides_General
 
 	.align 2
+gTileset_RecoloredGeneral::
+	.byte TRUE
+	.byte FALSE
+	.2byte 0
+	.4byte gTilesetTiles_General
+	.4byte gTilesetPalettes_RecoloredGeneral
+	.4byte gMetatiles_General
+	.4byte gMetatileAttributes_General
+	.4byte InitTilesetAnim_General
+	.4byte gTilesetPalOverrides_General
+
+	.align 2
+gTileset_RecoloredNewBark::
+	.byte TRUE
+	.byte TRUE
+	.2byte 0
+	.4byte gTilesetTiles_NewBark
+	.4byte gTilesetPalettes_RecoloredNewBark
+	.4byte gMetatiles_NewBark
+	.4byte gMetatileAttributes_NewBark
+	.4byte InitTilesetAnim_NewBark
+	.4byte gTilesetPalOverrides_NewBark
+
+	.align 2
 gTileset_NewBark:: @ 83DF71C
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset
@@ -916,4 +940,27 @@ gTileset_NationalPark::
 	.4byte gMetatiles_NationalPark
 	.4byte gMetatileAttributes_NationalPark
 	.4byte InitTilesetAnim_NationalPark
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_RecoloredAzalea::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_Azalea
+	.4byte gTilesetPalettes_RecoloredAzalea
+	.4byte gMetatiles_Azalea
+	.4byte gMetatileAttributes_Azalea
+	.4byte InitTilesetAnim_Azalea
+	.4byte gTilesetPalOverrides_Azalea
+	.align 2
+gTileset_RecoloredAzaleaGym::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_AzaleaGym
+	.4byte gTilesetPalettes_RecoloredAzaleaGym
+	.4byte gMetatiles_AzaleaGym
+	.4byte gMetatileAttributes_AzaleaGym
+	.4byte InitTilesetAnim_AzaleaGym
 	.4byte NULL @ palette overrides

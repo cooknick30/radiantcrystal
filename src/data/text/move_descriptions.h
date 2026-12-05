@@ -26,16 +26,16 @@ const u8 gMoveDescription_PayDay[] = _(
     "Money is recovered after.");
 
 const u8 gMoveDescription_FirePunch[] = _(
-    "A fiery punch that may burn\n"
-    "the foe.");
+    "A fiery punch. May\n"
+    "cause a burn.");
 
 const u8 gMoveDescription_IcePunch[] = _(
-    "An icy punch that may\n"
-    "freeze the foe.");
+    "An icy punch. May\n"
+    "cause freezing.");
 
 const u8 gMoveDescription_ThunderPunch[] = _(
-    "An electrified punch that\n"
-    "may paralyze the foe.");
+    "An electric punch.\n"
+    "It may paralyze.");
 
 const u8 gMoveDescription_Scratch[] = _(
     "Scratches the foe with\n"
@@ -58,8 +58,8 @@ const u8 gMoveDescription_SwordsDance[] = _(
     "sharply raises ATTACK.");
 
 const u8 gMoveDescription_Cut[] = _(
-    "Cuts the foe with sharp\n"
-    "scythes, claws, etc.");
+    "Cuts using claws,\n"
+    "scythes, etc.");
 
 const u8 gMoveDescription_Gust[] = _(
     "Strikes the foe with a gust\n"
@@ -114,8 +114,8 @@ const u8 gMoveDescription_SandAttack[] = _(
     "by hurling sand in its face.");
 
 const u8 gMoveDescription_Headbutt[] = _(
-    "A ramming attack that may\n"
-    "cause flinching.");
+    "An attack that may\n"
+    "make foe flinch.");
 
 const u8 gMoveDescription_HornAttack[] = _(
     "Jabs the foe with sharp\n"
@@ -182,8 +182,8 @@ const u8 gMoveDescription_Growl[] = _(
     "foe's ATTACK.");
 
 const u8 gMoveDescription_Roar[] = _(
-    "Makes the foe flee to end\n"
-    "the battle.");
+    "Scares wild foes\n"
+    "to end battle.");
 
 const u8 gMoveDescription_Sing[] = _(
     "A soothing song lulls the\n"
@@ -234,8 +234,8 @@ const u8 gMoveDescription_IceBeam[] = _(
     "beam that may freeze it.");
 
 const u8 gMoveDescription_Blizzard[] = _(
-    "Hits the foe with an icy\n"
-    "storm that may freeze it.");
+    "An attack that may\n"
+    "freeze the foe.");
 
 const u8 gMoveDescription_Psybeam[] = _(
     "Fires a peculiar ray that\n"
@@ -346,7 +346,7 @@ const u8 gMoveDescription_ThunderWave[] = _(
     "that paralyzes the foe.");
 
 const u8 gMoveDescription_Thunder[] = _(
-    "A lightning attack that may\n"
+    "An attack that may\n"
     "cause paralysis.");
 
 const u8 gMoveDescription_RockThrow[] = _(
@@ -502,8 +502,8 @@ const u8 gMoveDescription_BoneClub[] = _(
     "May cause flinching.");
 
 const u8 gMoveDescription_FireBlast[] = _(
-    "Incinerates everything it\n"
-    "strikes. May cause a burn.");
+    "An attack that\n"
+    "may cause a burn.");
 
 const u8 gMoveDescription_Waterfall[] = _(
     "Charges the foe with speed\n"
@@ -514,8 +514,8 @@ const u8 gMoveDescription_Clamp[] = _(
     "foe for 2 to 5 turns.");
 
 const u8 gMoveDescription_Swift[] = _(
-    "Sprays star-shaped rays\n"
-    "that never miss.");
+    "An attack that\n"
+    "never misses.");
 
 const u8 gMoveDescription_SkullBash[] = _(
     "Tucks in the head, then\n"
@@ -682,8 +682,8 @@ const u8 gMoveDescription_MindReader[] = _(
     "ensure the next move's hit.");
 
 const u8 gMoveDescription_Nightmare[] = _(
-    "Inflicts 1/4 damage on a\n"
-    "sleeping foe every turn.");
+    "A sleeper loses\n"
+    "1/4 HP every turn.");
 
 const u8 gMoveDescription_FlameWheel[] = _(
     "A fiery charge attack that\n"
@@ -754,8 +754,8 @@ const u8 gMoveDescription_SludgeBomb[] = _(
     "damage. May also poison.");
 
 const u8 gMoveDescription_MudSlap[] = _(
-    "Hurls mud in the foe's face\n"
-    "to reduce its accuracy.");
+    "Reduces the foe's\n"
+    "accuracy.");
 
 const u8 gMoveDescription_Octazooka[] = _(
     "Fires a lump of ink to\n"
@@ -838,8 +838,8 @@ const u8 gMoveDescription_Spark[] = _(
     "may paralyze the foe.");
 
 const u8 gMoveDescription_FuryCutter[] = _(
-    "An attack that intensifies\n"
-    "on each successive hit.");
+    "Successive hits\n"
+    "raise power.");
 
 const u8 gMoveDescription_SteelWing[] = _(
     "Strikes the foe with hard\n"
@@ -850,8 +850,8 @@ const u8 gMoveDescription_MeanLook[] = _(
     "look that prevents escape.");
 
 const u8 gMoveDescription_Attract[] = _(
-    "Makes the opposite gender\n"
-    "less likely to attack.");
+    "Makes the opposite\n"
+    "gender infatuated.");
 
 const u8 gMoveDescription_SleepTalk[] = _(
     "Uses an available move\n"
@@ -862,16 +862,16 @@ const u8 gMoveDescription_HealBell[] = _(
     "all status abnormalities.");
 
 const u8 gMoveDescription_Return[] = _(
-    "An attack that increases\n"
-    "in power with friendship.");
+    "An attack that is\n"
+    "based on loyalty.");
 
 const u8 gMoveDescription_Present[] = _(
     "A gift in the form of a\n"
     "bomb. May restore HP.");
 
 const u8 gMoveDescription_Frustration[] = _(
-    "An attack that is stronger\n"
-    "if the TRAINER is disliked.");
+    "An attack based on\n"
+    "lack of loyalty.");
 
 const u8 gMoveDescription_Safeguard[] = _(
     "A mystical force prevents\n"
@@ -918,7 +918,7 @@ const u8 gMoveDescription_RapidSpin[] = _(
     "speed to strike the foe.");
 
 const u8 gMoveDescription_SweetScent[] = _(
-    "Allures the foe to reduce\n"
+    "Reduces the foe's\n"
     "evasiveness.");
 
 const u8 gMoveDescription_IronTail[] = _(
@@ -994,8 +994,8 @@ const u8 gMoveDescription_FutureSight[] = _(
     "strike 2 turns later.");
 
 const u8 gMoveDescription_RockSmash[] = _(
-    "A rock-crushing attack\n"
-    "that may lower DEFENSE.");
+    "An attack that may\n"
+    "lower DEFENSE.");
 
 const u8 gMoveDescription_Whirlpool[] = _(
     "Traps and hurts the foe in\n"
@@ -1458,22 +1458,16 @@ const u8 gMoveDescription_PayDay[] = _(
 	"after battle.");
 
 const u8 gMoveDescription_FirePunch[] = _(
-	"The foe is punched\n"
-	"with a fiery fist.\n"
-	"It may leave the\n"
-	"foe with a burn.");
+    "A fiery punch. May\n"
+    "cause a burn.");
 
 const u8 gMoveDescription_IcePunch[] = _(
-	"The foe is punched\n"
-	"with an icy fist.\n"
-	"It may leave the\n"
-	"foe frozen.");
+    "An icy punch. May\n"
+    "cause freezing.");
 
 const u8 gMoveDescription_ThunderPunch[] = _(
-	"The foe is punched\n"
-	"with an electrified\n"
-	"fist. It may leave\n"
-	"the foe paralyzed.");
+    "An electric punch.\n"
+    "It may paralyze.");
 
 const u8 gMoveDescription_Scratch[] = _(
 	"Hard, pointed, and\n"
@@ -1504,10 +1498,8 @@ const u8 gMoveDescription_SwordsDance[] = _(
 	"stat.");
 
 const u8 gMoveDescription_Cut[] = _(
-	"A basic attack.\n"
-	"It can be used to\n"
-	"cut down thin trees\n"
-	"and grass.");
+    "Cuts using claws,\n"
+    "scythes, etc.");
 
 const u8 gMoveDescription_Gust[] = _(
 	"Strikes the foe\n"
@@ -1585,10 +1577,8 @@ const u8 gMoveDescription_SandAttack[] = _(
 	"accuracy.");
 
 const u8 gMoveDescription_Headbutt[] = _(
-	"The user sticks its\n"
-	"head out and rams.\n"
-	"It may make the\n"
-	"foe flinch.");
+    "An attack that may\n"
+    "make foe flinch.");
 
 const u8 gMoveDescription_HornAttack[] = _(
 	"The foe is jabbed\n"
@@ -1687,10 +1677,8 @@ const u8 gMoveDescription_Growl[] = _(
 	"ATTACK stat.");
 
 const u8 gMoveDescription_Roar[] = _(
-	"The foe is made to\n"
-	"switch out with an\n"
-	"ally. In the wild,\n"
-	"the battle ends.");
+    "Scares wild foes\n"
+    "to end battle.");
 
 const u8 gMoveDescription_Sing[] = _(
 	"A soothing song\n"
@@ -1765,10 +1753,8 @@ const u8 gMoveDescription_IceBeam[] = _(
 	"foe solid.");
 
 const u8 gMoveDescription_Blizzard[] = _(
-	"The foe is blasted\n"
-	"with a blizzard.\n"
-	"It may freeze the\n"
-	"foe solid.");
+    "An attack that may\n"
+    "freeze the foe.");
 
 const u8 gMoveDescription_Psybeam[] = _(
 	"A peculiar ray is\n"
@@ -1933,10 +1919,8 @@ const u8 gMoveDescription_ThunderWave[] = _(
 	"if it hits.");
 
 const u8 gMoveDescription_Thunder[] = _(
-	"A brutal lightning\n"
-	"attack that may\n"
-	"also leave the foe\n"
-	"paralyzed.");
+    "An attack that may\n"
+    "cause paralysis.");
 
 const u8 gMoveDescription_RockThrow[] = _(
 	"The foe is attacked\n"
@@ -2167,10 +2151,8 @@ const u8 gMoveDescription_BoneClub[] = _(
 	"the foe flinch.");
 
 const u8 gMoveDescription_FireBlast[] = _(
-	"The foe is hit with\n"
-	"an intense flame.\n"
-	"It may leave the\n"
-	"target with a burn.");
+    "An attack that\n"
+    "may cause a burn.");
 
 const u8 gMoveDescription_Waterfall[] = _(
 	"A powerful charge\n"
@@ -2185,10 +2167,8 @@ const u8 gMoveDescription_Clamp[] = _(
 	"two to five turns.");
 
 const u8 gMoveDescription_Swift[] = _(
-	"Star-shaped rays\n"
-	"that never miss are\n"
-	"fired at all foes in\n"
-	"battle.");
+    "An attack that\n"
+    "never misses.");
 
 const u8 gMoveDescription_SkullBash[] = _(
 	"The user raises its\n"
@@ -2437,10 +2417,8 @@ const u8 gMoveDescription_MindReader[] = _(
 	"attack hits.");
 
 const u8 gMoveDescription_Nightmare[] = _(
-	"A sleeping foe is\n"
-	"shown a nightmare\n"
-	"that inflicts some\n"
-	"damage every turn.");
+    "A sleeper loses\n"
+    "1/4 HP every turn.");
 
 const u8 gMoveDescription_FlameWheel[] = _(
 	"The user makes a\n"
@@ -2545,10 +2523,8 @@ const u8 gMoveDescription_SludgeBomb[] = _(
 	"target.");
 
 const u8 gMoveDescription_MudSlap[] = _(
-	"Mud is hurled in\n"
-	"the foe's face to\n"
-	"inflict damage and\n"
-	"lower its accuracy.");
+    "Reduces the foe's\n"
+    "accuracy.");
 
 const u8 gMoveDescription_Octazooka[] = _(
 	"Ink is blasted in\n"
@@ -2671,10 +2647,8 @@ const u8 gMoveDescription_Spark[] = _(
 	"the foe.");
 
 const u8 gMoveDescription_FuryCutter[] = _(
-	"An attack that\n"
-	"grows stronger on\n"
-	"each successive\n"
-	"hit.");
+    "Successive hits\n"
+    "raise power.");
 
 const u8 gMoveDescription_SteelWing[] = _(
 	"The foe is hit with\n"
@@ -2689,10 +2663,8 @@ const u8 gMoveDescription_MeanLook[] = _(
 	"from escaping.");
 
 const u8 gMoveDescription_Attract[] = _(
-	"If it is the other\n"
-	"gender, the foe is\n"
-	"made infatuated and\n"
-	"unlikely to attack.");
+    "Makes the opposite\n"
+    "gender infatuated.");
 
 const u8 gMoveDescription_SleepTalk[] = _(
 	"While asleep, the\n"
@@ -2707,10 +2679,8 @@ const u8 gMoveDescription_HealBell[] = _(
 	"all allies.");
 
 const u8 gMoveDescription_Return[] = _(
-	"This attack move\n"
-	"grows more powerful\n"
-	"the more the user\n"
-	"likes its TRAINER.");
+    "An attack that is\n"
+    "based on loyalty.");
 
 const u8 gMoveDescription_Present[] = _(
 	"The foe is given a\n"
@@ -2719,10 +2689,8 @@ const u8 gMoveDescription_Present[] = _(
 	"sometimes, however.");
 
 const u8 gMoveDescription_Frustration[] = _(
-	"This attack move\n"
-	"grows more powerful\n"
-	"the less the user\n"
-	"likes its TRAINER.");
+    "An attack based on\n"
+    "lack of loyalty.");
 
 const u8 gMoveDescription_Safeguard[] = _(
 	"It protects the\n"
@@ -2791,10 +2759,8 @@ const u8 gMoveDescription_RapidSpin[] = _(
 	"SEED, and SPIKES.");
 
 const u8 gMoveDescription_SweetScent[] = _(
-	"Allures the foe to\n"
-	"reduce evasiveness.\n"
-	"It also attracts\n"
-	"wild POKéMON.");
+    "Reduces the foe's\n"
+    "evasiveness.");
 
 const u8 gMoveDescription_IronTail[] = _(
 	"An attack with a\n"
@@ -2905,10 +2871,8 @@ const u8 gMoveDescription_FutureSight[] = _(
 	"psychically.");
 
 const u8 gMoveDescription_RockSmash[] = _(
-	"An attack that may\n"
-	"also cut DEFENSE.\n"
-	"It can also smash\n"
-	"cracked boulders.");
+    "An attack that may\n"
+    "lower DEFENSE.");
 
 const u8 gMoveDescription_Whirlpool[] = _(
 	"The foe is trapped\n"

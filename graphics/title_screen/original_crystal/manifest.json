@@ -1,0 +1,58 @@
+{
+  "source_repository": "https://github.com/pret/pokecrystal",
+  "source_commit": "96e5274b540c3b7f82be6622c18b6c419ea81f72",
+  "method": "Exact source pixel, RGB5 palette, tilemap, and assembly placement conversion; no redrawn or AI artwork; no ROM bytes used.",
+  "canvas": {
+    "width": 240,
+    "height": 160,
+    "original_width": 160,
+    "original_height": 144,
+    "offset_x": 40,
+    "offset_y": 8
+  },
+  "native": {
+    "format": "GBA text BG 4bpp; map 32x32 little-endian u16; BGR555 palette",
+    "tile_count": 336,
+    "palette_banks_used": 2,
+    "pixel_roundtrip": "All 307200 visible pixels across eight scenes decoded and equal to reconstructed source RGB5 pixels.",
+    "header": "assets.h (also title.inc); u32 tiles are 4-byte aligned; maps/palettes are u16; include global.h first.",
+    "title_api": "sOriginalCrystalTitleTiles, sOriginalCrystalTitlePalette, sOriginalCrystalTitleMaps[5][1024]; frame0..3 then hidden Suicune.",
+    "splash_api": "sOriginalCopyright{Tiles,Tilemap,Palette}, sOriginalGameFreak{Tiles,Tilemap,Palette}; aliases preserve sizeof.",
+    "unown_api": "sOriginalCrystalWordTiles (32 source tiles), sOriginalCrystalWordTilemap (1024), sOriginalCrystalWordPalette (128); pixel indices0..3 and original banks0..7 retained, separately roundtrip verified."
+  },
+  "scenes": {
+    "title_bg": "Title with original crystal, logo, version, copyright, without Suicune for optional sprite overlay.",
+    "title_frame0..3": "Original four running Suicune frames; source quadrants (0,0), (64,0), (0,64), (64,64), 64x48; screen placement (48,88); original 8-frame cadence.",
+    "copyright": "Original three-row 1995-2001 copyright screen; tiles specified in data/copyright.asm, at original (16,56).",
+    "gamefreak": "Original Crystal final transformed-Ditto Game Freak mark at (68,28); GAME FREAK (40,80), PRESENTS (56,88). Static final pose only.",
+    "unown_crystal": "Original final CRYSTAL Unown card; original tilemap/attrmap; end-of-word fade colors 9 and 16 from Intro_FadeUnownWordPals. Static final fade state only."
+  },
+  "sources_sha256": {
+    "gfx/title/logo.png": "6147094ba0b55ced092f74655c4415bc53382062b0c9019d871c8ace706545c3",
+    "gfx/title/crystal.png": "897e531c421d7cc4cbc9eabb8cf9966e3824f8fc4d84e82d05707a854162d9c7",
+    "gfx/title/suicune.png": "9e8dff79aca0e61bf47f3ca7ffc00d385156f6ed0264545fcd4175ecbe65ef4f",
+    "gfx/title/title.pal": "247a2ff978ccf7c7d2db18ce1bd3a051ab1417b84fc045aef0ba3282dd0ba152",
+    "gfx/splash/copyright.png": "6cd69329e95f50df72cc89abcd02b0a2ec58f9ea0c7facfd9b3d4ddf4235caf9",
+    "gfx/splash/gamefreak_presents.png": "50b95ecfe1ef787c8decd252bc51696429a215a16dea53f0b40cf3f4382e1418",
+    "gfx/splash/gamefreak_logo.png": "b14379b5653e8f11e546cdded6dd7fe43356dc4e2d02a77e841581152e672c17",
+    "gfx/splash/ditto.png": "93e5abf5ce16c8fb0375450a9d4ea3a3d957c2da92d6d280e4fb3b7f6fd379ce",
+    "gfx/splash/ditto.pal": "f84c7bd1a30e06d221e72880baee7d3471b21c898177a9b732f64c75e490fb17",
+    "gfx/splash/ditto_fade.pal": "334a35b55aa59e2defd71fda315c97730cb9464c195761536c0a33a2de1407bc",
+    "gfx/sgb/predef.pal": "8b7baec40d0d257b9c0efc2e64635a80b896ecd8b622769ce0729655efd3b174",
+    "gfx/intro/crystal_unowns.png": "ddeb777f06f205eddad1a6eabdd046317ba7dbb17749b47590aff3530c7b9d7b",
+    "gfx/intro/crystal_unowns.tilemap": "53ad6751e5672f7a4bbbde6233f65b55cde212edbe30aae3abd1be04d547b6cb",
+    "gfx/intro/crystal_unowns.attrmap": "0ddcad2065e7eda74795b10f79edf36dfa2c79a738927f767d0e05f4b1da20fe",
+    "gfx/intro/crystal_unowns.pal": "c314bf96ca41a1c405d843251c0da5496d62841b5f63084ebe05d2266e966ce0",
+    "engine/movie/title.asm": "8c43ad017d8ee0e1d90847c5a233646ede171a4965b5ed52420827ed073dc16a",
+    "engine/movie/splash.asm": "010293ab5b74839b431318f0600888ca60fee1793a5e2b5ad5ba0613085c4b24",
+    "engine/movie/intro.asm": "99d7b6a207d3fa4fc0a18ec6285eb8a644d511c8746f0daf0081b9958af80f4d",
+    "data/copyright.asm": "5b7ff2eb6f42963683a85581bcf3cbaf663c62ad92fbb82d55a743b42da64a23",
+    "data/sprite_anims/oam.asm": "b1b7e1109b9a9726d1367c5e78788d97e28e27ad93f27c037ab643462d4ad462",
+    "Makefile": "f2da302e02da44b349316aed74c40bdfa0e74c4331005e9e0db4f5b08759de9c"
+  },
+  "limits": [
+    "Native conversion restores startup artwork only; does not establish gameplay fidelity.",
+    "Title entrance scroll and splash transformation are not encoded in static buffers.",
+    "RGB5 pixels are exact; emulator LCD color correction may change their apparent colors."
+  ]
+}

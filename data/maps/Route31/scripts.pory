@@ -1,9 +1,16 @@
 mapscripts Route31_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST)) {
+            setvar(VAR_ROUTE31_STATE, 1)
+        } else {
+            setvar(VAR_ROUTE31_STATE, 0)
+        }
+    }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_ROUTE31_STATE, 0 {
             lockall
             setflag(FLAG_HIDE_MAP_NAME_POPUP)
-            pokegearcall(PhoneScript_Mom, 0)
+            pokegearcall(PhoneScript_CrystalMomWorried, 0)
             waitstate
             clearflag(FLAG_HIDE_MAP_NAME_POPUP)
             setvar(VAR_ROUTE31_STATE, 1)
@@ -24,20 +31,6 @@ script Route31_EventScript_SleepyMan {
     if (flag(FLAG_RECEIVED_TM44_REST))
     {
         msgbox(Route31_Text_SleepyMan_TMDescription)
-    }
-    elif (flag(FLAG_GAVE_KENYA_TO_RANDYS_FRIEND))
-    {
-        msgbox("…Zzzz…\n"
-               "Huh?\p"
-               "Oh, it's you again! Thanks for\n"
-               "bringing that MAIL to me.\p"
-               "My friend's a good guy, and you're\n"
-               "swell too!\p"
-               "I'd like to do something good in\n"
-               "return for your help!\p"
-               "I know!\n"
-               "I want you to have this!")
-        call(Route31_EventScript_SleepyMan_TryGiveTM)
     }
     elif (flag(FLAG_GOT_KENYA_FROM_RANDY))
     {
@@ -64,42 +57,25 @@ script Route31_EventScript_SleepyMan {
                 case GIFTMON_WRONG_MAIL:
                     msgbox("This MAIL isn't for me.")
                 default:
-                    if (var(VAR_RESULT) == GIFTMON_WRONG_MON)
-                    {
-                        msgbox("…Huh? Who's that POKéMON?\n"
-                               "It's not one I know.\p"
-                               "You can keep it, and I'll just\n"
-                               "take the MAIL.")
-                        textcolor(MSG_COLOR_SYS)
-                        playfanfare(MUS_OBTAIN_ITEM)
-                        message("{PLAYER} handed over the MAIL.")
-                    }
-                    else // GIFTMON_MATCH
-                    {
-                        textcolor(MSG_COLOR_SYS)
-                        playfanfare(MUS_OBTAIN_ITEM)
-                        msgbox("{PLAYER} handed over the POKéMON\n"
-                               "holding the MAIL.")
-                    }
+                    // Crystal accepts any matching-mail carrier and removes it.
+                    textcolor(MSG_COLOR_SYS)
+                    playfanfare(MUS_OBTAIN_ITEM)
+                    msgbox("{PLAYER} handed over the POKéMON\n"
+                           "holding the MAIL.")
                     setflag(FLAG_GAVE_KENYA_TO_RANDYS_FRIEND)
                     waitmessage
                     waitfanfare
                     textcolor(MSG_COLOR_PREV)
                     msgbox("Let's see…\p"
-                           "“There's a dark place near you.\n"
-                           "Let's go have an adventure there!”\p"
-                           "Does he mean DARK CAVE?\n"
-                           "That sounds like fun.\p"
-                           "You know, I heard that cave leads\n"
-                           "to another road.\p"
-                           "Anyway, thanks for bringing this\n"
-                           "to me.\p"
+                           "…DARK CAVE leads\n"
+                           "to another road…\p"
+                           "That's good to know.\p"
+                           "Thanks for bringing this to me.\p"
                            "My friend's a good guy, and you're\n"
                            "swell too!\p"
                            "I'd like to do something good in\n"
-                           "return for your help!\p"
-                           "I know!\n"
-                           "I want you to have this!")
+                           "return too!\p"
+                           "I know! I want you to have this!")
                     call(Route31_EventScript_SleepyMan_TryGiveTM)
             }
         }
@@ -123,17 +99,17 @@ script Route31_EventScript_SleepyMan {
 }
 
 text Route31_Text_SleepyMan_TMDescription {
-    "TM44 is REST.\p"
-    "It's a wonderful move that lets a\n"
-    "POKéMON sleep to recover HP.\p"
+    "TM50 is NIGHTMARE.\p"
+    "It's a wicked move that steadily\n"
+    "cuts the HP of a sleeping enemy.\p"
     "Ooooh…\n"
-    "That's tempting…\p"
-    "Hopefully I won't have any bad\n"
-    "dreams…"
+    "That's scary…\p"
+    "I don't want to have bad dreams."
 }
 
 script Route31_EventScript_SleepyMan_TryGiveTM {
-    giveitem(ITEM_TM44)
+    // Keep the existing received flag's save location; the original reward is TM50.
+    giveitem(ITEM_TM50_NIGHTMARE)
     if (!var(VAR_RESULT))
     {
         goto(Common_EventScript_ShowBagIsFull)
@@ -152,8 +128,8 @@ script Route31_EventScript_Youngster {
 
 script Route31_EventScript_Trainer_Wade {
     trainerbattle_single(TRAINER_WADE_1, Trainer_Text_Wade_See, Trainer_Text_Wade_Beat)
-    // TODO: Phone
-	msgbox(Trainer_Text_Wade_After, MSGBOX_DEFAULT)
+    setvar(VAR_0x8008, 1)
+    call(CrystalPhoneNpcScript)
 	release
 }
 

@@ -9,7 +9,8 @@ Route33_EventScript_Girl::
 
 Route33_EventScript_Anthony::
 	trainerbattle_single TRAINER_ANTHONY_1, Route33_Text_AnthonyIntro, Route33_Text_AnthonyDefeat
-	msgbox Route33_Text_AnthonyPostBattle
+	setvar VAR_0x8008, 4
+	call CrystalPhoneNpcScript
 	release
 	return
 

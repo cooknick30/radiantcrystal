@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_phone.h"
 #include "day_night.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
@@ -216,6 +217,17 @@ bool8 PhoneScrCmd_message(struct ScriptContext *ctx)
     const u8 *str = (const u8 *)ScriptReadWord(ctx);
     FillWindowPixelBuffer(gPhoneCallWindowId, PIXEL_FILL(1));
     StringExpandPlaceholders(gStringVar4, str);
+    AddPhoneTextPrinter(ctx, gStringVar4);
+    return TRUE;
+}
+
+bool8 PhoneScrCmd_crystalmessage(struct ScriptContext *ctx)
+{
+    const u8 *text = CrystalPhoneCurrentMessage();
+    if (text == NULL)
+        return FALSE;
+    FillWindowPixelBuffer(gPhoneCallWindowId, PIXEL_FILL(1));
+    StringExpandPlaceholders(gStringVar4, text);
     AddPhoneTextPrinter(ctx, gStringVar4);
     return TRUE;
 }

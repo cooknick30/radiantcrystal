@@ -3,7 +3,7 @@ GoldenrodCity_DeptStore_Rooftop_MapScripts::
 	.byte 0
 
 GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	goto_if_set FLAG_GOLDENROD_DEPT_STORE_SALE_HAPPENING, GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+	goto_if_set FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE, GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	setflag FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_OFF
 	clearflag FLAG_HIDE_GOLDENROD_DEPT_STORE_ROOFTOP_SALE_ON
 	return
@@ -15,7 +15,17 @@ GoldenrodCity_DeptStore_Rooftop_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 
 
 GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk::
+	lock
+	faceplayer
+	goto_if_set FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE, GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_2
+GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_1:
+	release
 	return
+
+GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_2:
+	special GoldenrodRooftopSale
+	waitstate
+	goto GoldenrodCity_DeptStore_Rooftop_EventScript_Clerk_1
 
 
 GoldenrodCity_DeptStore_Rooftop_EventScript_TiredWoman::

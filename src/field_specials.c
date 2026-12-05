@@ -1,4 +1,6 @@
 #include "global.h"
+#include "game_build.h"
+#include "crystal_goldenrod_rules.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -21,6 +23,7 @@
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "item_icon.h"
+#include "item.h"
 #include "link.h"
 #include "list_menu.h"
 #include "main.h"
@@ -76,6 +79,14 @@
 #include "constants/weather.h"
 #include "constants/metatile_labels.h"
 #include "palette.h"
+
+// VAR_BOXSPACE in Crystal means space in the current twenty-mon box. Keep
+// the GBA storage/save ABI intact; the global PC/capture port is separate.
+u16 CrystalTutorialCurrentBoxSpace(void)
+{
+    u16 count = CountMonsInBox(StorageGetCurrentBox());
+    return count < 20 ? 20 - count : 0;
+}
 
 EWRAM_DATA bool8 gBikeCyclingChallenge = FALSE;
 EWRAM_DATA u8 gBikeCollisions = 0;
@@ -404,10 +415,14 @@ bool32 ShouldDoBikeShopOwnerCall(void)
 {
     if (FlagGet(FLAG_BIKE_SHOP_LOAN_ACTIVE) &&
         !FlagGet(FLAG_FORCED_CALL_BIKE_SHOP) &&
-        TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
+        (gMapHeader.flags & MAP_HAS_PHONE_SERVICE) && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
     {
-        if (++(*GetVarPointer(VAR_BIKE_SHOP_OWNER_CALL_STEP_COUNTER)) >= 1024)
+        u16 *steps = GetVarPointer(VAR_BIKE_SHOP_OWNER_CALL_STEP_COUNTER);
+        if (*steps < 65535)
+            (*steps)++;
+        if (*steps >= 1024)
         {
+            FlagClear(FLAG_BIKE_SHOP_LOAN_ACTIVE);
             return TRUE;
         }
     }
@@ -986,7 +1001,7 @@ u16 GetWeekCount(void)
 u8 GetLeadMonFriendshipScore(void)
 {
     struct Pokemon *pokemon = &gPlayerParty[GetLeadMonIndex()];
-    if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) == MAX_FRIENDSHIP)
+    if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 250)
     {
         return 6;
     }
@@ -1321,7 +1336,24 @@ u16 GetSlotMachineId(void)
     static const u8 sSlotMachineIds[] = {0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5};
     static const u8 sSlotMachineServiceDayIds[] = {3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5};
 
-    u32 rnd = gSaveBlock1Ptr->easyChatPairs[0].unk0_0 + gSaveBlock1Ptr->easyChatPairs[0].unk2 + sSlotMachineRandomSeeds[gSpecialVar_0x8004];
+    u32 rnd;
+    u8 value;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(GOLDENROD_CITY_GAME_CORNER)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(GOLDENROD_CITY_GAME_CORNER))
+    {
+        // Adapted(8,7), script machine6 is original(7,7)'s fixed lucky mode.
+        // Return the original BOOL, not the script index as a GBA payout ID.
+        if (gSpecialVar_0x8004 == 6)
+            return TRUE;
+        // Literal Script_random6: reject252..255 before remainder.
+        do {
+            value = Random() & 255;
+        } while (value >= 252);
+        return value % 6 == 0;
+    }
+    if (gSpecialVar_0x8004 >= ARRAY_COUNT(sSlotMachineRandomSeeds))
+        return 0;
+    rnd = gSaveBlock1Ptr->easyChatPairs[0].unk0_0 + gSaveBlock1Ptr->easyChatPairs[0].unk2 + sSlotMachineRandomSeeds[gSpecialVar_0x8004];
     if (GetPriceReduction(POKENEWS_GAME_CORNER))
     {
         return sSlotMachineServiceDayIds[rnd % SLOT_MACHINE_COUNT];
@@ -1572,7 +1604,11 @@ u16 SetPacifidlogTMReceivedDay(void)
 
 bool8 MonOTNameNotPlayer(void)
 {
-    if (GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_LANGUAGE) != GAME_LANGUAGE)
+    // Original Crystal has no language rejection in CheckIfMonIsYourOT.
+    if (!(CheckSaveBlockMagic()
+       && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(GOLDENROD_CITY_NAME_RATERS_HOUSE)
+       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(GOLDENROD_CITY_NAME_RATERS_HOUSE))
+     && GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_LANGUAGE) != GAME_LANGUAGE)
         return TRUE;
 
     GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_OT_NAME, gStringVar1);
@@ -4679,30 +4715,22 @@ void PlayChosenMonCry(void)
 
 void OlderHaircutBrother(void)
 {
-    u8 haircutLevel = 0;
-
-    u16 random = Random() % 100;
-    if (random >= 30)
-        haircutLevel++;
-    if (random >= 80)
-        haircutLevel++;
-
-    AdjustFriendship(&gPlayerParty[gSpecialVar_0x8004], FRIENDSHIP_EVENT_OLDER_HAIRCUT_BROTHER_0 + haircutLevel);
-    gSpecialVar_Result = haircutLevel;
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u8 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    u8 band = CrystalHaircutBand((u8)Random(), FALSE);
+    friendship = CrystalHaircutFriendship(friendship, band, FALSE);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    gSpecialVar_Result = band;
 }
 
 void YoungerHaircutBrother(void)
 {
-    u8 haircutLevel = 0;
-
-    u16 random = Random() % 100;
-    if (random >= 60)
-        haircutLevel++;
-    if (random >= 90)
-        haircutLevel++;
-
-    AdjustFriendship(&gPlayerParty[gSpecialVar_0x8004], FRIENDSHIP_EVENT_YOUNGER_HAIRCUT_BROTHER_0 + haircutLevel);
-    gSpecialVar_Result = haircutLevel;
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u8 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    u8 band = CrystalHaircutBand((u8)Random(), TRUE);
+    friendship = CrystalHaircutFriendship(friendship, band, TRUE);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    gSpecialVar_Result = band;
 }
 
 void BargainShop(void)
@@ -4725,6 +4753,19 @@ void BargainShop(void)
     };
 
     CreateBargainShopMenu(bargainShopItems, bargainShopItemPrices);
+    ScriptContext1_Stop();
+}
+
+void GoldenrodRooftopSale(void)
+{
+    static const u16 beforeItems[] = {ITEM_POKE_BALL, ITEM_GREAT_BALL, ITEM_SUPER_POTION, ITEM_FULL_HEAL, ITEM_REVIVE, ITEM_NONE};
+    static const u16 beforePrices[] = {150, 500, 500, 500, 1200};
+    static const u16 afterItems[] = {ITEM_HYPER_POTION, ITEM_FULL_RESTORE, ITEM_FULL_HEAL, ITEM_ULTRA_BALL, ITEM_PROTEIN, ITEM_NONE};
+    static const u16 afterPrices[] = {1000, 2000, 500, 1000, 7800};
+    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+        CreateCrystalSaleShopMenu(afterItems, afterPrices);
+    else
+        CreateCrystalSaleShopMenu(beforeItems, beforePrices);
     ScriptContext1_Stop();
 }
 
@@ -4767,26 +4808,23 @@ void IsPlayersMonOfSpeciesInParty(void)
 
 void GiveOddEgg(void)
 {
-    static const u16 oddEggSpeciesList[] = {
-        SPECIES_PICHU,
-        SPECIES_CLEFFA,
-        SPECIES_IGGLYBUFF,
-        SPECIES_TYROGUE,
-        SPECIES_SMOOCHUM,
-        SPECIES_ELEKID,
-        SPECIES_MAGBY
-    };
+    gSpecialVar_Result = CrystalGiveOddEgg();
+}
 
-    struct Pokemon mon;
-    u32 eggCycles;
-    u8 isShiny = Random() & 1; // 50% chance of shiny
-    u16 species = oddEggSpeciesList[Random() % ARRAY_COUNT(oddEggSpeciesList)];
-
-    CreateEgg(&mon, species, MAPSEC_GOLDENROD_CITY, isShiny);
-    GiveMoveToMon(&mon, MOVE_DIZZY_PUNCH);
-
-    // Return value ignored (should only ever go to party)
-    GiveMonToPlayer(&mon);
+/* Repeatable English Crystal EON MAIL exchange. Both items are in the
+ * ordinary Items pocket. Preserve encrypted quantities and slot order on
+ * reward failure instead of relying on a second bag insertion to roll back. */
+u16 CrystalExchangeEonMail(void)
+{
+    struct ItemSlot before[BAG_ITEMS_COUNT];
+    memcpy(before, gSaveBlock1Ptr->bagPocket_Items, sizeof(before));
+    if (!RemoveBagItem(ITEM_EON_MAIL, 1)) return 0;
+    if (!AddBagItem(ITEM_REVIVE, 1))
+    {
+        memcpy(gSaveBlock1Ptr->bagPocket_Items, before, sizeof(before));
+        return 2;
+    }
+    return 1;
 }
 
 #define tState      data[0]

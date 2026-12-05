@@ -23,6 +23,9 @@
 #include "constants/moves.h"
 #include "constants/region_map_sections.h"
 #include "constants/species.h"
+#include "game_build.h"
+#include "item.h"
+#include "crystal_daycare_rules.h"
 
 // this file's functions
 static void ClearDaycareMonMail(struct DayCareMail *mail);
@@ -41,6 +44,8 @@ EWRAM_DATA bool8 gDebugForceEggHatch = 0;
 #endif
 
 #include "data/pokemon/egg_moves.h"
+#include "data/crystal_daycare_data.h"
+#include "crystal_daycare.inc"
 
 static const struct WindowTemplate sDaycareLevelMenuWindowTemplate =
 {
@@ -198,6 +203,18 @@ static void StorePokemonInEmptyDaycareSlot(struct Pokemon *mon, struct DayCare *
 void StoreSelectedPokemonInDaycare(void)
 {
     u8 monId = GetCursorSelectionMonId();
+    struct CrystalDaycareState state;
+    if (CrystalDaycareEnsure(&gSaveBlock1Ptr->daycare, &state))
+    {
+        if (monId >= gPlayerPartyCount)
+        {
+            gSpecialVar_Result = FALSE;
+            return;
+        }
+        gSpecialVar_Result = CrystalDaycareDeposit(&gSaveBlock1Ptr->daycare,
+            &gPlayerParty[monId], gSpecialVar_0x8006);
+        return;
+    }
     StorePokemonInEmptyDaycareSlot(&gPlayerParty[monId], &gSaveBlock1Ptr->daycare);
 }
 
@@ -288,6 +305,9 @@ static u16 TakeSelectedPokemonMonFromDaycareShiftSlots(struct DayCare *daycare, 
 
 u16 TakePokemonFromDaycare(void)
 {
+    struct CrystalDaycareState state;
+    if (CrystalDaycareLoad(&gSaveBlock1Ptr->daycare, &state))
+        return CrystalDaycareWithdraw(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
     return TakeSelectedPokemonMonFromDaycareShiftSlots(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
 }
 
@@ -336,6 +356,15 @@ static u16 GetDaycareCostForMon(struct DayCare *daycare, u8 slotId)
 
 void GetDaycareCost(void)
 {
+    struct CrystalDaycareState state;
+    if (CrystalDaycareLoad(&gSaveBlock1Ptr->daycare, &state) && gSpecialVar_0x8004 < 2)
+    {
+        u8 slot = gSpecialVar_0x8004;
+        gSpecialVar_0x8005 = 100 * (CrystalDaycareGainedLevels(&gSaveBlock1Ptr->daycare, slot) + 1);
+        GetBoxMonNickname(&gSaveBlock1Ptr->daycare.mons[slot].mon, gStringVar1);
+        ConvertIntToDecimalStringN(gStringVar2, gSpecialVar_0x8005, STR_CONV_MODE_LEFT_ALIGN, 5);
+        return;
+    }
     gSpecialVar_0x8005 = GetDaycareCostForMon(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
 }
 
@@ -347,6 +376,16 @@ static void Debug_AddDaycareSteps(u16 numSteps)
 
 u8 GetNumLevelsGainedFromDaycare(void)
 {
+    struct CrystalDaycareState state;
+    if (CrystalDaycareLoad(&gSaveBlock1Ptr->daycare, &state) && gSpecialVar_0x8004 < 2)
+    {
+        u8 slot = gSpecialVar_0x8004;
+        u8 gained = CrystalDaycareGainedLevels(&gSaveBlock1Ptr->daycare, slot);
+        GetBoxMonNickname(&gSaveBlock1Ptr->daycare.mons[slot].mon, gStringVar1);
+        ConvertIntToDecimalStringN(gStringVar2, gained, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar3, gained, STR_CONV_MODE_LEFT_ALIGN, 2);
+        return gained;
+    }
     if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004], MON_DATA_SPECIES) != 0)
         return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004]);
 
@@ -726,6 +765,14 @@ static void RemoveEggFromDayCare(struct DayCare *daycare)
 
 void RejectEggFromDayCare(void)
 {
+    struct CrystalDaycareState state;
+    if (CrystalDaycareLoad(&gSaveBlock1Ptr->daycare, &state))
+    {
+        state.flags &= ~3; /* Original decline does not reinitialize breeding. */
+        FlagClear(FLAG_PENDING_DAYCARE_EGG);
+        CrystalDaycareSave(&gSaveBlock1Ptr->daycare, &state);
+        return;
+    }
     RemoveEggFromDayCare(&gSaveBlock1Ptr->daycare);
 }
 
@@ -851,6 +898,50 @@ void CreateEgg(struct Pokemon *mon, u16 species, u8 metLocation, bool8 forceShin
     SetMonData(mon, MON_DATA_IS_EGG, &isEgg);
 }
 
+bool8 CrystalGiveOddEgg(void)
+{
+    static const u8 oddName[] = _("ODD");
+    const struct CrystalOddEggTemplate *row;
+    struct Pokemon mon;
+    u32 experience = 125;
+    u32 ivs;
+    u16 zero = 0;
+    u8 cycles = 20;
+    u8 isEgg = TRUE;
+    u8 met = MAPSEC_NONE;
+    u8 i;
+    if (!CheckSaveBlockMagic() || gPlayerPartyCount >= PARTY_SIZE || FlagGet(FLAG_GOT_ODD_EGG))
+        return FALSE;
+    row = &sCrystalOddEggs[CrystalSelectOddEgg(Random())];
+    /* Fixed personality/IV/OT modes draw no further RNG. The literal DV
+     * tuple, not a Gen III shiny roll, determines the egg's presentation. */
+    CreateMon(&mon, row->species, 5, 0, PERSONALITY_FIXED, 0, OT_ID_PRESET, row->otId);
+    ivs = (row->dvs[0] << 5) | (row->dvs[1] << 10)
+        | (row->dvs[2] << 15) | (row->dvs[3] << 20);
+    SetMonData(&mon, MON_DATA_IVS, &ivs);
+    if (!CrystalReassignMonTrainer(&mon, row->otId, oddName, 0))
+        return FALSE;
+    SetMonData(&mon, MON_DATA_EXP, &experience);
+    SetMonData(&mon, MON_DATA_FRIENDSHIP, &cycles);
+    SetMonData(&mon, MON_DATA_NICKNAME, gText_EggNickname);
+    SetMonData(&mon, MON_DATA_MET_LOCATION, &met);
+    SetMonData(&mon, MON_DATA_MET_LEVEL, &zero);
+    for (i = 0; i < 4; i++)
+    {
+        SetMonData(&mon, MON_DATA_MOVE1 + i, &row->moves[i]);
+        SetMonData(&mon, MON_DATA_PP1 + i, &row->pp[i]);
+    }
+    for (i = 0; i < 6; i++)
+        SetMonData(&mon, MON_DATA_MAX_HP + i, &row->stats[i]);
+    SetMonData(&mon, MON_DATA_HP, &zero);
+    SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);
+    /* The international original attempts to toss a ticket without requiring
+     * one. Do not add the Japanese Trade Corner quest or an unsafe OT overread. */
+    RemoveBagItem(ITEM_EGG_TICKET, 1);
+    gPlayerParty[gPlayerPartyCount++] = mon;
+    return TRUE;
+}
+
 static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *daycare)
 {
     u32 personality;
@@ -872,12 +963,84 @@ static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *
 
 void GiveEggFromDaycare(void)
 {
+    struct CrystalDaycareState state;
+    if (CrystalDaycareLoad(&gSaveBlock1Ptr->daycare, &state))
+    {
+        gSpecialVar_Result = CrystalDaycareGiveBufferedEgg(&gSaveBlock1Ptr->daycare);
+        return;
+    }
     _GiveEggFromDaycare(&gSaveBlock1Ptr->daycare);
+}
+
+bool8 CrystalDaycareUsesOriginalRules(void)
+{
+    u8 i;
+    if (!CheckSaveBlockMagic())
+        return FALSE;
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (species < SPECIES_BULBASAUR || species > SPECIES_CELEBI
+         || GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+/* Original events.asm counts once, then StepHappiness on byte wrap, then
+ * DoEggStep at $80. Happiness toggles a saved phase: +1 every other wrap,
+ * without Gen III random/item/location bonuses. Existing save bytes are not
+ * reset. Root's field adapter must suppress the inherited happiness counter
+ * for this path and run Repel expiry before, poison after this call. */
+static bool8 CrystalTryHatchEgg(struct DayCare *daycare)
+{
+    u8 i;
+    daycare->stepCounter++;
+    if (daycare->stepCounter == 0)
+    {
+        u16 *phase = GetVarPointer(VAR_HAPPINESS_STEP_COUNTER);
+        *phase ^= 1;
+        if (!(*phase & 1))
+        {
+            for (i = 0; i < gPlayerPartyCount; i++)
+            {
+                u8 happiness = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
+                if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && happiness != 255)
+                {
+                    happiness++;
+                    SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &happiness);
+                }
+            }
+        }
+    }
+    if (daycare->stepCounter != 0x80)
+        return FALSE;
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+        {
+            u8 cycles = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
+            cycles--; /* Literal DoEggStep: zero underflows to $ff. */
+            SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &cycles);
+            if (cycles == 0)
+            {
+                gSpecialVar_0x8004 = i;
+                return TRUE; /* Later eggs and DayCare EXP wait this step. */
+            }
+        }
+    }
+    return FALSE;
 }
 
 static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 {
     u32 i, validEggs = 0;
+    bool8 crystal = CrystalDaycareUsesOriginalRules();
+
+    if (crystal && CrystalTryHatchEgg(daycare))
+        return TRUE;
+    if (crystal && CrystalDaycareCountedStep(daycare))
+        return FALSE;
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
@@ -893,7 +1056,10 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
             TriggerPendingDaycareEgg();
     }
 
-    // Try to hatch Egg
+    if (crystal)
+        return FALSE;
+
+    // Inherited fallback for foreign/corrupt records outside original scope.
     if (++daycare->stepCounter == 255
 #if DEBUG
         || gDebugForceEggHatch
@@ -947,6 +1113,9 @@ bool8 ShouldEggHatch(void)
 
 static bool8 IsEggPending(struct DayCare *daycare)
 {
+    struct CrystalDaycareState state;
+    if (CrystalDaycareLoad(daycare, &state))
+        return (state.flags & CRYSTAL_BREED_READY) != 0;
     return (daycare->offspringPersonality != 0);
 }
 

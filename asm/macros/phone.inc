@@ -3,6 +3,11 @@
 	.byte 0x00
 	.endm
 
+	@ Displays the current source-derived Crystal contact message.
+	.macro phone_crystalmessage
+	.byte 0x2c
+	.endm
+
 	@ Ends the phone script.
 	.macro phone_end
 	.byte 0x01

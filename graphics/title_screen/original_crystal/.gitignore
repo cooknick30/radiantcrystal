@@ -1,0 +1,7 @@
+# Regenerate native binaries and previews with tools/export_original_crystal_title.py.
+*
+!.gitignore
+!assets.h
+!title.inc
+!manifest.json
+!README.txt

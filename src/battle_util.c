@@ -1,4 +1,8 @@
 #include "global.h"
+#include "crystal_bag_rules.h"
+#include "crystal_battle_math.h"
+#include "crystal_whitney_battle.h"
+#include "crystal_freeze.h"
 #include "battle.h"
 #include "battle_util.h"
 #include "battle_anim.h"
@@ -1940,6 +1944,85 @@ enum
     CANCELLER_END,
 };
 
+bool8 CrystalFreezeBattle(void)
+{
+    return gBattlersCount == 2
+        && !(gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_DUDE_TUTORIAL))
+        && gBattleMons[0].species >= SPECIES_BULBASAUR && gBattleMons[0].species <= SPECIES_CELEBI
+        && gBattleMons[1].species >= SPECIES_BULBASAUR && gBattleMons[1].species <= SPECIES_CELEBI
+        && gBattleMons[0].ability == ABILITY_NONE && gBattleMons[1].ability == ABILITY_NONE;
+}
+
+bool8 CrystalTryEndTurnDefrost(u8 battler)
+{
+    if (!CrystalFreezeBattle() || gBattleOutcome || battler >= 2
+        || (gAbsentBattlerFlags & gBitTable[battler])
+        || gBattleMons[battler].hp == 0 || !(gBattleMons[battler].status1 & STATUS1_FREEZE)
+        || gDisableStructs[battler].crystalJustFrozen)
+        return FALSE;
+    // HandleDefrost: player before enemy; freshly frozen cannot thaw this
+    // turn. The original10percent threshold is25, not a modulo10 draw.
+    if ((u8)Random() >= 25)
+        return FALSE;
+    gBattleMons[battler].status1 = 0;
+    gActiveBattler = gBattlerAttacker = battler;
+    BtlController_EmitSetMonData(0, REQUEST_STATUS_BATTLE, 0, 4, &gBattleMons[battler].status1);
+    MarkBattlerForControllerExec(battler);
+    BattleScriptExecute(BattleScript_CrystalEndTurnDefrost);
+    return TRUE;
+}
+
+void CrystalFreezeOnApplied(u8 battler)
+{
+    if (!CrystalFreezeBattle())
+        return;
+    gDisableStructs[battler].crystalJustFrozen = 1;
+    // Original Burnt Berry/MiracleBerry cure before OpponentCantMove. Ice
+    // Berry cures burn and must not protect a frozen multi-turn move.
+    if (gBattleMons[battler].item != ITEM_BURNT_BERRY && gBattleMons[battler].item != ITEM_MIRACLEBERRY)
+    {
+        CancelMultiTurnMoves(battler);
+        gBattleMons[battler].status2 &= ~STATUS2_RECHARGE;
+    }
+}
+
+static bool8 CrystalWhitneyUsesOriginalTurnChecks(void)
+{
+    return gBattleMons[gBattlerAttacker].species >= SPECIES_BULBASAUR
+        && gBattleMons[gBattlerAttacker].species <= SPECIES_CELEBI
+        && gBattleMons[gBattlerTarget].species >= SPECIES_BULBASAUR
+        && gBattleMons[gBattlerTarget].species <= SPECIES_CELEBI
+        && gBattleMons[gBattlerAttacker].ability == ABILITY_NONE
+        && gBattleMons[gBattlerTarget].ability == ABILITY_NONE
+        && !(gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK
+                              | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_DUDE_TUTORIAL));
+}
+
+// Crystal checks confusion, love, Disable, then paralysis. The foundation's
+// disabled/paralysis cases are skipped for this scope and checked here after
+// the love text continuation, before any move can execute.
+static bool8 CrystalWhitneyLateMoveBlocker(void)
+{
+    if (gDisableStructs[gBattlerAttacker].disabledMove == gCurrentMove && gCurrentMove != MOVE_NONE)
+    {
+        gProtectStructs[gBattlerAttacker].usedDisabledMove = 1;
+        gBattleScripting.battler = gBattlerAttacker;
+        CancelMultiTurnMoves(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_MoveUsedIsDisabled;
+        gHitMarker |= HITMARKER_UNABLE_TO_USE_MOVE;
+        return TRUE;
+    }
+    if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_PARALYSIS) && (u8)Random() < 63)
+    {
+        gProtectStructs[gBattlerAttacker].prlzImmobility = 1;
+        CancelMultiTurnMoves(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_MoveUsedIsParalyzed;
+        gHitMarker |= HITMARKER_UNABLE_TO_USE_MOVE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 AtkCanceller_UnableToUseMove(void)
 {
     u8 effect = 0;
@@ -2000,6 +2083,18 @@ u8 AtkCanceller_UnableToUseMove(void)
         case CANCELLER_FROZEN: // check being frozen
             if (gBattleMons[gBattlerAttacker].status1 & STATUS1_FREEZE)
             {
+                if (CrystalFreezeBattle())
+                {
+                    if (gCurrentMove != MOVE_FLAME_WHEEL && gCurrentMove != MOVE_SACRED_FIRE)
+                    {
+                        CancelMultiTurnMoves(gBattlerAttacker);
+                        gBattlescriptCurrInstr = BattleScript_MoveUsedIsFrozen;
+                        gHitMarker |= HITMARKER_NO_ATTACKSTRING | HITMARKER_UNABLE_TO_USE_MOVE;
+                        effect = 2;
+                    }
+                    gBattleStruct->atkCancellerTracker++;
+                    break;
+                }
                 if (Random() % 5)
                 {
                     if (gBattleMoves[gCurrentMove].effect != EFFECT_THAW_HIT) // unfreezing via a move effect happens in case 13
@@ -2061,7 +2156,8 @@ u8 AtkCanceller_UnableToUseMove(void)
             gBattleStruct->atkCancellerTracker++;
             break;
         case CANCELLER_DISABLED: // disabled move
-            if (gDisableStructs[gBattlerAttacker].disabledMove == gCurrentMove && gDisableStructs[gBattlerAttacker].disabledMove != 0)
+            if (!CrystalWhitneyUsesOriginalTurnChecks()
+                && gDisableStructs[gBattlerAttacker].disabledMove == gCurrentMove && gDisableStructs[gBattlerAttacker].disabledMove != 0)
             {
                 gProtectStructs[gBattlerAttacker].usedDisabledMove = 1;
                 gBattleScripting.battler = gBattlerAttacker;
@@ -2125,7 +2221,8 @@ u8 AtkCanceller_UnableToUseMove(void)
             gBattleStruct->atkCancellerTracker++;
             break;
         case CANCELLER_PARALYSED: // paralysis
-            if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_PARALYSIS) && (Random() % 4) == 0)
+            if (!CrystalWhitneyUsesOriginalTurnChecks()
+                && (gBattleMons[gBattlerAttacker].status1 & STATUS1_PARALYSIS) && (Random() % 4) == 0)
             {
                 gProtectStructs[gBattlerAttacker].prlzImmobility = 1;
                 // This is removed in Emerald for some reason
@@ -2140,7 +2237,8 @@ u8 AtkCanceller_UnableToUseMove(void)
             if (gBattleMons[gBattlerAttacker].status2 & STATUS2_INFATUATION)
             {
                 gBattleScripting.battler = CountTrailingZeroBits((gBattleMons[gBattlerAttacker].status2 & STATUS2_INFATUATION) >> 0x10);
-                if (Random() & 1)
+                if (CrystalWhitneyUsesOriginalTurnChecks()
+                    ? !CrystalInfatuationStopsMove((u8)Random()) : (Random() & 1))
                 {
                     BattleScriptPushCursor();
                 }
@@ -2157,6 +2255,12 @@ u8 AtkCanceller_UnableToUseMove(void)
             gBattleStruct->atkCancellerTracker++;
             break;
         case CANCELLER_BIDE: // bide
+            if (CrystalWhitneyUsesOriginalTurnChecks() && CrystalWhitneyLateMoveBlocker())
+            {
+                effect = 1;
+                gBattleStruct->atkCancellerTracker++;
+                break;
+            }
             if (gBattleMons[gBattlerAttacker].status2 & STATUS2_BIDE)
             {
                 gBattleMons[gBattlerAttacker].status2 -= STATUS2_BIDE_TURN(1);
@@ -3172,6 +3276,43 @@ enum
     ITEM_STATS_CHANGE, // 5
 };
 
+static bool8 CrystalHeldBerryPhaseBattle(void)
+{
+    return gBattlersCount == 2
+        && !(gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))
+        && gBattleMons[0].species >= 1 && gBattleMons[0].species <= 251
+        && gBattleMons[1].species >= 1 && gBattleMons[1].species <= 251
+        && gBattleMons[0].ability == ABILITY_NONE && gBattleMons[1].ability == ABILITY_NONE;
+}
+
+bool8 CrystalHandleHeldBerryPhases(void)
+{
+    u8 phase, battler;
+    u16 item;
+    if (gBattleOutcome || !CrystalHeldBerryPhaseBattle())
+        return FALSE;
+    while (gBattleStruct->crystalHealingPhase < 6)
+    {
+        phase = gBattleStruct->crystalHealingPhase++;
+        if (phase == 2 || phase == 3)
+        {
+            if (CrystalTryEndTurnDefrost(phase - 2))
+                return TRUE;
+            continue;
+        }
+        battler = phase < 2 ? phase : 5 - phase;
+        item = gBattleMons[battler].item;
+        if (gAbsentBattlerFlags & gBitTable[battler])
+            continue;
+        if (phase < 2 ? item != ITEM_MYSTERYBERRY : item == ITEM_MYSTERYBERRY)
+            continue;
+        gActiveBattler = gBattlerAttacker = battler;
+        if (ItemBattleEffects(2, battler, FALSE))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
 {
     int i = 0;
@@ -3180,6 +3321,18 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
     u8 battlerHoldEffect, atkHoldEffect, defHoldEffect;
     u8 battlerHoldEffectParam, atkHoldEffectParam, defHoldEffectParam;
     u16 atkItem, defItem;
+    u16 crystalRestoredMove = MOVE_NONE;
+    bool8 crystalHadPrimaryStatus = (gBattleMons[battlerId].status1 & STATUS1_ANY) != 0;
+    bool8 crystalHealingItem = CrystalHeldBerryPhaseBattle() && CrystalIsOriginalHealingItem(gBattleMons[battlerId].item);
+
+    if (caseID == 2)
+    {
+        if (!crystalHealingItem)
+            return ITEM_NO_EFFECT;
+        caseID = 1;
+    }
+    else if (caseID == 1 && crystalHealingItem)
+        return ITEM_NO_EFFECT;
 
     gLastUsedItem = gBattleMons[battlerId].item;
     if (gLastUsedItem == ITEM_ENIGMA_BERRY)
@@ -3252,7 +3405,9 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
             switch (battlerHoldEffect)
             {
             case HOLD_EFFECT_RESTORE_HP:
-                if (gBattleMons[battlerId].hp <= gBattleMons[battlerId].maxHP / 2 && !moveTurn)
+                if ((crystalHealingItem && (gLastUsedItem == ITEM_BERRY || gLastUsedItem == ITEM_GOLD_BERRY || gLastUsedItem == ITEM_BERRY_JUICE)
+                     ? CrystalBerryShouldHeal(gBattleMons[battlerId].hp, gBattleMons[battlerId].maxHP)
+                     : gBattleMons[battlerId].hp <= gBattleMons[battlerId].maxHP / 2) && !moveTurn)
                 {
                     gBattleMoveDamage = battlerHoldEffectParam;
                     if (gBattleMons[battlerId].hp + battlerHoldEffectParam > gBattleMons[battlerId].maxHP)
@@ -3290,6 +3445,7 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                             changedPP = changedPP + battlerHoldEffectParam;
 
                         PREPARE_MOVE_BUFFER(gBattleTextBuff1, move);
+                        crystalRestoredMove = move;
 
                         BattleScriptExecute(BattleScript_BerryPPHealEnd2);
                         BtlController_EmitSetMonData(0, i + REQUEST_PPMOVE1_BATTLE, 0, 1, &changedPP);
@@ -3653,7 +3809,9 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                     MarkBattlerForControllerExec(gActiveBattler);
                     break;
                 case ITEM_PP_CHANGE:
-                    if (!(gBattleMons[battlerId].status2 & STATUS2_TRANSFORMED) && !(gDisableStructs[battlerId].mimickedMoves & gBitTable[i]))
+                    if (!(gBattleMons[battlerId].status2 & STATUS2_TRANSFORMED)
+                     && (crystalHealingItem ? gBattleMons[battlerId].moves[i] == crystalRestoredMove
+                                           : !(gDisableStructs[battlerId].mimickedMoves & gBitTable[i])))
                         gBattleMons[battlerId].pp[i] = changedPP;
                     break;
                 }
@@ -3666,6 +3824,10 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
         for (battlerId = 0; battlerId < gBattlersCount; battlerId++)
         {
             gLastUsedItem = gBattleMons[battlerId].item;
+            if (CrystalHeldBerryPhaseBattle() && CrystalIsOriginalHealingItem(gLastUsedItem)
+                && !((gBattleMons[battlerId].status1 & STATUS1_FREEZE)
+                    && (gLastUsedItem == ITEM_BURNT_BERRY || gLastUsedItem == ITEM_MIRACLEBERRY)))
+                continue;
             if (gBattleMons[battlerId].item == ITEM_ENIGMA_BERRY)
             {
                 battlerHoldEffect = gEnigmaBerries[battlerId].holdEffect;
@@ -3853,6 +4015,13 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
         break;
     }
 
+    if (effect == ITEM_STATUS_CHANGE && caseID == 1 && crystalHadPrimaryStatus && crystalHealingItem)
+    {
+        // Original UseHeldStatusHealingItem shares this cleanup for all status
+        // cures, including poison; confusion-only Bitter Berry is separate.
+        gBattleMons[gBattleScripting.battler].status2 &= ~STATUS2_NIGHTMARE;
+        CrystalMarkBattlerStatsRecalculated(gBattleScripting.battler);
+    }
     return effect;
 }
 

@@ -241,6 +241,13 @@ u8 sub_81850DC(u8 *arg0)
     u8 i, j;
     u8 ret = 0;
 
+    // These bytes are only consumed by link peers (see sub_81851A8).
+    // Original Crystal's local battles have no recording transport. Repeated
+    // rejected Run choices can otherwise accumulate more than 255 bytes and
+    // wrap the packet's u8 copy counter forever.
+    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
+        return 0;
+
     for (i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
         if (sRecordedBytesNo[i] != sUnknown_0203C79C[i])

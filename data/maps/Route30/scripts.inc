@@ -38,21 +38,19 @@ Route30_EventScript_BattlingYoungster::
 	lock
 	waitse
 	playbgm MUS_VS_JOHTO_TRAINER, 0
-	msgbox Route30_Text_BattlingYoungster_UseTackle
+	message Route30_Text_BattlingYoungster_UseTackle
+	waitmessage
+	delay 30
 	closemessage
-	delay 15
-	applymovement 7, Route30_Movement_RattataTackle
-	delay 5
 	playse SE_M_COMET_PUNCH
+	applymovement 7, Route30_Movement_RattataTackle
 	waitmovement 0
 	faceplayer
 	msgbox Route30_Text_BattlingYoungster_LeaveMeAlone
 	closemessage
 	turnobject VAR_LAST_TALKED, 2
-	delay 10
-	applymovement 6, Route30_Movement_PidgeyTackle
-	delay 5
 	playse SE_M_COMET_PUNCH
+	applymovement 6, Route30_Movement_OtherRattataTackle
 	waitmovement 0
 	savebgm MUS_DUMMY
 	fadedefaultbgm
@@ -61,30 +59,22 @@ Route30_EventScript_BattlingYoungster::
 
 Route30_Movement_RattataTackle:
 	lock_facing_direction
-	set_fixed_priority
-	disable_jump_landing_ground_effect
-	jump_up
+	walk_fast_up
 	walk_fast_down
 	unlock_facing_direction
-	clear_fixed_priority
-	enable_jump_landing_ground_effect
 	step_end
 
-Route30_Movement_PidgeyTackle:
+Route30_Movement_OtherRattataTackle:
 	lock_facing_direction
-	set_fixed_priority
-	disable_jump_landing_ground_effect
-	jump_down
+	walk_fast_down
 	walk_fast_up
 	unlock_facing_direction
-	clear_fixed_priority
-	enable_jump_landing_ground_effect
 	step_end
 
 Route30_EventScript_Trainer_Joey::
 	trainerbattle_single TRAINER_JOEY_1, Trainer_Text_Joey_See, Trainer_Text_Joey_Beat
-	@TODO: Phone
-	msgbox Trainer_Text_Joey_After, MSGBOX_DEFAULT
+	setvar VAR_0x8008, 0
+	call CrystalPhoneNpcScript
 	release
 	end
 
@@ -112,8 +102,8 @@ Route30_Text_NotATrainerShh:
 	.string "prepare to battle.$"
 
 Route30_Text_BattlingYoungster_UseTackle:
-	.string "Go, RATTATA!\n"
-	.string "Use TACKLE!$"
+	.string "Go, RATTATA!\p"
+	.string "TACKLE!$"
 
 Route30_Text_BattlingYoungster_LeaveMeAlone:
 	.string "What? This is a big battle!\n"

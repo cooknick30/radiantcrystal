@@ -6,6 +6,7 @@
 // Exported RAM declarations
 
 // Exported ROM declarations
+bool8 CrystalDaycareYardOwnsSpritePalette(const struct Sprite *);
 u8 CreateWarpArrowSprite(void);
 u8 sub_8155800(u8 oldSpriteId);
 void SetSurfBobState(u8 spriteId, u8 value);

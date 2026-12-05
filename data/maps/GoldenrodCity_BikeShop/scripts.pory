@@ -25,6 +25,10 @@ script GoldenrodCity_BikeShop_EventScript_Owner {
                    "and I'll loan you a BICYCLE.")
             giveitem_msg("{PLAYER} borrowed a BICYCLE\n"
                          "from the owner.", ITEM_BICYCLE)
+            if (!var(VAR_RESULT))
+            {
+                goto(Common_EventScript_ShowBagIsFull)
+            }
             setflag(FLAG_RECEIVED_BIKE)
             setflag(FLAG_BIKE_SHOP_LOAN_ACTIVE)
             msgbox(GoldenrodCity_BikeShop_Text_OwnerPostGiveBike)

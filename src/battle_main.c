@@ -35,6 +35,8 @@
 #include "pokeball.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "crystal_trainer_rules.h"
+#include "crystal_battle_math.h"
 #include "random.h"
 #include "recorded_battle.h"
 #include "roamer.h"
@@ -171,6 +173,7 @@ EWRAM_DATA u8 gBattlerByTurnOrder[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gCurrentTurnActionNumber = 0;
 EWRAM_DATA u8 gCurrentActionFuncId = 0;
 EWRAM_DATA struct BattlePokemon gBattleMons[MAX_BATTLERS_COUNT] = {0};
+EWRAM_DATA u8 gCrystalBattleStatPolicy[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gBattlerSpriteIds[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gCurrMovePos = 0;
 EWRAM_DATA u8 gChosenMovePos = 0;
@@ -1925,6 +1928,26 @@ static void sub_8038538(struct Sprite *sprite)
     }
 }
 
+static void CrystalRestoreFirstGymTrainerDVs(struct Pokemon *mon, u16 trainerNum)
+{
+    u8 dvs[4];
+    u16 species;
+
+    if (!CrystalChapterTrainerDVs(trainerNum, dvs))
+        return;
+    species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    if (species < SPECIES_BULBASAUR || species > SPECIES_CELEBI)
+        return;
+
+    // SetMonData's original-species normalization derives HP and synchronizes
+    // shared Special, identity metadata and checksums after each stored DV.
+    SetMonData(mon, MON_DATA_ATK_IV, &dvs[0]);
+    SetMonData(mon, MON_DATA_DEF_IV, &dvs[1]);
+    SetMonData(mon, MON_DATA_SPEED_IV, &dvs[2]);
+    SetMonData(mon, MON_DATA_SPATK_IV, &dvs[3]);
+    CalculateMonStats(mon);
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 firstTrainer)
 {
     u32 nameHash = 0;
@@ -2035,6 +2058,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
                 break;
             }
             }
+            CrystalRestoreFirstGymTrainerDVs(&party[i], trainerNum);
         }
 
         gBattleTypeFlags |= gTrainers[trainerNum].doubleBattle;
@@ -3004,6 +3028,24 @@ static void BattleMainCB1(void)
         gBattlerControllerFuncs[gActiveBattler]();
 }
 
+void CrystalMarkBattlerStatsInitialized(u8 battler)
+{
+    if (battler < MAX_BATTLERS_COUNT)
+        gCrystalBattleStatPolicy[battler] = CRYSTAL_STATUS_BEFORE_BADGES;
+}
+
+void CrystalMarkBattlerStatsRecalculated(u8 battler)
+{
+    if (battler < MAX_BATTLERS_COUNT
+        && gCrystalBattleStatPolicy[battler] != CRYSTAL_STATS_UNSUPPORTED)
+        gCrystalBattleStatPolicy[battler] = CRYSTAL_STATUS_AFTER_BADGES;
+}
+
+void CrystalMarkBattlerStatusApplied(u8 battler)
+{
+    CrystalMarkBattlerStatsRecalculated(battler);
+}
+
 static void BattleStartClearSetData(void)
 {
     s32 i;
@@ -3015,6 +3057,7 @@ static void BattleStartClearSetData(void)
 
     for (i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
+        CrystalMarkBattlerStatsInitialized(i);
         gStatuses3[i] = 0;
 
         dataPtr = (u8 *)&gDisableStructs[i];
@@ -3125,6 +3168,15 @@ void SwitchInClearSetData(void)
     struct DisableStruct disableStructCopy = gDisableStructs[gActiveBattler];
     s32 i;
     u8 *ptr;
+
+    CrystalMarkBattlerStatsInitialized(gActiveBattler);
+    // Ordinary enemy switching in Crystal omits its burn/paralysis stat
+    // reduction until a later stat recalculation. Preserve the original bug.
+    if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER)))
+        gCrystalBattleStatPolicy[gActiveBattler] = CRYSTAL_STATUS_IGNORED;
+    if (gBattleMoves[gCurrentMove].effect == EFFECT_BATON_PASS)
+        gCrystalBattleStatPolicy[gActiveBattler] = CRYSTAL_STATS_UNSUPPORTED;
 
     if (gBattleMoves[gCurrentMove].effect != EFFECT_BATON_PASS)
     {
@@ -3394,6 +3446,7 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
             for (i = 0; i < NUM_BATTLE_STATS; i++)
                 gBattleMons[gActiveBattler].statStages[i] = DEFAULT_STAT_STAGE;
             gBattleMons[gActiveBattler].status2 = 0;
+            CrystalMarkBattlerStatsInitialized(gActiveBattler);
         }
 
         if (GetBattlerPosition(gActiveBattler) == B_POSITION_PLAYER_LEFT)
@@ -3891,6 +3944,7 @@ static void HandleEndTurn_ContinueBattle(void)
         }
         gBattleStruct->turnEffectsTracker = 0;
         gBattleStruct->turnEffectsBattlerId = 0;
+        gBattleStruct->crystalHealingPhase = 0;
         gBattleStruct->wishPerishSongState = 0;
         gBattleStruct->wishPerishSongBattlerId = 0;
         gBattleStruct->turnCountersTracker = 0;
@@ -3914,6 +3968,9 @@ void BattleTurnPassed(void)
         return;
     gBattleStruct->faintedActionsState = 0;
     if (HandleWishPerishSongOnTurnEnd())
+        return;
+
+    if (CrystalHandleHeldBerryPhases())
         return;
 
     TurnValuesCleanUp(FALSE);
@@ -3947,6 +4004,7 @@ void BattleTurnPassed(void)
     {
         gChosenActionByBattler[i] = B_ACTION_NONE;
         gChosenMoveByBattler[i] = MOVE_NONE;
+        gDisableStructs[i].crystalJustFrozen = 0;
     }
 
     for (i = 0; i < MAX_BATTLERS_COUNT; i++)
@@ -4560,6 +4618,7 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     u8 holdEffect = 0;
     u8 holdEffectParam = 0;
     u16 moveBattler1 = 0, moveBattler2 = 0;
+    bool8 crystalSpeedBattler1, crystalSpeedBattler2;
 
     if (WEATHER_HAS_EFFECT)
     {
@@ -4596,8 +4655,10 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         holdEffectParam = ItemId_GetHoldEffectParam(gBattleMons[battler1].item);
     }
 
-    // badge boost
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_x2000000 | BATTLE_TYPE_FRONTIER))
+    crystalSpeedBattler1 = CrystalGetEffectiveSpeed(battler1, &speedBattler1);
+    // Legacy speed calculation remains the fallback outside the audited path.
+    if (!crystalSpeedBattler1
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_x2000000 | BATTLE_TYPE_FRONTIER))
         && FlagGet(FLAG_BADGE03_GET)
         && GetBattlerSide(battler1) == B_SIDE_PLAYER)
     {
@@ -4607,7 +4668,7 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
         speedBattler1 /= 2;
 
-    if (gBattleMons[battler1].status1 & STATUS1_PARALYSIS)
+    if (!crystalSpeedBattler1 && (gBattleMons[battler1].status1 & STATUS1_PARALYSIS))
         speedBattler1 /= 4;
 
     if (holdEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (0xFFFF * holdEffectParam) / 100)
@@ -4630,8 +4691,9 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         holdEffectParam = ItemId_GetHoldEffectParam(gBattleMons[battler2].item);
     }
 
-    // badge boost
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_x2000000 | BATTLE_TYPE_FRONTIER))
+    crystalSpeedBattler2 = CrystalGetEffectiveSpeed(battler2, &speedBattler2);
+    if (!crystalSpeedBattler2
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_x2000000 | BATTLE_TYPE_FRONTIER))
         && FlagGet(FLAG_BADGE03_GET)
         && GetBattlerSide(battler2) == B_SIDE_PLAYER)
     {
@@ -4641,7 +4703,7 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
         speedBattler2 /= 2;
 
-    if (gBattleMons[battler2].status1 & STATUS1_PARALYSIS)
+    if (!crystalSpeedBattler2 && (gBattleMons[battler2].status1 & STATUS1_PARALYSIS))
         speedBattler2 /= 4;
 
     if (holdEffect == HOLD_EFFECT_QUICK_CLAW && gRandomTurnNumber < (0xFFFF * holdEffectParam) / 100)
@@ -4892,12 +4954,44 @@ static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void)
     gBattleResources->battleScriptsStack->size = 0;
 }
 
+static void CrystalResetInterruptedCombo(void)
+{
+    u8 battler;
+    u16 move = MOVE_NONE;
+    if (gCurrentTurnActionNumber >= gBattlersCount || gCurrentActionFuncId > B_ACTION_RUN
+        || (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER)))
+        return;
+    battler = gBattlerByTurnOrder[gCurrentTurnActionNumber];
+    if (gBattleMons[battler].species < SPECIES_BULBASAUR || gBattleMons[battler].species > SPECIES_CELEBI
+        || gBattleMons[battler].ability != ABILITY_NONE)
+        return;
+    if (gCurrentActionFuncId == B_ACTION_USE_MOVE)
+    {
+        if (gProtectStructs[battler].noValidMoves)
+            move = MOVE_STRUGGLE;
+        else if (gBattleMons[battler].status2 & (STATUS2_MULTIPLETURNS | STATUS2_RECHARGE))
+            move = gLockedMoves[battler];
+        else if (gDisableStructs[battler].encoredMove != MOVE_NONE)
+            move = gBattleMons[battler].moves[gDisableStructs[battler].encoredMovePos];
+        else
+            move = gBattleMons[battler].moves[gBattleStruct->chosenMovePositions[battler]];
+    }
+    if (move != MOVE_FURY_CUTTER)
+        gDisableStructs[battler].furyCutterCounter = 0;
+    if (move != MOVE_RAGE)
+    {
+        gDisableStructs[battler].crystalRageCounter = 0;
+        gBattleMons[battler].status2 &= ~STATUS2_RAGE;
+    }
+}
+
 static void RunTurnActionsFunctions(void)
 {
     if (gBattleOutcome != 0)
         gCurrentActionFuncId = B_ACTION_FINISHED;
 
     *(&gBattleStruct->savedTurnActionNumber) = gCurrentTurnActionNumber;
+    CrystalResetInterruptedCombo();
     sTurnActionsFuncsTable[gCurrentActionFuncId]();
 
     if (gCurrentTurnActionNumber >= gBattlersCount) // everyone did their actions, turn finished

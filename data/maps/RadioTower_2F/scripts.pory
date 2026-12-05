@@ -3,7 +3,6 @@ const BUENA = 9
 
 mapscripts RadioTower_2F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        setrespawn(HEAL_LOCATION_GOLDENROD_CITY)
         if (flag(FLAG_CLEARED_RADIO_TOWER))
         {
             setobjectxyperm(GUARD, 4, 3)
@@ -75,7 +74,6 @@ script RadioTower_2F_EventScript_Buena {
     }
     elif (!flag(FLAG_MET_BUENA))
     {
-        setflag(FLAG_MET_BUENA)
         msgbox("BUENA: Hi!\n"
                "I'm BUENA!\p"
                "Do you know about a radio program\n"
@@ -88,6 +86,11 @@ script RadioTower_2F_EventScript_Buena {
                "Here you go!\n"
                "It's your very own point card!")
         giveitem(ITEM_BLUE_CARD)
+        if (!var(VAR_RESULT))
+        {
+            goto(Common_EventScript_ShowBagIsFull)
+        }
+        setflag(FLAG_MET_BUENA)
         call(RadioTower_2F_EventScript_Buena_TuneIn)
     }
     elif (flag(FLAG_DAILY_PLAYED_BUENAS_PASSWORD))

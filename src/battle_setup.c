@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_phone_trainers.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
@@ -1003,12 +1004,12 @@ static u8 TrainerBattleLoadArg8(const u8 *ptr)
 
 static u16 GetTrainerAFlag(void)
 {
-    return TRAINER_FLAGS_START + gTrainerBattleOpponent_A;
+    return TRAINER_FLAGS_START + CrystalPhoneBaseTrainerId(gTrainerBattleOpponent_A);
 }
 
 static u16 GetTrainerBFlag(void)
 {
-    return TRAINER_FLAGS_START + gTrainerBattleOpponent_B;
+    return TRAINER_FLAGS_START + CrystalPhoneBaseTrainerId(gTrainerBattleOpponent_B);
 }
 
 bool32 IsPlayerDefeated(u32 battleOutcome)
@@ -1239,7 +1240,7 @@ void SetUpTwoTrainersBattle(void)
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
 {
     u32 flag = TrainerBattleLoadArg16(data + 2);
-    return FlagGet(TRAINER_FLAGS_START + flag);
+    return FlagGet(TRAINER_FLAGS_START + CrystalPhoneBaseTrainerId(flag));
 }
 
 void SetUpTrainerMovement(void)
@@ -1283,17 +1284,17 @@ static void SetBattledTrainerFlag(void)
 
 bool8 HasTrainerBeenFought(u16 trainerId)
 {
-    return FlagGet(TRAINER_FLAGS_START + trainerId);
+    return FlagGet(TRAINER_FLAGS_START + CrystalPhoneBaseTrainerId(trainerId));
 }
 
 void SetTrainerFlag(u16 trainerId)
 {
-    FlagSet(TRAINER_FLAGS_START + trainerId);
+    FlagSet(TRAINER_FLAGS_START + CrystalPhoneBaseTrainerId(trainerId));
 }
 
 void ClearTrainerFlag(u16 trainerId)
 {
-    FlagClear(TRAINER_FLAGS_START + trainerId);
+    FlagClear(TRAINER_FLAGS_START + CrystalPhoneBaseTrainerId(trainerId));
 }
 
 void BattleSetup_StartTrainerBattle(void)

@@ -4,52 +4,60 @@ IlexForest_MapScripts::
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 	setflag FLAG_LANDMARK_ILEX_FOREST
-	switch VAR_ILEX_FARFETCHD_STATE
-	case 2, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-	case 3, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-	case 4, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-	case 5, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-	case 6, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
-	case 7, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
-	case 8, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
-	case 9, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
-	case 10, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
-	setobjectxyperm 1, 27, 41
+	goto_if_unset FLAG_RECEIVED_HM01, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	return
 
-IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-	setobjectxyperm 1, 28, 35
+IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
+	switch VAR_ILEX_FARFETCHD_STATE
+	case 1, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
+	case 2, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+	case 3, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+	case 4, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
+	case 5, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+	case 6, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
+	case 7, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
+	case 8, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
+	case 9, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
+	case 10, IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-	setobjectxyperm 1, 38, 34
+	setobjectxyperm 1, 27, 41
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-	setobjectxyperm 1, 50, 31
+	setobjectxyperm 1, 28, 35
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-	setobjectxyperm 1, 47, 41
+	setobjectxyperm 1, 38, 34
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-	setobjectxyperm 1, 41, 45
+	setobjectxyperm 1, 50, 31
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
-	setobjectxyperm 1, 39, 41
+	setobjectxyperm 1, 47, 41
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
-	setobjectxyperm 1, 28, 39
+	setobjectxyperm 1, 41, 45
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
-	setobjectxyperm 1, 21, 46
+	setobjectxyperm 1, 39, 41
 	return
 
 IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_11:
+	setobjectxyperm 1, 28, 39
+	return
+
+IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
+	setobjectxyperm 1, 21, 46
+	return
+
+IlexForest_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
 	setobjectxyperm 1, 14, 37
 	return
 
@@ -164,7 +172,6 @@ IlexForest_EventScript_Farfetchd_11:
 	call IlexForest_EventScript_FarfetchdCry
 	switch VAR_FACING
 	case DIR_SOUTH, IlexForest_EventScript_Farfetchd_40
-	case DIR_NORTH, IlexForest_EventScript_Farfetchd_40
 	case DIR_EAST, IlexForest_EventScript_Farfetchd_41
 	applymovement 1, IlexForest_Movement_Farfetchd_9to10
 	delay 18
@@ -276,7 +283,7 @@ IlexForest_EventScript_Farfetchd_37:
 	goto IlexForest_EventScript_Farfetchd_1
 
 IlexForest_EventScript_Farfetchd_40:
-	applymovement 1, IlexForest_Movement_Farfetchd_9to8NorthSouth
+	applymovement 1, IlexForest_Movement_Farfetchd_9to8South
 	delay 18
 	playse SE_WALL_HIT
 	waitmovement 0
@@ -536,7 +543,7 @@ IlexForest_Movement_Farfetchd_9to10:
 	walk_fast_up
 	step_end
 
-IlexForest_Movement_Farfetchd_9to8NorthSouth:
+IlexForest_Movement_Farfetchd_9to8South:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -595,6 +602,9 @@ IlexForest_EventScript_Master::
 	goto_if_set FLAG_RECEIVED_HM01, IlexForest_EventScript_Master_2
 	msgbox IlexForest_EventScript_Master_Text_1
 	giveitem ITEM_HM01
+	compare VAR_RESULT, 0
+	goto_if_eq IlexForest_EventScript_Master_6
+IlexForest_EventScript_Master_5:
 	setflag FLAG_RECEIVED_HM01
 	msgbox IlexForest_EventScript_Master_Text_2
 	setflag FLAG_HIDE_ILEX_FOREST_MASTER
@@ -608,6 +618,33 @@ IlexForest_EventScript_Master_1:
 IlexForest_EventScript_Master_2:
 	msgbox IlexForest_EventScript_Master_Text_0
 	goto IlexForest_EventScript_Master_1
+
+IlexForest_EventScript_Master_6:
+	goto Common_EventScript_ShowBagIsFull
+	goto IlexForest_EventScript_Master_5
+
+
+IlexForest_EventScript_HeadbuttGift::
+	lock
+	faceplayer
+	goto_if_unset FLAG_RECEIVED_TM02_HEADBUTT, IlexForest_EventScript_HeadbuttGift_2
+IlexForest_EventScript_HeadbuttGift_1:
+	msgbox IlexForest_EventScript_HeadbuttGift_Text_1
+	release
+	return
+
+IlexForest_EventScript_HeadbuttGift_2:
+	msgbox IlexForest_EventScript_HeadbuttGift_Text_0
+	giveitem ITEM_TM02_HEADBUTT
+	compare VAR_RESULT, 0
+	goto_if_eq IlexForest_EventScript_HeadbuttGift_5
+IlexForest_EventScript_HeadbuttGift_4:
+	setflag FLAG_RECEIVED_TM02_HEADBUTT
+	goto IlexForest_EventScript_HeadbuttGift_1
+
+IlexForest_EventScript_HeadbuttGift_5:
+	goto Common_EventScript_ShowBagIsFull
+	goto IlexForest_EventScript_HeadbuttGift_4
 
 
 IlexForest_EventScript_Wayne::
@@ -674,6 +711,15 @@ IlexForest_EventScript_Master_Text_2:
 	.string "POKéMON to clear small trees.\p"
 	.string "Of course, you have to have the\n"
 	.string "GYM BADGE from AZALEA to use it.$"
+
+IlexForest_EventScript_HeadbuttGift_Text_0:
+	.string "What am I doing?\p"
+	.string "I'm shaking trees using HEADBUTT.\p"
+	.string "It's fun. Here, you try it too!$"
+
+IlexForest_EventScript_HeadbuttGift_Text_1:
+	.string "Rattle trees with HEADBUTT.\n"
+	.string "Sometimes, sleeping POKéMON fall out.$"
 
 IlexForest_EventScript_Lass_Text_0:
 	.string "Did something happen to the\n"

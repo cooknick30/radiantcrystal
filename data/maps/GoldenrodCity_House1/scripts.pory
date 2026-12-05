@@ -3,7 +3,8 @@ mapscripts GoldenrodCity_House1_MapScripts { }
 script GoldenrodCity_House1_EventScript_HappinessRater {
     lock
     faceplayer
-    bufferpartymonnick(0, 0)
+    specialvar(VAR_RESULT, GetLeadMonIndex)
+    bufferpartymonnick(0, VAR_RESULT)
     msgbox("If you treat your POKéMON nicely,\n"
            "they will love you in return.\p"
            "Oh?\n"
@@ -42,4 +43,8 @@ script GoldenrodCity_House1_EventScript_LoserWoman {
 script GoldenrodCity_House1_EventScript_ItemGirl {
     msgbox("When I use an item on my POKéMON,\n"
            "it acts really glad!", MSGBOX_NPC)
+}
+
+script GoldenrodCity_House1_EventScript_DifficultBooks {
+    msgbox("It's full of difficult books.", MSGBOX_SIGN)
 }

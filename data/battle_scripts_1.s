@@ -3812,6 +3812,12 @@ BattleScript_MoveUsedUnfroze::
 	updatestatusicon BS_ATTACKER
 	return
 
+BattleScript_CrystalEndTurnDefrost::
+	printstring STRINGID_PKMNWASDEFROSTED2
+	waitmessage 0x40
+	updatestatusicon BS_ATTACKER
+	end2
+
 BattleScript_DefrostedViaFireMove::
 	printstring STRINGID_PKMNWASDEFROSTED
 	waitmessage 0x40

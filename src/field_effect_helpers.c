@@ -1,4 +1,9 @@
 #include "global.h"
+#include "daycare.h"
+#include "game_build.h"
+#include "constants/maps.h"
+#include "constants/event_objects.h"
+#include "constants/species.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -32,6 +37,43 @@ static void CreateBobbingEffect(struct ObjectEvent *, struct Sprite *, struct Sp
 static void sub_8155850(struct Sprite *);
 static u32 ShowDisguiseFieldEffect(u8, u8, u8);
 
+extern const u8 Route34_EventScript_CrystalDaycareMon1[];
+extern const u8 Route34_EventScript_CrystalDaycareMon2[];
+
+static bool8 CrystalDaycareReflectionObject(const struct ObjectEvent *object)
+{
+    const struct ObjectEventTemplate *entry;
+    u8 slot;
+    if (!CheckSaveBlockMagic() || !object->active
+     || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(ROUTE34)
+     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(ROUTE34)
+     || object->mapGroup != MAP_GROUP(ROUTE34) || object->mapNum != MAP_NUM(ROUTE34)
+     || object->localId < 8 || object->localId > 9
+     || gMapHeader.events == NULL || gMapHeader.events->objectEvents == NULL
+     || gMapHeader.events->objectEventCount != 14) return FALSE;
+    slot = object->localId - 8;
+    entry = &gMapHeader.events->objectEvents[slot + 7];
+    return entry->localId == object->localId
+        && entry->graphicsId == (slot ? OBJ_EVENT_GFX_VAR_F : OBJ_EVENT_GFX_VAR_E)
+        && object->graphicsId == entry->graphicsId
+        && entry->script == (slot ? Route34_EventScript_CrystalDaycareMon2 : Route34_EventScript_CrystalDaycareMon1)
+        && CrystalDaycareYardParentSpecies(slot) != SPECIES_NONE;
+}
+
+/* Only validated main parents and their exact reflection copies may share
+ * reserved banks10/11. Do not mistake arbitrary effect data[0] for an owner. */
+bool8 CrystalDaycareYardOwnsSpritePalette(const struct Sprite *sprite)
+{
+    const struct ObjectEvent *object;
+    if (!sprite->inUse || sprite->data[0] < 0 || sprite->data[0] >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+    object = &gObjectEvents[sprite->data[0]];
+    if (!CrystalDaycareReflectionObject(object)) return FALSE;
+    if (object->spriteId < MAX_SPRITES && sprite == &gSprites[object->spriteId])
+        return TRUE;
+    return sprite->callback == UpdateObjectReflectionSprite && sprite->data[1] == object->localId;
+}
+
 void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, bool8 stillReflection)
 {
     struct Sprite *reflectionSprite;
@@ -39,7 +81,8 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
     reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->pos1.x, sprite->pos1.y, 0x98)];
     reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
-    reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];
+    reflectionSprite->oam.paletteNum = CrystalDaycareReflectionObject(objectEvent)
+        ? sprite->oam.paletteNum : gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];
     reflectionSprite->usingSheet = TRUE;
     reflectionSprite->anims = gDummySpriteAnimTable;
     StartSpriteAnim(reflectionSprite, 0);
@@ -65,6 +108,7 @@ static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct 
     u8 bridgeType;
     u16 bridgeReflectionVerticalOffsets[] = { 12, 28, 44 };
     sprite->data[2] = 0;
+    if (CrystalDaycareReflectionObject(objectEvent)) return;
     if (!GetObjectEventGraphicsInfo(objectEvent->graphicsId)->disableReflectionPaletteLoad && ((bridgeType = MetatileBehavior_GetBridgeType(objectEvent->previousMetatileBehavior)) || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior))))
     {
         sprite->data[2] = bridgeReflectionVerticalOffsets[bridgeType - 1];
@@ -126,7 +170,8 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
     }
     else
     {
-        reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[mainSprite->oam.paletteNum];
+        reflectionSprite->oam.paletteNum = CrystalDaycareReflectionObject(objectEvent)
+            ? mainSprite->oam.paletteNum : gReflectionEffectPaletteMap[mainSprite->oam.paletteNum];
         reflectionSprite->oam.shape = mainSprite->oam.shape;
         reflectionSprite->oam.size = mainSprite->oam.size;
         reflectionSprite->oam.matrixNum = mainSprite->oam.matrixNum | ST_OAM_VFLIP;

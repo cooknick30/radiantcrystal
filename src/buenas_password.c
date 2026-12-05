@@ -32,6 +32,11 @@
 static EWRAM_DATA struct ListMenuItem *sPasswordListMenuItems;
 static EWRAM_DATA u8 sPointsWindowId = 0;
 
+static const u8 sPasswordRadioTalk[] = _("POKéMON Talk");
+static const u8 sPasswordRadioMusic[] = _("POKéMON Music");
+static const u8 sPasswordRadioLucky[] = _("Lucky Channel");
+static const u8 *const sPasswordRadioNames[] = {sPasswordRadioTalk, sPasswordRadioMusic, sPasswordRadioLucky};
+
 enum {
     PASS_SPECIES,
     PASS_ITEM,
@@ -104,7 +109,7 @@ void BuenasPasswordMultichoice(void)
     u16 password = VarGet(VAR_BUENAS_PASSWORD);
     u8 category = password >> 8;
     u8 taskId;
-    s32 pixelWidth, i;
+    s32 pixelWidth = 0, i;
 
     sPasswordListMenuItems = AllocZeroed(sizeof(struct ListMenuItem) * ARRAY_COUNT(sBuenasPasswords[0].values));
     
@@ -218,12 +223,12 @@ const u8 *GetBuenasPassword(u8 category, u8 index)
     const u8 *string;
     u16 value;
 
-    if (category > ARRAY_COUNT(sBuenasPasswords))
+    if (category >= ARRAY_COUNT(sBuenasPasswords))
     {
         category = 0;
     }
 
-    if (index > ARRAY_COUNT(sBuenasPasswords[0].values))
+    if (index >= ARRAY_COUNT(sBuenasPasswords[0].values))
     {
         index = 0;
     }
@@ -248,7 +253,7 @@ const u8 *GetBuenasPassword(u8 category, u8 index)
             string = gMoveNames[value];
             break;
         case PASS_STATION:
-            string = gRadioShowNames[value];
+            string = sPasswordRadioNames[index];
             break;
     }
 
@@ -257,5 +262,13 @@ const u8 *GetBuenasPassword(u8 category, u8 index)
 
 u16 GenerateRandomBuenasPassword(void)
 {
-    return (Random() % ARRAY_COUNT(sBuenasPasswords)) << 8 | (Random() % ARRAY_COUNT(sBuenasPasswords[0].values));
+    u8 category, index;
+    // Literal original masks/rejections. Keep the existing GBA word encoding.
+    do {
+        category = Random() & 15;
+    } while (category >= ARRAY_COUNT(sBuenasPasswords));
+    do {
+        index = Random() & 3;
+    } while (index >= ARRAY_COUNT(sBuenasPasswords[0].values));
+    return (category << 8) | index;
 }

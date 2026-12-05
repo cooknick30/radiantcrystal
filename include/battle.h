@@ -81,7 +81,7 @@ struct DisableStruct
     u8 disableTimer:4;
     u8 disableTimerStartValue:4;
     u8 encoredMovePos;
-    u8 filler_D; // Unused field.
+    u8 crystalRageCounter; // Original-species Rage; reuses the former unused byte.
     u8 encoreTimer:4;
     u8 encoreTimerStartValue:4;
     u8 perishSongTimer:4;
@@ -96,10 +96,11 @@ struct DisableStruct
     u8 battlerPreventingEscape;
     u8 battlerWithSureHit;
     u8 isFirstTurn;
-    u8 filler_17; // Unused field.
+    u8 crystalTurnsTaken; // Original DoTurn count; reuses unused byte23.
     u8 truantCounter:1;
     u8 truantSwitchInHack:1;
-    u8 filler_18_2:2; // Unused field.
+    u8 crystalJustFrozen:1; // Reuses unused bit; reset after the late thaw phase.
+    u8 filler_18_3:1;
     u8 mimickedMoves:4;
     u8 rechargeTimer;
 };
@@ -349,7 +350,7 @@ struct BattleStruct
 {
     u8 turnEffectsTracker;
     u8 turnEffectsBattlerId;
-    u8 unused_0;
+    u8 crystalHealingPhase; // Same unused byte; no BattleStruct layout change.
     u8 turnCountersTracker;
     u8 wrappedMove[MAX_BATTLERS_COUNT * 2]; // Leftover from Ruby's ewram access.
     u8 moveTarget[MAX_BATTLERS_COUNT];

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "daycare.h"
+#include "game_build.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1094,7 +1096,8 @@ static u8 GetPartyBoxPaletteFlags(u8 slot, u8 animNum)
 
     if (animNum == 1)
         palFlags |= PARTY_PAL_SELECTED;
-    if (GetMonData(&gPlayerParty[slot], MON_DATA_HP) == 0)
+    if (GetMonData(&gPlayerParty[slot], MON_DATA_HP) == 0
+     && !(CheckSaveBlockMagic() && GetMonData(&gPlayerParty[slot], MON_DATA_IS_EGG)))
         palFlags |= PARTY_PAL_FAINTED;
     if (PartyBoxPal_ParnterOrDisqualifiedInArena(slot) == TRUE)
         palFlags |= PARTY_PAL_MULTI_ALT;
@@ -2595,7 +2598,10 @@ static u8 GetPartyMenuActionsType(struct Pokemon *mon)
         }
         break;
     case PARTY_MENU_TYPE_DAYCARE:
-        actionType = (GetMonData(mon, MON_DATA_IS_EGG)) ? ACTIONS_SUMMARY_ONLY : ACTIONS_STORE;
+        // The original service accepts the choice, then refuses the Egg in dialogue.
+        // Unknown legacy records retain their inherited selection restriction.
+        actionType = (GetMonData(mon, MON_DATA_IS_EGG) && !CrystalDaycareEggSelectionAllowed())
+                   ? ACTIONS_SUMMARY_ONLY : ACTIONS_STORE;
         break;
     case PARTY_MENU_TYPE_UNION_ROOM_REGISTER:
         actionType = ACTIONS_REGISTER;
@@ -4156,7 +4162,11 @@ static void CreatePartyMonStatusSpriteParameterized(u16 species, u8 status, stru
 
 static void SetPartyMonAilmentGfx(struct Pokemon *mon, struct PartyMenuBox *menuBox)
 {
-    UpdatePartyMonAilmentGfx(GetMonAilment(mon), menuBox);
+    // Crystal hides Egg ailments, including the Odd Egg's original zero HP.
+    if (CheckSaveBlockMagic() && GetMonData(mon, MON_DATA_IS_EGG))
+        UpdatePartyMonAilmentGfx(AILMENT_NONE, menuBox);
+    else
+        UpdatePartyMonAilmentGfx(GetMonAilment(mon), menuBox);
 }
 
 static void UpdatePartyMonAilmentGfx(u8 status, struct PartyMenuBox *menuBox)

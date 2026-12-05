@@ -2,19 +2,15 @@
 #define GUARD_GAME_BUILD_H
 
 // 8 bits major, 8 bits minor, 16 bits patch (cannot go beyond 999)
-// major 0: v3.0.0-alpha
-// major 1: v3.0.0-beta
-// major 2: v3.0.0-gamma
-// major 3 and beyond: v3, v4, etc.
-
-// v3.0.0-alpha.0.1
+// Crystal Recolored demo 0.1: five 16-bit stat-experience fields.
+// This save interpretation is incompatible with the old GBA foundation.
 #define GAME_VER_MAJOR      0
-#define GAME_VER_MINOR      0
-#define GAME_VER_PATCH      6
+#define GAME_VER_MINOR      1
+#define GAME_VER_PATCH      4
 #define GAME_BUILD          ((GAME_VER_MAJOR << 24) | (GAME_VER_MINOR << 16) | GAME_VER_PATCH)
 
-// byteswapped CDMA
-#define SAVE_BLOCK_MAGIC    0x414D4443
+// byteswapped CRD1; do not reinterpret old Emerald EV bytes as Crystal statEXP.
+#define SAVE_BLOCK_MAGIC    0x31445243
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

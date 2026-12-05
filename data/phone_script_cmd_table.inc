@@ -45,5 +45,7 @@ gPhoneScriptCmdTable::
 	.4byte PhoneScrCmd_buffernumberstring
 	.4byte PhoneScrCmd_bufferboxname
 
+	.4byte PhoneScrCmd_crystalmessage
+
 gPhoneScriptCmdTableEnd::
 	.4byte PhoneScrCmd_nop

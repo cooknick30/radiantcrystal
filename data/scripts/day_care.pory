@@ -1,35 +1,369 @@
-const OBJ_DAYCARE_LADY = 1
-const OBJ_DAYCARE_MAN_OUTSIDE = 7
-
+// Original Crystal: one slot belongs to each person. Unknown legacy records
+// retain the inherited withdrawal path; no Egg Ticket promotion is reachable.
 script Route34_DayCare_EventScript_DaycareManInside {
     lock
     faceplayer
     clearflag(FLAG_TEMP_1)
-    goto(Route34_DayCare_EventScript_DaycareManCommon)
+    setvar(VAR_0x8006, 0)
+    if (!flag(FLAG_GOT_ODD_EGG)) {
+        msgbox(CrystalDaycare_Text_OddIntro, MSGBOX_DEFAULT)
+        specialvar(VAR_RESULT, CalculatePlayerPartyCount)
+        if (var(VAR_RESULT) == PARTY_SIZE) {
+            msgbox(CrystalDaycare_Text_OddFull, MSGBOX_DEFAULT)
+        } else {
+            special(GiveOddEgg)
+            if (var(VAR_RESULT) == TRUE) {
+                msgbox(CrystalDaycare_Text_OddReceived, MSGBOX_DEFAULT)
+                playfanfare(MUS_LEVEL_UP)
+                waitfanfare
+                msgbox(CrystalDaycare_Text_OddDescription, MSGBOX_DEFAULT)
+                setflag(FLAG_GOT_ODD_EGG)
+            }
+        }
+        release
+    } else {
+        specialvar(VAR_RESULT, CrystalDaycareServicesReady)
+        if (var(VAR_RESULT) == TRUE) { goto(CrystalDaycare_Service) }
+        goto(CrystalLegacyDaycare_EventScript_DaycareManCommon)
+    }
 }
 
 script Route34_DayCare_EventScript_DaycareManOutside {
     lock
     faceplayer
     setflag(FLAG_TEMP_1)
-    goto(Route34_DayCare_EventScript_DaycareManCommon)
+    setvar(VAR_0x8006, 0)
+    specialvar(VAR_RESULT, CrystalDaycareServicesReady)
+    if (var(VAR_RESULT) == FALSE) { goto(CrystalLegacyDaycare_EventScript_DaycareManCommon) }
+    goto(CrystalDaycare_OfferEgg)
 }
 
-script Route34_DayCare_EventScript_DaycareManCommon {
-    if (!flag(FLAG_RECEIVED_EGG_TICKET))
-    {
-        msgbox("I'm the DAY-CARE MAN.\p"
-               "There's something new in GOLDENROD\n"
-               "called the TRADE CORNER.\p"
-               "I was given an EGG TICKET that can\n"
-               "be traded in for an ODD EGG.\p"
-               "But as we run a DAY-CARE, we don't\n"
-               "need it. You may as well have it.")
-        giveitem(ITEM_EGG_TICKET)
-        setflag(FLAG_RECEIVED_EGG_TICKET)
+script Route34_DayCare_EventScript_DaycareWoman {
+    lock
+    faceplayer
+    setvar(VAR_0x8006, 1)
+    specialvar(VAR_RESULT, CrystalDaycareServicesReady)
+    if (var(VAR_RESULT) == FALSE) { goto(CrystalLegacyDaycare_EventScript_DaycareWoman) }
+    if (flag(FLAG_PENDING_DAYCARE_EGG)) {
+        msgbox(CrystalDaycare_Text_Gramps, MSGBOX_DEFAULT)
+        release
+    } else { goto(CrystalDaycare_Service) }
+}
+
+script CrystalDaycare_Service {
+    specialvar(VAR_RESULT, CrystalDaycareGetSlotState)
+    if (var(VAR_RESULT) == DAYCARE_ONE_MON) { goto(CrystalDaycare_Withdraw) }
+    if (var(VAR_RESULT) == DAYCARE_EGG_WAITING) { goto(CrystalDaycare_OfferEgg) }
+    if (var(VAR_RESULT) != DAYCARE_NO_MONS) { release }
+    else {
+        if (var(VAR_0x8006) == 0) {
+            msgbox(CrystalDaycare_Text_DayCareManIntroText, MSGBOX_YESNO)
+        } else {
+            if (var(VAR_0x8007) == 1) {
+                msgbox(CrystalDaycare_Text_DayCareLadyIntroEggText, MSGBOX_YESNO)
+            } else {
+                msgbox(CrystalDaycare_Text_DayCareLadyIntroText, MSGBOX_YESNO)
+            }
+        }
+        if (var(VAR_RESULT) == NO) { goto(CrystalDaycare_Refused) }
+        specialvar(VAR_RESULT, CalculatePlayerPartyCount)
+        if (var(VAR_RESULT) < 2) {
+            msgbox(CrystalDaycare_Text_OnlyOneMonText, MSGBOX_DEFAULT)
+            goto(CrystalDaycare_ComeAgain)
+        }
+        msgbox(CrystalDaycare_Text_WhatShouldIRaiseText, MSGBOX_DEFAULT)
+        fadescreen(FADE_TO_BLACK)
+        special(ChooseSendDaycareMon)
+        waitstate
+        if (var(VAR_0x8004) == 0xFF) { goto(CrystalDaycare_Refused) }
+        specialvar(VAR_RESULT, CrystalDaycareValidateDeposit)
+        switch (var(VAR_RESULT)) {
+        case 1:
+            specialvar(VAR_0x8008, GetSelectedMonNicknameAndSpecies)
+            special(StoreSelectedPokemonInDaycare)
+            if (var(VAR_RESULT) == TRUE) {
+                msgbox(CrystalDaycare_Text_IllRaiseYourMonText, MSGBOX_DEFAULT)
+                playmoncry(VAR_0x8008, 0)
+                waitmoncry
+                msgbox(CrystalDaycare_Text_ComeBackLaterText, MSGBOX_DEFAULT)
+                incrementgamestat(GAME_STAT_USED_DAYCARE)
+                release
+            } else { goto(CrystalDaycare_ComeAgain) }
+        case 2:
+            msgbox(CrystalDaycare_Text_CantAcceptEggText, MSGBOX_DEFAULT)
+        case 3:
+            msgbox(CrystalDaycare_Text_RemoveMailText, MSGBOX_DEFAULT)
+        case 4:
+            msgbox(CrystalDaycare_Text_LastHealthyMonText, MSGBOX_DEFAULT)
+        }
+        goto(CrystalDaycare_ComeAgain)
     }
-    else
-    {
+}
+
+script CrystalDaycare_Withdraw {
+    copyvar(VAR_0x8004, VAR_0x8006)
+    specialvar(VAR_0x8009, GetNumLevelsGainedFromDaycare)
+    special(GetDaycareCost)
+    if (var(VAR_0x8009) == 0) {
+        msgbox(CrystalDaycare_Text_BackAlreadyText, MSGBOX_YESNO)
+    } else {
+        msgbox(CrystalDaycare_Text_AreWeGeniusesText, MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) { goto(CrystalDaycare_Refused) }
+        msgbox(CrystalDaycare_Text_YourMonHasGrownText, MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) { goto(CrystalDaycare_Refused) }
+    // Original checks money before party capacity, and charges only on success.
+    specialvar(VAR_RESULT, IsEnoughForCostInVar0x8005)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(CrystalDaycare_Text_NotEnoughMoneyText, MSGBOX_DEFAULT)
+        goto(CrystalDaycare_ComeAgain)
+    }
+    specialvar(VAR_RESULT, CalculatePlayerPartyCount)
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        msgbox(CrystalDaycare_Text_HaveNoRoomText, MSGBOX_DEFAULT)
+        goto(CrystalDaycare_ComeAgain)
+    }
+    specialvar(VAR_0x8008, TakePokemonFromDaycare)
+    if (var(VAR_0x8008) != 0) {
+        special(SubtractMoneyFromVar0x8005)
+        playse(SE_SHOP)
+        msgbox(CrystalDaycare_Text_PerfectHeresYourMonText, MSGBOX_DEFAULT)
+        playmoncry(VAR_0x8008, 0)
+        waitmoncry
+        msgbox(CrystalDaycare_Text_GotBackMonText, MSGBOX_DEFAULT)
+    }
+    goto(CrystalDaycare_ComeAgain)
+}
+
+script CrystalDaycare_OfferEgg {
+    specialvar(VAR_RESULT, CrystalDaycareGetSlotState)
+    if (var(VAR_RESULT) != DAYCARE_EGG_WAITING) { release }
+    else {
+        msgbox(CrystalDaycare_Text_FoundAnEggText, MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) {
+            special(RejectEggFromDayCare)
+            msgbox(CrystalDaycare_Text_IllKeepItThanksText, MSGBOX_DEFAULT)
+            call(CrystalLegacyDaycare_EventScript_DaycareManWalkInsideAfterEggEvent)
+        } else {
+            specialvar(VAR_RESULT, CalculatePlayerPartyCount)
+            if (var(VAR_RESULT) == PARTY_SIZE) {
+                msgbox(CrystalDaycare_Text_NoRoomForEggText, MSGBOX_DEFAULT)
+            } else {
+                special(GiveEggFromDaycare)
+                if (var(VAR_RESULT) == TRUE) {
+                    msgbox(CrystalDaycare_Text_ReceivedEggText, MSGBOX_DEFAULT)
+                    playfanfare(MUS_LEVEL_UP)
+                    waitfanfare
+                    msgbox(CrystalDaycare_Text_TakeGoodCareOfEggText, MSGBOX_DEFAULT)
+                    call(CrystalLegacyDaycare_EventScript_DaycareManWalkInsideAfterEggEvent)
+                }
+            }
+        }
+        release
+    }
+}
+
+script CrystalDaycare_Refused {
+    msgbox(CrystalDaycare_Text_OhFineThenText, MSGBOX_DEFAULT)
+    goto(CrystalDaycare_ComeAgain)
+}
+script CrystalDaycare_ComeAgain {
+    msgbox(CrystalDaycare_Text_ComeAgainText, MSGBOX_DEFAULT)
+    release
+}
+
+text CrystalDaycare_Text_DaycareDummyText {
+    ""
+}
+
+text CrystalDaycare_Text_DayCareManIntroText {
+    "I'm the DAY-CARE\nMAN. Want me to\lraise a POKéMON?"
+}
+
+text CrystalDaycare_Text_DayCareManIntroEggText {
+    "I'm the DAY-CARE\nMAN. Do you know\labout EGGS?\pI was raising\nPOKéMON with my\lwife, you see.\pWe were shocked to\nfind an EGG!\pHow incredible is\nthat?\pSo, want me to\nraise a POKéMON?"
+}
+
+text CrystalDaycare_Text_DayCareLadyIntroText {
+    "I'm the DAY-CARE\nLADY.\pShould I raise a\nPOKéMON for you?"
+}
+
+text CrystalDaycare_Text_DayCareLadyIntroEggText {
+    "I'm the DAY-CARE\nLADY. Do you know\labout EGGS?\pMy husband and I\nwere raising some\lPOKéMON, you see.\pWe were shocked to\nfind an EGG!\pHow incredible\ncould that be?\pShould I raise a\nPOKéMON for you?"
+}
+
+text CrystalDaycare_Text_WhatShouldIRaiseText {
+    "What should I\nraise for you?"
+}
+
+text CrystalDaycare_Text_OnlyOneMonText {
+    "Oh? But you have\njust one POKéMON."
+}
+
+text CrystalDaycare_Text_CantAcceptEggText {
+    "Sorry, but I can't\naccept an EGG."
+}
+
+text CrystalDaycare_Text_RemoveMailText {
+    "Remove MAIL before\nyou come see me."
+}
+
+text CrystalDaycare_Text_LastHealthyMonText {
+    "If you give me\nthat, what will\lyou battle with?"
+}
+
+text CrystalDaycare_Text_IllRaiseYourMonText {
+    "OK. I'll raise\nyour {STR_VAR_1}."
+}
+
+text CrystalDaycare_Text_ComeBackLaterText {
+    "Come back for it\nlater."
+}
+
+text CrystalDaycare_Text_AreWeGeniusesText {
+    "Are we geniuses or\nwhat? Want to see\lyour {STR_VAR_1}?"
+}
+
+text CrystalDaycare_Text_YourMonHasGrownText {
+    "Your {STR_VAR_1}\nhas grown a lot.\pBy level, it's\ngrown by {STR_VAR_3}.\pIf you want your\nPOKéMON back, it\lwill cost ¥{STR_VAR_2}."
+}
+
+text CrystalDaycare_Text_PerfectHeresYourMonText {
+    "Perfect! Here's\nyour POKéMON."
+}
+
+text CrystalDaycare_Text_GotBackMonText {
+    "{PLAYER} got back\n{STR_VAR_1}."
+}
+
+text CrystalDaycare_Text_BackAlreadyText {
+    "Huh? Back already?\nYour {STR_VAR_1}\pneeds a little\nmore time with us.\pIf you want your\nPOKéMON back, it\lwill cost ¥100."
+}
+
+text CrystalDaycare_Text_HaveNoRoomText {
+    "You have no room\nfor it."
+}
+
+text CrystalDaycare_Text_NotEnoughMoneyText {
+    "You don't have\nenough money."
+}
+
+text CrystalDaycare_Text_OhFineThenText {
+    "Oh, fine then."
+}
+
+text CrystalDaycare_Text_ComeAgainText {
+    "Come again."
+}
+
+text CrystalDaycare_Text_NotYetText {
+    "Not yet…"
+}
+
+text CrystalDaycare_Text_FoundAnEggText {
+    "Ah, it's you!\pWe were raising\nyour POKéMON, and\pmy goodness, were\nwe surprised!\pYour POKéMON had\nan EGG!\pWe don't know how\nit got there, but\pyour POKéMON had\nit. You want it?"
+}
+
+text CrystalDaycare_Text_ReceivedEggText {
+    "{PLAYER} received\nthe EGG!"
+}
+
+text CrystalDaycare_Text_TakeGoodCareOfEggText {
+    "Take good care of\nit."
+}
+
+text CrystalDaycare_Text_IllKeepItThanksText {
+    "Well then, I'll\nkeep it. Thanks!"
+}
+
+text CrystalDaycare_Text_NoRoomForEggText {
+    "You have no room\nin your party.\lCome back later."
+}
+
+text CrystalDaycare_Text_Text_BreedHuh {
+    "Huh?\p"
+}
+
+text CrystalDaycare_Text_BreedClearboxText {
+    ""
+}
+
+text CrystalDaycare_Text_BreedEggHatchText {
+    "{STR_VAR_1} came\nout of its EGG!"
+}
+
+text CrystalDaycare_Text_BreedAskNicknameText {
+    "Give a nickname to\n{STR_VAR_1}?"
+}
+
+text CrystalDaycare_Text_LeftWithDayCareLadyText {
+    "It's {STR_VAR_1}\nthat was left with\lthe DAY-CARE LADY."
+}
+
+text CrystalDaycare_Text_LeftWithDayCareManText {
+    "It's {STR_VAR_1}\nthat was left with\lthe DAY-CARE MAN."
+}
+
+text CrystalDaycare_Text_BreedBrimmingWithEnergyText {
+    "It's brimming with\nenergy."
+}
+
+text CrystalDaycare_Text_BreedNoInterestText {
+    "It has no interest\nin {STR_VAR_1}."
+}
+
+text CrystalDaycare_Text_BreedAppearsToCareForText {
+    "It appears to care\nfor {STR_VAR_1}."
+}
+
+text CrystalDaycare_Text_BreedFriendlyText {
+    "It's friendly with\n{STR_VAR_1}."
+}
+
+text CrystalDaycare_Text_BreedShowsInterestText {
+    "It shows interest\nin {STR_VAR_1}."
+}
+
+text CrystalDaycare_Text_OddIntro {
+    "I'm the DAY-CARE\nMAN.\pDo you know about\nEGGS?\pI was raising\nPOKéMON with my\lwife, you see.\pWe were shocked to\nfind an EGG!\pHow incredible is\nthat?\pWell, wouldn't you\nlike this EGG?\pThen fine, this is\nyours to keep!"
+}
+
+text CrystalDaycare_Text_OddFull {
+    "You've no room for\nthis."
+}
+
+text CrystalDaycare_Text_OddReceived {
+    "{PLAYER} received\nODD EGG!"
+}
+
+text CrystalDaycare_Text_OddDescription {
+    "I found that when\nI was caring for\psomeone's POKéMON\nbefore.\pBut the trainer\ndidn't want the\pEGG, so I'd kept\nit around."
+}
+
+text CrystalDaycare_Text_Gramps {
+    "Gramps was looking\nfor you."
+}
+
+// BEGIN PRESERVED LEGACY DAYCARE
+const OBJ_LEGACY_DAYCARE_LADY = 1
+const OBJ_LEGACY_DAYCARE_MAN_OUTSIDE = 7
+
+script CrystalLegacyDaycare_EventScript_DaycareManInside {
+    lock
+    faceplayer
+    clearflag(FLAG_TEMP_1)
+    goto(CrystalLegacyDaycare_EventScript_DaycareManCommon)
+}
+
+script CrystalLegacyDaycare_EventScript_DaycareManOutside {
+    lock
+    faceplayer
+    setflag(FLAG_TEMP_1)
+    goto(CrystalLegacyDaycare_EventScript_DaycareManCommon)
+}
+
+script CrystalLegacyDaycare_EventScript_DaycareManCommon {
+    
         special(GetDaycareMonNicknames)
         specialvar(VAR_RESULT, GetDaycareState)
         switch (var(VAR_RESULT))
@@ -44,7 +378,7 @@ script Route34_DayCare_EventScript_DaycareManCommon {
                    "You do want it, yes?", MSGBOX_YESNO)
             if (var(VAR_RESULT) == YES)
             {
-                call(Route34_DayCare_EventScript_DaycareAcceptEgg)
+                call(CrystalLegacyDaycare_EventScript_DaycareAcceptEgg)
             }
             else
             {
@@ -52,7 +386,7 @@ script Route34_DayCare_EventScript_DaycareManCommon {
                        "You do want this, yes?", MSGBOX_YESNO)
                 if (var(VAR_RESULT) == YES)
                 {
-                    call(Route34_DayCare_EventScript_DaycareAcceptEgg)
+                    call(CrystalLegacyDaycare_EventScript_DaycareAcceptEgg)
                 }
                 else
                 {
@@ -61,7 +395,7 @@ script Route34_DayCare_EventScript_DaycareManCommon {
                     closemessage
                     clearflag(FLAG_PENDING_DAYCARE_EGG)
                     special(RejectEggFromDayCare)
-                    call(Route34_DayCare_EventScript_DaycareManWalkInsideAfterEggEvent)
+                    call(CrystalLegacyDaycare_EventScript_DaycareManWalkInsideAfterEggEvent)
                 }
             }
         case DAYCARE_ONE_MON:
@@ -69,7 +403,7 @@ script Route34_DayCare_EventScript_DaycareManCommon {
             msgbox("Ah, it's you! Good to see you.\n"
                    "Your {STR_VAR_1}'s doing fine.", MSGBOX_DEFAULT)
             setvar(VAR_0x8004, 0)
-            call(Route34_DayCare_EventScript_CheckMonReceivedMail)
+            call(CrystalLegacyDaycare_EventScript_CheckMonReceivedMail)
         case DAYCARE_TWO_MONS:
             special(GetDaycareMonNicknames)
             msgbox("Ah, it's you! Your {STR_VAR_1} and\n"
@@ -79,9 +413,9 @@ script Route34_DayCare_EventScript_DaycareManCommon {
             waitmessage
             waitbuttonpress
             setvar(VAR_0x8004, 0)
-            call(Route34_DayCare_EventScript_CheckMonReceivedMail)
+            call(CrystalLegacyDaycare_EventScript_CheckMonReceivedMail)
             setvar(VAR_0x8004, 1)
-            call(Route34_DayCare_EventScript_CheckMonReceivedMail)
+            call(CrystalLegacyDaycare_EventScript_CheckMonReceivedMail)
         default:
 	        msgbox("I'm the DAY-CARE MAN.\p"
                    "I help take care of the precious\n"
@@ -89,11 +423,11 @@ script Route34_DayCare_EventScript_DaycareManCommon {
                    "If you'd like me to raise your\n"
                    "POKéMON, have a word with my wife.", MSGBOX_DEFAULT)
         }
-    }
+    
     release
 }
 
-script Route34_DayCare_EventScript_DaycareAcceptEgg {
+script CrystalLegacyDaycare_EventScript_DaycareAcceptEgg {
 	specialvar(VAR_RESULT, CalculatePlayerPartyCount)
     if (var(VAR_RESULT) != PARTY_SIZE)
     {
@@ -108,7 +442,7 @@ script Route34_DayCare_EventScript_DaycareAcceptEgg {
         closemessage
         special(GiveEggFromDaycare)
         clearflag(FLAG_PENDING_DAYCARE_EGG)
-        call(Route34_DayCare_EventScript_DaycareManWalkInsideAfterEggEvent)
+        call(CrystalLegacyDaycare_EventScript_DaycareManWalkInsideAfterEggEvent)
     }
     else
     {
@@ -117,40 +451,40 @@ script Route34_DayCare_EventScript_DaycareAcceptEgg {
     }
 }
 
-script Route34_DayCare_EventScript_DaycareManWalkInsideAfterEggEvent {
+script CrystalLegacyDaycare_EventScript_DaycareManWalkInsideAfterEggEvent {
     if (flag(FLAG_TEMP_1))
     {
         if (var(VAR_FACING) == DIR_WEST)
         {
-            applymovement(OBJ_EVENT_ID_PLAYER, Route34_DayCare_Movement_WatchManWalkBackInsideWest)
-            applymovement(OBJ_DAYCARE_MAN_OUTSIDE, Route34_DayCare_Movement_WalkBackInsideWest)
+            applymovement(OBJ_EVENT_ID_PLAYER, CrystalLegacyDaycare_Movement_WatchManWalkBackInsideWest)
+            applymovement(OBJ_LEGACY_DAYCARE_MAN_OUTSIDE, CrystalLegacyDaycare_Movement_WalkBackInsideWest)
             waitmovement(0)
         }
         else
         {
-            applymovement(OBJ_EVENT_ID_PLAYER, Route34_DayCare_Movement_WatchManWalkBackInsideNorth)
-            applymovement(OBJ_DAYCARE_MAN_OUTSIDE, Route34_DayCare_Movement_WalkBackInsideNorth)
+            applymovement(OBJ_EVENT_ID_PLAYER, CrystalLegacyDaycare_Movement_WatchManWalkBackInsideNorth)
+            applymovement(OBJ_LEGACY_DAYCARE_MAN_OUTSIDE, CrystalLegacyDaycare_Movement_WalkBackInsideNorth)
             waitmovement(0)
         }
-        removeobject(OBJ_DAYCARE_MAN_OUTSIDE)
+        removeobject(OBJ_LEGACY_DAYCARE_MAN_OUTSIDE)
         playse(SE_EXIT)
         waitse
     }
 }
 
-movement Route34_DayCare_Movement_WalkBackInsideWest {
+movement CrystalLegacyDaycare_Movement_WalkBackInsideWest {
     walk_slow_down * 2
     walk_slow_right
     delay_8
     set_invisible
 }
 
-movement Route34_DayCare_Movement_WatchManWalkBackInsideWest {
+movement CrystalLegacyDaycare_Movement_WatchManWalkBackInsideWest {
     delay_16
     walk_in_place_fastest_down
 }
 
-movement Route34_DayCare_Movement_WalkBackInsideNorth {
+movement CrystalLegacyDaycare_Movement_WalkBackInsideNorth {
     walk_slow_right
     walk_slow_down * 2
     face_right
@@ -158,13 +492,13 @@ movement Route34_DayCare_Movement_WalkBackInsideNorth {
     set_invisible
 }
 
-movement Route34_DayCare_Movement_WatchManWalkBackInsideNorth {
+movement CrystalLegacyDaycare_Movement_WatchManWalkBackInsideNorth {
     delay_16
     delay_4
     walk_in_place_fastest_right
 }
 
-script Route34_DayCare_EventScript_CheckMonReceivedMail {
+script CrystalLegacyDaycare_EventScript_CheckMonReceivedMail {
 	specialvar(VAR_RESULT, CheckDaycareMonReceivedMail)
     if (var(VAR_RESULT) == TRUE)
     {
@@ -176,56 +510,42 @@ script Route34_DayCare_EventScript_CheckMonReceivedMail {
     }
 }
 
-script Route34_DayCare_EventScript_DaycareWoman {
+script CrystalLegacyDaycare_EventScript_DaycareWoman {
     lock
     faceplayer
-    if (!flag(FLAG_RECEIVED_EGG_TICKET))
-    {
-        msgbox("I'm the DAY-CARE LADY.\p"
-               "Have you been to GOLDENROD's new\n"
-               "POKéMON CENTER?\p"
-               "My husband went there recently\n"
-               "and got this promotional item.\p"
-               "We don't need it, since we have\n"
-               "enough to take care of already…\p"
-               "Oh, would you like it?\p"
-               "My husband should still have it,\n"
-               "so go talk to him.")
-    }
-    else
-    {
+    
         specialvar(VAR_RESULT, GetDaycareState)
         switch (var(VAR_RESULT))
         {
         case DAYCARE_EGG_WAITING:
             msgbox("My husband was looking for you.", MSGBOX_DEFAULT)
         case DAYCARE_ONE_MON:
-            msgbox(Route34_DayCare_Text_GoodToSeeYou, MSGBOX_DEFAULT)
+            msgbox(CrystalLegacyDaycare_Text_GoodToSeeYou, MSGBOX_DEFAULT)
             setvar(VAR_0x8004, 0)
-            call(Route34_DayCare_EventScript_DisplayLevelsGained)
-            msgbox(Route34_DayCare_Text_WeCanRaiseOneMore, MSGBOX_YESNO)
+            call(CrystalLegacyDaycare_EventScript_DisplayLevelsGained)
+            msgbox(CrystalLegacyDaycare_Text_WeCanRaiseOneMore, MSGBOX_YESNO)
             if (var(VAR_RESULT) == YES)
             {
-                goto(Route34_DayCare_EventScript_GiveMonToRaise)
+                goto(CrystalLegacyDaycare_EventScript_GiveMonToRaise)
             }
-            msgbox(Route34_DayCare_Text_TakeYourMonBack, MSGBOX_YESNO)
+            msgbox(CrystalLegacyDaycare_Text_TakeYourMonBack, MSGBOX_YESNO)
             if (var(VAR_RESULT) == YES)
             {
-                goto(Route34_DayCare_EventScript_TryRetrieveMon)
+                goto(CrystalLegacyDaycare_EventScript_TryRetrieveMon)
             }
-            goto(Route34_DayCare_EventScript_ComeAgain)
+            goto(CrystalLegacyDaycare_EventScript_ComeAgain)
         case DAYCARE_TWO_MONS:
-            msgbox(Route34_DayCare_Text_GoodToSeeYou, MSGBOX_DEFAULT)
+            msgbox(CrystalLegacyDaycare_Text_GoodToSeeYou, MSGBOX_DEFAULT)
             setvar(VAR_0x8004, 0)
-            call(Route34_DayCare_EventScript_DisplayLevelsGained)
+            call(CrystalLegacyDaycare_EventScript_DisplayLevelsGained)
             setvar(VAR_0x8004, 1)
-            call(Route34_DayCare_EventScript_DisplayLevelsGained)
-            msgbox(Route34_DayCare_Text_TakeYourMonBack, MSGBOX_YESNO)
+            call(CrystalLegacyDaycare_EventScript_DisplayLevelsGained)
+            msgbox(CrystalLegacyDaycare_Text_TakeYourMonBack, MSGBOX_YESNO)
             if (var(VAR_RESULT) == YES)
             {
-                goto(Route34_DayCare_EventScript_TryRetrieveMon)
+                goto(CrystalLegacyDaycare_EventScript_TryRetrieveMon)
             }
-            goto(Route34_DayCare_EventScript_ComeAgain)
+            goto(CrystalLegacyDaycare_EventScript_ComeAgain)
         default:
             if (flag(FLAG_TALKED_TO_DAYCARE_LADY))
             {
@@ -247,7 +567,7 @@ script Route34_DayCare_EventScript_DaycareWoman {
             }
             if (var(VAR_RESULT) == YES)
             {
-                goto(Route34_DayCare_EventScript_GiveMonToRaise)
+                goto(CrystalLegacyDaycare_EventScript_GiveMonToRaise)
             }
             else
             {
@@ -255,11 +575,11 @@ script Route34_DayCare_EventScript_DaycareWoman {
                        "Come again.", MSGBOX_DEFAULT)
             }
         }
-    }
+    
     release
 }
 
-script Route34_DayCare_EventScript_GiveMonToRaise {
+script CrystalLegacyDaycare_EventScript_GiveMonToRaise {
     specialvar(VAR_RESULT, CountPartyNonEggMons)
     if (var(VAR_RESULT) == 1)
     {
@@ -287,7 +607,7 @@ script Route34_DayCare_EventScript_GiveMonToRaise {
             waitstate
             if (var(VAR_0x8004) == 0xFF)
             {
-                goto(Route34_DayCare_EventScript_ComeAgain)
+                goto(CrystalLegacyDaycare_EventScript_ComeAgain)
             }
             specialvar(VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot)
             if (var(VAR_RESULT) == 0)
@@ -310,12 +630,12 @@ script Route34_DayCare_EventScript_GiveMonToRaise {
                 specialvar(VAR_RESULT, GetDaycareState)
                 if (var(VAR_RESULT) == DAYCARE_ONE_MON)
                 {
-                    msgbox(Route34_DayCare_Text_WeCanRaiseOneMore, MSGBOX_YESNO)
+                    msgbox(CrystalLegacyDaycare_Text_WeCanRaiseOneMore, MSGBOX_YESNO)
                     if (var(VAR_RESULT) == YES)
                     {
-                        goto(Route34_DayCare_EventScript_GiveMonToRaise)
+                        goto(CrystalLegacyDaycare_EventScript_GiveMonToRaise)
                     }
-                    goto(Route34_DayCare_EventScript_ComeAgain)
+                    goto(CrystalLegacyDaycare_EventScript_ComeAgain)
                 }
             }
         }
@@ -323,7 +643,7 @@ script Route34_DayCare_EventScript_GiveMonToRaise {
     release
 }
 
-script Route34_DayCare_EventScript_DisplayLevelsGained {
+script CrystalLegacyDaycare_EventScript_DisplayLevelsGained {
 	specialvar(VAR_RESULT, GetNumLevelsGainedFromDaycare)
     if (var(VAR_RESULT) != 0)
     {
@@ -337,7 +657,7 @@ script Route34_DayCare_EventScript_DisplayLevelsGained {
     }
 }
 
-script Route34_DayCare_EventScript_TryRetrieveMon {
+script CrystalLegacyDaycare_EventScript_TryRetrieveMon {
 	specialvar(VAR_RESULT, CalculatePlayerPartyCount)
     if (var(VAR_RESULT) == PARTY_SIZE)
     {
@@ -350,21 +670,21 @@ script Route34_DayCare_EventScript_TryRetrieveMon {
         setvar(VAR_0x8004, 0)
         if (var(VAR_RESULT) == DAYCARE_ONE_MON)
         {
-            goto(Route34_DayCare_EventScript_CostPrompt)
+            goto(CrystalLegacyDaycare_EventScript_CostPrompt)
         }
         special(ShowDaycareLevelMenu)
         waitstate
         copyvar(VAR_0x8004, VAR_RESULT)
         if (var(VAR_RESULT) == DAYCARE_EXITED_LEVEL_MENU)
         {
-            goto(Route34_DayCare_EventScript_ComeAgain)
+            goto(CrystalLegacyDaycare_EventScript_ComeAgain)
         }
-        goto(Route34_DayCare_EventScript_CostPrompt)
+        goto(CrystalLegacyDaycare_EventScript_CostPrompt)
     }
     release
 }
 
-script Route34_DayCare_EventScript_CostPrompt {
+script CrystalLegacyDaycare_EventScript_CostPrompt {
 	special(GetDaycareCost)
 	msgbox("If you want your {STR_VAR_1} back,\n"
            "it will cost ¥{STR_VAR_2}.", MSGBOX_YESNO)
@@ -374,7 +694,7 @@ script Route34_DayCare_EventScript_CostPrompt {
         if (var(VAR_RESULT) == TRUE)
         {
             closemessage
-            applymovement(OBJ_DAYCARE_LADY, Route34_DayCare_Movement_RetrieveDaycareMon)
+            applymovement(OBJ_LEGACY_DAYCARE_LADY, CrystalLegacyDaycare_Movement_RetrieveDaycareMon)
             delay(128)
             playse(SE_EXIT)
             delay(72)
@@ -399,10 +719,10 @@ script Route34_DayCare_EventScript_CostPrompt {
                        "too?", MSGBOX_YESNO)
                 if (var(VAR_RESULT) == YES)
                 {
-                    goto(Route34_DayCare_EventScript_TryRetrieveMon)
+                    goto(CrystalLegacyDaycare_EventScript_TryRetrieveMon)
                 }
             }
-            goto(Route34_DayCare_EventScript_ComeAgain)
+            goto(CrystalLegacyDaycare_EventScript_ComeAgain)
         }
         else
         {
@@ -411,12 +731,12 @@ script Route34_DayCare_EventScript_CostPrompt {
     }
     else
     {
-        goto(Route34_DayCare_EventScript_ComeAgain)
+        goto(CrystalLegacyDaycare_EventScript_ComeAgain)
     }
     release
 }
 
-movement Route34_DayCare_Movement_RetrieveDaycareMon {
+movement CrystalLegacyDaycare_Movement_RetrieveDaycareMon {
 	delay_16 * 2
 	face_left
 	delay_16 * 2
@@ -431,7 +751,7 @@ movement Route34_DayCare_Movement_RetrieveDaycareMon {
 	walk_slow_up
 }
 
-script Route34_DayCare_EventScript_ComeAgain {
+script CrystalLegacyDaycare_EventScript_ComeAgain {
 	msgbox("Fine.\n"
            "Come again.", MSGBOX_DEFAULT)
 	release
@@ -445,16 +765,16 @@ script EventScript_EggHatch {
 	releaseall
 }
 
-text Route34_DayCare_Text_WeCanRaiseOneMore {
+text CrystalLegacyDaycare_Text_WeCanRaiseOneMore {
     "We can raise two of your POKéMON.\n"
     "Would you like us to raise one more?"
 }
 
-text Route34_DayCare_Text_GoodToSeeYou {
+text CrystalLegacyDaycare_Text_GoodToSeeYou {
     "Ah, it's you! Good to see you.\n"
     "Your POKéMON can only be doing good!"
 }
 
-text Route34_DayCare_Text_TakeYourMonBack {
+text CrystalLegacyDaycare_Text_TakeYourMonBack {
     "Will you take your POKéMON back?"
 }

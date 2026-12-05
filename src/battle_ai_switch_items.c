@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "crystal_whitney_ai.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "pokemon.h"
@@ -530,6 +531,14 @@ void AI_TrySwitchOrUseItem(void)
     s32 firstId;
     s32 lastId; // + 1
     u8 battlerIdentity = GetBattlerPosition(gActiveBattler);
+
+    if (CrystalWhitneyCanSkipSwitch(gActiveBattler))
+    {
+        // Whitney's original class has no medicines. This branch is entered
+        // only when original switching is ruled out, not by a GenIII score.
+        BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, (gActiveBattler ^ BIT_SIDE) << 8);
+        return;
+    }
 
     if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
         party = gPlayerParty;

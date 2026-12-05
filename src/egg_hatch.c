@@ -38,6 +38,7 @@
 #include "constants/rgb.h"
 #include "constants/flags.h"
 #include "constants/region_map_sections.h"
+#include "game_build.h"
 
 struct EggHatchData
 {
@@ -306,6 +307,22 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
 
     species = GetMonData(egg, MON_DATA_SPECIES);
 
+    if (CheckSaveBlockMagic() && species >= SPECIES_BULBASAUR && species <= SPECIES_CELEBI)
+    {
+        u32 status = 0;
+        u8 happiness = 120;
+        /* Original HatchEggs preserves the buffered mon's DVs, statEXP,
+         * experience, moves and PP. Recreating it also consumed Gen III RNG. */
+        *temp = *egg;
+        if (!CrystalReassignMonTrainer(temp, T1_READ_32(gSaveBlock2Ptr->playerTrainerId),
+                                      gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender))
+            return;
+        SetMonData(temp, MON_DATA_STATUS, &status);
+        SetMonData(temp, MON_DATA_FRIENDSHIP, &happiness);
+        *egg = *temp;
+        return;
+    }
+
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         moves[i] = GetMonData(egg, MON_DATA_MOVE1 + i);
@@ -353,18 +370,20 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
 
 static void AddHatchedMonToParty(u8 id)
 {
-    u8 isEgg = 0x46; // ?
+    u8 isEgg = FALSE;
     u16 pokeNum;
     u8 name[12];
     u16 ball;
     u16 caughtLvl;
     u8 mapNameID;
     struct Pokemon* mon = &gPlayerParty[id];
+    bool8 crystal;
 
     pokeNum = GetMonData(mon, MON_DATA_SPECIES);
+    crystal = CheckSaveBlockMagic() && pokeNum >= SPECIES_BULBASAUR && pokeNum <= SPECIES_CELEBI;
     if (pokeNum == SPECIES_TOGEPI &&
-        GetMonData(mon, MON_DATA_MET_LOCATION) == METLOC_SPECIAL_EGG &&
-        GetMonData(mon, MON_DATA_OT_ID) == T1_READ_32(gSaveBlock2Ptr->playerTrainerId))
+        (crystal || (GetMonData(mon, MON_DATA_MET_LOCATION) == METLOC_SPECIAL_EGG &&
+        GetMonData(mon, MON_DATA_OT_ID) == T1_READ_32(gSaveBlock2Ptr->playerTrainerId))))
     {
         FlagSet(FLAG_HATCHED_ELMS_EGG);
     }
@@ -390,8 +409,14 @@ static void AddHatchedMonToParty(u8 id)
     mapNameID = GetCurrentRegionMapSectionId();
     SetMonData(mon, MON_DATA_MET_LOCATION, &mapNameID);
 
-    MonRestorePP(mon);
+    if (!crystal)
+        MonRestorePP(mon);
     CalculateMonStats(mon);
+    if (crystal)
+    {
+        u16 hp = GetMonData(mon, MON_DATA_MAX_HP);
+        SetMonData(mon, MON_DATA_HP, &hp);
+    }
 }
 
 void ScriptHatchMon(void)

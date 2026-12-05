@@ -163,6 +163,8 @@ static void LoadPaletteOverrides(void)
 
 static bool8 ShouldTintOverworld(void)
 {
+    if (gMapHeader.regionMapSectionId == MAPSEC_ILEX_FOREST)
+        return TRUE;
     if (IsMapTypeOutdoors(gMapHeader.mapType))
         return TRUE;
 

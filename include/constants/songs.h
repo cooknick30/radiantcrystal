@@ -308,6 +308,7 @@
 #define MUS_GYM                     364 // MUS_GIM
 #define MUS_SURF                    365 // MUS_NAMINORI
 #define MUS_ILEX_FOREST             366 // MUS_DAN01
+#define MUS_UNION_CAVE              MUS_ILEX_FOREST // Canonical name; GBS binding is gbs_unioncave_Header.
 #define MUS_LEVEL_UP                367 // MUS_FANFA1
 #define MUS_HEAL                    368 // MUS_ME_ASA
 #define MUS_OBTAIN_BADGE            369 // MUS_ME_BACHI

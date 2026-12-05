@@ -1,5 +1,9 @@
 #include "global.h"
 #include "malloc.h"
+#include "daycare.h"
+#include "pokemon_icon.h"
+#include "game_build.h"
+#include "constants/maps.h"
 #include "battle_pyramid.h"
 #include "berry.h"
 #include "day_night.h"
@@ -448,6 +452,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "crystal_daycare_yard_graphics.inc"
 
 const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPalette0,  OBJ_EVENT_PAL_TAG_0},
@@ -1508,7 +1513,11 @@ static u8 TrySetupObjectEventSprite(struct ObjectEventTemplate *objectEventTempl
     objectEvent = &gObjectEvents[objectEventId];
     graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
     paletteSlot = graphicsInfo->paletteSlot;
-    if (paletteSlot == 0)
+    if (CrystalDaycareYardUsesOwnPalette(objectEvent->graphicsId))
+    {
+        // The scoped descriptor already loaded its reserved palette directly.
+    }
+    else if (paletteSlot == 0)
     {
         LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag1, 0);
     }
@@ -1554,12 +1563,26 @@ static u8 TrySetupObjectEventSprite(struct ObjectEventTemplate *objectEventTempl
 
 static u8 TrySpawnObjectEventTemplate(struct ObjectEventTemplate *objectEventTemplate, u8 mapNum, u8 mapGroup, s16 cameraX, s16 cameraY)
 {
+    struct ObjectEventTemplate yardTemplate;
     u8 objectEventId;
     struct SpriteTemplate spriteTemplate;
     struct SpriteFrameImage spriteFrameImage;
     const struct ObjectEventGraphicsInfo *graphicsInfo;
     const struct SubspriteTable *subspriteTables = NULL;
 
+    /* Resolve saved R2 placeholders before choosing the allocation size. */
+    if (CrystalDaycareYardSuppressedObject(objectEventTemplate->localId, mapNum, mapGroup))
+        return OBJECT_EVENTS_COUNT;
+    if (mapNum == MAP_NUM(ROUTE34) && mapGroup == MAP_GROUP(ROUTE34)
+     && objectEventTemplate->localId >= 8 && objectEventTemplate->localId <= 9
+     && CrystalDaycareYardTemplate(objectEventTemplate->localId - 8))
+    {
+        yardTemplate = *objectEventTemplate;
+        yardTemplate.graphicsId = CheckSaveBlockMagic()
+            ? (yardTemplate.localId == 9 ? OBJ_EVENT_GFX_VAR_F : OBJ_EVENT_GFX_VAR_E)
+            : (yardTemplate.localId == 9 ? OBJ_EVENT_GFX_MARILL : OBJ_EVENT_GFX_SENTRET);
+        objectEventTemplate = &yardTemplate;
+    }
     graphicsInfo = GetObjectEventGraphicsInfo(objectEventTemplate->graphicsId);
     MakeObjectTemplateFromObjectEventTemplate(objectEventTemplate, &spriteTemplate, &subspriteTables);
     spriteFrameImage.size = graphicsInfo->size;
@@ -1697,7 +1720,7 @@ u8 CreateObjectSprite(u8 graphicsId, u8 a1, s16 x, s16 y, u8 z, u8 direction)
         sprite->coordOffsetEnabled = TRUE;
         sprite->data[0] = a1;
         sprite->data[1] = z;
-        if (graphicsInfo->paletteSlot == 10)
+        if (graphicsInfo->paletteSlot == 10 && !CrystalDaycareYardUsesOwnPalette(graphicsId))
         {
             LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag1, graphicsInfo->paletteSlot);
         }
@@ -1830,6 +1853,12 @@ static void sub_808E1B8(u8 objectEventId, s16 x, s16 y)
 #undef i
 
     objectEvent = &gObjectEvents[objectEventId];
+    if (CrystalDaycareYardSuppressedObject(objectEvent->localId, objectEvent->mapNum, objectEvent->mapGroup))
+    {
+        objectEvent->active = FALSE;
+        return;
+    }
+    CrystalDaycareResolveYardObjectGraphics(objectEvent);
     subspriteTables = NULL;
     graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
     spriteFrameImage.size = graphicsInfo->size;
@@ -1837,7 +1866,11 @@ static void sub_808E1B8(u8 objectEventId, s16 x, s16 y)
     spriteTemplate.images = &spriteFrameImage;
     *(u16 *)&spriteTemplate.paletteTag = 0xFFFF;
     paletteSlot = graphicsInfo->paletteSlot;
-    if (paletteSlot == 0)
+    if (CrystalDaycareYardUsesOwnPalette(objectEvent->graphicsId))
+    {
+        // The scoped descriptor already loaded its reserved palette directly.
+    }
+    else if (paletteSlot == 0)
     {
         LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag1, graphicsInfo->paletteSlot);
     }
@@ -1913,7 +1946,11 @@ void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u8 graphicsId)
     graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     sprite = &gSprites[objectEvent->spriteId];
     paletteSlot = graphicsInfo->paletteSlot;
-    if (paletteSlot == 0)
+    if (CrystalDaycareYardUsesOwnPalette(graphicsId))
+    {
+        // The scoped descriptor already loaded its reserved palette directly.
+    }
+    else if (paletteSlot == 0)
     {
         PatchObjectPalette(graphicsInfo->paletteTag1, graphicsInfo->paletteSlot);
     }
@@ -2008,7 +2045,9 @@ static void get_berry_tree_graphics(struct ObjectEvent *objectEvent, struct Spri
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 {
     u8 bard;
+    const struct ObjectEventGraphicsInfo *yard = CrystalDaycareYardGraphicsInfo(graphicsId);
 
+    if (yard != NULL) return yard;
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
     {
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
@@ -2029,6 +2068,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 
 static void SetObjectEventDynamicGraphicsId(struct ObjectEvent *objectEvent)
 {
+    if (CrystalDaycareResolveYardObjectGraphics(objectEvent)) return;
     if (objectEvent->graphicsId >= OBJ_EVENT_GFX_VARS)
     {
         objectEvent->graphicsId = VarGetObjectEventGraphicsId(objectEvent->graphicsId - OBJ_EVENT_GFX_VARS);

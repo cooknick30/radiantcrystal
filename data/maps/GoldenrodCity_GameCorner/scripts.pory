@@ -13,6 +13,28 @@ mapscripts GoldenrodCity_GameCorner_MapScripts {
         {
             clearflag(FLAG_HIDE_GOLDENROD_CITY_GAME_CORNER_NERD)
         }
+        // Original tutor is post-Elite Four. Keep the original daily .finish
+        // behavior on Wed/Sat; the future outside tutor owns successful use.
+        if (!flag(FLAG_SYS_GAME_CLEAR))
+        {
+            setflag(FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR)
+        }
+        else
+        {
+            checkitem(ITEM_COIN_CASE, 1)
+            if (var(VAR_RESULT) &&
+                (var(VAR_0x8003) == DAY_WEDNESDAY || var(VAR_0x8003) == DAY_SATURDAY))
+            {
+                if (!flag(FLAG_DAILY_GOLDENROD_MOVE_TUTOR))
+                {
+                    setflag(FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR)
+                }
+            }
+            else
+            {
+                clearflag(FLAG_HIDE_GOLDENROD_GAME_CORNER_INSIDE_TUTOR)
+            }
+        }
 	}
 }
 
@@ -151,13 +173,13 @@ script GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice {
     switch (var(VAR_RESULT))
     {
         case 0:
-            setvar(VAR_TEMP_1, ITEM_TM24_THUNDERBOLT)
+            setvar(VAR_TEMP_1, ITEM_TM25_THUNDER)
             call(GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize)
         case 1:
-            setvar(VAR_TEMP_1, ITEM_TM13_ICE_BEAM)
+            setvar(VAR_TEMP_1, ITEM_TM14_BLIZZARD)
             call(GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize)
         case 2:
-            setvar(VAR_TEMP_1, ITEM_TM35_FLAMETHROWER)
+            setvar(VAR_TEMP_1, ITEM_TM38_FIRE_BLAST)
             call(GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize)
         default:
             msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
@@ -165,40 +187,41 @@ script GoldenrodCity_GameCorner_EventScript_TMClerk_ShowChoice {
 }
 
 script GoldenrodCity_GameCorner_EventScript_TMClerk_ConfirmPrize {
-    bufferitemname(0, VAR_TEMP_1)
-    copyvar(VAR_0x8004, VAR_TEMP_1)
-    special(BufferTMHMMoveName)
-    msgbox("So you want the {STR_VAR_1} {STR_VAR_2}.\n"
-           "Is that right?", MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES)
+    checkcoins(VAR_RESULT)
+    if (var(VAR_RESULT) < TM_PRIZE_COINS)
     {
-        checkcoins(VAR_RESULT)
-        if (var(VAR_RESULT) < TM_PRIZE_COINS)
+        msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins)
+    }
+    else
+    {
+        bufferitemname(0, VAR_TEMP_1)
+        msgbox("{STR_VAR_1}.\nIs that right?", MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES)
         {
-            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins)
-        }
-        else
-        {
-            checkitemspace(VAR_TEMP_1, 1)
-            if (var(VAR_RESULT) == FALSE)
+            // Original gives the prize first; charge only a successful grant.
+            additem(VAR_TEMP_1)
+            if (!var(VAR_RESULT))
             {
-                call(Common_EventScript_BagIsFull)
-                goto(GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice)
+                msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom)
             }
             else
             {
                 removecoins(TM_PRIZE_COINS)
-                additem(VAR_TEMP_1)
                 updatecoinsbox(0, 0)
                 playse(SE_SHOP)
                 msgbox(GoldenrodCity_GameCorner_EventScript_PrizeVendorHereYouGo)
+                goto(GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice)
             }
         }
+        else
+        {
+            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
+        }
     }
-    else
-    {
-        goto(GoldenrodCity_GameCorner_EventScript_TMClerk_ReturnToShowChoice)
-    }
+}
+
+text GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom {
+    "Sorry. You can't carry any more."
 }
 
 text GoldenrodCity_GameCorner_Text_PrizeVendorIntro {
@@ -274,33 +297,34 @@ script GoldenrodCity_GameCorner_EventScript_MonClerk_ShowChoice {
 }
 
 script GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize {
-    bufferspeciesname(0, VAR_TEMP_1)
-    msgbox("So you want the {STR_VAR_1}.\n"
-           "Is that right?", MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES)
+    checkcoins(VAR_RESULT)
+    if (var(VAR_RESULT) < VAR_TEMP_2)
     {
-        checkcoins(VAR_RESULT)
-        if (var(VAR_RESULT) < VAR_TEMP_2)
+        msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins)
+    }
+    else
+    {
+        // Crystal requires a free PARTY slot; it never sends prizes to a box.
+        getpartysize
+        if (var(VAR_RESULT) >= 6)
         {
-            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNotEnoughCoins)
+            msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom)
         }
         else
         {
-            switch (var(VAR_TEMP_1))
+            bufferspeciesname(0, VAR_TEMP_1)
+            msgbox("{STR_VAR_1}.\nIs that right?", MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES)
             {
-                case SPECIES_ABRA:
-                    givemon(VAR_TEMP_1, 5, ITEM_NONE)
-                default:
-                    givemon(VAR_TEMP_1, 15, ITEM_NONE)
-            }
-
-            copyvar(VAR_TEMP_3, VAR_RESULT)
-            switch (var(VAR_TEMP_3))
-            {
-                case 2: // no room anywhere
-                    call(Common_EventScript_BagIsFull)
-                    goto(GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice)
-                default:
+                switch (var(VAR_TEMP_1))
+                {
+                    case SPECIES_ABRA:
+                        givemon(VAR_TEMP_1, 5, ITEM_NONE)
+                    default:
+                        givemon(VAR_TEMP_1, 15, ITEM_NONE)
+                }
+                if (var(VAR_RESULT) == 0)
+                {
                     removecoins(VAR_TEMP_2)
                     updatecoinsbox(0, 0)
                     playse(SE_SHOP)
@@ -312,28 +336,26 @@ script GoldenrodCity_GameCorner_EventScript_MonClerk_ConfirmPrize {
                     waitmessage
                     waitfanfare
                     msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
-                    switch (var(VAR_TEMP_3))
+                    if (var(VAR_RESULT) == YES)
                     {
-                        case 0: // party
-                            if (var(VAR_RESULT) == YES)
-                            {
-                                call(Common_EventScript_GetGiftMonPartySlot)
-                                call(Common_EventScript_NameReceivedPartyMon)
-                                showcoinsbox(0, 0)
-                            }
-                        case 1: // PC
-                            if (var(VAR_RESULT) == YES)
-                            {
-                                call(Common_EventScript_NameReceivedBoxMon)
-                                showcoinsbox(0, 0)
-                            }
-                            call(Common_EventScript_TransferredToPC)
+                        call(Common_EventScript_GetGiftMonPartySlot)
+                        call(Common_EventScript_NameReceivedPartyMon)
+                        showcoinsbox(0, 0)
                     }
+                    textcolor(MSG_COLOR_PREV)
+                    goto(GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice)
+                }
+                else
+                {
+                    msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorNoRoom)
+                }
+            }
+            else
+            {
+                msgbox(GoldenrodCity_GameCorner_Text_PrizeVendorOutro)
             }
         }
     }
-    textcolor(MSG_COLOR_PREV)
-    goto(GoldenrodCity_GameCorner_EventScript_MonClerk_ReturnToShowChoice)
 }
 
 script GoldenrodCity_GameCorner_EventScript_Nerd {
@@ -573,29 +595,46 @@ script GoldenrodCity_GameCorner_EventScript_CardFlip9 {
 }
 
 script GoldenrodCity_GameCorner_EventScript_SlotMachine {
-    checkitem(ITEM_COIN_CASE, 1)
+    // Original script chooses normal/lucky before CheckCoinsAndCoinCase.
+    specialvar(VAR_TEMP_4, GetSlotMachineId)
+    checkcoins(VAR_RESULT)
     if (!var(VAR_RESULT))
     {
-        msgbox("You can't play without a COIN CASE.")
+        msgbox("You have no coins.")
     }
     else
     {
-        specialvar(VAR_RESULT, GetSlotMachineId)
-        playslotmachine(VAR_RESULT)
+        checkitem(ITEM_COIN_CASE, 1)
+        if (!var(VAR_RESULT))
+        {
+            msgbox("You don't have a COIN CASE.")
+        }
+        else
+        {
+            playslotmachine(VAR_TEMP_4)
+        }
     }
     releaseall
 }
 
 script GoldenrodCity_GameCorner_EventScript_CardFlip {
-    checkitem(ITEM_COIN_CASE, 1)
+    checkcoins(VAR_RESULT)
     if (!var(VAR_RESULT))
     {
-        msgbox("You can't play without a COIN CASE.")
+        msgbox("You have no coins.")
     }
     else
     {
-        special(PlayCardFlip)
-        waitstate
+        checkitem(ITEM_COIN_CASE, 1)
+        if (!var(VAR_RESULT))
+        {
+            msgbox("You don't have a COIN CASE.")
+        }
+        else
+        {
+            special(PlayCardFlip)
+            waitstate
+        }
     }
     releaseall
 }

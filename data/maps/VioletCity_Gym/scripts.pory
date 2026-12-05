@@ -6,7 +6,7 @@ script VioletCity_Gym_EventScript_Falkner {
     trainerbattle_single(TRAINER_FALKNER, VioletCity_Gym_Text_FalknerPreBattle, VioletCity_Gym_Text_FalknerDefeat, VioletCity_Gym_EventScript_FalknerDefeated, NO_MUSIC)
     if (!flag(FLAG_GOT_TM40_FROM_FALKNER))
     {
-        goto(VioletCity_Gym_EventScript_GiveAerialAce)
+        goto(VioletCity_Gym_EventScript_GiveMudSlap)
     }
     msgbox("There are POKéMON GYMS in cities\n"
 		   "and towns ahead.\p"
@@ -49,33 +49,35 @@ script VioletCity_Gym_EventScript_FalknerDefeated {
     setflag(FLAG_BADGE01_GET)
     setflag(FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET)
     setgymtrainers(1)
-    goto(VioletCity_Gym_EventScript_GiveAerialAce)
+    goto(VioletCity_Gym_EventScript_GiveMudSlap)
 }
 
-script VioletCity_Gym_EventScript_GiveAerialAce {
+// Keep the existing reward-flag bit for saves; it now records Crystal's TM31.
+script VioletCity_Gym_EventScript_GiveMudSlap {
     msgbox("The ZEPHYRBADGE raises the ATTACK\n"
            "power of POKéMON.\p"
            "It also enables POKéMON to use\n"
            "FLASH, if they have it, anytime.\p"
            "Here--take this too.")
-    checkitemspace(ITEM_TM40, 1)
+    checkitemspace(ITEM_TM31_MUD_SLAP, 1)
     if (!var(VAR_RESULT))
 	{
         goto(Common_EventScript_ShowBagIsFull)
 	}
 	else
 	{
-		givetmhm_msg("{PLAYER} received TM40\n"
-					 "from FALKNER.", ITEM_TM40)
+		givetmhm_msg("{PLAYER} received TM31\n"
+					 "from FALKNER.", ITEM_TM31_MUD_SLAP)
 		setflag(FLAG_GOT_TM40_FROM_FALKNER)
 		msgbox("By using a TM, a POKéMON will\n"
 			   "instantly learn a new move.\p"
 			   "Think before you act--a TM can\n"
 			   "be used only once.\p"
-			   "TM40 contains AERIAL ACE.\p"
-			   "It lets you attack with unparalleled\n"
-			   "speed and precision.\p"
-			   "In other words, it never misses.")
+			   "TM31 contains MUD-SLAP.\p"
+			   "It reduces the enemy's accuracy\n"
+			   "while it causes damage.\p"
+			   "In other words, it is both\n"
+			   "defensive and offensive.")
 	}
 	release
 }

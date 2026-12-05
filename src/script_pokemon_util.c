@@ -1,4 +1,6 @@
 #include "global.h"
+#include "game_build.h"
+#include "constants/moves.h"
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"
 #include "berry.h"
@@ -39,7 +41,11 @@ void HealPlayerParty(void)
     // restore HP.
     for(i = 0; i < gPlayerPartyCount; i++)
     {
-        u16 maxHP = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
+        u16 maxHP;
+        // Original HealParty skips Eggs before HP, PP or status changes.
+        if (CheckSaveBlockMagic() && GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        maxHP = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
         arg[0] = maxHP;
         arg[1] = maxHP >> 8;
         SetMonData(&gPlayerParty[i], MON_DATA_HP, arg);
@@ -48,7 +54,21 @@ void HealPlayerParty(void)
         // restore PP.
         for(j = 0; j < MAX_MON_MOVES; j++)
         {
-            arg[0] = CalculatePPWithBonus(GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j), ppBonuses, j);
+            u16 move = GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j);
+            if (CheckSaveBlockMagic() && move <= MOVE_BEAT_UP)
+            {
+                u8 extra;
+                // RestoreAllPP stops at the first empty original move slot.
+                if (move == MOVE_NONE)
+                    break;
+                arg[0] = gBattleMoves[move].pp;
+                extra = arg[0] / 5;
+                if (extra > 7)
+                    extra = 7;
+                arg[0] += extra * ((ppBonuses >> (j * 2)) & 3);
+            }
+            else
+                arg[0] = CalculatePPWithBonus(move, ppBonuses, j);
             SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, arg);
         }
 

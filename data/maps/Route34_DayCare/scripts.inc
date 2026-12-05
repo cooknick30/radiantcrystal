@@ -11,3 +11,11 @@ Route34_DayCare_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 	setflag FLAG_HIDE_ROUTE_34_DAYCARE_MAN_INSIDE
 	return
 
+
+Route34_DayCare_EventScript_DifficultBooks::
+	msgbox Route34_DayCare_EventScript_DifficultBooks_Text_0, MSGBOX_SIGN
+	return
+
+
+Route34_DayCare_EventScript_DifficultBooks_Text_0:
+	.string "It's full of difficult books.$"

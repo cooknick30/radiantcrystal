@@ -134,8 +134,9 @@ Route30_MrPokemonsHouse_Movement_OakToDoor:
 Route30_MrPokemonsHouse_EventScript_MrPokemon::
 	lock
 	faceplayer
-	@checkitem ITEM_RED_SCALE, 1
-	@goto_if_true Route30_MrPokemonsHouse_EventScript_MrPokemon_RedScale
+	checkitem ITEM_RED_SCALE, 1
+	compare VAR_RESULT, TRUE
+	goto_if_eq Route30_MrPokemonsHouse_EventScript_MrPokemon_RedScale
 	goto_if_set FLAG_ADVENTURE_STARTED, Route30_MrPokemonsHouse_EventScript_MrPokemon_AlwaysNewDiscoveries
 	msgbox Route30_MrPokemonsHouse_Text_DependingOnYou
 	release
@@ -143,6 +144,23 @@ Route30_MrPokemonsHouse_EventScript_MrPokemon::
 
 Route30_MrPokemonsHouse_EventScript_MrPokemon_AlwaysNewDiscoveries:
 	msgbox Route30_MrPokemonsHouse_Text_AlwaysNewDiscoveries
+	release
+	end
+
+@ Original .RedScale: grant EXP.SHARE first; only consume RED SCALE on success.
+Route30_MrPokemonsHouse_EventScript_MrPokemon_RedScale:
+	msgbox Route30_MrPokemonsHouse_Text_GimmeTheScale, MSGBOX_YESNO
+	compare VAR_RESULT, NO
+	goto_if_eq Route30_MrPokemonsHouse_EventScript_MrPokemon_ScaleRefused
+	giveitem ITEM_EXP_SHARE
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route30_MrPokemonsHouse_EventScript_MrPokemon_ScaleBagFull
+	removeitem ITEM_RED_SCALE, 1
+	goto Route30_MrPokemonsHouse_EventScript_MrPokemon_AlwaysNewDiscoveries
+
+Route30_MrPokemonsHouse_EventScript_MrPokemon_ScaleRefused:
+	msgbox Route30_MrPokemonsHouse_Text_Disappointed
+Route30_MrPokemonsHouse_EventScript_MrPokemon_ScaleBagFull:
 	release
 	end
 
@@ -233,6 +251,20 @@ Route30_MrPokemonsHouse_Text_DependingOnYou:
 Route30_MrPokemonsHouse_Text_AlwaysNewDiscoveries:
 	.string "Life is delightful!\n"
 	.string "Always, new discoveries to be made!$"
+
+Route30_MrPokemonsHouse_Text_GimmeTheScale:
+	.string "Hm? That SCALE!\n"
+	.string "What's that? A red GYARADOS?\p"
+	.string "That's rare!\n"
+	.string "I, I want it…\p"
+	.string "{PLAYER}, would you care to\n"
+	.string "trade it?\p"
+	.string "I can offer this EXP.SHARE I got\n"
+	.string "from PROF. OAK.$"
+
+Route30_MrPokemonsHouse_Text_Disappointed:
+	.string "That's disappointing.\n"
+	.string "That happens to be very rare.$"
 
 Route30_MrPokemonsHouse_Text_ForeignMagazines:
 	.string "It's a bookshelf packed with foreign\n"

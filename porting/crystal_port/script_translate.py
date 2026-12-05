@@ -239,6 +239,7 @@ SPECIALS = {
     'InitRoamMons': ['special InitRoamer'],
     'PlaySlowCry': ['waitmoncry'],
     'TryQuickSave': ['setvar VAR_RESULT, TRUE'],
+    'LoadUsedSpritesGFX': [],
 }
 # Specials for link/mobile features Crystal has and this engine does differently.
 LINK_SPECIALS = {'WaitForOtherPlayerToExit', 'CloseLink', 'WaitForLinkedFriend', 'CheckMobileAdapterStatusSpecial',
@@ -597,7 +598,7 @@ class Translator:
             if cmd == 'encountermusic':
                 return [f'\t@ {ins}: the trainer music plays with the battle'], False
             if cmd == 'variablesprite':
-                return self.todo_line(ins, full), False
+                return [f'\t@ {ins}: variable sprites keep their first look for now'], False
             return [], False
         if cmd in ('writetext', 'farwritetext'):
             t = self.text_ref(a[0], full)

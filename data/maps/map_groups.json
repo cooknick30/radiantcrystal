@@ -654,6 +654,25 @@
     "EcruteakTinTowerEntrance",
     "WiseTriosRoom",
     "BurnedTower1F",
-    "BurnedTowerB1F"
+    "BurnedTowerB1F",
+    "OlivineCity",
+    "OlivinePokecenter1F",
+    "OlivineGym",
+    "OlivineTimsHouse",
+    "OlivineHouseBeta",
+    "OlivinePunishmentSpeechHouse",
+    "OlivineGoodRodHouse",
+    "OlivineCafe",
+    "OlivineMart",
+    "OlivineLighthouse1F",
+    "OlivineLighthouse2F",
+    "OlivineLighthouse3F",
+    "OlivineLighthouse4F",
+    "OlivineLighthouse5F",
+    "OlivineLighthouse6F",
+    "OlivinePort",
+    "OlivinePortPassage",
+    "Route40",
+    "Route40BattleTowerGate"
   ]
 }

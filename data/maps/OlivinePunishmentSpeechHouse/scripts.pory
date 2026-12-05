@@ -1,0 +1,33 @@
+// Converted from pret/pokecrystal maps/OlivinePunishmentSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivinePunishmentSpeechHouse_MapScripts {
+}
+
+script OlivinePunishmentSpeechHouseDad {
+    msgbox("Along the way to\n"
+           "CIANWOOD, there\p"
+           "are four deserted\n"
+           "islands.\p"
+           "Bad kids are taken\n"
+           "to the islands as\l"
+           "punishment!", MSGBOX_NPC)
+}
+
+script OlivinePunishmentSpeechHouseDaughter {
+    msgbox("Whenever I get in\n"
+           "trouble, Daddy\l"
+           "always scares me.", MSGBOX_NPC)
+}
+
+raw `
+OlivinePunishmentSpeechHouseBookshelf1::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+OlivinePunishmentSpeechHouseBookshelf2::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

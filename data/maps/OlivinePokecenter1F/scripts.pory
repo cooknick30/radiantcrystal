@@ -1,0 +1,37 @@
+// Converted from pret/pokecrystal maps/OlivinePokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivinePokecenter1F_MapScripts {
+}
+
+script OlivinePokecenter1FFisherScript {
+    msgbox("The SAILOR in the\n"
+           "OLIVINE CAFE next\p"
+           "door is really\n"
+           "generous.\p"
+           "He taught my\n"
+           "POKéMON STRENGTH.\p"
+           "Now it can move\n"
+           "big boulders.", MSGBOX_NPC)
+}
+
+script OlivinePokecenter1FTeacherScript {
+    msgbox("There's a person\n"
+           "in CIANWOOD CITY\l"
+           "across the sea.\p"
+           "I heard him brag-\n"
+           "ging about his\l"
+           "rare POKéMON.", MSGBOX_NPC)
+}
+
+raw `
+OlivinePokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+OlivinePokecenter1FFishingGuruScript::
+	lock
+	goto Crystal_Std_HappinessCheckScript
+
+`

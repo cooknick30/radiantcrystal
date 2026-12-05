@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/OlivineTimsHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivineTimsHouse_MapScripts {
+}
+
+raw `
+OlivineTimsHouse_Tim::
+	lock
+	faceplayer
+	@ TODO: trade NPC_TRADE_TIM
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+OlivineTimsHouse_TimsHouseBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+`

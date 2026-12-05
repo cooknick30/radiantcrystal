@@ -1,0 +1,32 @@
+// Converted from pret/pokecrystal maps/Route40BattleTowerGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route40BattleTowerGate_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: Route40BattleTowerGate_RouteBattleTowerGateShowSailorCallback_Callback
+}
+
+script Route40BattleTowerGateRockerScript {
+    msgbox("Are you going to\n"
+           "the BATTLE TOWER?\p"
+           "This is a secret,\n"
+           "but if you win a\p"
+           "whole lot, you can\n"
+           "win special gifts.", MSGBOX_NPC)
+}
+
+script Route40BattleTowerGateTwinScript {
+    msgbox("The levels of the\n"
+           "POKéMON I want to\p"
+           "use are all\n"
+           "different.\p"
+           "I have to go train\n"
+           "them now!", MSGBOX_NPC)
+}
+
+raw `
+Route40BattleTowerGate_RouteBattleTowerGateShowSailorCallback_Callback::
+	clearflag FLAG_BATTLE_TOWER_OPEN_CIVILIANS
+	end
+
+`

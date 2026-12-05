@@ -6,8 +6,6 @@
 
 ## Sprites
 
-- object 1 (TrainerTwinsAnnandanne1): SPRITE_WEIRD_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 2 (TrainerTwinsAnnandanne2): SPRITE_WEIRD_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 4 (Route37FruitTree1): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 6 (Route37FruitTree2): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 7 (Route37FruitTree3): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

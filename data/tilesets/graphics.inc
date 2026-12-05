@@ -2078,3 +2078,123 @@ gTilesetPalettes_CrystalCaveCave::
 	.incbin "data/tilesets/secondary/crystal_cave_cave/palettes/10.gbapal"
 	.incbin "data/tilesets/secondary/crystal_cave_cave/palettes/11.gbapal"
 	.incbin "data/tilesets/secondary/crystal_cave_cave/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalChampionsRoomIn::
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalChampionsRoomIn::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalGameCornerIn::
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalGameCornerIn::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalLighthouseCave::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalLighthouseCave::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalPortOutG15::
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalPortOutG15::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalUndergroundIn::
+	.incbin "data/tilesets/secondary/crystal_underground_in/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalUndergroundIn::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_underground_in/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_underground_in/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_underground_in/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_underground_in/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_underground_in/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_underground_in/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalJohtoOlivineOutG22::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalJohtoOlivineOutG22::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/palettes/12.gbapal"

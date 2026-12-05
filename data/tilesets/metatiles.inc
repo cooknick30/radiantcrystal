@@ -653,3 +653,51 @@ gMetatiles_CrystalCaveCave::
 	.align 1
 gMetatileAttributes_CrystalCaveCave::
 	.incbin "data/tilesets/secondary/crystal_cave_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalChampionsRoomIn::
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalChampionsRoomIn::
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalGameCornerIn::
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalGameCornerIn::
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalLighthouseCave::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalLighthouseCave::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPortOutG15::
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPortOutG15::
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalUndergroundIn::
+	.incbin "data/tilesets/secondary/crystal_underground_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalUndergroundIn::
+	.incbin "data/tilesets/secondary/crystal_underground_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoOlivineOutG22::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoOlivineOutG22::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/metatile_attributes.bin"

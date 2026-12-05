@@ -1,9 +1,5 @@
 # Route39: items left to port by hand
 
-## Connections
-
-- south to OlivineCity: map not converted yet, connection left out
-
 ## Scripts
 
 - TrainerPokefanmDerek.Script: `loadvar VAR_CALLERID, PHONE_POKEFANM_DEREK` has no equivalent yet; skipped

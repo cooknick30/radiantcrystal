@@ -1,0 +1,264 @@
+// Converted from pret/pokecrystal maps/OlivineCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivineCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: OlivineCityFlypointCallback_Callback
+}
+
+script OlivineCitySailor1Script {
+    msgbox("Dark roads are\n"
+           "dangerous at\l"
+           "night.\p"
+           "But in the pitch-\n"
+           "black of night,\p"
+           "the sea is even\n"
+           "more treacherous!\p"
+           "Without the beacon\n"
+           "of the LIGHTHOUSE\p"
+           "to guide it, no\n"
+           "ship can sail.", MSGBOX_NPC)
+}
+
+script OlivineCitySailor2Script {
+    msgbox("The sea is sweet!\p"
+           "Sunsets on the sea\n"
+           "are marvelous!\p"
+           "Sing with me! \n"
+           "Yo-ho! Blow the\l"
+           "man down!…", MSGBOX_NPC)
+}
+
+script OlivineCitySign {
+    msgbox("OLIVINE CITY\p"
+           "The Port Closest\n"
+           "to Foreign Lands", MSGBOX_SIGN)
+}
+
+script OlivineCityPortSign {
+    msgbox("OLIVINE PORT\n"
+           "FAST SHIP PIER", MSGBOX_SIGN)
+}
+
+script OlivineGymSign {
+    msgbox("OLIVINE CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: JASMINE\p"
+           "The Steel-Clad\n"
+           "Defense Girl", MSGBOX_SIGN)
+}
+
+script OlivineLighthouseSign {
+    msgbox("OLIVINE LIGHTHOUSE\n"
+           "Also known as the\l"
+           "GLITTER LIGHTHOUSE", MSGBOX_SIGN)
+}
+
+script OlivineCityBattleTowerSign {
+    msgbox("BATTLE TOWER AHEAD\n"
+           "Opening Now!", MSGBOX_SIGN)
+}
+
+script OlivineCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script OlivineCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+raw `
+OlivineCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_OLIVINE
+	end
+
+OlivineCityStandingYoungsterScript::
+	lock
+	faceplayer
+	random 2
+	compare VAR_RESULT, 0
+	goto_if_eq OlivineCityStandingYoungsterScript_FiftyFifty
+	message OlivineCityStandingYoungsterPokegearText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+OlivineCityStandingYoungsterScript_FiftyFifty::
+	message OlivineCityStandingYoungsterPokedexText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+OlivineCityStandingYoungsterPokegearText:
+	.string "That thing you\n"
+	.string "have--it's a POKé-\l"
+	.string "GEAR, right? Wow,\l"
+	.string "that's cool.$"
+
+OlivineCityStandingYoungsterPokedexText:
+	.string "Wow, you have a\n"
+	.string "POKéDEX!\p"
+	.string "That is just so\n"
+	.string "awesome.$"
+
+OlivineCity_ObjectEvent::
+	lock
+	faceplayer
+	message OlivineCity_ObjectEventText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+OlivineCity_ObjectEventText:
+	.string "Object event$"
+
+OlivineCityRivalSceneTop::
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
+	waitmovement 0
+	fadeoutbgm 0
+	delay 30
+	playse SE_DOOR
+	clearflag FLAG_RIVAL_OLIVINE_CITY
+	addobject 4
+	waitse
+	applymovement 4, OlivineCityRivalApproachesTopMovement
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_RIVAL, FALSE
+	message OlivineCityRivalText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, OlivineCityPlayerStepsAsideTopMovement
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	applymovement 4, OlivineCityRivalLeavesTopMovement
+	waitmovement 0
+	setvar VAR_SCENE_OLIVINE_CITY, SCENE_OLIVINECITY_NOOP
+	removeobject 4
+	fadedefaultbgm
+	@ variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY: variable sprites keep their first look for now
+	releaseall
+	end
+
+OlivineCityRivalApproachesTopMovement:
+	walk_down
+	walk_right
+	walk_right
+	step_end
+
+OlivineCityRivalText:
+	.string "…\p"
+	.string "You again?\p"
+	.string "There's no need to\n"
+	.string "panic. I don't\p"
+	.string "bother with wimps\n"
+	.string "like you.\p"
+	.string "Speaking of weak-\n"
+	.string "lings, the city's\p"
+	.string "GYM LEADER isn't\n"
+	.string "here.\p"
+	.string "Supposedly taking\n"
+	.string "care of a sick\p"
+	.string "POKéMON at the\n"
+	.string "LIGHTHOUSE.\p"
+	.string "Humph! Boo-hoo!\n"
+	.string "Just let sick\l"
+	.string "POKéMON go!\p"
+	.string "A POKéMON that\n"
+	.string "can't battle is\l"
+	.string "worthless!\p"
+	.string "Why don't you go\n"
+	.string "train at the\l"
+	.string "LIGHTHOUSE?\p"
+	.string "Who knows. It may\n"
+	.string "make you a bit\l"
+	.string "less weak!$"
+
+OlivineCityPlayerStepsAsideTopMovement:
+	walk_down
+	face_up
+	step_end
+
+OlivineCityRivalLeavesTopMovement:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+OlivineCityRivalSceneBottom::
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
+	waitmovement 0
+	fadeoutbgm 0
+	delay 30
+	playse SE_DOOR
+	clearflag FLAG_RIVAL_OLIVINE_CITY
+	addobject 4
+	waitse
+	applymovement 4, OlivineCityRivalApproachesBottomMovement
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_RIVAL, FALSE
+	message OlivineCityRivalText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, OlivineCityPlayerStepsAsideBottomMovement
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	applymovement 4, OlivineCityRivalLeavesBottomMovement
+	waitmovement 0
+	removeobject 4
+	setvar VAR_SCENE_OLIVINE_CITY, SCENE_OLIVINECITY_NOOP
+	fadedefaultbgm
+	@ variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY: variable sprites keep their first look for now
+	releaseall
+	end
+
+OlivineCityRivalApproachesBottomMovement:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	step_end
+
+OlivineCityPlayerStepsAsideBottomMovement:
+	walk_up
+	face_down
+	step_end
+
+OlivineCityRivalLeavesBottomMovement:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+`

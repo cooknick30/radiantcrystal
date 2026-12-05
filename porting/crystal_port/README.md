@@ -17,7 +17,7 @@ make
 - **Scripts:** `script_translate.py` translates every Crystal script reachable from a map's NPCs, signs, coord events, scene scripts and callbacks, command by command, into a raw block in `scripts.pory`: text, flags, scene variables, movement, items, marts, money, music and sound, emotes, `changeblock`, warps, trainer battles (through `porting/crystal_trainers/trainer_ids.json`, with line of sight), time of day, weekday and badge checks. Crystal's std scripts become `data/scripts/crystal_std_scripts.inc`; hand-written helpers are in `data/scripts/crystal_script_support.inc`. Commands with no equivalent yet stay as `@ TODO` lines with the Crystal original and are listed in the report.
 - **Flags and variables:** `gen_flags.py` gives every Crystal event flag, engine flag (badges, fly points, ...) and per-map scene variable a slot in SaveBlock1 (`crystalFlags`, `crystalVars`). Run it before the converter when pokecrystal changes.
 
-`render_layout.py` draws the converted layout from the engine's own files and, with `--crystal`, compares it pixel by pixel against a render straight from pokecrystal. All 19 Ecruteak-chapter maps match exactly.
+`render_layout.py` draws the converted layout from the engine's own files and, with `--crystal`, compares it pixel by pixel against a render straight from pokecrystal. All 38 converted maps match exactly.
 
 ## What it leaves for a person
 
@@ -33,8 +33,10 @@ Each converted map gets `reports/<Map>.md` listing what is left, for example:
 
 Ecruteak chapter: EcruteakCity, EcruteakPokecenter1F, Pokecenter2F, EcruteakMart, EcruteakGym, EcruteakLugiaSpeechHouse, EcruteakItemfinderHouse, DanceTheater, EcruteakTinTowerEntrance, WiseTriosRoom, BurnedTower1F, BurnedTowerB1F, Route37, Route38, Route38EcruteakGate, Route39, Route39Barn, Route39Farmhouse, Route42EcruteakGate.
 
+Olivine chapter: OlivineCity, OlivinePokecenter1F, OlivineGym, OlivineTimsHouse, OlivineHouseBeta, OlivinePunishmentSpeechHouse, OlivineGoodRodHouse, OlivineCafe, OlivineMart, OlivineLighthouse1F, OlivineLighthouse2F, OlivineLighthouse3F, OlivineLighthouse4F, OlivineLighthouse5F, OlivineLighthouse6F, OlivinePort, OlivinePortPassage, Route40, Route40BattleTowerGate.
+
 Regenerate them all with:
 
 ```sh
-python3 porting/crystal_port/convert_maps.py --crystal ../pokecrystal EcruteakCity Route37 Route38 Route38EcruteakGate Route39 Route39Barn Route39Farmhouse Route42EcruteakGate EcruteakPokecenter1F Pokecenter2F EcruteakLugiaSpeechHouse DanceTheater EcruteakMart EcruteakGym EcruteakItemfinderHouse EcruteakTinTowerEntrance WiseTriosRoom BurnedTower1F BurnedTowerB1F
+python3 porting/crystal_port/convert_maps.py --crystal ../pokecrystal EcruteakCity Route37 Route38 Route38EcruteakGate Route39 Route39Barn Route39Farmhouse Route42EcruteakGate EcruteakPokecenter1F Pokecenter2F EcruteakLugiaSpeechHouse DanceTheater EcruteakMart EcruteakGym EcruteakItemfinderHouse EcruteakTinTowerEntrance WiseTriosRoom BurnedTower1F BurnedTowerB1F OlivineCity OlivinePokecenter1F OlivineGym OlivineTimsHouse OlivineHouseBeta OlivinePunishmentSpeechHouse OlivineGoodRodHouse OlivineCafe OlivineMart OlivineLighthouse1F OlivineLighthouse2F OlivineLighthouse3F OlivineLighthouse4F OlivineLighthouse5F OlivineLighthouse6F OlivinePort OlivinePortPassage Route40 Route40BattleTowerGate
 ```

@@ -1096,3 +1096,75 @@ gTileset_CrystalCaveCave::
 	.4byte gMetatileAttributes_CrystalCaveCave
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalChampionsRoomIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalChampionsRoomIn
+	.4byte gTilesetPalettes_CrystalChampionsRoomIn
+	.4byte gMetatiles_CrystalChampionsRoomIn
+	.4byte gMetatileAttributes_CrystalChampionsRoomIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalGameCornerIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalGameCornerIn
+	.4byte gTilesetPalettes_CrystalGameCornerIn
+	.4byte gMetatiles_CrystalGameCornerIn
+	.4byte gMetatileAttributes_CrystalGameCornerIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalLighthouseCave::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalLighthouseCave
+	.4byte gTilesetPalettes_CrystalLighthouseCave
+	.4byte gMetatiles_CrystalLighthouseCave
+	.4byte gMetatileAttributes_CrystalLighthouseCave
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalPortOutG15::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalPortOutG15
+	.4byte gTilesetPalettes_CrystalPortOutG15
+	.4byte gMetatiles_CrystalPortOutG15
+	.4byte gMetatileAttributes_CrystalPortOutG15
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalUndergroundIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalUndergroundIn
+	.4byte gTilesetPalettes_CrystalUndergroundIn
+	.4byte gMetatiles_CrystalUndergroundIn
+	.4byte gMetatileAttributes_CrystalUndergroundIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoOlivineOutG22::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoOlivineOutG22
+	.4byte gTilesetPalettes_CrystalJohtoOlivineOutG22
+	.4byte gMetatiles_CrystalJohtoOlivineOutG22
+	.4byte gMetatileAttributes_CrystalJohtoOlivineOutG22
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

@@ -452,8 +452,10 @@
 #define ITEM_HM07_WATERFALL ITEM_HM07
 #define ITEM_HM08_DIVE ITEM_HM08
 
+// Route 35 uses its own saved item ID. ITEM_TM04 remains the legacy Calm Mind disc.
+#define ITEM_TM04_ROLLOUT 347
+
 // Unknown
-#define ITEM_15B 347
 #define ITEM_15C 348
 
 // FireRed/LeafGreen

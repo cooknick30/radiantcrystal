@@ -4649,6 +4649,9 @@ void ItemUseCB_PPUp(u8 taskId, TaskFunc task)
 u16 ItemIdToBattleMoveId(u16 item)
 {
     u16 tmNumber = item - ITEM_TM01_FOCUS_PUNCH;
+
+    if (tmNumber >= ARRAY_COUNT(sTMHMMoves))
+        return MOVE_NONE;
     return sTMHMMoves[tmNumber];
 }
 
@@ -4736,7 +4739,7 @@ static void Task_LearnedMove(u8 taskId)
     if (move[1] == 0)
     {
         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
-        if (item < ITEM_HM01_CUT)
+        if (!ItemId_IsHM(item))
             RemoveBagItem(item, 1);
     }
     GetMonNickname(mon, gStringVar1);

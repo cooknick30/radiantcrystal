@@ -4601,9 +4601,39 @@ static bool8 IsMonGiftMon(const struct Pokemon *mon, const struct InGameTrade *t
     return TRUE;
 }
 
+static bool8 IsUndeliveredLegacyKenyaMail(const struct MailStruct *mail)
+{
+    // v0.1.2 already issued this Easy Chat record before the literal codec.
+    static const u16 legacyWords[MAIL_WORDS_COUNT] = {
+        EC_WORD_DARK, EC_WORD_PLACE, EC_WORD_NEAR,
+        EC_WORD_YOU, EC_WORD_LET_S, EC_WORD_GO,
+        EC_WORD_HAVE, EC_WORD_AN, EC_WORD_ADVENTURE,
+    };
+    u32 senderId;
+    u8 i;
+
+    if (!FlagGet(FLAG_GOT_KENYA_FROM_RANDY) || FlagGet(FLAG_GAVE_KENYA_TO_RANDYS_FRIEND))
+        return FALSE;
+    if (mail->itemId != ITEM_TROPIC_MAIL || mail->species != SPECIES_SPEAROW)
+        return FALSE;
+
+    senderId = ((u32)mail->trainerId[0] << 24)
+             | ((u32)mail->trainerId[1] << 16)
+             | ((u32)mail->trainerId[2] << 8)
+             | mail->trainerId[3];
+    if (senderId != 1001)
+        return FALSE;
+
+    for (i = 0; i < MAIL_WORDS_COUNT; i++)
+        if (mail->words[i] != legacyWords[i])
+            return FALSE;
+    return TRUE;
+}
+
 static u8 CheckCrystalRoute31Mail(u8 partyIdx)
 {
     struct Pokemon *mon;
+    const struct MailStruct *mail;
     u8 mailId, other;
 
     /* The party menu handles refusal; guard its cancel sentinel before access. */
@@ -4615,11 +4645,13 @@ static u8 CheckCrystalRoute31Mail(u8 partyIdx)
     mailId = GetMonData(mon, MON_DATA_MAIL, NULL);
     if (mailId >= MAIL_COUNT)
         return GIFTMON_NO_MAIL;
-    if (!CrystalMailHasRoute31Prefix(gSaveBlock1Ptr->mail[mailId].words))
+    mail = &gSaveBlock1Ptr->mail[mailId];
+    if (!CrystalMailHasRoute31Prefix(mail->words)
+     && (GetMonData(mon, MON_DATA_HELD_ITEM, NULL) != ITEM_TROPIC_MAIL
+      || !IsUndeliveredLegacyKenyaMail(mail)))
         return GIFTMON_WRONG_MAIL;
 
-    /* Original CheckCurPartyMonFainted tests any other party HP, including Eggs.
-     * No carrier, sender, held-mail-kind, nickname, OT, ID or PID identity check. */
+    // Original CheckCurPartyMonFainted tests any other party HP, including Eggs.
     for (other = 0; other < gPlayerPartyCount; other++)
         if (other != partyIdx && GetMonData(&gPlayerParty[other], MON_DATA_HP, NULL) != 0)
             break;

@@ -42,6 +42,7 @@
 #include "constants/event_objects.h"
 #include "constants/item_effects.h"
 #include "constants/items.h"
+#include "constants/maps.h"
 #include "constants/songs.h"
 
 static void SetUpItemUseCallback(u8 taskId);
@@ -740,13 +741,20 @@ static bool8 TryToWaterSudowoodo(void)
     s16 x, y;
     u8 z;
     u8 objId;
+
+    // The callback runs Route 36's event script. The graphics ID is also
+    // used by the separate Sudowoodo event at the Battle Frontier.
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(ROUTE36)
+     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(ROUTE36))
+        return FALSE;
+
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     z = PlayerGetZCoord();
     objId = GetObjectEventIdByXYZ(x, y, z);
-    if (objId == OBJECT_EVENTS_COUNT || gObjectEvents[objId].graphicsId != OBJ_EVENT_GFX_SUDOWOODO)
-        return FALSE;
-    else
-        return TRUE;
+    return objId < OBJECT_EVENTS_COUNT
+        && gObjectEvents[objId].mapGroup == MAP_GROUP(ROUTE36)
+        && gObjectEvents[objId].mapNum == MAP_NUM(ROUTE36)
+        && gObjectEvents[objId].graphicsId == OBJ_EVENT_GFX_SUDOWOODO;
 }
 
 static void ItemUseOnFieldCB_SquirtBottleSudowoodo(u8 taskId)
@@ -836,7 +844,7 @@ void ItemUseOutOfBattle_RareCandy(u8 taskId)
 
 void ItemUseOutOfBattle_TMHM(u8 taskId)
 {
-    if (gSpecialVar_ItemId >= ITEM_HM01_CUT)
+    if (ItemId_IsHM(gSpecialVar_ItemId))
         DisplayItemMessage(taskId, 2, gText_BootedUpHM, BootUpSoundTMHM); // HM
     else
         DisplayItemMessage(taskId, 2, gText_BootedUpTM, BootUpSoundTMHM); // TM

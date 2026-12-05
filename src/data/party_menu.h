@@ -1256,4 +1256,5 @@ static const u16 sTMHMMoves[] =
     MOVE_ROCK_SMASH,
     MOVE_WATERFALL,
     MOVE_DIVE,
+    MOVE_ROLLOUT, // ITEM_TM04_ROLLOUT, after the regular TM/HM range
 };

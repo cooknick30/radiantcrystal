@@ -130,8 +130,8 @@ GoldenrodCity_DeptStore_B1F_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
 
-Route35_EventScript_ItemTM39::
-	finditem ITEM_TM39_ROCK_TOMB
+Route35_EventScript_ItemTMRollout::
+	finditem ITEM_TM04_ROLLOUT
 	end
 
 NationalPark_EventScript_ItemParalyzeHeal::

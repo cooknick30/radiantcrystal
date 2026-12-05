@@ -159,14 +159,25 @@ Route36_EventScript_UseSquirtbottleOnSudowoodo::
 	case B_OUTCOME_WON, Route36_EventScript_UseSquirtbottleOnSudowoodo_3
 	case B_OUTCOME_RAN, Route36_EventScript_UseSquirtbottleOnSudowoodo_3
 	case B_OUTCOME_PLAYER_TELEPORTED, Route36_EventScript_UseSquirtbottleOnSudowoodo_3
+	case B_OUTCOME_CAUGHT, Route36_EventScript_UseSquirtbottleOnSudowoodo_4
 Route36_EventScript_UseSquirtbottleOnSudowoodo_1:
-	setflag FLAG_DEFEATED_SUDOWOODO
 	release
 	return
 
 Route36_EventScript_UseSquirtbottleOnSudowoodo_3:
 	call Common_EventScript_RemoveStaticPokemon
+	call Route36_EventScript_RecordSudowoodoResolution
 	goto Route36_EventScript_UseSquirtbottleOnSudowoodo_1
+
+Route36_EventScript_UseSquirtbottleOnSudowoodo_4:
+	call Route36_EventScript_RecordSudowoodoResolution
+	goto Route36_EventScript_UseSquirtbottleOnSudowoodo_1
+
+
+Route36_EventScript_RecordSudowoodoResolution::
+	setflag FLAG_HIDE_ROUTE_36_SUDOWOODO
+	setflag FLAG_DEFEATED_SUDOWOODO
+	return
 
 
 Route36_Movement_Sudowoodo:

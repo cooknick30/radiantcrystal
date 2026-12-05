@@ -185,9 +185,17 @@ script Route36_EventScript_UseSquirtbottleOnSudowoodo {
         case B_OUTCOME_RAN:
         case B_OUTCOME_PLAYER_TELEPORTED:
             call(Common_EventScript_RemoveStaticPokemon)
+            call(Route36_EventScript_RecordSudowoodoResolution)
+        case B_OUTCOME_CAUGHT:
+            call(Route36_EventScript_RecordSudowoodoResolution)
     }
-    setflag(FLAG_DEFEATED_SUDOWOODO)
     release
+}
+
+script Route36_EventScript_RecordSudowoodoResolution {
+    // removeobject only saves the hide flag if the object is active.
+    setflag(FLAG_HIDE_ROUTE_36_SUDOWOODO)
+    setflag(FLAG_DEFEATED_SUDOWOODO)
 }
 
 movement Route36_Movement_Sudowoodo {

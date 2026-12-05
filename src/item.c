@@ -727,7 +727,7 @@ void SortBerriesOrTMHMs(struct BagPocket *bagPocket)
             {
                 if (GetBagItemQuantity(&bagPocket->itemSlots[j].quantity) == 0)
                     continue;
-                if (bagPocket->itemSlots[i].itemId <= bagPocket->itemSlots[j].itemId)
+                if (ItemId_GetTMHMDisplayId(bagPocket->itemSlots[i].itemId) <= ItemId_GetTMHMDisplayId(bagPocket->itemSlots[j].itemId))
                     continue;
             }
             SwapItemSlots(&bagPocket->itemSlots[i], &bagPocket->itemSlots[j]);
@@ -1020,6 +1020,16 @@ u8 ItemId_GetPocket(u16 itemId)
     if (CrystalIsOriginalBerry(itemId) && !CrystalBagUsesOriginalLayout())
         return POCKET_BERRIES;
     return gItems[SanitizeItemId(itemId)].pocket;
+}
+
+bool8 ItemId_IsHM(u16 itemId)
+{
+    return itemId >= ITEM_HM01 && itemId <= ITEM_HM08;
+}
+
+u16 ItemId_GetTMHMDisplayId(u16 itemId)
+{
+    return itemId == ITEM_TM04_ROLLOUT ? ITEM_TM04 : itemId;
 }
 
 u8 ItemId_GetType(u16 itemId)

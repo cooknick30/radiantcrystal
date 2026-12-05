@@ -5611,20 +5611,21 @@
       "moveId": "Dive"
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "TM04",
+      "itemId": "ITEM_TM04_ROLLOUT",
+      "price": 2000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "Hits for five turns,\\ngrowing stronger each turn.",
       "importance": 0,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
-      "type": 4,
-      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
+      "pocket": "POCKET_TM_HM",
+      "type": 1,
+      "fieldUseFunc": "ItemUseOutOfBattle_TMHM",
       "battleUsage": 0,
       "battleUseFunc": "NULL",
-      "secondaryId": 0
+      "secondaryId": 0,
+      "moveId": "Rollout"
     },
     {
       "english": "????????",

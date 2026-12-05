@@ -451,10 +451,14 @@ void TryEndBugCatchingContest(void)
     if (gBugCatchingContestStatus != BUG_CATCHING_CONTEST_STATUS_OFF)
     {
         EndBugCatchingContest();
-        // Restore the rest of the player's party.
-        gSpecialVar_0x8004 = FRONTIER_UTIL_FUNC_SAVE_PARTY;
-        CallFrontierUtilFunc();
-        LoadPlayerParty();
+        // Solo entry leaves the live party intact and does not save a backup.
+        if (FlagGet(FLAG_LEFT_MONS_WITH_CONTEST_OFFICER))
+        {
+            gSpecialVar_0x8004 = FRONTIER_UTIL_FUNC_SAVE_PARTY;
+            CallFrontierUtilFunc();
+            LoadPlayerParty();
+            FlagClear(FLAG_LEFT_MONS_WITH_CONTEST_OFFICER);
+        }
         VarSet(VAR_BUG_CATCHING_CONTEST_STATE, 0);
         FlagClear(FLAG_IN_BUG_CATCHING_CONTEST);
     }

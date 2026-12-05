@@ -962,14 +962,14 @@ void GetItemName(s8 *dest, u16 itemId)
     {
         case TMHM_POCKET:
             StringCopy(gStringVar2, gMoveNames[ItemIdToBattleMoveId(itemId)]);
-            if (itemId >= ITEM_HM01)
+            if (ItemId_IsHM(itemId))
             {
                 ConvertIntToDecimalStringN(gStringVar1, itemId - ITEM_HM01 + 1, STR_CONV_MODE_LEADING_ZEROS, 1);
                 StringExpandPlaceholders(dest, gText_ClearTo11Var1Clear5Var2);
             }
             else
             {
-                ConvertIntToDecimalStringN(gStringVar1, itemId - ITEM_TM01 + 1, STR_CONV_MODE_LEADING_ZEROS, 2);
+                ConvertIntToDecimalStringN(gStringVar1, ItemId_GetTMHMDisplayId(itemId) - ITEM_TM01 + 1, STR_CONV_MODE_LEADING_ZEROS, 2);
                 StringExpandPlaceholders(dest, gText_NumberVar1Clear7Var2);
             }
             break;
@@ -1023,7 +1023,7 @@ void BagMenu_ItemPrintCallback(u8 windowId, u16 index, s32 itemIndex, u8 y)
         itemId = BagGetItemIdByPocketPosition(gBagPositionStruct.pocket + 1, itemIndex);
         itemQuantity = BagGetQuantityByPocketPosition(gBagPositionStruct.pocket + 1, itemIndex);
 
-        if (itemId >= ITEM_HM01 && itemId <= ITEM_HM08)
+        if (ItemId_IsHM(itemId))
             BlitBitmapToWindow(windowId, gBagMenuHMIcon_Gfx, 9, y, 16, 12);
 
         if (gBagPositionStruct.pocket == BERRIES_POCKET)

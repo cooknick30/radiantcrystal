@@ -104,6 +104,10 @@ script BugCatchingContest_EventScript_Officer_EnterContest {
                 textcolor(MSG_COLOR_PREV)
                 setflag(FLAG_LEFT_MONS_WITH_CONTEST_OFFICER)
             }
+            else
+            {
+                clearflag(FLAG_LEFT_MONS_WITH_CONTEST_OFFICER)
+            }
     
             playbgm(MUS_BUG_CONTEST_PREP, 0)
             msgbox("Here are the PARK BALLS for the\n"

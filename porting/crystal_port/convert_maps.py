@@ -444,6 +444,34 @@ class TilesetBuilder:
 
 
 # ---------------------------------------------------------------------------
+# Crystal maps that replace an engine map of another name (the engine keeps
+# that map's id and folder, so code, heal locations and fly points still work).
+IN_PLACE = {
+    'PlayersHouse1F': 'NewBarkTown_PlayersHouse_1F', 'PlayersHouse2F': 'NewBarkTown_PlayersHouse_2F',
+    'ElmsHouse': 'NewBarkTown_ElmsHouse', 'PlayersNeighborsHouse': 'NewBarkTown_NeighborsHouse',
+    'ElmsLab': 'NewBarkTown_ProfessorElmsLab',
+    'CherrygroveGymSpeechHouse': 'CherrygroveCity_House1', 'GuideGentsHouse': 'CherrygroveCity_GuideGentsHouse',
+    'CherrygroveEvolutionSpeechHouse': 'CherrygroveCity_House2',
+    'KurtsHouse': 'AzaleaTown_KurtsHouse', 'CharcoalKiln': 'AzaleaTown_CharcoalKiln',
+    'EarlsPokemonAcademy': 'VioletCity_EarlsAcademy', 'VioletNicknameSpeechHouse': 'VioletCity_House1',
+    'VioletKylesHouse': 'VioletCity_House2',
+    'GoldenrodNameRater': 'GoldenrodCity_NameRatersHouse', 'BillsFamilysHouse': 'GoldenrodCity_BillsFamilysHouse',
+    'GoldenrodHappinessRater': 'GoldenrodCity_House1', 'GoldenrodPPSpeechHouse': 'GoldenrodCity_House2',
+    'GoldenrodDeptStoreRoof': 'GoldenrodCity_DeptStore_Rooftop',
+    'PokecomCenterAdminOfficeMobile': 'GoldenrodCity_PokecomCenterAdminRoom',
+    'Route30BerryHouse': 'Route30_BerryMansHouse', 'MrPokemonsHouse': 'Route30_MrPokemonsHouse',
+    'Route31VioletGate': 'Route31_Gatehouse', 'Route32RuinsOfAlphGate': 'Route32_Gatehouse',
+    'Route34IlexForestGate': 'Route34_IlexNorthGatehouse', 'IlexForestAzaleaGate': 'Route34_IlexEastGatehouse',
+    'DayCare': 'Route34_DayCare', 'Route35GoldenrodGate': 'Route35_GoldenrodGatehouse',
+    'Route35NationalParkGate': 'Route35_NationalParkGatehouse',
+    'Route36RuinsOfAlphGate': 'Route36_RuinsOfAlphGatehouse', 'Route36NationalParkGate': 'Route36_NationalParkGatehouse',
+    'DarkCaveVioletEntrance': 'DarkCave_South', 'DarkCaveBlackthornEntrance': 'DarkCave_B1F',
+    'NationalParkBugContest': 'NationalPark_BugCatchingContest',
+}
+# Engine maps that only share a name with a Crystal map; never replaced.
+KEEP_ENGINE = {'TradeCenter', 'Colosseum', 'UnionRoom', 'Pokecenter2F'}
+
+
 class MapConverter:
     def __init__(self, crystal, repo, targets):
         self.c = crystal
@@ -460,7 +488,7 @@ class MapConverter:
         if info is None:
             return None, None
         if info.label in self.targets:
-            return 'MAP_' + const, info.label
+            return self.dest_id(info.label), info.label
         if info.label in self.repo.map_ids:
             return self.repo.map_ids[info.label], info.label
         n = norm(info.label)
@@ -468,6 +496,22 @@ class MapConverter:
             if norm(name) == n:
                 return mid, name
         return None, info.label
+
+    def dest(self, label):
+        """Engine folder a Crystal map is written to."""
+        if label in KEEP_ENGINE:
+            return label
+        if label in IN_PLACE and IN_PLACE[label] in self.repo.map_ids:
+            return IN_PLACE[label]
+        n = norm(label)
+        for name in self.repo.map_ids:
+            if norm(name) == n and name not in KEEP_ENGINE:
+                return name
+        return label
+
+    def dest_id(self, label):
+        d = self.dest(label)
+        return self.repo.map_ids.get(d) or 'MAP_' + self.c.maps[label].const
 
     def _is_converted(self, name):
         f = self.repo.p('data/maps', name, 'scripts.pory')
@@ -477,6 +521,10 @@ class MapConverter:
         c, r = self.c, self.repo
         info = c.maps[label]
         rep = Report(label)
+        dest = self.dest(label)
+        old = {}
+        if os.path.exists(r.p('data/maps', dest, 'map.json')):
+            old = json.load(open(r.p('data/maps', dest, 'map.json')))
         ts = self.tilesets.get(info)
         blocks = c.blocks(info)
         W, H = info.width * 2, info.height * 2
@@ -500,7 +548,7 @@ class MapConverter:
                         rep.add('Field moves', f'{cname} square at ({bx * 2 + dx},{by * 2 + dy}) is solid until '
                                 f'{"Cut" if cname == "CUT_TREE" else "Whirlpool"} is wired up')
 
-        layout_dir = r.p('data/layouts', label)
+        layout_dir = r.p('data/layouts', dest)
         os.makedirs(layout_dir, exist_ok=True)
         with open(os.path.join(layout_dir, 'map.bin'), 'wb') as f:
             for row in grid:
@@ -508,13 +556,13 @@ class MapConverter:
         with open(os.path.join(layout_dir, 'border.bin'), 'wb') as f:
             f.write(struct.pack('<4H', *(entry(info.border_block, qi) for qi in range(4))))
 
-        layout_id = 'LAYOUT_' + info.const
+        layout_id = old.get('layout') or 'LAYOUT_' + info.const
         entry_json = OrderedDict([
-            ('id', layout_id), ('name', label + '_Layout'), ('width', W), ('height', H),
+            ('id', layout_id), ('name', dest + '_Layout'), ('width', W), ('height', H),
             ('border_width', 2), ('border_height', 2),
             ('primary_tileset', 'gTileset_General'), ('secondary_tileset', ts['label']),
-            ('border_filepath', f'data/layouts/{label}/border.bin'),
-            ('blockdata_filepath', f'data/layouts/{label}/map.bin')])
+            ('border_filepath', f'data/layouts/{dest}/border.bin'),
+            ('blockdata_filepath', f'data/layouts/{dest}/map.bin')])
         lays = r.layouts['layouts']
         for i, l in enumerate(lays):
             if l and l.get('id') == layout_id:
@@ -526,8 +574,8 @@ class MapConverter:
         ev = c.events(label)
         labels = c.labels(label)
         mj = OrderedDict()
-        mj['id'] = 'MAP_' + info.const
-        mj['name'] = label
+        mj['id'] = old.get('id') or 'MAP_' + info.const
+        mj['name'] = dest
         mj['layout'] = layout_id
         song = MUSIC.get(info.music)
         if not song:
@@ -566,6 +614,7 @@ class MapConverter:
         mj['connections'] = conns or None
 
         scripts = ScriptWriter(c, r, label, labels, rep, self.std_labels)
+        scripts.dest = dest
         scripts.setup(self.src, info, ev, ts, self.map_id)
 
         objs = []
@@ -647,14 +696,14 @@ class MapConverter:
                                     ('player_facing_dir', facing), ('script', scripts.sign_script(b['script']))]))
         mj['bg_events'] = bgs
 
-        mdir = r.p('data/maps', label)
+        mdir = r.p('data/maps', dest)
         os.makedirs(mdir, exist_ok=True)
         with open(os.path.join(mdir, 'map.json'), 'w') as f:
             json.dump(mj, f, indent=2)
             f.write('\n')
         scripts.write(os.path.join(mdir, 'scripts.pory'))
         es = r.p('data/event_scripts.s')
-        inc = f'\t.include "data/maps/{label}/scripts.inc"\n'
+        inc = f'\t.include "data/maps/{dest}/scripts.inc"\n'
         text = open(es).read()
         if inc not in text:
             anchor = '\t.include "data/maps/GoldenrodCity_DeptStore_B1F/scripts.inc"\n'
@@ -665,12 +714,12 @@ class MapConverter:
             r.groups[PORT_GROUP] = []
             r.groups['group_order'].append(PORT_GROUP)
         for g, maps in r.groups.items():
-            if g not in ('group_order', 'layouts_table_label') and label in maps and g != PORT_GROUP:
+            if g not in ('group_order', 'layouts_table_label') and dest in maps and g != PORT_GROUP:
                 break
         else:
-            if label not in r.groups[PORT_GROUP]:
-                r.groups[PORT_GROUP].append(label)
-        r.map_ids[label] = mj['id']
+            if dest not in r.groups[PORT_GROUP]:
+                r.groups[PORT_GROUP].append(dest)
+        r.map_ids[dest] = mj['id']
 
         os.makedirs(r.p('porting/crystal_port/reports'), exist_ok=True)
         rep.write(r.p('porting/crystal_port/reports', label + '.md'))
@@ -926,7 +975,7 @@ class ScriptWriter:
         out = [f'// Converted from pret/pokecrystal maps/{self.map}.asm by porting/crystal_port.',
                '// The raw block is translated command by command; "@ TODO" lines keep the',
                '// Crystal commands that have no equivalent yet.', '']
-        ms = [f'mapscripts {self.map}_MapScripts {{']
+        ms = [f'mapscripts {getattr(self, "dest", self.map)}_MapScripts {{']
         for kind, name in self.mapscripts.items():
             ms.append(f'    {kind}: {name}')
         if self.frame_table:

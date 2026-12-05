@@ -1077,3 +1077,5 @@ EventScript_ElevatorButton::
 	.include "data/maps/GoldenrodCity_DeptStore_Elevator/scripts.inc"
 
 	.include "data/maps/GoldenrodCity_DeptStore_B1F/scripts.inc"
+	.include "data/maps/Route37/scripts.inc"
+	.include "data/maps/EcruteakCity/scripts.inc"

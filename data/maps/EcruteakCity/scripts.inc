@@ -1,0 +1,164 @@
+EcruteakCity_MapScripts::
+	.byte 0
+
+
+EcruteakCityGramps1Script::
+	msgbox EcruteakCityGramps1Script_Text_0, MSGBOX_NPC
+	return
+
+
+EcruteakCityGramps2Script::
+	msgbox EcruteakCityGramps2Script_Text_0, MSGBOX_NPC
+	return
+
+
+EcruteakCityLass1Script::
+	msgbox EcruteakCityLass1Script_Text_0, MSGBOX_NPC
+	return
+
+
+EcruteakCityLass2Script::
+	end
+
+
+EcruteakCityFisherScript::
+	end
+
+
+EcruteakCityYoungsterScript::
+	msgbox EcruteakCityYoungsterScript_Text_0, MSGBOX_NPC
+	return
+
+
+EcruteakCityGramps3Script::
+	msgbox EcruteakCityGramps3Script_Text_0, MSGBOX_NPC
+	return
+
+
+EcruteakCitySign::
+	msgbox EcruteakCitySign_Text_0, MSGBOX_SIGN
+	return
+
+
+TinTowerSign::
+	msgbox TinTowerSign_Text_0, MSGBOX_SIGN
+	return
+
+
+EcruteakGymSign::
+	msgbox EcruteakGymSign_Text_0, MSGBOX_SIGN
+	return
+
+
+EcruteakDanceTheaterSign::
+	msgbox EcruteakDanceTheaterSign_Text_0, MSGBOX_SIGN
+	return
+
+
+BurnedTowerSign::
+	msgbox BurnedTowerSign_Text_0, MSGBOX_SIGN
+	return
+
+
+EcruteakCityPokecenterSign::
+	msgbox EcruteakCityPokecenterSign_Text_0, MSGBOX_SIGN
+	return
+
+
+EcruteakCityMartSign::
+	msgbox EcruteakCityMartSign_Text_0, MSGBOX_SIGN
+	return
+
+
+EcruteakCityHiddenHyperPotion::
+	end
+
+
+EcruteakCityGramps1Script_Text_0:
+	.string "ECRUTEAK used to\n"
+	.string "have two towers:\p"
+	.string "one each in the\n"
+	.string "east and west.$"
+
+EcruteakCityGramps2Script_Text_0:
+	.string "Ah, child.\n"
+	.string "Have you learned\p"
+	.string "to dance like the\n"
+	.string "KIMONO GIRLS?\p"
+	.string "If you go to their\n"
+	.string "DANCE THEATER, an\p"
+	.string "odd old man will\n"
+	.string "give you something\l"
+	.string "nice, I hear.$"
+
+EcruteakCityLass1Script_Text_0:
+	.string "I'm going to prac-\n"
+	.string "tice at the DANCE\p"
+	.string "THEATER. Care to\n"
+	.string "join me?$"
+
+EcruteakCityYoungsterScript_Text_0:
+	.string "I hear POKéMON are\n"
+	.string "rampaging at the\p"
+	.string "LAKE OF RAGE. I'd\n"
+	.string "like to see that.$"
+
+EcruteakCityGramps3Script_Text_0:
+	.string "In the distant\n"
+	.string "past…\p"
+	.string "This tower burned\n"
+	.string "in a fire. Three\p"
+	.string "nameless POKéMON\n"
+	.string "perished in it.\p"
+	.string "A rainbow-colored\n"
+	.string "POKéMON descended\p"
+	.string "from the sky and\n"
+	.string "resurrected them…\p"
+	.string "It's a legend that\n"
+	.string "has been passed\p"
+	.string "down by ECRUTEAK\n"
+	.string "GYM LEADERS.\p"
+	.string "Me?\p"
+	.string "I was a trainer\n"
+	.string "way back when.\l"
+	.string "Hohoho!$"
+
+EcruteakCitySign_Text_0:
+	.string "ECRUTEAK CITY\n"
+	.string "A Historical City\p"
+	.string "Where the Past\n"
+	.string "Meets the Present$"
+
+TinTowerSign_Text_0:
+	.string "TIN TOWER\p"
+	.string "A legendary POKé-\n"
+	.string "MON is said to\l"
+	.string "roost here.$"
+
+EcruteakGymSign_Text_0:
+	.string "ECRUTEAK CITY\n"
+	.string "POKéMON GYM\l"
+	.string "LEADER: MORTY\p"
+	.string "The Mystic Seer of\n"
+	.string "the Future$"
+
+EcruteakDanceTheaterSign_Text_0:
+	.string "ECRUTEAK DANCE\n"
+	.string "THEATER$"
+
+BurnedTowerSign_Text_0:
+	.string "BURNED TOWER\p"
+	.string "It was destroyed\n"
+	.string "by a mysterious\l"
+	.string "fire.\p"
+	.string "Please stay away,\n"
+	.string "as it is unsafe.$"
+
+EcruteakCityPokecenterSign_Text_0:
+	.string "Heal Your POKéMON!\n"
+	.string "POKéMON CENTER$"
+
+EcruteakCityMartSign_Text_0:
+	.string "For All Your\n"
+	.string "POKéMON Needs\p"
+	.string "POKéMON MART$"

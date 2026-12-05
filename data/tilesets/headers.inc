@@ -964,3 +964,27 @@ gTileset_RecoloredAzaleaGym::
 	.4byte gMetatileAttributes_AzaleaGym
 	.4byte InitTilesetAnim_AzaleaGym
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoVioletOutG4::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoVioletOutG4
+	.4byte gTilesetPalettes_CrystalJohtoVioletOutG4
+	.4byte gMetatiles_CrystalJohtoVioletOutG4
+	.4byte gMetatileAttributes_CrystalJohtoVioletOutG4
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalJohtoVioletOutG10::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalJohtoVioletOutG10
+	.4byte gTilesetPalettes_CrystalJohtoVioletOutG10
+	.4byte gMetatiles_CrystalJohtoVioletOutG10
+	.4byte gMetatileAttributes_CrystalJohtoVioletOutG10
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

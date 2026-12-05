@@ -1858,3 +1858,43 @@ gTilesetPalettes_RecoloredAzaleaGym::
 	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/10.gbapal"
 	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/11.gbapal"
 	.incbin "data/tilesets/secondary/recolored_azalea_gym/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalJohtoVioletOutG4::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalJohtoVioletOutG4::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_CrystalJohtoVioletOutG10::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CrystalJohtoVioletOutG10::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/palettes/12.gbapal"

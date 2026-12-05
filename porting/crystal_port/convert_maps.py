@@ -1,0 +1,851 @@
+#!/usr/bin/env python3
+"""Convert Pokémon Crystal maps from pret/pokecrystal into this engine.
+
+Geometry is exact: every Crystal 32x32 block becomes the same 2x2 grid of
+16x16 metatiles, so walls, ledges, grass, water, warps and NPC positions
+land on the same squares as in Crystal.
+
+Each Crystal tileset becomes an Emerald secondary tileset whose metatiles
+are Crystal's block quadrants, drawn with Crystal's own tiles and palettes.
+That gives a playable map immediately; upgrading the look later means
+redrawing a tileset's art, not touching any map.
+
+Usage (from the repository root):
+    python3 porting/crystal_port/convert_maps.py --crystal ../pokecrystal EcruteakCity Route37
+
+Writes data/layouts/<Map>/, data/maps/<Map>/, data/tilesets/secondary/crystal_*/,
+updates layouts.json, map_groups.json and the tileset .inc tables, and writes a
+report of everything that still needs a person to port to
+porting/crystal_port/reports/<Map>.md.
+"""
+import argparse
+import json
+import os
+import re
+import struct
+import sys
+from collections import OrderedDict
+
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from crystal import Crystal  # noqa: E402
+
+NUM_TILES_IN_PRIMARY = 640
+NUM_METATILES_IN_PRIMARY = 640
+MAX_SECONDARY = 1024 - 640
+FIRST_PAL_SLOT = 7  # secondary palettes are 7..12
+PORT_GROUP = 'gMapGroup_CrystalPort'
+
+# ---------------------------------------------------------------------------
+# Crystal collision -> (behavior, impassable, elevation)
+WATER = ('MB_POND_WATER', False, 1)
+COLLISION = {
+    'FLOOR': ('MB_NORMAL', False, 3),
+    'WALL': ('MB_NORMAL', True, 3),
+    'TALL_GRASS': ('MB_TALL_GRASS', False, 3),
+    'LONG_GRASS': ('MB_TALL_GRASS', False, 3),
+    'WATER': WATER, 'WATER_21': WATER,
+    'BUOY': ('MB_NORMAL', True, 1),
+    'WHIRLPOOL': ('MB_NORMAL', True, 1),  # needs Whirlpool support
+    'WATERFALL': ('MB_WATERFALL', False, 1),
+    'WATERFALL_UP': ('MB_WATERFALL', False, 1),
+    'ICE': ('MB_ICE', False, 3),
+    'PIT': ('MB_CRACKED_FLOOR_HOLE', False, 3),
+    'HOP_DOWN': ('MB_JUMP_SOUTH', False, 3),
+    'HOP_LEFT': ('MB_JUMP_WEST', False, 3),
+    'HOP_RIGHT': ('MB_JUMP_EAST', False, 3),
+    'HOP_DOWN_LEFT': ('MB_JUMP_SOUTHWEST', False, 3),
+    'HOP_DOWN_RIGHT': ('MB_JUMP_SOUTHEAST', False, 3),
+    'UP_WALL': ('MB_IMPASSABLE_NORTH', False, 3),
+    'LEFT_WALL': ('MB_IMPASSABLE_WEST', False, 3),
+    'RIGHT_WALL': ('MB_IMPASSABLE_EAST', False, 3),
+    'DOOR': ('MB_NON_ANIMATED_DOOR', False, 3),
+    'STAIRCASE': ('MB_NON_ANIMATED_DOOR', False, 3),
+    'CAVE': ('MB_NON_ANIMATED_DOOR', False, 3),
+    'WARP_PANEL': ('MB_NON_ANIMATED_DOOR', False, 3),
+    'LADDER': ('MB_LADDER', False, 3),
+    'WARP_CARPET_DOWN': ('MB_SOUTH_ARROW_WARP', False, 3),
+    'WARP_CARPET_UP': ('MB_NORTH_ARROW_WARP', False, 3),
+    'WARP_CARPET_LEFT': ('MB_WEST_ARROW_WARP', False, 3),
+    'WARP_CARPET_RIGHT': ('MB_EAST_ARROW_WARP', False, 3),
+    'COUNTER': ('MB_COUNTER', True, 3),
+    'BOOKSHELF': ('MB_BOOKSHELF', True, 3),
+    'MART_SHELF': ('MB_SHOP_SHELF', True, 3),
+    'PC': ('MB_PC', True, 3),
+    'RADIO': ('MB_RADIO', True, 3),
+    'TOWN_MAP': ('MB_REGION_MAP', True, 3),
+    'TV': ('MB_TELEVISION', True, 3),
+    'WINDOW': ('MB_WINDOW', True, 3),
+    'INCENSE_BURNER': ('MB_NORMAL', True, 3),
+    'HEADBUTT_TREE': ('MB_HEADBUTT_TREE', True, 3),
+    'CUT_TREE': ('MB_NORMAL', True, 3),  # needs a cuttable-tree object
+}
+
+
+def collision(name):
+    if name in COLLISION:
+        return COLLISION[name]
+    # Unnamed values: Crystal treats low nibble 7/F as solid.
+    try:
+        v = int(name, 16)
+    except ValueError:
+        return ('MB_NORMAL', True, 3)
+    return ('MB_NORMAL', (v & 0xF) in (7, 0xF), 3)
+
+
+DIRECTIONS = {'north': 'up', 'south': 'down', 'west': 'left', 'east': 'right'}
+
+MOVEMENT = {
+    'SPRITEMOVEDATA_STANDING_DOWN': 'MOVEMENT_TYPE_FACE_DOWN',
+    'SPRITEMOVEDATA_STANDING_UP': 'MOVEMENT_TYPE_FACE_UP',
+    'SPRITEMOVEDATA_STANDING_LEFT': 'MOVEMENT_TYPE_FACE_LEFT',
+    'SPRITEMOVEDATA_STANDING_RIGHT': 'MOVEMENT_TYPE_FACE_RIGHT',
+    'SPRITEMOVEDATA_WANDER': 'MOVEMENT_TYPE_WANDER_AROUND',
+    'SPRITEMOVEDATA_SWIM_WANDER': 'MOVEMENT_TYPE_WANDER_AROUND',
+    'SPRITEMOVEDATA_WALK_UP_DOWN': 'MOVEMENT_TYPE_WANDER_UP_AND_DOWN',
+    'SPRITEMOVEDATA_WALK_LEFT_RIGHT': 'MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT',
+    'SPRITEMOVEDATA_SPINRANDOM_SLOW': 'MOVEMENT_TYPE_LOOK_AROUND',
+    'SPRITEMOVEDATA_SPINRANDOM_FAST': 'MOVEMENT_TYPE_LOOK_AROUND',
+    'SPRITEMOVEDATA_SPINCLOCKWISE': 'MOVEMENT_TYPE_ROTATE_CLOCKWISE',
+    'SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE': 'MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE',
+    'SPRITEMOVEDATA_STILL': 'MOVEMENT_TYPE_NONE',
+    'SPRITEMOVEDATA_POKEMON': 'MOVEMENT_TYPE_FACE_DOWN',
+    'SPRITEMOVEDATA_SUDOWOODO': 'MOVEMENT_TYPE_FACE_DOWN',
+    'SPRITEMOVEDATA_BIGDOLL': 'MOVEMENT_TYPE_NONE',
+    'SPRITEMOVEDATA_BIGDOLLSYM': 'MOVEMENT_TYPE_NONE',
+    'SPRITEMOVEDATA_BIGDOLLASYM': 'MOVEMENT_TYPE_NONE',
+    'SPRITEMOVEDATA_SMASHABLE_ROCK': 'MOVEMENT_TYPE_NONE',
+    'SPRITEMOVEDATA_STRENGTH_BOULDER': 'MOVEMENT_TYPE_NONE',
+}
+
+# Crystal sprite -> nearest existing overworld graphic. Entries mapped to a
+# stand-in are listed in each report so the art can be drawn later.
+SPRITES = {
+    'GAMEBOY_KID': 'GAMEBOY_KID', 'RIVAL': 'RIVAL', 'OAK': 'PROF_OAK', 'RED': 'RED',
+    'BILL': 'BILL', 'KURT': 'KURT', 'MOM': 'MOM', 'ELM': 'PROF_ELM',
+    'FALKNER': 'FALKNER', 'WHITNEY': 'WHITNEY', 'BUGSY': 'BUGSY',
+    'BUG_CATCHER': 'BUG_CATCHER', 'YOUNGSTER': 'YOUNGSTER', 'LASS': 'LASS',
+    'SUPER_NERD': 'SUPER_NERD', 'POKEFAN_F': 'POKEFAN_F', 'NURSE': 'NURSE',
+    'LINK_RECEPTIONIST': 'LINK_RECEPTIONIST', 'SCIENTIST': 'SCIENTIST', 'SAGE': 'SAGE',
+    'GENTLEMAN': 'GENTLEMAN', 'BLACK_BELT': 'BLACK_BELT', 'OFFICER': 'OFFICER',
+    'SLOWPOKE': 'SLOWPOKE', 'SAILOR': 'SAILOR', 'SUDOWOODO': 'SUDOWOODO',
+    'PIKACHU': 'PIKACHU', 'JIGGLYPUFF': 'JIGGLYPUFF', 'BUTTERFREE': 'BUTTERFREE',
+    'LUGIA': 'LUGIA', 'HO_OH': 'HOOH', 'STANDING_YOUNGSTER': 'YOUNGSTER',
+    'POKE_BALL': 'ITEM_BALL', 'ROCK': 'BREAKABLE_ROCK', 'BOULDER': 'PUSHABLE_BOULDER',
+    'FISHER': 'FISHERMAN', 'GRAMPS': 'OLD_MAN', 'GRANNY': 'OLD_WOMAN',
+    'SWIMMER_GUY': 'SWIMMER_M', 'SWIMMER_GIRL': 'SWIMMER_F',
+    'ROCKET': 'ROCKET_GRUNT_M', 'ROCKET_GIRL': 'ROCKET_GRUNT_F', 'CLERK': 'MART_EMPLOYEE',
+    'POKEFAN_M': 'FAT_MAN', 'RECEPTIONIST': 'LINK_RECEPTIONIST',
+}
+STAND_INS = {
+    'COOLTRAINER_M': 'MAN_3', 'COOLTRAINER_F': 'WOMAN_5', 'TWIN': 'LITTLE_GIRL',
+    'TEACHER': 'WOMAN_2', 'BEAUTY': 'WOMAN_4', 'ROCKER': 'MAN_5', 'KIMONO_GIRL': 'WOMAN_3',
+    'FISHING_GURU': 'OLD_MAN', 'BIKER': 'MAN_5', 'PHARMACIST': 'MAN_1', 'GYM_GUIDE': 'MAN_2',
+    'CAPTAIN': 'SAILOR', 'ELDER': 'SAGE', 'CAL': 'MAN_3',
+}
+
+MUSIC = {
+    'MUSIC_NEW_BARK_TOWN': 'MUS_NEW_BARK', 'MUSIC_ROUTE_29': 'MUS_ROUTE29',
+    'MUSIC_CHERRYGROVE_CITY': 'MUS_CHERRYGROVE', 'MUSIC_ROUTE_30': 'MUS_ROUTE30',
+    'MUSIC_VIOLET_CITY': 'MUS_VIOLET', 'MUSIC_AZALEA_TOWN': 'MUS_AZALEA',
+    'MUSIC_GOLDENROD_CITY': 'MUS_GOLDENROD', 'MUSIC_ROUTE_34': 'MUS_ROUTE34',
+    'MUSIC_ROUTE_36': 'MUS_ROUTE34', 'MUSIC_ROUTE_37': 'MUS_GSC_ROUTE38',
+    'MUSIC_POKEMON_CENTER': 'MUS_POKE_CENTER', 'MUSIC_GYM': 'MUS_GYM',
+    'MUSIC_UNION_CAVE': 'MUS_UNION_CAVE', 'MUSIC_DARK_CAVE': 'MUS_DARK_CAVE',
+    'MUSIC_RUINS_OF_ALPH_INTERIOR': 'MUS_RUINS_OF_ALPH', 'MUSIC_SPROUT_TOWER': 'MUS_SPROUT_TOWER',
+    'MUSIC_NATIONAL_PARK': 'MUS_NATIONAL_PARK', 'MUSIC_ELM_LAB': 'MUS_ELMS_LAB',
+    'MUSIC_MOM': 'MUS_MOMS_THEME', 'MUSIC_GAME_CORNER': 'MUS_GAME_CORNER',
+    'MUSIC_POKECOM_CENTER': 'MUS_POKECOM_CENTER', 'MUSIC_ROCKET_HIDEOUT': 'MUS_RG_ROCKET_HIDEOUT',
+    'MUSIC_VICTORY_ROAD': 'MUS_VICTORY_ROAD', 'MUSIC_PEWTER_CITY': 'MUS_PEWTER',
+    'MUSIC_ROCKET_OVERTURE': 'MUS_ROCKET_TAKEOVER', 'MUSIC_BUG_CATCHING_CONTEST': 'MUS_BUG_CATCHING_CONTEST',
+    'MUSIC_HALL_OF_FAME': 'MUS_HALL_OF_FAME_ROOM', 'MUSIC_ROUTE_1': 'MUS_RG_ROUTE1',
+    'MUSIC_ROUTE_3': 'MUS_RG_ROUTE3', 'MUSIC_ROUTE_12': 'MUS_RG_ROUTE11',
+    'MUSIC_PALLET_TOWN': 'MUS_RG_PALLET', 'MUSIC_VIRIDIAN_CITY': 'MUS_RG_PEWTER',
+    'MUSIC_CELADON_CITY': 'MUS_RG_CELADON', 'MUSIC_LAVENDER_TOWN': 'MUS_RG_LAVENDER',
+    'MUSIC_VERMILION_CITY': 'MUS_RG_VERMILLION', 'MUSIC_MT_MOON': 'MUS_RG_MT_MOON',
+    'MUSIC_OAK': 'MUS_OAKS_THEME', 'MUSIC_LAKE_OF_RAGE_ROCKET_RADIO': 'MUS_ROCKET_TAKEOVER',
+    'MUSIC_CHERRYGROVE_CITY_': 'MUS_CHERRYGROVE',
+}
+MUSIC_FALLBACK = {'TOWN': 'MUS_VIOLET', 'ROUTE': 'MUS_ROUTE30', 'INDOOR': 'MUS_VIOLET',
+                  'GATE': 'MUS_VIOLET', 'CAVE': 'MUS_UNION_CAVE', 'DUNGEON': 'MUS_UNION_CAVE'}
+
+MAP_TYPES = {'TOWN': 'MAP_TYPE_TOWN', 'ROUTE': 'MAP_TYPE_ROUTE', 'INDOOR': 'MAP_TYPE_INDOOR',
+             'GATE': 'MAP_TYPE_INDOOR', 'CAVE': 'MAP_TYPE_UNDERGROUND',
+             'DUNGEON': 'MAP_TYPE_UNDERGROUND', 'ENVIRONMENT_5': 'MAP_TYPE_INDOOR'}
+
+STD_TEXT = {'PokecenterSignScript': 'PokecenterSignText', 'MartSignScript': 'MartSignText'}
+
+
+def norm(s):
+    s = s.lower().replace('pokemoncenter', 'pokecenter').replace('_', '')
+    return re.sub(r'(city|town)', '', s)
+
+
+def snake(label):
+    """Route37 -> ROUTE_37 style, only used for new names."""
+    s = re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])', '_', label)
+    return s.upper()
+
+
+def write_jasc(path, colors):
+    lines = ['JASC-PAL', '0100', '16'] + ['%d %d %d' % c for c in colors]
+    with open(path, 'w', newline='\r\n') as f:
+        f.write('\n'.join(lines) + '\n')
+
+
+def to8(c):
+    r, g, b = c
+    return (r * 255 // 31, g * 255 // 31, b * 255 // 31)
+
+
+class Repo:
+    def __init__(self, root):
+        self.root = root
+        self.layouts = json.load(open(self.p('data/layouts/layouts.json')))
+        self.groups = json.load(open(self.p('data/maps/map_groups.json')))
+        self.map_ids = {}
+        for name in os.listdir(self.p('data/maps')):
+            f = self.p('data/maps', name, 'map.json')
+            if os.path.exists(f):
+                self.map_ids[name] = json.load(open(f))['id']
+        self.items = set(re.findall(r'#define (ITEM_\w+)', open(self.p('include/constants/items.h')).read()))
+        self.flags = set(re.findall(r'#define (FLAG_\w+)', open(self.p('include/constants/flags.h')).read()))
+        self.gfx = set(re.findall(r'#define (OBJ_EVENT_GFX_\w+)', open(self.p('include/constants/event_objects.h')).read()))
+        self.songs = set(re.findall(r'#define (MUS_\w+)', open(self.p('include/constants/songs.h')).read()))
+        self.mapsecs = set(re.findall(r'(MAPSEC_\w+)', open(self.p('include/constants/region_map_sections.h')).read()))
+        self.fruit = set(re.findall(r'#define (FRUIT_TREE_\w+)', open(self.p('include/constants/fruit_trees.h')).read()))
+
+    def p(self, *a):
+        return os.path.join(self.root, *a)
+
+    def save(self):
+        with open(self.p('data/layouts/layouts.json'), 'w') as f:
+            json.dump(self.layouts, f, indent=2)
+            f.write('\n')
+        with open(self.p('data/maps/map_groups.json'), 'w') as f:
+            json.dump(self.groups, f, indent=2)
+            f.write('\n')
+
+
+class Report:
+    def __init__(self, label):
+        self.label = label
+        self.items = OrderedDict()
+
+    def add(self, section, line):
+        self.items.setdefault(section, []).append(line)
+
+    def write(self, path):
+        out = [f'# {self.label}: items left to port by hand', '']
+        if not self.items:
+            out.append('Nothing left: every event converted automatically.')
+        for sec, lines in self.items.items():
+            out.append(f'## {sec}')
+            out.append('')
+            out.extend(f'- {l}' for l in lines)
+            out.append('')
+        open(path, 'w').write('\n'.join(out))
+
+
+# ---------------------------------------------------------------------------
+class TilesetBuilder:
+    """One Emerald secondary tileset per (Crystal tileset, roof, palette set)."""
+
+    def __init__(self, crystal, repo):
+        self.c = crystal
+        self.repo = repo
+        self.built = {}
+
+    def key(self, info):
+        roof = self.c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
+        pals = self.c.map_palettes(info)
+        pal_sig = tuple(tuple(map(tuple, pals[n])) for n in self.c.PAL_NAMES)
+        return (info.tileset, roof, pal_sig)
+
+    def get(self, info):
+        k = self.key(info)
+        if k not in self.built:
+            self.built[k] = self._build(info, *k)
+        return self.built[k]
+
+    def _name(self, info, roof):
+        base = self.c.tileset_name(info.tileset)
+        env = {'TOWN': 'out', 'ROUTE': 'out', 'INDOOR': 'in', 'GATE': 'in'}.get(info.environment, 'cave')
+        parts = ['crystal', base]
+        if roof:
+            parts.append(roof)
+        parts.append(env)
+        if env == 'out':
+            parts.append('g%d' % info.group)
+        return '_'.join(parts)
+
+    def _build(self, info, tileset_const, roof, _sig):
+        name = self._name(info, roof)
+        camel = ''.join(w.capitalize() for w in name.split('_'))
+        ts = self.c.tileset(tileset_const)
+        palmap = ts['palmap']
+        roof_tiles = self.c.roof_pixels(roof) if roof else None
+        gbc_pals = self.c.map_palettes(info)
+
+        pal_index = {n: i for i, n in enumerate(self.c.PAL_NAMES)}
+
+        def tile_pal(tid):
+            p = palmap[tid] if tid < len(palmap) else 'GRAY'
+            return pal_index.get(p, 0)
+
+        def pixels(tid):
+            if roof_tiles and 0x0A <= tid < 0x0A + 9:
+                return roof_tiles[tid - 0x0A]
+            return self.c.tile_pixels(ts, tid)
+
+        # Tiles: 0 is blank (transparent), then one GBA tile per Crystal tile id used.
+        tiles = [[[0] * 8 for _ in range(8)]]
+        tile_slot = {}
+
+        def gba_tile(tid):
+            if tid in tile_slot:
+                return tile_slot[tid]
+            p = tile_pal(tid)
+            px = pixels(tid)
+            if px is None:
+                px = [[0] * 8 for _ in range(8)]
+            base = 1 + (p % 3) * 4
+            tiles.append([[base + v for v in row] for row in px])
+            tile_slot[tid] = (len(tiles) - 1, FIRST_PAL_SLOT + p // 3)
+            return tile_slot[tid]
+
+        meta = ts['metatiles']
+        coll = ts['collision']
+        quad_ids = {}
+        metatiles = []
+        attrs = []
+        block_quads = []
+        for b in range(len(meta) // 16):
+            blk = meta[b * 16:b * 16 + 16]
+            cl = coll[b] if b < len(coll) else ['WALL'] * 4
+            quads = []
+            for qi, (qx, qy) in enumerate(((0, 0), (2, 0), (0, 2), (2, 2))):
+                tids = tuple(blk[(qy + dy) * 4 + qx + dx] for dy in (0, 1) for dx in (0, 1))
+                c = cl[qi]
+                key = (tids, c)
+                if key not in quad_ids:
+                    entries = []
+                    for tid in tids:
+                        slot, pal = gba_tile(tid)
+                        entries.append((NUM_TILES_IN_PRIMARY + slot) | (pal << 12))
+                    entries += [NUM_TILES_IN_PRIMARY] * 4  # empty top layer
+                    metatiles.append(entries)
+                    behavior, _, _ = collision(c)
+                    attrs.append(behavior)
+                    quad_ids[key] = len(metatiles) - 1
+                quads.append((quad_ids[key], c))
+            block_quads.append(quads)
+
+        if len(metatiles) > MAX_SECONDARY or len(tiles) > MAX_SECONDARY:
+            raise SystemExit(f'{name}: {len(metatiles)} metatiles / {len(tiles)} tiles exceed {MAX_SECONDARY}')
+
+        out = self.repo.p('data/tilesets/secondary', name)
+        os.makedirs(os.path.join(out, 'palettes'), exist_ok=True)
+
+        # tiles.png: 16 tiles per row, indexed color
+        rows = (len(tiles) + 15) // 16
+        img = Image.new('P', (128, rows * 8), 0)
+        px = img.load()
+        for i, t in enumerate(tiles):
+            tx, ty = (i % 16) * 8, (i // 16) * 8
+            for y in range(8):
+                for x in range(8):
+                    px[tx + x, ty + y] = t[y][x]
+        # Preview palette: the first packed slot is enough for gbagfx, which only reads indices.
+        flat = []
+        for i in range(16):
+            flat += [i * 16, i * 16, i * 16]
+        img.putpalette(flat)
+        img.save(os.path.join(out, 'tiles.png'))
+
+        # palettes 07..12: three Crystal palettes packed per GBA palette
+        names = self.c.PAL_NAMES
+        for slot in range(6):
+            colors = [(0, 0, 0)] * 16
+            for k in range(3):
+                gi = slot * 3 + k
+                if gi < len(names):
+                    pal = gbc_pals[names[gi]]
+                    if k == 0:
+                        colors[0] = to8(pal[0])
+                    for s in range(4):
+                        colors[1 + k * 4 + s] = to8(pal[s])
+            write_jasc(os.path.join(out, 'palettes', '%02d.pal' % (FIRST_PAL_SLOT + slot)), colors)
+
+        with open(os.path.join(out, 'metatiles.bin'), 'wb') as f:
+            for e in metatiles:
+                f.write(struct.pack('<8H', *e))
+        behaviors = self._behavior_values()
+        with open(os.path.join(out, 'metatile_attributes.bin'), 'wb') as f:
+            for b in attrs:
+                f.write(struct.pack('<H', behaviors[b]))  # layer type NORMAL (0)
+
+        self._register(name, camel)
+        return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
+                    metatiles=len(metatiles), tiles=len(tiles))
+
+    def _behavior_values(self):
+        if hasattr(self, '_bv'):
+            return self._bv
+        vals = {}
+        for m in re.finditer(r'#define (MB_\w+)\s+(0x[0-9A-Fa-f]+|\d+)',
+                             open(self.repo.p('include/constants/metatile_behaviors.h')).read()):
+            vals[m.group(1)] = int(m.group(2), 0)
+        self._bv = vals
+        return vals
+
+    def _register(self, name, camel):
+        r = self.repo
+        d = f'data/tilesets/secondary/{name}'
+        gfx = r.p('data/tilesets/graphics.inc')
+        text = open(gfx).read()
+        if f'gTilesetTiles_{camel}::' not in text:
+            pal_lines = ''.join(f'\t.incbin "data/tilesets/primary/general/palettes/{i:02d}.gbapal"\n' for i in range(7))
+            pal_lines += ''.join(f'\t.incbin "{d}/palettes/{i:02d}.gbapal"\n' for i in range(7, 13))
+            add = (f'\n\t.align 2\ngTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp.lz"\n'
+                   f'\n\t.align 2\ngTilesetPalettes_{camel}::\n{pal_lines}')
+            open(gfx, 'a').write(add)
+        mt = r.p('data/tilesets/metatiles.inc')
+        text = open(mt).read()
+        if f'gMetatiles_{camel}::' not in text:
+            open(mt, 'a').write(f'\n\t.align 1\ngMetatiles_{camel}::\n\t.incbin "{d}/metatiles.bin"\n'
+                                f'\n\t.align 1\ngMetatileAttributes_{camel}::\n\t.incbin "{d}/metatile_attributes.bin"\n')
+        hd = r.p('data/tilesets/headers.inc')
+        text = open(hd).read()
+        if f'gTileset_{camel}::' not in text:
+            if not text.endswith('\n'):
+                text += '\n'
+            text += (f'\n\t.align 2\ngTileset_{camel}::\n\t.byte TRUE @ is compressed\n'
+                     f'\t.byte TRUE @ is secondary tileset\n\t.2byte 0 @ padding\n'
+                     f'\t.4byte gTilesetTiles_{camel}\n\t.4byte gTilesetPalettes_{camel}\n'
+                     f'\t.4byte gMetatiles_{camel}\n\t.4byte gMetatileAttributes_{camel}\n'
+                     f'\t.4byte NULL @ animation callback\n\t.4byte NULL @ palette overrides\n')
+            open(hd, 'w').write(text)
+
+
+# ---------------------------------------------------------------------------
+class MapConverter:
+    def __init__(self, crystal, repo, targets):
+        self.c = crystal
+        self.repo = repo
+        self.tilesets = TilesetBuilder(crystal, repo)
+        self.targets = set(targets)
+        self.std_labels = crystal_std_labels(crystal)
+
+    # Map id for a Crystal map constant, whether converted now, before, or
+    # already present in the engine under another name.
+    def map_id(self, const):
+        info = self.c.by_const.get(const)
+        if info is None:
+            return None, None
+        if info.label in self.targets:
+            return 'MAP_' + const, info.label
+        if info.label in self.repo.map_ids:
+            return self.repo.map_ids[info.label], info.label
+        n = norm(info.label)
+        for name, mid in self.repo.map_ids.items():
+            if norm(name) == n:
+                return mid, name
+        return None, info.label
+
+    def _is_converted(self, name):
+        f = self.repo.p('data/maps', name, 'scripts.pory')
+        return os.path.exists(f) and 'by porting/crystal_port' in open(f).read()[:200]
+
+    def convert(self, label):
+        c, r = self.c, self.repo
+        info = c.maps[label]
+        rep = Report(label)
+        ts = self.tilesets.get(info)
+        blocks = c.blocks(info)
+        W, H = info.width * 2, info.height * 2
+
+        def entry(block, qi):
+            mid, cname = ts['block_quads'][block][qi]
+            _, solid, elev = collision(cname)
+            return (NUM_METATILES_IN_PRIMARY + mid) | ((1 if solid else 0) << 10) | (elev << 12)
+
+        grid = [[0] * W for _ in range(H)]
+        for by in range(info.height):
+            for bx in range(info.width):
+                b = blocks[by * info.width + bx]
+                if b >= len(ts['block_quads']):
+                    rep.add('Layout', f'block {b:#x} at ({bx},{by}) is outside the tileset')
+                    b = 0
+                for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
+                    grid[by * 2 + dy][bx * 2 + dx] = entry(b, qi)
+                    cname = ts['block_quads'][b][qi][1]
+                    if cname in ('CUT_TREE', 'WHIRLPOOL'):
+                        rep.add('Field moves', f'{cname} square at ({bx * 2 + dx},{by * 2 + dy}) is solid until '
+                                f'{"Cut" if cname == "CUT_TREE" else "Whirlpool"} is wired up')
+
+        layout_dir = r.p('data/layouts', label)
+        os.makedirs(layout_dir, exist_ok=True)
+        with open(os.path.join(layout_dir, 'map.bin'), 'wb') as f:
+            for row in grid:
+                f.write(struct.pack('<%dH' % W, *row))
+        with open(os.path.join(layout_dir, 'border.bin'), 'wb') as f:
+            f.write(struct.pack('<4H', *(entry(info.border_block, qi) for qi in range(4))))
+
+        layout_id = 'LAYOUT_' + info.const
+        entry_json = OrderedDict([
+            ('id', layout_id), ('name', label + '_Layout'), ('width', W), ('height', H),
+            ('border_width', 2), ('border_height', 2),
+            ('primary_tileset', 'gTileset_General'), ('secondary_tileset', ts['label']),
+            ('border_filepath', f'data/layouts/{label}/border.bin'),
+            ('blockdata_filepath', f'data/layouts/{label}/map.bin')])
+        lays = r.layouts['layouts']
+        for i, l in enumerate(lays):
+            if l and l.get('id') == layout_id:
+                lays[i] = entry_json
+                break
+        else:
+            lays.append(entry_json)
+
+        ev = c.events(label)
+        labels = c.labels(label)
+        mj = OrderedDict()
+        mj['id'] = 'MAP_' + info.const
+        mj['name'] = label
+        mj['layout'] = layout_id
+        song = MUSIC.get(info.music)
+        if not song:
+            guess = 'MUS_' + info.music[len('MUSIC_'):].replace('_CITY', '').replace('_TOWN', '').replace('_', '')
+            song = guess if guess in r.songs else MUSIC_FALLBACK.get(info.environment, 'MUS_VIOLET')
+            if song != guess:
+                rep.add('Music', f'{info.music} has no GBA arrangement yet; using {song}')
+        mj['music'] = song
+        sec = 'MAPSEC_' + info.landmark[len('LANDMARK_'):]
+        if sec not in r.mapsecs:
+            rep.add('Map header', f'{info.landmark} has no region map section; using MAPSEC_NONE')
+            sec = 'MAPSEC_NONE'
+        mj['region_map_section'] = sec
+        mj['requires_flash'] = False  # set by hand for Dark Cave etc. (Crystal does this in scripts)
+        outdoor = info.environment in ('TOWN', 'ROUTE')
+        mj['weather'] = 'WEATHER_SUNNY' if outdoor else 'WEATHER_NONE'
+        mj['map_type'] = MAP_TYPES.get(info.environment, 'MAP_TYPE_INDOOR')
+        mj['allow_cycling'] = info.environment not in ('INDOOR', 'GATE')
+        mj['allow_escaping'] = info.environment in ('CAVE', 'DUNGEON')
+        mj['allow_running'] = False
+        mj['show_map_name'] = outdoor or info.environment in ('CAVE', 'DUNGEON')
+        mj['floor_number'] = 0
+        mj['phone_service'] = c.header[label].get('phone', 'FALSE') != 'TRUE'
+        mj['battle_scene'] = 'MAP_BATTLE_SCENE_NORMAL'
+
+        conns = []
+        for cn in info.connections:
+            mid, name = self.map_id(cn.const)
+            if mid is None:
+                rep.add('Connections', f'{cn.direction} to {cn.label}: map not converted yet, connection left out')
+                continue
+            if name not in self.targets and not self._is_converted(name):
+                rep.add('Connections', f'{cn.direction} to {name}: that map still uses the older enlarged layout, '
+                        f'so the seam will not line up until it is reconverted')
+            conns.append(OrderedDict([('direction', DIRECTIONS[cn.direction]), ('offset', cn.offset * 2), ('map', mid)]))
+        mj['connections'] = conns or None
+
+        scripts = ScriptWriter(c, r, label, labels, rep, self.std_labels)
+
+        objs = []
+        for i, o in enumerate(ev.objects, 1):
+            sprite = o['sprite'][len('SPRITE_'):]
+            gfx = SPRITES.get(sprite)
+            if not gfx:
+                gfx = STAND_INS.get(sprite, 'MAN_1')
+                rep.add('Sprites', f'object {i} ({o["script"]}): SPRITE_{sprite} has no GBA sprite; stand-in OBJ_EVENT_GFX_{gfx}')
+            gfx = 'OBJ_EVENT_GFX_' + gfx
+            if gfx not in r.gfx:
+                rep.add('Sprites', f'object {i}: {gfx} is not defined; using OBJ_EVENT_GFX_MAN_1')
+                gfx = 'OBJ_EVENT_GFX_MAN_1'
+            move = MOVEMENT.get(o['move'], 'MOVEMENT_TYPE_FACE_DOWN')
+            if o['move'] not in MOVEMENT:
+                rep.add('Movement', f'object {i}: {o["move"]} mapped to FACE_DOWN')
+            if o['h1'] != '-1' or o['h2'] != '-1':
+                rep.add('Time of day', f'object {i} ({o["script"]}) only appears at hours/period {o["h1"]},{o["h2"]}; shown all day for now')
+            trainer_type = 'TRAINER_TYPE_NONE'
+            sight = 0
+            script_label = scripts.object_script(o, i)
+            if o['type'] == 'OBJECTTYPE_TRAINER':
+                rep.add('Trainers', f'object {i} {o["script"]}: battle not wired yet (needs the trainer data converter); talks only')
+            flag = scripts.flag(o['flag'], f'object {i}')
+            objs.append(OrderedDict([
+                ('type', 'original'), ('graphics_id', gfx), ('in_connection', False),
+                ('x', o['x']), ('y', o['y']), ('elevation', 3), ('movement_type', move),
+                ('movement_range_x', o['rx']), ('movement_range_y', o['ry']),
+                ('trainer_type', trainer_type), ('trainer_sight_or_berry_tree_id', str(sight)),
+                ('script', script_label), ('flag', flag)]))
+        mj['object_events'] = objs
+
+        warps = []
+        for i, w in enumerate(ev.warps):
+            mid, name = self.map_id(w['dest'])
+            if mid is None:
+                rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {w["dest"]}: map not converted yet, points at MAP_UNDEFINED')
+                mid = 'MAP_UNDEFINED'
+            elif name not in self.targets and not self._is_converted(name):
+                rep.add('Warps', f'warp {i} at ({w["x"]},{w["y"]}) to {name}: check the warp number, that map was laid out separately')
+            warps.append(OrderedDict([('x', w['x']), ('y', w['y']), ('elevation', 0),
+                                      ('dest_map', mid), ('dest_warp_id', str(w['idx'] - 1))]))
+        mj['warp_events'] = warps
+
+        coords = []
+        for i, ce in enumerate(ev.coords):
+            var = f'VAR_{info.const}_SCENE'
+            rep.add('Scenes', f'coord event {i} at ({ce["x"]},{ce["y"]}) runs {ce["script"]} in {ce["scene"]}: '
+                    f'needs a scene variable ({var}) and the script ported')
+            scripts.stub(ce['script'], 'coord event')
+        mj['coord_events'] = coords
+
+        bgs = []
+        for i, b in enumerate(ev.bgs):
+            if b['kind'] == 'BGEVENT_ITEM':
+                item, flag = scripts.hidden_item(b['script'])
+                if item:
+                    bgs.append(OrderedDict([('type', 'hidden_item'), ('x', b['x']), ('y', b['y']), ('elevation', 3),
+                                            ('item', item), ('flag', flag)]))
+                    continue
+            facing = {'BGEVENT_UP': 'BG_EVENT_PLAYER_FACING_NORTH', 'BGEVENT_DOWN': 'BG_EVENT_PLAYER_FACING_SOUTH',
+                      'BGEVENT_LEFT': 'BG_EVENT_PLAYER_FACING_WEST', 'BGEVENT_RIGHT': 'BG_EVENT_PLAYER_FACING_EAST'
+                      }.get(b['kind'], 'BG_EVENT_PLAYER_FACING_ANY')
+            if b['kind'] in ('BGEVENT_IFSET', 'BGEVENT_IFNOTSET', 'BGEVENT_COPY'):
+                rep.add('Signs', f'bg event {i} ({b["script"]}) is conditional ({b["kind"]}); ported as always active')
+            bgs.append(OrderedDict([('type', 'sign'), ('x', b['x']), ('y', b['y']), ('elevation', 0),
+                                    ('player_facing_dir', facing), ('script', scripts.sign_script(b['script']))]))
+        mj['bg_events'] = bgs
+
+        mdir = r.p('data/maps', label)
+        os.makedirs(mdir, exist_ok=True)
+        with open(os.path.join(mdir, 'map.json'), 'w') as f:
+            json.dump(mj, f, indent=2)
+            f.write('\n')
+        scripts.write(os.path.join(mdir, 'scripts.pory'))
+        es = r.p('data/event_scripts.s')
+        inc = f'\t.include "data/maps/{label}/scripts.inc"\n'
+        text = open(es).read()
+        if inc not in text:
+            anchor = '\t.include "data/maps/GoldenrodCity_DeptStore_B1F/scripts.inc"\n'
+            text = text.replace(anchor, anchor + inc, 1) if anchor in text else text + inc
+            open(es, 'w').write(text)
+
+        if PORT_GROUP not in r.groups:
+            r.groups[PORT_GROUP] = []
+            r.groups['group_order'].append(PORT_GROUP)
+        for g, maps in r.groups.items():
+            if g not in ('group_order', 'layouts_table_label') and label in maps and g != PORT_GROUP:
+                break
+        else:
+            if label not in r.groups[PORT_GROUP]:
+                r.groups[PORT_GROUP].append(label)
+        r.map_ids[label] = mj['id']
+
+        os.makedirs(r.p('porting/crystal_port/reports'), exist_ok=True)
+        rep.write(r.p('porting/crystal_port/reports', label + '.md'))
+        return dict(label=label, size=f'{W}x{H}', tileset=ts['name'], objects=len(objs), warps=len(warps),
+                    signs=len(bgs), stubs=scripts.n_stubs, auto=scripts.n_auto,
+                    todo=sum(len(v) for v in rep.items.values()))
+
+
+def crystal_std_labels(c):
+    out = {}
+    cur = None
+    for raw in open(c.path('data/text/std_text.asm')):
+        m = re.match(r'^(\w+):', raw)
+        if m:
+            cur = m.group(1)
+            out[cur] = []
+        elif cur:
+            out[cur].append(raw)
+    return out
+
+
+class ScriptWriter:
+    """Writes scripts.pory, translating the simple Crystal script shapes."""
+
+    def __init__(self, c, repo, label, labels, rep, std_labels):
+        self.c, self.r, self.map, self.labels, self.rep = c, repo, label, labels, rep
+        self.std = std_labels
+        self.out = OrderedDict()
+        self.n_auto = 0
+        self.n_stubs = 0
+
+    def body(self, label):
+        lines = []
+        for raw in self.labels.get(label, []):
+            s = raw.split(';')[0].strip()
+            if s:
+                lines.append(s)
+        return lines
+
+    def text(self, label):
+        t = self.c.text_block(self.labels, label)
+        if t is None and label in self.std:
+            t = self.c.text_block(self.std, label)
+        return t
+
+    @staticmethod
+    def pory_str(t):
+        # split at line breaks for readability, like the existing scripts
+        parts = re.split(r'(?<=\\n|\\l|\\p)', t)
+        return '"' + '"\n           "'.join(p for p in parts if p != '') + '"'
+
+    def item(self, name):
+        name = name.strip()
+        if name.startswith('TM_') or name.startswith('HM_'):
+            move = name[3:]
+            for it in self.r.items:
+                if re.fullmatch(r'ITEM_%s\d\d_%s' % (name[:2], move), it):
+                    return it
+        it = 'ITEM_' + name
+        return it if it in self.r.items else None
+
+    def flag(self, event, where):
+        if event in ('-1', '0', ''):
+            return '0'
+        cand = 'FLAG_' + event[len('EVENT_'):] if event.startswith('EVENT_') else event
+        if cand in self.r.flags:
+            return cand
+        self.rep.add('Flags', f'{where}: {event} has no engine flag yet; object/item never hides')
+        return '0'
+
+    def _comment_block(self, label):
+        src = self.labels.get(label, [])
+        return [f'    // {l.rstrip()}' for l in src if l.strip()][:60]
+
+    def stub(self, label, why):
+        if label in self.out:
+            return label
+        lines = [f'script {label} {{', f'    // TODO: port from pokecrystal maps/{self.map}.asm ({why})']
+        lines += self._comment_block(label)
+        lines += ['    end', '}']
+        self.out[label] = lines
+        self.n_stubs += 1
+        return label
+
+    def _simple(self, label, mode):
+        """jumptext / jumptextfaceplayer / jumpstd / itemball -> pory, or None."""
+        body = self.body(label)
+        if not body:
+            return None
+        op = body[0].split(None, 1)
+        cmd, arg = op[0], (op[1] if len(op) > 1 else '')
+        if cmd in ('jumptextfaceplayer', 'jumptext'):
+            t = self.text(arg.strip())
+            if t is None:
+                return None
+            box = 'MSGBOX_NPC' if cmd == 'jumptextfaceplayer' else mode
+            if box == 'MSGBOX_DEFAULT':
+                return ['    lock', f'    msgbox({self.pory_str(t)})', '    release']
+            return [f'    msgbox({self.pory_str(t)}, {box})']
+        if cmd == 'jumpstd':
+            t = self.text(STD_TEXT.get(arg.strip(), arg.strip()))
+            if t is None:
+                return None
+            return [f'    msgbox({self.pory_str(t)}, MSGBOX_SIGN)']
+        if cmd == 'itemball':
+            a = [x.strip() for x in arg.split(',')]
+            it = self.item(a[0])
+            if not it:
+                return None
+            qty = f', {a[1]}' if len(a) > 1 else ''
+            return [f'    finditem({it}{qty})']
+        return None
+
+    def _emit(self, label, lines):
+        self.out[label] = [f'script {label} {{'] + lines + ['}']
+        self.n_auto += 1
+        return label
+
+    def object_script(self, o, i):
+        label = o['script']
+        if label in self.out:
+            return label
+        mode = 'MSGBOX_DEFAULT'
+        lines = self._simple(label, mode)
+        if lines:
+            return self._emit(label, lines)
+        body = self.body(label)
+        if body and body[0].startswith('fruittree'):
+            self.rep.add('Fruit trees', f'object {i}: {body[0]} needs a fruit tree entry')
+        elif o['type'] != 'OBJECTTYPE_TRAINER':
+            self.rep.add('Scripts', f'object {i}: {label} needs porting by hand')
+        if o['type'] == 'OBJECTTYPE_TRAINER':
+            return self._trainer_stub(label)
+        return self.stub(label, f'object {i}')
+
+    def _trainer_stub(self, label):
+        body = self.body(label)
+        seen = None
+        if body and body[0].startswith('trainer'):
+            a = [x.strip() for x in body[0].split(None, 1)[1].split(',')]
+            if len(a) >= 4:
+                seen = self.text(a[3])
+        lines = [f'    // TODO: trainer battle, see pokecrystal maps/{self.map}.asm']
+        lines += self._comment_block(label)
+        if seen:
+            lines.append(f'    msgbox({self.pory_str(seen)}, MSGBOX_NPC)')
+        else:
+            lines.append('    end')
+        self.out[label] = [f'script {label} {{'] + lines + ['}']
+        self.n_stubs += 1
+        return label
+
+    def sign_script(self, label):
+        if label in self.out:
+            return label
+        lines = self._simple(label, 'MSGBOX_SIGN')
+        if lines:
+            return self._emit(label, lines)
+        self.rep.add('Scripts', f'sign {label} needs porting by hand')
+        return self.stub(label, 'sign')
+
+    def hidden_item(self, label):
+        body = self.body(label)
+        if body and body[0].startswith('hiddenitem'):
+            a = [x.strip() for x in body[0].split(None, 1)[1].split(',')]
+            it = self.item(a[0])
+            if it:
+                ev = a[1]
+                cand = 'FLAG_HIDDEN_ITEM_' + self.c.maps[self.map].const + '_' + a[0]
+                flag = cand if cand in self.r.flags else self.flag(ev, f'hidden item {label}')
+                if flag == '0':
+                    return None, None  # Emerald needs a real flag for hidden items
+                return it, flag
+        self.rep.add('Hidden items', f'{label}: needs a hidden-item flag before it can be placed')
+        return None, None
+
+    def write(self, path):
+        out = [f'// Converted from pret/pokecrystal maps/{self.map}.asm by porting/crystal_port.',
+               f'// Scripts marked TODO keep the original Crystal source as comments.', '',
+               f'mapscripts {self.map}_MapScripts {{}}', '']
+        for lines in self.out.values():
+            out += lines + ['']
+        open(path, 'w').write('\n'.join(out))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--crystal', required=True, help='path to a pret/pokecrystal checkout')
+    ap.add_argument('--repo', default='.', help='engine repository root')
+    ap.add_argument('maps', nargs='+', help='Crystal map labels, e.g. EcruteakCity')
+    a = ap.parse_args()
+    c = Crystal(a.crystal)
+    for m in a.maps:
+        if m not in c.maps:
+            raise SystemExit(f'unknown Crystal map {m}')
+    repo = Repo(a.repo)
+    conv = MapConverter(c, repo, a.maps)
+    results = [conv.convert(m) for m in a.maps]
+    repo.save()
+    for res in results:
+        print('{label}: {size} metatiles, tileset {tileset}, {objects} objects, {warps} warps, '
+              '{signs} signs/items; {auto} scripts converted, {stubs} stubs; {todo} report items'.format(**res))
+
+
+if __name__ == '__main__':
+    main()

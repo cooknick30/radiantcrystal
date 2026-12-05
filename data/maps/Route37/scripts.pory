@@ -1,0 +1,112 @@
+// Converted from pret/pokecrystal maps/Route37.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts Route37_MapScripts {}
+
+script TrainerTwinsAnnandanne1 {
+    // TODO: trainer battle, see pokecrystal maps/Route37.asm
+    // 	trainer TWINS, ANNANDANNE1, EVENT_BEAT_TWINS_ANN_AND_ANNE, TwinsAnnandanne1SeenText, TwinsAnnandanne1BeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext TwinsAnnandanne1AfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("ANN: ANNE and I\n"
+           "are in this to-\l"
+           "gether!", MSGBOX_NPC)
+}
+
+script TrainerTwinsAnnandanne2 {
+    // TODO: trainer battle, see pokecrystal maps/Route37.asm
+    // 	trainer TWINS, ANNANDANNE2, EVENT_BEAT_TWINS_ANN_AND_ANNE, TwinsAnnandanne2SeenText, TwinsAnnandanne2BeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext TwinsAnnandanne2AfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("ANNE: ANN and I\n"
+           "are in this to-\l"
+           "gether!", MSGBOX_NPC)
+}
+
+script TrainerPsychicGreg {
+    // TODO: trainer battle, see pokecrystal maps/Route37.asm
+    // 	trainer PSYCHIC_T, GREG, EVENT_BEAT_PSYCHIC_GREG, PsychicGregSeenText, PsychicGregBeatenText, 0, .Script
+    // .Script:
+    // 	endifjustbattled
+    // 	opentext
+    // 	writetext PsychicGregAfterBattleText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    msgbox("POKéMON can't do a\n"
+           "thing if they are\l"
+           "asleep.\p"
+           "I'll show you how\n"
+           "scary that is!", MSGBOX_NPC)
+}
+
+script Route37FruitTree1 {
+    // TODO: port from pokecrystal maps/Route37.asm (object 4)
+    // 	fruittree FRUITTREE_ROUTE_37_1
+    end
+}
+
+script SunnyScript {
+    // TODO: port from pokecrystal maps/Route37.asm (object 5)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_GOT_MAGNET_FROM_SUNNY
+    // 	iftrue SunnySundayScript
+    // 	readvar VAR_WEEKDAY
+    // 	ifnotequal SUNDAY, SunnyNotSundayScript
+    // 	checkevent EVENT_MET_SUNNY_OF_SUNDAY
+    // 	iftrue .MetSunny
+    // 	writetext MeetSunnyText
+    // 	promptbutton
+    // 	setevent EVENT_MET_SUNNY_OF_SUNDAY
+    // .MetSunny:
+    // 	checkflag ENGINE_PLAYER_IS_FEMALE
+    // 	iftrue .Kris
+    // 	writetext SunnyGivesGiftText1
+    // 	promptbutton
+    // 	sjump .next
+    // .Kris:
+    // 	writetext SunnyGivesGiftText2
+    // 	promptbutton
+    // .next
+    // 	verbosegiveitem MAGNET
+    // 	iffalse SunnyDoneScript
+    // 	setevent EVENT_GOT_MAGNET_FROM_SUNNY
+    // 	writetext SunnyGaveGiftText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script Route37FruitTree2 {
+    // TODO: port from pokecrystal maps/Route37.asm (object 6)
+    // 	fruittree FRUITTREE_ROUTE_37_2
+    end
+}
+
+script Route37FruitTree3 {
+    // TODO: port from pokecrystal maps/Route37.asm (object 7)
+    // 	fruittree FRUITTREE_ROUTE_37_3
+    end
+}
+
+script Route37Sign {
+    msgbox("ROUTE 37", MSGBOX_SIGN)
+}
+
+script Route37HiddenEther {
+    // TODO: port from pokecrystal maps/Route37.asm (sign)
+    // 	hiddenitem ETHER, EVENT_ROUTE_37_HIDDEN_ETHER
+    end
+}

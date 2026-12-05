@@ -34,7 +34,8 @@
     "gMapGroup30",
     "gMapGroup31",
     "gMapGroup32",
-    "gMapGroup33"
+    "gMapGroup33",
+    "gMapGroup_CrystalPort"
   ],
   "gMapGroup0": [
     "VioletCity",
@@ -633,5 +634,9 @@
   ],
   "gMapGroup33": [
     "Route124_DivingTreasureHuntersHouse"
+  ],
+  "gMapGroup_CrystalPort": [
+    "EcruteakCity",
+    "Route37"
   ]
 }

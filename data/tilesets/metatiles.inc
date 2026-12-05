@@ -565,3 +565,19 @@ gMetatiles_NationalPark::
 	.align 1
 gMetatileAttributes_NationalPark::
 	.incbin "data/tilesets/secondary/national_park/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoVioletOutG4::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoVioletOutG4::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoVioletOutG10::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoVioletOutG10::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/metatile_attributes.bin"

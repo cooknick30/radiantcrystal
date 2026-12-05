@@ -1,0 +1,147 @@
+// Converted from pret/pokecrystal maps/EcruteakCity.asm by porting/crystal_port.
+// Scripts marked TODO keep the original Crystal source as comments.
+
+mapscripts EcruteakCity_MapScripts {}
+
+script EcruteakCityGramps1Script {
+    msgbox("ECRUTEAK used to\n"
+           "have two towers:\p"
+           "one each in the\n"
+           "east and west.", MSGBOX_NPC)
+}
+
+script EcruteakCityGramps2Script {
+    msgbox("Ah, child.\n"
+           "Have you learned\p"
+           "to dance like the\n"
+           "KIMONO GIRLS?\p"
+           "If you go to their\n"
+           "DANCE THEATER, an\p"
+           "odd old man will\n"
+           "give you something\l"
+           "nice, I hear.", MSGBOX_NPC)
+}
+
+script EcruteakCityLass1Script {
+    msgbox("I'm going to prac-\n"
+           "tice at the DANCE\p"
+           "THEATER. Care to\n"
+           "join me?", MSGBOX_NPC)
+}
+
+script EcruteakCityLass2Script {
+    // TODO: port from pokecrystal maps/EcruteakCity.asm (object 4)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_RELEASED_THE_BEASTS
+    // 	iftrue .ReleasedBeasts
+    // 	writetext EcruteakCityLass2Text
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .ReleasedBeasts:
+    // 	writetext EcruteakCityLass2Text_ReleasedBeasts
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakCityFisherScript {
+    // TODO: port from pokecrystal maps/EcruteakCity.asm (object 5)
+    // 	faceplayer
+    // 	opentext
+    // 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
+    // 	iftrue .JasmineReturned
+    // 	writetext EcruteakCityFisherText
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    // .JasmineReturned:
+    // 	writetext EcruteakCityFisherText_JasmineReturned
+    // 	waitbutton
+    // 	closetext
+    // 	end
+    end
+}
+
+script EcruteakCityYoungsterScript {
+    msgbox("I hear POKéMON are\n"
+           "rampaging at the\p"
+           "LAKE OF RAGE. I'd\n"
+           "like to see that.", MSGBOX_NPC)
+}
+
+script EcruteakCityGramps3Script {
+    msgbox("In the distant\n"
+           "past…\p"
+           "This tower burned\n"
+           "in a fire. Three\p"
+           "nameless POKéMON\n"
+           "perished in it.\p"
+           "A rainbow-colored\n"
+           "POKéMON descended\p"
+           "from the sky and\n"
+           "resurrected them…\p"
+           "It's a legend that\n"
+           "has been passed\p"
+           "down by ECRUTEAK\n"
+           "GYM LEADERS.\p"
+           "Me?\p"
+           "I was a trainer\n"
+           "way back when.\l"
+           "Hohoho!", MSGBOX_NPC)
+}
+
+script EcruteakCitySign {
+    msgbox("ECRUTEAK CITY\n"
+           "A Historical City\p"
+           "Where the Past\n"
+           "Meets the Present", MSGBOX_SIGN)
+}
+
+script TinTowerSign {
+    msgbox("TIN TOWER\p"
+           "A legendary POKé-\n"
+           "MON is said to\l"
+           "roost here.", MSGBOX_SIGN)
+}
+
+script EcruteakGymSign {
+    msgbox("ECRUTEAK CITY\n"
+           "POKéMON GYM\l"
+           "LEADER: MORTY\p"
+           "The Mystic Seer of\n"
+           "the Future", MSGBOX_SIGN)
+}
+
+script EcruteakDanceTheaterSign {
+    msgbox("ECRUTEAK DANCE\n"
+           "THEATER", MSGBOX_SIGN)
+}
+
+script BurnedTowerSign {
+    msgbox("BURNED TOWER\p"
+           "It was destroyed\n"
+           "by a mysterious\l"
+           "fire.\p"
+           "Please stay away,\n"
+           "as it is unsafe.", MSGBOX_SIGN)
+}
+
+script EcruteakCityPokecenterSign {
+    msgbox("Heal Your POKéMON!\n"
+           "POKéMON CENTER", MSGBOX_SIGN)
+}
+
+script EcruteakCityMartSign {
+    msgbox("For All Your\n"
+           "POKéMON Needs\p"
+           "POKéMON MART", MSGBOX_SIGN)
+}
+
+script EcruteakCityHiddenHyperPotion {
+    // TODO: port from pokecrystal maps/EcruteakCity.asm (sign)
+    // 	hiddenitem HYPER_POTION, EVENT_ECRUTEAK_CITY_HIDDEN_HYPER_POTION
+    end
+}

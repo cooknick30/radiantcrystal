@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_ai.h"
 #include "battle.h"
 #include "crystal_whitney_ai.h"
 #include "battle_anim.h"
@@ -16,6 +17,7 @@
 static bool8 HasSuperEffectiveMoveAgainstOpponents(bool8 noRng);
 static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent);
 static bool8 ShouldUseItem(void);
+static u8 GetAI_ItemType(u8 itemId, const u8 *itemEffect);
 
 static bool8 ShouldSwitchIfPerishSong(void)
 {
@@ -524,6 +526,76 @@ static bool8 ShouldSwitch(void)
     return FALSE;
 }
 
+// Emits the use of a Crystal trainer item chosen by src/crystal_ai.c.
+static void UseCrystalTrainerItem(u16 item)
+{
+    const u8 *itemEffects = gItemEffectTable[item - ITEM_POTION];
+    u8 *flags = gBattleStruct->AI_itemFlags + gActiveBattler / 2;
+    u8 type = GetAI_ItemType(item, itemEffects);
+    u32 status1 = gBattleMons[gActiveBattler].status1;
+
+    *(gBattleStruct->AI_itemType + gActiveBattler / 2) = type;
+    *flags = 0;
+    if (type == AI_ITEM_CURE_CONDITION)
+    {
+        if (status1 & STATUS1_SLEEP)
+            *flags |= 0x20;
+        if (status1 & (STATUS1_POISON | STATUS1_TOXIC_POISON))
+            *flags |= 0x10;
+        if (status1 & STATUS1_BURN)
+            *flags |= 0x8;
+        if (status1 & STATUS1_FREEZE)
+            *flags |= 0x4;
+        if (status1 & STATUS1_PARALYSIS)
+            *flags |= 0x2;
+        if (gBattleMons[gActiveBattler].status2 & STATUS2_CONFUSION)
+            *flags |= 0x1;
+        if (*flags == 0)
+            *flags = 0x20;
+    }
+    else if (type == AI_ITEM_X_STAT)
+    {
+        if (itemEffects[0] & ITEM0_X_ATTACK)
+            *flags |= 0x1;
+        if (itemEffects[1] & ITEM1_X_DEFEND)
+            *flags |= 0x2;
+        if (itemEffects[1] & ITEM1_X_SPEED)
+            *flags |= 0x4;
+        if (itemEffects[2] & ITEM2_X_SPATK)
+            *flags |= 0x8;
+        if (itemEffects[2] & ITEM2_X_ACCURACY)
+            *flags |= 0x20;
+        if (itemEffects[0] & ITEM0_DIRE_HIT)
+            *flags |= 0x80;
+    }
+    BtlController_EmitTwoReturnValues(1, B_ACTION_USE_ITEM, 0);
+    *(gBattleStruct->chosenItem + (gActiveBattler / 2) * 2) = item;
+}
+
+// Crystal trainers: the original switch and item AI. FALSE when the battle
+// is not one the Crystal AI handles.
+static bool8 TryCrystalAIAction(void)
+{
+    u16 item = ITEM_NONE;
+    u8 slot = PARTY_SIZE;
+
+    switch (CrystalAI_ChooseAction(gActiveBattler, &item, &slot))
+    {
+    case CRYSTAL_AI_ACTION_SWITCH:
+        *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = slot;
+        *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = slot;
+        BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
+        return TRUE;
+    case CRYSTAL_AI_ACTION_ITEM:
+        UseCrystalTrainerItem(item);
+        return TRUE;
+    case CRYSTAL_AI_ACTION_MOVE:
+        BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, (gActiveBattler ^ BIT_SIDE) << 8);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void AI_TrySwitchOrUseItem(void)
 {
     struct Pokemon *party;
@@ -539,6 +611,9 @@ void AI_TrySwitchOrUseItem(void)
         BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, (gActiveBattler ^ BIT_SIDE) << 8);
         return;
     }
+
+    if (TryCrystalAIAction())
+        return;
 
     if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
         party = gPlayerParty;

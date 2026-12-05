@@ -957,3 +957,19 @@ gMetatiles_CrystalTowerOutG15::
 	.align 1
 gMetatileAttributes_CrystalTowerOutG15::
 	.incbin "data/tilesets/secondary/crystal_tower_out_g15/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG19::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g19/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG19::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g19/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalIcePathIn::
+	.incbin "data/tilesets/secondary/crystal_ice_path_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalIcePathIn::
+	.incbin "data/tilesets/secondary/crystal_ice_path_in/metatile_attributes.bin"

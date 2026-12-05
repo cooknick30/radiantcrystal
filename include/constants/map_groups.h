@@ -713,6 +713,23 @@
 #define MAP_TIN_TOWER_8F                                (106 | (34 << 8))
 #define MAP_TIN_TOWER_9F                                (107 | (34 << 8))
 #define MAP_TIN_TOWER_ROOF                              (108 | (34 << 8))
+#define MAP_ROUTE_26                                    (109 | (34 << 8))
+#define MAP_ROUTE_26_HEAL_HOUSE                         (110 | (34 << 8))
+#define MAP_DAY_OF_WEEK_SIBLINGS_HOUSE                  (111 | (34 << 8))
+#define MAP_ROUTE_27                                    (112 | (34 << 8))
+#define MAP_ROUTE_27_SANDSTORM_HOUSE                    (113 | (34 << 8))
+#define MAP_TOHJO_FALLS                                 (114 | (34 << 8))
+#define MAP_ROUTE_28                                    (115 | (34 << 8))
+#define MAP_ROUTE_28_STEEL_WING_HOUSE                   (116 | (34 << 8))
+#define MAP_VICTORY_ROAD_GATE                           (117 | (34 << 8))
+#define MAP_VICTORY_ROAD                                (118 | (34 << 8))
+#define MAP_INDIGO_PLATEAU_POKECENTER_1F                (119 | (34 << 8))
+#define MAP_WILLS_ROOM                                  (120 | (34 << 8))
+#define MAP_KOGAS_ROOM                                  (121 | (34 << 8))
+#define MAP_BRUNOS_ROOM                                 (122 | (34 << 8))
+#define MAP_KARENS_ROOM                                 (123 | (34 << 8))
+#define MAP_LANCES_ROOM                                 (124 | (34 << 8))
+#define MAP_HALL_OF_FAME                                (125 | (34 << 8))
 
 #define MAP_GROUPS_COUNT 35
 

@@ -744,6 +744,23 @@
     "TinTower7F",
     "TinTower8F",
     "TinTower9F",
-    "TinTowerRoof"
+    "TinTowerRoof",
+    "Route26",
+    "Route26HealHouse",
+    "DayOfWeekSiblingsHouse",
+    "Route27",
+    "Route27SandstormHouse",
+    "TohjoFalls",
+    "Route28",
+    "Route28SteelWingHouse",
+    "VictoryRoadGate",
+    "VictoryRoad",
+    "IndigoPlateauPokecenter1F",
+    "WillsRoom",
+    "KogasRoom",
+    "BrunosRoom",
+    "KarensRoom",
+    "LancesRoom",
+    "HallOfFame"
   ]
 }

@@ -1,0 +1,84 @@
+// Converted from pret/pokecrystal maps/VictoryRoadGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VictoryRoadGate_MapScripts {
+}
+
+script VictoryRoadGateLeftBlackBeltScript {
+    msgbox("This way leads to\n"
+           "MT.SILVER.\p"
+           "You'll see scary-\n"
+           "strong POKéMON out\l"
+           "there.", MSGBOX_NPC)
+}
+
+script VictoryRoadGateRightBlackBeltScript {
+    msgbox("Off to the POKéMON\n"
+           "LEAGUE, are you?\p"
+           "The ELITE FOUR are\n"
+           "so strong it's\p"
+           "scary, and they're\n"
+           "ready for you!", MSGBOX_NPC)
+}
+
+raw `
+VictoryRoadGateOfficerScript::
+	lock
+	faceplayer
+	goto VictoryRoadGate__VictoryRoadGateBadgeCheckScript
+
+VictoryRoadGate__VictoryRoadGateBadgeCheckScript::
+	message VictoryRoadGateOfficerText
+	waitmessage
+	waitbuttonpress
+	specialvar VAR_RESULT, Crystal_CountBadges
+	compare VAR_RESULT, 7
+	goto_if_gt VictoryRoadGate__VictoryRoadGateBadgeCheckScript_AllEightBadges
+	message VictoryRoadGateNotEnoughBadgesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, VictoryRoadGateStepDownMovement
+	waitmovement 0
+	releaseall
+	end
+
+VictoryRoadGateOfficerText:
+	.string "Only trainers who\n"
+	.string "have proven them-\l"
+	.string "selves may pass.$"
+
+VictoryRoadGate__VictoryRoadGateBadgeCheckScript_AllEightBadges::
+	message VictoryRoadGateEightBadgesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_VICTORY_ROAD_GATE, SCENE_VICTORYROADGATE_NOOP
+	releaseall
+	end
+
+VictoryRoadGateNotEnoughBadgesText:
+	.string "You don't have all\n"
+	.string "the GYM BADGES of\l"
+	.string "JOHTO.\p"
+	.string "I'm sorry, but I\n"
+	.string "can't let you go\l"
+	.string "through.$"
+
+VictoryRoadGateStepDownMovement:
+	walk_down
+	step_end
+
+VictoryRoadGateEightBadgesText:
+	.string "Oh! The eight\n"
+	.string "BADGES of JOHTO!\p"
+	.string "Please, go right\n"
+	.string "on through!$"
+
+VictoryRoadGateBadgeCheckScript::
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	goto VictoryRoadGate__VictoryRoadGateBadgeCheckScript
+
+`

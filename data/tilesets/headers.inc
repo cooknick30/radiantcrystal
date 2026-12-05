@@ -1552,3 +1552,27 @@ gTileset_CrystalTowerOutG15::
 	.4byte gMetatileAttributes_CrystalTowerOutG15
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalKantoOutG19::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalKantoOutG19
+	.4byte gTilesetPalettes_CrystalKantoOutG19
+	.4byte gMetatiles_CrystalKantoOutG19
+	.4byte gMetatileAttributes_CrystalKantoOutG19
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CrystalIcePathIn::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CrystalIcePathIn
+	.4byte gTilesetPalettes_CrystalIcePathIn
+	.4byte gMetatiles_CrystalIcePathIn
+	.4byte gMetatileAttributes_CrystalIcePathIn
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

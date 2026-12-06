@@ -14,7 +14,28 @@ import os
 import re
 from collections import OrderedDict
 
-from gen_flags import engine_flag, wram_var, WRAM_VARS  # noqa: E402
+from gen_flags import engine_flag as _engine_flag, wram_var, WRAM_VARS  # noqa: E402
+
+# Crystal engine flags the radio code in src/radio.c already keeps under another
+# name (both are daily flags, as in Crystal).
+ENGINE_FLAG_ALIASES = {'ENGINE_BUENAS_PASSWORD': 'FLAG_BUENAS_PASSWORD_SET',
+                       'ENGINE_BUENAS_PASSWORD_2': 'FLAG_DAILY_PLAYED_BUENAS_PASSWORD'}
+
+
+def engine_flag(name):
+    return ENGINE_FLAG_ALIASES.get(name) or _engine_flag(name)
+
+# Crystal engine flags that live in the engine's own flags (so the engine clears or sets
+# them): Crystal resets ENGINE_KURT_MAKING_BALLS every day (wDailyFlags1), and the day-care
+# man has an egg when the engine's daycare says so.
+ENGINE_FLAG_ALIASES = {'ENGINE_KURT_MAKING_BALLS': 'FLAG_DAILY_KURT_MAKING_BALLS',
+                       'ENGINE_DAY_CARE_MAN_HAS_EGG': 'FLAG_PENDING_DAYCARE_EGG'}
+_gen_engine_flag = engine_flag
+
+
+def engine_flag(name):  # noqa: F811
+    return ENGINE_FLAG_ALIASES.get(name) or _gen_engine_flag(name)
+
 
 # ---------------------------------------------------------------------------
 # Crystal source index
@@ -52,7 +73,8 @@ def split_args(s):
 class Source:
     """Every label block in pokecrystal's script, text and map files."""
 
-    DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone', 'home')
+    DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone', 'home',
+            'data/battle_tower', 'mobile')
 
     def scene_maps(self):
         """Map constants that have a scene variable (data/maps/scenes.asm)."""
@@ -78,7 +100,17 @@ class Source:
         rel = os.path.relpath(path, self.root)
         names = self.files.setdefault(rel, [])
         parent = cur = None
+        au = None  # inside `if DEF(_CRYSTAL_AU)`: 'au' branch (skipped) or 'else' branch (kept)
         for raw in open(path, errors='ignore'):
+            c = strip_comment(raw)
+            if re.fullmatch(r'if\s+DEF\(_CRYSTAL_AU\)', c):
+                au = 'au'
+                continue
+            if au and c in ('else', 'endc'):
+                au = 'else' if c == 'else' else None
+                continue
+            if au == 'au':
+                continue  # the Australian release's lines; this port follows the international one
             m = re.match(r'\s*DEF\s+(\w+)\s+EQU\s+(.+)', raw)
             if m:
                 self.consts[m.group(1)] = strip_comment(m.group(2))
@@ -201,7 +233,9 @@ EMERALD_DIR = {'UP': 'DIR_NORTH', 'DOWN': 'DIR_SOUTH', 'LEFT': 'DIR_WEST', 'RIGH
 CRYSTAL_DIR_VALUE = {'DOWN': 0, 'UP': 1, 'LEFT': 2, 'RIGHT': 3}
 STRING_BUFFERS = {'STRING_BUFFER_3': '0', 'STRING_BUFFER_4': '1', 'STRING_BUFFER_5': '2'}  # STR_VAR_1..3
 TEXT_RAM = {'wStringBuffer3': '{STR_VAR_1}', 'wStringBuffer4': '{STR_VAR_2}', 'wStringBuffer5': '{STR_VAR_3}',
-            'wPlayerName': '{PLAYER}', 'wRivalName': '{RIVAL}'}
+            'wPlayerName': '{PLAYER}', 'wRivalName': '{RIVAL}',
+            'wcd49': '{STR_VAR_1}',  # Battle Tower room menu: the uber's name
+            'wStringBuffer2': '{STR_VAR_3}'}
 TIMES = {'MORN': 'TIME_MORNING', 'DAY': 'TIME_DAY', 'NITE': 'TIME_NIGHT'}
 WEEKDAYS = {'SUNDAY': 0, 'MONDAY': 1, 'TUESDAY': 2, 'WEDNESDAY': 3, 'THURSDAY': 4, 'FRIDAY': 5, 'SATURDAY': 6}
 MONEY = {'HAVE_MORE': 'TRUE', 'HAVE_AMOUNT': 'TRUE', 'HAVE_LESS': 'FALSE'}
@@ -285,9 +319,77 @@ SPECIALS = {
     'ProfOaksPCBoot': ['call PokedexRating_EventScript_RatePokedex'],
     'Diploma': ['special Crystal_ShowDiploma', 'waitstate'],
     'PrintDiploma': ['special Crystal_ShowDiploma', 'waitstate'],
+    # Battle Tower (src/crystal_battle_tower.c, data/scripts/crystal_battle_tower.inc)
+    'BattleTowerAction': ['specialvar VAR_RESULT, Crystal_BattleTowerAction'],
+    'CheckForBattleTowerRules': ['call Crystal_EventScript_CheckForBattleTowerRules'],
+    'BattleTowerRoomMenu': ['call Crystal_EventScript_BattleTowerRoomMenu'],
+    'Menu_ChallengeExplanationCancel': ['call Crystal_EventScript_ChallengeExplanationCancel'],
+    'LoadOpponentTrainerAndPokemonWithOTSprite': ['special Crystal_LoadBattleTowerOpponent'],
+    'BattleTowerBattle': ['call Crystal_EventScript_BattleTowerBattle'],
+    'BattleTowerFade': ['fadescreen FADE_TO_WHITE'],
+    'LoadMapPalettes': [],
+    'AskRememberPassword': ['call Crystal_EventScript_AskRememberPassword'],
+    'BuenasPassword': ['call Crystal_EventScript_BuenasPassword'],
+    'BuenaPrize': ['call Crystal_EventScript_BuenaPrize'],
+    # Gold/Silver leftover: Crystal always runs on a Game Boy Color (GBCHECK_CGB)
+    'GameboyCheck': ['setvar VAR_RESULT, 2'],
+    # Carrie (Goldenrod Dept Store 5F) adds MYSTERY GIFT to the main menu
+    'UnlockMysteryGift': ['setflag FLAG_SYS_MYSTERY_GIFT_ENABLE'],
+    # the bedroom PC: item storage, mailbox, decorations (Emerald's BedroomPC)
+    'PlayersHousePC': ['call Crystal_EventScript_PlayersHousePC'],
+    # Only the Battle Tower's "save and end the session" resets the game in Crystal.
+    'Reset': ['special Crystal_BattleTowerSaveAndReset'],
+    # Kurt: the engine's Apricorn menu (src/apricorn_menu.c); VAR_RESULT = the Apricorn given, or 0
+    'SelectApricornForKurt': ['call Crystal_EventScript_SelectApricornForKurt'],
+    # Ruins of Alph (src/crystal_ruins_of_alph.c, src/ruins_of_alph_puzzle.c)
+    'UnownPuzzle': ['special Crystal_UnownPuzzle', 'waitstate'],
+    'DisplayUnownWords': ['call Crystal_EventScript_DisplayUnownWords'],
+    'HoOhChamber': ['special Crystal_HoOhChamber'],
+    'OmanyteChamber': ['special Crystal_OmanyteChamber'],
+    # Crystal prints the Unown with the Game Boy Printer, which the GBA has no equivalent for.
+    'UnownPrinter': [],
+    # Game corners (src/crystal_game_corner.c, data/scripts/crystal_game_corner.inc)
+    'DisplayCoinCaseBalance': ['special Crystal_DisplayCoinCaseBalance'],
+    'DisplayMoneyAndCoinBalance': ['special Crystal_DisplayMoneyAndCoinBalance'],
+    'SlotMachine': ['call Crystal_EventScript_SlotMachine'],
+    'CardFlip': ['call Crystal_EventScript_CardFlip'],
+    # givemon registers the prize Pokémon as seen and caught; Crystal also opens its
+    # Pokédex page, which this engine only has inside battles.
+    'GameCornerPrizeMonCheckDex': [],
+    # Lucky Number Show: the engine's lottery (src/lottery_corner.c) keeps Crystal's weekly
+    # number and resets the weekly prize flag itself whenever the number is read.
+    'CheckLuckyNumberShowFlag': ['setvar VAR_RESULT, FALSE'],
+    'ResetLuckyNumberShowFlag': [],
+    'PrintTodaysLuckyNumber': ['special RetrieveLotteryNumber', 'special BufferLottoTicketNumber'],
+    'CheckForLuckyNumberWinners': ['call Crystal_EventScript_CheckForLuckyNumberWinners'],
+    # Goldenrod's move tutor: the engine's party menu teaches the move.
+    'MoveTutor': ['call Crystal_EventScript_MoveTutor'],
 }
 # Specials whose script helper leaves a result in VAR_RESULT
-SPECIAL_RESULTS = {'BugContestJudging', 'BillsGrandfather', 'DaisysGrooming'}
+SPECIAL_RESULTS = {'BugContestJudging', 'BillsGrandfather', 'DaisysGrooming',
+                   'CheckForBattleTowerRules', 'BattleTowerRoomMenu', 'Menu_ChallengeExplanationCancel',
+                   'BattleTowerBattle', 'AskRememberPassword', 'BuenasPassword', 'BuenaPrize', 'PlayersHousePC'}
+# Specials above whose VAR_RESULT is an item id (ifequal compares it with Crystal item names).
+ITEM_RESULT_SPECIALS = {'SelectApricornForKurt'}
+# Crystal variables that hold an item quantity -> the engine variable that holds it.
+ITEM_QTY_VARS = {'VAR_KURT_APRICORNS': 'VAR_KURT_GIVEN_APRICORN_QTY'}
+# Specials above whose result is left in VAR_RESULT by a support script.
+SPECIALS_RESULT = {'CheckForLuckyNumberWinners', 'MoveTutor'}
+# Crystal engine flags the converted scripts share with engine code under another name.
+ENGINE_FLAG_ALIASES = {'ENGINE_LUCKY_NUMBER_SHOW': 'FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED'}
+
+
+def script_engine_flag(name):
+    return ENGINE_FLAG_ALIASES.get(name) or engine_flag(name)
+
+
+# Crystal common texts used by the hand-written support scripts: label -> Crystal label.
+SUPPORT_TEXTS = {'Crystal_Text_NoCoins': '_NoCoinsText', 'Crystal_Text_NoCoinCase': '_NoCoinCaseText',
+                 'Crystal_Text_LuckyNumberMatchParty': '_LuckyNumberMatchPartyText',
+                 'Crystal_Text_LuckyNumberMatchPC': '_LuckyNumberMatchPCText'}
+# text_ram buffers that hold something else in one particular Crystal text.
+TEXT_RAM_LOCAL = {'_LuckyNumberMatchPartyText': {'wStringBuffer1': '{STR_VAR_1}'},
+                  '_LuckyNumberMatchPCText': {'wStringBuffer1': '{STR_VAR_1}'}}
 # Text labels whose Crystal text is generated at build time (build_text.py), not stored
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
 # 'map': text label b of Crystal map a; 'std': text label b of Crystal's std scripts.
@@ -298,10 +400,24 @@ VAR_SPRITES = {'SPRITE_AZALEA_ROCKET': 'VAR_OBJ_GFX_ID_B', 'SPRITE_OLIVINE_RIVAL
                'SPRITE_WEIRD_TREE': 'VAR_OBJ_GFX_ID_D'}
 SPRITE_GFX = None  # set by convert_maps.py: SPRITE_x -> OBJ_EVENT_GFX_y
 TEXT_REGISTRY = OrderedDict()
+TEXT_REGISTRY.update((k, ('tr', v, '')) for k, v in SUPPORT_TEXTS.items())
 # Crystal static menus (loadmenu + verticalmenu): name -> (menu header label, item count).
 # convert_maps.py writes them into the engine's multichoice table; build_text.py writes the
 # item strings at build time.
 MENUS = OrderedDict()
+
+
+def menu_item_text(src, s):
+    """A static menu item with its number fields ({4d:CONST}, prices) filled in, or None."""
+    def field(m):
+        v = src.consts.get(m.group(2), m.group(2))
+        if not str(v).strip().isdigit():
+            raise ValueError(m.group(2))
+        return str(int(v)).rjust(int(m.group(1) or 0))
+    try:
+        return re.sub(r'\{(\d*)d:(\w+)\}', field, s) if '{' not in re.sub(r'\{\d*d:\w+\}', '', s) else None
+    except ValueError:
+        return None
 
 
 def text_asm(name, t):
@@ -337,7 +453,8 @@ LINK_SPECIALS = {'WaitForOtherPlayerToExit', 'CloseLink', 'WaitForLinkedFriend',
                  'FailedLinkToPast', 'AskMobileOrCable', 'SetBitsForTimeCapsuleRequest',
                  'SetBitsForLinkTradeRequest', 'SetBitsForBattleRequest', 'Mobile_SelectThreeMons',
                  'GetMysteryGiftItem', 'Function103780', 'EnterTimeCapsule', 'DisplayLinkRecord',
-                 'CheckTimeCapsuleCompatibility', 'CheckMysteryGift', 'TradeCenter', 'Colosseum'}
+                 'CheckTimeCapsuleCompatibility', 'CheckMysteryGift', 'TradeCenter', 'Colosseum',
+                 'BattleTowerMobileError'}
 
 # Crystal events this engine already tracks another way: event -> (var, value)
 VAR_ALIASES = {
@@ -353,6 +470,9 @@ TERMINATORS = {'end', 'endall', 'endcallback', 'sjump', 'farsjump', 'jumptext', 
 class Ctx:
     """Where a label is used from: an entry (talk/step/scene), a call, or a map callback."""
     TOP, SUB, CALLBACK = 'top', 'sub', 'cb'
+    # A map callback called from a chain of callbacks of one kind: callback
+    # semantics, but it returns to the chain instead of ending the script.
+    CALLBACK_SUB = 'cbsub'
 
 
 class Translator:
@@ -396,6 +516,8 @@ class Translator:
 
     def script_name(self, full, ctx):
         n = self.label(full)
+        if ctx == Ctx.CALLBACK_SUB:
+            return n + '_CallbackSub'
         return n + '_Call' if ctx == Ctx.SUB else n + '_Callback' if ctx == Ctx.CALLBACK else n
 
     def want(self, kind, full, ctx=None, state=None):
@@ -420,7 +542,9 @@ class Translator:
         full = self.src.resolve(crystal_label, crystal_label, self.rel)
         if full not in self.src.blocks:
             return None
-        ctx = Ctx.CALLBACK if kind == 'callback' else Ctx.TOP
+        if kind == 'object' and self._is_movement(full):
+            return None  # Crystal points the object at movement data; talking does nothing
+        ctx = {'callback': Ctx.CALLBACK, 'callback_sub': Ctx.CALLBACK_SUB}.get(kind, Ctx.TOP)
         name = self.script_name(full, ctx)
         key = ('script', full, ctx)
         if key not in self.done:
@@ -429,7 +553,7 @@ class Translator:
             self.entry_state[key] = None
         self.lock_kind = getattr(self, 'lock_kind', {})
         self.lock_kind[(full, ctx)] = {'object': 'lock', 'sign': 'lockall', 'coord': 'lockall',
-                                       'scene': 'lockall', 'callback': None}[kind]
+                                       'scene': 'lockall', 'callback': None, 'callback_sub': None}[kind]
         self.run()
         return name
 
@@ -490,6 +614,8 @@ class Translator:
                 parts.append('\\p')
             elif cmd in ('done', 'prompt', 'text_end'):
                 return ''.join(parts)
+            elif cmd == 'text_ram' and args and args[0] in TEXT_RAM_LOCAL.get(full, {}):
+                parts.append(TEXT_RAM_LOCAL[full][args[0]])
             elif cmd == 'text_ram' and args and args[0] in TEXT_RAM:
                 parts.append(TEXT_RAM[args[0]])
             elif cmd == 'text_decimal' and args and args[0] in TEXT_RAM:
@@ -525,8 +651,8 @@ class Translator:
         if not cnt or len(items) < int(cnt.group(1)) or not all(items[:int(cnt.group(1))]):
             return None
         n = int(cnt.group(1))
-        if any(re.search(r'\{(?!d:\w+\})', m.group(1)) for m in items[:n]):
-            return None  # other text fields need porting by hand
+        if any(menu_item_text(self.src, m.group(1)) is None for m in items[:n]):
+            return None  # fields other than plain numbers need porting by hand
         base = re.sub(r'\W', '_', header.replace('.', '_')).upper()
         name = f'MULTI_CRYSTAL_{base}'
         MENUS[name] = (header, n)
@@ -645,6 +771,8 @@ class Translator:
                     lines.append('\tset_visible')
                 elif cmd == 'show_emote':
                     lines.append('\temote_exclamation_mark')
+                elif cmd == 'skyfall_top':
+                    lines.append('\tfly_up')
                 elif cmd == 'step_sleep' and args:
                     lines += delays(int(self.num(args[0])))
                 elif cmd in ('set_sliding', 'remove_sliding', 'hide_emote', 'step_wait_end'):
@@ -683,7 +811,16 @@ class Translator:
         state = self.entry_state.get(('script', full, ctx))
         st = {'cond': state, 'sound': None, 'winloss': None, 'trainer': None, 'money_box': False}
         terminated = False
-        body = self.src.blocks.get(full, [])
+        body = list(self.src.blocks.get(full, []))
+        # sdefer runs its script after the current one ends: move it after the commands
+        # that follow it (BattleTower* scenes: `sdefer Script; setscene NOOP`).
+        for i, ins in enumerate(body):
+            if parse(ins)[0] == 'sdefer':
+                j = i + 1
+                while j < len(body) and parse(body[j])[0] not in TERMINATORS:
+                    j += 1
+                body.insert(j - 1, body.pop(i))
+                break
         for ins in body:
             cmd, args = parse(ins)
             lines, terminated = self.command(cmd, args, ins, full, ctx, st)
@@ -715,7 +852,7 @@ class Translator:
         return c not in TEXT_CMDS and c not in MOVEMENT_CMDS and c not in ('db', 'dw', 'dbw', 'object_event')
 
     def end_lines(self, ctx):
-        if ctx == Ctx.SUB:
+        if ctx in (Ctx.SUB, Ctx.CALLBACK_SUB):
             return ['\treturn']
         if ctx == Ctx.CALLBACK:
             return ['\tend']
@@ -755,6 +892,8 @@ class Translator:
             return str(CRYSTAL_DIR_VALUE[v])
         if c and c[0] == 'money' and v in MONEY:
             return MONEY[v]
+        if c and c[0] == 'item' and v not in ('FALSE', 'TRUE', '0') and self.item_name(v):
+            return self.item_name(v)
         if v in WEEKDAYS:
             return str(WEEKDAYS[v])
         if self.objects and v in self.objects:
@@ -770,6 +909,9 @@ class Translator:
         obj = self.obj
         if cmd == 'warpcheck':
             return ['\tcall Crystal_EventScript_WarpCheck'], False
+        if cmd == 'itemnotify' and st.get('given'):
+            # Crystal says which pocket the item just given went into.
+            return [f'\tsetvar VAR_0x8000, {st["given"]}', '\tcall Crystal_EventScript_ItemNotify'], False
         if cmd in ('opentext', 'endifjustbattled', 'itemnotify', 'dontrestartmapmusic', 'reanchormap',
                    'refreshscreen', 'closepokepic', 'loademote', 'encountermusic',
                    'checkjustbattled', 'wait_for_link', 'writeunusedbyte', 'variablesprite'):
@@ -807,7 +949,7 @@ class Translator:
                 return ['\treleaseall', '\tend'], True
             return self.end_lines(ctx), True
         if cmd == 'endcallback':
-            return ['\tend'], True
+            return (['\treturn'] if ctx == Ctx.SUB else ['\tend']), True
         if cmd == 'return':
             return ['\treturn'], True
         if cmd in ('sjump', 'farsjump'):
@@ -861,15 +1003,22 @@ class Translator:
             if a[0] == 'ENGINE_PLAYER_IS_FEMALE':
                 st['cond'] = ('var',)
                 return ['\tcheckplayergender'], False
-            st['cond'] = ('flag', engine_flag(a[0]))
+            st['cond'] = ('flag', script_engine_flag(a[0]))
             return [], False
         if cmd in ('setflag', 'clearflag'):
-            return [f'\t{cmd} {engine_flag(a[0])}'], False
+            return [f'\t{cmd} {script_engine_flag(a[0])}'], False
         if cmd == 'checkscene':
             st['cond'] = ('var',)
             return [f'\tcopyvar VAR_RESULT, {self.scene_var(None)}'], False
         if cmd == 'setscene':
-            return [f'\tsetvar {self.scene_var(None)}, {self.num(a[0])}'], False
+            var = self.scene_var(None)
+            if var == 'VAR_RESULT' and a[0].startswith('SCENE_'):
+                # a std script (e.g. BugContestResultsScript): the scene constant names the map
+                owner = a[0][len('SCENE_'):].rsplit('_', 1)[0]
+                for m in self.src.scene_maps():
+                    if m.replace('_', '') == owner:
+                        var = f'VAR_SCENE_{m}'
+            return [f'\tsetvar {var}, {self.num(a[0])}'], False
         if cmd == 'setmapscene':
             if a[0] not in self.src.scene_maps():
                 return [f'\t@ {ins} (that map has no scene variable in Crystal either)'], False
@@ -905,6 +1054,10 @@ class Translator:
                       'VAR_XCOORD': 'Crystal_GetPlayerX', 'VAR_YCOORD': 'Crystal_GetPlayerY'}
             if v in simple:
                 return [f'\tspecialvar VAR_RESULT, {simple[v]}'], False
+            if v == 'VAR_BLUECARDBALANCE':
+                return ['\tcopyvar VAR_RESULT, VAR_BLUE_CARD_BALANCE'], False
+            if v == 'VAR_UNOWNCOUNT':
+                return ['\tspecialvar VAR_RESULT, Crystal_GetUnownCount'], False
             return self.todo_line(ins, full), False
         if cmd == 'checkver':
             st['cond'] = ('var',)
@@ -917,6 +1070,12 @@ class Translator:
             return ['\tyesnobox 20, 8'], False
 
         # ---- items and money
+        if cmd in ('giveitem', 'verbosegiveitem') and a[0] == 'ITEM_FROM_MEM':
+            # the item is in the script result (Battle Tower prize)
+            st['cond'] = ('var',)
+            q = self.value(a[1], st) if len(a) > 1 else '1'
+            q = {'BATTLETOWER_REWARD_QUANTITY': '5'}.get(q, q)
+            return [f'\t{"additem" if cmd == "giveitem" else "giveitem"} VAR_RESULT, {q}'], False
         if cmd in ('checkitem', 'verbosegiveitem', 'giveitem', 'takeitem'):
             it = self.item_name(a[0])
             q = self.num(a[1]) if len(a) > 1 else '1'
@@ -925,8 +1084,17 @@ class Translator:
                 return self.todo_line(ins, full, f'item {a[0]} is not in the engine yet; treated as not '
                                       'there') + ['\tsetvar VAR_RESULT, FALSE'], False
             st['cond'] = ('var',)
+            if cmd == 'giveitem':
+                st['given'] = it
             return [{'checkitem': f'\tcheckitem {it}, {q}', 'verbosegiveitem': f'\tgiveitem {it}, {q}',
                      'giveitem': f'\tadditem {it}, {q}', 'takeitem': f'\tremoveitem {it}, {q}'}[cmd]], False
+        if cmd == 'verbosegiveitemvar' and len(a) > 1 and a[1] in ITEM_QTY_VARS:
+            # Kurt's balls: the quantity is the number of Apricorns given to him.
+            it = self.item_name(a[0])
+            st['cond'] = ('var',)
+            if not it:
+                return self.todo_line(ins, full) + ['\tsetvar VAR_RESULT, FALSE'], False
+            return [f'\tgiveitem {it}, {ITEM_QTY_VARS[a[1]]}'], False
         if cmd in ('checkmoney', 'givemoney', 'takemoney'):
             amount = self.num(a[1])
             if cmd == 'checkmoney':
@@ -936,6 +1104,14 @@ class Translator:
                 return [f'\taddmoney {amount}, 0'], False
             return [f'\tremovemoney {amount}, 0', '\tupdatemoneybox 0, 0'] if st['money_box'] else \
                 [f'\tremovemoney {amount}, 0'], False
+        if cmd == 'checkcoins':
+            # Crystal's HAVE_MORE 0, HAVE_AMOUNT 1, HAVE_LESS 2 (src/crystal_game_corner.c)
+            st['cond'] = ('var',)
+            return [f'\tsetvar VAR_0x8004, {self.num(a[0])}', '\tspecialvar VAR_RESULT, Crystal_CheckCoins'], False
+        if cmd in ('givecoins', 'takecoins'):
+            # Crystal caps givecoins at MAX_COINS, and takecoins takes nothing if short;
+            # the engine's addcoins and removecoins do the same.
+            return [f'\t{"addcoins" if cmd == "givecoins" else "removecoins"} {self.num(a[0])}'], False
         if cmd == 'pokemart':
             mart = self.mart(a[1])
             if not mart:
@@ -947,6 +1123,8 @@ class Translator:
             buf = STRING_BUFFERS.get(a[0], '0')
             if cmd == 'getmonname':
                 return [f'\tbufferspeciesname {buf}, {species(a[1])}'], False
+            if cmd == 'getitemname' and a[1] == 'USE_SCRIPT_VAR':
+                return [f'\tbufferitemname {buf}, VAR_RESULT'], False
             if cmd == 'getitemname':
                 it = self.item_name(a[1])
                 return ([f'\tbufferitemname {buf}, {it}'] if it else self.todo_line(ins, full)), False
@@ -984,7 +1162,7 @@ class Translator:
             if not o:
                 return self.todo_line(ins, full), False
             flag = self.obj_flags.get(o)
-            if ctx == Ctx.CALLBACK:
+            if ctx in (Ctx.CALLBACK, Ctx.CALLBACK_SUB):
                 if not flag or flag == '0':
                     return self.todo_line(ins, full, 'needs the object to have an event flag'), False
                 return [f'\t{"setflag" if cmd == "disappear" else "clearflag"} {flag}'], False
@@ -1019,7 +1197,23 @@ class Translator:
                 lines.append(f'\tcopyvar {var}, {o}' if o.startswith('VAR_') else f'\tsetvar {var}, {o}')
             return lines + ['\tspecial Crystal_StartFollow'], False
         if cmd == 'faceobject':
-            return self.todo_line(ins, full), False
+            a0, a1 = self.obj(a[0]), self.obj(a[1])
+            if not a0 or not a1 or a0.startswith('VAR_') or a1.startswith('VAR_'):
+                return self.todo_line(ins, full), False
+            return [f'\tsetvar VAR_0x8004, {a0}', f'\tsetvar VAR_0x8005, {a1}', '\tspecial Crystal_FaceObject'], False
+        if cmd == 'battletowertext':
+            which = {'BATTLETOWERTEXT_INTRO': 1, 'BATTLETOWERTEXT_WIN_TEXT': 2, 'BATTLETOWERTEXT_LOSS_TEXT': 3}.get(a[0], 1)
+            return [f'\tsetvar VAR_0x8004, {which}', '\tspecial Crystal_BattleTowerText',
+                    '\tmessage gStringVar4', '\twaitmessage'], False
+        if cmd == 'warpsound':
+            st['sound'] = 'se'
+            return ['\tplayse SE_EXIT'], False
+        if cmd == 'readmem' and a and a[0] == 'wNrOfBeatenBattleTowerTrainers':
+            st['cond'] = ('var',)
+            return ['\tspecialvar VAR_RESULT, Crystal_GetBattleTowerBeaten'], False
+        if cmd == 'callasm' and a and a[0].endswith('asm_load_battle_room'):
+            st['cond'] = ('var',)
+            return ['\tspecialvar VAR_RESULT, Crystal_GetBattleTowerLevelGroup'], False
 
         # ---- sound and music
         if cmd == 'playsound':
@@ -1050,11 +1244,21 @@ class Translator:
         if cmd == 'pause':
             return [f'\tdelay {int(self.num(a[0])) * 2}'], False
         if cmd == 'special':
+            if a[0] == 'FadeOutToWhite' and st.pop('bt_battle', False):
+                # The battle already returned to the reloaded map; Crystal's
+                # FadeOutToWhite + reloadmap pair would leave a white screen.
+                return [], False
             if a[0] in SPECIALS:
                 lines = SPECIALS[a[0]]
+                if a[0] == 'BattleTowerBattle':
+                    st['bt_battle'] = True
+                if a[0] in ITEM_RESULT_SPECIALS:  # VAR_RESULT holds an item, compared with item names
+                    st['cond'] = ('item',)
+                    return [f'\t{l}' for l in lines], False
                 if a[0] == 'PlaceMoneyTopRight':
                     st['money_box'] = True
-                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or a[0] in SPECIAL_RESULTS):
+                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or a[0] in SPECIAL_RESULTS
+                              or a[0] in SPECIALS_RESULT):
                     st['cond'] = ('var',)
                 return [f'\t{l}' for l in lines], False
             if a[0] in LINK_SPECIALS:
@@ -1151,13 +1355,26 @@ class Translator:
 
         # ---- warps and the map
         if cmd in ('warp', 'warpfacing'):
+            facing = None
             if cmd == 'warpfacing':
-                a = a[1:]
+                facing, a = a[0], a[1:]
             mid = self.map_id(a[0])
             if not mid:
                 self.report('Warps', f'{full.split("@")[0]}: `{ins}` goes to a map not converted yet; skipped')
                 return [f'\t@ TODO: {ins} (map not converted yet)'], False
-            return [f'\twarp {mid}, 255, {self.num(a[1])}, {self.num(a[2])}', '\twaitstate'], False
+            lines = [f'\twarp {mid}, 255, {self.num(a[1])}, {self.num(a[2])}', '\twaitstate']
+            if self.prefix.startswith('BattleTower'):
+                # Crystal scripts keep running on the new map after a warp; Emerald's
+                # warp ends the script. Battle Tower scripts rely on it (results and
+                # the prize are given on 1F), so resume at a label after the warp.
+                self._warp_n = getattr(self, '_warp_n', 0) + 1
+                lbl = f'{self.script_name(full, ctx)}_AfterWarp{self._warp_n}'
+                lines = [f'\tloadword 0, {lbl}', '\tcallnative Crystal_SetWarpContinuation'] + lines
+                lines += [f'{lbl}:', '\tlockall']
+                if facing in ('UP', 'DOWN', 'LEFT', 'RIGHT'):
+                    d = {'UP': 'NORTH', 'DOWN': 'SOUTH', 'LEFT': 'WEST', 'RIGHT': 'EAST'}[facing]
+                    lines.append(f'\tturnobject OBJ_EVENT_ID_PLAYER, DIR_{d}')
+            return lines, False
         if cmd == 'changeblock':
             return self.changeblock(a, ins, full), False
         if cmd in ('reloadmappart', 'refreshmap'):
@@ -1186,6 +1403,16 @@ class Translator:
             if heal in heal_locations():
                 return [f'\tsetrespawn {heal}'], False
             return self.todo_line(ins, full, f'(no {heal} yet)'), False
+        if cmd == 'writevar' and a and a[0] == 'VAR_BLUECARDBALANCE':
+            return ['\tcopyvar VAR_BLUE_CARD_BALANCE, VAR_RESULT'], False
+        if a and a[0] == 'PHONE_BUENA' and cmd in ('checkcellnum', 'askforphonenumber', 'addcellnum'):
+            # Buena is PHONE_CONTACT_BUENA; askforphonenumber registers her number.
+            if cmd == 'addcellnum':
+                return [], False
+            st['cond'] = ('var',)
+            if cmd == 'checkcellnum':
+                return ['\tspecialvar VAR_RESULT, Crystal_CheckBuenaCellNum'], False
+            return ['\tyesnobox 20, 8', '\tspecialvar VAR_RESULT, Crystal_RegisterBuenaCellNum'], False
         if cmd in ('addcellnum', 'delcellnum', 'checkcellnum') and a and a[0] in PHONE_CARDS:
             f = PHONE_CARDS[a[0]]
             if cmd == 'addcellnum':
@@ -1197,8 +1424,7 @@ class Translator:
         if cmd in ('checkpoke', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
                    'checkphonecall', 'trainertext', 'trainerflagaction', 'talkaftercancel', 'scripttalkafter',
-                   'gettrainerclassname', 'halloffame', 'credits', 'newloadmap', 'warpsound', 'givecoins',
-                   'checkcoins', 'takecoins', 'wildon', 'wildoff', 'xycompare', 'loadtemptrainer',
+                   'gettrainerclassname', 'halloffame', 'credits', 'newloadmap', 'warpsound', 'wildon', 'wildoff', 'xycompare', 'loadtemptrainer',
                    'readcoins', 'readmoney', 'getbuttonsound', 'memcall', 'memjump', 'ptcall', 'ptjump',
                    'ptpriorityjump', 'stopandsjump', 'swarm', 'fruittree', 'itemball', 'hiddenitem', 'callback',
                    'dw', 'db', 'dbw', 'dwb', 'dba', 'dab'):
@@ -1215,7 +1441,7 @@ class Translator:
 
     def std_label(self, name, ctx):
         n = f'{self.std_prefix}{name}'
-        return n + '_Call' if ctx == Ctx.SUB else n
+        return n + '_Call' if ctx in (Ctx.SUB, Ctx.CALLBACK_SUB) else n
 
     def mart(self, const):
         if const in self.marts:
@@ -1337,7 +1563,8 @@ def convert_chars(s):
 
 
 # Std scripts written by hand in data/scripts/crystal_script_support.inc
-STD_OVERRIDES = {'PokecenterNurseScript', 'SmashRockScript', 'StrengthBoulderScript'}
+STD_OVERRIDES = {'PokecenterNurseScript', 'SmashRockScript', 'StrengthBoulderScript',
+                 'BugContestResultsWarpScript'}
 
 
 def write_std(src, path, **kw):
@@ -1355,6 +1582,9 @@ def write_std(src, path, **kw):
             continue
         for ctx in (Ctx.TOP, Ctx.SUB):
             tr.want('script', n, ctx)
+    # used by the hand-written bug contest ceremony (crystal_script_support.inc)
+    tr.want('script', 'BugContestResults_CopyContestantsToResults', Ctx.SUB)
+    tr.want('movement', 'Movement_ContestResults_WalkAfterWarp')
     tr.run()
     out = ['@ Generated by porting/crystal_port from pret/pokecrystal engine/events/std_scripts.asm.',
            '@ Maps reach these with jumpstd (goto Crystal_Std_<Name>) or callstd (call Crystal_Std_<Name>_Call).',

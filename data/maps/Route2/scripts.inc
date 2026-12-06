@@ -22,6 +22,12 @@ Route2Elixer::
 	return
 
 
+Route2FruitTree::
+	setvar VAR_0x8004, 25
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route2Sign::
 	msgbox Route2_Text_Route2SignText, MSGBOX_SIGN
 	return

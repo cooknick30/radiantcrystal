@@ -73,6 +73,8 @@ BlackthornGym1F_BlackthornGymClairScript_AlreadyGotBadge::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_TM24_DRAGONBREATH
+	call Crystal_EventScript_ItemNotify
 	setflag FLAG_GOT_TM24_DRAGONBREATH
 	message BlackthornGym1F_BlackthornGymClairText_DescribeTM24
 	waitmessage

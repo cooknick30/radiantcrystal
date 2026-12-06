@@ -126,3 +126,68 @@ void SetFruitTreeMetatilesOnConnectedMap(int x, int y, struct MapHeader const *c
         }
     }
 }
+
+// Crystal's fruit trees (pokecrystal data/items/fruit_trees.asm), in FRUITTREE_* order:
+// converted maps set VAR_0x8004 to the tree number (1-based) and run
+// Crystal_EventScript_FruitTree. Each tree bears fruit once a day; the daily
+// flags FLAG_FRUIT_TREES_START + n - 1 are cleared at the day change.
+#define CRYSTAL_NUM_FRUIT_TREES 30
+
+static const u16 sCrystalFruitTreeItems[CRYSTAL_NUM_FRUIT_TREES] =
+{
+    ITEM_BERRY,        // ROUTE_29
+    ITEM_BERRY,        // ROUTE_30_1
+    ITEM_BERRY,        // ROUTE_38
+    ITEM_BERRY,        // ROUTE_46_1
+    ITEM_PSNCUREBERRY, // ROUTE_30_2
+    ITEM_PSNCUREBERRY, // ROUTE_33
+    ITEM_BITTER_BERRY, // ROUTE_31
+    ITEM_BITTER_BERRY, // ROUTE_43
+    ITEM_PRZCUREBERRY, // VIOLET_CITY
+    ITEM_PRZCUREBERRY, // ROUTE_46_2
+    ITEM_MYSTERYBERRY, // ROUTE_35
+    ITEM_MYSTERYBERRY, // ROUTE_45
+    ITEM_ICE_BERRY,    // ROUTE_36
+    ITEM_ICE_BERRY,    // ROUTE_26
+    ITEM_MINT_BERRY,   // ROUTE_39
+    ITEM_BURNT_BERRY,  // ROUTE_44
+    ITEM_RED_APRICORN, // ROUTE_37_1
+    ITEM_BLU_APRICORN, // ROUTE_37_2
+    ITEM_BLK_APRICORN, // ROUTE_37_3
+    ITEM_WHT_APRICORN, // AZALEA_TOWN
+    ITEM_PNK_APRICORN, // ROUTE_42_1
+    ITEM_GRN_APRICORN, // ROUTE_42_2
+    ITEM_YLW_APRICORN, // ROUTE_42_3
+    ITEM_BERRY,        // ROUTE_11
+    ITEM_PSNCUREBERRY, // ROUTE_2
+    ITEM_BITTER_BERRY, // ROUTE_1
+    ITEM_PRZCUREBERRY, // ROUTE_8
+    ITEM_ICE_BERRY,    // PEWTER_CITY_1
+    ITEM_MINT_BERRY,   // PEWTER_CITY_2
+    ITEM_BURNT_BERRY,  // FUCHSIA_CITY
+};
+
+static u16 CrystalFruitTreeIndex(void)
+{
+    u16 tree = gSpecialVar_0x8004;
+    if (tree < 1 || tree > CRYSTAL_NUM_FRUIT_TREES)
+        tree = 1;
+    return tree - 1;
+}
+
+u16 Crystal_GetFruitTreeItem(void)
+{
+    DoTimeBasedEvents(); // a new day regrows every tree
+    return sCrystalFruitTreeItems[CrystalFruitTreeIndex()];
+}
+
+// TRUE if the tree was already picked today.
+u16 Crystal_CheckFruitTree(void)
+{
+    return FlagGet(FLAG_FRUIT_TREES_START + CrystalFruitTreeIndex());
+}
+
+void Crystal_PickFruitTree(void)
+{
+    FlagSet(FLAG_FRUIT_TREES_START + CrystalFruitTreeIndex());
+}

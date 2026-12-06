@@ -5,6 +5,16 @@
 mapscripts Route30_MapScripts {
 }
 
+script Route30FruitTree1 {
+    setvar(VAR_0x8004, 2)
+    goto(Crystal_EventScript_FruitTree)
+}
+
+script Route30FruitTree2 {
+    setvar(VAR_0x8004, 5)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route30CooltrainerFScript {
     msgbox(Route30_Text_Route30CooltrainerFText, MSGBOX_NPC)
 }

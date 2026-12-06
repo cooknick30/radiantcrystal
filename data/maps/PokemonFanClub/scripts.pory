@@ -129,6 +129,8 @@ PokemonFanClubClefairyGuyScript_MetCopycat::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_LOST_ITEM
+	call Crystal_EventScript_ItemNotify
 	setflag FLAG_GOT_LOST_ITEM_FROM_FAN_CLUB
 	closemessage
 	releaseall

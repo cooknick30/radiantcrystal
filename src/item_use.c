@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_ruins_of_alph.h"
 #include "wild_encounter.h"
 #include "item_use.h"
 #include "battle.h"
@@ -993,6 +994,7 @@ static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
     RemoveUsedItem();
     gTasks[taskId].data[0] = 0;
     DisplayItemMessageOnField(taskId, gStringVar4, Task_UseDigEscapeRopeOnField);
+    Crystal_TryKabutoChamberEscapeRope();
 
     if (ShouldDoUnownEscapeEffect())
     {

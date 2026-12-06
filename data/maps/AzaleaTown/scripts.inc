@@ -18,6 +18,12 @@ AzaleaTownYoungsterScript::
 	return
 
 
+WhiteApricornTree::
+	setvar VAR_0x8004, 20
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 AzaleaTownRocket2Script::
 	msgbox AzaleaTown_Text_AzaleaTownRocket2Text, MSGBOX_NPC
 	return

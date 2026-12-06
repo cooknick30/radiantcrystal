@@ -6,6 +6,11 @@ mapscripts Route36_MapScripts {
     MAP_SCRIPT_ON_TRANSITION: Route36ArthurCallback_Callback
 }
 
+script Route36FruitTree {
+    setvar(VAR_0x8004, 13)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route36TrainerTips2 {
     msgbox(Route36_Text_Route36TrainerTips2Text, MSGBOX_SIGN)
 }

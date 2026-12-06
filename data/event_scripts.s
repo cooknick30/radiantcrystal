@@ -683,6 +683,9 @@ gStdScripts_End:: @ 81DC2CC
 	.include "data/scripts/crystal_init_events.inc"
 	.include "data/scripts/crystal_std_scripts.inc"
 	.include "data/scripts/crystal_script_support.inc"
+	.include "data/scripts/crystal_battle_tower.inc"
+	.include "data/scripts/crystal_buena.inc"
+	.include "data/scripts/crystal_game_corner.inc"
 	.include "data/text/crystal_text.inc"
 
 ClearPokepicAndTextboxForEarlyScriptExit::
@@ -1126,6 +1129,7 @@ EventScript_ElevatorButton::
 	.include "data/scripts/item_ball_scripts.inc"
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care.inc"
+	.include "data/scripts/crystal_fruit_trees.inc"
 	.include "data/scripts/flash.inc"
 	.include "data/scripts/berry_blender.inc"
 	.include "data/text/mauville_man.inc"

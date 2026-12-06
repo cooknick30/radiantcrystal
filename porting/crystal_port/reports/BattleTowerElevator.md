@@ -6,8 +6,4 @@
 
 ## Scripts
 
-- BattleTowerElevatorRideElevatorScript: `special BattleTowerAction` has no equivalent yet; skipped
-- BattleTowerElevatorRideElevatorScript: `warpsound` has no equivalent yet; skipped
-- MovementData_BattleTowerElevatorReceptionistWalksIn: `step RIGHT` (unknown command) skipped
-- MovementData_BattleTowerElevatorReceptionistWalksIn: `turn_head DOWN` (unknown command) skipped
-- MovementData_BattleTowerElevatorReceptionistWalksIn: `step_end` (unknown command) skipped
+- MovementData_BattleTowerElevatorReceptionistWalksIn: not found in the Crystal source

@@ -5,6 +5,11 @@
 mapscripts Route1_MapScripts {
 }
 
+script Route1FruitTree {
+    setvar(VAR_0x8004, 26)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route1Sign {
     msgbox(Route1_Text_Route1SignText, MSGBOX_SIGN)
 }

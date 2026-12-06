@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_ruins_of_alph.h"
 #include "battle.h"
 #include "crystal_whitney_battle.h"
 #include "crystal_freeze.h"
@@ -10180,6 +10181,24 @@ static void Cmd_removelightscreenreflect(void) // brick break
     gBattlescriptCurrInstr++;
 }
 
+// Crystal's FleeMons (data/wild/flee_mons.asm), which the Fast Ball works on.
+static bool8 IsCrystalFleeMon(u16 species)
+{
+    static const u16 sFleeMons[] = {
+        SPECIES_MAGNEMITE, SPECIES_GRIMER, SPECIES_TANGELA, SPECIES_MR_MIME, SPECIES_EEVEE,
+        SPECIES_PORYGON, SPECIES_DRATINI, SPECIES_DRAGONAIR, SPECIES_TOGETIC, SPECIES_UMBREON,
+        SPECIES_UNOWN, SPECIES_SNUBBULL, SPECIES_HERACROSS,
+        SPECIES_CUBONE, SPECIES_ARTICUNO, SPECIES_ZAPDOS, SPECIES_MOLTRES, SPECIES_QUAGSIRE,
+        SPECIES_DELIBIRD, SPECIES_PHANPY, SPECIES_TEDDIURSA,
+        SPECIES_RAIKOU, SPECIES_ENTEI,
+    };
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sFleeMons); i++)
+        if (sFleeMons[i] == species)
+            return TRUE;
+    return FALSE;
+}
+
 static void Cmd_handleballthrow(void)
 {
     u8 ballMultiplier = 0;
@@ -10260,23 +10279,17 @@ static void Cmd_handleballthrow(void)
                 ballMultiplier = 10;
                 break;
             case BALL_LEVEL:
-                if (gBattleMons[gActiveBattler].level >= (gBattleMons[gBattlerTarget].level * 4))
-                {
+                // Crystal: x8 if the player's level / 4 is above the wild mon's,
+                // x4 if level / 2 is, x2 if the level itself is.
+                if (gBattleMons[gActiveBattler].level / 4 > gBattleMons[gBattlerTarget].level)
                     ballMultiplier = 80;
-                }
-                else if (gBattleMons[gActiveBattler].level >= (gBattleMons[gBattlerTarget].level * 2))
-                {
+                else if (gBattleMons[gActiveBattler].level / 2 > gBattleMons[gBattlerTarget].level)
                     ballMultiplier = 40;
-                }
-                else if (gBattleMons[gActiveBattler].level >= gBattleMons[gBattlerTarget].level)
-                {
+                else if (gBattleMons[gActiveBattler].level > gBattleMons[gBattlerTarget].level)
                     ballMultiplier = 20;
-                }
                 else
-                {
                     ballMultiplier = 10;
-                }
-				break;
+                break;
             case BALL_LURE:
                 if (gBattleTypeFlags & BATTLE_TYPE_FISHING)
                 {
@@ -10298,16 +10311,12 @@ static void Cmd_handleballthrow(void)
                 }
 				break;
             case BALL_FAST:
-                // HGSS behavior
-                if (gBaseStats[gBattleMons[gBattlerTarget].species].baseSpeed >= 100)
-                {
+                // Crystal: x4 for the Pokemon that flee from battle (data/wild/flee_mons.asm)
+                if (IsCrystalFleeMon(gBattleMons[gBattlerTarget].species))
                     ballMultiplier = 40;
-                }
                 else
-                {
                     ballMultiplier = 10;
-                }
-				break;
+                break;
             case BALL_HEAVY:
             {
                 int newRate;
@@ -10492,6 +10501,7 @@ static void Cmd_handleballthrow(void)
 
 static void Cmd_givecaughtmon(void)
 {
+    Crystal_RecordCaughtUnown(&gEnemyParty[gBattlerPartyIndexes[gBattlerAttacker ^ BIT_SIDE]]);
     if (GiveMonToPlayer(&gEnemyParty[gBattlerPartyIndexes[gBattlerAttacker ^ BIT_SIDE]]) != MON_GIVEN_TO_PARTY)
     {
         if (!ShouldShowBoxWasFullMessage())

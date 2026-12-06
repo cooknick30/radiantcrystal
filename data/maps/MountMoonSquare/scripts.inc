@@ -16,13 +16,13 @@ MountMoonSquareDisappearRockCallback_Callback::
 	setflag FLAG_MT_MOON_SQUARE_ROCK
 	end
 
-MountMoonSquare_MAP_SCRIPT_ON_TRANSITION_Chain::
-	call MountMoonSquareDisappearMoonStoneCallback_Callback_Ret
-	goto MountMoonSquareDisappearRockCallback_Callback
-
-MountMoonSquareDisappearMoonStoneCallback_Callback_Ret::
-	call MountMoonSquareDisappearMoonStoneCallback_Callback
+MountMoonSquareDisappearMoonStoneCallback_Call::
+	setflag FLAG_MOUNT_MOON_SQUARE_HIDDEN_MOON_STONE
 	return
+
+MountMoonSquare_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call MountMoonSquareDisappearMoonStoneCallback_Call
+	goto MountMoonSquareDisappearRockCallback_Callback
 
 MountMoonSquare_ObjectEvent::
 	lock

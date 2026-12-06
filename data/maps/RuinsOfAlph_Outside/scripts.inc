@@ -29,7 +29,7 @@ RuinsOfAlphOutsideScientistCallback_NoScientist_Callback::
 	end
 
 RuinsOfAlphOutsideScientistCallback_MaybeScientist_Callback::
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 2
 	goto_if_gt RuinsOfAlphOutsideScientistCallback_YesScientist_Callback
 	goto RuinsOfAlphOutsideScientistCallback_NoScientist_Callback

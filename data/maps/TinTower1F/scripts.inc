@@ -38,7 +38,7 @@ TinTower1FSuicuneBattleScript::
 	waitmovement 0
 	delay 30
 	setvar VAR_RESULT, 243
-	@ TODO: special MonCheck
+	specialvar VAR_RESULT, Crystal_MonCheck
 	compare VAR_RESULT, FALSE
 	goto_if_ne TinTower1FSuicuneBattleScript_Next1
 	applymovement 2, TinTower1FRaikouApproachesMovement
@@ -63,7 +63,7 @@ TinTower1FPlayerEntersMovement:
 
 TinTower1FSuicuneBattleScript_Next1::
 	setvar VAR_RESULT, 244
-	@ TODO: special MonCheck
+	specialvar VAR_RESULT, Crystal_MonCheck
 	compare VAR_RESULT, FALSE
 	goto_if_ne TinTower1FSuicuneBattleScript_Next2
 	applymovement 3, TinTower1FEnteiApproachesMovement
@@ -225,8 +225,9 @@ TinTower1FEusineLeavesMovement:
 TinTower1FNPCsCallback_Callback::
 	goto_if_set FLAG_GOT_RAINBOW_WING, TinTower1FNPCsCallback_GotRainbowWing_Callback
 	goto_if_unset FLAG_BEAT_ELITE_FOUR, TinTower1FNPCsCallback_FaceBeasts_Callback
-	@ TODO: special BeastsCheck
-	goto_if_unset FLAG_BEAT_ELITE_FOUR, TinTower1FNPCsCallback_FaceBeasts_Callback
+	specialvar VAR_RESULT, Crystal_BeastsCheck
+	compare VAR_RESULT, FALSE
+	goto_if_eq TinTower1FNPCsCallback_FaceBeasts_Callback
 	clearflag FLAG_TIN_TOWER_1F_WISE_TRIO_2
 	setflag FLAG_TIN_TOWER_1F_WISE_TRIO_1
 	goto TinTower1FNPCsCallback_GotRainbowWing_Callback
@@ -240,7 +241,7 @@ TinTower1FNPCsCallback_FaceBeasts_Callback::
 	goto_if_set FLAG_FOUGHT_SUICUNE, TinTower1FNPCsCallback_FoughtSuicune_Callback
 	clearflag FLAG_TIN_TOWER_1F_SUICUNE
 	setvar VAR_RESULT, 243
-	@ TODO: special MonCheck
+	specialvar VAR_RESULT, Crystal_MonCheck
 	compare VAR_RESULT, FALSE
 	goto_if_ne TinTower1FNPCsCallback_NoRaikou_Callback
 	clearflag FLAG_TIN_TOWER_1F_RAIKOU
@@ -263,7 +264,7 @@ TinTower1FNPCsCallback_NoRaikou_Callback::
 
 TinTower1FNPCsCallback_CheckEntei_Callback::
 	setvar VAR_RESULT, 244
-	@ TODO: special MonCheck
+	specialvar VAR_RESULT, Crystal_MonCheck
 	compare VAR_RESULT, FALSE
 	goto_if_ne TinTower1FNPCsCallback_NoEntei_Callback
 	clearflag FLAG_TIN_TOWER_1F_ENTEI

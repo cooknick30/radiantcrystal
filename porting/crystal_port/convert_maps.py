@@ -908,6 +908,7 @@ class ScriptWriter:
         self.n_auto = 0
         self.n_stubs = 0
         self.mapscripts = OrderedDict()
+        self.callback_full = {}
         self.frame_table = []
         self.scene_var = None
 
@@ -957,11 +958,20 @@ class ScriptWriter:
                 b = src.blocks.get(full, [])
                 if not b or b == ['end'] or b[0] == 'end':
                     continue
+                if 'special CheckMysteryGift' in b:
+                    # Shows the delivery guy after a link Mystery Gift (out of scope). The
+                    # scene never changes the scene variable, which in Emerald's frame
+                    # table would rerun it every frame and freeze the player.
+                    self.rep.add('Scenes', f'scene script {args[0]} (link Mystery Gift delivery) left out')
+                    continue
                 if not self.scene_var:
                     self.rep.add('Scenes', f'scene script {args[0]} has no scene variable; left out')
                     continue
                 name = self.tr.entry(args[0], 'scene')
-                self.frame_table.append((args[1] if len(args) > 1 else str(idx), name))
+                value = args[1] if len(args) > 1 else str(idx)
+                if self._guarded_scene(full, name, value, b):
+                    continue
+                self.frame_table.append((value, name))
             elif cmd == 'callback' and args[0] == 'MAPCALLBACK_CMDQUEUE' and self._stone_table(src, args[1]):
                 continue
             elif cmd == 'callback':
@@ -970,15 +980,59 @@ class ScriptWriter:
                     self.rep.add('Scripts', f'callback {args[0]} {args[1]} needs porting by hand')
                     continue
                 name = self.tr.entry(args[1], 'callback')
+                full_cb = src.resolve(args[1], args[1], f'maps/{self.map}.asm')
                 if kind in self.mapscripts:
-                    # two callbacks of one kind: chain them
+                    # two callbacks of one kind: chain them. The first one runs as a
+                    # subroutine copy (its endcallback becomes return), since an `end`
+                    # reached through `call` would stop the whole map script.
                     prev = self.mapscripts[kind]
+                    prev_full = self.callback_full.get(kind)
                     chain = f'{self.map}_{kind}_Chain'
-                    self.tr.out[chain] = [f'{chain}::', f'\tcall {prev}_Ret', f'\tgoto {name}']
-                    self.tr.out[prev + '_Ret'] = [f'{prev}_Ret::', f'\tcall {prev}', '\treturn']
+                    if prev_full:
+                        sub = self.tr.want('script', prev_full, st.Ctx.SUB)
+                        self.tr.run()
+                        self.tr.out[chain] = [f'{chain}::', f'\tcall {sub}', f'\tgoto {name}']
+                    else:
+                        self.tr.out[chain] = [f'{chain}::', f'\tcall {prev}_Ret', f'\tgoto {name}']
+                        self.tr.out[prev + '_Ret'] = [f'{prev}_Ret::', f'\tcall {prev}', '\treturn']
                     self.rep.add('Scripts', f'two {args[0]} callbacks; check the order of {prev} and {name}')
                     name = chain
+                self.callback_full[kind] = None if kind in self.mapscripts else full_cb
                 self.mapscripts[kind] = name
+
+    SCENE_GUARD = 'VAR_TEMP_F'
+
+    def _guarded_scene(self, full, name, value, body):
+        """A scene script that only checks an event (`[special X] checkevent E; iftrue .L; end`,
+        e.g. the Ruins of Alph chambers' CheckWallScene). Crystal runs it every frame without
+        taking control; an Emerald frame script would lock the player every frame. Instead the
+        map's ON_RESUME (after the map loads, and again after a menu, e.g. Flash from the party
+        menu in the Aerodactyl chamber) sets SCENE_GUARD when the event is set, and the frame
+        table runs the scene only then."""
+        ins = [st.parse(i) for i in body]
+        pre = []
+        while ins and ins[0][0] == 'special' and st.SPECIALS.get(ins[0][1][0]):
+            pre += ['\t' + line for line in st.SPECIALS[ins[0][1][0]]]
+            ins = ins[1:]
+        if len(ins) != 3 or ins[0][0] != 'checkevent' or ins[1][0] not in ('iftrue', 'iffalse') or ins[2][0] != 'end':
+            return False
+        flag = self.flag(ins[0][1][0], 'script')
+        test = 'goto_if_set' if ins[1][0] == 'iftrue' else 'goto_if_unset'
+        chk = f'{name}_Guard'
+        self.tr.out[chk] = [f'{chk}::'] + pre + [
+            f'\tcompare {self.scene_var}, {value}', f'\tgoto_if_ne {chk}_Done',
+            f'\t{test} {flag}, {chk}_On', f'{chk}_Done:', '\treturn',
+            f'{chk}_On:', f'\tsetvar {self.SCENE_GUARD}, 1', '\treturn']
+        run = f'{name}_Guarded'
+        self.tr.out[run] = [f'{run}::', f'\tsetvar {self.SCENE_GUARD}, 0', f'\tgoto {name}']
+        self.frame_table.append((self.SCENE_GUARD, '1', run))
+        kind = 'MAP_SCRIPT_ON_RESUME'
+        hook = f'{self.map}_SceneGuardResume'
+        lines = [f'{hook}::', f'\tcall {chk}']
+        lines.append(f'\tgoto {self.mapscripts[kind]}' if kind in self.mapscripts else '\treturn')
+        self.tr.out[hook] = lines
+        self.mapscripts[kind] = hook
+        return True
 
     def _stone_table(self, src, cb):
         """Crystal's CMDQUEUE_STONETABLE (boulders pushed onto a warp, e.g. Ice Path holes)
@@ -1103,6 +1157,13 @@ class ScriptWriter:
             return [f'    finditem({it}{qty})']
         return None
 
+    def fruit_trees(self):
+        """Crystal's FRUITTREE_* constants in order (tree n is index n - 1)."""
+        if not hasattr(ScriptWriter, '_fruit'):
+            src = open(self.c.path('constants/script_constants.asm')).read()
+            ScriptWriter._fruit = re.findall(r'const (FRUITTREE_\w+)', src)
+        return ScriptWriter._fruit
+
     def _emit(self, label, lines):
         self.out[label] = [f'script {self.name(label)} {{'] + lines + ['}']
         self.n_auto += 1
@@ -1133,8 +1194,14 @@ class ScriptWriter:
             return self._emit(label, lines)
         body = self.body(label)
         if body and body[0].startswith('fruittree'):
-            self.rep.add('Fruit trees', f'object {i}: {body[0]} needs a fruit tree entry')
-            return '0x0'
+            tree = body[0].split(None, 1)[1].strip()
+            if tree not in self.fruit_trees():
+                self.rep.add('Fruit trees', f'object {i}: {body[0]}: unknown fruit tree')
+                return '0x0'
+            # Crystal_EventScript_FruitTree (data/scripts/crystal_fruit_trees.inc) gives the
+            # tree's fruit once a day; the fruit table is Crystal's (src/fruit_tree.c).
+            return self._emit(label, [f'    setvar(VAR_0x8004, {self.fruit_trees().index(tree) + 1})',
+                                      '    goto(Crystal_EventScript_FruitTree)'])
         return self._translated(label, 'object') or '0x0'
 
     def sign_script(self, label):

@@ -5,6 +5,11 @@
 mapscripts Route44_MapScripts {
 }
 
+script Route44FruitTree {
+    setvar(VAR_0x8004, 16)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route44MaxRevive {
     finditem(ITEM_MAX_REVIVE)
 }

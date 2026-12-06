@@ -117,6 +117,12 @@ Crystal_EventScript_BugContestWarpToResults::
 	waitstate
 	end
 
+@ std BugContestResultsWarpScript (leaving the contest early at the Route 35
+@ gate): the same warp to the Route 36 gate's ceremony.
+Crystal_Std_BugContestResultsWarpScript::
+Crystal_Std_BugContestResultsWarpScript_Call::
+	goto Crystal_EventScript_BugContestWarpToResults
+
 @ Runs from the gatehouse's frame table once the player arrives.
 Crystal_EventScript_BugContestAfterWarp::
 	lockall
@@ -271,3 +277,44 @@ Crystal_EventScript_NPCTrade_Text:
 	message gStringVar4
 	waitmessage
 	return
+
+@ special PlayersHousePC: the bedroom PC (item storage, mailbox, decorations).
+@ VAR_RESULT = FALSE: Crystal's TRUE (warp after a mobile save) never happens.
+Crystal_EventScript_PlayersHousePC::
+	playse SE_PC_LOGIN
+	special BedroomPC
+	waitstate
+	setvar VAR_RESULT, FALSE
+	return
+@ special DisplayUnownWords: VAR_RESULT is Crystal's UNOWNWORDS_* (ESCAPE, LIGHT,
+@ WATER, HO-OH); the word stays up in Unown letters until a button is pressed.
+Crystal_EventScript_DisplayUnownWords::
+	switch VAR_RESULT
+	case 1, Crystal_EventScript_DisplayUnownWords_Light
+	case 2, Crystal_EventScript_DisplayUnownWords_Water
+	case 3, Crystal_EventScript_DisplayUnownWords_HoOh
+	unownmessage Crystal_UnownWord_Escape
+	goto Crystal_EventScript_DisplayUnownWords_Wait
+Crystal_EventScript_DisplayUnownWords_Light:
+	unownmessage Crystal_UnownWord_Light
+	goto Crystal_EventScript_DisplayUnownWords_Wait
+Crystal_EventScript_DisplayUnownWords_Water:
+	unownmessage Crystal_UnownWord_Water
+	goto Crystal_EventScript_DisplayUnownWords_Wait
+Crystal_EventScript_DisplayUnownWords_HoOh:
+	unownmessage Crystal_UnownWord_HoOh
+Crystal_EventScript_DisplayUnownWords_Wait:
+	waitbuttonpress
+	playse SE_SELECT
+	closeunownmessage
+	return
+
+Crystal_UnownWord_Escape:
+	.unown "ESCAPE$"
+Crystal_UnownWord_Light:
+	.unown "LIGHT$"
+Crystal_UnownWord_Water:
+	.unown "WATER$"
+@ The Unown font has no hyphen.
+Crystal_UnownWord_HoOh:
+	.unown "HO OH$"

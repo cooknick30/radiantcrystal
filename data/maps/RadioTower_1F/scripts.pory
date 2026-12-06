@@ -64,16 +64,16 @@ RadioTower1FLuckyNumberManScript::
 	message RadioTower1FLuckyNumberManAskToPlayText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special CheckLuckyNumberShowFlag
+	setvar VAR_RESULT, FALSE
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower1FLuckyNumberManScript_skip
-	@ TODO: special ResetLuckyNumberShowFlag
 	goto RadioTower1FLuckyNumberManScript_skip
 
 
 RadioTower1FLuckyNumberManScript_skip::
-	@ TODO: special PrintTodaysLuckyNumber
-	goto_if_set FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_GameOver
+	special RetrieveLotteryNumber
+	special BufferLottoTicketNumber
+	goto_if_set FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED, RadioTower1FLuckyNumberManScript_GameOver
 	message RadioTower1FLuckyNumberManThisWeeksIdIsText
 	waitmessage
 	waitbuttonpress
@@ -89,13 +89,16 @@ RadioTower1FLuckyNumberManScript_skip::
 	playse SE_SELECT
 	waitse
 	waitbuttonpress
-	@ TODO: special CheckForLuckyNumberWinners
+	call Crystal_EventScript_CheckForLuckyNumberWinners
 	closemessage
 	applymovement 5, RadioTower1FLuckyNumberManReturnToPlayerMovement
 	waitmovement 0
-	goto_if_set FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_FirstPlace
-	goto_if_unset FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_SecondPlace
-	goto_if_unset FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_ThirdPlace
+	compare VAR_RESULT, 1
+	goto_if_eq RadioTower1FLuckyNumberManScript_FirstPlace
+	compare VAR_RESULT, 2
+	goto_if_eq RadioTower1FLuckyNumberManScript_SecondPlace
+	compare VAR_RESULT, 3
+	goto_if_eq RadioTower1FLuckyNumberManScript_ThirdPlace
 	goto RadioTower1FLuckyNumberManScript_NoPrize
 
 RadioTower1FLuckyNumberManScript_GameOver::
@@ -128,7 +131,9 @@ RadioTower1FLuckyNumberManScript_FirstPlace::
 	additem ITEM_MASTER_BALL, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower1FLuckyNumberManScript_BagFull
-	setflag FLAG_ENGINE_LUCKY_NUMBER_SHOW
+	setvar VAR_0x8000, ITEM_MASTER_BALL
+	call Crystal_EventScript_ItemNotify
+	setflag FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED
 	goto RadioTower1FLuckyNumberManScript_GameOver
 
 RadioTower1FLuckyNumberManScript_SecondPlace::
@@ -140,7 +145,9 @@ RadioTower1FLuckyNumberManScript_SecondPlace::
 	additem ITEM_EXP_SHARE, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower1FLuckyNumberManScript_BagFull
-	setflag FLAG_ENGINE_LUCKY_NUMBER_SHOW
+	setvar VAR_0x8000, ITEM_EXP_SHARE
+	call Crystal_EventScript_ItemNotify
+	setflag FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED
 	goto RadioTower1FLuckyNumberManScript_GameOver
 
 RadioTower1FLuckyNumberManScript_ThirdPlace::
@@ -152,7 +159,9 @@ RadioTower1FLuckyNumberManScript_ThirdPlace::
 	additem ITEM_PP_UP, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower1FLuckyNumberManScript_BagFull
-	setflag FLAG_ENGINE_LUCKY_NUMBER_SHOW
+	setvar VAR_0x8000, ITEM_PP_UP
+	call Crystal_EventScript_ItemNotify
+	setflag FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED
 	goto RadioTower1FLuckyNumberManScript_GameOver
 
 RadioTower1FLuckyNumberManScript_NoPrize::

@@ -5,7 +5,7 @@ gText_WhichPCShouldBeAccessed:: @ 827266F
 	.string "Which PC should be accessed?$"
 
 gText_AccessedSomeonesPC:: @ 827268C
-	.string "Accessed SOMEONE'S PC.$"
+	.string "BILL'S PC accessed.$"
 
 gText_StorageSystemOpened:: @ 82726A3
 	.string "POKéMON Storage System opened.$"

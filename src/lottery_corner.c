@@ -24,6 +24,13 @@ static u8 DaysUntilFriday(u8 weekday)
     return days <= 0 ? days + 7 : days;
 }
 
+// The day counter goes negative if the clock is set back before the game
+// started; keep the stored day in range anyway.
+static u8 LotteryDay(void)
+{
+    return (u16)gLocalTime.days % 140;
+}
+
 static u16 NewLuckyNumber(void)
 {
     u8 low = Random() & 255;
@@ -40,9 +47,17 @@ static bool8 EnsureLotteryFormat(void)
     timer = VarGet(VAR_CRYSTAL_LOTTERY_TIMER);
     if (VarGet(VAR_POKELOT_RND2) == CRYSTAL_LOTTERY_FORMAT)
     {
-        return (timer & 255) <= 7 && (timer >> 8) < 140
+        if ((timer & 255) <= 7 && (timer >> 8) < 140
             && VarGet(VAR_POKELOT_PRIZE_PLACE) >= 1
-            && VarGet(VAR_POKELOT_PRIZE_PLACE) <= 140;
+            && VarGet(VAR_POKELOT_PRIZE_PLACE) <= 140)
+            return TRUE;
+        // Out of range (a clock set back before the game started): restart
+        // the weekly countdown from today, keeping this week's number.
+        RtcCalcLocalTime();
+        day = LotteryDay();
+        VarSet(VAR_POKELOT_PRIZE_PLACE, day + 1);
+        VarSet(VAR_CRYSTAL_LOTTERY_TIMER, (day << 8) | DaysUntilFriday(gLocalTime.dayOfWeek));
+        return TRUE;
     }
     // Known old CRD1 no-lottery state only. Never delete a pending old prize,
     // unknown timer or claimed receipt. Preserve the existing low16 ID number.
@@ -52,7 +67,7 @@ static bool8 EnsureLotteryFormat(void)
         || FlagGet(FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED))
         return FALSE;
     RtcCalcLocalTime();
-    day = gLocalTime.days % 140;
+    day = LotteryDay();
     VarSet(VAR_POKELOT_RND2, CRYSTAL_LOTTERY_FORMAT);
     VarSet(VAR_POKELOT_PRIZE_PLACE, day + 1);
     VarSet(VAR_CRYSTAL_LOTTERY_TIMER, (day << 8) | DaysUntilFriday(gLocalTime.dayOfWeek));
@@ -66,7 +81,7 @@ static bool8 UpdateLuckyNumberQuery(void)
     if (!EnsureLotteryFormat())
         return FALSE;
     RtcCalcLocalTime();
-    day = gLocalTime.days % 140;
+    day = LotteryDay();
     timer = VarGet(VAR_CRYSTAL_LOTTERY_TIMER);
     elapsed = day >= (timer >> 8) ? day - (timer >> 8) : day + 140 - (timer >> 8);
     remaining = timer & 255;
@@ -93,8 +108,8 @@ void ResetLotteryCorner(void)
     RtcCalcLocalTime();
     VarSet(VAR_POKELOT_RND1, NewLuckyNumber());
     VarSet(VAR_POKELOT_RND2, CRYSTAL_LOTTERY_FORMAT);
-    VarSet(VAR_POKELOT_PRIZE_PLACE, gLocalTime.days % 140 + 1);
-    VarSet(VAR_CRYSTAL_LOTTERY_TIMER, (gLocalTime.days % 140) << 8);
+    VarSet(VAR_POKELOT_PRIZE_PLACE, LotteryDay() + 1);
+    VarSet(VAR_CRYSTAL_LOTTERY_TIMER, (LotteryDay()) << 8);
     VarSet(VAR_POKELOT_PRIZE_ITEM, 0);
     FlagClear(FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED);
 }

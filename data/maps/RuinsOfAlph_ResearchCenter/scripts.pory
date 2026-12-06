@@ -84,7 +84,7 @@ RuinsOfAlphResearchCenterScientistCallback_ShowScientist_Callback::
 RuinsOfAlphResearchCenterScientist1Script::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 26
 	goto_if_eq RuinsOfAlphResearchCenterScientist1Script_GotAllUnown
 	goto_if_set FLAG_ENGINE_UNOWN_DEX, RuinsOfAlphResearchCenterScientist1Script_GotUnownDex
@@ -128,7 +128,7 @@ RuinsOfAlphResearchCenterScientist1Script_UnownAppeared::
 RuinsOfAlphResearchCenterScientist2Script::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 26
 	goto_if_eq RuinsOfAlphResearchCenterScientist2Script_GotAllUnown
 	goto_if_set FLAG_MADE_UNOWN_APPEAR_IN_RUINS, RuinsOfAlphResearchCenterScientist2Script_UnownAppeared
@@ -161,7 +161,7 @@ RuinsOfAlphResearchCenterScientist2Script_UnownAppeared::
 RuinsOfAlphResearchCenterScientist3Script::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 26
 	goto_if_eq RuinsOfAlphResearchCenterScientist3Script_PrinterAvailable
 	message RuinsOfAlphResearchCenterScientist3Text
@@ -183,7 +183,7 @@ RuinsOfAlphResearchCenterScientist3Script_PrinterAvailable::
 RuinsOfAlphResearchCenterComputer::
 	lockall
 	goto_if_set FLAG_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST, RuinsOfAlphResearchCenterComputer_SkipChecking
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 26
 	goto_if_eq RuinsOfAlphResearchCenterComputer_GotAllUnown
 	goto RuinsOfAlphResearchCenterComputer_SkipChecking
@@ -209,7 +209,7 @@ RuinsOfAlphResearchCenterComputer_GotAllUnown::
 RuinsOfAlphResearchCenterPrinter::
 	lockall
 	goto_if_set FLAG_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST, RuinsOfAlphResearchCenterPrinter_SkipChecking
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 26
 	goto_if_eq RuinsOfAlphResearchCenterPrinter_PrinterAvailable
 	goto RuinsOfAlphResearchCenterPrinter_SkipChecking
@@ -226,7 +226,6 @@ RuinsOfAlphResearchCenterPrinter_PrinterAvailable::
 	message RuinsOfAlphResearchCenterUnownPrinterText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special UnownPrinter
 	closemessage
 	releaseall
 	end

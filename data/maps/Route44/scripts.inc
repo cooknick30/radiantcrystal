@@ -2,6 +2,12 @@ Route44_MapScripts::
 	.byte 0
 
 
+Route44FruitTree::
+	setvar VAR_0x8004, 16
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route44MaxRevive::
 	finditem ITEM_MAX_REVIVE
 	return

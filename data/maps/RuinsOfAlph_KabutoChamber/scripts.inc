@@ -1,10 +1,11 @@
 RuinsOfAlph_KabutoChamber_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, RuinsOfAlphKabutoChamber_SceneGuardResume
 	map_script MAP_SCRIPT_ON_LOAD, RuinsOfAlphKabutoChamberHiddenDoorsCallback_Callback
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
 RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_SCENE_RUINS_OF_ALPH_KABUTO_CHAMBER, SCENE_RUINSOFALPHKABUTOCHAMBER_CHECK_WALL, RuinsOfAlphKabutoChamberCheckWallScene
+	map_script_2 VAR_TEMP_F, 1, RuinsOfAlphKabutoChamberCheckWallScene_Guarded
 	.2byte 0
 
 
@@ -60,6 +61,24 @@ RuinsOfAlphKabutoChamberWallOpenScript::
 	releaseall
 	end
 
+RuinsOfAlphKabutoChamberCheckWallScene_Guard::
+	compare VAR_SCENE_RUINS_OF_ALPH_KABUTO_CHAMBER, SCENE_RUINSOFALPHKABUTOCHAMBER_CHECK_WALL
+	goto_if_ne RuinsOfAlphKabutoChamberCheckWallScene_Guard_Done
+	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberCheckWallScene_Guard_On
+RuinsOfAlphKabutoChamberCheckWallScene_Guard_Done:
+	return
+RuinsOfAlphKabutoChamberCheckWallScene_Guard_On:
+	setvar VAR_TEMP_F, 1
+	return
+
+RuinsOfAlphKabutoChamberCheckWallScene_Guarded::
+	setvar VAR_TEMP_F, 0
+	goto RuinsOfAlphKabutoChamberCheckWallScene
+
+RuinsOfAlphKabutoChamber_SceneGuardResume::
+	call RuinsOfAlphKabutoChamberCheckWallScene_Guard
+	return
+
 RuinsOfAlphKabutoChamberHiddenDoorsCallback_Callback::
 	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberHiddenDoorsCallback_WallOpen_Callback
 	setmetatile 4, 0, 680, TRUE
@@ -86,7 +105,7 @@ RuinsOfAlphKabutoChamberHiddenDoorsCallback_FloorClosed_Callback::
 RuinsOfAlphKabutoChamberScientistScript::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_UNOWNCOUNT
+	specialvar VAR_RESULT, Crystal_GetUnownCount
 	compare VAR_RESULT, 26
 	goto_if_eq RuinsOfAlphKabutoChamberScientistScript_AllUnownCaught
 	goto_if_set FLAG_WALL_OPENED_IN_KABUTO_CHAMBER, RuinsOfAlphKabutoChamberScientistScript_WallOpen
@@ -128,7 +147,8 @@ RuinsOfAlphKabutoChamberScientistScript_PuzzleIncomplete::
 RuinsOfAlphKabutoChamberPuzzle::
 	lockall
 	setvar VAR_RESULT, 0
-	@ TODO: special UnownPuzzle
+	special Crystal_UnownPuzzle
+	waitstate
 	closemessage
 	compare VAR_RESULT, FALSE
 	goto_if_ne RuinsOfAlphKabutoChamberPuzzle_PuzzleComplete
@@ -175,7 +195,7 @@ RuinsOfAlphKabutoChamberPuzzle_PuzzleComplete::
 	end
 
 RuinsOfAlphKabutoChamberSkyfallTopMovement:
-	@ TODO: skyfall_top
+	fly_up
 	step_end
 
 RuinsOfAlphKabutoChamberWallPatternLeft::
@@ -183,7 +203,7 @@ RuinsOfAlphKabutoChamberWallPatternLeft::
 	message RuinsOfAlphKabutoChamberWallPatternLeftText
 	waitmessage
 	setvar VAR_RESULT, 0
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end
@@ -195,7 +215,7 @@ RuinsOfAlphKabutoChamberWallPatternRight::
 	message RuinsOfAlphKabutoChamberWallPatternRightText
 	waitmessage
 	setvar VAR_RESULT, 0
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end

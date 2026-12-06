@@ -82,6 +82,18 @@ u8 LoadStation_LuckyChannel(void);
 u8 LoadStation_BuenasPassword(void);
 u8 LoadStation_UnownRadio(void);
 u8 LoadStation_EvolutionRadio(void);
+u8 LoadStation_PlacesAndPeople(void);
+u8 LoadStation_LetsAllSing(void);
+u8 LoadStation_PokeFluteRadio(void);
+
+struct CrystalPnPPerson
+{
+    u8 className[14];
+    u8 name[12];
+    u8 hidden;
+};
+
+#include "data/crystal_radio_pnp.h"
 
 const struct RadioStation gRadioStationData[] = {
     { RADIO_FREQ(4.5), REGION_JOHTO, LoadStation_PokemonChannel },
@@ -90,8 +102,66 @@ const struct RadioStation gRadioStationData[] = {
     { RADIO_FREQ(10.5), REGION_JOHTO, LoadStation_BuenasPassword },
     { RADIO_FREQ(13.5), REGION_JOHTO, LoadStation_UnownRadio },
     { RADIO_FREQ(20.5), REGION_JOHTO, LoadStation_EvolutionRadio },
+    // Kanto only, with the EXPN CARD (Crystal's RadioChannels)
+    { RADIO_FREQ(16.5), REGION_KANTO, LoadStation_PlacesAndPeople },
+    { RADIO_FREQ(18.5), REGION_KANTO, LoadStation_LetsAllSing },
+    { RADIO_FREQ(20.0), REGION_KANTO, LoadStation_PokeFluteRadio },
     { 0xFF, 0xFF, NULL }
 };
+
+// The converted Crystal scripts set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER.
+static bool8 RocketsInRadioTower(void)
+{
+    return FlagGet(FLAG_ROCKETS_IN_RADIO_TOWER) || FlagGet(FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER);
+}
+
+static bool8 PnP_PersonHidden(u8 hidden)
+{
+    bool8 hof = FlagGet(FLAG_SYS_GAME_CLEAR);
+    u32 i;
+
+    switch (hidden)
+    {
+    case 0:
+        return FALSE;
+    case 1:
+        return !hof;
+    case 2:
+        if (!hof)
+            return TRUE;
+        for (i = FLAG_ENGINE_BOULDERBADGE; i <= FLAG_ENGINE_EARTHBADGE; i++)
+        {
+            if (!FlagGet(i))
+                return TRUE;
+        }
+        return FALSE;
+    default:
+        return TRUE;
+    }
+}
+
+static const u8 *const sPnPAdjectives[] =
+{
+    gText_PnPCute, gText_PnPLazy, gText_PnPHappy, gText_PnPNoisy,
+    gText_PnPPrecocious, gText_PnPBold, gText_PnPPicky, gText_PnPSortOfOK,
+    gText_PnPSoSo, gText_PnPGreat, gText_PnPMyType, gText_PnPCool,
+    gText_PnPInspiring, gText_PnPWeird, gText_PnPRightForMe, gText_PnPOdd,
+};
+
+// data/radio/pnp_places.asm
+static const u8 sPnPPlaces[] =
+{
+    MAPSEC_PALLET_TOWN, MAPSEC_ROUTE_22, MAPSEC_PEWTER_CITY, MAPSEC_CERULEAN_CITY,
+    MAPSEC_ROUTE_12, MAPSEC_ROUTE_11, MAPSEC_ROUTE_16, MAPSEC_ROUTE_14, MAPSEC_CINNABAR_ISLAND,
+};
+
+// After an adjective: 4% back to the intro, else people or places half and half.
+static u8 PnP_NextTopic(void)
+{
+    if (Random() % 100 < 4)
+        return PLACES_AND_PEOPLE;
+    return (Random() % 100 < 49) ? PLACES_AND_PEOPLE_4 : PLACES_AND_PEOPLE_6;
+}
 
 static void PlayAndSaveMusic(u16 song)
 {
@@ -147,7 +217,7 @@ void Task_PlayRadioShow(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    if (tCurrentLine < UNOWN_RADIO && GetCurrentRegion() == REGION_JOHTO && FlagGet(FLAG_ROCKETS_IN_RADIO_TOWER))
+    if (tCurrentLine < UNOWN_RADIO && GetCurrentRegion() == REGION_JOHTO && RocketsInRadioTower())
     {
         tShowNameId = tCurrentLine; // always show show title when Rockets are taking over
         tCurrentLine = ROCKET_RADIO;
@@ -467,16 +537,31 @@ void Task_PlayRadioShow(u8 taskId)
         NextRadioLine(taskId, LUCKY_CHANNEL, gText_LuckyChannel13, TRUE);
         break;
     case PLACES_AND_PEOPLE_2:
+        NextRadioLine(taskId, PLACES_AND_PEOPLE_3, gText_PlacesAndPeople2, TRUE);
         break;
     case PLACES_AND_PEOPLE_3:
+        NextRadioLine(taskId, (Random() % 100 < 49) ? PLACES_AND_PEOPLE_4 : PLACES_AND_PEOPLE_6,
+                      gText_PlacesAndPeople3, TRUE);
         break;
-    case PLACES_AND_PEOPLE_4:
+    case PLACES_AND_PEOPLE_4: // People
+        {
+            const struct CrystalPnPPerson *person;
+            do
+                person = &sCrystalPnPPeople[Random() % ARRAY_COUNT(sCrystalPnPPeople)];
+            while (PnP_PersonHidden(person->hidden));
+            StringCopy(gStringVar1, person->className);
+            StringCopy(gStringVar2, person->name);
+            StringExpandPlaceholders(gStringVar4, gText_PlacesAndPeoplePerson);
+            NextRadioLine(taskId, PLACES_AND_PEOPLE_5, gStringVar4, TRUE);
+        }
         break;
     case PLACES_AND_PEOPLE_5:
-        break;
-    case PLACES_AND_PEOPLE_6:
-        break;
     case PLACES_AND_PEOPLE_7:
+        NextRadioLine(taskId, PnP_NextTopic(), sPnPAdjectives[Random() % ARRAY_COUNT(sPnPAdjectives)], TRUE);
+        break;
+    case PLACES_AND_PEOPLE_6: // Places
+        StringCopy(gStringVar4, gRegionMapEntries[sPnPPlaces[Random() % ARRAY_COUNT(sPnPPlaces)]].name);
+        NextRadioLine(taskId, PLACES_AND_PEOPLE_7, gStringVar4, TRUE);
         break;
     case ROCKET_RADIO_2:
         NextRadioLine(taskId, tCurrentLine + 1, gText_RocketRadio2, TRUE);
@@ -705,8 +790,32 @@ u8 LoadStation_UnownRadio(void)
     return 0xFF;
 }
 
+u8 LoadStation_PlacesAndPeople(void)
+{
+    if (!FlagGet(FLAG_ENGINE_EXPN_CARD))
+        return 0xFF;
+    return PLACES_AND_PEOPLE;
+}
+
+u8 LoadStation_LetsAllSing(void)
+{
+    if (!FlagGet(FLAG_ENGINE_EXPN_CARD))
+        return 0xFF;
+    return LETS_ALL_SING;
+}
+
+u8 LoadStation_PokeFluteRadio(void)
+{
+    if (!FlagGet(FLAG_ENGINE_EXPN_CARD))
+        return 0xFF;
+    return POKE_FLUTE_RADIO;
+}
+
+// Airs around Lake of Rage while Team Rocket's signal is on (Mahogany hideout).
 u8 LoadStation_EvolutionRadio(void)
 {
+    if (!FlagGet(FLAG_ENGINE_ROCKET_SIGNAL_ON_CH20))
+        return 0xFF;
     if (gMapHeader.regionMapSectionId == MAPSEC_MAHOGANY_TOWN ||
         gMapHeader.regionMapSectionId == MAPSEC_ROUTE_43 ||
         gMapHeader.regionMapSectionId == MAPSEC_LAKE_OF_RAGE)

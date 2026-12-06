@@ -833,30 +833,35 @@ static u32 GenerateUnownPersonality(u32 otId, bool8 forceShiny)
     u32 personality;
     bool8 allowedUnownLetters[28] = {FALSE};
 
-    if (FlagGet(FLAG_SOLVED_KABUTO_PUZZLE))
+    if (FlagGet(FLAG_SOLVED_KABUTO_PUZZLE) || FlagGet(FLAG_ENGINE_UNLOCKED_UNOWNS_A_TO_K))
     {
         // Allow A-K
         memset(&allowedUnownLetters[0], TRUE, 11);
     }
 
-    if (FlagGet(FLAG_SOLVED_OMANYTE_PUZZLE))
+    if (FlagGet(FLAG_SOLVED_OMANYTE_PUZZLE) || FlagGet(FLAG_ENGINE_UNLOCKED_UNOWNS_L_TO_R))
     {
         // Allow L-R
         memset(&allowedUnownLetters[11], TRUE, 7);
     }
 
-    if (FlagGet(FLAG_SOLVED_AERODACTYL_PUZZLE))
+    if (FlagGet(FLAG_SOLVED_AERODACTYL_PUZZLE) || FlagGet(FLAG_ENGINE_UNLOCKED_UNOWNS_S_TO_W))
     {
         // Allow S-W
         memset(&allowedUnownLetters[18], TRUE, 5);
     }
 
-    if (FlagGet(FLAG_SOLVED_HOOH_PUZZLE))
+    if (FlagGet(FLAG_SOLVED_HOOH_PUZZLE) || FlagGet(FLAG_ENGINE_UNLOCKED_UNOWNS_X_TO_Z))
     {
         // Allow X-Z
         memset(&allowedUnownLetters[23], TRUE, 3);
     }
     // TODO: ? and !
+    // Crystal's puzzles set the ENGINE_UNLOCKED_UNOWNS_* flags; never loop forever.
+    for (letter = 0; letter < 26 && !allowedUnownLetters[letter]; letter++)
+        ;
+    if (letter == 26)
+        allowedUnownLetters[0] = TRUE;
 
     do
     {

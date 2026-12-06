@@ -2,6 +2,12 @@ Route26_MapScripts::
 	.byte 0
 
 
+Route26FruitTree::
+	setvar VAR_0x8004, 14
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route26MaxElixer::
 	finditem ITEM_MAX_ELIXIR
 	return

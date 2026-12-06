@@ -5,7 +5,8 @@ OlivineTimsHouse_MapScripts::
 OlivineTimsHouse_Tim::
 	lock
 	faceplayer
-	@ TODO: trade NPC_TRADE_TIM
+	setvar VAR_0x8008, 2  @ NPC_TRADE_TIM
+	call Crystal_EventScript_NPCTrade
 	waitbuttonpress
 	closemessage
 	releaseall

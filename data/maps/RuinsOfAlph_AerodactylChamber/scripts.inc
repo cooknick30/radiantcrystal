@@ -1,10 +1,11 @@
 RuinsOfAlph_AerodactylChamber_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, RuinsOfAlphAerodactylChamber_SceneGuardResume
 	map_script MAP_SCRIPT_ON_LOAD, RuinsOfAlphAerodactylChamberHiddenDoorsCallback_Callback
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RuinsOfAlph_AerodactylChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
 RuinsOfAlph_AerodactylChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_SCENE_RUINS_OF_ALPH_AERODACTYL_CHAMBER, SCENE_RUINSOFALPHAERODACTYLCHAMBER_CHECK_WALL, RuinsOfAlphAerodactylChamberCheckWallScene
+	map_script_2 VAR_TEMP_F, 1, RuinsOfAlphAerodactylChamberCheckWallScene_Guarded
 	.2byte 0
 
 
@@ -55,6 +56,24 @@ RuinsOfAlphAerodactylChamberWallOpenScript::
 	releaseall
 	end
 
+RuinsOfAlphAerodactylChamberCheckWallScene_Guard::
+	compare VAR_SCENE_RUINS_OF_ALPH_AERODACTYL_CHAMBER, SCENE_RUINSOFALPHAERODACTYLCHAMBER_CHECK_WALL
+	goto_if_ne RuinsOfAlphAerodactylChamberCheckWallScene_Guard_Done
+	goto_if_set FLAG_WALL_OPENED_IN_AERODACTYL_CHAMBER, RuinsOfAlphAerodactylChamberCheckWallScene_Guard_On
+RuinsOfAlphAerodactylChamberCheckWallScene_Guard_Done:
+	return
+RuinsOfAlphAerodactylChamberCheckWallScene_Guard_On:
+	setvar VAR_TEMP_F, 1
+	return
+
+RuinsOfAlphAerodactylChamberCheckWallScene_Guarded::
+	setvar VAR_TEMP_F, 0
+	goto RuinsOfAlphAerodactylChamberCheckWallScene
+
+RuinsOfAlphAerodactylChamber_SceneGuardResume::
+	call RuinsOfAlphAerodactylChamberCheckWallScene_Guard
+	return
+
 RuinsOfAlphAerodactylChamberHiddenDoorsCallback_Callback::
 	goto_if_set FLAG_WALL_OPENED_IN_AERODACTYL_CHAMBER, RuinsOfAlphAerodactylChamberHiddenDoorsCallback_WallOpen_Callback
 	setmetatile 4, 0, 680, TRUE
@@ -81,7 +100,8 @@ RuinsOfAlphAerodactylChamberHiddenDoorsCallback_FloorClosed_Callback::
 RuinsOfAlphAerodactylChamberPuzzle::
 	lockall
 	setvar VAR_RESULT, 2
-	@ TODO: special UnownPuzzle
+	special Crystal_UnownPuzzle
+	waitstate
 	closemessage
 	compare VAR_RESULT, FALSE
 	goto_if_ne RuinsOfAlphAerodactylChamberPuzzle_PuzzleComplete
@@ -127,7 +147,7 @@ RuinsOfAlphAerodactylChamberPuzzle_PuzzleComplete::
 	end
 
 RuinsOfAlphAerodactylChamberSkyfallTopMovement:
-	@ TODO: skyfall_top
+	fly_up
 	step_end
 
 RuinsOfAlphAerodactylChamberWallPatternLeft::
@@ -135,7 +155,7 @@ RuinsOfAlphAerodactylChamberWallPatternLeft::
 	message RuinsOfAlphAerodactylChamberWallPatternLeftText
 	waitmessage
 	setvar VAR_RESULT, 1
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end
@@ -147,7 +167,7 @@ RuinsOfAlphAerodactylChamberWallPatternRight::
 	message RuinsOfAlphAerodactylChamberWallPatternRightText
 	waitmessage
 	setvar VAR_RESULT, 1
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end

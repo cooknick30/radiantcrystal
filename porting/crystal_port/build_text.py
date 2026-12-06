@@ -86,8 +86,7 @@ def main():
                 hb = src.blocks[x]
                 data = re.match(r'dw\s+(\S+)', hb[2]).group(1)
                 md = src.blocks[src.resolve(data, x, '')]
-                t = re.match(r'db\s+"(.*)@"', md[2 + int(y)]).group(1)
-                t = st.convert_chars(re.sub(r'\{d:(\w+)\}', lambda m: tr.num(m.group(1)), t))
+                t = st.convert_chars(st.menu_item_text(src, re.match(r'db\s+"(.*)@"', md[2 + int(y)]).group(1)))
             elif kind == 'str':  # a plain menu string such as an elevator floor name
                 t = x
         except (OSError, KeyError, AttributeError, IndexError) as e:

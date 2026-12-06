@@ -116,6 +116,8 @@ CeladonCafeTrashcan::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_LEFTOVERS
+	call Crystal_EventScript_ItemNotify
 	closemessage
 	setflag FLAG_FOUND_LEFTOVERS_IN_CELADON_CAFE
 	releaseall

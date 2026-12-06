@@ -2,6 +2,12 @@ Route11_MapScripts::
 	.byte 0
 
 
+Route11FruitTree::
+	setvar VAR_0x8004, 24
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route11Sign::
 	msgbox Route11_Text_Route11SignText, MSGBOX_SIGN
 	return

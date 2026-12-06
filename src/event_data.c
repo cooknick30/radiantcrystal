@@ -56,7 +56,12 @@ void ClearTempFieldEventData(void)
 
 void ClearDailyFlags(void)
 {
+    u16 flag;
+
     memset(gSaveBlock1Ptr->flags + (DAILY_FLAGS_START / 8), 0, DAILY_FLAGS_SIZE);
+    // Crystal's wDailyFlags1/wDailyFlags2 (bug contest, Kurt, swarms, Buena's password...)
+    for (flag = FLAG_ENGINE_KURT_MAKING_BALLS; flag <= FLAG_ENGINE_BUENAS_PASSWORD; flag++)
+        FlagClear(flag);
 }
 
 void DisableNationalPokedex(void)

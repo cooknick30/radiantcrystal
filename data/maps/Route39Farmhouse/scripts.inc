@@ -38,6 +38,8 @@ Route39Farmhouse_FarmerMScript_SellMilk::
 	message Route39Farmhouse_FarmerMText_GotMilk
 	waitmessage
 	waitbuttonpress
+	setvar VAR_0x8000, ITEM_MOOMOO_MILK
+	call Crystal_EventScript_ItemNotify
 	closemessage
 	hidemoneybox
 	releaseall

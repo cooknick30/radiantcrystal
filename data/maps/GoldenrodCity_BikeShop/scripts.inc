@@ -25,6 +25,8 @@ GoldenrodBikeShopClerkScript::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_BICYCLE
+	call Crystal_EventScript_ItemNotify
 	setflag FLAG_ENGINE_BIKE_SHOP_CALL_ENABLED
 	setflag FLAG_GOT_BICYCLE
 	goto GoldenrodBikeShopClerkScript_GotBicycle

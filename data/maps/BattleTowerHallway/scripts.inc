@@ -9,13 +9,14 @@ BattleTowerHallway_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 BattleTowerHallwayEnterScene::
 	lockall
+	setvar VAR_SCENE_BATTLE_TOWER_HALLWAY, SCENE_BATTLETOWERHALLWAY_NOOP
 	goto BattleTowerHallwayChooseBattleRoomScript
 
 BattleTowerHallwayChooseBattleRoomScript::
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
 	special Crystal_StartFollow
-	@ TODO: callasm .asm_load_battle_room
+	specialvar VAR_RESULT, Crystal_GetBattleTowerLevelGroup
 	goto BattleTowerHallwayChooseBattleRoomScript_WalkToChosenBattleRoom
 
 BattleTowerHallwayChooseBattleRoomScript_WalkToChosenBattleRoom::
@@ -70,7 +71,9 @@ BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo1020Room:
 	step_end
 
 BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom::
-	@ TODO: faceobject PLAYER, BATTLETOWERHALLWAY_RECEPTIONIST
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 1
+	special Crystal_FaceObject
 	message BattleTowerHallway_Text_PleaseStepThisWay
 	waitmessage
 	waitbuttonpress

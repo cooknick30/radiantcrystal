@@ -130,20 +130,20 @@ RadioTower2F_Buena::
 	goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, RadioTower2F_Buena_MidRocketTakeover
 	goto_if_unset FLAG_MET_BUENA, RadioTower2F_Buena_Introduction
 	goto_if_set FLAG_ENGINE_BUENAS_PASSWORD_2, RadioTower2F_Buena_PlayedAlready
-	@ TODO: readvar VAR_HOUR
+	specialvar VAR_RESULT, Crystal_GetHour
 	compare VAR_RESULT, 18
 	goto_if_lt RadioTower2F_Buena_TooEarly
 	goto_if_unset FLAG_ENGINE_BUENAS_PASSWORD, RadioTower2F_Buena_TuneIn
 	checkitem ITEM_BLUE_CARD, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower2F_Buena_NoBlueCard
-	@ TODO: readvar VAR_BLUECARDBALANCE
+	copyvar VAR_RESULT, VAR_BLUE_CARD_BALANCE
 	compare VAR_RESULT, 30
 	goto_if_eq RadioTower2F_Buena_BlueCardCapped0
 	playbgm MUS_BUENAS_THEME, FALSE
 	message RadioTower2FBuenaDoYouKnowPasswordText
 	waitmessage
-	@ TODO: special AskRememberPassword
+	call Crystal_EventScript_AskRememberPassword
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower2F_Buena_ForgotPassword
 	message RadioTower2FBuenaJoinTheShowText
@@ -179,8 +179,9 @@ RadioTower2F_Buena_PlayedAlready::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: checkcellnum PHONE_BUENA
-	goto_if_set FLAG_ENGINE_BUENAS_PASSWORD_2, RadioTower2F_Buena_Registered1
+	specialvar VAR_RESULT, Crystal_CheckBuenaCellNum
+	compare VAR_RESULT, FALSE
+	goto_if_ne RadioTower2F_Buena_Registered1
 	goto_if_set FLAG_BUENA_OFFERED_HER_PHONE_NUMBER, RadioTower2F_Buena_OfferedNumberBefore
 	goto RadioTower2F_Buena_Registered1
 
@@ -189,7 +190,7 @@ RadioTower2F_Buena_TooEarly::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: checkcellnum PHONE_BUENA
+	specialvar VAR_RESULT, Crystal_CheckBuenaCellNum
 	compare VAR_RESULT, FALSE
 	goto_if_ne RadioTower2F_Buena_Registered4
 	goto_if_set FLAG_BUENA_OFFERED_HER_PHONE_NUMBER, RadioTower2F_Buena_OfferedNumberBefore
@@ -200,8 +201,9 @@ RadioTower2F_Buena_TuneIn::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: checkcellnum PHONE_BUENA
-	goto_if_set FLAG_ENGINE_BUENAS_PASSWORD, RadioTower2F_Buena_Registered0
+	specialvar VAR_RESULT, Crystal_CheckBuenaCellNum
+	compare VAR_RESULT, FALSE
+	goto_if_ne RadioTower2F_Buena_Registered0
 	goto_if_set FLAG_BUENA_OFFERED_HER_PHONE_NUMBER, RadioTower2F_Buena_OfferedNumberBefore
 	goto RadioTower2F_Buena_Registered0
 
@@ -210,7 +212,7 @@ RadioTower2F_Buena_NoBlueCard::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: checkcellnum PHONE_BUENA
+	specialvar VAR_RESULT, Crystal_CheckBuenaCellNum
 	compare VAR_RESULT, FALSE
 	goto_if_ne RadioTower2F_Buena_Registered2
 	goto_if_set FLAG_BUENA_OFFERED_HER_PHONE_NUMBER_NO_BLUE_CARD, RadioTower2F_Buena_OfferedNumberBefore
@@ -221,7 +223,7 @@ RadioTower2F_Buena_BlueCardCapped0::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: checkcellnum PHONE_BUENA
+	specialvar VAR_RESULT, Crystal_CheckBuenaCellNum
 	compare VAR_RESULT, FALSE
 	goto_if_ne RadioTower2F_Buena_Registered3
 	goto_if_set FLAG_BUENA_OFFERED_HER_PHONE_NUMBER_NO_BLUE_CARD, RadioTower2F_Buena_OfferedNumberBefore
@@ -248,7 +250,7 @@ RadioTower2F_Buena_DontNeedToMove::
 	waitbuttonpress
 	closemessage
 	turnobject 10, DIR_SOUTH
-	@ TODO: special BuenasPassword
+	call Crystal_EventScript_BuenasPassword
 	closemessage
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower2F_Buena_WrongAnswer
@@ -256,9 +258,9 @@ RadioTower2F_Buena_DontNeedToMove::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: readvar VAR_BLUECARDBALANCE
+	copyvar VAR_RESULT, VAR_BLUE_CARD_BALANCE
 	addvar VAR_RESULT, 1
-	@ TODO: writevar VAR_BLUECARDBALANCE
+	copyvar VAR_BLUE_CARD_BALANCE, VAR_RESULT
 	waitse
 	playse SE_SHOP
 	setflag FLAG_ENGINE_BUENAS_PASSWORD_2
@@ -271,7 +273,7 @@ RadioTower2F_Buena_DontNeedToMove::
 	fadeoutbgm 0
 	delay 40
 	fadedefaultbgm
-	@ TODO: readvar VAR_BLUECARDBALANCE
+	copyvar VAR_RESULT, VAR_BLUE_CARD_BALANCE
 	compare VAR_RESULT, 30
 	goto_if_eq RadioTower2F_Buena_BlueCardCapped1
 	releaseall
@@ -343,7 +345,7 @@ RadioTower2F_Buena_WrongAnswer::
 
 
 RadioTower2F_Buena_BlueCardCapped1::
-	@ TODO: checkcellnum PHONE_BUENA
+	specialvar VAR_RESULT, Crystal_CheckBuenaCellNum
 	compare VAR_RESULT, FALSE
 	goto_if_ne RadioTower2F_Buena_HasNumber
 	delay 40
@@ -362,9 +364,12 @@ RadioTower2F_Buena_BlueCardCapped1::
 
 
 RadioTower2F_Buena_AskForNumber::
-	@ TODO: askforphonenumber PHONE_BUENA
-	goto_if_set FLAG_BUENA_OFFERED_HER_PHONE_NUMBER, RadioTower2F_Buena_PhoneFull
-	goto_if_unset FLAG_BUENA_OFFERED_HER_PHONE_NUMBER, RadioTower2F_Buena_NumberDeclined
+	yesnobox 20, 8
+	specialvar VAR_RESULT, Crystal_RegisterBuenaCellNum
+	compare VAR_RESULT, 1
+	goto_if_eq RadioTower2F_Buena_PhoneFull
+	compare VAR_RESULT, 2
+	goto_if_eq RadioTower2F_Buena_NumberDeclined
 	message RadioTower2FRegisteredBuenasNumberText
 	waitmessage
 	playfanfare MUS_REGISTER_PHONE
@@ -375,7 +380,6 @@ RadioTower2F_Buena_AskForNumber::
 	waitbuttonpress
 	closemessage
 	turnobject 10, DIR_EAST
-	@ TODO: addcellnum PHONE_BUENA
 	releaseall
 	end
 
@@ -415,7 +419,7 @@ RadioTower2F_RadioTowerBuenaPrizeReceptionist::
 	message RadioTower2FBuenaReceptionistPointsForPrizesText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special BuenaPrize
+	call Crystal_EventScript_BuenaPrize
 	closemessage
 	releaseall
 	end

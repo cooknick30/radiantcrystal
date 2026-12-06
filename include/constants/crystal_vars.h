@@ -170,7 +170,8 @@
 #define SCENE_MRPOKEMONSHOUSE_MEET_MR_POKEMON                   0
 #define SCENE_MRPOKEMONSHOUSE_NOOP                              1
 #define SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU                     0
-#define SCENE_NEWBARKTOWN_NOOP                                  1
+#define SCENE_NEWBARKTOWN_NOOP                                  1 // Mom stops you with the Running Shoes
+#define SCENE_NEWBARKTOWN_GOT_RUNNING_SHOES                     2
 #define SCENE_OLIVINECITY_RIVAL_ENCOUNTER                       0
 #define SCENE_OLIVINECITY_NOOP                                  1
 #define SCENE_OLIVINEPORT_ASK_ENTER_SHIP                        0

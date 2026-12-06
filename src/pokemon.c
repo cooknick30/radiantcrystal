@@ -5964,6 +5964,11 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 type, u16 evolutionItem)
                 if (gEvolutionTable[species][i].param <= beauty)
                     targetSpecies = gEvolutionTable[species][i].targetSpecies;
                 break;
+            case EVO_LEVEL_ITEM:
+                // The held item is consumed by the evolution scene once the evolution completes.
+                if (gEvolutionTable[species][i].param == heldItem)
+                    targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                break;
             }
         }
         break;
@@ -5993,6 +5998,29 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 type, u16 evolutionItem)
     }
 
     return targetSpecies;
+}
+
+// Radiant Crystal: if preSpecies evolved into postSpecies through EVO_LEVEL_ITEM,
+// remove the held item, mirroring how trade evolutions consume it.
+void ConsumeEvolutionHeldItem(struct Pokemon *mon, u16 preSpecies, u16 postSpecies)
+{
+    u8 i;
+    u16 heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, 0);
+
+    if (heldItem == ITEM_NONE)
+        return;
+
+    for (i = 0; i < EVOS_PER_MON; i++)
+    {
+        if (gEvolutionTable[preSpecies][i].method == EVO_LEVEL_ITEM
+            && gEvolutionTable[preSpecies][i].param == heldItem
+            && gEvolutionTable[preSpecies][i].targetSpecies == postSpecies)
+        {
+            heldItem = ITEM_NONE;
+            SetMonData(mon, MON_DATA_HELD_ITEM, &heldItem);
+            break;
+        }
+    }
 }
 
 u16 GetItemEvolutionTargetSpecies(u16 species, u16 evolutionItem)

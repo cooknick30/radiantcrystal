@@ -35,7 +35,9 @@ const u8 gGameVersion = GAME_VERSION;
 
 const u8 gGameLanguage = GAME_LANGUAGE;
 
-const char BuildDateTime[] = __DATE__ " " __TIME__;
+// Fixed (as in pokeemerald) so the same source always builds the same ROM;
+// release patches depend on that. Nothing reads this string.
+const char BuildDateTime[] = "2005 02 21 11:10";
 
 const IntrFunc gIntrTableTemplate[] =
 {

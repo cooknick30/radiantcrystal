@@ -117,7 +117,7 @@ MAKEFLAGS += --no-print-directory
 # Secondary expansion is required for dependency variables in object rules.
 .SECONDEXPANSION:
 
-.PHONY: all rom clean compare tidy tools mostlyclean clean-tools $(TOOLDIRS) berry_fix libagbsyscall modern
+.PHONY: all rom patch clean compare tidy tools mostlyclean clean-tools $(TOOLDIRS) berry_fix libagbsyscall modern
 
 infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
 
@@ -185,6 +185,24 @@ endif
 
 # For contributors to make sure a change didn't affect the contents of the ROM.
 compare: ; @echo Silly you, this isn\'t pokeemerald!
+
+# Shareable .bps patch against a clean Pokemon Emerald (U) ROM, so players can
+# play without building. porting/release/build_patch.sh does everything from a
+# clean checkout (including rebuilding the base ROM from pret/pokeemerald);
+# see docs/patch.md.
+BASE_ROM ?= baserom.gba
+BASE_ROM_SHA1 := $(shell sed -n 's/^BASE_ROM_SHA1=//p' porting/release/pins.env)
+FLIPS ?= flips
+PATCH := RadiantCrystal.bps
+PATCH_CHECK := build/patch_check.gba
+
+patch: $(ROM)
+	@[ -f "$(BASE_ROM)" ] || { echo "error: base ROM '$(BASE_ROM)' not found. Set BASE_ROM=path/to/emerald.gba or run porting/release/build_patch.sh" >&2; exit 1; }
+	@echo "$(BASE_ROM_SHA1)  $(BASE_ROM)" | $(SHA1) --quiet - || { echo "error: $(BASE_ROM) is not a clean Pokemon Emerald (U) ROM (sha1 $(BASE_ROM_SHA1))" >&2; exit 1; }
+	$(FLIPS) --create --bps "$(BASE_ROM)" $(ROM) $(PATCH)
+	@$(FLIPS) --apply $(PATCH) "$(BASE_ROM)" $(PATCH_CHECK) >/dev/null
+	@cmp -s $(PATCH_CHECK) $(ROM) || { echo "error: applying $(PATCH) does not reproduce $(ROM)" >&2; exit 1; }
+	@echo "$(PATCH) OK. Applies to Emerald (U) sha1 $(BASE_ROM_SHA1). Patched ROM sha1: $$(sha1sum $(ROM) 2>/dev/null || shasum $(ROM))"
 
 clean: mostlyclean clean-tools
 

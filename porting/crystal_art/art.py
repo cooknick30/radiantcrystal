@@ -97,6 +97,13 @@ def A(name, col, row, w=1, h=1, dx=0, dy=0):
     return f
 
 
+def F(sheet_name, n):
+    """Metatile n (0x280-based) of a FireRed secondary tileset sheet made by
+    make_johto_art.frlg_sheet, e.g. F('frlg_cave.png', 0x281)."""
+    i = n - gba.NUM_TILES_IN_PRIMARY
+    return A(sheet_name, i % 16, i // 16)
+
+
 def over(base, *layers):
     """Draw layers above base; they go to the top layer (base's top layer is merged in)."""
     def f(ctx):

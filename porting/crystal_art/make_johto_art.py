@@ -173,12 +173,23 @@ def read_jasc(path):
     return [tuple(map(int, v[3 + i * 3:6 + i * 3])) for i in range(int(v[2]))]
 
 
+def frlg_sheet(fr, name):
+    """Every metatile of a FireRed secondary tileset (over FireRed's General),
+    16 per row, so specs can pick them by id (see art.F)."""
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    from tsrender import render
+    return render(os.path.join(fr, 'data/tilesets/primary/general'),
+                  os.path.join(fr, 'data/tilesets/secondary', name), 'sec', 640, 7, cols=16).convert('RGBA')
+
+
 def main():
     fr = sys.argv[1] if len(sys.argv) > 1 else '../pokefirered'
     house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
+    for name in ('cave',):
+        frlg_sheet(fr, name).save(os.path.join(HERE, 'art', 'frlg_%s.png' % name))
 
 
 if __name__ == '__main__':

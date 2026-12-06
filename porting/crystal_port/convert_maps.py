@@ -693,6 +693,8 @@ class MapConverter:
         mj['name'] = dest
         mj['layout'] = layout_id
         song = MUSIC.get(info.music)
+        if old.get('music') in r.songs:
+            song = old['music']  # keep music chosen by hand (e.g. the Crystal song arrangements)
         if not song:
             guess = 'MUS_' + info.music[len('MUSIC_'):].replace('_CITY', '').replace('_TOWN', '').replace('_', '')
             song = guess if guess in r.songs else MUSIC_FALLBACK.get(info.environment, 'MUS_VIOLET')

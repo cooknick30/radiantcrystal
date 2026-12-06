@@ -58,7 +58,7 @@ $(MID_SUBDIR)/mus_vs_johto_leader.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G120 -V090 -P1
 
 $(MID_SUBDIR)/mus_vs_champion.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G121 -V080 -P1
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P1
 
 $(MID_SUBDIR)/mus_vs_kyogre_groudon.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G123 -V080 -P1
@@ -85,7 +85,7 @@ $(MID_SUBDIR)/mus_encounter_male.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G028 -V080
 
 $(MID_SUBDIR)/mus_victory_road.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G075 -V076
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_game_corner.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G072 -V090
@@ -124,7 +124,7 @@ $(MID_SUBDIR)/mus_intro.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G060 -V090
 
 $(MID_SUBDIR)/mus_hall_of_fame.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G082 -V078
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_route34.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G010 -V080
@@ -151,13 +151,13 @@ $(MID_SUBDIR)/mus_moms_theme.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G056 -V078
 
 $(MID_SUBDIR)/mus_level_up.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P5
 
 $(MID_SUBDIR)/mus_obtain_item.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P5
 
 $(MID_SUBDIR)/mus_evolved.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P5
 
 $(MID_SUBDIR)/mus_gsc_route38.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -V080
@@ -205,13 +205,13 @@ $(MID_SUBDIR)/mus_encounter_kimono.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G099 -V062
 
 $(MID_SUBDIR)/mus_victory_trainer.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G058 -V091
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_victory_wild.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G025 -V080
 
 $(MID_SUBDIR)/mus_victory_gym_leader.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G024 -V080
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_victory_aqua_magma.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G070 -V088
@@ -253,7 +253,7 @@ $(MID_SUBDIR)/mus_national_park.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G080 -V100
 
 $(MID_SUBDIR)/mus_heal.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090
 
 $(MID_SUBDIR)/mus_slots_jackpot.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
@@ -262,7 +262,7 @@ $(MID_SUBDIR)/mus_slots_win.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
 
 $(MID_SUBDIR)/mus_obtain_badge.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P5
 
 $(MID_SUBDIR)/mus_obtain_egg.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V080 -P5
@@ -289,7 +289,7 @@ $(MID_SUBDIR)/mus_move_deleted.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
 
 $(MID_SUBDIR)/mus_obtain_tmhm.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P5
 
 $(MID_SUBDIR)/mus_too_bad.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G012 -V090 -P5
@@ -304,7 +304,7 @@ $(MID_SUBDIR)/mus_new_bark.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G051 -V100
 
 $(MID_SUBDIR)/mus_surf.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G017 -V080
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_route104.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G047 -V097
@@ -370,7 +370,7 @@ $(MID_SUBDIR)/mus_rg_dex_rating.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G175 -V070 -P5
 
 $(MID_SUBDIR)/mus_rg_obtain_key_item.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G178 -V077 -P5
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V090 -P5
 
 $(MID_SUBDIR)/mus_rg_caught_intro.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G179 -V094 -P5
@@ -574,7 +574,7 @@ $(MID_SUBDIR)/mus_b_tower.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G110 -V100
 
 $(MID_SUBDIR)/mus_evolution.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G026 -V080
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_encounter_elite_four.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G096 -V078
@@ -610,7 +610,7 @@ $(MID_SUBDIR)/mus_littleroot_test.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G034 -V099
 
 $(MID_SUBDIR)/mus_credits.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G101 -V100
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
 
 $(MID_SUBDIR)/mus_title.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G059 -V090
@@ -1289,3 +1289,66 @@ $(MID_SUBDIR)/se_intro_unown2.s: %.s: %.mid
 
 $(MID_SUBDIR)/se_intro_unown3.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G023 -v100 -P5
+
+$(MID_SUBDIR)/mus_magnet_train.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_route2.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_mt_moon_square.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_ecruteak.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
+
+$(MID_SUBDIR)/mus_encounter_mysticalman.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_tin_tower.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
+
+$(MID_SUBDIR)/mus_burned_tower.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
+
+$(MID_SUBDIR)/mus_lighthouse.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_lake_of_rage.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_indigo_plateau.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_dragons_den.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
+
+$(MID_SUBDIR)/mus_vs_johto_wild_night.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V088 -P1
+
+$(MID_SUBDIR)/mus_route26.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_dancing_hall.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_rocket_radio.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V070
+
+$(MID_SUBDIR)/mus_printer.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V076
+
+$(MID_SUBDIR)/mus_post_credits.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_clair.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V084
+
+$(MID_SUBDIR)/mus_battle_tower.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080
+
+$(MID_SUBDIR)/mus_battle_tower_lobby.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V078
+
+$(MID_SUBDIR)/mus_ss_aqua.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V080

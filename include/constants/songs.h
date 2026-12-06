@@ -557,10 +557,49 @@
 #define PH_NURSE_HELD               608
 #define PH_NURSE_SOLO               609
 
+// Crystal songs added on top of the Emerald/FRLG list (porting/crystal_music)
+#define MUS_MAGNET_TRAIN            610
+#define MUS_ROUTE2                  611
+#define MUS_MT_MOON_SQUARE          612
+#define MUS_ECRUTEAK                613
+#define MUS_ENCOUNTER_MYSTICALMAN   614
+#define MUS_TIN_TOWER               615
+#define MUS_BURNED_TOWER            616
+#define MUS_LIGHTHOUSE              617
+#define MUS_LAKE_OF_RAGE            618
+#define MUS_INDIGO_PLATEAU          619
+#define MUS_DRAGONS_DEN             620
+#define MUS_VS_JOHTO_WILD_NIGHT     621
+#define MUS_ROUTE26                 622
+#define MUS_DANCING_HALL            623
+#define MUS_ROCKET_RADIO            624
+#define MUS_PRINTER                 625
+#define MUS_POST_CREDITS            626
+#define MUS_CLAIR                   627
+#define MUS_BATTLE_TOWER            628
+#define MUS_BATTLE_TOWER_LOBBY      629
+#define MUS_SS_AQUA                 630
+
+// Crystal songs that play an existing GBA arrangement of the same tune
+#define MUS_VIRIDIAN                MUS_GSC_PEWTER          // Viridian, Pewter, Cerulean, Saffron, Cinnabar
+#define MUS_ROUTE37                 MUS_GSC_ROUTE38         // Routes 37-39 and 42-44
+#define MUS_VS_SUICUNE              MUS_C_VS_LEGEND_BEAST
+#define MUS_ENCOUNTER_HIKER         MUS_ENCOUNTER_FISHERMAN // Crystal's Hiker encounter
+#define MUS_VS_KANTO_WILD           MUS_RG_VS_WILD
+#define MUS_ROUTE1                  MUS_RG_ROUTE1
+#define MUS_ROUTE3                  MUS_RG_ROUTE3
+#define MUS_ROUTE12                 MUS_RG_ROUTE11          // Routes 11-15
+#define MUS_PALLET                  MUS_RG_PALLET
+#define MUS_LAVENDER                MUS_RG_LAVENDER
+#define MUS_CELADON                 MUS_RG_CELADON          // Celadon, Fuchsia
+#define MUS_VERMILION               MUS_RG_VERMILLION
+#define MUS_MT_MOON                 MUS_RG_MT_MOON
+#define MUS_ROCKET_HIDEOUT          MUS_RG_ROCKET_HIDEOUT
+
 #define MUS_NONE                    0xFFFF
 
-// temporary define for uninserted radio songs
-#define MUS_EVOLUTION_RADIO         MUS_WEATHER_GROUDON
+// radio channel songs
+#define MUS_EVOLUTION_RADIO         MUS_ROCKET_RADIO   // Lake of Rage signal
 #define MUS_POKE_FLUTE_RADIO        MUS_RG_POKE_FLUTE
 #define MUS_PEWTER                  MUS_GSC_PEWTER
 

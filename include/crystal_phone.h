@@ -47,5 +47,14 @@ void CrystalPhoneRematchNpcRegister(void);
 void CrystalPhoneRematchNpcAccepted(void);
 void CrystalPhoneRematchStartBattle(void);
 void CrystalPhoneRematchFinishBattle(void);
+u8 CrystalPhoneGiftIndex(u16 contact);
+u16 CrystalPhoneGiftTrainer(u8 index);
+bool8 CrystalPhoneGiftOnCurrentMap(u8 index);
+u8 CrystalPhoneGiftBuildCall(u8 index, bool8 incoming, const u8 **lines, u8 max);
+void CrystalPhoneGiftNewDay(void);
+void CrystalPhoneGiftNpcPrepare(void);
+void CrystalPhoneGiftNpcRegister(void);
+void CrystalPhoneGiftNpcAccepted(void);
+void CrystalPhoneGiftNpcItemResult(void);
 
 #endif

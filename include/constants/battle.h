@@ -316,5 +316,16 @@
 #define BATTLE_TERRAIN_CHAMPION     19
 #define BATTLE_TERRAIN_RAYQUAZA     20
 #define BATTLE_TERRAIN_FRONTIER     21
+// Background-only terrains: never stored in gBattleTerrain (Secret Power,
+// Camouflage and Nature Power still see the map's real terrain).
+#define BATTLE_TERRAIN_INDOOR_1     22
+#define BATTLE_TERRAIN_INDOOR_2     23
+#define BATTLE_TERRAIN_WILL         24
+#define BATTLE_TERRAIN_KOGA         25
+#define BATTLE_TERRAIN_BRUNO        26
+#define BATTLE_TERRAIN_KAREN        27
+#define BATTLE_TERRAIN_LANCE        28
+#define BATTLE_TERRAIN_SNOW         29
+#define BATTLE_TERRAIN_ICE          30
 
 #endif // GUARD_CONSTANTS_BATTLE_H

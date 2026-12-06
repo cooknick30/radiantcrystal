@@ -3394,6 +3394,17 @@ extern const u32 gBattleTerrainPalette_StadiumPhoebe[];
 extern const u32 gBattleTerrainPalette_StadiumGlacia[];
 extern const u32 gBattleTerrainPalette_StadiumDrake[];
 extern const u32 gBattleTerrainPalette_StadiumWallace[];
+extern const u32 gBattleTerrainTiles_Indoor[];
+extern const u32 gBattleTerrainTilemap_Indoor[];
+extern const u32 gBattleTerrainPalette_Indoor1[];
+extern const u32 gBattleTerrainPalette_Indoor2[];
+extern const u32 gBattleTerrainPalette_Will[];
+extern const u32 gBattleTerrainPalette_Koga[];
+extern const u32 gBattleTerrainPalette_Bruno[];
+extern const u32 gBattleTerrainPalette_Karen[];
+extern const u32 gBattleTerrainPalette_Lance[];
+extern const u32 gBattleTerrainPalette_Snow[];
+extern const u32 gBattleTerrainPalette_Ice[];
 
 // pokedex
 extern const u32 gPokedexInterface_Gfx[];

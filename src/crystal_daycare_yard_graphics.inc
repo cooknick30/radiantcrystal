@@ -23,8 +23,10 @@ static bool8 CrystalDaycareYardTemplate(u8 slot)
 {
     const struct ObjectEventTemplate *object;
     const u8 *script;
+    /* The converted Crystal Route 34 has 13 objects (the old map had 14);
+     * the yard mons are local ids 8 and 9 at template indices 7 and 8 in both. */
     if (slot > 1 || !CrystalDaycareYardMap() || gMapHeader.events == NULL
-     || gMapHeader.events->objectEvents == NULL || gMapHeader.events->objectEventCount != 14)
+     || gMapHeader.events->objectEvents == NULL || gMapHeader.events->objectEventCount < 9)
         return FALSE;
     object = &gMapHeader.events->objectEvents[slot + 7];
     script = slot ? Route34_EventScript_CrystalDaycareMon2 : Route34_EventScript_CrystalDaycareMon1;

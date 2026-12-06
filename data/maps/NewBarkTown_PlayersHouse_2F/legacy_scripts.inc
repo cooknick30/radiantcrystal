@@ -30,8 +30,16 @@ NewBarkTown_PlayersHouse_2F_EventScript_TurnOffPlayerPC:: @ 81F863F
 	setvar VAR_0x8004, 1
 	playse SE_PC_OFF
 	special DoPCTurnOffEffect
+	specialvar VAR_RESULT, Crystal_DecorationsChanged
+	compare VAR_RESULT, FALSE
+	goto_if_ne NewBarkTown_PlayersHouse_2F_EventScript_ReloadDecoratedRoom
 	releaseall
 	end
+
+@ Crystal reloads the room after the DECORATION menu changed something.
+NewBarkTown_PlayersHouse_2F_EventScript_ReloadDecoratedRoom::
+	special Crystal_ReloadMapAtPlayerPosition
+	waitstate
 
 Common_Text_LookCloserAtMap: @ 81F8820
 	.string "It's the TOWN MAP.$"

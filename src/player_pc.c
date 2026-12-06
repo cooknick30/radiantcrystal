@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_decorations.h"
 #include "decoration.h"
 #include "event_scripts.h"
 #include "field_screen_effect.h"
@@ -256,7 +257,7 @@ static void Task_PlayerPcMailbox(u8 taskId)
 
 static void Task_PlayerPcDecoration(u8 taskId)
 {
-    DoPlayerRoomDecorationMenu(taskId);
+    Crystal_DoDecorationMenu(taskId);
 }
 
 static void Task_PlayerPcTurnOff(u8 taskId)

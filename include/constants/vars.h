@@ -5,6 +5,17 @@
 
 #include "constants/crystal_vars.h"
 
+// Crystal's room decorations (engine/overworld/decorations.asm). Each slot holds a Crystal
+// decoration id (the index into its DecorationAttributes table); 0 means nothing placed.
+#define VAR_CRYSTAL_DECO_BED            (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 10)
+#define VAR_CRYSTAL_DECO_CARPET         (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 9)
+#define VAR_CRYSTAL_DECO_PLANT          (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 8)
+#define VAR_CRYSTAL_DECO_POSTER         (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 7)
+#define VAR_CRYSTAL_DECO_CONSOLE        (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 6)
+#define VAR_CRYSTAL_DECO_LEFT_ORNAMENT  (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 5)
+#define VAR_CRYSTAL_DECO_RIGHT_ORNAMENT (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 4)
+#define VAR_CRYSTAL_DECO_BIG_DOLL       (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 3)
+
 // temporary vars
 // The first 0x10 vars are are temporary--they are cleared every time a map is loaded.
 #define TEMP_VARS_START            0x4000

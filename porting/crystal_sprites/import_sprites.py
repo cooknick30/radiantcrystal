@@ -87,6 +87,7 @@ SPRITES = [
     ('AMPHAROS', 'Ampharos', 'art:ampharos.png@0', 'CABLE_CAR'),
     ('MURKROW', 'Murkrow', 'art:murkrow.png@0', 'SUBMARINE_SHADOW'),
     ('FRUIT_TREE', 'FruitTree', 'art:fruit_tree.png@2', 'MOVING_BOX'),
+    ('CONSOLE', 'Console', 'art:console.png@1', 'TREECKO_DOLL'),
 ]
 FRLG_TAG = {'OBJ_EVENT_PAL_TAG_NPC_BLUE': 0, 'OBJ_EVENT_PAL_TAG_NPC_PINK': 1,
             'OBJ_EVENT_PAL_TAG_NPC_GREEN': 2, 'OBJ_EVENT_PAL_TAG_NPC_WHITE': 3}

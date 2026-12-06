@@ -9,7 +9,3 @@
 
 - bg event 0 (TeamRocketBaseB3FLockedDoor) is conditional (BGEVENT_IFNOTSET); ported as always active
 - bg event 1 (TeamRocketBaseB3FLockedDoor) is conditional (BGEVENT_IFNOTSET); ported as always active
-
-## Scripts
-
-- TeamRocketBaseB3FLockedDoor: `conditional_event EVENT_OPENED_DOOR_TO_GIOVANNIS_OFFICE, .Script` (unknown command) skipped

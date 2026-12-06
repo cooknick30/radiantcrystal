@@ -8,9 +8,3 @@
 
 - LANDMARK_FAST_SHIP has no region map section; using MAPSEC_NONE
 
-## Sprites
-
-
-## Text
-
-- SSAquaEntertainedGranddaughterText: unresolved constant <PLAY_G>

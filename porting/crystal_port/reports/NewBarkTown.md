@@ -3,11 +3,6 @@
 ## Sprites
 
 
-## Text
-
-- Text_TellMomIfLeaving: unresolved constant <PLAY_G>
-- Text_WaitPlayer: unresolved constant <PLAY_G>
-
 ## Scripts
 
 - NewBarkTownRivalScript: `follow PLAYER, NEWBARKTOWN_RIVAL`: the follower stays put (no follow in this engine yet)

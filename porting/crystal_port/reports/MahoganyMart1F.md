@@ -13,8 +13,3 @@
 
 - MahoganyMart1FLanceUncoversStaircaseScript: `follow MAHOGANYMART1F_LANCE, PLAYER`: the follower stays put (no follow in this engine yet)
 
-## Text
-
-- MahoganyMart1FLanceRadioText: unresolved constant <PLAY_G>
-- MahoganyMart1FLanceSplitUpText: unresolved constant <PLAY_G>
-

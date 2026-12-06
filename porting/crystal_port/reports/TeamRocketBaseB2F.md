@@ -3,13 +3,6 @@
 ## Sprites
 
 
-## Text
-
-- RocketBaseLanceMonMasterText: unresolved constant <PLAY_G>
-- LanceHealsText2: unresolved constant <PLAY_G>
-- RocketBaseLancePowerOffText: unresolved constant <PLAY_G>
-- RockerBaseLanceElectrodeFaintText: unresolved constant <PLAY_G>
-
 ## Scripts
 
 - LanceHealsCommon: `special StubbedTrainerRankings_Healings` has no equivalent yet; skipped

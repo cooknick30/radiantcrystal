@@ -1,9 +1,5 @@
 # TeamRocketBaseB3F: items left to port by hand
 
-## Text
-
-- LanceGetPasswordText: unresolved constant <PLAY_G>
-
 ## Sprites
 
 

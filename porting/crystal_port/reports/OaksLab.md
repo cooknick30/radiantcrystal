@@ -7,10 +7,3 @@
 ## Scripts
 
 - Oak.CheckPokedex: `special ProfOaksPCBoot` has no equivalent yet; skipped
-
-## Text
-
-- OakWelcomeKantoText: unresolved constant <PLAY_G>
-- OakOpenMtSilverText: unresolved constant <PLAY_G>
-- OakOpenMtSilverText: unresolved constant <PLAY_G>
-- OakYesKantoBadgesText: unresolved constant <PLAY_G>

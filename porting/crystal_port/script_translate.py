@@ -442,10 +442,10 @@ class Translator:
             if m:
                 cmd, s = m.groups()
                 s = re.sub(r'\{d:(\w+)\}', lambda mm: str(self.src.cvalues.get(mm.group(1), self.num(mm.group(1)))), s)
+                s = convert_chars(s)
                 m_c = re.search(r'<?\w*[A-Z]_[A-Z]\w*>?', s.replace('{STR_VAR_', ''))
                 if m_c:
                     self.report('Text', f'{full}: unresolved constant {m_c.group(0)}')
-                s = convert_chars(s)
                 parts.append({'text': '', 'line': '\\n', 'next': '\\n', 'cont': '\\l', 'para': '\\p',
                               'page': '\\p'}[cmd] + s)
                 continue
@@ -957,8 +957,19 @@ class Translator:
         if cmd == 'loadwildmon':
             st['wild'] = (a[0], self.num(a[1]))
             return [], False
+        if cmd == 'loadvar' and len(a) > 1 and a[0] == 'VAR_CALLERID':
+            hook = phone_npc_hook(a[1])
+            if hook:
+                # The engine's phone system (src/crystal_phone*.c) runs the whole
+                # number / rematch / gift exchange for this trainer.
+                idx, script = hook
+                return [f'\tsetvar VAR_0x8008, {idx}', f'\tcall {script}'] + self.end_lines(ctx), True
         if cmd == 'loadvar' and a and a[0] == 'VAR_BATTLETYPE':
             return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
+        if cmd == 'giveegg':
+            # Crystal checks the party size itself before giveegg; the engine's giveegg
+            # sets VAR_RESULT like givemon does.
+            return [f'\tgiveegg {species(a[0])}'], False
         if cmd == 'givepoke':
             it = self.item_name(a[2]) if len(a) > 2 and a[2] not in ('0', 'NO_ITEM') else None
             st['cond'] = ('var',)
@@ -1032,7 +1043,7 @@ class Translator:
                 return [f'\tclearflag {f}'], False
             st['cond'] = ('flag', f)
             return [], False
-        if cmd in ('checkpoke', 'giveegg', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
+        if cmd in ('checkpoke', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
                    'checkphonecall', 'trainertext', 'trainerflagaction', 'talkaftercancel', 'scripttalkafter',
                    'gettrainerclassname', 'halloffame', 'credits', 'newloadmap', 'warpsound', 'givecoins',
@@ -1145,6 +1156,25 @@ def delays(n):
             out.append(f'\tdelay_{step}')
             n -= step
     return out
+
+
+PHONE_EARLY = {'JOEY': 0, 'WADE': 1, 'RALPH': 2, 'LIZ': 3, 'ANTHONY': 4, 'TODD': 5, 'GINA': 6}
+_PHONE_EXT = None
+
+
+def phone_npc_hook(const):
+    """(VAR_0x8008 value, engine script) for Crystal phone contact `const`, or None."""
+    global _PHONE_EXT
+    if _PHONE_EXT is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/data/crystal_phone_rematches.h')
+        names = re.findall(r'\.contact\s*=\s*PHONE_CONTACT_(?:CRYSTAL_)?(\w+)', open(path).read()) if os.path.exists(path) else []
+        _PHONE_EXT = {n: i for i, n in enumerate(names)}
+    name = const.split('_')[-1]
+    if name in PHONE_EARLY:
+        return PHONE_EARLY[name], 'CrystalPhoneNpcScript'
+    if name in _PHONE_EXT:
+        return _PHONE_EXT[name], 'CrystalPhoneRematchNpcScript'
+    return None
 
 
 def convert_chars(s):

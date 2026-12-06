@@ -3,7 +3,3 @@
 ## Map header
 
 - LANDMARK_LAV_RADIO_TOWER has no region map section; using MAPSEC_NONE
-
-## Text
-
-- LavRadioTower1FGentlemanText_ReturnedMachinePart: unresolved constant <PLAY_G>

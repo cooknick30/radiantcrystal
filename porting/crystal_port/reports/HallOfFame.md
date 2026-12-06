@@ -7,7 +7,3 @@
 - HallOfFameEnterScript: `specialphonecall SPECIALCALL_SSTICKET` has no equivalent yet; skipped
 - HallOfFameEnterScript.SkipPhoneCall: `halloffame` has no equivalent yet; skipped
 
-## Text
-
-- HallOfFame_LanceText: unresolved constant <PLAY_G>
-

@@ -13,17 +13,6 @@
 - SFX_TACKLE has no Emerald sound yet; using SE_SELECT
 - SFX_TACKLE has no Emerald sound yet; using SE_SELECT
 
-## Scripts
-
-- TrainerYoungsterJoey.Script: `loadvar VAR_CALLERID, PHONE_YOUNGSTER_JOEY` has no equivalent yet; skipped
-- TrainerYoungsterJoey.Script: `checkcellnum PHONE_YOUNGSTER_JOEY` has no equivalent yet; skipped
-- TrainerYoungsterJoey.Rematch: `readmem wJoeyFightCount` has no equivalent yet; skipped
-- TrainerYoungsterJoey.RequestNumber: `askforphonenumber PHONE_YOUNGSTER_JOEY` has no equivalent yet; skipped
-- TrainerYoungsterJoey.LoadFight0: `loadmem wJoeyFightCount, 1` has no equivalent yet; skipped
-- TrainerYoungsterJoey.LoadFight3: `loadmem wJoeyFightCount, 4` has no equivalent yet; skipped
-- TrainerYoungsterJoey.LoadFight2: `loadmem wJoeyFightCount, 3` has no equivalent yet; skipped
-- TrainerYoungsterJoey.LoadFight1: `loadmem wJoeyFightCount, 2` has no equivalent yet; skipped
-
 ## Sprites
 
 

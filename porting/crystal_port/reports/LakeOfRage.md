@@ -20,11 +20,6 @@
 ## Sprites
 
 
-## Text
-
-- LakeOfRageLanceIntroText: unresolved constant <PLAY_G>
-- LakeOfRageLanceRadioSignalText: unresolved constant <PLAY_G>
-
 ## Movement
 
 - LakeOfRageLanceTeleportIntoSkyMovement: `teleport_from` has no Emerald movement yet; skipped

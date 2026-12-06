@@ -374,6 +374,7 @@ class Crystal:
 
 
 CHAR_MAP = [
+    ('<PLAY_G>', '{PLAYER}'),
     ('<PLAYER>', '{PLAYER}'), ('<RIVAL>', '{RIVAL}'), ('<PKMN>', 'POKéMON'),
     ('<POKE>', 'POKé'), ('#MON', 'POKéMON'), ('#', 'POKé'), ('<……>', '……'),
     ('<PK><MN>', 'POKéMON'), ('<……', '……'), ('<ROCKET>', 'ROCKET'), ('<TM>', 'TM'),

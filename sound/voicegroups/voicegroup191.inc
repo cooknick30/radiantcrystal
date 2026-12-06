@@ -51,11 +51,11 @@ voicegroup191::
 	voice_directsound 60, 0, DirectSoundWaveData_sc88_harp, 255, 242, 51, 242
 	voice_directsound 60, 0, DirectSoundWaveData_sc88_timpani, 255, 246, 0, 226
 	voice_keysplit voicegroup006, KeySplitTable2
-	voice_square_1 0, 2, 0, 0, 15, 0
-	voice_square_1 0, 2, 0, 0, 15, 0
+	voice_keysplit voicegroup191_pad_strings, KeySplitTable2   @ 49: slow-attack strings (pads)
+	voice_keysplit voicegroup191_low_strings, KeySplitTable2   @ 50: sustained strings (bass layer)
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 200
-	voice_square_1 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 32, 0, 255, 226   @ 53: slow choir pad
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_keysplit voicegroup007, KeySplitTable3
@@ -86,8 +86,8 @@ voicegroup191::
 	voice_square_2_alt 2, 0, 2, 6, 4
 	voice_programmable_wave_alt ProgrammableWaveData_86B4870, 0, 7, 15, 0
 	voice_square_1 0, 2, 0, 0, 15, 0
-	voice_square_1 0, 2, 0, 0, 15, 0
-	voice_square_1 0, 2, 0, 0, 15, 0
+	voice_square_1_alt 0, 1, 0, 1, 8, 2   @ 84: soft 25% square (lead shimmer)
+	voice_square_2_alt 0, 0, 2, 7, 2   @ 85: soft 12.5% square (echo shimmer)
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_square_1 0, 2, 0, 0, 15, 0
@@ -130,3 +130,15 @@ voicegroup191::
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_square_1 0, 2, 0, 0, 15, 0
 	voice_square_1 0, 2, 0, 0, 15, 0
+
+	.align 2
+voicegroup191_pad_strings::
+	voice_directsound 60, 0, DirectSoundWaveData_sc88_string_ensemble_60, 24, 0, 255, 226
+	voice_directsound 60, 0, DirectSoundWaveData_sc88_string_ensemble_72, 24, 0, 255, 226
+	voice_directsound 60, 0, DirectSoundWaveData_sc88_string_ensemble_84, 24, 0, 255, 226
+
+	.align 2
+voicegroup191_low_strings::
+	voice_directsound 60, 0, DirectSoundWaveData_sc88_string_ensemble_60, 128, 0, 255, 216
+	voice_directsound 60, 0, DirectSoundWaveData_sc88_string_ensemble_72, 128, 0, 255, 216
+	voice_directsound 60, 0, DirectSoundWaveData_sc88_string_ensemble_84, 128, 0, 255, 216

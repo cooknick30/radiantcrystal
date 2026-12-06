@@ -26,6 +26,7 @@ void CrystalPhoneActivateDunsparceSwarm(void);
 bool8 CrystalPhoneYanmaSwarmActive(void);
 void CrystalPhoneActivateYanmaSwarm(void);
 void CrystalPhoneStartCanonicalScript(const struct PhoneContact *contact, bool8 incoming);
+void CrystalPhoneSetIncoming(const struct PhoneContact *contact, bool8 incoming);
 void CrystalPhoneNextMessage(const struct PhoneContact *contact, bool8 incoming);
 const u8 *CrystalPhoneCurrentMessage(void);
 void CrystalPhoneNpcPrepare(void);

@@ -125,6 +125,11 @@ enum {
     PHONE_CONTACT_CRYSTAL_WILTON,
     PHONE_CONTACT_PARRY,
     PHONE_CONTACT_ERIN,
+    // Crystal phone trainers who call but never rematch (src/crystal_phone_gift.c).
+    PHONE_CONTACT_BEVERLY,
+    PHONE_CONTACT_IRWIN,
+    PHONE_CONTACT_DEREK,
+    PHONE_CONTACT_KENJI,
     PHONE_CONTACT_COUNT,
 };
 

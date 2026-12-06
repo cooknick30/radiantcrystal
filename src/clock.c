@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_phone.h"
 #include "event_data.h"
 #include "rtc.h"
 #include "time_events.h"
@@ -55,6 +56,7 @@ static void UpdatePerDay(struct Time *localTime)
         UpdateFrontierManiac(daysSince);
         UpdateFrontierGambler(daysSince);
         SetShoalItemFlag(daysSince);
+        CrystalPhoneGiftNewDay();
         // Original Lucky Number updates lazily on clerk/radio queries.
         *days = localTime->days;
     }

@@ -54,7 +54,7 @@ RULES = {
     0x294: G(0x078),
     0x295: G(0x07A),
     # signs
-    0x2E0: G(0x003),
+    0x2E0: over(G(0x16E), toponly(G(0x003))),   # signs stand on the path
 }
 
 # ---- traditional houses (Violet, Ecruteak) -------------------------------------

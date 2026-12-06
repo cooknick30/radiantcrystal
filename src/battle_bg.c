@@ -1020,6 +1020,87 @@ static const struct BattleBackground sBattleTerrainTable[] =
         .entryTilemap = gBattleTerrainAnimTilemap_Building,
         .palette = {gBattleTerrainPalette_Frontier, gBattleTerrainPalette_Frontier, gBattleTerrainPalette_Frontier},
     },
+
+    [BATTLE_TERRAIN_INDOOR_1] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Indoor1, gBattleTerrainPalette_Indoor1, gBattleTerrainPalette_Indoor1},
+    },
+
+    [BATTLE_TERRAIN_INDOOR_2] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Indoor2, gBattleTerrainPalette_Indoor2, gBattleTerrainPalette_Indoor2},
+    },
+
+    [BATTLE_TERRAIN_WILL] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Will, gBattleTerrainPalette_Will, gBattleTerrainPalette_Will},
+    },
+
+    [BATTLE_TERRAIN_KOGA] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Koga, gBattleTerrainPalette_Koga, gBattleTerrainPalette_Koga},
+    },
+
+    [BATTLE_TERRAIN_BRUNO] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Bruno, gBattleTerrainPalette_Bruno, gBattleTerrainPalette_Bruno},
+    },
+
+    [BATTLE_TERRAIN_KAREN] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Karen, gBattleTerrainPalette_Karen, gBattleTerrainPalette_Karen},
+    },
+
+    [BATTLE_TERRAIN_LANCE] =
+    {
+        .tileset = gBattleTerrainTiles_Indoor,
+        .tilemap = gBattleTerrainTilemap_Indoor,
+        .entryTileset = gBattleTerrainAnimTiles_Building,
+        .entryTilemap = gBattleTerrainAnimTilemap_Building,
+        .palette = {gBattleTerrainPalette_Lance, gBattleTerrainPalette_Lance, gBattleTerrainPalette_Lance},
+    },
+
+    [BATTLE_TERRAIN_SNOW] =
+    {
+        .tileset = gBattleTerrainTiles_Rock,
+        .tilemap = gBattleTerrainTilemap_Rock,
+        .entryTileset = gBattleTerrainAnimTiles_Rock,
+        .entryTilemap = gBattleTerrainAnimTilemap_Rock,
+        .palette = {gBattleTerrainPalette_Snow, gBattleTerrainPalette_Snow, gBattleTerrainPalette_Snow},
+    },
+
+    [BATTLE_TERRAIN_ICE] =
+    {
+        .tileset = gBattleTerrainTiles_Cave,
+        .tilemap = gBattleTerrainTilemap_Cave,
+        .entryTileset = gBattleTerrainAnimTiles_Cave,
+        .entryTilemap = gBattleTerrainAnimTilemap_Cave,
+        .palette = {gBattleTerrainPalette_Ice, gBattleTerrainPalette_Ice, gBattleTerrainPalette_Ice},
+    },
 };
 
 static const struct {
@@ -1033,7 +1114,18 @@ static const struct {
     {MAP_BATTLE_SCENE_PHOEBE,   BATTLE_TERRAIN_PHOEBE},
     {MAP_BATTLE_SCENE_GLACIA,   BATTLE_TERRAIN_GLACIA},
     {MAP_BATTLE_SCENE_DRAKE,    BATTLE_TERRAIN_DRAKE},
-    {MAP_BATTLE_SCENE_FRONTIER, BATTLE_TERRAIN_LINK}
+    {MAP_BATTLE_SCENE_FRONTIER, BATTLE_TERRAIN_LINK},
+    {MAP_BATTLE_SCENE_INDOOR_1, BATTLE_TERRAIN_INDOOR_1},
+    {MAP_BATTLE_SCENE_INDOOR_2, BATTLE_TERRAIN_INDOOR_2},
+    {MAP_BATTLE_SCENE_WILL,     BATTLE_TERRAIN_WILL},
+    {MAP_BATTLE_SCENE_KOGA,     BATTLE_TERRAIN_KOGA},
+    {MAP_BATTLE_SCENE_BRUNO,    BATTLE_TERRAIN_BRUNO},
+    {MAP_BATTLE_SCENE_KAREN,    BATTLE_TERRAIN_KAREN},
+    {MAP_BATTLE_SCENE_LANCE,    BATTLE_TERRAIN_LANCE},
+    {MAP_BATTLE_SCENE_SKY,      BATTLE_TERRAIN_RAYQUAZA},
+    {MAP_BATTLE_SCENE_SNOW,     BATTLE_TERRAIN_SNOW},
+    {MAP_BATTLE_SCENE_ICE,      BATTLE_TERRAIN_ICE},
+    {MAP_BATTLE_SCENE_BUILDING, BATTLE_TERRAIN_BUILDING},
 };
 
 static void sub_8035648(void);
@@ -1550,29 +1642,9 @@ void DrawBattleEntryBackground(void)
     }
     else
     {
-        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-        {
-            u8 trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
-            if (trainerClass == TRAINER_CLASS_LEADER)
-            {
-                LoadBattleTerrainEntryGfx(BATTLE_TERRAIN_BUILDING);
-                return;
-            }
-            else if (trainerClass == TRAINER_CLASS_CHAMPION)
-            {
-                LoadBattleTerrainEntryGfx(BATTLE_TERRAIN_BUILDING);
-                return;
-            }
-        }
-
-        if (GetCurrentMapBattleScene() == MAP_BATTLE_SCENE_NORMAL)
-        {
-            LoadBattleTerrainEntryGfx(gBattleTerrain);
-        }
-        else
-        {
-            LoadBattleTerrainEntryGfx(BATTLE_TERRAIN_BUILDING);
-        }
+        // Every table entry carries the entry animation that matches its
+        // background (indoor scenes use the building one).
+        LoadBattleTerrainEntryGfx(GetBattleTerrainOverride());
     }
 }
 
@@ -1595,12 +1667,21 @@ static u8 GetBattleTerrainOverride(void)
         }
         else if (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_CHAMPION)
         {
-            return BATTLE_TERRAIN_CHAMPION;
+            // Crystal's Champion is Lance: fight him in his own room's colours.
+            return BATTLE_TERRAIN_LANCE;
         }
     }
     battleScene = GetCurrentMapBattleScene();
     if (battleScene == MAP_BATTLE_SCENE_NORMAL)
     {
+        return gBattleTerrain;
+    }
+    if (battleScene == MAP_BATTLE_SCENE_FOREST)
+    {
+        // Forests are "underground" maps (no Fly, Escape Rope works), so off
+        // the tall grass the terrain check says cave. Show grass instead.
+        if (gBattleTerrain == BATTLE_TERRAIN_CAVE || gBattleTerrain == BATTLE_TERRAIN_BUILDING)
+            return BATTLE_TERRAIN_GRASS;
         return gBattleTerrain;
     }
     return GetBattleTerrainByMapScene(battleScene);

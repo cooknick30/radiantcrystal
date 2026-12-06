@@ -1,7 +1,7 @@
 """Outside the Battle Tower (pokecrystal gfx/tilesets/battle_tower_outside.png):
 FireRed trees, grass, paving, cliffs and the Johto house kit for the gate;
 the tower is Emerald's Battle Tower, narrowed to Crystal's footprint."""
-from art import G, A, E, over, roof, toponly, _module, F, room_variants, _grid
+from art import SMALL_TREE, G, A, E, over, roof, toponly, _module, F, room_variants, _grid
 
 J = _module('johto')
 H = J.H
@@ -41,8 +41,8 @@ def _tree(cell):
 
 
 for _q in TREES:
-    RULES[_q] = G(0x005)
-VARIANTS = {q: (_tree, J.TREE_ART) for q in TREES}
+    RULES[_q] = SMALL_TREE
+VARIANTS = {q: (J.forest(TREES, {0x281, 0x289, 0x28A, 0x296, 0x282}), J.FOREST_ART) for q in TREES}
 VARIANTS[0x282] = J.VARIANTS[0x282]
 
 
@@ -78,3 +78,5 @@ for _qr, _ar in zip(_grid(_TOWER_Q), _grid(_TOWER_A)):
         _TOWER_BASE.setdefault(_q, _a)
 room_variants(RULES, VARIANTS, _TOWER_BASE, 'tower', _TOWER_Q, _TOWER_A,
               lambda n: E('em_battle_frontier_outside_east.png', n))
+
+J.add_canopy(VARIANTS, RULES, {0x281, 0x289, 0x28A, 0x296, 0x282}, TREES)

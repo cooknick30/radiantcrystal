@@ -33,7 +33,8 @@ RULES = {
 }
 
 # the forest pieces use the Johto choosers: tree quadrants share their ids
-VARIANTS = {0x286: J.VARIANTS[0x286], 0x287: J.VARIANTS[0x287]}
+# (no tip variants here: a column top rounds its crown off instead)
+VARIANTS = {0x286: (J.forest(J.TREES, set()), J.FOREST_ART), 0x287: (J.forest(J.TREES, set()), J.FOREST_ART)}
 
 RULES.update({
     0x295: G(0x16E), 0x297: G(0x16E), 0x298: G(0x16E),      # entrance mats

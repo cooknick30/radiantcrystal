@@ -207,23 +207,6 @@ static void UpdateScene(void)
     }
 
     UpdateShine(t);
-
-    // Suicune's mane shimmers like the aurora
-    if (!gPaletteFade.active)
-    {
-        s16 amount = Sin((t * 2) & 0xFF, 6) + 6;   // 0..12
-        for (i = 11; i <= 12; i++)
-        {
-            u16 c = sRadiantBgPalette[RADIANT_PAL_SUICUNE * 16 + i];
-            s32 r = c & 0x1F, g = (c >> 5) & 0x1F, b = (c >> 10) & 0x1F;
-            r += ((20 - r) * amount) / 32;
-            g += ((28 - g) * amount) / 32;
-            b += ((31 - b) * amount) / 32;
-            c = r | (g << 5) | (b << 10);
-            gPlttBufferUnfaded[RADIANT_PAL_SUICUNE * 16 + i] = c;
-            gPlttBufferFaded[RADIANT_PAL_SUICUNE * 16 + i] = c;
-        }
-    }
 }
 
 void CB2_InitTitleScreen(void)

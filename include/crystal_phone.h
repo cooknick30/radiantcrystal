@@ -32,5 +32,18 @@ void CrystalPhoneNpcRegister(void);
 void CrystalPhoneNpcItemResult(void);
 void CrystalPhoneStartRematch(void);
 void CrystalPhoneFinishRematch(void);
+bool8 CrystalPhoneYanmaSwarmActive(void);
+void CrystalPhoneActivateYanmaSwarm(void);
+bool8 CrystalPhoneIsRematchContact(u16 contact);
+bool8 CrystalPhoneRematchContactOnCurrentMap(u16 contact);
+u16 CrystalPhoneRematchDisplayTrainer(u16 contact);
+bool8 CrystalPhoneRematchStartCall(const struct PhoneContact *contact, bool8 incoming);
+void CrystalPhoneRematchNextMessage(void);
+const u8 *CrystalPhoneRematchCurrentMessage(void);
+void CrystalPhoneRematchNpcPrepare(void);
+void CrystalPhoneRematchNpcRegister(void);
+void CrystalPhoneRematchNpcAccepted(void);
+void CrystalPhoneRematchStartBattle(void);
+void CrystalPhoneRematchFinishBattle(void);
 
 #endif

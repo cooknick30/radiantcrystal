@@ -65,6 +65,14 @@
 #define FLAG_CRYSTAL_PHONE_GINA_HAS_LEAF_STONE 0x946
 #define FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE 0x947
 
+// Rematch state of the other phone trainers (src/crystal_phone_rematch.c):
+// four contacts per word, a nibble each. Audited unused vars.
+#define VAR_CRYSTAL_PHONE_EXT_0 0x4091
+#define VAR_CRYSTAL_PHONE_EXT_1 0x409B
+#define VAR_CRYSTAL_PHONE_EXT_2 0x409D
+#define VAR_CRYSTAL_PHONE_EXT_3 0x40B8
+#define VAR_CRYSTAL_PHONE_EXT_4 0x40BB
+
 #define CRYSTAL_PHONE_JOEY 0
 #define CRYSTAL_PHONE_WADE 1
 #define CRYSTAL_PHONE_RALPH 2

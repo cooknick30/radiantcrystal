@@ -93,6 +93,7 @@ SECTIONS {
         src/pokemon.o(.text);
         src/crystal_rules.o(.text);
         src/crystal_phone.o(.text);
+        src/crystal_phone_rematch.o(.text);
         src/trig.o(.text);
         src/random.o(.text);
         src/util.o(.text);
@@ -501,6 +502,7 @@ SECTIONS {
         src/pokemon.o(.rodata);
         src/crystal_rules.o(.rodata);
         src/crystal_phone.o(.rodata);
+        src/crystal_phone_rematch.o(.rodata);
         src/trig.o(.rodata);
         src/util.o(.rodata);
         src/daycare.o(.rodata);

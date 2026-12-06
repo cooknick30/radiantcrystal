@@ -217,9 +217,11 @@ u8 CrystalPhoneSelectCaller(void)
     for (slot = 0; slot < CRYSTAL_PHONE_CAPACITY; slot++)
     {
         value = CrystalPhoneGetContact(slot);
-        if (CrystalPhoneEarlyIndex(value) >= CRYSTAL_PHONE_EARLY_COUNT)
+        if (CrystalPhoneEarlyIndex(value) >= CRYSTAL_PHONE_EARLY_COUNT && !CrystalPhoneIsRematchContact(value))
             continue; // Mom/Elm/Bill have caller-time0 in original contacts.
         contact = &gPhoneContacts[value];
+        if (CrystalPhoneRematchContactOnCurrentMap(value))
+            continue;
         if (contact->mapGroup == gSaveBlock1Ptr->location.mapGroup
             && contact->mapNum == gSaveBlock1Ptr->location.mapNum)
             continue;
@@ -340,6 +342,7 @@ static EWRAM_DATA u16 sPhoneResult = 0;
 static EWRAM_DATA u16 sPhoneStack[16] = {0};
 static EWRAM_DATA u8 sPhoneDepth = 0;
 static EWRAM_DATA u8 sPhoneIndex = 0;
+static EWRAM_DATA bool8 sRematchCall = FALSE;
 
 static u16 PhoneBaseTrainer(u8 index)
 {
@@ -427,6 +430,9 @@ void CrystalPhoneStartCanonicalScript(const struct PhoneContact *contact, bool8 
     sPhoneMessage = NULL;
     sPhoneDepth = 0;
     sPhoneResult = 0;
+    sRematchCall = FALSE;
+    if (index >= CRYSTAL_PHONE_EARLY_COUNT && CrystalPhoneEnsureInitialized())
+        sRematchCall = CrystalPhoneRematchStartCall(contact, incoming);
     if (index >= CRYSTAL_PHONE_EARLY_COUNT || !CrystalPhoneEnsureInitialized())
         return;
     RtcCalcLocalTime();
@@ -439,6 +445,8 @@ void CrystalPhoneStartCanonicalScript(const struct PhoneContact *contact, bool8 
 
 const u8 *CrystalPhoneCurrentMessage(void)
 {
+    if (sRematchCall)
+        return CrystalPhoneRematchCurrentMessage();
     return sPhoneMessage;
 }
 
@@ -448,6 +456,11 @@ void CrystalPhoneNextMessage(const struct PhoneContact *contact, bool8 incoming)
     (void)contact;
     (void)incoming;
     gSpecialVar_Result = FALSE;
+    if (sRematchCall)
+    {
+        CrystalPhoneRematchNextMessage();
+        return;
+    }
     for (steps = 0; sPhoneProgram != NULL && steps < 1024; steps++)
     {
         const struct CrystalPhoneInstruction *command;

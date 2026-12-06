@@ -163,4 +163,5 @@
 	.include "src/phone_script.o"
 	.include "src/buenas_password.o"
 	.include "src/crystal_phone.o"
+	.include "src/crystal_phone_rematch.o"
 	.include "src/crystal_ai.o"

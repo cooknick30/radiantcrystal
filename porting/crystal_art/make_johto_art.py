@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Cut FireRed art into Crystal-sized pieces: writes art/johto_house.png.
+
+    python3 porting/crystal_art/make_johto_art.py ../pokefirered
+
+The house kit comes from the Pallet Town house: its roof loses one stripe so
+the house is four metatiles tall like Crystal's (two roof rows, two wall
+rows), and walls, windows and the door are re-cut so that Crystal's modular
+house pieces (left/middle/right, windows straddling two quadrants) line up.
+Roof pixels are stored as a grey ramp; art.roof() paints them in each town's
+Crystal roof colors.
+"""
+import os
+import sys
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+
+def render_frlg(fr, layout):
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    from render import render_map
+    return render_map(fr, layout).convert('RGB')
+
+
+def lum(c):
+    return 0.30 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+
+
+def grey_roof(im, box):
+    """Turn the reddish roof pixels inside box into a grey ramp."""
+    p = im.load()
+    cols = set()
+    x0, y0, x1, y1 = box
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            r, g, b = p[x, y][:3]
+            if r > g + 25 and r > b + 25:
+                cols.add((r, g, b))
+    lo, hi = min(map(lum, cols)), max(map(lum, cols))
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            c = p[x, y][:3]
+            if c in cols:
+                t = (lum(c) - lo) / (hi - lo)
+                v = 16 + int(t * 28) * 8
+                p[x, y] = (v, v, v) + p[x, y][3:]
+    # keep every other pure grey out of the ramp
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b = p[x, y][:3]
+            if r == g == b and 0 < r < 255 and not (x0 <= x < x1 and y0 <= y < y1 and (r - 16) % 8 == 0):
+                p[x, y] = (r, g, min(255, b + 8)) + p[x, y][3:]
+    return im
+
+
+def house_kit(fr):
+    town = render_frlg(fr, 'PalletTown_Layout')
+    src = town.crop((80, 56, 160, 128))           # the house, roof tip trimmed (80x72)
+    h = Image.new('RGB', (80, 64))
+    h.paste(src.crop((0, 0, 80, 12)), (0, 0))      # drop one 8px roof stripe
+    h.paste(src.crop((0, 20, 80, 72)), (0, 12))
+    h.paste(h.crop((1, 6, 2, 64)), (0, 6))          # column 0 is grass: extend the outline
+    h = grey_roof(h, (0, 0, 80, 34))
+
+    def cell(x, y):
+        return h.crop((x, y, x + 16, y + 16))
+
+    def column_fill(y, x, w=16):
+        col = h.crop((x, y, x + 1, y + 16))
+        out = Image.new('RGB', (w, 16))
+        for i in range(w):
+            out.paste(col, (i, 0))
+        return out
+
+    win = h.crop((17, 32, 40, 48))                 # one double window with its wall
+    upper_plain = column_fill(32, 12)
+    lower_plain = column_fill(48, 36)
+    # 64px upper wall: left edge, plain, plain, right edge, windows on both seams
+    up = Image.new('RGB', (64, 16))
+    up.paste(cell(0, 32), (0, 0))
+    up.paste(upper_plain, (16, 0))
+    up.paste(upper_plain, (32, 0))
+    up.paste(cell(64, 32), (48, 0))
+    plain_up = up.copy()
+    up.paste(win, (16 - 11, 0))
+    up.paste(win, (48 - 12, 0))
+    # single-row roof: top 8 rows of the roof + its bottom 8 rows
+    single = Image.new('RGB', (80, 16))
+    single.paste(h.crop((0, 0, 80, 8)), (0, 0))
+    single.paste(h.crop((0, 24, 80, 32)), (0, 8))
+
+    cells = [
+        # row 0: roof
+        [cell(0, 0), cell(32, 0), cell(64, 0), cell(0, 16), cell(32, 16), cell(64, 16),
+         single.crop((0, 0, 16, 16)), single.crop((32, 0, 48, 16)), single.crop((64, 0, 80, 16))],
+        # row 1: upper wall
+        [plain_up.crop((0, 0, 16, 16)), up.crop((0, 0, 16, 16)), up.crop((16, 0, 32, 16)),
+         upper_plain, up.crop((32, 0, 48, 16)), up.crop((48, 0, 64, 16)), plain_up.crop((48, 0, 64, 16))],
+        # row 2: lower wall
+        [cell(0, 48), lower_plain, cell(16, 48), cell(64, 48)],
+    ]
+    out = Image.new('RGBA', (16 * 9, 16 * len(cells)), (0, 0, 0, 0))
+    for r, row in enumerate(cells):
+        for c, im in enumerate(row):
+            out.paste(im.convert('RGBA'), (c * 16, r * 16))
+    return out
+
+
+def mart_and_center(fr):
+    """FireRed's Poke Mart and Pokemon Center, mirrored so the door is in the
+    second column like Crystal's, with their signs put back the right way round.
+    The Center loses one middle column to be four wide."""
+    city = render_frlg(fr, 'ViridianCity_Layout')
+    mart = city.crop((34 * 16, 16 * 16, 38 * 16, 20 * 16))
+    sign = mart.crop((4, 48, 28, 64))
+    mart = mart.transpose(Image.FLIP_LEFT_RIGHT)
+    mart.paste(sign, (36, 48))
+    pc5 = city.crop((24 * 16, 23 * 16, 29 * 16, 27 * 16))
+    pc = Image.new('RGB', (64, 64))
+    pc.paste(pc5.crop((0, 0, 48, 64)), (0, 0))
+    pc.paste(pc5.crop((64, 0, 80, 64)), (48, 0))
+    psign = pc.crop((4, 48, 28, 64))
+    pc = pc.transpose(Image.FLIP_LEFT_RIGHT)
+    pc.paste(psign, (36, 48))
+    out = Image.new('RGBA', (128, 64))
+    out.paste(mart.convert('RGBA'), (0, 0))
+    out.paste(pc.convert('RGBA'), (64, 0))
+    return out
+
+
+def main():
+    fr = sys.argv[1] if len(sys.argv) > 1 else '../pokefirered'
+    house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
+    mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
+
+
+if __name__ == '__main__':
+    main()

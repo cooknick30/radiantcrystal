@@ -2,8 +2,8 @@
 
 Artwork for the title screen: the official Suicune artwork, glowing on a dark night
 background. The Pokémon wordmark is cut from the game's own logo sheet
-(`graphics/title_screen/pokemon_logo.png`) and "RADIANT CRYSTAL" sits under it as the
-version subtitle; everything else is drawn by code in this folder.
+(`graphics/title_screen/pokemon_logo.png`) and "RADIANT CRYSTAL" sits under it as a
+version logo; everything else is drawn by code in this folder.
 
     python3 porting/title_screen/build_title.py
 
@@ -14,9 +14,10 @@ preview PNGs, which `src/title_screen.c` includes.
 - `art_suicune.py`: keys the grey paper out of `source/suicune_art.png` (Ken Sugimori's
   Suicune), scales it to 116 px, adds a dark outline and converts it to five 15-colour BG
   palettes (BG2).
-- `art_logo.py`: the RADIANT CRYSTAL subtitle, from Inter Black letter outlines with crystal
-  shading. The logo layer (BG0) has a brighter copy on BG1 that only shows inside the moving
-  light sweep.
+- `art_logo.py`: the RADIANT CRYSTAL version logo (`version_logo`): two lines of slanted
+  Inter Black letters with ice and amethyst gradients, a bevel, outline, rim and drop shadow.
+  The logo layer (BG0) has a brighter copy on BG1 that only shows inside the moving light
+  sweep.
 - `art_small.py`: PRESS START, twinkle sparkles, rising ice motes and Suicune's halo of light
   rays (OBJ). The halo is one 64x64 affine OBJ shown at double size, turning slowly and
   added onto the sky as a semi-transparent OBJ while Suicune's colours breathe with it.

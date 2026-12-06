@@ -6,7 +6,7 @@ the Johto art (INHERIT); RULES below cover what only this tileset has.
 import os
 import sys
 
-from art import G, A, over, roof, recolor, toponly, piece, _module  # noqa: F401
+from art import G, A, F, over, roof, recolor, toponly, piece, _module  # noqa: F401
 
 INHERIT = 'johto'
 J = _module('johto')
@@ -23,7 +23,7 @@ def Y(col, row):
 
 RULES = {
     0x280: G(0x16E), 0x289: G(0x16E), 0x28A: G(0x16E),   # plain paving
-    0x288: A('brick_paving.png', 0, 0),                   # pink sidewalk
+    0x288: F('frlg_saffron_city.png', 0x2E9),                   # pink sidewalk
     0x286: J.RULES[0x286], 0x287: J.RULES[0x287],         # trees (other middle tiles)
     # yellow brick walls
     0x299: Y(3, 1), 0x2C0: Y(7, 1),
@@ -34,3 +34,8 @@ RULES = {
 
 # the forest pieces use the Johto choosers: tree quadrants share their ids
 VARIANTS = {0x286: J.VARIANTS[0x286], 0x287: J.VARIANTS[0x287]}
+
+RULES.update({
+    0x295: G(0x16E), 0x297: G(0x16E), 0x298: G(0x16E),      # entrance mats
+    0x30E: G(0x16E), 0x30F: G(0x16E), 0x310: G(0x16E),      # street edges
+})

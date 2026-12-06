@@ -158,3 +158,18 @@ room_variants(RULES, VARIANTS, {}, 'gym8', '''
 30 31 1325 35 35 1352 33 1346
 40 41 1425 45 45 1452 43 1446
 ''', gym_front)
+
+# ---- last GBC pieces: house fronts, Indigo brick, Pewter Museum roof, signs ----
+MC = 'johto_mart_center.png'
+RULES.update({
+    0x2D3: A(H, 0, 1), 0x2D7: A(H, 6, 1),                  # eaves (Pallet, Route 25)
+    0x2D4: A(H, 7, 1), 0x2D6: A(H, 7, 1),                  # windows
+    0x2D5: A(H, 0, 2), 0x2D8: A(H, 3, 2),                  # lower walls
+    0x2F3: A(H, 7, 1), 0x2F4: A(H, 2, 2), 0x2F5: A(H, 3, 2),   # gatehouse fronts
+    0x2E3: S(0x29A), 0x2E4: S(0x299),                      # Indigo Plateau brick
+    # Pewter Museum's second roof tier
+    0x303: roof(A(H, 0, 0)), 0x2FC: roof(A(H, 1, 0)), 0x305: roof(A(H, 2, 0)),
+    0x304: roof(A(H, 3, 0)), 0x2FD: roof(A(H, 4, 0)), 0x306: roof(A(H, 5, 0)),
+    0x300: A(MC, 2, 3, dx=8, dy=-4), 0x2FE: A(MC, 6, 3, dx=9, dy=-4),   # MART / POKé signs
+    0x2E1: G(0x0B3),                                       # ledge end on a cliff
+})

@@ -13,7 +13,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gbaimg as G
-import art_backdrop, art_boxart, art_logo, art_small
+import art_backdrop, art_suicune, art_logo, art_small
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'graphics', 'title_screen', 'radiant')
@@ -23,7 +23,8 @@ PAL_SUICUNE, PAL_LOGO, PAL_SUB = 4, 5, 7
 LOGO_ROWS = 10
 PK_X, PK_Y = 4, 0          # wordmark inside the logo layer
 SUB_Y = 64
-PORTRAIT_X, PORTRAIT_Y = 128, 40
+PORTRAIT_X, PORTRAIT_Y = 128, 40     # tile position; BG2 scroll nudges it below
+SUICUNE_HOFS, SUICUNE_VOFS = 2, -4  # -> Suicune spans x 126-239, y 44-159
 SUICUNE_PALS = (4, 9, 10, 11, 12)
 LOGO_X, LOGO_Y = 0, 6
 
@@ -82,7 +83,7 @@ def main():
     G.preview(bidx, bpals, btp, 1).save(os.path.join(OUT, 'backdrop.png'))
 
     # --- Suicune (BG2): converted from the Crystal box art, same char block ---
-    fig, fslot, fpals = art_boxart.figure()
+    fig, fslot, fpals = art_suicune.figure()
     fh, fw = fig.shape
     pidx = place(fig, 240, 160, PORTRAIT_X, PORTRAIT_Y)
     assert PORTRAIT_X % 8 == 0 and PORTRAIT_Y % 8 == 0
@@ -154,12 +155,14 @@ def main():
     ps_tiles = b''.join(G.sprite_tiles(ps[:, x:x + 32]) for x in (0, 32, 64))
     spark = b''.join(G.sprite_tiles(f) for f in art_small.sparkle_frames())
     motes = b''.join(G.sprite_tiles(f) for f in art_small.mote_frames())
+    aura = G.sprite_tiles(art_small.aura())
+    glowpal = pal16(art_small.AURA_PAL)
 
     # whole-screen preview
     prev = np.zeros((160, 240, 4), dtype=np.uint8)
     prev[..., :3] = np.asarray(G.preview(bidx, bpals, btp, 1)); prev[..., 3] = 255
     im = Image.fromarray(prev)
-    im.alpha_composite(Image.fromarray(fig_rgba), (PORTRAIT_X, PORTRAIT_Y))
+    im.alpha_composite(Image.fromarray(fig_rgba), (PORTRAIT_X - SUICUNE_HOFS, PORTRAIT_Y - SUICUNE_VOFS))
     im.alpha_composite(Image.fromarray(prev_logo), (LOGO_X, LOGO_Y))
     im.save(os.path.join(OUT, 'preview.png'))
 
@@ -173,6 +176,8 @@ def main():
          '#define RADIANT_LOGO_BOTTOM %d' % (LOGO_Y + int(np.nonzero(lg.any(1))[0][-1]) + 1),
          '#define RADIANT_PAL_SUICUNE %d' % PAL_SUICUNE,
          '#define RADIANT_PAL_LOGO %d' % PAL_LOGO,
+         '#define RADIANT_SUICUNE_HOFS %d' % SUICUNE_HOFS,
+         '#define RADIANT_SUICUNE_VOFS %d' % SUICUNE_VOFS,
          '']
     h.append(G.c_array('sRadiantBgTiles', ts0.data()))
     h.append(G.c_array('sRadiantLogoTiles', ts2.data()))
@@ -185,6 +190,8 @@ def main():
     h.append(G.c_array('sRadiantPressStartTiles', ps_tiles))
     h.append(G.c_array('sRadiantSparkleTiles', spark))
     h.append(G.c_array('sRadiantMoteTiles', motes))
+    h.append(G.c_array('sRadiantAuraTiles', aura))
+    h.append(u16('sRadiantGlowPalette', glowpal))
     open(os.path.join(OUT, 'assets.h'), 'w').write('\n'.join(h) + '\n')
     print('bg+suicune tiles', len(ts0.tiles), '(suicune %d)' % (len(ts0.tiles) - n_before), 'logo tiles', len(ts2.tiles))
 

@@ -94,3 +94,25 @@ def mote_frames():
         a[c, c] = 2
         frames.append(a)
     return frames
+
+
+AURA_PAL = [tuple(int(v * i / 15) for v in (175, 235, 255)) for i in range(1, 16)]
+
+
+def aura():
+    """64x64 radiant halo for Suicune: a soft core with uneven light rays. Shown as an
+    affine OBJ at double size and added onto the night sky (semi-transparent OBJ), so
+    each index is a brightness step of AURA_PAL."""
+    n = 64
+    yy, xx = np.mgrid[0:n, 0:n] + 0.5
+    dx, dy = xx - n / 2, yy - n / 2
+    r = np.hypot(dx, dy) / (n / 2)
+    th = np.arctan2(dy, dx)
+    core = np.exp(-(r / 0.62) ** 2) * 0.95
+    rays = (((np.cos(th * 9) + 1) / 2) ** 8 * 0.9 + ((np.cos(th * 5 + 1.3) + 1) / 2) ** 12 * 0.7)
+    rays *= np.clip(1 - r, 0, 1) ** 0.8 * np.clip(r * 3, 0, 1)
+    inten = np.clip(core + rays, 0, 1) * np.clip((1 - r) * 6, 0, 1)
+    bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - 0.47
+    v = inten * 15 + bayer[(yy.astype(int) % 4), (xx.astype(int) % 4)] * 0.9
+    idx = np.clip(np.round(v), 0, 15).astype(np.uint8)
+    return idx

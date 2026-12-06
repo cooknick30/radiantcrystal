@@ -20,6 +20,7 @@
 
 #include "random.h"
 #include "trig.h"
+#include "util.h"
 #include "constants/species.h"
 
 // Radiant Crystal title, laid out like FireRed/LeafGreen: logo top-left, a large Suicune
@@ -44,9 +45,16 @@
 #define OBJTILE_PRESS_START 0
 #define OBJTILE_SPARKLE     (OBJTILE_PRESS_START + 24)
 #define OBJTILE_MOTE        (OBJTILE_SPARKLE + 16)
+#define OBJTILE_AURA        (OBJTILE_MOTE + 4)
 
 #define NUM_MOTES    14
-#define NUM_SPARKLES 2
+#define NUM_SPARKLES 6
+#define NUM_LOGO_SPARKLES 2
+// Suicune radiates: a halo of light rays turns slowly behind it while its colours breathe
+#define AURA_X       (183 - 64)
+#define AURA_Y       (98 - 64)
+#define SUICUNE_LEFT 130
+#define SUICUNE_TOP  44
 #define SHINE_PERIOD 240
 #define SHINE_WIDTH  14
 
@@ -73,6 +81,7 @@ struct RadiantTitle
 
 static EWRAM_DATA struct RadiantTitle sTitle = {0};
 static EWRAM_DATA u16 sShineWin[DISPLAY_HEIGHT + 1] = {0};
+static EWRAM_DATA u16 sHaloAlpha = 0;
 
 static void MainCB2(void);
 static void Task_TitleScreenProcessInput(u8 taskId);
@@ -87,6 +96,9 @@ static void VBlankCB(void)
 {
     LoadOam();
     TransferPlttBuffer();
+    // the halo OBJ is semi-transparent and adds onto the backdrop
+    REG_BLDCNT = BLDCNT_TGT2_BG3;
+    REG_BLDALPHA = sHaloAlpha;
     // per-scanline window edges draw the slanted light sweep over the logo
     DmaStop(0);
     REG_WIN0H = sShineWin[0];
@@ -139,6 +151,34 @@ static void UpdateShine(u16 t)
     sShineWin[DISPLAY_HEIGHT] = 0;
 }
 
+static void UpdateRadiance(u16 t)
+{
+    u16 *o;
+    u8 angle = t >> 2;
+    u8 breath = t * 2;
+    s16 scale = 124 + Sin(breath, 6);   // < 128 grows the halo, > 128 shrinks it
+
+    // light rays: one 64x64 affine OBJ at double size (128x128), semi-transparent so it
+    // adds onto the night sky, behind Suicune
+    o = (u16 *)&gMain.oamBuffer[127];
+    o[0] = ((AURA_Y) & 0xFF) | ST_OAM_AFFINE_DOUBLE << 8 | ST_OAM_OBJ_BLEND << 10 | ST_OAM_SQUARE << 14;
+    o[1] = ((AURA_X) & 0x1FF) | (0 << 9) | ST_OAM_SIZE_3 << 14;
+    o[2] = OBJTILE_AURA | (3 << 10) | (1 << 12);
+    ((u16 *)&gMain.oamBuffer[0])[3] = Cos(angle, scale);
+    ((u16 *)&gMain.oamBuffer[1])[3] = Sin(angle, scale);
+    ((u16 *)&gMain.oamBuffer[2])[3] = -Sin(angle, scale);
+    ((u16 *)&gMain.oamBuffer[3])[3] = Cos(angle, scale);
+    sHaloAlpha = BLDALPHA_BLEND(13 - Sin(breath, 3), 16);
+
+    // Suicune's colours breathe towards ice-white in step with the halo
+    if (!gPaletteFade.active && t > 30)
+    {
+        u8 k = 2 - Sin(breath, 2);
+        BlendPalette(RADIANT_PAL_SUICUNE * 16, 16, k, RGB(26, 31, 31));
+        BlendPalette(9 * 16, 16 * 4, k, RGB(26, 31, 31));
+    }
+}
+
 static void UpdateScene(void)
 {
     u8 n = 0;
@@ -161,15 +201,23 @@ static void UpdateScene(void)
         {
             if (++s->timer == 0)
             {
-                s->x = RADIANT_LOGO_LEFT - 6 + (Random() % (RADIANT_LOGO_RIGHT - RADIANT_LOGO_LEFT));
-                s->y = RADIANT_LOGO_Y - 6 + (Random() % (RADIANT_LOGO_BOTTOM - RADIANT_LOGO_Y));
+                if (i < NUM_LOGO_SPARKLES)
+                {
+                    s->x = RADIANT_LOGO_LEFT - 6 + (Random() % (RADIANT_LOGO_RIGHT - RADIANT_LOGO_LEFT));
+                    s->y = RADIANT_LOGO_Y - 6 + (Random() % (RADIANT_LOGO_BOTTOM - RADIANT_LOGO_Y));
+                }
+                else
+                {
+                    s->x = SUICUNE_LEFT - 8 + (Random() % (DISPLAY_WIDTH - SUICUNE_LEFT));
+                    s->y = SUICUNE_TOP - 8 + (Random() % (DISPLAY_HEIGHT - SUICUNE_TOP - 8));
+                }
             }
         }
         else
         {
             n = PutObj(n, s->x, s->y, ST_OAM_SQUARE, ST_OAM_SIZE_1, OBJTILE_SPARKLE + (s->timer / 4) * 4, 0);
             if (++s->timer >= 16)
-                s->timer = -(20 + (Random() % 60));
+                s->timer = i < NUM_LOGO_SPARKLES ? -(20 + (Random() % 60)) : -(4 + (Random() % 30));
         }
     }
 
@@ -206,6 +254,7 @@ static void UpdateScene(void)
         o[2] = 0;
     }
 
+    UpdateRadiance(t);
     UpdateShine(t);
 }
 
@@ -229,8 +278,8 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BG0VOFS, (u16)-RADIANT_LOGO_Y);
         SetGpuReg(REG_OFFSET_BG1HOFS, 0);
         SetGpuReg(REG_OFFSET_BG1VOFS, (u16)-RADIANT_LOGO_Y);
-        SetGpuReg(REG_OFFSET_BG2HOFS, 0);
-        SetGpuReg(REG_OFFSET_BG2VOFS, 0);
+        SetGpuReg(REG_OFFSET_BG2HOFS, RADIANT_SUICUNE_HOFS);
+        SetGpuReg(REG_OFFSET_BG2VOFS, (u16)RADIANT_SUICUNE_VOFS);
         SetGpuReg(REG_OFFSET_BG3HOFS, 0);
         SetGpuReg(REG_OFFSET_BG3VOFS, 0);
         DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
@@ -252,8 +301,10 @@ void CB2_InitTitleScreen(void)
         DmaCopy32(3, sRadiantPressStartTiles, (void *)OBJ_VRAM0 + OBJTILE_PRESS_START * TILE_SIZE_4BPP, sizeof(sRadiantPressStartTiles));
         DmaCopy32(3, sRadiantSparkleTiles, (void *)OBJ_VRAM0 + OBJTILE_SPARKLE * TILE_SIZE_4BPP, sizeof(sRadiantSparkleTiles));
         DmaCopy32(3, sRadiantMoteTiles, (void *)OBJ_VRAM0 + OBJTILE_MOTE * TILE_SIZE_4BPP, sizeof(sRadiantMoteTiles));
+        DmaCopy32(3, sRadiantAuraTiles, (void *)OBJ_VRAM0 + OBJTILE_AURA * TILE_SIZE_4BPP, sizeof(sRadiantAuraTiles));
         LoadPalette(sRadiantBgPalette, 0, sizeof(sRadiantBgPalette));
         LoadPalette(sRadiantObjPalette, 0x100, sizeof(sRadiantObjPalette));
+        LoadPalette(sRadiantGlowPalette, 0x110, sizeof(sRadiantGlowPalette));
         gPlttBufferUnfaded[0] = gPlttBufferFaded[0] = 0;   // black backdrop colour
         memset(&sTitle, 0, sizeof(sTitle));
         for (i = 0; i < NUM_MOTES; i++)
@@ -277,7 +328,7 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(0, DISPLAY_HEIGHT));
         SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_ALL);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
         BeginNormalPaletteFade(0xFFFFFFFF, 1, 16, 0, RGB_WHITEALPHA);
         SetVBlankCallback(VBlankCB);
         EnableInterrupts(INTR_FLAG_VBLANK);

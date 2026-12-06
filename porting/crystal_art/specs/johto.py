@@ -262,3 +262,110 @@ def _sign_ground(cell):
 
 
 VARIANTS[0x2E0] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})
+
+
+# ---- FireRed forest grammar ---------------------------------------------------
+# FireRed tiles a tree column (two metatiles wide) as
+#     T  U  (L U)*  B
+# T (0x0E/0x0F) is a tree tip standing on grass, U (0x1C/0x1D) a crown drawn
+# over the trunk of the tree above, L (0x14/0x15) the body between crowns and
+# B (0x24/0x25) the trunk and shadow on the grass below. Edge columns use
+# 0x1E/0x1F, 0x16/0x17, 0x26/0x27 so the side facing grass shows leaves, not
+# a cut tree. A FireRed column always has odd height; Crystal's 2x2 trees
+# give even columns, so the tip T goes on the top layer of the square above
+# the forest (the player walks behind it, as in FireRed) whenever that square
+# can take it (CANOPY quads); otherwise the forest's first row is T.
+FOREST_ART = {
+    'TL': G(0x00E), 'TR': G(0x00F),
+    'UL': G(0x01C), 'UR': G(0x01D), 'ULE': G(0x01E), 'URE': G(0x01F),
+    'LL': G(0x014), 'LR': G(0x015), 'LLE': G(0x016), 'LRE': G(0x017),
+    'BL': G(0x024), 'BR': G(0x025), 'BLE': G(0x026), 'BRE': G(0x027),
+    'single': G(0x005),
+}
+
+
+def _column(cell, trees, dx):
+    """For a tree half whose partner is at -dx: rows of the tree pair above
+    (k) and below (d) this one, and whether the pair runs off the map top."""
+    def pair(dy):
+        return (not cell.outside(0, dy) and cell.at(0, dy) in trees
+                and cell.at(-dx, dy) in trees)
+    k = 0
+    while pair(-k - 1):
+        k += 1
+    d = 0
+    while pair(d + 1):
+        d += 1
+    return k, d, cell.outside(0, -k - 1)
+
+
+def forest(trees, canopy, side_of=None):
+    """Chooser for tree quadrants. Roles are counted up from the bottom of
+    each tree column (B, U, L, U, L, ...), so a trunk always follows a crown.
+    The top row of a column whose next role would be L becomes the tip T;
+    one whose next role is U gets its tip on the square above (add_canopy)
+    when that square can carry it, and otherwise stays a crown behind
+    whatever stands above it."""
+    def side(cell):
+        return side_of(cell) if side_of else ('L' if cell.x % 2 == 0 else 'R')
+
+    def f(cell):
+        s = side(cell)
+        dx = -1 if s == 'L' else 1                  # outer side; the partner is at -dx
+        if cell.at(-dx, 0) not in trees:            # half a tree on its own
+            return 'single'
+        k, d, top_out = _column(cell, trees, dx)
+        if d == 0:
+            role = 'B'
+        elif d % 2:
+            role = 'U'
+        else:
+            role = 'T' if k == 0 and not top_out else 'L'
+        edge = 'E' if role != 'T' and not cell.outside(dx, 0) and cell.at(dx, 0) not in trees else ''
+        return role + s + edge
+    return f
+
+
+def add_canopy(variants, rules, quads, trees, side_of=None, plain=()):
+    """Give each quad in `quads` a tree-tip variant for when a tree column
+    whose top row is a crown (U) starts right below it. Keeps the quad's own
+    variants (grass tufts, dirt rims) except for quads in `plain`, whose tip
+    variant is drawn on the plain rule to stay under the metatile limit."""
+    def side(cell):
+        return side_of(cell) if side_of else ('L' if cell.x % 2 == 0 else 'R')
+    tip = {'L': toponly(G(0x00E)), 'R': toponly(G(0x00F))}
+    quads_set = set(quads) & set(rules)
+    for q in quads:
+        if q not in rules:
+            continue
+        old = variants.get(q)
+        oc, oart = old if old else (None, {})
+        keep = q not in plain
+
+        def choose(cell, oc=oc, keep=keep):
+            name = oc(cell) if oc else None
+            if cell.outside(0, 1) or cell.at(0, 0) in trees:
+                return name
+            c2 = Cell(cell.grid, cell.W, cell.H, cell.x, cell.y + 1)
+            s = side(c2)
+            px = 1 if s == 'L' else -1              # partner column
+            if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in quads_set:
+                return name
+            k, d, _ = _column(c2, trees, -px)
+            if d % 2 == 0:                          # that column starts with its own tip
+                return name
+            return '%s|tip%s' % ((name if keep else None) or '', s)
+        art = dict(oart)
+        for n, r in [(None, rules[q])] + (list(oart.items()) if keep else []):
+            for s in 'LR':
+                art['%s|tip%s' % (n or '', s)] = over(r, tip[s])
+        variants[q] = (choose, art)
+
+
+from art import Cell  # noqa: E402
+
+CANOPY = {0x282, 0x283, 0x284, 0x285, 0x281, 0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
+          0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x2E2, 0x2ED}
+VARIANTS[0x286] = (forest(TREES, CANOPY), FOREST_ART)
+VARIANTS[0x287] = (forest(TREES, CANOPY), FOREST_ART)
+add_canopy(VARIANTS, RULES, CANOPY, TREES)

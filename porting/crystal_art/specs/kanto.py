@@ -43,7 +43,7 @@ def _forest(cell):
 
 
 VARIANTS = {
-    0x29D: (J.edged(_forest, {0x29D}), J.TREE_ART),
+    0x29D: (J.forest({0x29D}, set()), J.FOREST_ART),
     0x295: J.VARIANTS[0x282],
 }
 
@@ -188,3 +188,9 @@ def _sign_ground(cell):
 
 
 VARIANTS[0x292] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})
+
+
+# FireRed forest grammar (see johto.py): tips on the squares above forests
+_KCANOPY = {0x295, 0x291, 0x296, 0x281, 0x282, 0x302, 0x308}   # what stands above Kanto forests
+VARIANTS[0x29D] = (J.forest({0x29D}, _KCANOPY), J.FOREST_ART)
+J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308})

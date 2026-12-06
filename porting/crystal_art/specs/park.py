@@ -60,6 +60,10 @@ def _tree(cell):
 
 for _q in TREES:
     RULES[_q] = G(0x005)
-VARIANTS = {q: (J.edged(_tree, TREES), J.TREE_ART) for q in TREES}
+_SIDE = lambda cell: 'L' if cell.at(0, 0) in (0x280, 0x282) else 'R'  # noqa: E731
+_PCANOPY = {0x284, 0x2C8, 0x287, 0x2A7, 0x2B0, 0x2B5, 0x2BA, 0x2C1, 0x286, 0x2A0, 0x2CE, 0x2CD, 0x2CF, 0x2D8, 0x2D9}
+VARIANTS = {q: (J.forest(TREES, _PCANOPY, _SIDE), J.FOREST_ART) for q in TREES}
 VARIANTS[0x287] = J.VARIANTS[0x282]
 
+
+J.add_canopy(VARIANTS, RULES, _PCANOPY, TREES, _SIDE)

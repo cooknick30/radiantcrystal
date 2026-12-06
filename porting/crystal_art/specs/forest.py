@@ -30,5 +30,7 @@ RULES = {
     0x28A: G(0x122), 0x28E: G(0x124),
     0x292: G(0x087), 0x296: G(0x087), 0x295: G(0x087),      # ledges
 }
-VARIANTS = {q: (J.edged(_tree, TREES), J.TREE_ART) for q in TREES}
+_SIDE = lambda cell: 'L' if cell.at(0, 0) in (0x280, 0x282) else 'R'  # noqa: E731
+VARIANTS = {q: (J.forest(TREES, {0x284, 0x287, 0x288}, _SIDE), J.FOREST_ART) for q in TREES}
 VARIANTS[0x284] = J.VARIANTS[0x282]
+J.add_canopy(VARIANTS, RULES, {0x284, 0x287, 0x288}, TREES, _SIDE)

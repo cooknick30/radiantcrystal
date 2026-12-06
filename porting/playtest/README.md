@@ -18,6 +18,11 @@ Output goes to `porting/playtest/out/` (or `PLAYTEST_OUT`).
 
 ## Pieces
 
+- `hr.c` + `smoke.py`: the same protocol on VBA-M's libretro core (Delta's
+  emulator). `porting/release/vbam_smoke.sh` builds the pinned core and runs
+  `smoke.py` (boot, title, new game, save, reload); CI runs it on every build.
+  Any script here runs on VBA-M with `EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so`.
+
 - `h.c`: line-based emulator server: run frames with keys, read/write memory,
   screenshots, save states, and a controllable RTC (`time <unix>`).
 - `emu.py`: Python client. Symbols come from the `.elf`; `run_script(e, body)`

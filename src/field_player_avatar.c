@@ -631,8 +631,19 @@ static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
         return;
     }
 
-    // Original Crystal has no B-button running. Cycling and Surfing retain
-    // their separate movement paths; a retained foundation flag grants no dash.
+    // Running unlocks when Mom hands over the Running Shoes on the way out of
+    // New Bark Town (FLAG_SYS_B_DASH). Holding B runs; with the start menu's
+    // RUN toggle on, the player runs by default and holding B walks instead.
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
+     && FlagGet(FLAG_SYS_B_DASH)
+     && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == FALSE
+     && (((heldKeys & B_BUTTON) != 0) != FlagGet(FLAG_AUTO_RUN)))
+    {
+        PlayerRun(direction);
+        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_DASH;
+        return;
+    }
+
     PlayerGoSpeed1(direction);
 }
 

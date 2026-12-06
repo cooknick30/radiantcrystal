@@ -1,134 +1,126 @@
 #!/usr/bin/env python3
-"""Builds the Radiant Crystal title screen assets.
+"""Builds the Radiant Crystal title screen assets (FireRed/LeafGreen-style layout).
 
     python3 porting/title_screen/build_title.py
 
 Writes graphics/title_screen/radiant/assets.h (GBA tiles, maps, palettes) and
 preview PNGs next to it. All artwork is drawn procedurally by the art_*.py
 scripts in this folder; nothing is taken from another game's title screen."""
-import os, sys
+import os, sys, struct
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gbaimg as G
-import art_sky, art_suicune, art_logo, art_water, art_small
+import art_backdrop, art_portrait, art_logo, art_small
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'graphics', 'title_screen', 'radiant')
 
-SKY_BANDS = [(0, 5), (5, 9), (9, 13), (13, 20)]
-PAL_RIPPLE, PAL_LOGO = 4, 5
-SUICUNE_GROUND = 90
+BG_BANDS = [(0, 6), (6, 12), (12, 16), (16, 20)]
+PAL_SUICUNE, PAL_LOGO, PAL_LOGO_SHINE = 4, 5, 6
+PORTRAIT_X, PORTRAIT_Y = 116, 24          # multiple of 4 / 8 handled below
+LOGO_W, LOGO_H = 152, 56
+LOGO_X, LOGO_Y = 0, 8
 
 
 def pal16(cols):
-    cols = list(cols)[:15]
-    vals = [0] + [G.to_bgr555(c) for c in cols]
-    vals += [0] * (16 - len(vals))
-    return vals
+    vals = [0] + [G.to_bgr555(c) for c in list(cols)[:15]]
+    return vals + [0] * (16 - len(vals))
 
 
-def obj_pieces(idx):
-    """128x96 frame -> tiles ordered TL 64x64, TR 64x64, BL 64x32, BR 64x32."""
-    out = b''
-    for (y0, y1, x0, x1) in [(0, 64, 0, 64), (0, 64, 64, 128), (64, 96, 0, 64), (64, 96, 64, 128)]:
-        out += G.sprite_tiles(idx[y0:y1, x0:x1])
-    return out
+def u16(name, vals):
+    lines = ['    ' + ', '.join('0x%04x' % v for v in vals[i:i + 16]) + ',' for i in range(0, len(vals), 16)]
+    return 'static const u16 %s[] = {\n%s\n};\n' % (name, '\n'.join(lines))
+
+
+def place(img, w, h, x, y):
+    """Place an index image on a w x h canvas at (x, y)."""
+    c = np.zeros((h, w), dtype=np.uint8)
+    ih, iw = img.shape
+    x1, y1 = min(w, x + iw), min(h, y + ih)
+    c[y:y1, x:x1] = img[:y1 - y, :x1 - x]
+    return c
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    parts = []
+    for f in os.listdir(OUT):
+        os.remove(os.path.join(OUT, f))
     bgpal = []
 
-    # --- sky (BG3) ---
-    sky = art_sky.sky()
-    sidx, spals, stp = G.quantize_banded(sky, SKY_BANDS)
-    for p in spals:
+    # --- backdrop (BG3) ---
+    bd = art_backdrop.backdrop()
+    bidx, bpals, btp = G.quantize_banded(bd, BG_BANDS)
+    for p in bpals:
         bgpal += pal16(p)
-    sky_ts = G.TileSet(0)
-    sky_map = G.build_map(sidx, stp, sky_ts)
-    G.preview(sidx, spals, stp, 1).save(os.path.join(OUT, 'sky.png'))
+    ts0 = G.TileSet(0)
+    bd_map = G.build_map(bidx, btp, ts0)
+    G.preview(bidx, bpals, btp, 1).save(os.path.join(OUT, 'backdrop.png'))
 
-    # --- ripples (BG1), same char block after the sky tiles ---
-    rip = art_water.ripples()
-    rip_ts = G.TileSet(len(sky_ts.tiles))
-    rip_ts.tiles = []; rip_ts.lookup = {}
-    rip_map = G.build_map(rip, np.full((8, 32), PAL_RIPPLE), rip_ts, oy=12)
-    bgpal += pal16(art_water.PAL)
+    # --- Suicune portrait (BG2), same char block ---
+    por = art_portrait.portrait()
+    pidx = place(por, 240, 160, PORTRAIT_X, PORTRAIT_Y)
+    n_before = len(ts0.tiles)
+    por_map = G.build_map(pidx, np.full((20, 30), PAL_SUICUNE), ts0)
+    bgpal += pal16(art_portrait.PAL)
+    Image.fromarray(art_portrait.to_rgb(por)).save(os.path.join(OUT, 'suicune.png'))
 
-    # --- logo (BG0), char block 2 ---
-    lg = art_logo.logo()
-    logo_ts = G.TileSet(0)
-    logo_map = G.build_map(lg, np.full((8, 30), PAL_LOGO), logo_ts)
+    # --- logo (BG0) and its shine copy (BG1), char block 2 ---
+    lg = art_logo.logo(LOGO_W, LOGO_H, 28, 14, 2)
+    lidx = place(lg, 240, 64, LOGO_X, 0)
+    ts2 = G.TileSet(0)
+    logo_map = G.build_map(lidx, np.full((8, 30), PAL_LOGO), ts2)
+    shine_map = [(e & 0x0FFF) | (PAL_LOGO_SHINE << 12) if (e & 0x3FF) else 0 for e in logo_map]
     bgpal += pal16(art_logo.PAL)
+    shine = [tuple(int(v + (255 - v) * 0.7) for v in c) for c in art_logo.PAL]
+    shine[0] = art_logo.PAL[0]
+    bgpal += pal16(shine)
     Image.fromarray(art_logo.to_rgb(lg)).save(os.path.join(OUT, 'logo.png'))
 
-    # --- objects ---
-    frames = art_suicune.frames()
-    objpal = pal16(art_suicune.PAL)
-    refl = [tuple(min(255, int(v * 0.6 + b)) for v, b in zip(c, (12, 22, 60))) for c in art_suicune.PAL]
-    objpal += pal16(refl)
-    objpal += pal16(art_small.PAL)
-    sheet = Image.new('RGBA', (128 * 6, 96))
-    for i, f in enumerate(frames):
-        sheet.paste(Image.fromarray(art_suicune.to_rgb(f)), (128 * i, 0))
-    sheet.save(os.path.join(OUT, 'suicune.png'))
+    assert len(ts0.tiles) <= 1024, len(ts0.tiles)
+    assert len(ts2.tiles) <= 512 - 64, len(ts2.tiles)
 
+    # --- objects ---
+    objpal = pal16(art_small.PAL)
     ps = art_small.press_start()
     ps_tiles = b''.join(G.sprite_tiles(ps[:, x:x + 32]) for x in (0, 32, 64))
     spark = b''.join(G.sprite_tiles(f) for f in art_small.sparkle_frames())
-    splash = b''.join(G.sprite_tiles(f) for f in art_small.splash_frames())
+    motes = b''.join(G.sprite_tiles(f) for f in art_small.mote_frames())
 
-    n_bg0 = len(sky_ts.tiles) + len(rip_ts.tiles)
-    assert n_bg0 <= 1024 - 0, n_bg0
-    assert len(logo_ts.tiles) <= 512 - 64, len(logo_ts.tiles)
+    # whole-screen preview
+    prev = np.zeros((160, 240, 4), dtype=np.uint8)
+    prev[..., :3] = np.asarray(G.preview(bidx, bpals, btp, 1)); prev[..., 3] = 255
+    im = Image.fromarray(prev)
+    im.alpha_composite(Image.fromarray(art_portrait.to_rgb(por)), (PORTRAIT_X, PORTRAIT_Y))
+    im.alpha_composite(Image.fromarray(art_logo.to_rgb(lg)), (LOGO_X, LOGO_Y))
+    im.save(os.path.join(OUT, 'preview.png'))
 
     h = ['// Generated by porting/title_screen/build_title.py. Do not edit.',
-         '// Original Radiant Crystal title artwork (procedurally drawn).', '']
-    h.append('#define RADIANT_SKY_TILE_COUNT %d' % len(sky_ts.tiles))
-    h.append('#define RADIANT_RIPPLE_TILE_COUNT %d' % len(rip_ts.tiles))
-    h.append('#define RADIANT_LOGO_TILE_COUNT %d' % len(logo_ts.tiles))
-    h.append('#define RADIANT_SUICUNE_FRAMES 6')
-    h.append('#define RADIANT_SUICUNE_FRAME_TILES %d' % (len(obj_pieces(frames[0])) // 32))
-    h.append('#define RADIANT_SUICUNE_GROUND %d' % SUICUNE_GROUND)
-    h.append('')
-    h.append(G.c_array('sRadiantSkyTiles', sky_ts.data()))
-    h.append(G.c_array('sRadiantRippleTiles', b''.join(rip_ts.tiles)))
-    h.append(G.c_array('sRadiantLogoTiles', logo_ts.data()))
-    import struct
-    def u16arr(name, vals):
-        return G.c_array(name, struct.pack('<%dH' % len(vals), *vals), 'u16').replace('u16 %s[]' % name, 'u16 %s[]' % name)
-    def u16(name, vals):
-        lines = []
-        for i in range(0, len(vals), 16):
-            lines.append('    ' + ', '.join('0x%04x' % v for v in vals[i:i + 16]) + ',')
-        return 'static const u16 %s[] = {\n%s\n};\n' % (name, '\n'.join(lines))
-    h.append(u16('sRadiantSkyMap', sky_map))
-    h.append(u16('sRadiantRippleMap', rip_map))
+         '// Original Radiant Crystal title artwork (procedurally drawn).', '',
+         '#define RADIANT_BG_TILE_COUNT %d' % len(ts0.tiles),
+         '#define RADIANT_LOGO_TILE_COUNT %d' % len(ts2.tiles),
+         '#define RADIANT_LOGO_Y %d' % LOGO_Y,
+         '#define RADIANT_LOGO_LEFT %d' % (LOGO_X + int(np.nonzero(lg.any(0))[0][0])),
+         '#define RADIANT_LOGO_RIGHT %d' % (LOGO_X + int(np.nonzero(lg.any(0))[0][-1]) + 1),
+         '#define RADIANT_LOGO_BOTTOM %d' % (LOGO_Y + int(np.nonzero(lg.any(1))[0][-1]) + 1),
+         '#define RADIANT_PAL_SUICUNE %d' % PAL_SUICUNE,
+         '#define RADIANT_PAL_LOGO %d' % PAL_LOGO,
+         '']
+    h.append(G.c_array('sRadiantBgTiles', ts0.data()))
+    h.append(G.c_array('sRadiantLogoTiles', ts2.data()))
+    h.append(u16('sRadiantBackdropMap', bd_map))
+    h.append(u16('sRadiantSuicuneMap', por_map))
     h.append(u16('sRadiantLogoMap', logo_map))
+    h.append(u16('sRadiantLogoShineMap', shine_map))
     h.append(u16('sRadiantBgPalette', bgpal))
     h.append(u16('sRadiantObjPalette', objpal))
-    h.append('static const u32 sRadiantSuicuneTiles[RADIANT_SUICUNE_FRAMES][RADIANT_SUICUNE_FRAME_TILES * 8] = {')
-    for f in frames:
-        data = obj_pieces(f)
-        vals = [int.from_bytes(data[i:i + 4], 'little') for i in range(0, len(data), 4)]
-        h.append('    {')
-        for i in range(0, len(vals), 8):
-            h.append('        ' + ', '.join('0x%08x' % v for v in vals[i:i + 8]) + ',')
-        h.append('    },')
-    h.append('};\n')
     h.append(G.c_array('sRadiantPressStartTiles', ps_tiles))
     h.append(G.c_array('sRadiantSparkleTiles', spark))
-    h.append(G.c_array('sRadiantSplashTiles', splash))
-    # x position (in the 128 px frame) of a paw that touches the water on each gallop frame
-    h.append('static const s8 sRadiantSplashX[RADIANT_SUICUNE_FRAMES][2] = {')
-    h.append('    {-1, -1}, {-1, -1}, {76, 54}, {73, -1}, {47, -1}, {-1, -1},')
-    h.append('};')
+    h.append(G.c_array('sRadiantMoteTiles', motes))
     open(os.path.join(OUT, 'assets.h'), 'w').write('\n'.join(h) + '\n')
-    print('sky tiles', len(sky_ts.tiles), 'ripple tiles', len(rip_ts.tiles), 'logo tiles', len(logo_ts.tiles))
+    print('bg+suicune tiles', len(ts0.tiles), '(suicune %d)' % (len(ts0.tiles) - n_before), 'logo tiles', len(ts2.tiles))
 
 
 if __name__ == '__main__':

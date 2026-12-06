@@ -1,5 +1,5 @@
 """Kanto outdoor tileset (pokecrystal gfx/tilesets/kanto.png): FireRed art."""
-from art import G, A, over, roof, recolor, toponly, piece, _module, template_variants, F, dirt, DIRT_ART, dirt_chooser  # noqa: F401
+from art import SMALL_TREE, G, A, over, roof, recolor, toponly, piece, _module, template_variants, F, dirt, DIRT_ART, dirt_chooser  # noqa: F401
 
 J = _module('johto')
 PATH, GRASS = dirt(), G(0x001)     # FireRed route dirt
@@ -21,7 +21,7 @@ RULES = {
     0x2A5: G(0x0DF),                        # grey bollards
     0x2AB: G(0x0DE),                        # wooden posts
     # trees
-    0x29D: G(0x005),
+    0x29D: SMALL_TREE,
 }
 
 
@@ -192,5 +192,13 @@ VARIANTS[0x292] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})
 
 # FireRed forest grammar (see johto.py): tips on the squares above forests
 _KCANOPY = {0x295, 0x291, 0x296, 0x281, 0x282, 0x302, 0x308}   # what stands above Kanto forests
-VARIANTS[0x29D] = (J.forest({0x29D}, _KCANOPY), J.FOREST_ART)
+_KFOREST = {k: v for k, v in J.FOREST_ART.items() if k not in ('RLE', 'RRE')}   # metatile budget
+
+
+def _kforest(cell, f=J.forest({0x29D}, _KCANOPY)):
+    n = f(cell)
+    return n[:2] if n and n[0] == 'R' else n
+
+
+VARIANTS[0x29D] = (_kforest, _KFOREST)
 J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308})

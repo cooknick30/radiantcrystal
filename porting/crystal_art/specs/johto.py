@@ -4,7 +4,7 @@ Indices are metatile ids in the crystal_johto_* secondary tilesets
 (render them with porting/crystal_art/sheet.py). G(n) is a General
 primary-tileset metatile (FireRed art).
 """
-from art import G, A, over, flat, roof, region, hflip, toponly, piece, template_variants, dirt, DIRT_ART, dirt_chooser
+from art import SMALL_TREE, G, A, over, flat, roof, region, hflip, toponly, piece, template_variants, dirt, DIRT_ART, dirt_chooser
 
 DIRT = dirt()   # FireRed route dirt (Crystal's paths)
 
@@ -30,7 +30,7 @@ RULES = {
     # trees
     0x286: G(0x005),
     0x287: G(0x005),
-    0x2CF: G(0x005),          # headbutt tree
+    0x2CF: SMALL_TREE,          # headbutt tree
     # water
     0x28B: G(0x12B),
     0x28A: G(0x118),          # rocks in the sea
@@ -119,7 +119,7 @@ def _tree(cell):
 
 
 TREE_ART = {
-    'single': G(0x005),
+    'single': SMALL_TREE,
     'topL': G(0x00E), 'topR': G(0x00F),
     'upperL': G(0x01C), 'upperR': G(0x01D),
     'lowerL': G(0x014), 'lowerR': G(0x015),
@@ -280,8 +280,35 @@ FOREST_ART = {
     'UL': G(0x01C), 'UR': G(0x01D), 'ULE': G(0x01E), 'URE': G(0x01F),
     'LL': G(0x014), 'LR': G(0x015), 'LLE': G(0x016), 'LRE': G(0x017),
     'BL': G(0x024), 'BR': G(0x025), 'BLE': G(0x026), 'BRE': G(0x027),
-    'single': G(0x005),
+    'single': SMALL_TREE,
 }
+
+
+def _dome(rule, side):
+    """A crown piece (U) whose top is rounded off: the top of a tree column
+    that has no room above it for its tip. side 'L' or 'R' of the 32px pair."""
+    def f(ctx):
+        b, t = rule(ctx)
+        grass, _ = G(0x001)(ctx)
+        im = b.convert('RGBA').copy()
+        if t is not None:
+            im.alpha_composite(t)
+        p, g = im.load(), grass.convert('RGBA').load()
+        for x in range(16):
+            X = x + (0 if side == 'L' else 16)
+            u = (X - 15.5) / 16.5
+            top = 9 * (1 - (1 - u * u) ** 0.5)
+            for y in range(16):
+                if y < top - 0.5:
+                    p[x, y] = g[x, y]
+                elif y < top + 0.5:
+                    p[x, y] = (56, 88, 16, 255)
+        return im, None
+    return f
+
+
+FOREST_ART.update({'RL': _dome(G(0x01C), 'L'), 'RR': _dome(G(0x01D), 'R'),
+                   'RLE': _dome(G(0x01E), 'L'), 'RRE': _dome(G(0x01F), 'R')})
 
 
 def _column(cell, trees, dx):
@@ -315,10 +342,14 @@ def forest(trees, canopy, side_of=None):
         if cell.at(-dx, 0) not in trees:            # half a tree on its own
             return 'single'
         k, d, top_out = _column(cell, trees, dx)
+        if k == 0 and d == 0 and (top_out or cell.at(0, -1) not in canopy or cell.at(-dx, -1) not in canopy):
+            return 'single'                         # a one-row tree with no room for its tip
         if d == 0:
             role = 'B'
         elif d % 2:
             role = 'U'
+            if k == 0 and not top_out and not (cell.at(0, -1) in canopy and cell.at(-dx, -1) in canopy):
+                role = 'R'                          # no room for the tip: round the crown off
         else:
             role = 'T' if k == 0 and not top_out else 'L'
         edge = 'E' if role != 'T' and not cell.outside(dx, 0) and cell.at(dx, 0) not in trees else ''
@@ -352,7 +383,7 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=()):
             if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in quads_set:
                 return name
             k, d, _ = _column(c2, trees, -px)
-            if d % 2 == 0:                          # that column starts with its own tip
+            if d % 2 == 0 and d:                    # that column starts with its own tip
                 return name
             return '%s|tip%s' % ((name if keep else None) or '', s)
         art = dict(oart)
@@ -364,7 +395,7 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=()):
 
 from art import Cell  # noqa: E402
 
-CANOPY = {0x282, 0x283, 0x284, 0x285, 0x281, 0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
+CANOPY = {0x2CF, 0x282, 0x283, 0x284, 0x285, 0x281, 0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
           0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x2E2, 0x2ED}
 VARIANTS[0x286] = (forest(TREES, CANOPY), FOREST_ART)
 VARIANTS[0x287] = (forest(TREES, CANOPY), FOREST_ART)

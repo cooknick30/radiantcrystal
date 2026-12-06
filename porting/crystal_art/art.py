@@ -609,3 +609,46 @@ def dirt_chooser(grassy):
                      for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)))
         return '%d%d%d%d' % bits if any(bits) else None
     return f
+
+
+# ---- small trees ----------------------------------------------------------------
+# FireRed's small tree (General 0x005) is a hedge piece: its crown fills the
+# metatile edge to edge with a flat top, so on its own (Crystal's small and
+# headbutt trees) it reads as a tree cut off at the tile border. SMALL_TREE
+# keeps its leaves, trunk and shadow but gives the crown a round outline
+# inside the square.
+_CROWN = [(6, 9), (3, 12), (2, 13), (1, 14), (0, 15), (0, 15), (0, 15), (1, 14), (3, 12)]
+
+
+def SMALL_TREE(ctx):
+    grass, _ = G(0x001)(ctx)
+    src = G(0x005)(ctx)[0].convert('RGBA').load()     # leaf texture
+    im = grass.convert('RGBA').copy()
+    p = im.load()
+    shade = [(56, 88, 16, 255), (56, 144, 48, 255), (128, 208, 96, 255), (184, 248, 136, 255)]
+    shadow, shadow2 = (64, 176, 136, 255), (24, 160, 104, 255)
+    trunk, trunk2 = (64, 56, 48, 255), (112, 96, 96, 255)
+    for y in range(16):                       # shadow on the grass
+        for x in range(16):
+            if ((x - 7.5) / 6.6) ** 2 + ((y - 13.2) / 2.6) ** 2 <= 1:
+                p[x, y] = shadow2 if ((x - 7.5) / 4.8) ** 2 + ((y - 13.0) / 1.7) ** 2 <= 1 else shadow
+    for y in range(10, 15):                   # trunk
+        for x in (6, 7, 8, 9):
+            p[x, y] = trunk2 if x == 7 and y < 13 else trunk
+    tex = {(56, 144, 48): 1, (128, 208, 96): 2, (184, 248, 136): 3, (56, 88, 16): 0}
+    for y in range(16):
+        for x in range(16):
+            u, v = (x - 7.5) / 7.9, (y - 6.0) / 6.2
+            r = u * u + v * v
+            if r > 1:
+                continue
+            t = tex.get(src[x, min(y, 8)][:3], 2)
+            lit = -0.55 * u - 0.75 * v           # light from the upper left
+            k = 3 if lit > 0.35 else 2 if lit > -0.25 else 1
+            k = max(1, min(3, round((k + t) / 2 + 0.01)))
+            if r > 0.72 and (v > -0.2 or abs(u) > 0.6):
+                k = 0 if v > 0 or abs(u) > 0.75 else 1
+            elif r > 0.80:
+                k = 1
+            p[x, y] = shade[k]
+    return im, None

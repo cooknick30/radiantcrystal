@@ -88,6 +88,21 @@ SPRITES = [
     ('MURKROW', 'Murkrow', 'art:murkrow.png@0', 'SUBMARINE_SHADOW'),
     ('FRUIT_TREE', 'FruitTree', 'art:fruit_tree.png@2', 'MOVING_BOX'),
     ('CONSOLE', 'Console', 'art:console.png@1', 'TREECKO_DOLL'),
+    # Crystal's room dolls that Emerald has no sprite for (src/crystal_decorations.c).
+    ('BULBASAUR_DOLL', 'BulbasaurDoll', 'art:bulbasaur_doll.png@2', 'TORCHIC_DOLL'),
+    ('CHARMANDER_DOLL', 'CharmanderDoll', 'art:charmander_doll.png@0', 'MUDKIP_DOLL'),
+    ('POLIWAG_DOLL', 'PoliwagDoll', 'art:poliwag_doll.png@1', 'DUSKULL_DOLL'),
+    ('STARYU_DOLL', 'StaryuDoll', 'art:staryu_doll.png@3', 'WYNAUT_DOLL'),
+    ('MAGIKARP_DOLL', 'MagikarpDoll', 'art:magikarp_doll.png@3', 'KECLEON_DOLL'),
+    ('ODDISH_DOLL', 'OddishDoll', 'art:oddish_doll.png@2', 'AZURILL_DOLL'),
+    ('GENGAR_DOLL', 'GengarDoll', 'art:gengar_doll.png@0', 'SKITTY_DOLL'),
+    ('SHELLDER_DOLL', 'ShellderDoll', 'art:shellder_doll.png@0', 'SWABLU_DOLL'),
+    ('GRIMER_DOLL', 'GrimerDoll', 'art:grimer_doll.png@2', 'GULPIN_DOLL'),
+    ('WEEDLE_DOLL', 'WeedleDoll', 'art:weedle_doll.png@3', 'LOTAD_DOLL'),
+    ('UNOWN_DOLL', 'UnownDoll', 'art:unown_doll.png@3', 'SEEDOT_DOLL'),
+    ('GEODUDE_DOLL', 'GeodudeDoll', 'art:geodude_doll.png@3', 'SMOOCHUM_DOLL'),
+    ('TENTACOOL_DOLL', 'TentacoolDoll', 'art:tentacool_doll.png@1', 'DITTO_DOLL'),
+    ('BIG_ONIX_DOLL', 'BigOnixDoll', 'art:big_onix_doll.png@3', 'BIG_REGIROCK_DOLL'),
 ]
 FRLG_TAG = {'OBJ_EVENT_PAL_TAG_NPC_BLUE': 0, 'OBJ_EVENT_PAL_TAG_NPC_PINK': 1,
             'OBJ_EVENT_PAL_TAG_NPC_GREEN': 2, 'OBJ_EVENT_PAL_TAG_NPC_WHITE': 3}
@@ -138,7 +153,7 @@ def build():
         else:
             fn, pal = arg.split('@'); pal = int(pal)
             im = Image.open(os.path.join(ART, fn))
-            h = im.height; w = 16
+            h = im.height; w = 32 if im.width == h == 32 else 16  # 32x32: one-frame big doll
             n = im.width // w
             order = list(range(9)) if n == 9 else ([0, 1, 2, 0, 0, 1, 1, 2, 2] if n == 3 else [0])
         assert im.mode == 'P', source
@@ -156,7 +171,7 @@ def build():
     write_header(entries)
     patch_constants(entries)
     patch_pointers(entries)
-    json.dump(entries, open(os.path.join(HERE, 'sprites.json'), 'w'), indent=1)
+    json.dump(entries, open(os.path.join(HERE, 'sprites.json'), 'w'), indent=2)
     print('wrote', len(entries), 'sprites')
 
 def write_header(entries):

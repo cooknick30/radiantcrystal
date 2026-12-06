@@ -20,26 +20,40 @@ import gbs2mid  # noqa: E402
 # voicegroup191 programs (General MIDI numbering)
 PIANO, GLOCK, XYLO, BELL, ORGAN, ACCORDION, GUITAR = 1, 9, 13, 14, 17, 21, 24
 PICK_BASS, FRETLESS, SYNTH_BASS, PIZZ, HARP, TIMPANI = 33, 35, 38, 45, 46, 47
-STRINGS, CHOIR, TRUMPET, TROMBONE, HORN = 48, 52, 56, 58, 60
+STRINGS, PAD_STRINGS, LOW_STRINGS, CHOIR, PAD_CHOIR = 48, 49, 50, 52, 53
+TRUMPET, TROMBONE, HORN = 56, 58, 60
 OBOE, CLARINET, FLUTE, SHAKUHACHI, WHISTLE = 68, 71, 73, 77, 78
-SQUARE1, SQUARE2, WAVE, KOTO = 80, 81, 82, 107
+SQUARE1, SQUARE2, WAVE, SOFT_SQUARE, THIN_SQUARE, KOTO = 80, 81, 82, 84, 85, 107
 
-# style -> (melody, harmony, bass, wave-channel-as-melody, options)
+# lowest key of each keysplit instrument in voicegroup191
+KEYSPLIT_LOW = {PIANO: 36, STRINGS: 36, PAD_STRINGS: 36, LOW_STRINGS: 36,
+                TRUMPET: 36, TROMBONE: 24, HORN: 36}
+
+# How each kind of song is arranged. Crystal has three tuned channels: the
+# melody (M), the harmony/counter-line (H) and the wave channel (B: a bass
+# line, or a second tune when it sits high). Each one is played by a main
+# instrument and filled out the way the Emerald/FireRed arrangements are:
+#   echo    a soft, delayed copy of the melody panned away from it
+#   double  the melody doubled by a second instrument (or a square wave)
+#   pad     the harmony line held legato on slow-attack strings or choir,
+#           so the chords sustain instead of plinking
+#   layer   a second instrument under the bass line
+# Values: (instrument, ...options). None leaves that part out.
 STYLES = {
-    'town':     (FLUTE, STRINGS, FRETLESS, HARP, {}),
-    'route':    (TRUMPET, STRINGS, FRETLESS, HORN, {}),
-    'kanto':    (CLARINET, STRINGS, PICK_BASS, HORN, {}),
-    'mystic':   (SHAKUHACHI, KOTO, FRETLESS, KOTO, {}),
-    'tower':    (OBOE, STRINGS, FRETLESS, STRINGS, {}),
-    'cave':     (HORN, STRINGS, FRETLESS, STRINGS, {}),
-    'heroic':   (TRUMPET, STRINGS, FRETLESS, HORN, {}),
-    'battle':   (TRUMPET, STRINGS, SYNTH_BASS, HORN, {'drum_vel': 1.05}),
-    'fanfare':  (TRUMPET, HORN, TROMBONE, HORN, {'min_gate': 0.8}),
-    'gentle':   (FLUTE, HARP, FRETLESS, HARP, {}),
-    'eusine':   (FLUTE, PIZZ, FRETLESS, PIZZ, {}),
-    'radio':    (SQUARE1, SQUARE2, WAVE, WAVE, {'vibrato': False}),
-    'printer':  (GLOCK, PIANO, PIZZ, PIANO, {}),
-    'lobby':    (PIANO, STRINGS, FRETLESS, HARP, {}),
+    'town':    dict(lead=FLUTE, echo=0.18, harm=HARP, pad=PAD_STRINGS, bass=FRETLESS, tune=HARP),
+    'gentle':  dict(lead=FLUTE, echo=0.20, harm=HARP, pad=PAD_STRINGS, bass=FRETLESS, tune=HARP),
+    'route':   dict(lead=TRUMPET, double=(HORN, -1, 0.55), harm=GUITAR, pad=PAD_STRINGS, bass=PICK_BASS, tune=HORN),
+    'kanto':   dict(lead=CLARINET, echo=0.15, harm=GUITAR, pad=PAD_STRINGS, bass=PICK_BASS, tune=HORN),
+    'mystic':  dict(lead=SHAKUHACHI, echo=0.26, harm=KOTO, pad=PAD_CHOIR, bass=FRETLESS, tune=KOTO),
+    'tower':   dict(lead=OBOE, echo=0.22, harm=PIZZ, pad=PAD_STRINGS, bass=FRETLESS, layer=(LOW_STRINGS, 1, 0.5), tune=STRINGS),
+    'cave':    dict(lead=HORN, echo=0.22, harm=HARP, pad=PAD_STRINGS, bass=FRETLESS, layer=(LOW_STRINGS, 1, 0.5), tune=STRINGS),
+    'heroic':  dict(lead=TRUMPET, double=(STRINGS, 0, 0.5), harm=HORN, pad=PAD_STRINGS, bass=FRETLESS, layer=(LOW_STRINGS, 1, 0.45), tune=HORN),
+    'battle':  dict(lead=TRUMPET, double=(SOFT_SQUARE, 0, 0.6), harm=STRINGS, pad=PAD_STRINGS, bass=SYNTH_BASS, layer=(PICK_BASS, 0, 0.55), tune=HORN, drum_vel=1.05),
+    'fanfare': dict(lead=TRUMPET, double=(SOFT_SQUARE, 0, 0.5), harm=HORN, pad=PAD_STRINGS, bass=TROMBONE, timpani=True, tune=HORN, min_gate=0.8),
+    'eusine':  dict(lead=FLUTE, echo=0.18, harm=PIZZ, pad=PAD_STRINGS, bass=FRETLESS, tune=PIZZ),
+    'radio':   dict(lead=SQUARE1, harm=SQUARE2, bass=WAVE, tune=WAVE, vibrato=False),
+    'printer': dict(lead=GLOCK, echo=0.15, harm=PIANO, bass=PIZZ, tune=PIANO),
+    'lobby':   dict(lead=PIANO, harm=GUITAR, pad=PAD_STRINGS, bass=FRETLESS, tune=HARP),
 }
 
 # (Crystal song file, GBA song file, song constant, style, master volume, new?)
@@ -94,29 +108,65 @@ def mean_key(sim):
     return sum(k * d for k, d in notes) / total if total else None
 
 
-def pick_programs(song_path, style):
-    melody, harmony, bass, wave_lead, opts = STYLES[style]
+def arrange(song_path, style):
+    """Pick the channel roles and build the list of MIDI tracks."""
+    st = STYLES[style]
     song = gbs2mid.Song(song_path)
     sims = {}
     for chan, start in song.channels:
         sim = gbs2mid.ChannelSim(song, chan, start)
         sim.run_until(6000)
         sims[chan & 3] = sim
-    progs = {0: harmony, 1: melody, 2: bass}
+    M, H = 1, 0
     k0 = mean_key(sims[0]) if 0 in sims else None
     k1 = mean_key(sims[1]) if 1 in sims else None
     if k0 is not None and k1 is not None and k0 > k1 + 2:
-        progs[0], progs[1] = melody, harmony   # channel 1 carries the tune
-    opts = dict(opts)
+        M, H = 0, 1                     # channel 1 carries the tune
     k2 = mean_key(sims[2]) if 2 in sims else None
-    if k2 is not None and bass != WAVE:
-        if k2 >= 66:
-            progs[2] = wave_lead                # wave channel plays a tune, not bass
-        else:
-            # Bass line: drop it into the bass instrument's range (around G2),
-            # as the hand-made Crystal arrangements in this repo do.
-            opts['octave'] = {2: -max(0, round((k2 - 43) / 12.0))}
-    return progs, opts
+    wave_is_tune = k2 is not None and k2 >= 66 and st['bass'] != WAVE
+    bass_oct = 0
+    if k2 is not None and not wave_is_tune and st['bass'] != WAVE:
+        # Bass line: drop it into the bass instrument's range (around G2),
+        # as the hand-made Crystal arrangements in this repo do.
+        bass_oct = -max(0, round((k2 - 43) / 12.0))
+
+    L = []
+    # melody
+    L.append(dict(src=M, prog=st['lead'], vol=100, pan_spread=0.5))
+    if st.get('double'):
+        prog, octv, vel = st['double']
+        L.append(dict(src=M, prog=prog, vol=100 if prog < 80 else 60, oct=octv, vel=vel, pan=72, mod=prog < 80))
+    if st.get('echo'):
+        L.append(dict(src=M, prog=st['lead'], vol=100, echo=st['echo'], vel=0.36, pan=96))
+    # harmony, and the same line held as a pad
+    L.append(dict(src=H, prog=st['harm'], vol=86, pan=40))
+    if st.get('pad'):
+        L.append(dict(src=H, prog=st['pad'], vol=72, vel=0.8, legato=0.5, thin=0.22, pan=90, mod=False,
+                      lo=48, hi=84))
+    # wave channel: bass line, or a second tune
+    if wave_is_tune:
+        L.append(dict(src=2, prog=st['tune'], vol=90, pan=56))
+    else:
+        L.append(dict(src=2, prog=st['bass'], vol=100, oct=bass_oct, pan=64))
+        if st.get('layer'):
+            prog, octv, vel = st['layer']
+            L.append(dict(src=2, prog=prog, vol=90, oct=bass_oct + octv, vel=vel, pan=70,
+                          lo=36, mod=False))
+        if st.get('timpani'):
+            # a timpani roll-off on the long bass notes of a jingle
+            L.append(dict(src=2, prog=TIMPANI, vol=96, oct=bass_oct, vel=0.75, pan=64,
+                          lo=36, hi=55, filter=lambda n, i, ns: n['dur'] >= 24 or i == 0))
+    # drums
+    L.append(dict(src=3, prog=0, vol=100, vel=st.get('drum_vel', 1.0)))
+    # keysplit instruments only cover part of the keyboard (keysplit_tables.inc);
+    # a note outside it would pick a stray sample, so fold it into range
+    for layer in L:
+        lo = KEYSPLIT_LOW.get(layer['prog'])
+        if lo is not None:
+            layer['lo'] = max(layer.get('lo', 0), lo)
+            layer['hi'] = min(layer.get('hi', 127), 107)
+    opts = {k: st[k] for k in ('min_gate', 'vibrato') if k in st}
+    return L, opts
 
 
 def main():
@@ -124,9 +174,8 @@ def main():
     for gbs, mid, const, style, vol, new in SONGS:
         src = os.path.join(ROOT, 'sound', 'songs', 'gbs', 'gbs_%s.s' % gbs)
         dst = os.path.join(ROOT, 'sound', 'songs', 'midi', mid + '.mid')
-        progs, opts = pick_programs(src, style)
-        opts.setdefault('vol', {0: 90, 1: 104, 2: 100})
-        scale = gbs2mid.convert(src, dst, progs, opts)
+        layers, opts = arrange(src, style)
+        scale = gbs2mid.convert(src, dst, layers, opts)
         prio = {'fanfare': ' -P5', 'battle': ' -P1'}.get(style, '')
         if gbs in ('trainervictory', 'gymleadervictory'):
             prio = ''   # looping victory themes, not fanfares
@@ -142,7 +191,7 @@ def main():
         else:
             mk = mk.rstrip('\n') + '\n\n' + rule
             status = 'songs.mk rule added'
-        print('%-26s <- gbs_%-22s %-8s progs=%s scale=%d %s' % (mid, gbs, style, progs, scale, status))
+        print('%-26s <- gbs_%-22s %-8s tracks=%d scale=%d %s' % (mid, gbs, style, len(layers), scale, status))
     open(os.path.join(ROOT, 'songs.mk'), 'w').write(mk)
 
 

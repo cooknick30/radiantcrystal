@@ -511,6 +511,7 @@ SECTIONS {
         src/crystal_phone_rematch.o(.rodata);
         src/crystal_phone_gift.o(.rodata);
         src/crystal_battle_tower.o(.rodata);
+        src/crystal_script_specials.o(.rodata);
         src/trig.o(.rodata);
         src/util.o(.rodata);
         src/daycare.o(.rodata);

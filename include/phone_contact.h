@@ -130,6 +130,8 @@ enum {
     PHONE_CONTACT_IRWIN,
     PHONE_CONTACT_DEREK,
     PHONE_CONTACT_KENJI,
+    // Buena (Radio Tower 2F); registered from her script, see PhoneScript_Buena.
+    PHONE_CONTACT_BUENA,
     PHONE_CONTACT_COUNT,
 };
 

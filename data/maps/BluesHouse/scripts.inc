@@ -5,7 +5,7 @@ BluesHouse_MapScripts::
 BluesHouse_DaisyScript::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_HOUR
+	specialvar VAR_RESULT, Crystal_GetHour
 	compare VAR_RESULT, 15
 	goto_if_eq BluesHouse_DaisyScript_ThreePM
 	message BluesHouse_DaisyHelloText

@@ -617,3 +617,7 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_BattleTowerBattle
 	def_special Crystal_BattleTowerSaveAndReset
 	def_special Crystal_FaceObject
+	def_special Crystal_GetHour
+	def_special Crystal_GetBuenaPrize
+	def_special Crystal_CheckBuenaCellNum
+	def_special Crystal_RegisterBuenaCellNum

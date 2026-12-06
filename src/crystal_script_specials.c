@@ -12,6 +12,9 @@
 #include "string_util.h"
 #include "constants/day_night.h"
 #include "constants/flags.h"
+#include "constants/items.h"
+#include "crystal_phone.h"
+#include "phone_contact.h"
 
 u8 GetCurrentTimeOfDay(void);
 
@@ -62,4 +65,48 @@ u16 Crystal_GetWeekday(void)
 void Crystal_BufferLandmarkName(void)
 {
     GetMapName(gStringVar1, gMapHeader.regionMapSectionId, 0);
+}
+
+// readvar VAR_HOUR
+u16 Crystal_GetHour(void)
+{
+    RtcCalcLocalTime();
+    return gLocalTime.hours;
+}
+
+// Buena's prize list (pokecrystal data/items/buena_prizes.asm), in the order of
+// SCROLL_MULTI_BLUE_CARD_PRIZES. In: VAR_RESULT = menu index.
+// Out: VAR_0x8006 = item, VAR_0x8007 = points; VAR_RESULT = FALSE for EXIT/B.
+void Crystal_GetBuenaPrize(void)
+{
+    static const u16 sPrizes[][2] = {
+        {ITEM_ULTRA_BALL, 2}, {ITEM_FULL_RESTORE, 2}, {ITEM_NUGGET, 3},
+        {ITEM_RARE_CANDY, 3}, {ITEM_PROTEIN, 5}, {ITEM_IRON, 5},
+        {ITEM_CARBOS, 5}, {ITEM_CALCIUM, 5}, {ITEM_HP_UP, 5},
+    };
+    if (gSpecialVar_Result >= ARRAY_COUNT(sPrizes))
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+    gSpecialVar_0x8006 = sPrizes[gSpecialVar_Result][0];
+    gSpecialVar_0x8007 = sPrizes[gSpecialVar_Result][1];
+    gSpecialVar_Result = TRUE;
+}
+
+// checkcellnum PHONE_BUENA
+u16 Crystal_CheckBuenaCellNum(void)
+{
+    return CrystalPhoneHasContact(PHONE_CONTACT_BUENA);
+}
+
+// askforphonenumber PHONE_BUENA, after the yes/no in VAR_RESULT:
+// 0 = registered, PHONE_CONTACTS_FULL (1), PHONE_CONTACT_REFUSED (2)
+u16 Crystal_RegisterBuenaCellNum(void)
+{
+    if (!gSpecialVar_Result)
+        return 2;
+    if (CrystalPhoneHasContact(PHONE_CONTACT_BUENA) || CrystalPhoneAddContact(PHONE_CONTACT_BUENA))
+        return 0;
+    return 1;
 }

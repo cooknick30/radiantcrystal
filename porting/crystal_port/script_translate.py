@@ -14,7 +14,16 @@ import os
 import re
 from collections import OrderedDict
 
-from gen_flags import engine_flag, wram_var, WRAM_VARS  # noqa: E402
+from gen_flags import engine_flag as _engine_flag, wram_var, WRAM_VARS  # noqa: E402
+
+# Crystal engine flags the radio code in src/radio.c already keeps under another
+# name (both are daily flags, as in Crystal).
+ENGINE_FLAG_ALIASES = {'ENGINE_BUENAS_PASSWORD': 'FLAG_BUENAS_PASSWORD_SET',
+                       'ENGINE_BUENAS_PASSWORD_2': 'FLAG_DAILY_PLAYED_BUENAS_PASSWORD'}
+
+
+def engine_flag(name):
+    return ENGINE_FLAG_ALIASES.get(name) or _engine_flag(name)
 
 # ---------------------------------------------------------------------------
 # Crystal source index
@@ -285,6 +294,9 @@ SPECIALS = {
     'BattleTowerBattle': ['call Crystal_EventScript_BattleTowerBattle'],
     'BattleTowerFade': ['fadescreen FADE_TO_WHITE'],
     'LoadMapPalettes': [],
+    'AskRememberPassword': ['call Crystal_EventScript_AskRememberPassword'],
+    'BuenasPassword': ['call Crystal_EventScript_BuenasPassword'],
+    'BuenaPrize': ['call Crystal_EventScript_BuenaPrize'],
     # Only the Battle Tower's "save and end the session" resets the game in Crystal.
     'Reset': ['special Crystal_BattleTowerSaveAndReset'],
 }
@@ -869,6 +881,10 @@ class Translator:
                 return ['\tspecialvar VAR_RESULT, Crystal_GetContestMinutes'], False
             if v == 'VAR_BOXSPACE':
                 return ['\tspecialvar VAR_RESULT, Crystal_GetBoxSpace'], False
+            if v == 'VAR_HOUR':
+                return ['\tspecialvar VAR_RESULT, Crystal_GetHour'], False
+            if v == 'VAR_BLUECARDBALANCE':
+                return ['\tcopyvar VAR_RESULT, VAR_BLUE_CARD_BALANCE'], False
             return self.todo_line(ins, full), False
         if cmd == 'checktime':
             st['cond'] = ('time', TIMES.get(a[0], 'TIME_DAY'))
@@ -1176,6 +1192,16 @@ class Translator:
             if heal in heal_locations():
                 return [f'\tsetrespawn {heal}'], False
             return self.todo_line(ins, full, f'(no {heal} yet)'), False
+        if cmd == 'writevar' and a and a[0] == 'VAR_BLUECARDBALANCE':
+            return ['\tcopyvar VAR_BLUE_CARD_BALANCE, VAR_RESULT'], False
+        if a and a[0] == 'PHONE_BUENA' and cmd in ('checkcellnum', 'askforphonenumber', 'addcellnum'):
+            # Buena is PHONE_CONTACT_BUENA; askforphonenumber registers her number.
+            if cmd == 'addcellnum':
+                return [], False
+            st['cond'] = ('var',)
+            if cmd == 'checkcellnum':
+                return ['\tspecialvar VAR_RESULT, Crystal_CheckBuenaCellNum'], False
+            return ['\tyesnobox 20, 8', '\tspecialvar VAR_RESULT, Crystal_RegisterBuenaCellNum'], False
         if cmd in ('addcellnum', 'delcellnum', 'checkcellnum') and a and a[0] in PHONE_CARDS:
             f = PHONE_CARDS[a[0]]
             if cmd == 'addcellnum':

@@ -61,7 +61,13 @@ HallOfFame_SlowlyApproachMachine:
 	step_end
 
 HallOfFameEnterScript_SkipPhoneCall::
-	@ TODO: halloffame
+	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD
+	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD
+	delay 40
+	setrespawn HEAL_LOCATION_NEW_BARK_TOWN
+	fadescreenspeed FADE_TO_BLACK, 24
+	special GameClear
+	waitstate
 	releaseall
 	end
 

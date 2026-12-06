@@ -1100,6 +1100,11 @@ class Translator:
             if cmd == 'writemem':
                 return [f'\tcopyvar {v}, VAR_RESULT'], False
             return [f'\tsetvar {v}, {self.num(a[1])}'], False
+        if cmd == 'halloffame':
+            # Crystal's machine animation, the Hall of Fame record and the credits (GameClear)
+            return ['\tdofieldeffect FLDEFF_HALL_OF_FAME_RECORD', '\twaitfieldeffect FLDEFF_HALL_OF_FAME_RECORD',
+                    '\tdelay 40', '\tsetrespawn HEAL_LOCATION_NEW_BARK_TOWN', '\tfadescreenspeed FADE_TO_BLACK, 24',
+                    '\tspecial GameClear', '\twaitstate'], False
         if cmd == 'specialphonecall' and a and a[0] in FORCED_CALLS:
             return [f'\tsetflag {FORCED_CALLS[a[0]]}'], False
         if cmd == 'blackoutmod' and a:

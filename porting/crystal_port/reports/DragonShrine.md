@@ -1,10 +1,5 @@
 # DragonShrine: items left to port by hand
 
-## Music
-
-- MUSIC_DRAGONS_DEN has no GBA arrangement yet; using MUS_VIOLET
-- MUSIC_CLAIR (script music) has no GBA arrangement yet; skipped
-
 ## Scripts
 
 - DragonShrineTakeTestScript.Question1: `loadmenu DragonShrineQuestion1_MenuHeader` (unknown command) skipped
@@ -25,3 +20,7 @@
 - DragonShrineTakeTestScript.Question2: `closewindow` (unknown command) skipped
 - DragonShrineElder1Script.GiveDratini: `givepoke DRATINI, 15` gives the Pokémon without the nickname prompt
 - DragonShrineElder1Script.GiveDratini: `special GiveDratini` has no equivalent yet; skipped
+
+## Music
+
+- MUSIC_CLAIR (script music) has no GBA arrangement yet; skipped

@@ -6,5 +6,4 @@
 
 ## Music
 
-- MUSIC_DRAGONS_DEN has no GBA arrangement yet; using MUS_UNION_CAVE
 - MUSIC_CLAIR (script music) has no GBA arrangement yet; skipped

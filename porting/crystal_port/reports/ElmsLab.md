@@ -1,9 +1,5 @@
 # ElmsLab: items left to port by hand
 
-## Music
-
-- MUSIC_PROF_ELM has no GBA arrangement yet; using MUS_VIOLET
-
 ## Sound
 
 - SFX_GLASS_TING has no Emerald sound yet; using SE_SELECT

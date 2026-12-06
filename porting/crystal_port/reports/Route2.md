@@ -8,10 +8,6 @@
 - CUT_TREE square at (12,46) is solid until Cut is wired up
 - CUT_TREE square at (12,50) is solid until Cut is wired up
 
-## Music
-
-- MUSIC_ROUTE_2 has no GBA arrangement yet; using MUS_ROUTE30
-
 ## Fruit trees
 
 - object 8: fruittree FRUITTREE_ROUTE_2 needs a fruit tree entry

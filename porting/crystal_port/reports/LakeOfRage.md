@@ -8,10 +8,6 @@
 - CUT_TREE square at (5,14) is solid until Cut is wired up
 - CUT_TREE square at (6,21) is solid until Cut is wired up
 
-## Music
-
-- MUSIC_LAKE_OF_RAGE has no GBA arrangement yet; using MUS_VIOLET
-
 ## Scripts
 
 - two MAPCALLBACK_OBJECTS callbacks; check the order of LakeOfRageFlypointCallback_Callback and LakeOfRageWesleyCallback_Callback

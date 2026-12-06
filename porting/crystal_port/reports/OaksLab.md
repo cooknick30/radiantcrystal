@@ -1,9 +1,5 @@
 # OaksLab: items left to port by hand
 
-## Music
-
-- MUSIC_POKEMON_TALK has no GBA arrangement yet; using MUS_VIOLET
-
 ## Scripts
 
 - Oak.CheckPokedex: `special ProfOaksPCBoot` has no equivalent yet; skipped

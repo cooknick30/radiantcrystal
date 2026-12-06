@@ -1,1 +1,8 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2B3 281 bedroom_2_0
+2B4 282 bedroom_3_0
+2B5 286 bedroom_0_1
+2B6 286 bedroom_1_1
+2B7 286 bedroom_6_1
+2B8 286 bedroom_7_1
+2B9 28B bedroom_4_5

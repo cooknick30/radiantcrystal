@@ -173,13 +173,53 @@ def read_jasc(path):
     return [tuple(map(int, v[3 + i * 3:6 + i * 3])) for i in range(int(v[2]))]
 
 
-def frlg_sheet(fr, name):
-    """Every metatile of a FireRed secondary tileset (over FireRed's General),
-    16 per row, so specs can pick them by id (see art.F)."""
+def frlg_sheet(fr, name, primary='general'):
+    """Every metatile of a FireRed secondary tileset (over its FireRed primary),
+    16 per row, so specs can pick them by id (see art.F). name None dumps the
+    primary itself (ids from 0)."""
     sys.path.insert(0, os.path.join(HERE, 'tools'))
     from tsrender import render
-    return render(os.path.join(fr, 'data/tilesets/primary/general'),
-                  os.path.join(fr, 'data/tilesets/secondary', name), 'sec', 640, 7, cols=16).convert('RGBA')
+    pri = os.path.join(fr, 'data/tilesets/primary', primary)
+    if name is None:
+        return render(pri, None, 'pri', 640, 7, cols=16).convert('RGBA')
+    return render(pri, os.path.join(fr, 'data/tilesets/secondary', name), 'sec', 640, 7, cols=16).convert('RGBA')
+
+
+def frlg_secondaries(fr):
+    """{secondary dir name: primary dir name} for every FireRed secondary
+    tileset a FireRed map uses."""
+    import json
+    import re
+    out = {}
+    for lay in json.load(open(os.path.join(fr, 'data/layouts/layouts.json')))['layouts']:
+        if not lay or not lay.get('secondary_tileset'):
+            continue
+        snake = lambda label: re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])', '_',
+                                     label[len('gTileset_'):]).lower()
+        out.setdefault(snake(lay['secondary_tileset']), snake(lay['primary_tileset']))
+    out['ss_anne'] = 'building'
+    return {k: v for k, v in out.items()
+            if v and os.path.exists(os.path.join(fr, 'data/tilesets/secondary', k, 'tiles.png'))}
+
+
+def tatami():
+    """Two 16x16 tatami squares in FireRed's house palette (FireRed has no
+    tatami): weave across with a cloth edge on the sides, and the same turned."""
+    edge, dark, mid, light = (90, 99, 57), (148, 164, 82), (180, 197, 106), (205, 218, 139)
+    im = Image.new('RGBA', (32, 16))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            c = light if y % 4 == 1 else mid if y % 4 in (0, 2) else dark
+            if (x + (y // 4) * 3) % 8 == 0 and y % 4 != 3:
+                c = mid
+            if x in (0, 15):
+                c = edge
+            elif x in (1, 14):
+                c = (118, 107, 66)
+            px[x, y] = c
+            px[16 + y, x] = c   # the same mat turned a quarter
+    return im
 
 
 def main():
@@ -187,9 +227,15 @@ def main():
     house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
+    tatami().save(os.path.join(HERE, 'art', 'tatami.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
     for name in ('cave',):
         frlg_sheet(fr, name).save(os.path.join(HERE, 'art', 'frlg_%s.png' % name))
+    frlg_sheet(fr, None, 'building').save(os.path.join(HERE, 'art', 'frlg_building.png'))
+    # every FireRed secondary over its own primary, for art.F / art.FR
+    for name, primary in sorted(frlg_secondaries(fr).items()):
+        if name != 'cave':
+            frlg_sheet(fr, name, primary).save(os.path.join(HERE, 'art', 'frlg_%s.png' % name))
 
 
 if __name__ == '__main__':

@@ -1768,7 +1768,7 @@ static void UpdateRadioStation(u8 taskId, u8 frequency)
 {
     const u8 *title = NULL;
     const struct RadioStation *station;
-    u8 region = GetCurrentRegion();
+    u8 region = Radio_GetRegion();
 
     for (station = gRadioStationData; station->frequency != 0xFF; station++)
     {

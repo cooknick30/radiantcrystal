@@ -43,8 +43,8 @@
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 
 #define FLAG_FORCED_CALL_ELM_SS_TICKET 0x20 // Elm calls after the Hall of Fame
-#define FLAG_CRYSTAL_DECO_INITIALIZED 0x21 // the player's room got its starting bed and Town Map
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_AUTO_RUN        0x21 // Start menu RUN toggle: run without holding B
+#define FLAG_CRYSTAL_DECO_INITIALIZED 0x22 // the player's room got its starting bed and Town Map
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag

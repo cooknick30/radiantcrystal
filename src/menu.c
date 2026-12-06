@@ -598,7 +598,7 @@ u8 GetPlayerTextSpeedDelay(void)
 u8 sub_81979C4(u8 a1)
 {
     if (sStartMenuWindowId == 0xFF)
-        sStartMenuWindowId = sub_8198AA4(0, 0x15, 1, 8, (a1 * 2) + 2, 0xF, 0x139);
+        sStartMenuWindowId = sub_8198AA4(0, 0x15, 1, 8, a1 > 8 ? (a1 * 2) : (a1 * 2) + 2, 0xF, 0x139);
     return sStartMenuWindowId;
 }
 

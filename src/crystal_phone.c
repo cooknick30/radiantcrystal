@@ -217,8 +217,9 @@ u8 CrystalPhoneSelectCaller(void)
     for (slot = 0; slot < CRYSTAL_PHONE_CAPACITY; slot++)
     {
         value = CrystalPhoneGetContact(slot);
-        if (CrystalPhoneEarlyIndex(value) >= CRYSTAL_PHONE_EARLY_COUNT && !CrystalPhoneIsRematchContact(value))
-            continue; // Mom/Elm/Bill have caller-time0 in original contacts.
+        if (CrystalPhoneEarlyIndex(value) >= CRYSTAL_PHONE_EARLY_COUNT && !CrystalPhoneIsRematchContact(value)
+            && value != PHONE_CONTACT_BUENA)
+            continue; // Mom/Elm/Bill have caller-time0 in original contacts; Buena calls ANYTIME.
         contact = &gPhoneContacts[value];
         if (CrystalPhoneRematchContactOnCurrentMap(value))
             continue;
@@ -832,4 +833,10 @@ void CrystalPhoneFinishRematch(void)
         gSpecialVar_0x8009 = ITEM_HP_UP;
         gSpecialVar_Result = 1;
     }
+}
+
+// phone_callnativecontext: VAR_RESULT = TRUE when the contact is calling the player.
+void CrystalPhoneSetIncoming(const struct PhoneContact *contact, bool8 incoming)
+{
+    gSpecialVar_Result = incoming;
 }

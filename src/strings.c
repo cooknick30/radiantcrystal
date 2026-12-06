@@ -1514,6 +1514,7 @@ const u8 gText_ButtonMode[] = _("BUTTON MODE");
 const u8 gText_TextSpeedSlow[] = _("SLOW");
 const u8 gText_TextSpeedMid[] = _("MID");
 const u8 gText_TextSpeedFast[] = _("FAST");
+const u8 gText_TextSpeedInstant[] = _("INSTANT");
 const u8 gText_BattleSceneOn[] = _("ON");
 const u8 gText_BattleSceneOff[] = _("OFF");
 const u8 gText_BattleStyleShift[] = _("SHIFT");

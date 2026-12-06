@@ -3590,6 +3590,13 @@ static void PrintMovePowerAndAccuracy(u16 moveIndex)
         }
 
         PrintTextOnWindow(PSS_LABEL_WINDOW_MOVES_POWER_ACC, text, 53, 17, 0, 0);
+
+        // Physical/special/status icon between POWER and its value.
+        FillWindowPixelRect(PSS_LABEL_WINDOW_MOVES_POWER_ACC, PIXEL_FILL(0), 35, 0, 16, 16);
+        BlitBitmapToWindow(PSS_LABEL_WINDOW_MOVES_POWER_ACC,
+                           gMoveCategoryIcons_Summary + GetMoveCategory(moveIndex, GetMonMoveType(&sMonSummaryScreen->currentMon, moveIndex)) * MOVE_CATEGORY_ICON_SIZE,
+                           35, 0, 16, 16);
+        CopyWindowToVram(PSS_LABEL_WINDOW_MOVES_POWER_ACC, 2);
     }
 }
 
@@ -3845,7 +3852,7 @@ static void SetMoveTypeIcons(void)
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         if (summary->moves[i] != MOVE_NONE)
-            SetTypeSpritePosAndPal(gBattleMoves[summary->moves[i]].type, 85, 32 + (i * 16), i + SPRITE_ARR_ID_TYPE);
+            SetTypeSpritePosAndPal(GetMonMoveType(&sMonSummaryScreen->currentMon, summary->moves[i]), 85, 32 + (i * 16), i + SPRITE_ARR_ID_TYPE);
         else
             SetSpriteInvisibility(i + SPRITE_ARR_ID_TYPE, TRUE);
     }
@@ -3873,7 +3880,7 @@ static void SetNewMoveTypeIcon(void)
     else
     {
         if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES)
-            SetTypeSpritePosAndPal(gBattleMoves[sMonSummaryScreen->newMove].type, 85, 96, SPRITE_ARR_ID_TYPE + 4);
+            SetTypeSpritePosAndPal(GetMonMoveType(&sMonSummaryScreen->currentMon, sMonSummaryScreen->newMove), 85, 96, SPRITE_ARR_ID_TYPE + 4);
         else
             SetTypeSpritePosAndPal(NUMBER_OF_MON_TYPES + gContestMoves[sMonSummaryScreen->newMove].contestCategory, 85, 96, SPRITE_ARR_ID_TYPE + 4);
     }

@@ -35,6 +35,17 @@ Output goes to `porting/playtest/out/` (or `PLAYTEST_OUT`).
   is converted, walks back and forth on a grass (or cave floor) tile at
   morning, day and night and compares the species/level spread with
   pokecrystal's grass tables.
+- `kanto.py`: story helpers. `base(e)` makes a post-League save (Lv.100 party,
+  Johto badges, E4 flags, S.S. Ticket, HMs, fast text, SET battle style);
+  `warp`, `goto(x, y)` (BFS over the collision map, warp pads included),
+  `talk_to(localId)` / `talk()` (press A through a script, answer yes/no, play
+  battles), `flag`/`var`/`has_item`/`beaten` with engine constant names,
+  `radio(e, 20.0)` (tune the Pokégear radio), `last_heal`.
+- `kanto_story.py [step ...]`: plays Crystal's Kanto post-game from the S.S. Aqua
+  to Lt. Surge, the Power Plant, Misty, the EXPN Card, Snorlax, the Copycat's
+  Pass, the Magnet Train and the Saffron/Celadon/Fuchsia/Pewter gyms, checking
+  each step; every step saves `out/story_<step>.ss` for the next.
+- `mapinfo.py Map...`: a converted map's warps, objects, coord events and signs.
 - `nav.py in.ss out.ss KEYS...`: step through menus by hand (`A`, `DOWN`,
   `w60` waits 60 frames, `shot` saves a screenshot, `script:file` runs a script).
 

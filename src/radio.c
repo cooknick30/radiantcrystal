@@ -750,6 +750,11 @@ u8 Radio_GetRegion(void)
      || mapsec == MAPSEC_ROUTE_26 || mapsec == MAPSEC_ROUTE_27 || mapsec == MAPSEC_ROUTE_28
      || mapsec == MAPSEC_VICTORY_ROAD)
         return REGION_KANTO;
+    // Kanto landmarks with no region map section of their own (MAPSEC_NONE)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(LAV_RADIO_TOWER_1F) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(LAV_RADIO_TOWER_1F))
+        return REGION_KANTO;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(TOHJO_FALLS) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(TOHJO_FALLS))
+        return REGION_KANTO;
     return REGION_JOHTO;
 }
 

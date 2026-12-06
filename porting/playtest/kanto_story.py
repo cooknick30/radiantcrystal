@@ -118,6 +118,12 @@ def expn_card(e):
         st, song = radio(e, f)
         print('  radio %.1f -> station %d, music %d' % (f, st, song), flush=True)
     check(song == const('MUS_POKE_FLUTE_RADIO'), 'Poke Flute channel plays in Kanto')
+    warp(e, 'MAP_LAV_RADIO_TOWER_1F', 2, 6)
+    st, song = radio(e, 20.0)
+    check(song == const('MUS_POKE_FLUTE_RADIO'), 'and inside the Lavender Radio Tower')
+    warp(e, 'MAP_GOLDENROD_CITY', 15, 28)
+    st, song = radio(e, 20.0)
+    check(song != const('MUS_POKE_FLUTE_RADIO'), 'but not in Johto')
 
 
 @step

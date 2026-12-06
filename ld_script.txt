@@ -274,6 +274,7 @@ SECTIONS {
         src/battle_anim_throw.o(.text);
         src/hall_of_fame.o(.text);
         src/credits.o(.text);
+        src/crystal_credits.o(.text);
         src/lottery_corner.o(.text);
         src/diploma.o(.text);
         src/berry_tag_screen.o(.text);
@@ -660,6 +661,7 @@ SECTIONS {
         src/battle_anim_throw.o(.rodata);
         src/hall_of_fame.o(.rodata);
         src/credits.o(.rodata);
+        src/crystal_credits.o(.rodata);
         src/lottery_corner.o(.rodata);
         src/diploma.o(.rodata);
         src/strings.o(.rodata);

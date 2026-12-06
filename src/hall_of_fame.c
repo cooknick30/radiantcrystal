@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_credits.h"
 #include "hall_of_fame.h"
 #include "task.h"
 #include "palette.h"
@@ -781,7 +782,7 @@ static void Task_Hof_HandleExit(u8 taskId)
 
 static void SetCallback2AfterHallOfFameDisplay(void)
 {
-    SetMainCallback2(CB2_StartCreditsSequence);
+    SetMainCallback2(CB2_StartCrystalCredits);
 }
 
 #undef tDontSaveData

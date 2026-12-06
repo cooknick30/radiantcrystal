@@ -43,3 +43,12 @@ room_variants(RULES, VARIANTS, BASE, 'elm', '''
 2B0 2B1 2B2
 ''', L)
 below_wall(VARIANTS, [0x281], [0x28A, 0x2A4, 0x28D, 0x28E], L(0x281))
+
+# ---- Earl's academy: FireRed's Pokémon school desks and blackboard ----------
+_S = FR('frlg_school.png')
+RULES.update({
+    0x29A: _S(0x288), 0x29B: _S(0x288),                      # pupils desks
+    0x293: _S(0x28B), 0x294: _S(0x28C), 0x296: _S(0x28C),   # blackboard
+    0x297: L(0x069),                                         # wall
+    0x299: _S(0x299),                                        # teacher's desk
+})

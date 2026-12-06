@@ -72,6 +72,18 @@ const u32 gBattleTerrainPalette_StadiumDrake[] = INCBIN_U32("graphics/battle_ter
 const u32 gBattleTerrainPalette_StadiumWallace[] = INCBIN_U32("graphics/battle_terrain/stadium/palette7.gbapal.lz");
 const u32 gBattleTerrainPalette_Rayquaza[] = INCBIN_U32("graphics/battle_terrain/sky/palette.gbapal.lz");
 
+const u32 gBattleTerrainTiles_Indoor[] = INCBIN_U32("graphics/battle_terrain/indoor/tiles.4bpp.lz");
+const u32 gBattleTerrainTilemap_Indoor[] = INCBIN_U32("graphics/battle_terrain/indoor/map.bin.lz");
+const u32 gBattleTerrainPalette_Indoor1[] = INCBIN_U32("graphics/battle_terrain/indoor/indoor1.gbapal.lz");
+const u32 gBattleTerrainPalette_Indoor2[] = INCBIN_U32("graphics/battle_terrain/indoor/indoor2.gbapal.lz");
+const u32 gBattleTerrainPalette_Will[] = INCBIN_U32("graphics/battle_terrain/indoor/will.gbapal.lz");
+const u32 gBattleTerrainPalette_Koga[] = INCBIN_U32("graphics/battle_terrain/indoor/koga.gbapal.lz");
+const u32 gBattleTerrainPalette_Bruno[] = INCBIN_U32("graphics/battle_terrain/indoor/bruno.gbapal.lz");
+const u32 gBattleTerrainPalette_Karen[] = INCBIN_U32("graphics/battle_terrain/indoor/karen.gbapal.lz");
+const u32 gBattleTerrainPalette_Lance[] = INCBIN_U32("graphics/battle_terrain/indoor/lance.gbapal.lz");
+const u32 gBattleTerrainPalette_Snow[] = INCBIN_U32("graphics/battle_terrain/rock/snow.gbapal.lz");
+const u32 gBattleTerrainPalette_Ice[] = INCBIN_U32("graphics/battle_terrain/cave/ice.gbapal.lz");
+
 const u32 gBattleTerrainAnimTiles_TallGrass[] = INCBIN_U32("graphics/battle_terrain/tall_grass/anim_tiles.4bpp.lz");
 const u32 gBattleTerrainAnimTilemap_TallGrass[] = INCBIN_U32("graphics/battle_terrain/tall_grass/anim_map.bin.lz");
 

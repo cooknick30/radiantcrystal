@@ -55,3 +55,12 @@ room_variants(RULES, VARIANTS, {}, 'mahogany', '''
 291 291 291 291 291 291 291 291 291 291
 . . . . . . . . . .
 ''', V)
+
+# ---- leftovers: Violet Gym slabs, Blackthorn statue heads, E4 walls/floors --
+RULES.setdefault(0x2B2, V(0x282))
+RULES.setdefault(0x2B1, V(0x2A1))
+RULES.setdefault(0x2A8, L(0x284))
+RULES.setdefault(0x2A9, L(0x284))
+RULES.setdefault(0x288, L(0x285))
+RULES.setdefault(0x281, L(0x2D1))
+RULES.setdefault(0x282, L(0x2D0))

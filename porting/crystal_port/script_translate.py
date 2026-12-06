@@ -301,6 +301,8 @@ SPECIALS = {
     'GameboyCheck': ['setvar VAR_RESULT, 2'],
     # Carrie (Goldenrod Dept Store 5F) adds MYSTERY GIFT to the main menu
     'UnlockMysteryGift': ['setflag FLAG_SYS_MYSTERY_GIFT_ENABLE'],
+    # the bedroom PC: item storage, mailbox, decorations (Emerald's BedroomPC)
+    'PlayersHousePC': ['call Crystal_EventScript_PlayersHousePC'],
     # Only the Battle Tower's "save and end the session" resets the game in Crystal.
     'Reset': ['special Crystal_BattleTowerSaveAndReset'],
 }

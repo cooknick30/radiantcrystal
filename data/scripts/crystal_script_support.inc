@@ -149,3 +149,12 @@ Crystal_EventScript_WarpCheck::
 	waitstate
 Crystal_EventScript_WarpCheck_None:
 	return
+
+@ special PlayersHousePC: the bedroom PC (item storage, mailbox, decorations).
+@ VAR_RESULT = FALSE: Crystal's TRUE (warp after a mobile save) never happens.
+Crystal_EventScript_PlayersHousePC::
+	playse SE_PC_LOGIN
+	special BedroomPC
+	waitstate
+	setvar VAR_RESULT, FALSE
+	return

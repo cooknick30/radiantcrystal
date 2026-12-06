@@ -82,7 +82,7 @@ PlayersHouse2F_PlayersHouseBigDollScript::
 
 PlayersHouse2F_PlayersHousePCScript::
 	lockall
-	@ TODO: special PlayersHousePC
+	call Crystal_EventScript_PlayersHousePC
 	compare VAR_RESULT, FALSE
 	goto_if_ne PlayersHouse2F_PlayersHousePCScript_Warp
 	closemessage

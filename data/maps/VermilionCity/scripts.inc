@@ -81,7 +81,7 @@ VermilionCity_VermilionMachop::
 
 VermilionCity_VermilionSnorlax::
 	lock
-	@ TODO: special SnorlaxAwake
+	specialvar VAR_RESULT, Crystal_SnorlaxAwake
 	compare VAR_RESULT, FALSE
 	goto_if_ne VermilionCity_VermilionSnorlax_Awake
 	message VermilionCitySnorlaxSleepingText
@@ -97,8 +97,7 @@ VermilionCity_VermilionSnorlax_Awake::
 	delay 30
 	playmoncry SPECIES_SNORLAX, 0
 	closemessage
-	@ loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM: Emerald scripted wild battles cannot be run from
-	setwildbattle SPECIES_SNORLAX, 50, ITEM_NONE
+	setwildbattle SPECIES_SNORLAX, 50, ITEM_LEFTOVERS
 	dowildbattle
 	special Crystal_GetBattleResult
 	removeobject 5

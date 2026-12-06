@@ -826,6 +826,25 @@ u8 LoadStation_EvolutionRadio(void)
     return 0xFF;
 }
 
+// Crystal's .InJohto (engine/pokegear/pokegear.asm): the radio hears Kanto stations on
+// Kanto landmarks (Routes 26-28, Victory Road and the Indigo Plateau included) and Johto
+// stations everywhere else, the Fast Ship too.
+u8 Radio_GetRegion(void)
+{
+    u8 mapsec = gMapHeader.regionMapSectionId;
+
+    if ((mapsec >= MAPSEC_PALLET_TOWN && mapsec <= MAPSEC_POWER_PLANT)
+     || mapsec == MAPSEC_ROUTE_26 || mapsec == MAPSEC_ROUTE_27 || mapsec == MAPSEC_ROUTE_28
+     || mapsec == MAPSEC_VICTORY_ROAD)
+        return REGION_KANTO;
+    // Kanto landmarks with no region map section of their own (MAPSEC_NONE)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(LAV_RADIO_TOWER_1F) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(LAV_RADIO_TOWER_1F))
+        return REGION_KANTO;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(TOHJO_FALLS) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(TOHJO_FALLS))
+        return REGION_KANTO;
+    return REGION_JOHTO;
+}
+
 #define tTimer data[0]
 #define tShowId data[1]
 #define tRadioShowTaskId data[1]

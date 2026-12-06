@@ -76,8 +76,10 @@
 	inc _num_signs
 	.endm
 
+	@ The flag is stored as a 16-bit offset from FLAG_HIDDEN_ITEMS_START (BgEvent.hiddenItemId):
+	@ Crystal's hidden-item flags (crystal_flags.h) lie far beyond one byte.
 	.macro bg_hidden_item_event x, y, height, item, flag
-	bg_event \x, \y, \height, 7, \item, ((\flag) - FLAG_HIDDEN_ITEMS_START), 0
+	bg_event \x, \y, \height, 7, \item, ((\flag) - FLAG_HIDDEN_ITEMS_START) & 0xFF, ((\flag) - FLAG_HIDDEN_ITEMS_START) >> 8
 	.endm
 
 	.macro bg_secret_base_event x, y, height, secret_base_id

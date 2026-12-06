@@ -19,6 +19,7 @@
 #include "string_util.h"
 #include "constants/day_night.h"
 #include "constants/flags.h"
+#include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/trade.h"
 #include "constants/items.h"
@@ -365,4 +366,26 @@ u16 Crystal_RegisterBuenaCellNum(void)
     if (CrystalPhoneHasContact(PHONE_CONTACT_BUENA) || CrystalPhoneAddContact(PHONE_CONTACT_BUENA))
         return 0;
     return 1;
+// special SnorlaxAwake (engine/events/specials.asm): TRUE if the Poké Flute channel is
+// playing (the Pokégear radio keeps its music after the Pokégear closes) and the player
+// stands next to Vermilion's Snorlax.
+u16 Crystal_SnorlaxAwake(void)
+{
+    static const s8 sProximityCoords[][2] = {
+        {33, 8}, // left
+        {34, 10}, // below
+        {35, 10}, // below
+        {36, 8}, // right
+        {36, 9}, // right
+    };
+    u32 i;
+
+    if (GetCurrentMapMusic() != MUS_POKE_FLUTE_RADIO)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sProximityCoords); i++)
+    {
+        if (gSaveBlock1Ptr->pos.x == sProximityCoords[i][0] && gSaveBlock1Ptr->pos.y == sProximityCoords[i][1])
+            return TRUE;
+    }
+    return FALSE;
 }

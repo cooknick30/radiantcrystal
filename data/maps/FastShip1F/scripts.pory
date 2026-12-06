@@ -32,7 +32,7 @@ FastShip1FEnterShipScript::
 	setvar VAR_0x8007, 4
 	special ShakeCamera
 	waitstate
-	@ TODO: blackoutmod FAST_SHIP_CABINS_SW_SSW_NW
+	setrespawn HEAL_LOCATION_FAST_SHIP_CABINS_SW_SSW_NW
 	clearflag FLAG_FAST_SHIP_HAS_ARRIVED
 	goto_if_set FLAG_FAST_SHIP_FIRST_TIME, FastShip1FEnterShipScript_SkipGrandpa
 	setvar VAR_SCENE_FAST_SHIP_1F, SCENE_FASTSHIP1F_MEET_GRANDPA

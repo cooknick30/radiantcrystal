@@ -89,7 +89,8 @@ COLLISION = {
     'DOOR': ('MB_NON_ANIMATED_DOOR', False, 3),
     'STAIRCASE': ('MB_NON_ANIMATED_DOOR', False, 3),
     'CAVE': ('MB_NON_ANIMATED_DOOR', False, 3),
-    'WARP_PANEL': ('MB_NON_ANIMATED_DOOR', False, 3),
+    # Crystal's warp panels teleport the player onto the destination panel (no step out)
+    'WARP_PANEL': ('MB_AQUA_HIDEOUT_WARP', False, 3),
     'LADDER': ('MB_LADDER', False, 3),
     'WARP_CARPET_DOWN': ('MB_SOUTH_ARROW_WARP', False, 3),
     'WARP_CARPET_UP': ('MB_NORTH_ARROW_WARP', False, 3),

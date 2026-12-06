@@ -1983,6 +1983,25 @@ const u8 gText_BuenasPassword16[] = _("I'm outta here!");
 const u8 gText_BuenasPassword17[] = _("…");
 
 const u8 gText_PlacesAndPeople1[] = _("PLACES AND PEOPLE!");
+const u8 gText_PlacesAndPeople2[] = _("Brought to you by");
+const u8 gText_PlacesAndPeople3[] = _("me, DJ LILY!");
+const u8 gText_PlacesAndPeoplePerson[] = _("{STR_VAR_1} {STR_VAR_2}");
+const u8 gText_PnPCute[] = _("is cute.");
+const u8 gText_PnPLazy[] = _("is sort of lazy.");
+const u8 gText_PnPHappy[] = _("is always happy.");
+const u8 gText_PnPNoisy[] = _("is quite noisy.");
+const u8 gText_PnPPrecocious[] = _("is precocious.");
+const u8 gText_PnPBold[] = _("is somewhat bold.");
+const u8 gText_PnPPicky[] = _("is too picky!");
+const u8 gText_PnPSortOfOK[] = _("is sort of OK.");
+const u8 gText_PnPSoSo[] = _("is just so-so.");
+const u8 gText_PnPGreat[] = _("is actually great.");
+const u8 gText_PnPMyType[] = _("is just my type.");
+const u8 gText_PnPCool[] = _("is so cool, no?");
+const u8 gText_PnPInspiring[] = _("is inspiring!");
+const u8 gText_PnPWeird[] = _("is kind of weird.");
+const u8 gText_PnPRightForMe[] = _("is right for me?");
+const u8 gText_PnPOdd[] = _("is definitely odd!");
 
 const u8 gText_RocketRadio1[] = _("… …Ahem, we are");
 const u8 gText_RocketRadio2[] = _("TEAM ROCKET!");

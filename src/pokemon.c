@@ -6938,6 +6938,14 @@ u16 GetBattleBGM(void)
             return MUS_VS_JOHTO_TRAINER;
         }
     }
+    // engine/battle/start_battle.asm PlayBattleMusic, wild part
+    else if ((gBattleTypeFlags & BATTLE_TYPE_ROAMER)
+          || GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL) == SPECIES_SUICUNE)
+        return MUS_VS_SUICUNE;
+    else if (GetCurrentRegion() == REGION_KANTO)
+        return MUS_VS_KANTO_WILD;
+    else if (GetCurrentTimeOfDay() == TIME_NIGHT)
+        return MUS_VS_JOHTO_WILD_NIGHT;
     else
         return MUS_VS_JOHTO_WILD;
 }

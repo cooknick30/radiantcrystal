@@ -93,39 +93,3 @@ KogasRoom_KogaScript_AfterBattle::
 	closemessage
 	releaseall
 	end
-
-KogasRoom_KogaScript_KogaBeforeText:
-	.string "Fwahahahaha!\p"
-	.string "I am KOGA of the\n"
-	.string "ELITE FOUR.\p"
-	.string "I live in shadows,\n"
-	.string "a ninja!\p"
-	.string "My intricate style\n"
-	.string "will confound and\l"
-	.string "destroy you!\p"
-	.string "Confusion, sleep,\n"
-	.string "poison…\p"
-	.string "Prepare to be the\n"
-	.string "victim of my sin-\l"
-	.string "ister technique!\p"
-	.string "Fwahahahaha!\p"
-	.string "POKéMON is not\n"
-	.string "merely about brute\p"
-	.string "force--you shall\n"
-	.string "see soon enough!$"
-
-KogasRoom_KogaScript_KogaBeatenText:
-	.string "Ah!\n"
-	.string "You have proven\l"
-	.string "your worth!$"
-
-KogasRoom_KogaScript_KogaDefeatText:
-	.string "I subjected you to\n"
-	.string "everything I could\l"
-	.string "muster.\p"
-	.string "But my efforts\n"
-	.string "failed. I must\l"
-	.string "hone my skills.\p"
-	.string "Go on to the next\n"
-	.string "room, and put your\l"
-	.string "abilities to test!$"

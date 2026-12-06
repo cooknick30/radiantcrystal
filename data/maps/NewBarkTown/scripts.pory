@@ -7,29 +7,23 @@ mapscripts NewBarkTown_MapScripts {
 }
 
 script NewBarkTownFisherScript {
-    msgbox("Yo, {PLAYER}!\p"
-           "I hear PROF.ELM\n"
-           "discovered some\l"
-           "new POKéMON.", MSGBOX_NPC)
+    msgbox(NewBarkTown_Text_Text_ElmDiscoveredNewMon, MSGBOX_NPC)
 }
 
 script NewBarkTownSign {
-    msgbox("NEW BARK TOWN\p"
-           "The Town Where the\n"
-           "Winds of a New\l"
-           "Beginning Blow", MSGBOX_SIGN)
+    msgbox(NewBarkTown_Text_NewBarkTownSignText, MSGBOX_SIGN)
 }
 
 script NewBarkTownPlayersHouseSign {
-    msgbox("{PLAYER}'s House", MSGBOX_SIGN)
+    msgbox(NewBarkTown_Text_NewBarkTownPlayersHouseSignText, MSGBOX_SIGN)
 }
 
 script NewBarkTownElmsLabSign {
-    msgbox("ELM POKéMON LAB", MSGBOX_SIGN)
+    msgbox(NewBarkTown_Text_NewBarkTownElmsLabSignText, MSGBOX_SIGN)
 }
 
 script NewBarkTownElmsHouseSign {
-    msgbox("ELM'S HOUSE", MSGBOX_SIGN)
+    msgbox(NewBarkTown_Text_NewBarkTownElmsHouseSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -75,29 +69,9 @@ NewBarkTownTeacherScript_MonIsAdorable::
 	releaseall
 	end
 
-NewBarkTown_Text_GearIsImpressive:
-	.string "Wow, your POKéGEAR\n"
-	.string "is impressive!\p"
-	.string "Did your mom get\n"
-	.string "it for you?$"
 
-NewBarkTown_Text_CallMomOnGear:
-	.string "Call your mom on\n"
-	.string "your POKéGEAR to\p"
-	.string "let her know how\n"
-	.string "you're doing.$"
 
-NewBarkTown_Text_TellMomIfLeaving:
-	.string "Hi, {PLAYER}!\n"
-	.string "Leaving again?\p"
-	.string "You should tell\n"
-	.string "your mom if you\l"
-	.string "are leaving.$"
 
-NewBarkTown_Text_YourMonIsAdorable:
-	.string "Oh! Your POKéMON\n"
-	.string "is adorable!\l"
-	.string "I wish I had one!$"
 
 NewBarkTownRivalScript::
 	lock
@@ -125,15 +99,7 @@ NewBarkTownRivalScript::
 	releaseall
 	end
 
-NewBarkTownRivalText1:
-	.string "……\p"
-	.string "So this is the\n"
-	.string "famous ELM POKéMON\l"
-	.string "LAB…$"
 
-NewBarkTownRivalText2:
-	.string "…What are you\n"
-	.string "staring at?$"
 
 NewBarkTown_RivalPushesYouAwayMovement:
 	face_up
@@ -178,8 +144,6 @@ NewBarkTown_TeacherStopsYouScene1::
 	releaseall
 	end
 
-NewBarkTown_Text_WaitPlayer:
-	.string "Wait, {PLAYER}!$"
 
 NewBarkTown_TeacherRunsToYouMovement1:
 	walk_left
@@ -188,9 +152,6 @@ NewBarkTown_TeacherRunsToYouMovement1:
 	walk_left
 	step_end
 
-NewBarkTown_Text_WhatDoYouThinkYoureDoing:
-	.string "What do you think\n"
-	.string "you're doing?$"
 
 NewBarkTown_TeacherBringsYouBackMovement1:
 	walk_right
@@ -200,14 +161,6 @@ NewBarkTown_TeacherBringsYouBackMovement1:
 	face_left
 	step_end
 
-NewBarkTown_Text_ItsDangerousToGoAlone:
-	.string "It's dangerous to\n"
-	.string "go out without a\l"
-	.string "POKéMON!\p"
-	.string "Wild POKéMON\n"
-	.string "jump out of the\p"
-	.string "grass on the way\n"
-	.string "to the next town.$"
 
 NewBarkTown_TeacherStopsYouScene2::
 	lockall

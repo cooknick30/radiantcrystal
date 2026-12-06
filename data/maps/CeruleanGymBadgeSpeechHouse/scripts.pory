@@ -6,6 +6,5 @@ mapscripts CeruleanGymBadgeSpeechHouse_MapScripts {
 }
 
 script CeruleanGymBadgeSpeechHousePokefanMScript {
-    msgbox("Are you collecting\n"
-           "KANTO GYM BADGES?", MSGBOX_NPC)
+    msgbox(CeruleanGymBadgeSpeechHouse_Text_CeruleanGymBadgeSpeechHousePokefanMText, MSGBOX_NPC)
 }

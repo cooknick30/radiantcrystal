@@ -6,27 +6,15 @@ mapscripts GoldenrodCity_DeptStore_3F_MapScripts {
 }
 
 script GoldenrodDeptStore3FSuperNerdScript {
-    msgbox("I, I, I'm really\n"
-           "impatient!\p"
-           "I use X SPEED in\n"
-           "battle to speed up\l"
-           "my POKéMON.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore3F_Text_GoldenrodDeptStore3FSuperNerdText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore3FRockerScript {
-    msgbox("Hey! When you bat-\n"
-           "tle, do you use X\l"
-           "SPECIAL?\p"
-           "It's awesome. It\n"
-           "really jacks up\l"
-           "SPECIAL ATTACK!", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore3F_Text_GoldenrodDeptStore3FRockerText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore3FDirectory {
-    msgbox("For Victory\n"
-           "Seekers\p"
-           "3F BATTLE\n"
-           "   COLLECTION", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStore3F_Text_GoldenrodDeptStore3FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `

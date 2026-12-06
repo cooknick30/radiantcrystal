@@ -3,12 +3,12 @@ OlivineMart_MapScripts::
 
 
 OlivineMartCooltrainerFScript::
-	msgbox OlivineMartCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox OlivineMart_Text_OlivineMartCooltrainerFText, MSGBOX_NPC
 	return
 
 
 OlivineMartLassScript::
-	msgbox OlivineMartLassScript_Text_0, MSGBOX_NPC
+	msgbox OlivineMart_Text_OlivineMartLassText, MSGBOX_NPC
 	return
 
 
@@ -22,6 +22,7 @@ OlivineMart_MartOlivine:
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_SURF_MAIL
 	.2byte ITEM_NONE
 
 OlivineMartClerkScript::
@@ -33,20 +34,3 @@ OlivineMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-OlivineMartCooltrainerFScript_Text_0:
-	.string "Do your POKéMON\n"
-	.string "already know the\p"
-	.string "move for carrying\n"
-	.string "people on water?$"
-
-OlivineMartLassScript_Text_0:
-	.string "My BUTTERFREE came\n"
-	.string "from my boyfriend\l"
-	.string "overseas.\p"
-	.string "It carried some\n"
-	.string "MAIL from him.\p"
-	.string "Want to know what\n"
-	.string "it says?\p"
-	.string "Let's see… Nope!\n"
-	.string "It's a secret!$"

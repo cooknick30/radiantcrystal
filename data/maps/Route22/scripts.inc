@@ -3,11 +3,6 @@ Route22_MapScripts::
 
 
 VictoryRoadEntranceSign::
-	msgbox VictoryRoadEntranceSign_Text_0, MSGBOX_SIGN
+	msgbox Route22_Text_VictoryRoadEntranceSignText, MSGBOX_SIGN
 	return
 
-
-VictoryRoadEntranceSign_Text_0:
-	.string "POKéMON LEAGUE\p"
-	.string "VICTORY ROAD\n"
-	.string "ENTRANCE$"

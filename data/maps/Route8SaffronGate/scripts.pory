@@ -6,8 +6,5 @@ mapscripts Route8SaffronGate_MapScripts {
 }
 
 script Route8SaffronGateOfficerScript {
-    msgbox("Have you been to\n"
-           "LAVENDER TOWN?\p"
-           "There's a tall\n"
-           "RADIO TOWER there.", MSGBOX_NPC)
+    msgbox(Route8SaffronGate_Text_Route8SaffronGateOfficerText, MSGBOX_NPC)
 }

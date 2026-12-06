@@ -3,6 +3,11 @@ BurnedTowerB1F_MapScripts::
 	.byte 0
 
 
+BurnedTowerB1FTMEndure::
+	finditem ITEM_TM20_ENDURE
+	return
+
+
 BurnedTowerB1FLadderCallback_Callback::
 	goto_if_set FLAG_RELEASED_THE_BEASTS, BurnedTowerB1FLadderCallback_HideLadder_Callback
 	setmetatile 6, 14, 641, FALSE
@@ -28,12 +33,6 @@ BurnedTowerB1F_ObjectEvent::
 	releaseall
 	end
 
-BurnedTowerB1F_ObjectEventText:
-	.string "Object event$"
-
-BurnedTowerB1FTMEndure::
-	lock
-	@ TODO: itemball TM_ENDURE
 
 BurnedTowerB1FEusine::
 	lock
@@ -49,33 +48,6 @@ BurnedTowerB1FEusine::
 	waitmovement 0
 	goto BurnedTowerB1FEusine_Finish
 
-BurnedTowerB1FEusineText:
-	.string "EUSINE: I dug a\n"
-	.string "hole here, too…\p"
-	.string "I was shocked!\p"
-	.string "SUICUNE raced by\n"
-	.string "like a blur, right\p"
-	.string "in front of my\n"
-	.string "eyes!\p"
-	.string "For ten years I\n"
-	.string "chased SUICUNE,\p"
-	.string "and I finally got\n"
-	.string "to see it.\p"
-	.string "I'm all choked up!\p"
-	.string "{PLAYER}, I owe\n"
-	.string "this all to you!\p"
-	.string "Thank you!\p"
-	.string "I heard that the\n"
-	.string "legendary POKéMON\p"
-	.string "of ECRUTEAK test\n"
-	.string "chosen humans by\p"
-	.string "allowing them to\n"
-	.string "get close.\p"
-	.string "I'm going to track\n"
-	.string "SUICUNE.\p"
-	.string "{PLAYER}, let's\n"
-	.string "meet again!\p"
-	.string "Farewell!$"
 
 BurnedTowerB1FEusine_Movement2::
 	applymovement 9, BurnedTowerB1FEusineMovement2

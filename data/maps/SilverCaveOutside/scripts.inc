@@ -4,22 +4,15 @@ SilverCaveOutside_MapScripts::
 
 
 MtSilverPokecenterSign::
-	msgbox MtSilverPokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
 
 MtSilverSign::
-	msgbox MtSilverSign_Text_0, MSGBOX_SIGN
+	msgbox SilverCaveOutside_Text_MtSilverSignText, MSGBOX_SIGN
 	return
 
 
 SilverCaveOutsideFlypointCallback_Callback::
 	setflag FLAG_ENGINE_FLYPOINT_SILVER_CAVE
 	end
-
-MtSilverPokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
-
-MtSilverSign_Text_0:
-	.string "MT.SILVER$"

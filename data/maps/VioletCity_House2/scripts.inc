@@ -3,7 +3,7 @@ VioletCity_House2_MapScripts::
 
 
 VioletKylesHousePokefanMScript::
-	msgbox VioletKylesHousePokefanMScript_Text_0, MSGBOX_NPC
+	msgbox VioletKylesHouse_Text_VioletKylesHousePokefanMText, MSGBOX_NPC
 	return
 
 
@@ -15,12 +15,3 @@ VioletKylesHouse_Kyle::
 	closemessage
 	releaseall
 	end
-
-VioletKylesHousePokefanMScript_Text_0:
-	.string "A POKéMON you get\n"
-	.string "in a trade grows\l"
-	.string "quickly.\p"
-	.string "But if you don't\n"
-	.string "have the right GYM\p"
-	.string "BADGE, they may\n"
-	.string "disobey you.$"

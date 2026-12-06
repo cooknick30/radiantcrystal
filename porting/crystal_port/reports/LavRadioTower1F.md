@@ -6,4 +6,4 @@
 
 ## Text
 
-- LavRadioTower1FGentlemanText_ReturnedMachinePart: unresolved constant in "<PLAY_G> who solved"
+- LavRadioTower1FGentlemanText_ReturnedMachinePart: unresolved constant <PLAY_G>

@@ -7,62 +7,39 @@ mapscripts PewterCity_MapScripts {
 }
 
 script PewterCityCooltrainerFScript {
-    msgbox("Have you visited\n"
-           "PEWTER GYM?\p"
-           "The LEADER uses\n"
-           "rock-type POKéMON.", MSGBOX_NPC)
+    msgbox(PewterCity_Text_PewterCityCooltrainerFText, MSGBOX_NPC)
 }
 
 script PewterCityBugCatcherScript {
-    msgbox("At night, CLEFAIRY\n"
-           "come out to play\l"
-           "at MT.MOON.\p"
-           "But not every\n"
-           "night.", MSGBOX_NPC)
+    msgbox(PewterCity_Text_PewterCityBugCatcherText, MSGBOX_NPC)
 }
 
 script PewterCitySign {
-    msgbox("PEWTER CITY\n"
-           "A Stone Gray City", MSGBOX_SIGN)
+    msgbox(PewterCity_Text_PewterCitySignText, MSGBOX_SIGN)
 }
 
 script PewterGymSign {
-    msgbox("PEWTER CITY\n"
-           "POKéMON GYM\l"
-           "LEADER: BROCK\p"
-           "The Rock Solid\n"
-           "POKéMON Trainer", MSGBOX_SIGN)
+    msgbox(PewterCity_Text_PewterGymSignText, MSGBOX_SIGN)
 }
 
 script PewterMuseumSign {
-    msgbox("There's a notice\n"
-           "here…\p"
-           "PEWTER MUSEUM OF\n"
-           "SCIENCE is closed\l"
-           "for renovations…", MSGBOX_SIGN)
+    msgbox(PewterCity_Text_PewterMuseumSignText, MSGBOX_SIGN)
 }
 
 script PewterCityMtMoonGiftShopSign {
-    msgbox("There's a notice\n"
-           "here…\p"
-           "MT.MOON GIFT SHOP\n"
-           "NOW OPEN!", MSGBOX_SIGN)
+    msgbox(PewterCity_Text_PewterCityMtMoonGiftShopSignText, MSGBOX_SIGN)
 }
 
 script PewterCityWelcomeSign {
-    msgbox("WELCOME TO\n"
-           "PEWTER CITY!", MSGBOX_SIGN)
+    msgbox(PewterCity_Text_PewterCityWelcomeSignText, MSGBOX_SIGN)
 }
 
 script PewterCityPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script PewterCityMartSign {
-    msgbox("For All Your\n"
-           "POKéMON Needs\p"
-           "POKéMON MART", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -77,8 +54,7 @@ PewterCityGrampsScript::
 	message PewterCityGrampsText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem SILVER_WING
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_SILVER_WING, 1
 	setflag FLAG_GOT_SILVER_WING
 	closemessage
 	releaseall
@@ -92,27 +68,6 @@ PewterCityGrampsScript_GotSilverWing::
 	releaseall
 	end
 
-PewterCityGrampsText:
-	.string "Ah, you came all\n"
-	.string "the way out here\l"
-	.string "from JOHTO?\p"
-	.string "That brings back\n"
-	.string "memories. When I\p"
-	.string "was young, I went\n"
-	.string "to JOHTO to train.\p"
-	.string "You remind me so\n"
-	.string "much of what I was\p"
-	.string "like as a young\n"
-	.string "man.\p"
-	.string "Here. I want you\n"
-	.string "to have this item\l"
-	.string "I found in JOHTO.$"
 
-PewterCityGrampsText_GotSilverWing:
-	.string "Going to new, un-\n"
-	.string "known places and\l"
-	.string "seeing new people…\p"
-	.string "Those are the joys\n"
-	.string "of travel.$"
 
 `

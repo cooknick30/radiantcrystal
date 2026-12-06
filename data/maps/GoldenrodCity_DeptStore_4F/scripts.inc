@@ -3,17 +3,17 @@ GoldenrodCity_DeptStore_4F_MapScripts::
 
 
 GoldenrodDeptStore4FCooltrainerMScript::
-	msgbox GoldenrodDeptStore4FCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore4F_Text_GoldenrodDeptStore4FCooltrainerMText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore4FBugCatcherScript::
-	msgbox GoldenrodDeptStore4FBugCatcherScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore4F_Text_GoldenrodDeptStore4FBugCatcherText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore4FDirectory::
-	msgbox GoldenrodDeptStore4FDirectory_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStore4F_Text_GoldenrodDeptStore4FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -48,34 +48,7 @@ GoldenrodDeptStore4FGameboyKidScript::
 	releaseall
 	end
 
-GoldenrodDeptStore4FGameboyKidText:
-	.string "Some POKéMON\n"
-	.string "evolve only by\p"
-	.string "being traded via a\n"
-	.string "Game Link cable.\p"
-	.string "I know of four:\n"
-	.string "MACHOKE, KADABRA,\p"
-	.string "HAUNTER and, um,\n"
-	.string "GRAVELER.\p"
-	.string "I heard there are\n"
-	.string "others too.$"
 
 GoldenrodDeptStore4FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript
-
-GoldenrodDeptStore4FCooltrainerMScript_Text_0:
-	.string "Hey. I love strong\n"
-	.string "POKéMON.\p"
-	.string "I feed them PRO-\n"
-	.string "TEIN to crank up\l"
-	.string "their ATTACK.$"
-
-GoldenrodDeptStore4FBugCatcherScript_Text_0:
-	.string "IRON adds to your\n"
-	.string "POKéMON's DEFENSE.$"
-
-GoldenrodDeptStore4FDirectory_Text_0:
-	.string "Let Us Pump Up\n"
-	.string "Your POKéMON!\p"
-	.string "4F MEDICINE BOX$"

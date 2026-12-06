@@ -7,68 +7,39 @@ mapscripts CianwoodCity_MapScripts {
 }
 
 script CianwoodCityYoungster {
-    msgbox("If you use FLY,\n"
-           "you can get back\p"
-           "to OLIVINE in-\n"
-           "stantly.", MSGBOX_NPC)
+    msgbox(CianwoodCity_Text_CianwoodCityYoungsterText, MSGBOX_NPC)
 }
 
 script CianwoodCityPokefanM {
-    msgbox("Boulders to the\n"
-           "north of town can\l"
-           "be crushed.\p"
-           "They may be hiding\n"
-           "something.\p"
-           "Your POKéMON could\n"
-           "use ROCK SMASH to\l"
-           "break them.", MSGBOX_NPC)
+    msgbox(CianwoodCity_Text_CianwoodCityPokefanMText, MSGBOX_NPC)
 }
 
 script CianwoodCityLass {
-    msgbox("CHUCK, the GYM\n"
-           "LEADER, spars with\p"
-           "his fighting POKé-\n"
-           "MON.", MSGBOX_NPC)
+    msgbox(CianwoodCity_Text_CianwoodCityLassText, MSGBOX_NPC)
 }
 
 script CianwoodCitySign {
-    msgbox("CIANWOOD CITY\p"
-           "A Port Surrounded\n"
-           "by Rough Seas", MSGBOX_SIGN)
+    msgbox(CianwoodCity_Text_CianwoodCitySignText, MSGBOX_SIGN)
 }
 
 script CianwoodGymSign {
-    msgbox("CIANWOOD CITY\n"
-           "POKéMON GYM\p"
-           "LEADER: CHUCK\p"
-           "His Roaring Fists\n"
-           "Do the Talking", MSGBOX_SIGN)
+    msgbox(CianwoodCity_Text_CianwoodGymSignText, MSGBOX_SIGN)
 }
 
 script CianwoodPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script CianwoodPharmacySign {
-    msgbox("500 Years of\n"
-           "Tradition\p"
-           "CIANWOOD CITY\n"
-           "PHARMACY\p"
-           "We Await Your\n"
-           "Medicinal Queries", MSGBOX_SIGN)
+    msgbox(CianwoodCity_Text_CianwoodPharmacySignText, MSGBOX_SIGN)
 }
 
 script CianwoodPhotoStudioSign {
-    msgbox("CIANWOOD CITY\n"
-           "PHOTO STUDIO\p"
-           "Take a Snapshot as\n"
-           "a Keepsake!", MSGBOX_SIGN)
+    msgbox(CianwoodCity_Text_CianwoodPhotoStudioSignText, MSGBOX_SIGN)
 }
 
 script CianwoodPokeSeerSign {
-    msgbox("THE POKé SEER\n"
-           "AHEAD", MSGBOX_SIGN)
+    msgbox(CianwoodCity_Text_CianwoodPokeSeerSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -107,15 +78,6 @@ CianwoodCityChucksWife_GotFly::
 	waitbuttonpress
 	goto CianwoodCityChucksWife_Done
 
-CianwoodCity_ChucksWifeEasierToFlyText:
-	.string "You crossed the\n"
-	.string "sea to get here?\p"
-	.string "That must have\n"
-	.string "been hard.\p"
-	.string "It would be much\n"
-	.string "easier if your\p"
-	.string "POKéMON knew how\n"
-	.string "to FLY…$"
 
 CianwoodCityChucksWife_BeatChuck::
 	message CianwoodCity_ChucksWifeGiveHMText
@@ -130,42 +92,14 @@ CianwoodCityChucksWife_BeatChuck::
 	waitbuttonpress
 	goto CianwoodCityChucksWife_GotFly
 
-CianwoodCity_ChucksWifeBeatChuckText:
-	.string "But you can't use\n"
-	.string "FLY without this\l"
-	.string "city's GYM BADGE.\p"
-	.string "If you beat the\n"
-	.string "GYM LEADER here,\l"
-	.string "come see me.\p"
-	.string "I'll have a nice\n"
-	.string "gift for you.$"
 
-CianwoodCity_ChucksWifeChubbyText:
-	.string "My husband lost to\n"
-	.string "you, so he needs\l"
-	.string "to train harder.\p"
-	.string "That's good, since\n"
-	.string "he was getting a\l"
-	.string "little chubby.$"
 
 CianwoodCityChucksWife_Done::
 	closemessage
 	releaseall
 	end
 
-CianwoodCity_ChucksWifeGiveHMText:
-	.string "That's CIANWOOD's\n"
-	.string "GYM BADGE!\p"
-	.string "Then you should\n"
-	.string "take this HM.$"
 
-CianwoodCity_ChucksWifeFlySpeechText:
-	.string "Teach FLY to your\n"
-	.string "POKéMON.\p"
-	.string "You will be able\n"
-	.string "to FLY instantly\p"
-	.string "to anywhere you \n"
-	.string "have visited.$"
 
 CianwoodCity_ObjectEvent::
 	lock
@@ -177,8 +111,6 @@ CianwoodCity_ObjectEvent::
 	releaseall
 	end
 
-CianwoodCity_ObjectEventText:
-	.string "Object event$"
 
 CianwoodCitySuicuneAndEusine::
 	lockall
@@ -254,48 +186,8 @@ CianwoodCityEusineApproachMovement:
 	walk_up
 	step_end
 
-CianwoodCity_EusineSuicuneText:
-	.string "EUSINE: Yo,\n"
-	.string "{PLAYER}.\p"
-	.string "Wasn't that\n"
-	.string "SUICUNE just now?\p"
-	.string "I only caught a\n"
-	.string "quick glimpse, but\p"
-	.string "I thought I saw\n"
-	.string "SUICUNE running on\l"
-	.string "the waves.\p"
-	.string "SUICUNE is beau-\n"
-	.string "tiful and grand.\p"
-	.string "And it races\n"
-	.string "through towns and\p"
-	.string "roads at simply\n"
-	.string "awesome speeds.\p"
-	.string "It's wonderful…\p"
-	.string "I want to see\n"
-	.string "SUICUNE up close…\p"
-	.string "I've decided.\p"
-	.string "I'll battle you as\n"
-	.string "a trainer to earn\l"
-	.string "SUICUNE's respect!\p"
-	.string "Come on, {PLAYER}.\n"
-	.string "Let's battle now!$"
 
-CianwoodCity_EusineBeatenText:
-	.string "I hate to admit\n"
-	.string "it, but you win.$"
 
-CianwoodCity_EusineAfterText:
-	.string "You're amazing,\n"
-	.string "{PLAYER}!\p"
-	.string "No wonder POKéMON\n"
-	.string "gravitate to you.\p"
-	.string "I get it now.\p"
-	.string "I'm going to keep\n"
-	.string "searching for\l"
-	.string "SUICUNE.\p"
-	.string "I'm sure we'll see\n"
-	.string "each other again.\p"
-	.string "See you around!$"
 
 CianwoodCityEusineDepartMovement:
 	walk_down

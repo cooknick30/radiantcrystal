@@ -20,14 +20,3 @@ Route43MahoganyGateOfficer_RocketsCleared::
 	closemessage
 	releaseall
 	end
-
-Route43MahoganyGateOfficerText:
-	.string "Only people headed\n"
-	.string "up to LAKE OF RAGE\p"
-	.string "have been through\n"
-	.string "here lately.$"
-
-Route43MahoganyGateOfficerRocketsClearedText:
-	.string "Nobody goes up to\n"
-	.string "LAKE OF RAGE these\l"
-	.string "days.$"

@@ -16,7 +16,3 @@
 - object 5 (ObjectEvent): SPRITE_RAIKOU has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 6 (ObjectEvent): SPRITE_ENTEI has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 7 (ObjectEvent): SPRITE_SUICUNE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-
-## Scripts
-
-- BurnedTowerB1FTMEndure: `itemball TM_ENDURE` has no equivalent yet; skipped

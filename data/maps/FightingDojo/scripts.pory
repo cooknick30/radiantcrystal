@@ -6,12 +6,7 @@ mapscripts FightingDojo_MapScripts {
 }
 
 script FightingDojoBlackBelt {
-    msgbox("Hello!\p"
-           "KARATE KING, the\n"
-           "FIGHTING DOJO's\p"
-           "master, is in a\n"
-           "cave in JOHTO for\l"
-           "training.", MSGBOX_NPC)
+    msgbox(FightingDojo_Text_FightingDojoBlackBeltText, MSGBOX_NPC)
 }
 
 script FightingDojoFocusBand {
@@ -19,11 +14,9 @@ script FightingDojoFocusBand {
 }
 
 script FightingDojoSign1 {
-    msgbox("What goes around\n"
-           "comes around!", MSGBOX_SIGN)
+    msgbox(FightingDojo_Text_FightingDojoSign1Text, MSGBOX_SIGN)
 }
 
 script FightingDojoSign2 {
-    msgbox("Enemies on every\n"
-           "side!", MSGBOX_SIGN)
+    msgbox(FightingDojo_Text_FightingDojoSign2Text, MSGBOX_SIGN)
 }

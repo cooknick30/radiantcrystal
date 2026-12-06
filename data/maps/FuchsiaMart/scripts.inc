@@ -3,12 +3,12 @@ FuchsiaMart_MapScripts::
 
 
 FuchsiaMartFisherScript::
-	msgbox FuchsiaMartFisherScript_Text_0, MSGBOX_NPC
+	msgbox FuchsiaMart_Text_FuchsiaMartFisherText, MSGBOX_NPC
 	return
 
 
 FuchsiaMartCooltrainerFScript::
-	msgbox FuchsiaMartCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox FuchsiaMart_Text_FuchsiaMartCooltrainerFText, MSGBOX_NPC
 	return
 
 
@@ -32,15 +32,3 @@ FuchsiaMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-FuchsiaMartFisherScript_Text_0:
-	.string "I was hoping to\n"
-	.string "buy some SAFARI\p"
-	.string "ZONE souvenirs,\n"
-	.string "but it's closed…$"
-
-FuchsiaMartCooltrainerFScript_Text_0:
-	.string "The SAFARI ZONE\n"
-	.string "WARDEN's grand-\l"
-	.string "daughter lives in\l"
-	.string "town.$"

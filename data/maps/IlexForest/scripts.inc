@@ -9,7 +9,7 @@ IlexForestRevive::
 
 
 IlexForestLassScript::
-	msgbox IlexForestLassScript_Text_0, MSGBOX_NPC
+	msgbox IlexForest_Text_Text_IlexForestLass, MSGBOX_NPC
 	return
 
 
@@ -29,7 +29,7 @@ IlexForestEther::
 
 
 IlexForestSignpost::
-	msgbox IlexForestSignpost_Text_0, MSGBOX_SIGN
+	msgbox IlexForest_Text_IlexForestSignpostText, MSGBOX_SIGN
 	return
 
 
@@ -294,12 +294,7 @@ IlexForestFarfetchdScript_Position10::
 	releaseall
 	end
 
-IlexForest_Text_ItsTheMissingPokemon:
-	.string "It's the missing\n"
-	.string "POKéMON!$"
 
-IlexForest_Text_Kwaaaa:
-	.string "FARFETCH'D: Kwaa!$"
 
 IlexForest_MovementData_Farfetchd_Pos1_Pos2:
 	walk_fast_up
@@ -711,27 +706,7 @@ IlexForestCharcoalApprenticeScript_DoneFarfetchd::
 	releaseall
 	end
 
-IlexForestApprenticeIntroText:
-	.string "Oh, man… My boss\n"
-	.string "is going to be\l"
-	.string "steaming…\p"
-	.string "The FARFETCH'D\n"
-	.string "that CUTS trees\p"
-	.string "for charcoal took\n"
-	.string "off on me.\p"
-	.string "I can't go looking\n"
-	.string "for it here in the\l"
-	.string "ILEX FOREST.\p"
-	.string "It's too big, dark\n"
-	.string "and scary for me…$"
 
-IlexForestApprenticeAfterText:
-	.string "Wow! Thanks a\n"
-	.string "whole bunch!\p"
-	.string "My boss's POKéMON\n"
-	.string "won't obey me be-\l"
-	.string "cause I don't have\l"
-	.string "a BADGE.$"
 
 IlexForestCharcoalMasterScript::
 	lock
@@ -763,37 +738,8 @@ IlexForestCharcoalMasterScript_AlreadyGotCut::
 	releaseall
 	end
 
-IlexForest_Text_CharcoalMasterIntro:
-	.string "Ah! My FARFETCH'D!\p"
-	.string "You found it for\n"
-	.string "us, kid?\p"
-	.string "Without it, we\n"
-	.string "wouldn't be able\p"
-	.string "to CUT trees for\n"
-	.string "charcoal.\p"
-	.string "Thanks, kid!\p"
-	.string "Now, how can I\n"
-	.string "thank you…\p"
-	.string "I know! Here, take\n"
-	.string "this.$"
 
-IlexForest_Text_CharcoalMasterOutro:
-	.string "That's the CUT HM.\n"
-	.string "Teach that to a\p"
-	.string "POKéMON to clear\n"
-	.string "small trees.\p"
-	.string "Of course, you\n"
-	.string "have to have the\p"
-	.string "GYM BADGE from\n"
-	.string "AZALEA to use it.$"
 
-IlexForest_Text_CharcoalMasterTalkAfter:
-	.string "Do you want to\n"
-	.string "apprentice as a\p"
-	.string "charcoal maker\n"
-	.string "with me?\p"
-	.string "You'll be first-\n"
-	.string "rate in ten years!$"
 
 IlexForestHeadbuttGuyScript::
 	lock
@@ -814,23 +760,12 @@ IlexForestHeadbuttGuyScript_AlreadyGotHeadbutt::
 	waitbuttonpress
 	goto IlexForestHeadbuttGuyScript_BagFull
 
-IlexForest_Text_HeadbuttIntro:
-	.string "What am I doing?\p"
-	.string "I'm shaking trees\n"
-	.string "using HEADBUTT.\p"
-	.string "It's fun. Here,\n"
-	.string "you try it too!$"
 
 IlexForestHeadbuttGuyScript_BagFull::
 	closemessage
 	releaseall
 	end
 
-IlexForest_Text_HeadbuttOutro:
-	.string "Rattle trees with\n"
-	.string "HEADBUTT. Some-\l"
-	.string "times, sleeping\l"
-	.string "POKéMON fall out.$"
 
 IlexForest_ObjectEvent::
 	lock
@@ -842,22 +777,12 @@ IlexForest_ObjectEvent::
 	releaseall
 	end
 
-IlexForest_ObjectEventText:
-	.string "Object event$"
 
 IlexForest_TrainerBugCatcherWayne::
 	trainerbattle_single TRAINER_WAYNE, IlexForest_BugCatcherWayneSeenText, IlexForest_BugCatcherWayneBeatenText
 	goto IlexForest_TrainerBugCatcherWayne_Script
 
-IlexForest_BugCatcherWayneSeenText:
-	.string "Don't sneak up on\n"
-	.string "me like that!\p"
-	.string "You frightened a\n"
-	.string "POKéMON away!$"
 
-IlexForest_BugCatcherWayneBeatenText:
-	.string "I hadn't seen that\n"
-	.string "POKéMON before…$"
 
 IlexForest_TrainerBugCatcherWayne_Script::
 	message IlexForest_BugCatcherWayneAfterBattleText
@@ -867,15 +792,6 @@ IlexForest_TrainerBugCatcherWayne_Script::
 	releaseall
 	end
 
-IlexForest_BugCatcherWayneAfterBattleText:
-	.string "A POKéMON I've\n"
-	.string "never seen before\p"
-	.string "fell out of the\n"
-	.string "tree when I used\l"
-	.string "HEADBUTT.\p"
-	.string "I ought to use\n"
-	.string "HEADBUTT in other\l"
-	.string "places too.$"
 
 IlexForestShrineScript::
 	lockall
@@ -883,8 +799,7 @@ IlexForestShrineScript::
 	goto IlexForestShrineScript_DontDoCelebiEvent
 
 IlexForestShrineScript_ForestIsRestless::
-	@ TODO: checkitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	checkitem ITEM_GS_BALL, 1
 	compare VAR_RESULT, FALSE
 	goto_if_ne IlexForestShrineScript_AskCelebiEvent
 	goto IlexForestShrineScript_DontDoCelebiEvent
@@ -907,30 +822,10 @@ IlexForestShrineScript_AskCelebiEvent::
 	releaseall
 	end
 
-IlexForest_Text_IlexForestShrine:
-	.string "ILEX FOREST\n"
-	.string "SHRINE…\p"
-	.string "It's in honor of\n"
-	.string "the forest's\l"
-	.string "protector…$"
 
-IlexForest_Text_ShrineCelebiEvent:
-	.string "ILEX FOREST\n"
-	.string "SHRINE…\p"
-	.string "It's in honor of\n"
-	.string "the forest's\l"
-	.string "protector…\p"
-	.string "Oh? What is this?\p"
-	.string "It's a hole.\n"
-	.string "It looks like the\p"
-	.string "GS BALL would fit\n"
-	.string "inside it.\p"
-	.string "Want to put the GS\n"
-	.string "BALL here?$"
 
 IlexForestShrineScript_CelebiEvent::
-	@ TODO: takeitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	removeitem ITEM_GS_BALL, 1
 	clearflag FLAG_FOREST_IS_RESTLESS
 	setflag FLAG_AZALEA_TOWN_KURT
 	removeobject 7
@@ -969,9 +864,6 @@ IlexForestShrineScript_CelebiEvent::
 	removeobject 6
 	goto IlexForestShrineScript_DidntCatchCelebi
 
-IlexForest_Text_InsertGSBall:
-	.string "{PLAYER} put in the\n"
-	.string "GS BALL.$"
 
 IlexForestPlayerStepsDownMovement:
 	lock_facing_direction
@@ -990,19 +882,6 @@ IlexForestKurtStepsUpMovement:
 	walk_up
 	step_end
 
-IlexForest_Text_KurtCaughtCelebi:
-	.string "Whew, wasn't that\n"
-	.string "something!\p"
-	.string "{PLAYER}, that was\n"
-	.string "fantastic. Thanks!\p"
-	.string "The legends about\n"
-	.string "that SHRINE were\l"
-	.string "real after all.\p"
-	.string "I feel inspired by\n"
-	.string "what I just saw.\p"
-	.string "It motivates me to\n"
-	.string "make better BALLS!\p"
-	.string "I'm going!$"
 
 IlexForestKurtStepsDownMovement:
 	walk_down
@@ -1010,17 +889,3 @@ IlexForestKurtStepsDownMovement:
 	walk_down
 	walk_down
 	step_end
-
-IlexForestLassScript_Text_0:
-	.string "Did something\n"
-	.string "happen to the\l"
-	.string "forest's guardian?$"
-
-IlexForestSignpost_Text_0:
-	.string "ILEX FOREST is\n"
-	.string "so overgrown with\p"
-	.string "trees that you\n"
-	.string "can't see the sky.\p"
-	.string "Please watch out\n"
-	.string "for items that may\l"
-	.string "have been dropped.$"

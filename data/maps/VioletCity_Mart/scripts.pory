@@ -6,25 +6,11 @@ mapscripts VioletCity_Mart_MapScripts {
 }
 
 script VioletMartGrannyScript {
-    msgbox("When you first\n"
-           "catch a POKéMON,\l"
-           "it may be weak.\p"
-           "But it will even-\n"
-           "tually grow to be\l"
-           "strong.\p"
-           "It's important to\n"
-           "treat POKéMON with\l"
-           "love.", MSGBOX_NPC)
+    msgbox(VioletMart_Text_VioletMartGrannyText, MSGBOX_NPC)
 }
 
 script VioletMartCooltrainerMScript {
-    msgbox("POKéMON can hold\n"
-           "items like POTION\l"
-           "and ANTIDOTE.\p"
-           "But they don't\n"
-           "appear to know how\p"
-           "to use manmade\n"
-           "items.", MSGBOX_NPC)
+    msgbox(VioletMart_Text_VioletMartCooltrainerMText, MSGBOX_NPC)
 }
 
 raw `

@@ -6,20 +6,11 @@ mapscripts ViridianNicknameSpeechHouse_MapScripts {
 }
 
 script ViridianNicknameSpeechHousePokefanMScript {
-    msgbox("Do you put a lot\n"
-           "of thought into\p"
-           "naming your\n"
-           "POKéMON?\p"
-           "Giving them good\n"
-           "nicknames adds to\p"
-           "the fun of trading\n"
-           "with others.", MSGBOX_NPC)
+    msgbox(ViridianNicknameSpeechHouse_Text_ViridianNicknameSpeechHousePokefanMText, MSGBOX_NPC)
 }
 
 script ViridianNicknameSpeechHouseLassScript {
-    msgbox("They're SPEARY--\n"
-           "a SPEAROW--and\l"
-           "RATTEY--a RATTATA.", MSGBOX_NPC)
+    msgbox(ViridianNicknameSpeechHouse_Text_ViridianNicknameSpeechHouseLassText, MSGBOX_NPC)
 }
 
 raw `
@@ -33,8 +24,6 @@ ViridianNicknameSpeechHouse_Speary::
 	releaseall
 	end
 
-ViridianNicknameSpeechHouse_SpearyText:
-	.string "SPEARY: Ch-chun!$"
 
 ViridianNicknameSpeechHouse_Rattey::
 	lock
@@ -46,7 +35,5 @@ ViridianNicknameSpeechHouse_Rattey::
 	releaseall
 	end
 
-ViridianNicknameSpeechHouse_RatteyText:
-	.string "RATTEY: Kikiii!$"
 
 `

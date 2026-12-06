@@ -15,16 +15,11 @@
 
 ## Text
 
-- MahoganyMart1FLanceRadioText: unresolved constant in "<PLAY_G>?"
-- MahoganyMart1FLanceSplitUpText: unresolved constant in "LANCE: <PLAY_G>, we"
+- MahoganyMart1FLanceRadioText: unresolved constant <PLAY_G>
+- MahoganyMart1FLanceSplitUpText: unresolved constant <PLAY_G>
 
 ## Sprites
 
 - object 1 (MahoganyMart1FPharmacistScript): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 3 (ObjectEvent): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 4 (ObjectEvent): SPRITE_DRAGON has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-
-## Items
-
-- MartMahogany1: SLOWPOKETAIL is not in the engine yet; left out of the mart
-- MartMahogany2: RAGECANDYBAR is not in the engine yet; left out of the mart

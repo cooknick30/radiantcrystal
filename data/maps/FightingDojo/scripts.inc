@@ -3,7 +3,7 @@ FightingDojo_MapScripts::
 
 
 FightingDojoBlackBelt::
-	msgbox FightingDojoBlackBelt_Text_0, MSGBOX_NPC
+	msgbox FightingDojo_Text_FightingDojoBlackBeltText, MSGBOX_NPC
 	return
 
 
@@ -13,27 +13,11 @@ FightingDojoFocusBand::
 
 
 FightingDojoSign1::
-	msgbox FightingDojoSign1_Text_0, MSGBOX_SIGN
+	msgbox FightingDojo_Text_FightingDojoSign1Text, MSGBOX_SIGN
 	return
 
 
 FightingDojoSign2::
-	msgbox FightingDojoSign2_Text_0, MSGBOX_SIGN
+	msgbox FightingDojo_Text_FightingDojoSign2Text, MSGBOX_SIGN
 	return
 
-
-FightingDojoBlackBelt_Text_0:
-	.string "Hello!\p"
-	.string "KARATE KING, the\n"
-	.string "FIGHTING DOJO's\p"
-	.string "master, is in a\n"
-	.string "cave in JOHTO for\l"
-	.string "training.$"
-
-FightingDojoSign1_Text_0:
-	.string "What goes around\n"
-	.string "comes around!$"
-
-FightingDojoSign2_Text_0:
-	.string "Enemies on every\n"
-	.string "side!$"

@@ -6,30 +6,19 @@ mapscripts CeladonGameCorner_MapScripts {
 }
 
 script CeladonGameCornerReceptionistScript {
-    msgbox("Welcome!\p"
-           "You may exchange\n"
-           "your coins for\p"
-           "fabulous prizes\n"
-           "next door.", MSGBOX_NPC)
+    msgbox(CeladonGameCorner_Text_CeladonGameCornerReceptionistText, MSGBOX_NPC)
 }
 
 script CeladonGameCornerLighterScript {
-    msgbox("There's a lighter\n"
-           "here.", MSGBOX_SIGN)
+    msgbox(CeladonGameCorner_Text_CeladonGameCornerLighterText, MSGBOX_SIGN)
 }
 
 script CeladonGameCornerPoster1Script {
-    msgbox("Hey!\p"
-           "Underneath this\n"
-           "poster…\p"
-           "There's nothing!", MSGBOX_SIGN)
+    msgbox(CeladonGameCorner_Text_CeladonGameCornerPoster1Text, MSGBOX_SIGN)
 }
 
 script CeladonGameCornerPoster2Script {
-    msgbox("Hey!\p"
-           "Underneath this\n"
-           "poster…\p"
-           "There's nothing!", MSGBOX_SIGN)
+    msgbox(CeladonGameCorner_Text_CeladonGameCornerPoster2Text, MSGBOX_SIGN)
 }
 
 raw `
@@ -48,10 +37,6 @@ CeladonGameCornerPokefanMScript::
 	releaseall
 	end
 
-CeladonGameCornerPokefanMText:
-	.string "The slot machines\n"
-	.string "are all state of\l"
-	.string "the art.$"
 
 CeladonGameCornerTeacherScript::
 	lock
@@ -64,8 +49,6 @@ CeladonGameCornerTeacherScript::
 	releaseall
 	end
 
-CeladonGameCornerTeacherText:
-	.string "(CeladonGameCornerTeacherText: text not ported yet)$"
 
 CeladonGameCornerFishingGuruScript::
 	lock
@@ -78,8 +61,6 @@ CeladonGameCornerFishingGuruScript::
 	releaseall
 	end
 
-CeladonGameCornerFishingGuruText:
-	.string "(CeladonGameCornerFishingGuruText: text not ported yet)$"
 
 CeladonGameCornerFisherScript::
 	lock
@@ -109,8 +90,6 @@ CeladonGameCornerFisherScript_GotCoins::
 	releaseall
 	end
 
-CeladonGameCornerFisherText1:
-	.string "(CeladonGameCornerFisherText1: text not ported yet)$"
 
 CeladonGameCornerFisherScript_NoCoinCase::
 	message CeladonGameCornerFisherNoCoinCaseText
@@ -130,28 +109,12 @@ CeladonGameCornerFisherScript_FullCoinCase::
 	releaseall
 	end
 
-CeladonGameCornerFisherScript_coinname:
-	.string "COIN$"
 
 CeladonGameCornerFisherScript_GiveCoins_Call::
 	goto Crystal_Std_ReceiveItemScript_Call
 
-CeladonGameCornerFisherText2:
-	.string "Gahahaha!\p"
-	.string "It makes me feel\n"
-	.string "good to do nice\p"
-	.string "things for other\n"
-	.string "people!$"
 
-CeladonGameCornerFisherNoCoinCaseText:
-	.string "Hey, you don't\n"
-	.string "have a COIN CASE.\p"
-	.string "How am I supposed\n"
-	.string "to give you any\l"
-	.string "coins, kid?$"
 
-CeladonGameCornerFisherFullCoinCaseText:
-	.string "(CeladonGameCornerFisherFullCoinCaseText: text not ported yet)$"
 
 CeladonGameCorner_CeladonGymGuideScript::
 	lock
@@ -163,8 +126,6 @@ CeladonGameCorner_CeladonGymGuideScript::
 	releaseall
 	end
 
-CeladonGameCorner_CeladonGymGuideText:
-	.string "(CeladonGymGuideText: text not ported yet)$"
 
 CeladonGameCornerGrampsScript::
 	lock
@@ -177,8 +138,6 @@ CeladonGameCornerGrampsScript::
 	releaseall
 	end
 
-CeladonGameCornerGrampsText:
-	.string "(CeladonGameCornerGrampsText: text not ported yet)$"
 
 CeladonGameCornerCardFlipScript::
 	lockall
@@ -197,11 +156,6 @@ CeladonGameCornerSodaCanScript::
 	releaseall
 	end
 
-CeladonGameCornerSodaCanText:
-	.string "A can of soda…\p"
-	.string "Someone must be\n"
-	.string "coming back…\p"
-	.string "Huh? It's empty!$"
 
 CeladonGameCornerLuckySlotMachineScript::
 	lockall

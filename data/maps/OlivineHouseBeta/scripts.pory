@@ -6,11 +6,7 @@ mapscripts OlivineHouseBeta_MapScripts {
 }
 
 script OlivineHouseBetaTeacherScript {
-    msgbox("When my POKéMON\n"
-           "got sick, the\p"
-           "PHARMACIST in\n"
-           "ECRUTEAK made some\l"
-           "medicine for me.", MSGBOX_NPC)
+    msgbox(OlivineHouseBeta_Text_OlivineHouseBetaTeacherText, MSGBOX_NPC)
 }
 
 raw `
@@ -24,8 +20,6 @@ OlivineHouseBetaRhydonScript::
 	releaseall
 	end
 
-OlivineHouseBetaRhydonText:
-	.string "RHYDON: Gugooh!$"
 
 OlivineHouseBetaBookshelf1::
 	lockall

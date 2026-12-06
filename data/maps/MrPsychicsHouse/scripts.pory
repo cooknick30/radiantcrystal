@@ -26,22 +26,12 @@ MrPsychicsHouse_MrPsychic_AlreadyGotItem::
 	waitbuttonpress
 	goto MrPsychicsHouse_MrPsychic_Done
 
-MrPsychicsHouse_MrPsychicText1:
-	.string "…\p"
-	.string "…\p"
-	.string "…\p"
-	.string "…I got it!\p"
-	.string "You wanted this!$"
 
 MrPsychicsHouse_MrPsychic_Done::
 	closemessage
 	releaseall
 	end
 
-MrPsychicsHouse_MrPsychicText2:
-	.string "TM29 is PSYCHIC.\p"
-	.string "It may lower the\n"
-	.string "target's SPCL.DEF.$"
 
 MrPsychicsHouseBookshelf::
 	lockall

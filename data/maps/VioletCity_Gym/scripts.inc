@@ -26,7 +26,7 @@ VioletGymFalknerScript_FightDone::
 	settrainerflag TRAINER_ROD
 	settrainerflag TRAINER_ABE
 	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
-	@ TODO: specialphonecall SPECIALCALL_ASSISTANT
+	setflag FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET
 	message VioletGym_FalknerZephyrBadgeText
 	waitmessage
 	waitbuttonpress
@@ -41,36 +41,8 @@ VioletGymFalknerScript_FightDone::
 	releaseall
 	end
 
-VioletGym_FalknerIntroText:
-	.string "I'm FALKNER, the\n"
-	.string "VIOLET POKéMON GYM\l"
-	.string "leader!\p"
-	.string "People say you can\n"
-	.string "clip flying-type\p"
-	.string "POKéMON's wings\n"
-	.string "with a jolt of\l"
-	.string "electricity…\p"
-	.string "I won't allow such\n"
-	.string "insults to bird\l"
-	.string "POKéMON!\p"
-	.string "I'll show you the\n"
-	.string "real power of the\p"
-	.string "magnificent bird\n"
-	.string "POKéMON!$"
 
-VioletGym_FalknerWinLossText:
-	.string "…Darn! My dad's\n"
-	.string "cherished bird\l"
-	.string "POKéMON…\p"
-	.string "All right.\n"
-	.string "Take this.\p"
-	.string "It's the official\n"
-	.string "POKéMON LEAGUE\l"
-	.string "ZEPHYRBADGE.$"
 
-VioletGym_ReceivedZephyrBadgeText:
-	.string "{PLAYER} received\n"
-	.string "ZEPHYRBADGE.$"
 
 VioletGymActivateRockets_Call::
 	compare VAR_RESULT, 7
@@ -85,39 +57,12 @@ VioletGymFalknerScript_SpeechAfterTM::
 	waitbuttonpress
 	goto VioletGymFalknerScript_NoRoomForMudSlap
 
-VioletGym_FalknerZephyrBadgeText:
-	.string "ZEPHYRBADGE\n"
-	.string "raises the attack\l"
-	.string "power of POKéMON.\p"
-	.string "It also enables\n"
-	.string "POKéMON to use\p"
-	.string "FLASH, if they\n"
-	.string "have it, anytime.\p"
-	.string "Here--take this\n"
-	.string "too.$"
 
 VioletGymFalknerScript_NoRoomForMudSlap::
 	closemessage
 	releaseall
 	end
 
-VioletGym_FalknerTMMudSlapText:
-	.string "By using a TM, a\n"
-	.string "POKéMON will\p"
-	.string "instantly learn a\n"
-	.string "new move.\p"
-	.string "Think before you\n"
-	.string "act--a TM can be\l"
-	.string "used only once.\p"
-	.string "TM31 contains\n"
-	.string "MUD-SLAP.\p"
-	.string "It reduces the\n"
-	.string "enemy's accuracy\p"
-	.string "while it causes\n"
-	.string "damage.\p"
-	.string "In other words, it\n"
-	.string "is both defensive\l"
-	.string "and offensive.$"
 
 VioletGymActivateRockets_RadioTowerRockets_Call::
 	goto Crystal_Std_RadioTowerRocketsScript_Call
@@ -125,33 +70,12 @@ VioletGymActivateRockets_RadioTowerRockets_Call::
 VioletGymActivateRockets_GoldenrodRockets_Call::
 	goto Crystal_Std_GoldenrodRocketsScript_Call
 
-VioletGym_FalknerFightDoneText:
-	.string "There are POKéMON\n"
-	.string "GYMS in cities and\l"
-	.string "towns ahead.\p"
-	.string "You should test\n"
-	.string "your skills at\l"
-	.string "these GYMS.\p"
-	.string "I'm going to train\n"
-	.string "harder to become\p"
-	.string "the greatest bird\n"
-	.string "master!$"
 
 VioletGym_TrainerBirdKeeperRod::
 	trainerbattle_single TRAINER_ROD, VioletGym_BirdKeeperRodSeenText, VioletGym_BirdKeeperRodBeatenText
 	goto VioletGym_TrainerBirdKeeperRod_Script
 
-VioletGym_BirdKeeperRodSeenText:
-	.string "The keyword is\n"
-	.string "guts!\p"
-	.string "Those here are\n"
-	.string "training night and\p"
-	.string "day to become bird\n"
-	.string "POKéMON masters.\p"
-	.string "Come on!$"
 
-VioletGym_BirdKeeperRodBeatenText:
-	.string "Gaaah!$"
 
 VioletGym_TrainerBirdKeeperRod_Script::
 	message VioletGym_BirdKeeperRodAfterBattleText
@@ -161,25 +85,12 @@ VioletGym_TrainerBirdKeeperRod_Script::
 	releaseall
 	end
 
-VioletGym_BirdKeeperRodAfterBattleText:
-	.string "FALKNER's skills\n"
-	.string "are for real!\p"
-	.string "Don't get cocky\n"
-	.string "just because you\l"
-	.string "beat me!$"
 
 VioletGym_TrainerBirdKeeperAbe::
 	trainerbattle_single TRAINER_ABE, VioletGym_BirdKeeperAbeSeenText, VioletGym_BirdKeeperAbeBeatenText
 	goto VioletGym_TrainerBirdKeeperAbe_Script
 
-VioletGym_BirdKeeperAbeSeenText:
-	.string "Let me see if you\n"
-	.string "are good enough to\l"
-	.string "face FALKNER!$"
 
-VioletGym_BirdKeeperAbeBeatenText:
-	.string "This can't be\n"
-	.string "true!$"
 
 VioletGym_TrainerBirdKeeperAbe_Script::
 	message VioletGym_BirdKeeperAbeAfterBattleText
@@ -189,10 +100,6 @@ VioletGym_TrainerBirdKeeperAbe_Script::
 	releaseall
 	end
 
-VioletGym_BirdKeeperAbeAfterBattleText:
-	.string "This is pathetic,\n"
-	.string "losing to some\l"
-	.string "rookie trainer…$"
 
 VioletGymGuideScript::
 	lock
@@ -213,26 +120,7 @@ VioletGymGuideScript_VioletGymGuideWinScript::
 	releaseall
 	end
 
-VioletGymGuideText:
-	.string "Hey! I'm no train-\n"
-	.string "er but I can give\l"
-	.string "some advice!\p"
-	.string "Believe me!\n"
-	.string "If you believe, a\p"
-	.string "championship dream\n"
-	.string "can come true.\p"
-	.string "You believe?\n"
-	.string "Then listen.\p"
-	.string "The grass-type is\n"
-	.string "weak against the\p"
-	.string "flying-type. Keep\n"
-	.string "this in mind.$"
 
-VioletGymGuideWinText:
-	.string "Nice battle! Keep\n"
-	.string "it up, and you'll\p"
-	.string "be the CHAMP in no\n"
-	.string "time at all!$"
 
 VioletGymStatue::
 	lockall

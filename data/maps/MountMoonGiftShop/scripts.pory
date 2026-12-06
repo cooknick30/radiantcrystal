@@ -6,9 +6,7 @@ mapscripts MountMoonGiftShop_MapScripts {
 }
 
 script MountMoonGiftShopLassScript {
-    msgbox("When the sun goes\n"
-           "down, CLEFAIRY\l"
-           "come out to play.", MSGBOX_NPC)
+    msgbox(MountMoonGiftShop_Text_MountMoonGiftShopLassText, MSGBOX_NPC)
 }
 
 raw `
@@ -19,6 +17,7 @@ MountMoonGiftShop_MartMtMoon:
 	.2byte ITEM_SODA_POP
 	.2byte ITEM_LEMONADE
 	.2byte ITEM_REPEL
+	.2byte ITEM_PORTRAITMAIL
 	.2byte ITEM_NONE
 
 MountMoonGiftShopClerkScript::

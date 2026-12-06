@@ -4,7 +4,7 @@ IcePathB2FMahoganySide_MapScripts::
 
 IcePathB2FMahoganySideBoulder::
 	lock
-	msgbox IcePathB2FMahoganySideBoulder_Text_0
+	msgbox IcePathB2FMahoganySide_Text_IcePathB2FMahoganySideBoulderText
 	release
 	return
 
@@ -18,7 +18,3 @@ IcePathB2FMahoganySideMaxPotion::
 	finditem ITEM_MAX_POTION
 	return
 
-
-IcePathB2FMahoganySideBoulder_Text_0:
-	.string "It's immovably\n"
-	.string "imbedded in ice.$"

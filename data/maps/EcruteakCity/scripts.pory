@@ -7,104 +7,51 @@ mapscripts EcruteakCity_MapScripts {
 }
 
 script EcruteakCityGramps1Script {
-    msgbox("ECRUTEAK used to\n"
-           "have two towers:\p"
-           "one each in the\n"
-           "east and west.", MSGBOX_NPC)
+    msgbox(EcruteakCity_Text_EcruteakCityGramps1Text, MSGBOX_NPC)
 }
 
 script EcruteakCityGramps2Script {
-    msgbox("Ah, child.\n"
-           "Have you learned\p"
-           "to dance like the\n"
-           "KIMONO GIRLS?\p"
-           "If you go to their\n"
-           "DANCE THEATER, an\p"
-           "odd old man will\n"
-           "give you something\l"
-           "nice, I hear.", MSGBOX_NPC)
+    msgbox(EcruteakCity_Text_EcruteakCityGramps2Text, MSGBOX_NPC)
 }
 
 script EcruteakCityLass1Script {
-    msgbox("I'm going to prac-\n"
-           "tice at the DANCE\p"
-           "THEATER. Care to\n"
-           "join me?", MSGBOX_NPC)
+    msgbox(EcruteakCity_Text_EcruteakCityLass1Text, MSGBOX_NPC)
 }
 
 script EcruteakCityYoungsterScript {
-    msgbox("I hear POKéMON are\n"
-           "rampaging at the\p"
-           "LAKE OF RAGE. I'd\n"
-           "like to see that.", MSGBOX_NPC)
+    msgbox(EcruteakCity_Text_EcruteakCityYoungsterText, MSGBOX_NPC)
 }
 
 script EcruteakCityGramps3Script {
-    msgbox("In the distant\n"
-           "past…\p"
-           "This tower burned\n"
-           "in a fire. Three\p"
-           "nameless POKéMON\n"
-           "perished in it.\p"
-           "A rainbow-colored\n"
-           "POKéMON descended\p"
-           "from the sky and\n"
-           "resurrected them…\p"
-           "It's a legend that\n"
-           "has been passed\p"
-           "down by ECRUTEAK\n"
-           "GYM LEADERS.\p"
-           "Me?\p"
-           "I was a trainer\n"
-           "way back when.\l"
-           "Hohoho!", MSGBOX_NPC)
+    msgbox(EcruteakCity_Text_EcruteakCityGramps3Text, MSGBOX_NPC)
 }
 
 script EcruteakCitySign {
-    msgbox("ECRUTEAK CITY\n"
-           "A Historical City\p"
-           "Where the Past\n"
-           "Meets the Present", MSGBOX_SIGN)
+    msgbox(EcruteakCity_Text_EcruteakCitySignText, MSGBOX_SIGN)
 }
 
 script TinTowerSign {
-    msgbox("TIN TOWER\p"
-           "A legendary POKé-\n"
-           "MON is said to\l"
-           "roost here.", MSGBOX_SIGN)
+    msgbox(EcruteakCity_Text_TinTowerSignText, MSGBOX_SIGN)
 }
 
 script EcruteakGymSign {
-    msgbox("ECRUTEAK CITY\n"
-           "POKéMON GYM\l"
-           "LEADER: MORTY\p"
-           "The Mystic Seer of\n"
-           "the Future", MSGBOX_SIGN)
+    msgbox(EcruteakCity_Text_EcruteakGymSignText, MSGBOX_SIGN)
 }
 
 script EcruteakDanceTheaterSign {
-    msgbox("ECRUTEAK DANCE\n"
-           "THEATER", MSGBOX_SIGN)
+    msgbox(EcruteakCity_Text_EcruteakDanceTheaterSignText, MSGBOX_SIGN)
 }
 
 script BurnedTowerSign {
-    msgbox("BURNED TOWER\p"
-           "It was destroyed\n"
-           "by a mysterious\l"
-           "fire.\p"
-           "Please stay away,\n"
-           "as it is unsafe.", MSGBOX_SIGN)
+    msgbox(EcruteakCity_Text_BurnedTowerSignText, MSGBOX_SIGN)
 }
 
 script EcruteakCityPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script EcruteakCityMartSign {
-    msgbox("For All Your\n"
-           "POKéMON Needs\p"
-           "POKéMON MART", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -131,18 +78,7 @@ EcruteakCityLass2Script_ReleasedBeasts::
 	releaseall
 	end
 
-EcruteakCityLass2Text:
-	.string "The tower that\n"
-	.string "used to be here…\p"
-	.string "My grandma told me\n"
-	.string "it used to be much\l"
-	.string "taller.$"
 
-EcruteakCityLass2Text_ReleasedBeasts:
-	.string "Three big POKéMON\n"
-	.string "ran off in differ-\l"
-	.string "ent directions.\l"
-	.string "What were they?$"
 
 EcruteakCityFisherScript::
 	lock
@@ -163,22 +99,6 @@ EcruteakCityFisherScript_JasmineReturned::
 	releaseall
 	end
 
-EcruteakCityFisherText:
-	.string "I heard a rumor\n"
-	.string "about OLIVINE\l"
-	.string "LIGHTHOUSE.\p"
-	.string "The POKéMON that\n"
-	.string "serves as the\p"
-	.string "beacon fell ill.\n"
-	.string "Sounds like they\l"
-	.string "are in trouble.$"
 
-EcruteakCityFisherText_JasmineReturned:
-	.string "The POKéMON at\n"
-	.string "OLIVINE LIGHTHOUSE\l"
-	.string "has been cured.\p"
-	.string "Boats can safely\n"
-	.string "sail out to sea at\l"
-	.string "night again.$"
 
 `

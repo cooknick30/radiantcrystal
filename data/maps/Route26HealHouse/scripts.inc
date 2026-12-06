@@ -23,17 +23,7 @@ Route26HealHouseTeacherScript::
 	releaseall
 	end
 
-Route26HealHouseRestAWhileText:
-	.string "Your POKéMON look\n"
-	.string "a little tired.\p"
-	.string "You should rest\n"
-	.string "them a while.$"
 
-Route26HealHouseKeepAtItText:
-	.string "There!\p"
-	.string "Your POKéMON are\n"
-	.string "looking good!\p"
-	.string "Keep at it!$"
 
 Route26HealHouseBookshelf::
 	lockall

@@ -6,8 +6,5 @@ mapscripts Route5UndergroundPathEntrance_MapScripts {
 }
 
 script Route5UndergroundPathEntranceTeacherScript {
-    msgbox("Many cities in\n"
-           "JOHTO have long\p"
-           "histories. I'd\n"
-           "love to visit!", MSGBOX_NPC)
+    msgbox(Route5UndergroundPathEntrance_Text_Route5UndergroundPathEntranceTeacherText, MSGBOX_NPC)
 }

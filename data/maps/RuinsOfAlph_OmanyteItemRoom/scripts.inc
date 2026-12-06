@@ -23,11 +23,6 @@ RuinsOfAlphOmanyteItemRoomStarPiece::
 
 
 RuinsOfAlphOmanyteItemRoomAncientReplica::
-	msgbox RuinsOfAlphOmanyteItemRoomAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphOmanyteItemRoom_Text_RuinsOfAlphOmanyteItemRoomAncientReplicaText, MSGBOX_SIGN
 	return
 
-
-RuinsOfAlphOmanyteItemRoomAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"

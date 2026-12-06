@@ -7,69 +7,43 @@ mapscripts VermilionCity_MapScripts {
 }
 
 script VermilionCityTeacherScript {
-    msgbox("VERMILION PORT is\n"
-           "KANTO's seaside\l"
-           "gateway.\p"
-           "Luxury liners from\n"
-           "around the world\l"
-           "dock here.", MSGBOX_NPC)
+    msgbox(VermilionCity_Text_VermilionCityTeacherText, MSGBOX_NPC)
 }
 
 script VermilionMachopOwner {
-    msgbox("My POKéMON is\n"
-           "preparing the land\l"
-           "for construction.\p"
-           "But I have no\n"
-           "money to start the\l"
-           "project…", MSGBOX_NPC)
+    msgbox(VermilionCity_Text_VermilionMachopOwnerText, MSGBOX_NPC)
 }
 
 script VermilionCitySuperNerdScript {
-    msgbox("There are eight\n"
-           "GYMS in KANTO.\p"
-           "That big building\n"
-           "is VERMILION's\l"
-           "POKéMON GYM.", MSGBOX_NPC)
+    msgbox(VermilionCity_Text_VermilionCitySuperNerdText, MSGBOX_NPC)
 }
 
 script VermilionCitySign {
-    msgbox("VERMILION CITY\p"
-           "The Port of\n"
-           "Exquisite Sunsets", MSGBOX_SIGN)
+    msgbox(VermilionCity_Text_VermilionCitySignText, MSGBOX_SIGN)
 }
 
 script VermilionGymSign {
-    msgbox("VERMILION CITY\n"
-           "POKéMON GYM\l"
-           "LEADER: LT.SURGE\p"
-           "The Lightning\n"
-           "American", MSGBOX_SIGN)
+    msgbox(VermilionCity_Text_VermilionGymSignText, MSGBOX_SIGN)
 }
 
 script PokemonFanClubSign {
-    msgbox("POKéMON FAN CLUB\p"
-           "All POKéMON Fans\n"
-           "Welcome!", MSGBOX_SIGN)
+    msgbox(VermilionCity_Text_PokemonFanClubSignText, MSGBOX_SIGN)
 }
 
 script VermilionCityDiglettsCaveSign {
-    msgbox("DIGLETT'S CAVE", MSGBOX_SIGN)
+    msgbox(VermilionCity_Text_VermilionCityDiglettsCaveSignText, MSGBOX_SIGN)
 }
 
 script VermilionCityPortSign {
-    msgbox("VERMILION PORT\n"
-           "ENTRANCE", MSGBOX_SIGN)
+    msgbox(VermilionCity_Text_VermilionCityPortSignText, MSGBOX_SIGN)
 }
 
 script VermilionCityPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script VermilionCityMartSign {
-    msgbox("For All Your\n"
-           "POKéMON Needs\p"
-           "POKéMON MART", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -97,14 +71,7 @@ VermilionCity_VermilionMachop::
 	releaseall
 	end
 
-VermilionCity_VermilionMachopText1:
-	.string "MACHOP: Guooh\n"
-	.string "gogogoh!$"
 
-VermilionCity_VermilionMachopText2:
-	.string "A MACHOP is growl-\n"
-	.string "ing while stomping\l"
-	.string "the ground flat.$"
 
 VermilionCity_VermilionSnorlax::
 	lock
@@ -132,16 +99,7 @@ VermilionCity_VermilionSnorlax_Awake::
 	releaseall
 	end
 
-VermilionCitySnorlaxSleepingText:
-	.string "SNORLAX is snoring\n"
-	.string "peacefully…$"
 
-VermilionCityRadioNearSnorlaxText:
-	.string "The POKéGEAR was\n"
-	.string "placed near the\l"
-	.string "sleeping SNORLAX…\p"
-	.string "…\p"
-	.string "SNORLAX woke up!$"
 
 VermilionCity_VermilionGymBadgeGuy::
 	lock
@@ -193,50 +151,14 @@ VermilionCity_VermilionGymBadgeGuy_SomeBadges::
 	releaseall
 	end
 
-VermilionCityBadgeGuyTrainerText:
-	.string "Skilled trainers\n"
-	.string "gather in KANTO.\p"
-	.string "GYM LEADERS are\n"
-	.string "especially strong.\p"
-	.string "They won't be easy\n"
-	.string "to defeat.$"
 
-VermilionCityBadgeGuyBattleEdgeText:
-	.string "Having a variety\n"
-	.string "of POKéMON types\p"
-	.string "should give you an\n"
-	.string "edge in battle.\p"
-	.string "I'm sure the KANTO\n"
-	.string "GYM BADGES will\l"
-	.string "help you.$"
 
 VermilionCity_VermilionGymBadgeGuy_Done::
 	closemessage
 	releaseall
 	end
 
-VermilionCityBadgeGuyAllBadgesText:
-	.string "Congratulations!\p"
-	.string "You got all the\n"
-	.string "KANTO GYM BADGES.\p"
-	.string "I've got a reward\n"
-	.string "for your efforts.$"
 
-VermilionCityBadgeGuyMostBadgesText:
-	.string "I guess you'll be\n"
-	.string "finished with your\p"
-	.string "conquest of KANTO\n"
-	.string "GYMS soon.\p"
-	.string "Let me know if\n"
-	.string "you get all eight\l"
-	.string "BADGES.$"
 
-VermilionCityBadgeGuySomeBadgesText:
-	.string "You've started to\n"
-	.string "collect KANTO GYM\l"
-	.string "BADGES?\p"
-	.string "Don't you agree\n"
-	.string "that the trainers\l"
-	.string "here are tough?$"
 
 `

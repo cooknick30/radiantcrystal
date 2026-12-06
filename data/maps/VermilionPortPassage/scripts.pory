@@ -6,8 +6,5 @@ mapscripts VermilionPortPassage_MapScripts {
 }
 
 script VermilionPortPassageTeacherScript {
-    msgbox("The FAST SHIP\n"
-           "sails on Wednes-\l"
-           "days and Sundays\l"
-           "every week.", MSGBOX_NPC)
+    msgbox(VermilionPortPassage_Text_VermilionPortPassageTeacherText, MSGBOX_NPC)
 }

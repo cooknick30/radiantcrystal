@@ -6,14 +6,9 @@ mapscripts RedsHouse2F_MapScripts {
 }
 
 script RedsHouse2FN64Script {
-    msgbox("{PLAYER} played the\n"
-           "N64.\p"
-           "Better get going--\n"
-           "no time to lose!", MSGBOX_SIGN)
+    msgbox(RedsHouse2F_Text_RedsHouse2FN64Text, MSGBOX_SIGN)
 }
 
 script RedsHouse2FPCScript {
-    msgbox("It looks like it\n"
-           "hasn't been used\l"
-           "in a long time…", MSGBOX_SIGN)
+    msgbox(RedsHouse2F_Text_RedsHouse2FPCText, MSGBOX_SIGN)
 }

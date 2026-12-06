@@ -6,22 +6,11 @@ mapscripts PewterMart_MapScripts {
 }
 
 script PewterMartYoungsterScript {
-    msgbox("Hi! Check out my\n"
-           "GYARADOS!\p"
-           "I raised it from a\n"
-           "MAGIKARP. I can't\p"
-           "believe how strong\n"
-           "it has become.", MSGBOX_NPC)
+    msgbox(PewterMart_Text_PewterMartYoungsterText, MSGBOX_NPC)
 }
 
 script PewterMartSuperNerdScript {
-    msgbox("There once was a\n"
-           "weird old man who\l"
-           "sold MAGIKARP.\p"
-           "He was saying the\n"
-           "MAGIKARP from the\p"
-           "LAKE OF RAGE were\n"
-           "excellent.", MSGBOX_NPC)
+    msgbox(PewterMart_Text_PewterMartSuperNerdText, MSGBOX_NPC)
 }
 
 raw `

@@ -6,14 +6,7 @@ mapscripts CherrygroveCity_GuideGentsHouse_MapScripts {
 }
 
 script GuideGentsHouseGuideGent {
-    msgbox("When I was a wee\n"
-           "lad, I was a hot-\l"
-           "shot trainer!\p"
-           "Here's a word of\n"
-           "advice: Catch lots\l"
-           "of POKéMON!\p"
-           "Treat them all\n"
-           "with kindness!", MSGBOX_NPC)
+    msgbox(GuideGentsHouse_Text_GuideGentsHouseGuideGentText, MSGBOX_NPC)
 }
 
 raw `

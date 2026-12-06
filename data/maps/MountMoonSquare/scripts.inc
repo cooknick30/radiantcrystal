@@ -4,7 +4,7 @@ MountMoonSquare_MapScripts::
 
 
 DontLitterSign::
-	msgbox DontLitterSign_Text_0, MSGBOX_SIGN
+	msgbox MountMoonSquare_Text_DontLitterSignText, MSGBOX_SIGN
 	return
 
 
@@ -34,8 +34,6 @@ MountMoonSquare_ObjectEvent::
 	releaseall
 	end
 
-MountMoonSquare_ObjectEventText:
-	.string "Object event$"
 
 MountMoonSquare_MtMoonSquareRock::
 	lock
@@ -151,7 +149,3 @@ MountMoonSquare_ClefairyFleeMovement:
 	walk_right
 	walk_right
 	step_end
-
-DontLitterSign_Text_0:
-	.string "MT.MOON SQUARE\n"
-	.string "DON'T LITTER$"

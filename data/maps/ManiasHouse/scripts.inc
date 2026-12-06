@@ -45,22 +45,6 @@ ManiasHouse_ManiaScript_alreadyhaveshuckie::
 	releaseall
 	end
 
-ManiasHouse_ManiaText_AskLookAfterShuckle:
-	.string "I, I'm in shock!\p"
-	.string "A guy about your\n"
-	.string "age with piercing\p"
-	.string "eyes and long hair\n"
-	.string "came in.\p"
-	.string "He scared me into\n"
-	.string "giving him my\l"
-	.string "prized POKéMON!\p"
-	.string "I still have one\n"
-	.string "left, but what if\l"
-	.string "he comes back?\p"
-	.string "You look strong.\n"
-	.string "Could you look\p"
-	.string "after my POKéMON\n"
-	.string "for a while?$"
 
 ManiasHouse_ManiaScript_refusetotakeshuckie::
 	message ManiasHouse_ManiaText_IfHeComesBack
@@ -78,20 +62,8 @@ ManiasHouse_ManiaScript_partyfull::
 	releaseall
 	end
 
-ManiasHouse_ManiaText_TakeCareOfShuckle:
-	.string "Oh, thank you!\p"
-	.string "Take good care of\n"
-	.string "it, please!$"
 
-ManiasHouse_ManiaText_GotShuckle:
-	.string "{PLAYER} received a\n"
-	.string "POKéMON.$"
 
-ManiasHouse_ManiaText_HappinessSpeech:
-	.string "For POKéMON, hap-\n"
-	.string "piness is being\p"
-	.string "with a person who\n"
-	.string "treats them well.$"
 
 ManiasHouse_ManiaScript_returnshuckie::
 	message ManiasHouse_ManiaText_CanIHaveMyMonBack
@@ -116,21 +88,8 @@ ManiasHouse_ManiaScript_returnshuckie::
 	releaseall
 	end
 
-ManiasHouse_ManiaText_IfHeComesBack:
-	.string "Oh, no… What'll\n"
-	.string "I do if he comes\l"
-	.string "back?$"
 
-ManiasHouse_ManiaText_PartyFull:
-	.string "Your POKéMON party\n"
-	.string "is full.$"
 
-ManiasHouse_ManiaText_CanIHaveMyMonBack:
-	.string "Hi! How's my POKé-\n"
-	.string "MON?\p"
-	.string "I think I'm safe\n"
-	.string "now, so may I have\l"
-	.string "it back?$"
 
 ManiasHouse_ManiaScript_refused::
 	message ManiasHouse_ManiaText_SameAsBeingRobbed
@@ -156,24 +115,3 @@ ManiasHouse_ManiaScript_superhappy::
 	setflag FLAG_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
 	releaseall
 	end
-
-ManiasHouse_ManiaText_ThankYou:
-	.string "Thank you!$"
-
-ManiasHouse_ManiaText_SameAsBeingRobbed:
-	.string "Oh, no, no… That's\n"
-	.string "the same as being\l"
-	.string "robbed.$"
-
-ManiasHouse_ManiaText_ShuckleNotThere:
-	.string "Hey, you don't\n"
-	.string "have my POKéMON\l"
-	.string "with you.$"
-
-ManiasHouse_ManiaText_ShuckleLikesYou:
-	.string "My POKéMON has\n"
-	.string "come to like you.\p"
-	.string "All right, you\n"
-	.string "should keep it.\p"
-	.string "But promise to\n"
-	.string "be good to it!$"

@@ -6,22 +6,15 @@ mapscripts GoldenrodCity_DeptStore_4F_MapScripts {
 }
 
 script GoldenrodDeptStore4FCooltrainerMScript {
-    msgbox("Hey. I love strong\n"
-           "POKéMON.\p"
-           "I feed them PRO-\n"
-           "TEIN to crank up\l"
-           "their ATTACK.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore4F_Text_GoldenrodDeptStore4FCooltrainerMText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore4FBugCatcherScript {
-    msgbox("IRON adds to your\n"
-           "POKéMON's DEFENSE.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore4F_Text_GoldenrodDeptStore4FBugCatcherText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore4FDirectory {
-    msgbox("Let Us Pump Up\n"
-           "Your POKéMON!\p"
-           "4F MEDICINE BOX", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStore4F_Text_GoldenrodDeptStore4FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `
@@ -56,17 +49,6 @@ GoldenrodDeptStore4FGameboyKidScript::
 	releaseall
 	end
 
-GoldenrodDeptStore4FGameboyKidText:
-	.string "Some POKéMON\n"
-	.string "evolve only by\p"
-	.string "being traded via a\n"
-	.string "Game Link cable.\p"
-	.string "I know of four:\n"
-	.string "MACHOKE, KADABRA,\p"
-	.string "HAUNTER and, um,\n"
-	.string "GRAVELER.\p"
-	.string "I heard there are\n"
-	.string "others too.$"
 
 GoldenrodDeptStore4FElevatorButton::
 	lockall

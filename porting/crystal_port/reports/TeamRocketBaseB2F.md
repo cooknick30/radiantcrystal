@@ -11,19 +11,18 @@
 - object 9 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 10 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
+## Text
+
+- RocketBaseLanceMonMasterText: unresolved constant <PLAY_G>
+- LanceHealsText2: unresolved constant <PLAY_G>
+- RocketBaseLancePowerOffText: unresolved constant <PLAY_G>
+- RockerBaseLanceElectrodeFaintText: unresolved constant <PLAY_G>
+
 ## Scripts
 
-- RocketBaseElectrodeScript: `verbosegiveitem HM_WHIRLPOOL` item HM_WHIRLPOOL is not in the engine yet; treated as not there
 - LanceHealsCommon: `special StubbedTrainerRankings_Healings` has no equivalent yet; skipped
 - RocketBaseBossFScript: `follow TEAMROCKETBASEB2F_LANCE, PLAYER`: the follower stays put (no follow in this engine yet)
 - TeamRocketBaseB2FLockedDoor: `conditional_event EVENT_OPENED_DOOR_TO_ROCKET_HIDEOUT_TRANSMITTER, .Script` (unknown command) skipped
-
-## Text
-
-- RocketBaseLanceMonMasterText: unresolved constant in "<PLAY_G>…"
-- LanceHealsText2: unresolved constant in "LANCE: <PLAY_G>,"
-- RocketBaseLancePowerOffText: unresolved constant in "Sorry, <PLAY_G>."
-- RockerBaseLanceElectrodeFaintText: unresolved constant in "<PLAY_G>, let's"
 
 ## Signs
 

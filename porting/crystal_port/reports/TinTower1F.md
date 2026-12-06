@@ -12,7 +12,6 @@
 - TinTower1FNPCsCallback: `special BeastsCheck` has no equivalent yet; skipped
 - TinTower1FNPCsCallback.FaceBeasts: `special MonCheck` has no equivalent yet; skipped
 - TinTower1FNPCsCallback.CheckEntei: `special MonCheck` has no equivalent yet; skipped
-- TinTower1FSage5Script: `verbosegiveitem RAINBOW_WING` item RAINBOW_WING is not in the engine yet; treated as not there
 
 ## Sprites
 

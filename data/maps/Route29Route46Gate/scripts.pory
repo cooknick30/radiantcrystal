@@ -6,19 +6,9 @@ mapscripts Route29Route46Gate_MapScripts {
 }
 
 script Route29Route46GateOfficerScript {
-    msgbox("You can't climb\n"
-           "ledges.\p"
-           "But you can jump\n"
-           "down from them to\l"
-           "take a shortcut.", MSGBOX_NPC)
+    msgbox(Route29Route46Gate_Text_Route29Route46GateOfficerText, MSGBOX_NPC)
 }
 
 script Route29Route46GateYoungsterScript {
-    msgbox("Different kinds of\n"
-           "POKéMON appear\l"
-           "past here.\p"
-           "If you want to\n"
-           "catch them all,\p"
-           "you have to look\n"
-           "everywhere.", MSGBOX_NPC)
+    msgbox(Route29Route46Gate_Text_Route29Route46GateYoungsterText, MSGBOX_NPC)
 }

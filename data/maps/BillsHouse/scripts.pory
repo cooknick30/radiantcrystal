@@ -58,30 +58,12 @@ BillsHouse_BillsGrandpa_MetGrandpa::
 	setflag FLAG_SHOWED_LICKITUNG_TO_BILLS_GRANDPA
 	goto BillsHouse_BillsGrandpa_ShowedLickitung
 
-BillsHouse_BillsGrandpaIntroText:
-	.string "Hm? You know BILL?\n"
-	.string "He's my grandson.\p"
-	.string "He's in JOHTO. He\n"
-	.string "does something\p"
-	.string "with PCs, so I'm\n"
-	.string "house-sitting.$"
 
-BillsHouse_BillsGrandpaComeAgainText:
-	.string "Come visit again\n"
-	.string "sometime.$"
 
-BillsHouse_BillsGrandpaShownAllThePokemonText:
-	.string "Thanks for showing\n"
-	.string "me so many cute\l"
-	.string "POKéMON.\p"
-	.string "I really enjoyed\n"
-	.string "myself. I'm glad\p"
-	.string "I've lived such a\n"
-	.string "long life.$"
 
 BillsHouse_BillsGrandpa_ShowedPichu::
 	call BillsHouse_BillsGrandpa_ReceiveItem_Call
-	giveitem ITEM_THUNDER_STONE, 1
+	giveitem ITEM_THUNDERSTONE, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_BagFull
 	setflag FLAG_GOT_THUNDERSTONE_FROM_BILLS_GRANDPA
@@ -137,16 +119,7 @@ BillsHouse_BillsGrandpa_ShowedLickitung::
 	releaseall
 	end
 
-BillsHouse_BillsGrandpaLickitungText:
-	.string "My grandson BILL\n"
-	.string "told me about a\p"
-	.string "POKéMON that has a\n"
-	.string "long tongue.$"
 
-BillsHouse_BillsGrandpaAskToSeeMonText:
-	.string "If you have that\n"
-	.string "POKéMON, may I see\l"
-	.string "it, please?$"
 
 BillsHouse_BillsGrandpa_SaidNo::
 	message BillsHouse_BillsGrandpaYouDontHaveItTextText
@@ -265,43 +238,11 @@ BillsHouse_BillsGrandpa_GotEverstone::
 	setflag FLAG_SHOWED_ODDISH_TO_BILLS_GRANDPA
 	goto BillsHouse_BillsGrandpa_ShowedOddish
 
-BillsHouse_BillsGrandpaYouDontHaveItTextText:
-	.string "You don't have it?\n"
-	.string "That's too bad…$"
 
-BillsHouse_BillsGrandpaExcitedToSeeText:
-	.string "You will show me?\n"
-	.string "How good of you!$"
 
-BillsHouse_BillsGrandpaWrongPokemonText:
-	.string "Hm?\p"
-	.string "That's not the\n"
-	.string "POKéMON that I was\l"
-	.string "told about.$"
 
-BillsHouse_BillsGrandpaShownPokemonText:
-	.string "Ah, so that is\n"
-	.string "{STR_VAR_1}?\p"
-	.string "Isn't it cute!\n"
-	.string "That's so kind of\l"
-	.string "you.$"
 
-BillsHouse_BillsGrandpaTokenOfAppreciationText:
-	.string "Thanks!\p"
-	.string "This is a token of\n"
-	.string "my appreciation.$"
 
-BillsHouse_BillsGrandpaPichuText:
-	.string "Do you know that\n"
-	.string "hugely popular\l"
-	.string "POKéMON?\p"
-	.string "The POKéMON that\n"
-	.string "has a yellow body\l"
-	.string "and red cheeks.\p"
-	.string "I would love to\n"
-	.string "see what it looks\p"
-	.string "like before it\n"
-	.string "evolves.$"
 
 BillsHouse_BillsGrandpa_AskVulpix::
 	message BillsHouse_BillsGrandpaVulpixText
@@ -322,40 +263,8 @@ BillsHouse_BillsGrandpa_AskVulpix::
 	setflag FLAG_SHOWED_GROWLITHE_VULPIX_TO_BILLS_GRANDPA
 	goto BillsHouse_BillsGrandpa_ShowedGrowlitheVulpix
 
-BillsHouse_BillsGrandpaGrowlitheText:
-	.string "BILL told me about\n"
-	.string "a POKéMON that is\p"
-	.string "very loyal to its\n"
-	.string "trainer.\p"
-	.string "It's supposed to\n"
-	.string "ROAR well.$"
 
-BillsHouse_BillsGrandpaStaryuText:
-	.string "Do you know of a\n"
-	.string "sea POKéMON that\p"
-	.string "has a red sphere\n"
-	.string "in its body?\p"
-	.string "You know, the one\n"
-	.string "that's shaped like\l"
-	.string "a star?\p"
-	.string "I heard that it\n"
-	.string "appears at night.\p"
-	.string "I would surely\n"
-	.string "like to see it.$"
 
-BillsHouse_BillsGrandpaOddishText:
-	.string "Ah, my grandson\n"
-	.string "mentioned a round,\p"
-	.string "green POKéMON that\n"
-	.string "has leaves growing\l"
-	.string "on its head.$"
 
-BillsHouse_BillsGrandpaVulpixText:
-	.string "I heard about a\n"
-	.string "cute POKéMON that\l"
-	.string "has six tails.\p"
-	.string "I would love to\n"
-	.string "hug a cute POKéMON\l"
-	.string "like that.$"
 
 `

@@ -155,53 +155,8 @@ LancesRoomLanceScript::
 	releaseall
 	end
 
-LancesRoom_LanceBattleIntroText:
-	.string "LANCE: I've been\n"
-	.string "waiting for you.\p"
-	.string "{PLAYER}!\p"
-	.string "I knew that you,\n"
-	.string "with your skills,\p"
-	.string "would eventually\n"
-	.string "reach me here.\p"
-	.string "There's no need\n"
-	.string "for words now.\p"
-	.string "We will battle to\n"
-	.string "determine who is\p"
-	.string "the stronger of\n"
-	.string "the two of us.\p"
-	.string "As the most power-\n"
-	.string "ful trainer and as\p"
-	.string "the POKéMON LEAGUE\n"
-	.string "CHAMPION…\p"
-	.string "I, LANCE the drag-\n"
-	.string "on master, accept\l"
-	.string "your challenge!$"
 
-LancesRoom_LanceBattleWinText:
-	.string "…It's over.\p"
-	.string "But it's an odd\n"
-	.string "feeling.\p"
-	.string "I'm not angry that\n"
-	.string "I lost. In fact, I\l"
-	.string "feel happy.\p"
-	.string "Happy that I\n"
-	.string "witnessed the rise\p"
-	.string "of a great new\n"
-	.string "CHAMPION!$"
 
-LancesRoom_LanceBattleAfterText:
-	.string "…Whew.\p"
-	.string "You have become\n"
-	.string "truly powerful,\l"
-	.string "{PLAYER}.\p"
-	.string "Your POKéMON have\n"
-	.string "responded to your\p"
-	.string "strong and up-\n"
-	.string "standing nature.\p"
-	.string "As a trainer, you\n"
-	.string "will continue to\p"
-	.string "grow strong with\n"
-	.string "your POKéMON.$"
 
 LancesRoomMovementData_MaryRushesIn:
 	walk_fast_up
@@ -210,11 +165,6 @@ LancesRoomMovementData_MaryRushesIn:
 	face_down
 	step_end
 
-LancesRoomMaryOhNoOakText:
-	.string "MARY: Oh, no!\n"
-	.string "It's all over!\p"
-	.string "PROF.OAK, if you\n"
-	.string "weren't so slow…$"
 
 LancesRoomMovementData_OakWalksIn:
 	walk_up
@@ -226,38 +176,12 @@ LancesRoomMovementData_MaryYieldsToOak:
 	face_right
 	step_end
 
-LancesRoomOakCongratulationsText:
-	.string "PROF.OAK: Ah,\n"
-	.string "{PLAYER}!\p"
-	.string "It's been a long\n"
-	.string "while.\p"
-	.string "You certainly look\n"
-	.string "more impressive.\p"
-	.string "Your conquest of\n"
-	.string "the LEAGUE is just\l"
-	.string "fantastic!\p"
-	.string "Your dedication,\n"
-	.string "trust and love for\p"
-	.string "your POKéMON made\n"
-	.string "this happen.\p"
-	.string "Your POKéMON were\n"
-	.string "outstanding too.\p"
-	.string "Because they be-\n"
-	.string "lieved in you as a\p"
-	.string "trainer, they per-\n"
-	.string "severed.\p"
-	.string "Congratulations,\n"
-	.string "{PLAYER}!$"
 
 LancesRoomMovementData_MaryInterviewChampion:
 	walk_fast_up
 	face_right
 	step_end
 
-LancesRoomMaryInterviewText:
-	.string "MARY: Let's inter-\n"
-	.string "view the brand new\l"
-	.string "CHAMPION!$"
 
 LancesRoomMovementData_LancePositionsSelfToGuidePlayerAway:
 	walk_up
@@ -265,12 +189,6 @@ LancesRoomMovementData_LancePositionsSelfToGuidePlayerAway:
 	face_down
 	step_end
 
-LancesRoomNoisyText:
-	.string "LANCE: This is\n"
-	.string "getting to be a\l"
-	.string "bit too noisy…\p"
-	.string "{PLAYER}, could you\n"
-	.string "come with me?$"
 
 LancesRoomMovementData_LanceLeadsPlayerToHallOfFame:
 	walk_up
@@ -286,10 +204,6 @@ LancesRoomMovementData_MaryTriesToFollow:
 	face_up
 	step_end
 
-LancesRoomMaryNoInterviewText:
-	.string "MARY: Oh, wait!\n"
-	.string "We haven't done\l"
-	.string "the interview!$"
 
 LancesRoomMovementData_MaryRunsBackAndForth:
 	walk_fast_right
@@ -315,8 +229,6 @@ LancesRoom_ObjectEvent::
 	releaseall
 	end
 
-LancesRoom_ObjectEventText:
-	.string "Object event$"
 
 LancesRoom_Script_ApproachLanceFromLeft::
 	lockall

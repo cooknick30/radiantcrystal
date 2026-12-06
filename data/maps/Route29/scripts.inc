@@ -4,17 +4,17 @@ Route29_MapScripts::
 
 
 Route29YoungsterScript::
-	msgbox Route29YoungsterScript_Text_0, MSGBOX_NPC
+	msgbox Route29_Text_Route29YoungsterText, MSGBOX_NPC
 	return
 
 
 Route29TeacherScript::
-	msgbox Route29TeacherScript_Text_0, MSGBOX_NPC
+	msgbox Route29_Text_Route29TeacherText, MSGBOX_NPC
 	return
 
 
 Route29FisherScript::
-	msgbox Route29FisherScript_Text_0, MSGBOX_NPC
+	msgbox Route29_Text_Route29FisherText, MSGBOX_NPC
 	return
 
 
@@ -24,12 +24,12 @@ Route29Potion::
 
 
 Route29Sign1::
-	msgbox Route29Sign1_Text_0, MSGBOX_SIGN
+	msgbox Route29_Text_Route29Sign1Text, MSGBOX_SIGN
 	return
 
 
 Route29Sign2::
-	msgbox Route29Sign1_Text_0, MSGBOX_SIGN
+	msgbox Route29_Text_Route29Sign2Text, MSGBOX_SIGN
 	return
 
 
@@ -79,10 +79,6 @@ Route29_CatchingTutorialDudeScript_BoxFull::
 	releaseall
 	end
 
-Route29_CatchingTutorialRepeatText:
-	.string "Huh? You want me\n"
-	.string "to show you how to\l"
-	.string "catch POKéMON?$"
 
 Route29_CatchingTutorialDudeScript_Declined::
 	message Route29_CatchingTutorialDeclinedText
@@ -92,25 +88,8 @@ Route29_CatchingTutorialDudeScript_Declined::
 	releaseall
 	end
 
-Route29_CatchingTutorialDebriefText:
-	.string "That's how you do\n"
-	.string "it.\p"
-	.string "If you weaken them\n"
-	.string "first, POKéMON are\l"
-	.string "easier to catch.$"
 
-Route29_CatchingTutorialBoxFullText:
-	.string "POKéMON hide in\n"
-	.string "the grass. Who\p"
-	.string "knows when they'll\n"
-	.string "pop out…$"
 
-Route29_CatchingTutorialDeclinedText:
-	.string "Oh. Fine, then.\p"
-	.string "Anyway, if you\n"
-	.string "want to catch\p"
-	.string "POKéMON, you have\n"
-	.string "to walk a lot.$"
 
 Route29CooltrainerMScript::
 	lock
@@ -139,17 +118,7 @@ Route29CooltrainerMScript_nite::
 	releaseall
 	end
 
-Route29CooltrainerMText_WaitingForNight:
-	.string "I'm waiting for\n"
-	.string "POKéMON that\p"
-	.string "appear only at\n"
-	.string "night.$"
 
-Route29CooltrainerMText_WaitingForMorning:
-	.string "I'm waiting for\n"
-	.string "POKéMON that\p"
-	.string "appear only in the\n"
-	.string "morning.$"
 
 Route29_TuscanyScript::
 	lock
@@ -194,49 +163,15 @@ Route29_TuscanyScript_MetTuscany::
 	releaseall
 	end
 
-Route29_MeetTuscanyText:
-	.string "TUSCANY: I do be-\n"
-	.string "lieve that this is\p"
-	.string "the first time\n"
-	.string "we've met?\p"
-	.string "Please allow me to\n"
-	.string "introduce myself.\p"
-	.string "I am TUSCANY of\n"
-	.string "Tuesday.$"
 
-Route29_TuscanyTuesdayText:
-	.string "TUSCANY: Have you\n"
-	.string "met MONICA, my\l"
-	.string "older sister?\p"
-	.string "Or my younger\n"
-	.string "brother, WESLEY?\p"
-	.string "I am the second of\n"
-	.string "seven children.$"
 
 Route29_TuscanyDoneScript::
 	closemessage
 	releaseall
 	end
 
-Route29_TuscanyNotTuesdayText:
-	.string "TUSCANY: Today is\n"
-	.string "not Tuesday. That\l"
-	.string "is unfortunate…$"
 
-Route29_TuscanyGivesGiftText:
-	.string "By way of intro-\n"
-	.string "duction, please\p"
-	.string "accept this gift,\n"
-	.string "a PINK BOW.$"
 
-Route29_TuscanyGaveGiftText:
-	.string "TUSCANY: Wouldn't\n"
-	.string "you agree that it\l"
-	.string "is most adorable?\p"
-	.string "It strengthens\n"
-	.string "normal-type moves.\p"
-	.string "I am certain it\n"
-	.string "will be of use.$"
 
 Route29Tutorial1::
 	lockall
@@ -277,14 +212,6 @@ Route29_DudeMovementData1a:
 	walk_right
 	step_end
 
-Route29_CatchingTutorialIntroText:
-	.string "I've seen you a\n"
-	.string "couple times. How\p"
-	.string "many POKéMON have\n"
-	.string "you caught?\p"
-	.string "Would you like me\n"
-	.string "to show you how to\l"
-	.string "catch POKéMON?$"
 
 Route29_Script_RefusedTutorial1::
 	message Route29_CatchingTutorialDeclinedText
@@ -362,31 +289,3 @@ Route29_DudeMovementData2b:
 	walk_down
 	walk_down
 	step_end
-
-Route29YoungsterScript_Text_0:
-	.string "Yo. How are your\n"
-	.string "POKéMON?\p"
-	.string "If they're weak\n"
-	.string "and not ready for\p"
-	.string "battle, keep out\n"
-	.string "of the grass.$"
-
-Route29TeacherScript_Text_0:
-	.string "See those ledges?\n"
-	.string "It's scary to jump\l"
-	.string "off them.\p"
-	.string "But you can go to\n"
-	.string "NEW BARK without\p"
-	.string "walking through\n"
-	.string "the grass.$"
-
-Route29FisherScript_Text_0:
-	.string "I wanted to take a\n"
-	.string "break, so I saved\p"
-	.string "to record my\n"
-	.string "progress.$"
-
-Route29Sign1_Text_0:
-	.string "ROUTE 29\p"
-	.string "CHERRYGROVE CITY -\n"
-	.string "NEW BARK TOWN$"

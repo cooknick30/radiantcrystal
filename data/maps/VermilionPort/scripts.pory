@@ -85,18 +85,11 @@ VermilionPortAlreadyRodeScript::
 	releaseall
 	end
 
-VermilionPortDepartingText:
-	.string "We're departing\n"
-	.string "soon. Please get\l"
-	.string "on board.$"
 
 VermilionPortEnterFastShipMovement:
 	walk_down
 	step_end
 
-VermilionPortCantBoardText:
-	.string "Sorry. You can't\n"
-	.string "board now.$"
 
 VermilionPortSailorScript::
 	lock
@@ -121,7 +114,7 @@ VermilionPortSailorScript::
 	message VermilionPortAskTicketText
 	waitmessage
 	waitbuttonpress
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_S_S_TICKET, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq VermilionPortSailorScript_NoTicket
 	message VermilionPortSSTicketText
@@ -149,11 +142,6 @@ VermilionPortSailorScript_NextShipSunday::
 	releaseall
 	end
 
-VermilionPortAskBoardingText:
-	.string "Welcome to FAST\n"
-	.string "SHIP S.S.AQUA.\p"
-	.string "Will you be board-\n"
-	.string "ing today?$"
 
 VermilionPortNotRidingScript::
 	message VermilionPortComeAgainText
@@ -163,9 +151,6 @@ VermilionPortNotRidingScript::
 	releaseall
 	end
 
-VermilionPortAskTicketText:
-	.string "May I see your\n"
-	.string "S.S.TICKET?$"
 
 VermilionPortSailorScript_NoTicket::
 	message VermilionPortNoTicketText
@@ -175,11 +160,6 @@ VermilionPortSailorScript_NoTicket::
 	releaseall
 	end
 
-VermilionPortSSTicketText:
-	.string "{PLAYER} flashed\n"
-	.string "the S.S.TICKET.\p"
-	.string "That's it.\n"
-	.string "Thank you!$"
 
 VermilionPortApproachFastShipRightMovement:
 	walk_right
@@ -191,27 +171,9 @@ VermilionPortApproachFastShipRightMovement:
 	walk_down
 	step_end
 
-VermilionPortSailWednesdayText:
-	.string "The FAST SHIP will\n"
-	.string "sail on Wednesday.$"
 
-VermilionPortSailSundayText:
-	.string "The FAST SHIP will\n"
-	.string "sail next Sunday.$"
 
-VermilionPortComeAgainText:
-	.string "We hope to see you\n"
-	.string "again!$"
 
-VermilionPortNoTicketText:
-	.string "{PLAYER} tried to\n"
-	.string "show the S.S.\l"
-	.string "TICKET…\p"
-	.string "…But no TICKET!\p"
-	.string "Sorry!\n"
-	.string "You may board only\p"
-	.string "if you have an\n"
-	.string "S.S.TICKET.$"
 
 VermilionPortSuperNerdScript::
 	lock
@@ -223,12 +185,6 @@ VermilionPortSuperNerdScript::
 	releaseall
 	end
 
-VermilionPortSuperNerdText:
-	.string "You came from\n"
-	.string "JOHTO?\p"
-	.string "I hear many rare\n"
-	.string "POKéMON live over\l"
-	.string "there.$"
 
 VermilionPortWalkUpToShipScript::
 	lockall
@@ -255,7 +211,7 @@ VermilionPortWalkUpToShipScript::
 	message VermilionPortAskTicketText
 	waitmessage
 	waitbuttonpress
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_S_S_TICKET, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq VermilionPortWalkUpToShipScript_NoTicket
 	message VermilionPortSSTicketText

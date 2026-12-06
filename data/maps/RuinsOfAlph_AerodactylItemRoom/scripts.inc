@@ -23,11 +23,6 @@ RuinsOfAlphAerodactylItemRoomEnergyRoot::
 
 
 RuinsOfAlphAerodactylItemRoomAncientReplica::
-	msgbox RuinsOfAlphAerodactylItemRoomAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphAerodactylItemRoom_Text_RuinsOfAlphAerodactylItemRoomAncientReplicaText, MSGBOX_SIGN
 	return
 
-
-RuinsOfAlphAerodactylItemRoomAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"

@@ -6,24 +6,11 @@ mapscripts BlackthornPokecenter1F_MapScripts {
 }
 
 script BlackthornPokecenter1FGentlemanScript {
-    msgbox("Deep inside far-\n"
-           "off INDIGO PLATEAU\p"
-           "is the POKéMON\n"
-           "LEAGUE.\p"
-           "I hear the best\n"
-           "trainers gather\p"
-           "there from around\n"
-           "the country.", MSGBOX_NPC)
+    msgbox(BlackthornPokecenter1F_Text_BlackthornPokecenter1FGentlemanText, MSGBOX_NPC)
 }
 
 script BlackthornPokecenter1FTwinScript {
-    msgbox("There was this\n"
-           "move I just had\p"
-           "to teach my POKé-\n"
-           "MON.\p"
-           "So I got the MOVE\n"
-           "DELETER to make it\l"
-           "forget an HM move.", MSGBOX_NPC)
+    msgbox(BlackthornPokecenter1F_Text_BlackthornPokecenter1FTwinText, MSGBOX_NPC)
 }
 
 raw `

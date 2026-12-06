@@ -6,19 +6,11 @@ mapscripts Route33_MapScripts {
 }
 
 script Route33LassScript {
-    msgbox("Pant, pant…\p"
-           "I finally got\n"
-           "through that cave.\p"
-           "It was much bigger\n"
-           "than I'd expected.\p"
-           "I got too tired to\n"
-           "explore the whole\p"
-           "thing, so I came\n"
-           "outside.", MSGBOX_NPC)
+    msgbox(Route33_Text_Route33LassText, MSGBOX_NPC)
 }
 
 script Route33Sign {
-    msgbox("ROUTE 33", MSGBOX_SIGN)
+    msgbox(Route33_Text_Route33SignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -26,15 +18,7 @@ Route33_TrainerHikerAnthony::
 	trainerbattle_single TRAINER_ANTHONY_1, Route33_HikerAnthony2SeenText, Route33_HikerAnthony2BeatenText
 	goto Route33_TrainerHikerAnthony_Script
 
-Route33_HikerAnthony2SeenText:
-	.string "I came through the\n"
-	.string "tunnel, but I\p"
-	.string "still have plenty\n"
-	.string "of energy left.$"
 
-Route33_HikerAnthony2BeatenText:
-	.string "Whoa! You've got\n"
-	.string "more zip than me!$"
 
 Route33_TrainerHikerAnthony_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_HIKER_ANTHONY
@@ -80,10 +64,6 @@ Route33_TrainerHikerAnthony_AskAgain::
 	call Route33_TrainerHikerAnthony_AskNumber2_Call
 	goto Route33_TrainerHikerAnthony_AskForPhoneNumber
 
-Route33_HikerAnthony2AfterText:
-	.string "We HIKERS are at\n"
-	.string "our best in the\l"
-	.string "mountains.$"
 
 Route33_TrainerHikerAnthony_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -127,13 +107,6 @@ Route33_TrainerHikerAnthony_LoadFight0::
 	releaseall
 	end
 
-Route33_HikerAnthonyDunsparceText:
-	.string "Hey, did you get a\n"
-	.string "DUNSPARCE?\p"
-	.string "I caught one too.\p"
-	.string "Take a look at it\n"
-	.string "in the light. It's\l"
-	.string "got a funny face!$"
 
 Route33_TrainerHikerAnthony_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2MScript_Call

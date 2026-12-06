@@ -10,16 +10,11 @@ mapscripts RuinsOfAlph_OmanyteChamber_MapScripts {
 }
 
 script RuinsOfAlphOmanyteChamberAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphOmanyteChamber_Text_RuinsOfAlphOmanyteChamberAncientReplicaText, MSGBOX_SIGN)
 }
 
 script RuinsOfAlphOmanyteChamberDescriptionSign {
-    msgbox("This POKéMON\n"
-           "drifted in the\p"
-           "sea by twisting\n"
-           "its ten tentacles.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphOmanyteChamber_Text_RuinsOfAlphOmanyteChamberDescriptionText, MSGBOX_SIGN)
 }
 
 raw `
@@ -145,9 +140,6 @@ RuinsOfAlphOmanyteChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphOmanyteChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphOmanyteChamberWallPatternRight::
 	lockall
@@ -168,12 +160,6 @@ RuinsOfAlphOmanyteChamberWallPatternRight_WallOpen::
 	releaseall
 	end
 
-RuinsOfAlphOmanyteChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
-RuinsOfAlphOmanyteChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
 
 `

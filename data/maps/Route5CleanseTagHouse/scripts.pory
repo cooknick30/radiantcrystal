@@ -6,12 +6,7 @@ mapscripts Route5CleanseTagHouse_MapScripts {
 }
 
 script Route5CleanseTagHouseTeacherScript {
-    msgbox("My grandma is into\n"
-           "warding off what\p"
-           "she believes to be\n"
-           "evil spirits.\p"
-           "I'm sorry that she\n"
-           "startled you.", MSGBOX_NPC)
+    msgbox(Route5CleanseTagHouse_Text_Route5CleanseTagHouseTeacherText, MSGBOX_NPC)
 }
 
 raw `
@@ -34,23 +29,12 @@ Route5CleanseTagHouseGrannyScript_GotCleanseTag::
 	waitbuttonpress
 	goto Route5CleanseTagHouseGrannyScript_NoRoom
 
-Route5CleanseTagHouseGrannyText1:
-	.string "Eeyaaaah!\p"
-	.string "I sense a sinister\n"
-	.string "shadow hovering\l"
-	.string "over you.\p"
-	.string "Take this to ward\n"
-	.string "it off!$"
 
 Route5CleanseTagHouseGrannyScript_NoRoom::
 	closemessage
 	releaseall
 	end
 
-Route5CleanseTagHouseGrannyText2:
-	.string "You were in mortal\n"
-	.string "danger, but you\l"
-	.string "are protected now.$"
 
 Route5CleanseTagHouse_HouseForSaleBookshelf::
 	lockall

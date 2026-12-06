@@ -9,12 +9,12 @@ RuinsOfAlph_AerodactylChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 RuinsOfAlphAerodactylChamberAncientReplica::
-	msgbox RuinsOfAlphAerodactylChamberAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphAerodactylChamber_Text_RuinsOfAlphAerodactylChamberAncientReplicaText, MSGBOX_SIGN
 	return
 
 
 RuinsOfAlphAerodactylChamberDescriptionSign::
-	msgbox RuinsOfAlphAerodactylChamberDescriptionSign_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphAerodactylChamber_Text_RuinsOfAlphAerodactylChamberDescriptionText, MSGBOX_SIGN
 	return
 
 
@@ -139,9 +139,6 @@ RuinsOfAlphAerodactylChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphAerodactylChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphAerodactylChamberWallPatternRight::
 	lockall
@@ -161,22 +158,3 @@ RuinsOfAlphAerodactylChamberWallPatternRight_WallOpen::
 	closemessage
 	releaseall
 	end
-
-RuinsOfAlphAerodactylChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
-
-RuinsOfAlphAerodactylChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
-
-RuinsOfAlphAerodactylChamberAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"
-
-RuinsOfAlphAerodactylChamberDescriptionSign_Text_0:
-	.string "This flying POKé-\n"
-	.string "MON attacked its\p"
-	.string "prey with saw-like\n"
-	.string "fangs.$"

@@ -6,9 +6,5 @@ mapscripts VermilionDiglettsCaveSpeechHouse_MapScripts {
 }
 
 script VermilionDiglettsCaveSpeechHouseGentlemanScript {
-    msgbox("Over many years,\n"
-           "DIGLETT dug a\l"
-           "large tunnel.\p"
-           "That tunnel goes\n"
-           "to a distant town.", MSGBOX_NPC)
+    msgbox(VermilionDiglettsCaveSpeechHouse_Text_VermilionDiglettsCaveSpeechHouseGentlemanText, MSGBOX_NPC)
 }

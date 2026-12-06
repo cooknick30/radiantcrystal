@@ -38,19 +38,6 @@ MountMoonRivalMovementBefore:
 	walk_left
 	step_end
 
-MountMoonRivalTextBefore:
-	.string "…… …… ……\p"
-	.string "It's been a while,\n"
-	.string "{PLAYER}.\p"
-	.string "…Since I lost to\n"
-	.string "you, I thought\p"
-	.string "about what I was\n"
-	.string "lacking with my\l"
-	.string "POKéMON…\p"
-	.string "And we came up\n"
-	.string "with an answer.\p"
-	.string "{PLAYER}, now we'll\n"
-	.string "show you!$"
 
 MountMoonRivalBattleScript_Totodile::
 	setvar VAR_LAST_TALKED, 1
@@ -62,24 +49,7 @@ MountMoonRivalBattleScript_Chikorita::
 	trainerbattle_wintext TRAINER_RIVAL2_1_CYNDAQUIL, 0, MountMoonRivalTextWin, MountMoonRivalTextLoss
 	goto MountMoonRivalBattleScript_FinishBattle
 
-MountMoonRivalTextWin:
-	.string "…… …… ……\p"
-	.string "I thought I raised\n"
-	.string "my POKéMON to be\p"
-	.string "the best they\n"
-	.string "could be…\p"
-	.string "…But it still \n"
-	.string "wasn't enough…$"
 
-MountMoonRivalTextLoss:
-	.string "…… …… ……\p"
-	.string "I've repaid my\n"
-	.string "debt to you.\p"
-	.string "With my POKéMON,\n"
-	.string "I'm going to beat\p"
-	.string "the CHAMPION and\n"
-	.string "become the world's\l"
-	.string "greatest trainer.$"
 
 MountMoonRivalBattleScript_FinishBattle::
 	playbgm MUS_RIVAL_EXIT, FALSE
@@ -96,23 +66,6 @@ MountMoonRivalBattleScript_FinishBattle::
 	releaseall
 	end
 
-MountMoonRivalTextAfter:
-	.string "…… …… ……\p"
-	.string "…You won, fair\n"
-	.string "and square.\p"
-	.string "I admit it. But\n"
-	.string "this isn't the\l"
-	.string "end.\p"
-	.string "I'm going to be\n"
-	.string "the greatest POKé-\l"
-	.string "MON trainer ever.\p"
-	.string "Because these guys\n"
-	.string "are behind me.\p"
-	.string "…Listen, {PLAYER}.\p"
-	.string "One of these days\n"
-	.string "I'm going to prove\p"
-	.string "how good I am by\n"
-	.string "beating you.$"
 
 MountMoonRivalMovementAfter:
 	walk_right
@@ -133,6 +86,3 @@ MountMoon_ObjectEvent::
 	closemessage
 	releaseall
 	end
-
-MountMoon_ObjectEventText:
-	.string "Object event$"

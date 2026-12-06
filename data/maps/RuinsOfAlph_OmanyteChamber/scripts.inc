@@ -9,12 +9,12 @@ RuinsOfAlph_OmanyteChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 RuinsOfAlphOmanyteChamberAncientReplica::
-	msgbox RuinsOfAlphOmanyteChamberAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphOmanyteChamber_Text_RuinsOfAlphOmanyteChamberAncientReplicaText, MSGBOX_SIGN
 	return
 
 
 RuinsOfAlphOmanyteChamberDescriptionSign::
-	msgbox RuinsOfAlphOmanyteChamberDescriptionSign_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphOmanyteChamber_Text_RuinsOfAlphOmanyteChamberDescriptionText, MSGBOX_SIGN
 	return
 
 
@@ -140,9 +140,6 @@ RuinsOfAlphOmanyteChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphOmanyteChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphOmanyteChamberWallPatternRight::
 	lockall
@@ -162,22 +159,3 @@ RuinsOfAlphOmanyteChamberWallPatternRight_WallOpen::
 	closemessage
 	releaseall
 	end
-
-RuinsOfAlphOmanyteChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
-
-RuinsOfAlphOmanyteChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
-
-RuinsOfAlphOmanyteChamberAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"
-
-RuinsOfAlphOmanyteChamberDescriptionSign_Text_0:
-	.string "This POKéMON\n"
-	.string "drifted in the\p"
-	.string "sea by twisting\n"
-	.string "its ten tentacles.$"

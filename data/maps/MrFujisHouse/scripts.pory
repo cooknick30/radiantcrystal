@@ -6,21 +6,11 @@ mapscripts MrFujisHouse_MapScripts {
 }
 
 script MrFujisHouseSuperNerdScript {
-    msgbox("MR.FUJI does live\n"
-           "here, but he's not\p"
-           "home now.\p"
-           "He should be at\n"
-           "the SOUL HOUSE.", MSGBOX_NPC)
+    msgbox(MrFujisHouse_Text_MrFujisHouseSuperNerdText, MSGBOX_NPC)
 }
 
 script MrFujisHouseLassScript {
-    msgbox("Some cold-hearted\n"
-           "people stop caring\l"
-           "for their POKéMON.\p"
-           "Grandpa takes in\n"
-           "the poor homeless\p"
-           "POKéMON and takes\n"
-           "care of them.", MSGBOX_NPC)
+    msgbox(MrFujisHouse_Text_MrFujisHouseLassText, MSGBOX_NPC)
 }
 
 raw `
@@ -34,8 +24,6 @@ MrFujisHouse_MrFujisPsyduck::
 	releaseall
 	end
 
-MrFujisHouse_MrFujisPsyduckText:
-	.string "PSYDUCK: Gu-guwa?$"
 
 MrFujisHouse_MrFujisNidorino::
 	lock
@@ -47,8 +35,6 @@ MrFujisHouse_MrFujisNidorino::
 	releaseall
 	end
 
-MrFujisHouse_MrFujisNidorinoText:
-	.string "NIDORINO: Gyun!$"
 
 MrFujisHouse_MrFujisPidgey::
 	lock
@@ -60,8 +46,6 @@ MrFujisHouse_MrFujisPidgey::
 	releaseall
 	end
 
-MrFujisHouse_MrFujisPidgeyText:
-	.string "PIDGEY: Pijji!$"
 
 MrFujisHouseBookshelf::
 	lockall

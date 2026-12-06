@@ -6,20 +6,9 @@ mapscripts Route7_MapScripts {
 }
 
 script Route7UndergroundPathSign {
-    msgbox("What's this flyer?\p"
-           "… Uncouth trainers\n"
-           "have been holding\p"
-           "battles in the\n"
-           "UNDERGROUND PATH.\p"
-           "Because of rising\n"
-           "complaints by lo-\l"
-           "cal residents, the\l"
-           "UNDERGROUND PATH\l"
-           "has been sealed\l"
-           "indefinitely.\p"
-           "CELADON POLICE", MSGBOX_SIGN)
+    msgbox(Route7_Text_Route7UndergroundPathSignText, MSGBOX_SIGN)
 }
 
 script Route7LockedDoor {
-    msgbox("It's locked…", MSGBOX_SIGN)
+    msgbox(Route7_Text_Route7LockedDoorText, MSGBOX_SIGN)
 }

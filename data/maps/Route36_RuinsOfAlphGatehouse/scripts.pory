@@ -6,18 +6,9 @@ mapscripts Route36_RuinsOfAlphGatehouse_MapScripts {
 }
 
 script Route36RuinsOfAlphGateOfficerScript {
-    msgbox("Don't you wonder\n"
-           "who'd make some-\l"
-           "thing like this?\l"
-           "And why?", MSGBOX_NPC)
+    msgbox(Route36RuinsOfAlphGate_Text_Route36RuinsOfAlphGateOfficerText, MSGBOX_NPC)
 }
 
 script Route36RuinsOfAlphGateGrampsScript {
-    msgbox("Did you see that\n"
-           "strange tree in\l"
-           "the road?\p"
-           "That may explain\n"
-           "why fewer people\p"
-           "are visiting the\n"
-           "RUINS OF ALPH.", MSGBOX_NPC)
+    msgbox(Route36RuinsOfAlphGate_Text_Route36RuinsOfAlphGateGrampsText, MSGBOX_NPC)
 }

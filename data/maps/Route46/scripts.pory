@@ -10,8 +10,7 @@ script Route46XSpeed {
 }
 
 script Route46Sign {
-    msgbox("ROUTE 46\n"
-           "MOUNTAIN RD. AHEAD", MSGBOX_SIGN)
+    msgbox(Route46_Text_Route46SignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -19,14 +18,7 @@ Route46_TrainerHikerBailey::
 	trainerbattle_single TRAINER_BAILEY, Route46_HikerBaileySeenText, Route46_HikerBaileyBeatenText
 	goto Route46_TrainerHikerBailey_Script
 
-Route46_HikerBaileySeenText:
-	.string "Awright! I'll show\n"
-	.string "you the power of\l"
-	.string "mountain POKéMON!$"
 
-Route46_HikerBaileyBeatenText:
-	.string "Mercy! You showed\n"
-	.string "me your power!$"
 
 Route46_TrainerHikerBailey_Script::
 	message Route46_HikerBaileyAfterBattleText
@@ -36,23 +28,12 @@ Route46_TrainerHikerBailey_Script::
 	releaseall
 	end
 
-Route46_HikerBaileyAfterBattleText:
-	.string "It's over. I don't\n"
-	.string "mind. We HIKERS\l"
-	.string "are like that.$"
 
 Route46_TrainerCamperTed::
 	trainerbattle_single TRAINER_TED, Route46_CamperTedSeenText, Route46_CamperTedBeatenText
 	goto Route46_TrainerCamperTed_Script
 
-Route46_CamperTedSeenText:
-	.string "I'm raising POKé-\n"
-	.string "MON too!\p"
-	.string "Will you battle\n"
-	.string "with me?$"
 
-Route46_CamperTedBeatenText:
-	.string "Wha…?$"
 
 Route46_TrainerCamperTed_Script::
 	message Route46_CamperTedAfterBattleText
@@ -62,24 +43,12 @@ Route46_TrainerCamperTed_Script::
 	releaseall
 	end
 
-Route46_CamperTedAfterBattleText:
-	.string "I did my best but\n"
-	.string "came up short.\p"
-	.string "No excuses--I\n"
-	.string "admit I lost.$"
 
 Route46_TrainerPicnickerErin1::
 	trainerbattle_single TRAINER_ERIN, Route46_PicnickerErin1SeenText, Route46_PicnickerErin1BeatenText
 	goto Route46_TrainerPicnickerErin1_Script
 
-Route46_PicnickerErin1SeenText:
-	.string "I raise POKéMON\n"
-	.string "too!\p"
-	.string "Will you battle\n"
-	.string "with me?$"
 
-Route46_PicnickerErin1BeatenText:
-	.string "Oh, rats!$"
 
 Route46_TrainerPicnickerErin1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_PICNICKER_ERIN
@@ -112,13 +81,6 @@ Route46_TrainerPicnickerErin1_AskedAlready::
 	call Route46AskNumber2F_Call
 	goto Route46_TrainerPicnickerErin1_AskForNumber
 
-Route46_PicnickerErinAfterBattleText:
-	.string "I've been to many\n"
-	.string "GYMS, but the GYM\p"
-	.string "in GOLDENROD is my\n"
-	.string "favorite.\p"
-	.string "It's filled with\n"
-	.string "pretty flowers!$"
 
 Route46AskNumber1F_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -207,15 +169,5 @@ Route46_ErinNoRoomForCalcium::
 	setflag FLAG_ERIN_CALCIUM
 	goto Crystal_Std_PackFullFScript
 
-Route46_PicnickerErin2BeatenText:
-	.string "Aww… I keep losing\n"
-	.string "all the time!\p"
-	.string "I'll just have to\n"
-	.string "try harder!\p"
-	.string "Anyway, thanks for\n"
-	.string "battling me again\p"
-	.string "and again. Here's\n"
-	.string "that present from\l"
-	.string "the other time.$"
 
 `

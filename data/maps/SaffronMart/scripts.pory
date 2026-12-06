@@ -6,17 +6,11 @@ mapscripts SaffronMart_MapScripts {
 }
 
 script SaffronMartCooltrainerMScript {
-    msgbox("There's a big\n"
-           "RADIO TOWER in\l"
-           "LAVENDER.", MSGBOX_NPC)
+    msgbox(SaffronMart_Text_SaffronMartCooltrainerMText, MSGBOX_NPC)
 }
 
 script SaffronMartCooltrainerFScript {
-    msgbox("I want to become\n"
-           "stronger, but I'm\l"
-           "not good yet…\p"
-           "Could you show me\n"
-           "how sometime?", MSGBOX_NPC)
+    msgbox(SaffronMart_Text_SaffronMartCooltrainerFText, MSGBOX_NPC)
 }
 
 raw `

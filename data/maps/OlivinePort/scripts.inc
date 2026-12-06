@@ -8,7 +8,7 @@ OlivinePort_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 OlivinePortSailorBeforeHOFScript::
-	msgbox OlivinePortSailorBeforeHOFScript_Text_0, MSGBOX_NPC
+	msgbox OlivinePort_Text_OlivinePortSailorBeforeHOFText, MSGBOX_NPC
 	return
 
 
@@ -71,10 +71,6 @@ OlivinePortAlreadyRodeScript::
 	releaseall
 	end
 
-OlivinePortSailorGetOnBoardText:
-	.string "We're departing\n"
-	.string "soon. Please get\l"
-	.string "on board.$"
 
 OlivinePortEnterFastShipMovement:
 	walk_down
@@ -90,9 +86,6 @@ OlivinePortSailorAtGangwayScript_FirstTime::
 	releaseall
 	end
 
-OlivinePortCantBoardText:
-	.string "Sorry. You can't\n"
-	.string "board now.$"
 
 OlivinePortSailorAfterHOFScript::
 	lock
@@ -121,7 +114,7 @@ OlivinePortSailorAfterHOFScript_FirstTime::
 	message OlivinePortAskTicketText
 	waitmessage
 	waitbuttonpress
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_S_S_TICKET, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq OlivinePortSailorAfterHOFScript_NoTicket
 	message OlivinePortFlashTicketText
@@ -152,11 +145,6 @@ OlivinePortSailorAfterHOFScript_NextShipFriday::
 	releaseall
 	end
 
-OlivinePortAskBoardText:
-	.string "Welcome to FAST\n"
-	.string "SHIP S.S.AQUA.\p"
-	.string "Will you be board-\n"
-	.string "ing today?$"
 
 OlivinePortNotRidingScript::
 	message OlivinePortComeAgainText
@@ -166,9 +154,6 @@ OlivinePortNotRidingScript::
 	releaseall
 	end
 
-OlivinePortAskTicketText:
-	.string "May I see your\n"
-	.string "S.S.TICKET?$"
 
 OlivinePortSailorAfterHOFScript_NoTicket::
 	message OlivinePortNoTicketText
@@ -178,11 +163,6 @@ OlivinePortSailorAfterHOFScript_NoTicket::
 	releaseall
 	end
 
-OlivinePortFlashTicketText:
-	.string "{PLAYER} flashed\n"
-	.string "the S.S.TICKET.\p"
-	.string "That's it.\n"
-	.string "Thank you!$"
 
 OlivinePortSailorAfterHOFScript_Right::
 	applymovement OBJ_EVENT_ID_PLAYER, OlivinePortApproachFastShipAfterHOFRightMovement
@@ -201,27 +181,9 @@ OlivinePortApproachFastShipAfterHOFMovement:
 	walk_down
 	step_end
 
-OlivinePortMondayShipText:
-	.string "The FAST SHIP will\n"
-	.string "sail next Monday.$"
 
-OlivinePortFridayShipText:
-	.string "The FAST SHIP will\n"
-	.string "sail next Friday.$"
 
-OlivinePortComeAgainText:
-	.string "We hope to see you\n"
-	.string "again!$"
 
-OlivinePortNoTicketText:
-	.string "{PLAYER} tried to\n"
-	.string "show the S.S.\l"
-	.string "TICKET…\p"
-	.string "…But no TICKET!\p"
-	.string "Sorry!\n"
-	.string "You may board only\p"
-	.string "if you have an\n"
-	.string "S.S.TICKET.$"
 
 OlivinePortApproachFastShipAfterHOFRightMovement:
 	walk_up
@@ -248,11 +210,6 @@ OlivinePortFishingGuru1Script::
 	releaseall
 	end
 
-OlivinePortFishingGuru1Text:
-	.string "SHELLDER are easy\n"
-	.string "to catch here.\p"
-	.string "They're kind of\n"
-	.string "rare elsewhere.$"
 
 OlivinePortFishingGuru2Script::
 	lock
@@ -265,12 +222,6 @@ OlivinePortFishingGuru2Script::
 	releaseall
 	end
 
-OlivinePortFishingGuru2Text:
-	.string "How many RODS do\n"
-	.string "you have?\p"
-	.string "Different RODS\n"
-	.string "catch different\l"
-	.string "POKéMON.$"
 
 OlivinePortYoungsterScript::
 	lock
@@ -283,10 +234,6 @@ OlivinePortYoungsterScript::
 	releaseall
 	end
 
-OlivinePortYoungsterText:
-	.string "S.S.AQUA uses jets\n"
-	.string "to skim over the\l"
-	.string "waves!$"
 
 OlivinePortCooltrainerFScript::
 	lock
@@ -299,10 +246,6 @@ OlivinePortCooltrainerFScript::
 	releaseall
 	end
 
-OlivinePortCooltrainerFText:
-	.string "There are lots of\n"
-	.string "POKéMON in KANTO.\p"
-	.string "I wish I could go…$"
 
 OlivinePortWalkUpToShipScript::
 	lockall
@@ -337,7 +280,7 @@ OlivinePortWalkUpToShipScript_FirstTime::
 	message OlivinePortAskTicketText
 	waitmessage
 	waitbuttonpress
-	checkitem ITEM_SS_TICKET, 1
+	checkitem ITEM_S_S_TICKET, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq OlivinePortWalkUpToShipScript_NoTicket
 	message OlivinePortFlashTicketText
@@ -403,9 +346,3 @@ OlivinePortCannotEnterFastShipMovement:
 	walk_right
 	face_left
 	step_end
-
-OlivinePortSailorBeforeHOFScript_Text_0:
-	.string "We don't want you\n"
-	.string "to fall into the\p"
-	.string "sea, so you're not\n"
-	.string "allowed in.$"

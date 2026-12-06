@@ -7,9 +7,7 @@ mapscripts Route16_MapScripts {
 }
 
 script CyclingRoadSign {
-    msgbox("CYCLING ROAD\p"
-           "DOWNHILL COASTING\n"
-           "ALL THE WAY!", MSGBOX_SIGN)
+    msgbox(Route16_Text_CyclingRoadSignText, MSGBOX_SIGN)
 }
 
 raw `

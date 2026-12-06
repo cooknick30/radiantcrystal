@@ -6,7 +6,5 @@ mapscripts Route22_MapScripts {
 }
 
 script VictoryRoadEntranceSign {
-    msgbox("POKéMON LEAGUE\p"
-           "VICTORY ROAD\n"
-           "ENTRANCE", MSGBOX_SIGN)
+    msgbox(Route22_Text_VictoryRoadEntranceSignText, MSGBOX_SIGN)
 }

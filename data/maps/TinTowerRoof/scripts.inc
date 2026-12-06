@@ -5,8 +5,7 @@ TinTowerRoof_MapScripts::
 
 TinTowerRoofHoOhCallback_Callback::
 	goto_if_set FLAG_FOUGHT_HO_OH, TinTowerRoofHoOhCallback_NoAppear_Callback
-	@ TODO: checkitem RAINBOW_WING
-	setvar VAR_RESULT, FALSE
+	checkitem ITEM_RAINBOW_WING, 1
 	compare VAR_RESULT, FALSE
 	goto_if_ne TinTowerRoofHoOhCallback_Appear_Callback
 	goto TinTowerRoofHoOhCallback_NoAppear_Callback
@@ -35,6 +34,3 @@ TinTowerRoof_TinTowerHoOh::
 	setflag FLAG_SET_WHEN_FOUGHT_HO_OH
 	releaseall
 	end
-
-TinTowerRoof_HoOhText:
-	.string "Shaoooh!$"

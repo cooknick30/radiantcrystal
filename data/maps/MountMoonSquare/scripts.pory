@@ -7,8 +7,7 @@ mapscripts MountMoonSquare_MapScripts {
 }
 
 script DontLitterSign {
-    msgbox("MT.MOON SQUARE\n"
-           "DON'T LITTER", MSGBOX_SIGN)
+    msgbox(MountMoonSquare_Text_DontLitterSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -38,8 +37,6 @@ MountMoonSquare_ObjectEvent::
 	releaseall
 	end
 
-MountMoonSquare_ObjectEventText:
-	.string "Object event$"
 
 MountMoonSquare_MtMoonSquareRock::
 	lock

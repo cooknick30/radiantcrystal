@@ -22,7 +22,5 @@ script RuinsOfAlphAerodactylItemRoomEnergyRoot {
 }
 
 script RuinsOfAlphAerodactylItemRoomAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphAerodactylItemRoom_Text_RuinsOfAlphAerodactylItemRoomAncientReplicaText, MSGBOX_SIGN)
 }

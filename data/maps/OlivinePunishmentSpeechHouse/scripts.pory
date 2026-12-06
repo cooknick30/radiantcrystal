@@ -6,19 +6,11 @@ mapscripts OlivinePunishmentSpeechHouse_MapScripts {
 }
 
 script OlivinePunishmentSpeechHouseDad {
-    msgbox("Along the way to\n"
-           "CIANWOOD, there\p"
-           "are four deserted\n"
-           "islands.\p"
-           "Bad kids are taken\n"
-           "to the islands as\l"
-           "punishment!", MSGBOX_NPC)
+    msgbox(OlivinePunishmentSpeechHouse_Text_OlivinePunishmentSpeechHouseDadText, MSGBOX_NPC)
 }
 
 script OlivinePunishmentSpeechHouseDaughter {
-    msgbox("Whenever I get in\n"
-           "trouble, Daddy\l"
-           "always scares me.", MSGBOX_NPC)
+    msgbox(OlivinePunishmentSpeechHouse_Text_OlivinePunishmentSpeechHouseDaughterText, MSGBOX_NPC)
 }
 
 raw `

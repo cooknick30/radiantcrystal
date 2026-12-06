@@ -3,7 +3,7 @@ CherrygroveCity_Mart_MapScripts::
 
 
 CherrygroveMartYoungsterScript::
-	msgbox CherrygroveMartYoungsterScript_Text_0, MSGBOX_NPC
+	msgbox CherrygroveMart_Text_CherrygroveMartYoungsterText, MSGBOX_NPC
 	return
 
 
@@ -62,25 +62,3 @@ CherrygroveMartCooltrainerMScript_PokeBallsInStock::
 	closemessage
 	releaseall
 	end
-
-CherrygroveMartCooltrainerMText:
-	.string "They're fresh out\n"
-	.string "of POKé BALLS!\p"
-	.string "When will they get\n"
-	.string "more of them?$"
-
-CherrygroveMartCooltrainerMText_PokeBallsInStock:
-	.string "POKé BALLS are in\n"
-	.string "stock! Now I can\l"
-	.string "catch POKéMON!$"
-
-CherrygroveMartYoungsterScript_Text_0:
-	.string "When I was walking\n"
-	.string "in the grass, a\p"
-	.string "bug POKéMON poi-\n"
-	.string "soned my POKéMON!\p"
-	.string "I just kept going,\n"
-	.string "but then my\l"
-	.string "POKéMON fainted.\p"
-	.string "You should keep an\n"
-	.string "ANTIDOTE with you.$"

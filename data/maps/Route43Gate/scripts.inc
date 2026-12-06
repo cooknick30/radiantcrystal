@@ -9,7 +9,7 @@ Route43Gate_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 RocketScript_MakingABundle::
-	msgbox RocketScript_MakingABundle_Text_0, MSGBOX_NPC
+	msgbox Route43Gate_Text_RocketText_MakingABundle, MSGBOX_NPC
 	return
 
 
@@ -86,11 +86,6 @@ Route43Gate_Rocket1Script_BlocksYouSouth:
 	face_up
 	step_end
 
-Route43Gate_RocketText_TollFee:
-	.string "Hold it there,\n"
-	.string "kiddo!\p"
-	.string "The toll is ¥1000\n"
-	.string "to go through.$"
 
 Route43Gate_RocketScript_TollSouth::
 	removemoney 1000, 0
@@ -132,9 +127,6 @@ Route43Gate_RocketScript_YoureBrokeNorth::
 	waitmessage
 	goto Route43Gate_RocketScript_ShakeDownNorth
 
-Route43Gate_RocketText_ThankYou:
-	.string "Thank you very\n"
-	.string "much!$"
 
 Route43Gate_RocketScript_ShakeDownSouth::
 	waitbuttonpress
@@ -148,9 +140,6 @@ Route43Gate_RocketScript_ShakeDownSouth::
 	releaseall
 	end
 
-Route43Gate_RocketText_AllYouGot:
-	.string "Then pay what you\n"
-	.string "have, please.$"
 
 Route43Gate_RocketScript_ShakeDownNorth::
 	waitbuttonpress
@@ -224,30 +213,8 @@ Route43Gate_OfficerScript_GuardWithSludgeBomb_GotSludgeBomb::
 	waitbuttonpress
 	goto Route43Gate_OfficerScript_GuardWithSludgeBomb_NoRoomForSludgeBomb
 
-Route43Gate_OfficerText_FoundTM:
-	.string "I got chased from\n"
-	.string "my post by these\l"
-	.string "thugs in black.\p"
-	.string "They left this\n"
-	.string "behind.\p"
-	.string "It makes me uncom-\n"
-	.string "fortable. Could\l"
-	.string "you take it away?$"
 
 Route43Gate_OfficerScript_GuardWithSludgeBomb_NoRoomForSludgeBomb::
 	closemessage
 	releaseall
 	end
-
-Route43Gate_OfficerText_AvoidGrass:
-	.string "Use this gate to\n"
-	.string "avoid walking in\l"
-	.string "the grass.$"
-
-RocketScript_MakingABundle_Text_0:
-	.string "He-he-he. We're\n"
-	.string "making a bundle.\p"
-	.string "Everyone wants to\n"
-	.string "see what's going\p"
-	.string "on up at LAKE OF\n"
-	.string "RAGE.$"

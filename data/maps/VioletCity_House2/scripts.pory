@@ -6,13 +6,7 @@ mapscripts VioletCity_House2_MapScripts {
 }
 
 script VioletKylesHousePokefanMScript {
-    msgbox("A POKéMON you get\n"
-           "in a trade grows\l"
-           "quickly.\p"
-           "But if you don't\n"
-           "have the right GYM\p"
-           "BADGE, they may\n"
-           "disobey you.", MSGBOX_NPC)
+    msgbox(VioletKylesHouse_Text_VioletKylesHousePokefanMText, MSGBOX_NPC)
 }
 
 raw `

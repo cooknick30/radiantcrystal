@@ -3,12 +3,12 @@ FuchsiaPokecenter1F_MapScripts::
 
 
 FuchsiaPokecenter1FCooltrainerMScript::
-	msgbox FuchsiaPokecenter1FCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox FuchsiaPokecenter1F_Text_FuchsiaPokecenter1FCooltrainerMText, MSGBOX_NPC
 	return
 
 
 FuchsiaPokecenter1FCooltrainerFScript::
-	msgbox FuchsiaPokecenter1FCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox FuchsiaPokecenter1F_Text_FuchsiaPokecenter1FCooltrainerFText, MSGBOX_NPC
 	return
 
 
@@ -38,9 +38,6 @@ FuchsiaPokecenter1FJanineImpersonatorScript::
 	releaseall
 	end
 
-FuchsiaPokecenter1FJanineImpersonatorText1:
-	.string "I'm JANINE! Hocus-\n"
-	.string "pocus… Poof!$"
 
 FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
 	face_down
@@ -57,21 +54,3 @@ FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
 	face_right
 	face_down
 	step_end
-
-FuchsiaPokecenter1FJanineImpersonatorText2:
-	.string "See? I look just\n"
-	.string "like her now!$"
-
-FuchsiaPokecenter1FCooltrainerMScript_Text_0:
-	.string "Hey! You have a\n"
-	.string "brand new kind of\l"
-	.string "POKéDEX.\p"
-	.string "Did PROF.OAK give\n"
-	.string "that to you?$"
-
-FuchsiaPokecenter1FCooltrainerFScript_Text_0:
-	.string "I got quite a\n"
-	.string "shock at the GYM.\p"
-	.string "There were all\n"
-	.string "these girls who\l"
-	.string "looked identical.$"

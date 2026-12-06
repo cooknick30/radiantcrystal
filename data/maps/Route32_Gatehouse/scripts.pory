@@ -6,24 +6,13 @@ mapscripts Route32_Gatehouse_MapScripts {
 }
 
 script Route32RuinsOfAlphGateOfficerScript {
-    msgbox("RUINS OF ALPH\p"
-           "A Look-and-Touch\n"
-           "Tourist Site\p"
-           "Try the sliding\n"
-           "stone panels!", MSGBOX_NPC)
+    msgbox(Route32RuinsOfAlphGate_Text_Route32RuinsOfAlphGateOfficerText, MSGBOX_NPC)
 }
 
 script Route32RuinsOfAlphGatePokefanMScript {
-    msgbox("You're studying\n"
-           "the RUINS?\p"
-           "I see a scientist\n"
-           "in the making.", MSGBOX_NPC)
+    msgbox(Route32RuinsOfAlphGate_Text_Route32RuinsOfAlphGatePokefanMText, MSGBOX_NPC)
 }
 
 script Route32RuinsOfAlphGateYoungsterScript {
-    msgbox("There are drawings\n"
-           "on stone panels.\p"
-           "I tried moving\n"
-           "them. I wonder\l"
-           "what they are.", MSGBOX_NPC)
+    msgbox(Route32RuinsOfAlphGate_Text_Route32RuinsOfAlphGateYoungsterText, MSGBOX_NPC)
 }

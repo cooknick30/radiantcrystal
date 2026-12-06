@@ -4,12 +4,12 @@ GoldenrodCity_GameCorner_MapScripts::
 
 
 GoldenrodGameCornerCooltrainerFScript::
-	msgbox GoldenrodGameCornerCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodGameCorner_Text_GoldenrodGameCornerCooltrainerFText, MSGBOX_NPC
 	return
 
 
 GoldenrodGameCornerLeftTheirDrinkScript::
-	msgbox GoldenrodGameCornerLeftTheirDrinkScript_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodGameCorner_Text_GoldenrodGameCornerLeftTheirDrinkText, MSGBOX_SIGN
 	return
 
 
@@ -54,11 +54,6 @@ GoldenrodGameCornerTMVendorScript::
 	waitmessage
 	goto GoldenrodGameCornerTMVendor_LoopScript
 
-GoldenrodGameCornerPrizeVendorIntroText:
-	.string "Welcome!\p"
-	.string "We exchange your\n"
-	.string "game coins for\l"
-	.string "fabulous prizes!$"
 
 GoldenrodGameCornerPrizeVendor_NoCoinCaseScript::
 	message GoldenrodGameCornerPrizeVendorNoCoinCaseText
@@ -68,9 +63,6 @@ GoldenrodGameCornerPrizeVendor_NoCoinCaseScript::
 	releaseall
 	end
 
-GoldenrodGameCornerPrizeVendorWhichPrizeText:
-	.string "Which prize would\n"
-	.string "you like?$"
 
 GoldenrodGameCornerTMVendor_LoopScript::
 	@ TODO: special DisplayCoinCaseBalance
@@ -85,9 +77,6 @@ GoldenrodGameCornerTMVendor_LoopScript::
 	goto_if_eq GoldenrodGameCornerTMVendor_LoopScript_FireBlast
 	goto GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-GoldenrodGameCornerPrizeVendorNoCoinCaseText:
-	.string "Oh? You don't have\n"
-	.string "a COIN CASE.$"
 
 GoldenrodGameCornerTMVendor_LoopScript_Thunder::
 	@ TODO: checkcoins GOLDENRODGAMECORNER_TM25_COINS
@@ -169,25 +158,10 @@ GoldenrodGameCornerTMVendor_FinishScript::
 	waitbuttonpress
 	goto GoldenrodGameCornerTMVendor_LoopScript
 
-GoldenrodGameCornerPrizeVendorQuitText:
-	.string "OK. Please save\n"
-	.string "your coins and\l"
-	.string "come again!$"
 
-GoldenrodGameCornerPrizeVendorNeedMoreCoinsText:
-	.string "Sorry! You need\n"
-	.string "more coins.$"
 
-GoldenrodGameCornerPrizeVendorConfirmPrizeText:
-	.string "{STR_VAR_1}.\n"
-	.string "Is that right?$"
 
-GoldenrodGameCornerPrizeVendorNoMoreRoomText:
-	.string "Sorry. You can't\n"
-	.string "carry any more.$"
 
-GoldenrodGameCornerPrizeVendorHereYouGoText:
-	.string "Here you go!$"
 
 GoldenrodGameCornerPrizeMonVendorScript::
 	lock
@@ -295,8 +269,6 @@ GoldenrodGameCornerPharmacistScript::
 	releaseall
 	end
 
-GoldenrodGameCornerPharmacistText:
-	.string "(GoldenrodGameCornerPharmacistText: text not ported yet)$"
 
 GoldenrodGameCornerPokefanM1Script::
 	lock
@@ -309,8 +281,6 @@ GoldenrodGameCornerPokefanM1Script::
 	releaseall
 	end
 
-GoldenrodGameCornerPokefanM1Text:
-	.string "(GoldenrodGameCornerPokefanM1Text: text not ported yet)$"
 
 GoldenrodGameCornerCooltrainerMScript::
 	lock
@@ -323,8 +293,6 @@ GoldenrodGameCornerCooltrainerMScript::
 	releaseall
 	end
 
-GoldenrodGameCornerCooltrainerMText:
-	.string "(GoldenrodGameCornerCooltrainerMText: text not ported yet)$"
 
 GoldenrodGameCornerPokefanFScript::
 	lock
@@ -337,8 +305,6 @@ GoldenrodGameCornerPokefanFScript::
 	releaseall
 	end
 
-GoldenrodGameCornerPokefanFText:
-	.string "(GoldenrodGameCornerPokefanFText: text not ported yet)$"
 
 GoldenrodGameCornerGentlemanScript::
 	lock
@@ -351,13 +317,6 @@ GoldenrodGameCornerGentlemanScript::
 	releaseall
 	end
 
-GoldenrodGameCornerGentlemanText:
-	.string "I taught BLIZZARD\n"
-	.string "to my POKéMON.\p"
-	.string "It was hard to get\n"
-	.string "enough coins for\p"
-	.string "it, but it was\n"
-	.string "worth it.$"
 
 GoldenrodGameCornerPokefanM2Script::
 	lock
@@ -369,8 +328,6 @@ GoldenrodGameCornerPokefanM2Script::
 	releaseall
 	end
 
-GoldenrodGameCornerPokefanM2Text:
-	.string "(GoldenrodGameCornerPokefanM2Text: text not ported yet)$"
 
 GoldenrodGameCorner_MoveTutorInsideScript::
 	lock
@@ -383,9 +340,6 @@ GoldenrodGameCorner_MoveTutorInsideScript::
 	releaseall
 	end
 
-GoldenrodGameCorner_MoveTutorInsideText:
-	.string "Wahahah! The coins\n"
-	.string "keep rolling in!$"
 
 GoldenrodGameCornerSlotsMachineScript::
 	lockall
@@ -411,12 +365,3 @@ GoldenrodGameCornerCardFlipMachineScript::
 	closemessage
 	releaseall
 	end
-
-GoldenrodGameCornerCooltrainerFScript_Text_0:
-	.string "I won't quit until\n"
-	.string "I win!$"
-
-GoldenrodGameCornerLeftTheirDrinkScript_Text_0:
-	.string "Someone left their\n"
-	.string "drink.\p"
-	.string "It smells sweet.$"

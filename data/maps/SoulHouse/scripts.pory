@@ -6,41 +6,17 @@ mapscripts SoulHouse_MapScripts {
 }
 
 script MrFuji {
-    msgbox("MR.FUJI: Welcome.\p"
-           "Hmm… You appear to\n"
-           "be raising your\p"
-           "POKéMON in a kind\n"
-           "and loving manner.\p"
-           "POKéMON lovers\n"
-           "come here to pay\p"
-           "their respects to\n"
-           "departed POKéMON.\p"
-           "Please offer con-\n"
-           "dolences for the\p"
-           "souls of the de-\n"
-           "parted POKéMON.\p"
-           "I'm sure that will\n"
-           "make them happy.", MSGBOX_NPC)
+    msgbox(SoulHouse_Text_MrFujiText, MSGBOX_NPC)
 }
 
 script SoulHouseTeacherScript {
-    msgbox("There are other\n"
-           "graves of POKéMON\l"
-           "here, I think.\p"
-           "There are many\n"
-           "chambers that only\l"
-           "MR.FUJI may enter.", MSGBOX_NPC)
+    msgbox(SoulHouse_Text_SoulHouseTeacherText, MSGBOX_NPC)
 }
 
 script SoulHouseLassScript {
-    msgbox("I came with my mom\n"
-           "to visit POKéMON\l"
-           "graves…", MSGBOX_NPC)
+    msgbox(SoulHouse_Text_SoulHouseLassText, MSGBOX_NPC)
 }
 
 script SoulHouseGrannyScript {
-    msgbox("The POKéMON that\n"
-           "lived with me…\p"
-           "I loved them like\n"
-           "my grandchildren…", MSGBOX_NPC)
+    msgbox(SoulHouse_Text_SoulHouseGrannyText, MSGBOX_NPC)
 }

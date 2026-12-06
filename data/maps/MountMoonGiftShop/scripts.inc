@@ -3,7 +3,7 @@ MountMoonGiftShop_MapScripts::
 
 
 MountMoonGiftShopLassScript::
-	msgbox MountMoonGiftShopLassScript_Text_0, MSGBOX_NPC
+	msgbox MountMoonGiftShop_Text_MountMoonGiftShopLassText, MSGBOX_NPC
 	return
 
 
@@ -14,6 +14,7 @@ MountMoonGiftShop_MartMtMoon:
 	.2byte ITEM_SODA_POP
 	.2byte ITEM_LEMONADE
 	.2byte ITEM_REPEL
+	.2byte ITEM_PORTRAITMAIL
 	.2byte ITEM_NONE
 
 MountMoonGiftShopClerkScript::
@@ -26,8 +27,3 @@ MountMoonGiftShopClerkScript::
 	closemessage
 	releaseall
 	end
-
-MountMoonGiftShopLassScript_Text_0:
-	.string "When the sun goes\n"
-	.string "down, CLEFAIRY\l"
-	.string "come out to play.$"

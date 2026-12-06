@@ -7,41 +7,19 @@ mapscripts VioletCity_MapScripts {
 }
 
 script VioletCityLassScript {
-    msgbox("Ghosts are rumored\n"
-           "to appear in\l"
-           "SPROUT TOWER.\p"
-           "They said normal-\n"
-           "type POKéMON moves\p"
-           "had no effect on\n"
-           "ghosts.", MSGBOX_NPC)
+    msgbox(VioletCity_Text_VioletCityLassText, MSGBOX_NPC)
 }
 
 script VioletCitySuperNerdScript {
-    msgbox("Hey, you're a\n"
-           "POKéMON trainer?\p"
-           "If you beat the\n"
-           "GYM LEADER here,\p"
-           "you'll be ready\n"
-           "for prime time!", MSGBOX_NPC)
+    msgbox(VioletCity_Text_VioletCitySuperNerdText, MSGBOX_NPC)
 }
 
 script VioletCityGrampsScript {
-    msgbox("FALKNER, from the\n"
-           "VIOLET POKéMON\p"
-           "GYM, is a fine\n"
-           "trainer!\p"
-           "He inherited his\n"
-           "father's gym and\p"
-           "has done a great\n"
-           "job with it.", MSGBOX_NPC)
+    msgbox(VioletCity_Text_VioletCityGrampsText, MSGBOX_NPC)
 }
 
 script VioletCityYoungsterScript {
-    msgbox("I saw a wiggly\n"
-           "tree up ahead!\p"
-           "If you touch it,\n"
-           "it squirms and\l"
-           "dances! Cool!", MSGBOX_NPC)
+    msgbox(VioletCity_Text_VioletCityYoungsterText, MSGBOX_NPC)
 }
 
 script VioletCityPPUp {
@@ -53,39 +31,27 @@ script VioletCityRareCandy {
 }
 
 script VioletCitySign {
-    msgbox("VIOLET CITY\p"
-           "The City of\n"
-           "Nostalgic Scents", MSGBOX_SIGN)
+    msgbox(VioletCity_Text_VioletCitySignText, MSGBOX_SIGN)
 }
 
 script VioletGymSign {
-    msgbox("VIOLET CITY\n"
-           "POKéMON GYM\l"
-           "LEADER: FALKNER\p"
-           "The Elegant Master\n"
-           "of Flying POKéMON", MSGBOX_SIGN)
+    msgbox(VioletCity_Text_VioletGymSignText, MSGBOX_SIGN)
 }
 
 script SproutTowerSign {
-    msgbox("SPROUT TOWER\p"
-           "Experience the\n"
-           "Way of POKéMON", MSGBOX_SIGN)
+    msgbox(VioletCity_Text_SproutTowerSignText, MSGBOX_SIGN)
 }
 
 script EarlsPokemonAcademySign {
-    msgbox("EARL'S POKéMON\n"
-           "ACADEMY", MSGBOX_SIGN)
+    msgbox(VioletCity_Text_EarlsPokemonAcademySignText, MSGBOX_SIGN)
 }
 
 script VioletCityPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script VioletCityMartSign {
-    msgbox("For All Your\n"
-           "POKéMON Needs\p"
-           "POKéMON MART", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -121,11 +87,6 @@ VioletCitySpinningEarl_MovementData:
 	face_down
 	step_end
 
-VioletCity_Text_EarlAsksIfYouBeatFalkner:
-	.string "Hello!\n"
-	.string "You are trainer?\p"
-	.string "Battle GYM LEADER,\n"
-	.string "win you did?$"
 
 VioletCityEarlScript_FollowEarl::
 	message VioletCity_Text_FollowEarl
@@ -164,10 +125,6 @@ VioletCityEarlScript_PointlessJump::
 	releaseall
 	end
 
-VioletCity_Text_FollowEarl:
-	.string "Is that so? Then\n"
-	.string "study shall you!\l"
-	.string "Follow me!$"
 
 VioletCityFollowEarl_MovementData:
 	walk_fast_down
@@ -228,17 +185,10 @@ VioletCityFollowEarl_MovementData:
 	face_down
 	step_end
 
-VioletCity_Text_HereTeacherIAm:
-	.string "Here, teacher I\n"
-	.string "am. Good it is\l"
-	.string "you study here!$"
 
 VioletCityFinishFollowEarl_MovementData:
 	walk_up
 	step_end
 
-VioletCity_Text_VeryNiceIndeed:
-	.string "Ooh, la la!\n"
-	.string "Very indeed nice!$"
 
 `

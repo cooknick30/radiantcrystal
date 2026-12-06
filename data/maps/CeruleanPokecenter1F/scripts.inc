@@ -3,7 +3,7 @@ CeruleanPokecenter1F_MapScripts::
 
 
 CeruleanPokecenter1FGymGuideScript::
-	msgbox CeruleanPokecenter1FGymGuideScript_Text_0, MSGBOX_NPC
+	msgbox CeruleanPokecenter1F_Text_CeruleanPokecenter1FGymGuideText, MSGBOX_NPC
 	return
 
 
@@ -32,31 +32,3 @@ CeruleanPokecenter1FSuperNerdScript_mobile::
 	closemessage
 	releaseall
 	end
-
-CeruleanPokecenter1FSuperNerdText:
-	.string "For battles, I'd\n"
-	.string "much rather use\p"
-	.string "POKéMON I've been\n"
-	.string "raising, even if\p"
-	.string "they're weaker\n"
-	.string "than some newly\l"
-	.string "caught POKéMON.$"
-
-CeruleanPokecenter1FSuperNerdText_Mobile:
-	.string "Do you battle by\n"
-	.string "mobile phone?\p"
-	.string "If time runs out\n"
-	.string "during a battle,\p"
-	.string "waiting to see who\n"
-	.string "won is really\l"
-	.string "nerve wracking.$"
-
-CeruleanPokecenter1FGymGuideScript_Text_0:
-	.string "The MAGNET TRAIN\n"
-	.string "travels at over\p"
-	.string "340 mph. It goes\n"
-	.string "between KANTO and\p"
-	.string "JOHTO in almost no\n"
-	.string "time at all.\p"
-	.string "It really makes\n"
-	.string "JOHTO accessible.$"

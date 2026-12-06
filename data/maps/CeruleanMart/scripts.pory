@@ -6,22 +6,11 @@ mapscripts CeruleanMart_MapScripts {
 }
 
 script CeruleanMart_CooltrainerM {
-    msgbox("You'll run into\n"
-           "many trainers on\p"
-           "the way to CERU-\n"
-           "LEAN's CAPE.\p"
-           "They want to see\n"
-           "how they stack\p"
-           "up against other\n"
-           "trainers.", MSGBOX_NPC)
+    msgbox(CeruleanMart_Text_CeruleanMart_CooltrainerMText, MSGBOX_NPC)
 }
 
 script CeruleanMart_CooltrainerF {
-    msgbox("MISTY is about the\n"
-           "only person in\p"
-           "town who can beat\n"
-           "the trainers at\l"
-           "CERULEAN's CAPE.", MSGBOX_NPC)
+    msgbox(CeruleanMart_Text_CeruleanMart_CooltrainerFText, MSGBOX_NPC)
 }
 
 raw `
@@ -35,6 +24,7 @@ CeruleanMart_MartCerulean:
 	.2byte ITEM_X_DEFEND
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_DIRE_HIT
+	.2byte ITEM_SURF_MAIL
 	.2byte ITEM_NONE
 
 CeruleanMart_Clerk::

@@ -93,35 +93,3 @@ BrunosRoom_BrunoScript_AfterBattle::
 	closemessage
 	releaseall
 	end
-
-BrunosRoom_BrunoScript_BrunoBeforeText:
-	.string "I am BRUNO of the\n"
-	.string "ELITE FOUR.\p"
-	.string "I always train to\n"
-	.string "the extreme be-\l"
-	.string "cause I believe in\l"
-	.string "our potential.\p"
-	.string "That is how we\n"
-	.string "became strong.\p"
-	.string "Can you withstand\n"
-	.string "our power?\p"
-	.string "Hm? I see no fear\n"
-	.string "in you. You look\p"
-	.string "determined. Per-\n"
-	.string "fect for battle!\p"
-	.string "Ready, {PLAYER}?\n"
-	.string "You will bow down\p"
-	.string "to our overwhelm-\n"
-	.string "ing power!\p"
-	.string "Hoo hah!$"
-
-BrunosRoom_BrunoScript_BrunoBeatenText:
-	.string "Why? How could we\n"
-	.string "lose?$"
-
-BrunosRoom_BrunoScript_BrunoDefeatText:
-	.string "Having lost, I\n"
-	.string "have no right to\l"
-	.string "say anything…\p"
-	.string "Go face your next\n"
-	.string "challenge!$"

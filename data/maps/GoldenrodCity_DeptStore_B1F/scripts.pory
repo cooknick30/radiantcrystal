@@ -24,28 +24,15 @@ script GoldenrodDeptStoreB1FUltraBall {
 }
 
 script GoldenrodDeptStoreB1FBlackBelt1Script {
-    msgbox("Hey, kid! You're\n"
-           "holding us up!\p"
-           "Our policy is to\n"
-           "work behind the\p"
-           "scenes where no\n"
-           "one can see us!", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreB1F_Text_GoldenrodDeptStoreB1FBlackBelt1Text, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStoreB1FBlackBelt2Script {
-    msgbox("I lose my passion\n"
-           "for work if some-\l"
-           "one's watching.\p"
-           "Come on, kid,\n"
-           "scoot!", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreB1F_Text_GoldenrodDeptStoreB1FBlackBelt2Text, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStoreB1FBlackBelt3Script {
-    msgbox("Oohah! Oohah!\p"
-           "The stuff on the\n"
-           "ground's junk.\p"
-           "Take it if you\n"
-           "want it!", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreB1F_Text_GoldenrodDeptStoreB1FBlackBelt3Text, MSGBOX_NPC)
 }
 
 raw `
@@ -97,7 +84,5 @@ GoldenrodDeptStoreB1FMachopScript::
 	releaseall
 	end
 
-GoldenrodDeptStoreB1FMachokeText:
-	.string "MACHOKE: Maaacho!$"
 
 `

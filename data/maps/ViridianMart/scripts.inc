@@ -3,12 +3,12 @@ ViridianMart_MapScripts::
 
 
 ViridianMartLassScript::
-	msgbox ViridianMartLassScript_Text_0, MSGBOX_NPC
+	msgbox ViridianMart_Text_ViridianMartLassText, MSGBOX_NPC
 	return
 
 
 ViridianMartCooltrainerMScript::
-	msgbox ViridianMartCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox ViridianMart_Text_ViridianMartCooltrainerMText, MSGBOX_NPC
 	return
 
 
@@ -34,14 +34,3 @@ ViridianMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-ViridianMartLassScript_Text_0:
-	.string "The GYM LEADER\n"
-	.string "here is totally\l"
-	.string "cool.$"
-
-ViridianMartCooltrainerMScript_Text_0:
-	.string "Have you been to\n"
-	.string "CINNABAR?\p"
-	.string "It's an island way\n"
-	.string "south of here.$"

@@ -10,35 +10,15 @@ mapscripts RuinsOfAlph_KabutoChamber_MapScripts {
 }
 
 script RuinsOfAlphKabutoChamberReceptionistScript {
-    msgbox("Welcome to this\n"
-           "chamber.\p"
-           "There are sliding\n"
-           "panels that depict\p"
-           "a POKéMON drawn by\n"
-           "the ancients.\p"
-           "Slide the panels\n"
-           "around to form the\l"
-           "picture.\p"
-           "To the right is a\n"
-           "description of the\l"
-           "POKéMON.\p"
-           "Scientists in the\n"
-           "back are examining\p"
-           "some newly found\n"
-           "patterns.", MSGBOX_NPC)
+    msgbox(RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberReceptionistText, MSGBOX_NPC)
 }
 
 script RuinsOfAlphKabutoChamberAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberAncientReplicaText, MSGBOX_SIGN)
 }
 
 script RuinsOfAlphKabutoChamberDescriptionSign {
-    msgbox("A POKéMON that hid\n"
-           "on the sea floor.\p"
-           "Eyes on its back\n"
-           "scanned the area.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberDescriptionText, MSGBOX_SIGN)
 }
 
 raw `
@@ -140,38 +120,9 @@ RuinsOfAlphKabutoChamberScientistScript_PuzzleIncomplete::
 	releaseall
 	end
 
-RuinsOfAlphKabutoChamberScientistTremorText:
-	.string "That tremor was\n"
-	.string "pretty scary!\p"
-	.string "But I'm more\n"
-	.string "concerned about\l"
-	.string "this wall here…$"
 
-RuinsOfAlphKabutoChamber_RuinsOfAlphResearchCenterScientist1Text_GotAllUnown:
-	.string "Our investigation,\n"
-	.string "with your help, is\p"
-	.string "giving us insight\n"
-	.string "into the RUINS.\p"
-	.string "The RUINS appear\n"
-	.string "to have been built\p"
-	.string "as a habitat for\n"
-	.string "POKéMON.$"
 
-RuinsOfAlphKabutoChamberScientistHoleText:
-	.string "Ah! Here's another\n"
-	.string "huge hole!\p"
-	.string "It's big enough to\n"
-	.string "go through!$"
 
-RuinsOfAlphKabutoChamberScientistCrypticText:
-	.string "Recently, strange,\n"
-	.string "cryptic patterns\l"
-	.string "have appeared.\p"
-	.string "It's odd. They\n"
-	.string "weren't here a\l"
-	.string "little while ago…\p"
-	.string "You should take a\n"
-	.string "look at the walls.$"
 
 RuinsOfAlphKabutoChamberPuzzle::
 	lockall
@@ -235,9 +186,6 @@ RuinsOfAlphKabutoChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphKabutoChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphKabutoChamberWallPatternRight::
 	lockall
@@ -258,12 +206,6 @@ RuinsOfAlphKabutoChamberWallPatternRight_WallOpen::
 	releaseall
 	end
 
-RuinsOfAlphKabutoChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
-RuinsOfAlphKabutoChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
 
 `

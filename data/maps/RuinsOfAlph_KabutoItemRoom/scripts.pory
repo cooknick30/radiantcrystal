@@ -18,11 +18,9 @@ script RuinsOfAlphKabutoItemRoomHealPowder {
 }
 
 script RuinsOfAlphKabutoItemRoomEnergypowder {
-    finditem(ITEM_ENERGY_POWDER)
+    finditem(ITEM_ENERGYPOWDER)
 }
 
 script RuinsOfAlphKabutoItemRoomAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphKabutoItemRoom_Text_RuinsOfAlphKabutoItemRoomAncientReplicaText, MSGBOX_SIGN)
 }

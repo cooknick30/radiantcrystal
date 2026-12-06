@@ -7,147 +7,95 @@ mapscripts GoldenrodCity_MapScripts {
 }
 
 script GoldenrodCityPokefanMScript {
-    msgbox("They built the new\n"
-           "RADIO TOWER to\p"
-           "replace the old,\n"
-           "creaky one.", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityPokefanMText, MSGBOX_NPC)
 }
 
 script GoldenrodCityYoungster1Script {
-    msgbox("I know there's a\n"
-           "new BIKE SHOP, but\p"
-           "I can't find it\n"
-           "anywhere.", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityYoungster1Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityYoungster2Script {
-    msgbox("E-he-he-he…\p"
-           "I got in trouble\n"
-           "for playing in the\p"
-           "basement of the\n"
-           "DEPT.STORE.", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityYoungster2Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityLassScript {
-    msgbox("The man at that\n"
-           "house rates your\l"
-           "POKéMON names.\p"
-           "He can even rename\n"
-           "your POKéMON.", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityLassText, MSGBOX_NPC)
 }
 
 script GoldenrodCityGrampsScript {
-    msgbox("Whew! This is one\n"
-           "big town. I don't\p"
-           "know where any-\n"
-           "thing is.", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityGrampsText, MSGBOX_NPC)
 }
 
 script GoldenrodCityRocket1Script {
-    msgbox("Stay out of the\n"
-           "way! Beat it!", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRocket1Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityRocket2Script {
-    msgbox("Take over the\n"
-           "RADIO TOWER…\p"
-           "What? It's none of\n"
-           "your business!", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRocket2Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityRocket3Script {
-    msgbox("POKéMON? They're\n"
-           "nothing more than\p"
-           "tools for making\n"
-           "money!", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRocket3Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityRocket4Script {
-    msgbox("Our dream will\n"
-           "soon come true…\p"
-           "It was such a long\n"
-           "struggle…", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRocket4Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityRocket5Script {
-    msgbox("Hey, brat! You\n"
-           "don't belong here!\l"
-           "Get lost!", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRocket5Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityRocket6Script {
-    msgbox("Come taste the\n"
-           "true terror of\l"
-           "TEAM ROCKET!", MSGBOX_NPC)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRocket6Text, MSGBOX_NPC)
 }
 
 script GoldenrodCityStationSign {
-    msgbox("GOLDENROD CITY\n"
-           "STATION", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityStationSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityRadioTowerSign {
-    msgbox("GOLDENROD CITY\n"
-           "RADIO TOWER", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityRadioTowerSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodDeptStoreSign {
-    msgbox("Full Selection of\n"
-           "POKéMON Goods!\p"
-           "GOLDENROD CITY\n"
-           "DEPT.STORE", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodDeptStoreSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodGymSign {
-    msgbox("GOLDENROD CITY\n"
-           "POKéMON GYM\l"
-           "LEADER: WHITNEY\p"
-           "The Incredibly\n"
-           "Pretty Girl!", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodGymSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCitySign {
-    msgbox("GOLDENROD CITY\p"
-           "The Festive City\n"
-           "of Opulent Charm", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCitySignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityBikeShopSign {
-    msgbox("The World is a\n"
-           "Cycle Path!\l"
-           "BIKE SHOP", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityBikeShopSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityGameCornerSign {
-    msgbox("Your Playground!\p"
-           "GOLDENROD CITY\n"
-           "GAME CORNER", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityGameCornerSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityNameRaterSign {
-    msgbox("NAME RATER\p"
-           "Get Your POKéMON\n"
-           "Nicknames Rated", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityNameRaterSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityUndergroundSignNorth {
-    msgbox("UNDERGROUND\n"
-           "ENTRANCE", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityUndergroundSignNorthText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityUndergroundSignSouth {
-    msgbox("UNDERGROUND\n"
-           "ENTRANCE", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityUndergroundSignSouthText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script GoldenrodCityFlowerShopSign {
-    msgbox("Blooming Beautiful\n"
-           "FLOWER SHOP", MSGBOX_SIGN)
+    msgbox(GoldenrodCity_Text_GoldenrodCityFlowerShopSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -212,17 +160,7 @@ GoldenrodCityCooltrainerF1Script_ClearedRadioTower::
 	releaseall
 	end
 
-GoldenrodCityCooltrainerF1Text:
-	.string "Is that man in\n"
-	.string "black dressed up\p"
-	.string "like a TEAM ROCKET\n"
-	.string "member? How silly!$"
 
-GoldenrodCityCooltrainerF1Text_ClearedRadioTower:
-	.string "Was that man in\n"
-	.string "black really part\p"
-	.string "of TEAM ROCKET? I\n"
-	.string "can't believe it!$"
 
 GoldenrodCityCooltrainerF2Script::
 	lock
@@ -243,21 +181,7 @@ GoldenrodCityCooltrainerF2Script_GotRadioCard::
 	releaseall
 	end
 
-GoldenrodCityCooltrainerF2Text:
-	.string "The RADIO TOWER in\n"
-	.string "GOLDENROD CITY is\l"
-	.string "a landmark.\p"
-	.string "They're running a\n"
-	.string "promotional cam- \l"
-	.string "paign right now.\p"
-	.string "They'll modify\n"
-	.string "your POKéGEAR,\p"
-	.string "so it can also\n"
-	.string "serve as a radio.$"
 
-GoldenrodCityCooltrainerF2Text_GotRadioCard:
-	.string "Oh, your POKéGEAR\n"
-	.string "works as a radio!$"
 
 GoldenrodCityRocketScoutScript::
 	lock
@@ -273,13 +197,7 @@ GoldenrodCityRocketScoutScript::
 	releaseall
 	end
 
-GoldenrodCityRocketScoutText1:
-	.string "So this is the\n"
-	.string "RADIO TOWER…$"
 
-GoldenrodCityRocketScoutText2:
-	.string "What do you want,\n"
-	.string "you pest? Scram!$"
 
 GoldenrodCity_MoveTutorScript::
 	lock
@@ -311,13 +229,6 @@ GoldenrodCity_MoveTutorScript::
 	goto_if_eq GoldenrodCity_MoveTutorScript_IceBeam
 	goto GoldenrodCity_MoveTutorScript_Incompatible
 
-GoldenrodCityMoveTutorAskTeachAMoveText:
-	.string "I can teach your\n"
-	.string "POKéMON amazing\p"
-	.string "moves if you'd\n"
-	.string "like.\p"
-	.string "Should I teach a\n"
-	.string "new move?$"
 
 GoldenrodCity_MoveTutorScript_Refused::
 	message GoldenrodCityMoveTutorAwwButTheyreAmazingText
@@ -327,9 +238,6 @@ GoldenrodCity_MoveTutorScript_Refused::
 	releaseall
 	end
 
-GoldenrodCityMoveTutorAsk4000CoinsOkayText:
-	.string "It will cost you\n"
-	.string "4000 coins. Okay?$"
 
 GoldenrodCity_MoveTutorScript_Refused2::
 	message GoldenrodCityMoveTutorHmTooBadText
@@ -347,11 +255,6 @@ GoldenrodCity_MoveTutorScript_NotEnoughMoney::
 	releaseall
 	end
 
-GoldenrodCityMoveTutorWhichMoveShouldITeachText:
-	.string "Wahahah! You won't\n"
-	.string "regret it!\p"
-	.string "Which move should\n"
-	.string "I teach?$"
 
 GoldenrodCity_MoveTutorScript_Flamethrower::
 	setvar VAR_RESULT, 1
@@ -388,21 +291,9 @@ GoldenrodCity_MoveTutorScript_Incompatible::
 	releaseall
 	end
 
-GoldenrodCityMoveTutorAwwButTheyreAmazingText:
-	.string "Aww… But they're\n"
-	.string "amazing…$"
 
-GoldenrodCityMoveTutorHmTooBadText:
-	.string "Hm, too bad. I'll\n"
-	.string "have to get some\l"
-	.string "cash from home…$"
 
-GoldenrodCityMoveTutorYouDontHaveEnoughCoinsText:
-	.string "…You don't have\n"
-	.string "enough coins here…$"
 
-GoldenrodCityMoveTutorMoveText:
-	.string "$"
 
 GoldenrodCity_MoveTutorScript_TeachMove::
 	message GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
@@ -423,19 +314,8 @@ GoldenrodCity_MoveTutorScript_TeachMove::
 	waitmovement 0
 	goto GoldenrodCity_MoveTutorScript_GoInside
 
-GoldenrodCityMoveTutorBButText:
-	.string "B-but…$"
 
-GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText:
-	.string "If you understand\n"
-	.string "what's so amazing\p"
-	.string "about this move,\n"
-	.string "you've made it as\l"
-	.string "a trainer.$"
 
-GoldenrodCityMoveTutorFarewellKidText:
-	.string "Wahahah!\n"
-	.string "Farewell, kid!$"
 
 GoldenrodCity_MoveTutorScript_WalkAroundPlayer::
 	applymovement 15, GoldenrodCityMoveTutorWalkAroundPlayerThenEnterGameCornerMovement

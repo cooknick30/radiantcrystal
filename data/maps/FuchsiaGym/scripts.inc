@@ -49,25 +49,8 @@ FuchsiaGym_Movement_NinjaSpin:
 	face_down
 	step_end
 
-FuchsiaGym_JanineText_DisappointYou:
-	.string "Fufufufu…\p"
-	.string "I'm sorry to dis-\n"
-	.string "appoint you…\p"
-	.string "I'm only joking!\p"
-	.string "I'm the real deal!\p"
-	.string "JANINE of FUCHSIA\n"
-	.string "GYM, that's me!$"
 
-FuchsiaGym_JanineText_ToughOne:
-	.string "JANINE: You're a\n"
-	.string "tough one. You\l"
-	.string "definitely won…\p"
-	.string "Here's SOULBADGE.\n"
-	.string "Take it.$"
 
-FuchsiaGym_Text_ReceivedSoulBadge:
-	.string "{PLAYER} received\n"
-	.string "SOULBADGE.$"
 
 FuchsiaGymJanineScript_AfterBattle::
 	goto_if_set FLAG_GOT_TM06_TOXIC, FuchsiaGymJanineScript_AfterTM
@@ -88,23 +71,7 @@ FuchsiaGymJanineScript_AfterTM::
 	releaseall
 	end
 
-FuchsiaGym_JanineText_ToxicSpeech:
-	.string "JANINE: You're so\n"
-	.string "tough! I have a\l"
-	.string "special gift!\p"
-	.string "It's TOXIC, a pow-\n"
-	.string "erful poison that\p"
-	.string "steadily saps the\n"
-	.string "victim's HP.$"
 
-FuchsiaGym_JanineText_ApplyMyself:
-	.string "JANINE: I'm going\n"
-	.string "to really apply\p"
-	.string "myself and improve\n"
-	.string "my skills.\p"
-	.string "I want to become\n"
-	.string "better than both\l"
-	.string "Father and you!$"
 
 FuchsiaGym_LassAliceScript::
 	lock
@@ -136,25 +103,13 @@ FuchsiaGym_LassAliceScript_AliceAfterScript::
 	releaseall
 	end
 
-FuchsiaGym_LassAliceBeforeText:
-	.string "Fufufu!\p"
-	.string "I'm JANINE, the\n"
-	.string "GYM LEADER!\p"
-	.string "No, I'm not!\n"
-	.string "Gotcha, sucker!$"
 
-FuchsiaGym_LassAliceBeatenText:
-	.string "I had you fooled…$"
 
 FuchsiaGym_LassAliceScript_AliceBecomesJanine::
 	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: variable sprites keep their first look for now
 	releaseall
 	end
 
-FuchsiaGym_LassAliceAfterText:
-	.string "How will you dis-\n"
-	.string "tinguish our real\l"
-	.string "LEADER?$"
 
 FuchsiaGym_LassLindaScript::
 	lock
@@ -186,22 +141,13 @@ FuchsiaGym_LassLindaScript_LindaAfterScript::
 	releaseall
 	end
 
-FuchsiaGym_LassLindaBeforeText:
-	.string "Fooled you!\n"
-	.string "Hahaha!$"
 
-FuchsiaGym_LassLindaBeatenText:
-	.string "Ooh… I lost…\n"
-	.string "You're not weak…$"
 
 FuchsiaGym_LassLindaScript_LindaBecomesJanine::
 	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: variable sprites keep their first look for now
 	releaseall
 	end
 
-FuchsiaGym_LassLindaAfterText:
-	.string "Well? Wasn't my\n"
-	.string "disguise perfect?$"
 
 FuchsiaGym_PicnickerCindyScript::
 	lock
@@ -233,24 +179,13 @@ FuchsiaGym_PicnickerCindyScript_CindyAfterScript::
 	releaseall
 	end
 
-FuchsiaGym_PicnickerCindyBeforeText:
-	.string "I'm JANINE!\p"
-	.string "How did you know I\n"
-	.string "was real?\p"
-	.string "Let's battle!$"
 
-FuchsiaGym_PicnickerCindyBeatenText:
-	.string "Darn it!\n"
-	.string "I wanted to win!$"
 
 FuchsiaGym_PicnickerCindyScript_CindyBecomesJanine::
 	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: variable sprites keep their first look for now
 	releaseall
 	end
 
-FuchsiaGym_PicnickerCindyAfterText:
-	.string "You must be\n"
-	.string "getting tired.$"
 
 FuchsiaGym_CamperBarryScript::
 	lock
@@ -282,24 +217,13 @@ FuchsiaGym_CamperBarryScript_BarryAfterScript::
 	releaseall
 	end
 
-FuchsiaGym_CamperBarryBeforeText:
-	.string "Wahahaha!\p"
-	.string "You betcha!\n"
-	.string "I'm JANINE!$"
 
-FuchsiaGym_CamperBarryBeatenText:
-	.string "My disguise was\n"
-	.string "right on! Dang!$"
 
 FuchsiaGym_CamperBarryScript_BarryBecomesJanine::
 	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: variable sprites keep their first look for now
 	releaseall
 	end
 
-FuchsiaGym_CamperBarryAfterText:
-	.string "Hey, you. Was my\n"
-	.string "disguise cute or\l"
-	.string "what, huh?$"
 
 FuchsiaGymGuideScript::
 	lock
@@ -320,21 +244,7 @@ FuchsiaGymGuideScript_FuchsiaGymGuideWinScript::
 	releaseall
 	end
 
-FuchsiaGymGuideText:
-	.string "Yo, CHAMP in\n"
-	.string "making!\p"
-	.string "Whoops! Take a\n"
-	.string "good look around\p"
-	.string "you. The trainers\n"
-	.string "all look like the\l"
-	.string "LEADER, JANINE.\p"
-	.string "Which of them is\n"
-	.string "the real JANINE?$"
 
-FuchsiaGymGuideWinText:
-	.string "That was a great\n"
-	.string "battle, trainer\l"
-	.string "from JOHTO!$"
 
 FuchsiaGymStatue::
 	lockall

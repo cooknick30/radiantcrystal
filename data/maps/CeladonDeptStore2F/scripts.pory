@@ -6,29 +6,15 @@ mapscripts CeladonDeptStore2F_MapScripts {
 }
 
 script CeladonDeptStore2FPokefanMScript {
-    msgbox("I just recently\n"
-           "became a trainer.\p"
-           "My son encouraged\n"
-           "me to do it.\p"
-           "I'm impressed by\n"
-           "the selection of\l"
-           "convenient items.", MSGBOX_NPC)
+    msgbox(CeladonDeptStore2F_Text_CeladonDeptStore2FPokefanMText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore2FYoungsterScript {
-    msgbox("My dad's having a\n"
-           "hard time learning\p"
-           "the names of items\n"
-           "and how they are\p"
-           "supposed to be\n"
-           "used…", MSGBOX_NPC)
+    msgbox(CeladonDeptStore2F_Text_CeladonDeptStore2FYoungsterText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore2FDirectory {
-    msgbox("Top Grade Items\n"
-           "for Trainers!\p"
-           "2F: TRAINER'S\n"
-           "    MARKET", MSGBOX_SIGN)
+    msgbox(CeladonDeptStore2F_Text_CeladonDeptStore2FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `

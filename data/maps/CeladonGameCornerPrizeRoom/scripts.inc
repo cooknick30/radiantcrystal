@@ -3,7 +3,7 @@ CeladonGameCornerPrizeRoom_MapScripts::
 
 
 CeladonGameCornerPrizeRoomGentlemanScript::
-	msgbox CeladonGameCornerPrizeRoomGentlemanScript_Text_0, MSGBOX_NPC
+	msgbox CeladonGameCornerPrizeRoom_Text_CeladonGameCornerPrizeRoomGentlemanText, MSGBOX_NPC
 	return
 
 
@@ -17,8 +17,6 @@ CeladonGameCornerPrizeRoomPharmacistScript::
 	releaseall
 	end
 
-CeladonGameCornerPrizeRoomPharmacistText:
-	.string "(CeladonGameCornerPrizeRoomPharmacistText: text not ported yet)$"
 
 CeladonGameCornerPrizeRoomTMVendor::
 	lockall
@@ -33,11 +31,6 @@ CeladonGameCornerPrizeRoomTMVendor::
 	waitmessage
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_PrizeVendorIntroText:
-	.string "Welcome!\p"
-	.string "We exchange your\n"
-	.string "coins for fabulous\l"
-	.string "prizes!$"
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NoCoinCase::
 	message CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NoCoinCaseText
@@ -47,9 +40,6 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NoCoinCase::
 	releaseall
 	end
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_AskWhichPrizeText:
-	.string "Which prize would\n"
-	.string "you like?$"
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop::
 	@ TODO: special DisplayCoinCaseBalance
@@ -64,9 +54,6 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop::
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_HyperBeam
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_CancelPurchaseScript
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NoCoinCaseText:
-	.string "Oh? You don't have\n"
-	.string "a COIN CASE.$"
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_DoubleTeam::
 	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_TM32_COINS
@@ -149,24 +136,10 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_purchased::
 	waitbuttonpress
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_ComeAgainText:
-	.string "Oh. Please come\n"
-	.string "back with coins!$"
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NotEnoughCoinsText:
-	.string "You don't have\n"
-	.string "enough coins.$"
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_ConfirmPurchaseText:
-	.string "OK, so you wanted\n"
-	.string "a {STR_VAR_1}?$"
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NotEnoughRoomText:
-	.string "You have no room\n"
-	.string "for it.$"
 
-CeladonGameCornerPrizeRoom_CeladonPrizeRoom_HereYouGoText:
-	.string "Here you go!$"
 
 CeladonGameCornerPrizeRoomPokemonVendor::
 	lockall
@@ -262,8 +235,3 @@ CeladonGameCornerPrizeRoomPokemonVendor_Larvitar::
 	call Crystal_EventScript_GivePokeResult
 	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_LARVITAR_COINS
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop
-
-CeladonGameCornerPrizeRoomGentlemanScript_Text_0:
-	.string "I wanted PORYGON,\n"
-	.string "but I was short by\l"
-	.string "100 coins…$"

@@ -23,11 +23,6 @@ RuinsOfAlphHoOhItemRoomCharcoal::
 
 
 RuinsOfAlphHoOhItemRoomAncientReplica::
-	msgbox RuinsOfAlphHoOhItemRoomAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphHoOhItemRoom_Text_RuinsOfAlphHoOhItemRoomAncientReplicaText, MSGBOX_SIGN
 	return
 
-
-RuinsOfAlphHoOhItemRoomAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"

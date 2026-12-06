@@ -7,22 +7,15 @@ mapscripts CeladonDeptStore6F_MapScripts {
 }
 
 script CeladonDeptStore6FSuperNerdScript {
-    msgbox("A vending machine\n"
-           "with a prize rou-\l"
-           "lette…\p"
-           "You never see\n"
-           "those anymore.", MSGBOX_NPC)
+    msgbox(CeladonDeptStore6F_Text_CeladonDeptStore6FSuperNerdText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore6FYoungsterScript {
-    msgbox("Aww! There's no\n"
-           "games here!\p"
-           "I wanted to play…", MSGBOX_NPC)
+    msgbox(CeladonDeptStore6F_Text_CeladonDeptStore6FYoungsterText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore6FDirectory {
-    msgbox("6F: ROOFTOP SQUARE\n"
-           "VENDING MACHINES", MSGBOX_SIGN)
+    msgbox(CeladonDeptStore6F_Text_CeladonDeptStore6FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `
@@ -43,9 +36,6 @@ CeladonDeptStore6FVendingMachine::
 	waitmessage
 	goto CeladonDeptStore6FVendingMachine_Start
 
-CeladonDeptStore6F_CeladonVendingText:
-	.string "A vending machine!\n"
-	.string "Here's the menu.$"
 
 CeladonDeptStore6FVendingMachine_Start::
 	showmoneybox 0, 0, 0
@@ -116,17 +106,7 @@ CeladonDeptStore6FVendingMachine_VendItem::
 	waitbuttonpress
 	goto CeladonDeptStore6FVendingMachine_Start
 
-CeladonDeptStore6F_CeladonVendingNoMoneyText:
-	.string "Oops, not enough\n"
-	.string "money…$"
 
-CeladonDeptStore6F_CeladonVendingNoSpaceText:
-	.string "There's no more\n"
-	.string "room for stuff…$"
 
-CeladonDeptStore6F_CeladonClangText:
-	.string "Clang!\p"
-	.string "{STR_VAR_1}\n"
-	.string "popped out.$"
 
 `

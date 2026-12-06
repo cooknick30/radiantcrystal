@@ -25,14 +25,3 @@ SilverCaveRoom3_Red::
 	@ TODO: credits
 	releaseall
 	end
-
-SilverCaveRoom3_RedSeenText:
-	.string "……\n"
-	.string "……$"
-
-SilverCaveRoom3_RedWinLossText:
-	.string "…$"
-
-SilverCaveRoom3_RedLeavesText:
-	.string "……\n"
-	.string "……$"

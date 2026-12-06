@@ -6,21 +6,11 @@ mapscripts OlivineCafe_MapScripts {
 }
 
 script OlivineCafeFishingGuruScript {
-    msgbox("OLIVINE CAFE's\n"
-           "menu is chock full\p"
-           "of hearty fare for\n"
-           "beefy SAILORS!", MSGBOX_NPC)
+    msgbox(OlivineCafe_Text_OlivineCafeFishingGuruText, MSGBOX_NPC)
 }
 
 script OlivineCafeSailorScript {
-    msgbox("Whenever I roll\n"
-           "into this town, I\p"
-           "always visit the\n"
-           "OLIVINE CAFE.\p"
-           "Everything on the\n"
-           "menu makes me feel\p"
-           "stronger. I can't\n"
-           "stop eating!", MSGBOX_NPC)
+    msgbox(OlivineCafe_Text_OlivineCafeSailorText, MSGBOX_NPC)
 }
 
 raw `
@@ -43,23 +33,6 @@ OlivineCafeStrengthSailorScript_GotStrength::
 	releaseall
 	end
 
-OlivineCafeStrengthSailorText:
-	.string "Hah! Your POKéMON\n"
-	.string "sure look like\l"
-	.string "lightweights!\p"
-	.string "They don't have\n"
-	.string "the power to move\l"
-	.string "boulders aside.\p"
-	.string "Here, use this\n"
-	.string "and teach them\l"
-	.string "STRENGTH!$"
 
-OlivineCafeStrengthSailorText_GotStrength:
-	.string "On the sea, the\n"
-	.string "only thing you can\p"
-	.string "count on is your\n"
-	.string "own good self!\p"
-	.string "I'm so proud of my\n"
-	.string "buff bod!$"
 
 `

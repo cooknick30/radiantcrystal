@@ -6,36 +6,15 @@ mapscripts CianwoodLugiaSpeechHouse_MapScripts {
 }
 
 script CianwoodLugiaSpeechHouseTeacherScript {
-    msgbox("You came from\n"
-           "OLIVINE?\p"
-           "Do you remember\n"
-           "the four islands\l"
-           "along the way?\p"
-           "I heard that a \n"
-           "mythical sea crea-\l"
-           "ture is hiding in\l"
-           "them.", MSGBOX_NPC)
+    msgbox(CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseTeacherText, MSGBOX_NPC)
 }
 
 script CianwoodLugiaSpeechHouseLassScript {
-    msgbox("I heard that you\n"
-           "can only see it if\p"
-           "you have a SILVER\n"
-           "WING.\p"
-           "It must have the\n"
-           "same scent as the\l"
-           "creature.", MSGBOX_NPC)
+    msgbox(CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseLassText, MSGBOX_NPC)
 }
 
 script CianwoodLugiaSpeechHouseTwinScript {
-    msgbox("I've heard that\n"
-           "the whirlpools\p"
-           "around the islands\n"
-           "are caused by the\l"
-           "sea creature.\p"
-           "You might need a\n"
-           "special move to\l"
-           "get past them.", MSGBOX_NPC)
+    msgbox(CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseTwinText, MSGBOX_NPC)
 }
 
 raw `

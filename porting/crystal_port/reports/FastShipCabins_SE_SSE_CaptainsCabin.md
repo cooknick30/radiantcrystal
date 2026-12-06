@@ -18,4 +18,4 @@
 
 ## Text
 
-- SSAquaEntertainedGranddaughterText: unresolved constant in "<PLAY_G>, was it?"
+- SSAquaEntertainedGranddaughterText: unresolved constant <PLAY_G>

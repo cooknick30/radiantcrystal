@@ -3,7 +3,7 @@ GoldenrodCity_MagnetTrainStation_MapScripts::
 
 
 GoldenrodMagnetTrainStationGentlemanScript::
-	msgbox GoldenrodMagnetTrainStationGentlemanScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodMagnetTrainStation_Text_GoldenrodMagnetTrainStationGentlemanText, MSGBOX_NPC
 	return
 
 
@@ -24,8 +24,7 @@ GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodMagnetTrainStationOfficerScript_DecidedNotToRide
-	@ TODO: checkitem PASS
-	setvar VAR_RESULT, FALSE
+	checkitem ITEM_PASS, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodMagnetTrainStationOfficerScript_PassNotInBag
 	message GoldenrodMagnetTrainStationOfficerRightThisWayText
@@ -45,19 +44,7 @@ GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron::
 	releaseall
 	end
 
-GoldenrodMagnetTrainStationOfficerTheTrainHasntComeInText:
-	.string "The train hasn't\n"
-	.string "come in…\p"
-	.string "I know! I'll carry\n"
-	.string "the passengers on\l"
-	.string "my back!\p"
-	.string "That won't work.$"
 
-GoldenrodMagnetTrainStationOfficerAreYouComingAboardText:
-	.string "We'll soon depart\n"
-	.string "for SAFFRON.\p"
-	.string "Are you coming\n"
-	.string "aboard?$"
 
 GoldenrodMagnetTrainStationOfficerScript_DecidedNotToRide::
 	message GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText
@@ -75,11 +62,6 @@ GoldenrodMagnetTrainStationOfficerScript_PassNotInBag::
 	releaseall
 	end
 
-GoldenrodMagnetTrainStationOfficerRightThisWayText:
-	.string "May I see your\n"
-	.string "rail PASS, please?\p"
-	.string "OK. Right this\n"
-	.string "way, please.$"
 
 GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement:
 	walk_up
@@ -103,13 +85,7 @@ GoldenrodMagnetTrainStationOfficerScript_MovementBoardTheTrain:
 	face_down
 	step_end
 
-GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText:
-	.string "We hope to see you\n"
-	.string "again!$"
 
-GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText:
-	.string "Sorry. You don't\n"
-	.string "have a rail PASS.$"
 
 GoldenrodMagnetTrainStation_Script_ArriveFromSaffron::
 	lockall
@@ -141,19 +117,3 @@ GoldenrodMagnetTrainStationOfficerReturnToBoardingGateMovement:
 	walk_down
 	walk_down
 	step_end
-
-GoldenrodMagnetTrainStationOfficerArrivedInGoldenrodText:
-	.string "We have arrived in\n"
-	.string "GOLDENROD.\p"
-	.string "We hope to see you\n"
-	.string "again.$"
-
-GoldenrodMagnetTrainStationGentlemanScript_Text_0:
-	.string "I'm the PRESIDENT.\p"
-	.string "My dream was to\n"
-	.string "build a train that\p"
-	.string "is faster than any\n"
-	.string "POKéMON.\p"
-	.string "It really brings\n"
-	.string "JOHTO much closer\l"
-	.string "to KANTO.$"

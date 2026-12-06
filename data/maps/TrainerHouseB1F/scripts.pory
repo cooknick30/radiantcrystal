@@ -16,8 +16,6 @@ TrainerHouseB1F_ObjectEvent::
 	releaseall
 	end
 
-TrainerHouseB1F_ObjectEventText:
-	.string "Object event$"
 
 TrainerHouseB1F_TrainerName_CAL2:
 	.string "CAL$"
@@ -44,12 +42,6 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_FoughtTooManyTimes::
 	releaseall
 	end
 
-TrainerHouseB1FIntroText:
-	.string "Hi. Welcome to our\n"
-	.string "TRAINING HALL.\p"
-	.string "You may battle a\n"
-	.string "trainer once per\l"
-	.string "day.$"
 
 TrainerHouseB1F_TrainerName_CAL3:
 	.string "CAL$"
@@ -87,26 +79,13 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_GotName::
 	goto_if_eq TrainerHouseB1F_TrainerHouseReceptionistScript_End
 	goto TrainerHouseB1F_TrainerHouseReceptionistScript_NoSpecialBattle
 
-TrainerHouseB1FSecondChallengeDeniedText:
-	.string "I'm sorry.\n"
-	.string "This would be your\p"
-	.string "second time today.\n"
-	.string "You're permitted\p"
-	.string "to enter just once\n"
-	.string "a day.$"
 
 TrainerHouseB1F_Movement_TrainerHouseTurnBack:
 	walk_right
 	face_left
 	step_end
 
-TrainerHouseB1FYourOpponentIsText:
-	.string "{STR_VAR_1} is your\n"
-	.string "opponent today.$"
 
-TrainerHouseB1FAskWantToBattleText:
-	.string "Would you like to\n"
-	.string "battle?$"
 
 TrainerHouseB1F_TrainerHouseReceptionistScript_Declined::
 	message TrainerHouseB1FPleaseComeAgainText
@@ -118,11 +97,6 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_Declined::
 	releaseall
 	end
 
-TrainerHouseB1FGoRightInText:
-	.string "Please go right\n"
-	.string "through.\p"
-	.string "You may begin\n"
-	.string "right away.$"
 
 TrainerHouseB1F_Movement_EnterTrainerHouseBattleRoom:
 	walk_left
@@ -140,19 +114,12 @@ TrainerHouseB1F_Movement_EnterTrainerHouseBattleRoom:
 	face_right
 	step_end
 
-TrainerHouseB1FCalBeforeText:
-	.string "I traveled out\n"
-	.string "here just so I\l"
-	.string "could battle you.$"
 
 TrainerHouseB1F_TrainerHouseReceptionistScript_NoSpecialBattle::
 	setvar VAR_LAST_TALKED, 2
 	trainerbattle_no_intro TRAINER_CAL_CAL_3, TrainerHouseB1FCalBeatenText
 	goto TrainerHouseB1F_TrainerHouseReceptionistScript_End
 
-TrainerHouseB1FCalBeatenText:
-	.string "I lost…\n"
-	.string "Darn…$"
 
 TrainerHouseB1F_TrainerHouseReceptionistScript_End::
 	applymovement OBJ_EVENT_ID_PLAYER, TrainerHouseB1F_Movement_ExitTrainerHouseBattleRoom
@@ -160,11 +127,6 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_End::
 	releaseall
 	end
 
-TrainerHouseB1FPleaseComeAgainText:
-	.string "Sorry. Only those\n"
-	.string "trainers who will\p"
-	.string "be battling are\n"
-	.string "allowed to go in.$"
 
 TrainerHouseB1F_Movement_ExitTrainerHouseBattleRoom:
 	walk_up

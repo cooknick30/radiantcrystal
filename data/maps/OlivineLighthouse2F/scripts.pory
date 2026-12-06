@@ -10,14 +10,7 @@ OlivineLighthouse2F_TrainerSailorHuey::
 	trainerbattle_single TRAINER_SAILOR_HUEY_1, OlivineLighthouse2F_SailorHueySeenText, OlivineLighthouse2F_SailorHueyBeatenText
 	goto OlivineLighthouse2F_TrainerSailorHuey_Script
 
-OlivineLighthouse2F_SailorHueySeenText:
-	.string "Men of the sea are\n"
-	.string "always spoiling\l"
-	.string "for a good fight!$"
 
-OlivineLighthouse2F_SailorHueyBeatenText:
-	.string "Urf!\n"
-	.string "I lose!$"
 
 OlivineLighthouse2F_TrainerSailorHuey_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_SAILOR_HUEY
@@ -147,24 +140,12 @@ OlivineLighthouse2F_TrainerSailorHuey_PackFull::
 	setflag FLAG_HUEY_PROTEIN
 	goto Crystal_Std_PackFullMScript
 
-OlivineLighthouse2F_SailorHueyGiveProteinText:
-	.string "Man! You're as\n"
-	.string "tough as ever!\p"
-	.string "Anyway, here's\n"
-	.string "that medicine from\l"
-	.string "before.$"
 
 OlivineLighthouse2F_TrainerGentlemanAlfred::
 	trainerbattle_single TRAINER_GENTLEMAN_ALFRED, OlivineLighthouse2F_GentlemanAlfredSeenText, OlivineLighthouse2F_GentlemanAlfredBeatenText
 	goto OlivineLighthouse2F_TrainerGentlemanAlfred_Script
 
-OlivineLighthouse2F_GentlemanAlfredSeenText:
-	.string "Hm? This is no\n"
-	.string "place for playing.$"
 
-OlivineLighthouse2F_GentlemanAlfredBeatenText:
-	.string "Ah! I can see that\n"
-	.string "you're serious.$"
 
 OlivineLighthouse2F_TrainerGentlemanAlfred_Script::
 	message OlivineLighthouse2F_GentlemanAlfredAfterBattleText
@@ -174,13 +155,5 @@ OlivineLighthouse2F_TrainerGentlemanAlfred_Script::
 	releaseall
 	end
 
-OlivineLighthouse2F_GentlemanAlfredAfterBattleText:
-	.string "Up top is a POKé-\n"
-	.string "MON that keeps the\l"
-	.string "LIGHTHOUSE lit.\p"
-	.string "But I hear that\n"
-	.string "it's sick now and\p"
-	.string "can't be cured by\n"
-	.string "ordinary medicine.$"
 
 `

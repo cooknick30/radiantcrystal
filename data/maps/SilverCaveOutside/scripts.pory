@@ -7,12 +7,11 @@ mapscripts SilverCaveOutside_MapScripts {
 }
 
 script MtSilverPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 script MtSilverSign {
-    msgbox("MT.SILVER", MSGBOX_SIGN)
+    msgbox(SilverCaveOutside_Text_MtSilverSignText, MSGBOX_SIGN)
 }
 
 raw `

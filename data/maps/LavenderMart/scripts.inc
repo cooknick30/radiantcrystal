@@ -3,12 +3,12 @@ LavenderMart_MapScripts::
 
 
 LavenderMartPokefanMScript::
-	msgbox LavenderMartPokefanMScript_Text_0, MSGBOX_NPC
+	msgbox LavenderMart_Text_LavenderMartPokefanMText, MSGBOX_NPC
 	return
 
 
 LavenderMartRockerScript::
-	msgbox LavenderMartRockerScript_Text_0, MSGBOX_NPC
+	msgbox LavenderMart_Text_LavenderMartRockerText, MSGBOX_NPC
 	return
 
 
@@ -33,21 +33,3 @@ LavenderMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-LavenderMartPokefanMScript_Text_0:
-	.string "REPEL is a neces-\n"
-	.string "sity if you are\p"
-	.string "going to explore a\n"
-	.string "cave.\p"
-	.string "Even though I like\n"
-	.string "exploring, I still\p"
-	.string "haven't made it to\n"
-	.string "all the caves.$"
-
-LavenderMartRockerScript_Text_0:
-	.string "I heard about a\n"
-	.string "craftsman who\p"
-	.string "makes custom BALLS\n"
-	.string "in the JOHTO town\p"
-	.string "of AZALEA. I wish\n"
-	.string "I had some.$"

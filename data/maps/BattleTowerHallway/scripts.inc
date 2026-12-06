@@ -117,9 +117,6 @@ BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo90100Room:
 	face_right
 	step_end
 
-BattleTowerHallway_Text_PleaseStepThisWay:
-	.string "Please step this\n"
-	.string "way.$"
 
 BattleTowerHallway_MovementData_BattleTowerHallwayPlayerEntersBattleRoom:
 	walk_up

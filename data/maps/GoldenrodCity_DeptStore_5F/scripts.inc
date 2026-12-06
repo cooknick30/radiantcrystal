@@ -4,17 +4,17 @@ GoldenrodCity_DeptStore_5F_MapScripts::
 
 
 GoldenrodDeptStore5FLassScript::
-	msgbox GoldenrodDeptStore5FLassScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore5F_Text_GoldenrodDeptStore5FLassText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore5FPokefanMScript::
-	msgbox GoldenrodDeptStore5FPokefanMScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore5F_Text_GoldenrodDeptStore5FPokefanMText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore5FDirectory::
-	msgbox GoldenrodDeptStore5FDirectory_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStore5F_Text_GoldenrodDeptStore5FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -139,16 +139,7 @@ GoldenrodDeptStore5F_Carrie_NotGBC::
 	releaseall
 	end
 
-GoldenrodDeptStore5FCarrieMysteryGiftExplanationText:
-	.string "MYSTERY GIFT.\p"
-	.string "With just a\n"
-	.string "little beep, you\l"
-	.string "get a gift.$"
 
-GoldenrodDeptStore5FCarrieMysteryGiftRequiresGBCText:
-	.string "The MYSTERY GIFT\n"
-	.string "option requires a\l"
-	.string "Game Boy Color.$"
 
 GoldenrodDeptStore5FReceptionistScript::
 	lock
@@ -171,9 +162,6 @@ GoldenrodDeptStore5FReceptionistScript_EventIsOver::
 	waitbuttonpress
 	goto GoldenrodDeptStore5FReceptionistScript_Done
 
-GoldenrodDeptStore5FReceptionistOhYourMonDotDotDotText:
-	.string "Hello. Oh, your\n"
-	.string "POKéMON…$"
 
 GoldenrodDeptStore5FReceptionistScript_VeryHappy::
 	message GoldenrodDeptStore5FReceptionistThisMoveShouldBePerfectText
@@ -207,55 +195,15 @@ GoldenrodDeptStore5FReceptionistScript_NotVeryHappy::
 	releaseall
 	end
 
-GoldenrodDeptStore5FReceptionistThereAreTMsPerfectForMonText:
-	.string "There are sure to\n"
-	.string "be TMs that are\p"
-	.string "just perfect for\n"
-	.string "your POKéMON.$"
 
 GoldenrodDeptStore5FReceptionistScript_Done::
 	closemessage
 	releaseall
 	end
 
-GoldenrodDeptStore5FReceptionistThisMoveShouldBePerfectText:
-	.string "It's very attached\n"
-	.string "to you.\p"
-	.string "This move should\n"
-	.string "be perfect for a\l"
-	.string "pair like you.$"
 
-GoldenrodDeptStore5FReceptionistItsAdorableText:
-	.string "It's adorable!\p"
-	.string "You should teach\n"
-	.string "it good TM moves.$"
 
-GoldenrodDeptStore5FReceptionistItLooksEvilHowAboutThisTMText:
-	.string "It looks evil. How\n"
-	.string "about this TM for\l"
-	.string "it?$"
 
 GoldenrodDeptStore5FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript
-
-GoldenrodDeptStore5FLassScript_Text_0:
-	.string "On Sundays, a lady\n"
-	.string "comes to check out\l"
-	.string "POKéMON.\p"
-	.string "She even gives\n"
-	.string "away TMs!$"
-
-GoldenrodDeptStore5FPokefanMScript_Text_0:
-	.string "You can't rename a\n"
-	.string "POKéMON you get in\l"
-	.string "a trade.\p"
-	.string "The name is a re-\n"
-	.string "flection of the\p"
-	.string "original trainer's\n"
-	.string "feelings for it.$"
-
-GoldenrodDeptStore5FDirectory_Text_0:
-	.string "Customize Your\n"
-	.string "POKéMON\p"
-	.string "5F TM CORNER$"

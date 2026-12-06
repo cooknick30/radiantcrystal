@@ -6,14 +6,7 @@ mapscripts CeruleanPokecenter1F_MapScripts {
 }
 
 script CeruleanPokecenter1FGymGuideScript {
-    msgbox("The MAGNET TRAIN\n"
-           "travels at over\p"
-           "340 mph. It goes\n"
-           "between KANTO and\p"
-           "JOHTO in almost no\n"
-           "time at all.\p"
-           "It really makes\n"
-           "JOHTO accessible.", MSGBOX_NPC)
+    msgbox(CeruleanPokecenter1F_Text_CeruleanPokecenter1FGymGuideText, MSGBOX_NPC)
 }
 
 raw `
@@ -43,22 +36,6 @@ CeruleanPokecenter1FSuperNerdScript_mobile::
 	releaseall
 	end
 
-CeruleanPokecenter1FSuperNerdText:
-	.string "For battles, I'd\n"
-	.string "much rather use\p"
-	.string "POKéMON I've been\n"
-	.string "raising, even if\p"
-	.string "they're weaker\n"
-	.string "than some newly\l"
-	.string "caught POKéMON.$"
 
-CeruleanPokecenter1FSuperNerdText_Mobile:
-	.string "Do you battle by\n"
-	.string "mobile phone?\p"
-	.string "If time runs out\n"
-	.string "during a battle,\p"
-	.string "waiting to see who\n"
-	.string "won is really\l"
-	.string "nerve wracking.$"
 
 `

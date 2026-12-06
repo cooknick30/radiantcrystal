@@ -6,25 +6,11 @@ mapscripts GoldenrodCity_House2_MapScripts {
 }
 
 script GoldenrodPPSpeechHouseFisherScript {
-    msgbox("Once while I was\n"
-           "battling, my\p"
-           "POKéMON couldn't\n"
-           "make any moves.\p"
-           "The POWER POINTS,\n"
-           "or PP, of its\p"
-           "moves were all\n"
-           "gone.", MSGBOX_NPC)
+    msgbox(GoldenrodPPSpeechHouse_Text_GoldenrodPPSpeechHouseFisherText, MSGBOX_NPC)
 }
 
 script GoldenrodPPSpeechHouseLassScript {
-    msgbox("Sometimes, a\n"
-           "healthy POKéMON\p"
-           "may be unable to\n"
-           "use its moves.\p"
-           "If that happens,\n"
-           "heal it at a POKé-\l"
-           "MON CENTER or use\l"
-           "an item.", MSGBOX_NPC)
+    msgbox(GoldenrodPPSpeechHouse_Text_GoldenrodPPSpeechHouseLassText, MSGBOX_NPC)
 }
 
 raw `

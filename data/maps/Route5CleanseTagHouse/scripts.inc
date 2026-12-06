@@ -3,7 +3,7 @@ Route5CleanseTagHouse_MapScripts::
 
 
 Route5CleanseTagHouseTeacherScript::
-	msgbox Route5CleanseTagHouseTeacherScript_Text_0, MSGBOX_NPC
+	msgbox Route5CleanseTagHouse_Text_Route5CleanseTagHouseTeacherText, MSGBOX_NPC
 	return
 
 
@@ -26,32 +26,13 @@ Route5CleanseTagHouseGrannyScript_GotCleanseTag::
 	waitbuttonpress
 	goto Route5CleanseTagHouseGrannyScript_NoRoom
 
-Route5CleanseTagHouseGrannyText1:
-	.string "Eeyaaaah!\p"
-	.string "I sense a sinister\n"
-	.string "shadow hovering\l"
-	.string "over you.\p"
-	.string "Take this to ward\n"
-	.string "it off!$"
 
 Route5CleanseTagHouseGrannyScript_NoRoom::
 	closemessage
 	releaseall
 	end
 
-Route5CleanseTagHouseGrannyText2:
-	.string "You were in mortal\n"
-	.string "danger, but you\l"
-	.string "are protected now.$"
 
 Route5CleanseTagHouse_HouseForSaleBookshelf::
 	lockall
 	goto Crystal_Std_DifficultBookshelfScript
-
-Route5CleanseTagHouseTeacherScript_Text_0:
-	.string "My grandma is into\n"
-	.string "warding off what\p"
-	.string "she believes to be\n"
-	.string "evil spirits.\p"
-	.string "I'm sorry that she\n"
-	.string "startled you.$"

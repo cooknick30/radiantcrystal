@@ -3,7 +3,7 @@ Route16Gate_MapScripts::
 
 
 Route16GateOfficerScript::
-	msgbox Route16GateOfficerScript_Text_0, MSGBOX_NPC
+	msgbox Route16Gate_Text_Route16GateOfficerText, MSGBOX_NPC
 	return
 
 
@@ -28,25 +28,8 @@ Route16GateBicycleCheck_NoBicycle::
 	releaseall
 	end
 
-Route16GateCannotPassText:
-	.string "Hey! Whoa! Stop!\p"
-	.string "You can't go out\n"
-	.string "on the CYCLING\p"
-	.string "ROAD without a\n"
-	.string "BICYCLE.$"
 
 Route16GateCannotPassMovement:
 	walk_right
 	face_left
 	step_end
-
-Route16GateOfficerScript_Text_0:
-	.string "CYCLING ROAD\n"
-	.string "starts here.\p"
-	.string "It's all downhill,\n"
-	.string "so it's totally\l"
-	.string "exhilarating.\p"
-	.string "It's a great sort\n"
-	.string "of feeling that\p"
-	.string "you can't get from\n"
-	.string "a ship or train.$"

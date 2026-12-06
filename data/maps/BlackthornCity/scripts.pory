@@ -7,82 +7,51 @@ mapscripts BlackthornCity_MapScripts {
 }
 
 script BlackthornGramps1Script {
-    msgbox("No. Only chosen\n"
-           "trainers may train\p"
-           "here.\n"
-           "Please leave.", MSGBOX_NPC)
+    msgbox(BlackthornCity_Text_BlackthornGrampsRefusesEntryText, MSGBOX_NPC)
 }
 
 script BlackthornGramps2Script {
-    msgbox("If CLAIR allows\n"
-           "it, her grand-\l"
-           "father--our MASTER\l"
-           "--will also.\p"
-           "You may enter.", MSGBOX_NPC)
+    msgbox(BlackthornCity_Text_BlackthornGrampsGrantsEntryText, MSGBOX_NPC)
 }
 
 script BlackthornCooltrainerF1Script {
-    msgbox("Are you going to\n"
-           "make your POKéMON\l"
-           "forget some moves?", MSGBOX_NPC)
+    msgbox(BlackthornCity_Text_BlackthornCooltrainerF1Text, MSGBOX_NPC)
 }
 
 script BlackthornYoungsterScript {
-    msgbox("Dragon masters all\n"
-           "come from the city\l"
-           "of BLACKTHORN.", MSGBOX_NPC)
+    msgbox(BlackthornCity_Text_BlackthornYoungsterText, MSGBOX_NPC)
 }
 
 script BlackthornCooltrainerF2Script {
-    msgbox("Wow, you came\n"
-           "through the ICE\l"
-           "PATH?\p"
-           "You must be a real\n"
-           "hotshot trainer!", MSGBOX_NPC)
+    msgbox(BlackthornCity_Text_BlackthornCooltrainerF2Text, MSGBOX_NPC)
 }
 
 script BlackthornCitySign {
-    msgbox("BLACKTHORN CITY\p"
-           "A Quiet Mountain\n"
-           "Retreat", MSGBOX_SIGN)
+    msgbox(BlackthornCity_Text_BlackthornCitySignText, MSGBOX_SIGN)
 }
 
 script BlackthornGymSign {
-    msgbox("BLACKTHORN CITY\n"
-           "POKéMON GYM\l"
-           "LEADER: CLAIR\p"
-           "The Blessed User\n"
-           "of Dragon POKéMON", MSGBOX_SIGN)
+    msgbox(BlackthornCity_Text_BlackthornGymSignText, MSGBOX_SIGN)
 }
 
 script MoveDeletersHouseSign {
-    msgbox("MOVE DELETER'S\n"
-           "HOUSE", MSGBOX_SIGN)
+    msgbox(BlackthornCity_Text_MoveDeletersHouseSignText, MSGBOX_SIGN)
 }
 
 script DragonDensSign {
-    msgbox("DRAGON'S DEN\n"
-           "AHEAD", MSGBOX_SIGN)
+    msgbox(BlackthornCity_Text_DragonDensSignText, MSGBOX_SIGN)
 }
 
 script BlackthornCityTrainerTips {
-    msgbox("TRAINER TIPS\p"
-           "A POKéMON holding\n"
-           "a MIRACLEBERRY\p"
-           "will cure itself\n"
-           "of any status\l"
-           "problem.", MSGBOX_SIGN)
+    msgbox(BlackthornCity_Text_BlackthornCityTrainerTipsText, MSGBOX_SIGN)
 }
 
 script BlackthornCityMartSign {
-    msgbox("For All Your\n"
-           "POKéMON Needs\p"
-           "POKéMON MART", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
 }
 
 script BlackthornCityPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -137,33 +106,8 @@ BlackthornCity_BlackthornSuperNerdScript_ClearedRadioTower::
 	releaseall
 	end
 
-BlackthornCity_Text_ClairIsOut:
-	.string "I am sorry.\p"
-	.string "CLAIR, our GYM\n"
-	.string "LEADER, entered\p"
-	.string "the DRAGON'S DEN\n"
-	.string "behind the GYM.\p"
-	.string "I have no idea\n"
-	.string "when our LEADER\l"
-	.string "will return.$"
 
-BlackthornCity_Text_ClairIsBeaten:
-	.string "You defeated\n"
-	.string "CLAIR?\p"
-	.string "That's amazing!\p"
-	.string "I've never heard\n"
-	.string "of her losing to\p"
-	.string "anyone other than\n"
-	.string "LANCE.$"
 
-BlackthornCity_Text_ClairIsIn:
-	.string "CLAIR, our GYM\n"
-	.string "LEADER, is waiting\l"
-	.string "for you.\p"
-	.string "However, it would\n"
-	.string "be impossible for\p"
-	.string "a run-of-the-mill\n"
-	.string "trainer to win.$"
 
 BlackthornCity_BlackthornBlackBeltScript::
 	lock
@@ -184,16 +128,7 @@ BlackthornCity_BlackthornBlackBeltScript_ClearedRadioTower::
 	releaseall
 	end
 
-BlackthornCity_BlackBeltText_WeirdRadio:
-	.string "My radio's busted?\n"
-	.string "Lately, I only get\l"
-	.string "this weird signal.$"
 
-BlackthornCity_BlackBeltText_VoicesInMyHead:
-	.string "Arooo! Voices in\n"
-	.string "my head!\p"
-	.string "Huh? I'm listening\n"
-	.string "to my radio!$"
 
 BlackthornCity_SantosScript::
 	lock
@@ -238,37 +173,14 @@ BlackthornCity_SantosScript_MetSantos::
 	releaseall
 	end
 
-BlackthornCity_MeetSantosText:
-	.string "SANTOS: …\p"
-	.string "It's Saturday…\p"
-	.string "I'm SANTOS of\n"
-	.string "Saturday…$"
 
-BlackthornCity_SantosSaturdayText:
-	.string "SANTOS: …\p"
-	.string "See you again on\n"
-	.string "another Saturday…\p"
-	.string "I won't have any\n"
-	.string "more gifts…$"
 
 BlackthornCity_SantosScript_Done::
 	closemessage
 	releaseall
 	end
 
-BlackthornCity_SantosNotSaturdayText:
-	.string "SANTOS: Today's\n"
-	.string "not Saturday…$"
 
-BlackthornCity_SantosGivesGiftText:
-	.string "You can have this…$"
 
-BlackthornCity_SantosGaveGiftText:
-	.string "SANTOS: …\p"
-	.string "SPELL TAG…\p"
-	.string "Ghost-type moves\n"
-	.string "get stronger…\p"
-	.string "It will frighten\n"
-	.string "you…$"
 
 `

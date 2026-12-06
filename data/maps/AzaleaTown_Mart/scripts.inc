@@ -3,12 +3,12 @@ AzaleaTown_Mart_MapScripts::
 
 
 AzaleaMartCooltrainerMScript::
-	msgbox AzaleaMartCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox AzaleaMart_Text_AzaleaMartCooltrainerMText, MSGBOX_NPC
 	return
 
 
 AzaleaMartBugCatcherScript::
-	msgbox AzaleaMartBugCatcherScript_Text_0, MSGBOX_NPC
+	msgbox AzaleaMart_Text_AzaleaMartBugCatcherText, MSGBOX_NPC
 	return
 
 
@@ -34,21 +34,3 @@ AzaleaMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-AzaleaMartCooltrainerMScript_Text_0:
-	.string "There's no GREAT\n"
-	.string "BALL here. POKé\p"
-	.string "BALLS will have\n"
-	.string "to do.\p"
-	.string "I wish KURT would\n"
-	.string "make me some of\l"
-	.string "his custom BALLS.$"
-
-AzaleaMartBugCatcherScript_Text_0:
-	.string "A GREAT BALL is\n"
-	.string "better for catch-\l"
-	.string "ing POKéMON than a\l"
-	.string "POKé BALL.\p"
-	.string "But KURT's might\n"
-	.string "be better some-\l"
-	.string "times.$"

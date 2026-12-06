@@ -13,22 +13,22 @@ Route42SuperPotion::
 
 
 Route42Sign1::
-	msgbox Route42Sign1_Text_0, MSGBOX_SIGN
+	msgbox Route42_Text_Route42Sign1Text, MSGBOX_SIGN
 	return
 
 
 MtMortarSign1::
-	msgbox MtMortarSign1_Text_0, MSGBOX_SIGN
+	msgbox Route42_Text_MtMortarSign1Text, MSGBOX_SIGN
 	return
 
 
 MtMortarSign2::
-	msgbox MtMortarSign1_Text_0, MSGBOX_SIGN
+	msgbox Route42_Text_MtMortarSign2Text, MSGBOX_SIGN
 	return
 
 
 Route42Sign2::
-	msgbox Route42Sign1_Text_0, MSGBOX_SIGN
+	msgbox Route42_Text_Route42Sign2Text, MSGBOX_SIGN
 	return
 
 
@@ -36,14 +36,7 @@ Route42_TrainerFisherTully::
 	trainerbattle_single TRAINER_FISHER_TULLY_1, Route42_FisherTullySeenText, Route42_FisherTullyBeatenText
 	goto Route42_TrainerFisherTully_Script
 
-Route42_FisherTullySeenText:
-	.string "Let me demonstrate\n"
-	.string "the power of the\l"
-	.string "POKéMON I caught!$"
 
-Route42_FisherTullyBeatenText:
-	.string "What? That's not\n"
-	.string "right.$"
 
 Route42_TrainerFisherTully_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_FISHER_TULLY
@@ -88,13 +81,6 @@ Route42_TrainerFisherTully_AskedAlready::
 	call Route42_TrainerFisherTully_AskNumber2_Call
 	goto Route42_TrainerFisherTully_AskForNumber
 
-Route42_FisherTullyAfterBattleText:
-	.string "I want to become\n"
-	.string "the trainer CHAMP\p"
-	.string "using the POKéMON\n"
-	.string "I caught.\p"
-	.string "That's the best\n"
-	.string "part of fishing!$"
 
 Route42_TrainerFisherTully_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -179,13 +165,7 @@ Route42_TrainerHikerBenjamin::
 	trainerbattle_single TRAINER_HIKER_BENJAMIN, Route42_HikerBenjaminSeenText, Route42_HikerBenjaminBeatenText
 	goto Route42_TrainerHikerBenjamin_Script
 
-Route42_HikerBenjaminSeenText:
-	.string "Ah, it's good to\n"
-	.string "be outside!\l"
-	.string "I feel so free!$"
 
-Route42_HikerBenjaminBeatenText:
-	.string "Gahahah!$"
 
 Route42_TrainerHikerBenjamin_Script::
 	message Route42_HikerBenjaminAfterBattleText
@@ -195,25 +175,12 @@ Route42_TrainerHikerBenjamin_Script::
 	releaseall
 	end
 
-Route42_HikerBenjaminAfterBattleText:
-	.string "Losing feels in-\n"
-	.string "significant if you\p"
-	.string "look up at the big\n"
-	.string "sky!$"
 
 Route42_TrainerPokemaniacShane::
 	trainerbattle_single TRAINER_POKEMANIAC_SHANE, Route42_PokemaniacShaneSeenText, Route42_PokemaniacShaneBeatenText
 	goto Route42_TrainerPokemaniacShane_Script
 
-Route42_PokemaniacShaneSeenText:
-	.string "HEY!\p"
-	.string "This is my secret\n"
-	.string "place! Get lost,\l"
-	.string "you outsider!$"
 
-Route42_PokemaniacShaneBeatenText:
-	.string "I should have used\n"
-	.string "my MOON STONE…$"
 
 Route42_TrainerPokemaniacShane_Script::
 	message Route42_PokemaniacShaneAfterBattleText
@@ -223,14 +190,6 @@ Route42_TrainerPokemaniacShane_Script::
 	releaseall
 	end
 
-Route42_PokemaniacShaneAfterBattleText:
-	.string "You're working on\n"
-	.string "a POKéDEX?\p"
-	.string "Wow, you must know\n"
-	.string "some pretty rare\l"
-	.string "POKéMON!\p"
-	.string "May I please see\n"
-	.string "it. Please?$"
 
 Route42_ObjectEvent::
 	lock
@@ -242,8 +201,6 @@ Route42_ObjectEvent::
 	releaseall
 	end
 
-Route42_ObjectEventText:
-	.string "Object event$"
 
 Route42SuicuneScript::
 	lockall
@@ -271,13 +228,3 @@ Route42SuicuneMovement:
 	jump_2_right
 	@ remove_sliding: no walking animation in Crystal; Emerald walks normally
 	step_end
-
-Route42Sign1_Text_0:
-	.string "ROUTE 42\p"
-	.string "ECRUTEAK CITY -\n"
-	.string "MAHOGANY TOWN$"
-
-MtMortarSign1_Text_0:
-	.string "MT.MORTAR\p"
-	.string "WATERFALL CAVE\n"
-	.string "INSIDE$"

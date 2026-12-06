@@ -3,12 +3,12 @@ Route33_MapScripts::
 
 
 Route33LassScript::
-	msgbox Route33LassScript_Text_0, MSGBOX_NPC
+	msgbox Route33_Text_Route33LassText, MSGBOX_NPC
 	return
 
 
 Route33Sign::
-	msgbox Route33Sign_Text_0, MSGBOX_SIGN
+	msgbox Route33_Text_Route33SignText, MSGBOX_SIGN
 	return
 
 
@@ -16,15 +16,7 @@ Route33_TrainerHikerAnthony::
 	trainerbattle_single TRAINER_ANTHONY_1, Route33_HikerAnthony2SeenText, Route33_HikerAnthony2BeatenText
 	goto Route33_TrainerHikerAnthony_Script
 
-Route33_HikerAnthony2SeenText:
-	.string "I came through the\n"
-	.string "tunnel, but I\p"
-	.string "still have plenty\n"
-	.string "of energy left.$"
 
-Route33_HikerAnthony2BeatenText:
-	.string "Whoa! You've got\n"
-	.string "more zip than me!$"
 
 Route33_TrainerHikerAnthony_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_HIKER_ANTHONY
@@ -70,10 +62,6 @@ Route33_TrainerHikerAnthony_AskAgain::
 	call Route33_TrainerHikerAnthony_AskNumber2_Call
 	goto Route33_TrainerHikerAnthony_AskForPhoneNumber
 
-Route33_HikerAnthony2AfterText:
-	.string "We HIKERS are at\n"
-	.string "our best in the\l"
-	.string "mountains.$"
 
 Route33_TrainerHikerAnthony_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -117,13 +105,6 @@ Route33_TrainerHikerAnthony_LoadFight0::
 	releaseall
 	end
 
-Route33_HikerAnthonyDunsparceText:
-	.string "Hey, did you get a\n"
-	.string "DUNSPARCE?\p"
-	.string "I caught one too.\p"
-	.string "Take a look at it\n"
-	.string "in the light. It's\l"
-	.string "got a funny face!$"
 
 Route33_TrainerHikerAnthony_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2MScript_Call
@@ -163,17 +144,3 @@ Route33_TrainerHikerAnthony_LoadFight1::
 	clearflag FLAG_ENGINE_ANTHONY_READY_FOR_REMATCH
 	releaseall
 	end
-
-Route33LassScript_Text_0:
-	.string "Pant, pant…\p"
-	.string "I finally got\n"
-	.string "through that cave.\p"
-	.string "It was much bigger\n"
-	.string "than I'd expected.\p"
-	.string "I got too tired to\n"
-	.string "explore the whole\p"
-	.string "thing, so I came\n"
-	.string "outside.$"
-
-Route33Sign_Text_0:
-	.string "ROUTE 33$"

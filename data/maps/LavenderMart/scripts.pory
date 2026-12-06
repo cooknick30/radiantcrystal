@@ -6,23 +6,11 @@ mapscripts LavenderMart_MapScripts {
 }
 
 script LavenderMartPokefanMScript {
-    msgbox("REPEL is a neces-\n"
-           "sity if you are\p"
-           "going to explore a\n"
-           "cave.\p"
-           "Even though I like\n"
-           "exploring, I still\p"
-           "haven't made it to\n"
-           "all the caves.", MSGBOX_NPC)
+    msgbox(LavenderMart_Text_LavenderMartPokefanMText, MSGBOX_NPC)
 }
 
 script LavenderMartRockerScript {
-    msgbox("I heard about a\n"
-           "craftsman who\p"
-           "makes custom BALLS\n"
-           "in the JOHTO town\p"
-           "of AZALEA. I wish\n"
-           "I had some.", MSGBOX_NPC)
+    msgbox(LavenderMart_Text_LavenderMartRockerText, MSGBOX_NPC)
 }
 
 raw `

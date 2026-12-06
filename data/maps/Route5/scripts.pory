@@ -6,20 +6,13 @@ mapscripts Route5_MapScripts {
 }
 
 script Route5PokefanMScript {
-    msgbox("The road is closed\n"
-           "until the problem\p"
-           "at the POWER PLANT\n"
-           "is solved.", MSGBOX_NPC)
+    msgbox(Route5_Text_Route5PokefanMText, MSGBOX_NPC)
 }
 
 script Route5UndergroundPathSign {
-    msgbox("UNDERGROUND PATH\p"
-           "CERULEAN CITY -\n"
-           "VERMILION CITY", MSGBOX_SIGN)
+    msgbox(Route5_Text_Route5UndergroundPathSignText, MSGBOX_SIGN)
 }
 
 script HouseForSaleSign {
-    msgbox("What's this?\p"
-           "House for Sale…\n"
-           "Nobody lives here.", MSGBOX_SIGN)
+    msgbox(Route5_Text_HouseForSaleSignText, MSGBOX_SIGN)
 }

@@ -4,12 +4,12 @@ Route31_MapScripts::
 
 
 Route31YoungsterScript::
-	msgbox Route31YoungsterScript_Text_0, MSGBOX_NPC
+	msgbox Route31_Text_Route31YoungsterText, MSGBOX_NPC
 	return
 
 
 Route31CooltrainerMScript::
-	msgbox Route31CooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox Route31_Text_Route31CooltrainerMText, MSGBOX_NPC
 	return
 
 
@@ -24,12 +24,12 @@ Route31PokeBall::
 
 
 Route31Sign::
-	msgbox Route31Sign_Text_0, MSGBOX_SIGN
+	msgbox Route31_Text_Route31SignText, MSGBOX_SIGN
 	return
 
 
 DarkCaveSign::
-	msgbox DarkCaveSign_Text_0, MSGBOX_SIGN
+	msgbox Route31_Text_DarkCaveSignText, MSGBOX_SIGN
 	return
 
 
@@ -81,38 +81,13 @@ Route31MailRecipientScript_TryGiveKenya::
 	setflag FLAG_GOT_TM50_NIGHTMARE
 	goto Route31MailRecipientScript_DescribeNightmare
 
-Route31_Text_Route31SleepyMan:
-	.string "… Hnuurg… Huh?\p"
-	.string "I walked too far\n"
-	.string "today looking for\l"
-	.string "POKéMON.\p"
-	.string "My feet hurt and\n"
-	.string "I'm sleepy…\p"
-	.string "If I were a wild\n"
-	.string "POKéMON, I'd be\l"
-	.string "easy to catch…\p"
-	.string "…Zzzz…$"
 
-Route31_Text_Route31DescribeNightmare:
-	.string "TM50 is NIGHTMARE.\p"
-	.string "It's a wicked move\n"
-	.string "that steadily cuts\p"
-	.string "the HP of a sleep-\n"
-	.string "ing enemy.\p"
-	.string "Ooooh…\n"
-	.string "That's scary…\p"
-	.string "I don't want to\n"
-	.string "have bad dreams.$"
 
 Route31MailRecipientScript_NoRoomForItems::
 	closemessage
 	releaseall
 	end
 
-Route31_Text_Route31SleepyManGotMail:
-	.string "…Zzzz… Huh?\p"
-	.string "What's that? You\n"
-	.string "have MAIL for me?$"
 
 Route31MailRecipientScript_WrongMail::
 	message Route31_Text_Route31WrongMail
@@ -146,59 +121,17 @@ Route31MailRecipientScript_LastMon::
 	releaseall
 	end
 
-Route31_Text_Route31HandOverMailMon:
-	.string "{PLAYER} handed\n"
-	.string "over the POKéMON\l"
-	.string "holding the MAIL.$"
 
-Route31_Text_Route31ReadingMail:
-	.string "Let's see…\p"
-	.string "…DARK CAVE leads\n"
-	.string "to another road…\p"
-	.string "That's good to\n"
-	.string "know.\p"
-	.string "Thanks for bring-\n"
-	.string "ing this to me.\p"
-	.string "My friend's a good\n"
-	.string "guy, and you're\l"
-	.string "swell too!\p"
-	.string "I'd like to do\n"
-	.string "something good in\l"
-	.string "return too!\p"
-	.string "I know! I want you\n"
-	.string "to have this!$"
 
-Route31_Text_Route31WrongMail:
-	.string "This MAIL isn't\n"
-	.string "for me.$"
 
-Route31_Text_Route31DeclinedToHandOverMail:
-	.string "What? You don't\n"
-	.string "want anything?$"
 
-Route31_Text_Route31MissingMail:
-	.string "Why is this POKé-\n"
-	.string "MON so special?\p"
-	.string "It doesn't have\n"
-	.string "any MAIL.$"
 
-Route31_Text_Route31CantTakeLastMon:
-	.string "If I take that\n"
-	.string "POKéMON from you,\p"
-	.string "what are you going\n"
-	.string "to use in battle?$"
 
 Route31_TrainerBugCatcherWade1::
 	trainerbattle_single TRAINER_WADE_1, Route31_BugCatcherWade1SeenText, Route31_BugCatcherWade1BeatenText
 	goto Route31_TrainerBugCatcherWade1_Script
 
-Route31_BugCatcherWade1SeenText:
-	.string "I caught a bunch\n"
-	.string "of POKéMON. Let me\l"
-	.string "battle with you!$"
 
-Route31_BugCatcherWade1BeatenText:
-	.string "Awwwww…$"
 
 Route31_TrainerBugCatcherWade1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_BUG_CATCHER_WADE
@@ -244,14 +177,6 @@ Route31_TrainerBugCatcherWade1_AskAgain::
 	call Route31_TrainerBugCatcherWade1_AskAgainSTD_Call
 	goto Route31_TrainerBugCatcherWade1_Continue
 
-Route31_BugCatcherWade1AfterText:
-	.string "You can catch\n"
-	.string "POKéMON even if\p"
-	.string "you have six with\n"
-	.string "you.\p"
-	.string "If you catch one,\n"
-	.string "it'll go to your\l"
-	.string "BOX automatically.$"
 
 Route31_TrainerBugCatcherWade1_AskPhoneNumberSTD_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -370,27 +295,3 @@ Route31_TrainerBugCatcherWade1_Done::
 
 Route31_TrainerBugCatcherWade1_PackFullSTD::
 	goto Crystal_Std_PackFullMScript
-
-Route31YoungsterScript_Text_0:
-	.string "I found a good\n"
-	.string "POKéMON in DARK\l"
-	.string "CAVE.\p"
-	.string "I'm going to raise\n"
-	.string "it to take on\l"
-	.string "FALKNER.\p"
-	.string "He's the leader of\n"
-	.string "VIOLET CITY's GYM.$"
-
-Route31CooltrainerMScript_Text_0:
-	.string "DARK CAVE…\p"
-	.string "If POKéMON could\n"
-	.string "light it up, I'd\l"
-	.string "explore it.$"
-
-Route31Sign_Text_0:
-	.string "ROUTE 31\p"
-	.string "VIOLET CITY -\n"
-	.string "CHERRYGROVE CITY$"
-
-DarkCaveSign_Text_0:
-	.string "DARK CAVE$"

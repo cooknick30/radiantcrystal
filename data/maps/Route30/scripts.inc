@@ -3,7 +3,7 @@ Route30_MapScripts::
 
 
 Route30CooltrainerFScript::
-	msgbox Route30CooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox Route30_Text_Route30CooltrainerFText, MSGBOX_NPC
 	return
 
 
@@ -13,22 +13,22 @@ Route30Antidote::
 
 
 Route30Sign::
-	msgbox Route30Sign_Text_0, MSGBOX_SIGN
+	msgbox Route30_Text_Route30SignText, MSGBOX_SIGN
 	return
 
 
 MrPokemonsHouseDirectionsSign::
-	msgbox MrPokemonsHouseDirectionsSign_Text_0, MSGBOX_SIGN
+	msgbox Route30_Text_MrPokemonsHouseDirectionsSignText, MSGBOX_SIGN
 	return
 
 
 MrPokemonsHouseSign::
-	msgbox MrPokemonsHouseSign_Text_0, MSGBOX_SIGN
+	msgbox Route30_Text_MrPokemonsHouseSignText, MSGBOX_SIGN
 	return
 
 
 Route30TrainerTips::
-	msgbox Route30TrainerTips_Text_0, MSGBOX_SIGN
+	msgbox Route30_Text_Route30TrainerTipsText, MSGBOX_SIGN
 	return
 
 
@@ -56,9 +56,6 @@ Route30_YoungsterJoey_ImportantBattleScript::
 	releaseall
 	end
 
-Route30_Text_UseTackle:
-	.string "Go, RATTATA!\p"
-	.string "TACKLE!$"
 
 Route30_JoeysRattataAttacksMovement:
 	lock_facing_direction
@@ -66,10 +63,6 @@ Route30_JoeysRattataAttacksMovement:
 	walk_fast_down
 	step_end
 
-Route30_Text_ThisIsABigBattle:
-	.string "What? This is a\n"
-	.string "big battle!\l"
-	.string "Leave me alone!$"
 
 Route30_MikeysRattataAttacksMovement:
 	lock_facing_direction
@@ -81,17 +74,7 @@ Route30_TrainerYoungsterJoey::
 	trainerbattle_single TRAINER_JOEY_1, Route30_YoungsterJoey1SeenText, Route30_YoungsterJoey1BeatenText
 	goto Route30_TrainerYoungsterJoey_Script
 
-Route30_YoungsterJoey1SeenText:
-	.string "I just lost, so\n"
-	.string "I'm trying to find\l"
-	.string "more POKéMON.\p"
-	.string "Wait! You look\n"
-	.string "weak! Come on,\l"
-	.string "let's battle!$"
 
-Route30_YoungsterJoey1BeatenText:
-	.string "Ack! I lost again!\n"
-	.string "Doggone it!$"
 
 Route30_TrainerYoungsterJoey_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_YOUNGSTER_JOEY
@@ -128,14 +111,6 @@ Route30_TrainerYoungsterJoey_AskAgain::
 	call Route30_TrainerYoungsterJoey_AskNumber2_Call
 	goto Route30_TrainerYoungsterJoey_RequestNumber
 
-Route30_YoungsterJoey1AfterText:
-	.string "Do I have to have\n"
-	.string "more POKéMON in\p"
-	.string "order to battle\n"
-	.string "better?\p"
-	.string "No! I'm sticking\n"
-	.string "with this one no\l"
-	.string "matter what!$"
 
 Route30_TrainerYoungsterJoey_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -246,30 +221,12 @@ Route30_TrainerYoungsterJoey_PackFull::
 	setflag FLAG_JOEY_HP_UP
 	goto Crystal_Std_PackFullMScript
 
-Route30_YoungsterJoeyText_GiveHPUpAfterBattle:
-	.string "I lost again…\n"
-	.string "Gee, you're tough!\p"
-	.string "Oh yeah, I almost\n"
-	.string "forgot that I had\l"
-	.string "to give you this.\p"
-	.string "Use it to get even\n"
-	.string "tougher, OK?\p"
-	.string "I'm going to get\n"
-	.string "tougher too.$"
 
 Route30_TrainerYoungsterMikey::
 	trainerbattle_single TRAINER_MIKEY, Route30_YoungsterMikeySeenText, Route30_YoungsterMikeyBeatenText
 	goto Route30_TrainerYoungsterMikey_Script
 
-Route30_YoungsterMikeySeenText:
-	.string "You're a POKéMON\n"
-	.string "trainer, right?\p"
-	.string "Then you have to\n"
-	.string "battle!$"
 
-Route30_YoungsterMikeyBeatenText:
-	.string "That's strange.\n"
-	.string "I won before.$"
 
 Route30_TrainerYoungsterMikey_Script::
 	message Route30_YoungsterMikeyAfterText
@@ -279,26 +236,12 @@ Route30_TrainerYoungsterMikey_Script::
 	releaseall
 	end
 
-Route30_YoungsterMikeyAfterText:
-	.string "Becoming a good\n"
-	.string "trainer is really\l"
-	.string "tough.\p"
-	.string "I'm going to bat-\n"
-	.string "tle other people\l"
-	.string "to get better.$"
 
 Route30_TrainerBugCatcherDon::
 	trainerbattle_single TRAINER_DON, Route30_BugCatcherDonSeenText, Route30_BugCatcherDonBeatenText
 	goto Route30_TrainerBugCatcherDon_Script
 
-Route30_BugCatcherDonSeenText:
-	.string "Instead of a bug\n"
-	.string "POKéMON, I found\l"
-	.string "a trainer!$"
 
-Route30_BugCatcherDonBeatenText:
-	.string "Argh! You're too\n"
-	.string "strong!$"
 
 Route30_TrainerBugCatcherDon_Script::
 	message Route30_BugCatcherDonAfterText
@@ -308,12 +251,6 @@ Route30_TrainerBugCatcherDon_Script::
 	releaseall
 	end
 
-Route30_BugCatcherDonAfterText:
-	.string "I ran out of POKé\n"
-	.string "BALLS while I was\l"
-	.string "catching POKéMON.\p"
-	.string "I should've bought\n"
-	.string "some more…$"
 
 Route30YoungsterScript::
 	lock
@@ -334,15 +271,7 @@ Route30YoungsterScript_CompletedEggQuest::
 	releaseall
 	end
 
-Route30YoungsterText_DirectionsToMrPokemonsHouse:
-	.string "MR.POKéMON's\n"
-	.string "house? It's a bit\l"
-	.string "farther ahead.$"
 
-Route30YoungsterText_EveryoneIsBattling:
-	.string "Everyone's having\n"
-	.string "fun battling!\l"
-	.string "You should too!$"
 
 Route30_ObjectEvent::
 	lock
@@ -353,32 +282,3 @@ Route30_ObjectEvent::
 	closemessage
 	releaseall
 	end
-
-Route30_ObjectEventText:
-	.string "Object event$"
-
-Route30CooltrainerFScript_Text_0:
-	.string "I'm not a trainer.\p"
-	.string "But if you look\n"
-	.string "one in the eyes,\l"
-	.string "prepare to battle.$"
-
-Route30Sign_Text_0:
-	.string "ROUTE 30\p"
-	.string "VIOLET CITY -\n"
-	.string "CHERRYGROVE CITY$"
-
-MrPokemonsHouseDirectionsSign_Text_0:
-	.string "MR.POKéMON'S HOUSE\n"
-	.string "STRAIGHT AHEAD!$"
-
-MrPokemonsHouseSign_Text_0:
-	.string "MR.POKéMON'S HOUSE$"
-
-Route30TrainerTips_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "No stealing other\n"
-	.string "people's POKéMON!\p"
-	.string "POKé BALLS are to\n"
-	.string "be thrown only at\l"
-	.string "wild POKéMON!$"

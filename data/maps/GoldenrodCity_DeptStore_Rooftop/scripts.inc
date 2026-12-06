@@ -5,47 +5,47 @@ GoldenrodCity_DeptStore_Rooftop_MapScripts::
 
 
 GoldenrodDeptStoreRoofPokefanFScript::
-	msgbox GoldenrodDeptStoreRoofPokefanFScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofPokefanFText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStoreRoofTwinScript::
-	msgbox GoldenrodDeptStoreRoofTwinScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofTwinText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStoreRoofPokefanMScript::
-	msgbox GoldenrodDeptStoreRoofPokefanMScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofPokefanMText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStoreRoofTeacherScript::
-	msgbox GoldenrodDeptStoreRoofTeacherScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofTeacherText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStoreRoofBugCatcherScript::
-	msgbox GoldenrodDeptStoreRoofBugCatcherScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofBugCatcherText, MSGBOX_NPC
 	return
 
 
 Binoculars1::
-	msgbox Binoculars1_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStoreRoof_Text_Binoculars1Text, MSGBOX_SIGN
 	return
 
 
 Binoculars2::
-	msgbox Binoculars2_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStoreRoof_Text_Binoculars2Text, MSGBOX_SIGN
 	return
 
 
 Binoculars3::
-	msgbox Binoculars3_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStoreRoof_Text_Binoculars3Text, MSGBOX_SIGN
 	return
 
 
 PokeDollVendingMachine::
-	msgbox PokeDollVendingMachine_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStoreRoof_Text_PokeDollVendingMachineText, MSGBOX_SIGN
 	return
 
 
@@ -93,14 +93,6 @@ GoldenrodDeptStoreRoofFisherScript::
 	releaseall
 	end
 
-GoldenrodDeptStoreRoofFisherText:
-	.string "Pardon? Who says\n"
-	.string "an adult can't get\l"
-	.string "into this?\p"
-	.string "I'm going to be\n"
-	.string "back every day to\p"
-	.string "collect all the\n"
-	.string "dolls!$"
 
 GoldenrodDeptStoreRoofSuperNerdScript::
 	lock
@@ -116,81 +108,3 @@ GoldenrodDeptStoreRoofSuperNerdScript::
 	turnobject 5, DIR_EAST
 	releaseall
 	end
-
-GoldenrodDeptStoreRoofSuperNerdOhWowText:
-	.string "Oh, wow!$"
-
-GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText:
-	.string "Will you quit\n"
-	.string "bothering me?$"
-
-GoldenrodDeptStoreRoofPokefanFScript_Text_0:
-	.string "Whew, I'm tired.\p"
-	.string "I sometimes come\n"
-	.string "up to the rooftop\p"
-	.string "to take a break\n"
-	.string "from shopping.$"
-
-GoldenrodDeptStoreRoofTwinScript_Text_0:
-	.string "They have bargain\n"
-	.string "sales here every\l"
-	.string "so often.$"
-
-GoldenrodDeptStoreRoofPokefanMScript_Text_0:
-	.string "There's something\n"
-	.string "I really want, but\p"
-	.string "I don't have the\n"
-	.string "necessary cash…\p"
-	.string "Maybe I'll sell\n"
-	.string "off the BERRIES\l"
-	.string "I've collected…$"
-
-GoldenrodDeptStoreRoofTeacherScript_Text_0:
-	.string "Oh, everything is\n"
-	.string "so cheap!\p"
-	.string "I bought so much,\n"
-	.string "my PACK's crammed!$"
-
-GoldenrodDeptStoreRoofBugCatcherScript_Text_0:
-	.string "My POKéMON always\n"
-	.string "get paralyzed or\p"
-	.string "poisoned when the\n"
-	.string "chips are down…\p"
-	.string "So I came to buy\n"
-	.string "some FULL HEAL.\p"
-	.string "I wonder if\n"
-	.string "there's any left?$"
-
-Binoculars1_Text_0:
-	.string "These binoculars\n"
-	.string "let me see far\p"
-	.string "away. Maybe I can\n"
-	.string "see my own house.\p"
-	.string "Is it the one with\n"
-	.string "the green roof?$"
-
-Binoculars2_Text_0:
-	.string "Hey! Some trainers\n"
-	.string "are battling on\l"
-	.string "the road!\p"
-	.string "A POKéMON fired a\n"
-	.string "flurry of leaves!\p"
-	.string "That makes me feel\n"
-	.string "like battling\l"
-	.string "right now!$"
-
-Binoculars3_Text_0:
-	.string "A FISHER caught a\n"
-	.string "lot of MAGIKARP…\p"
-	.string "They're SPLASHing\n"
-	.string "at the same time!\p"
-	.string "Look at the water\n"
-	.string "going everywhere!$"
-
-PokeDollVendingMachine_Text_0:
-	.string "A vending machine\n"
-	.string "for POKéMON dolls?\p"
-	.string "Insert money, then\n"
-	.string "turn the crank…\p"
-	.string "But it's almost\n"
-	.string "empty…$"

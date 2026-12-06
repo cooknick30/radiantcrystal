@@ -3,12 +3,12 @@ VioletCity_Mart_MapScripts::
 
 
 VioletMartGrannyScript::
-	msgbox VioletMartGrannyScript_Text_0, MSGBOX_NPC
+	msgbox VioletMart_Text_VioletMartGrannyText, MSGBOX_NPC
 	return
 
 
 VioletMartCooltrainerMScript::
-	msgbox VioletMartCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox VioletMart_Text_VioletMartCooltrainerMText, MSGBOX_NPC
 	return
 
 
@@ -35,23 +35,3 @@ VioletMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-VioletMartGrannyScript_Text_0:
-	.string "When you first\n"
-	.string "catch a POKéMON,\l"
-	.string "it may be weak.\p"
-	.string "But it will even-\n"
-	.string "tually grow to be\l"
-	.string "strong.\p"
-	.string "It's important to\n"
-	.string "treat POKéMON with\l"
-	.string "love.$"
-
-VioletMartCooltrainerMScript_Text_0:
-	.string "POKéMON can hold\n"
-	.string "items like POTION\l"
-	.string "and ANTIDOTE.\p"
-	.string "But they don't\n"
-	.string "appear to know how\p"
-	.string "to use manmade\n"
-	.string "items.$"

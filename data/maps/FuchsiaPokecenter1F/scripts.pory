@@ -6,19 +6,11 @@ mapscripts FuchsiaPokecenter1F_MapScripts {
 }
 
 script FuchsiaPokecenter1FCooltrainerMScript {
-    msgbox("Hey! You have a\n"
-           "brand new kind of\l"
-           "POKéDEX.\p"
-           "Did PROF.OAK give\n"
-           "that to you?", MSGBOX_NPC)
+    msgbox(FuchsiaPokecenter1F_Text_FuchsiaPokecenter1FCooltrainerMText, MSGBOX_NPC)
 }
 
 script FuchsiaPokecenter1FCooltrainerFScript {
-    msgbox("I got quite a\n"
-           "shock at the GYM.\p"
-           "There were all\n"
-           "these girls who\l"
-           "looked identical.", MSGBOX_NPC)
+    msgbox(FuchsiaPokecenter1F_Text_FuchsiaPokecenter1FCooltrainerFText, MSGBOX_NPC)
 }
 
 raw `
@@ -48,9 +40,6 @@ FuchsiaPokecenter1FJanineImpersonatorScript::
 	releaseall
 	end
 
-FuchsiaPokecenter1FJanineImpersonatorText1:
-	.string "I'm JANINE! Hocus-\n"
-	.string "pocus… Poof!$"
 
 FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
 	face_down
@@ -68,8 +57,5 @@ FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
 	face_down
 	step_end
 
-FuchsiaPokecenter1FJanineImpersonatorText2:
-	.string "See? I look just\n"
-	.string "like her now!$"
 
 `

@@ -6,33 +6,15 @@ mapscripts AzaleaTown_PokemonCenter_1F_MapScripts {
 }
 
 script AzaleaPokecenter1FGentlemanScript {
-    msgbox("Do your POKéMON\n"
-           "know HM moves?\p"
-           "Those moves can\n"
-           "be used even if\p"
-           "your POKéMON has\n"
-           "fainted.", MSGBOX_NPC)
+    msgbox(AzaleaPokecenter1F_Text_AzaleaPokecenter1FGentlemanText, MSGBOX_NPC)
 }
 
 script AzaleaPokecenter1FFishingGuruScript {
-    msgbox("BILL's PC can\n"
-           "store up to 20\l"
-           "POKéMON per BOX.", MSGBOX_NPC)
+    msgbox(AzaleaPokecenter1F_Text_AzaleaPokecenter1FFishingGuruText, MSGBOX_NPC)
 }
 
 script AzaleaPokecenter1FPokefanFScript {
-    msgbox("Do you know about\n"
-           "APRICORNS?\p"
-           "Crack one open,\n"
-           "hollow it out and\p"
-           "fit it with a\n"
-           "special device.\p"
-           "Then you can catch\n"
-           "POKéMON with it.\p"
-           "Before POKé BALLS\n"
-           "were invented,\p"
-           "everyone used\n"
-           "APRICORNS.", MSGBOX_NPC)
+    msgbox(AzaleaPokecenter1F_Text_AzaleaPokecenter1FPokefanFText, MSGBOX_NPC)
 }
 
 raw `

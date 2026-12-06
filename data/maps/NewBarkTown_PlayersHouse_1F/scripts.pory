@@ -6,31 +6,19 @@ mapscripts NewBarkTown_PlayersHouse_1F_MapScripts {
 }
 
 script PlayersHouse1FStoveScript {
-    msgbox("Mom's specialty!\p"
-           "CINNABAR VOLCANO\n"
-           "BURGER!", MSGBOX_SIGN)
+    msgbox(PlayersHouse1F_Text_PlayersHouse1FStoveText, MSGBOX_SIGN)
 }
 
 script PlayersHouse1FSinkScript {
-    msgbox("The sink is spot-\n"
-           "less. Mom likes it\l"
-           "clean.", MSGBOX_SIGN)
+    msgbox(PlayersHouse1F_Text_PlayersHouse1FSinkText, MSGBOX_SIGN)
 }
 
 script PlayersHouse1FFridgeScript {
-    msgbox("Let's see what's\n"
-           "in the fridge…\p"
-           "FRESH WATER and\n"
-           "tasty LEMONADE!", MSGBOX_SIGN)
+    msgbox(PlayersHouse1F_Text_PlayersHouse1FFridgeText, MSGBOX_SIGN)
 }
 
 script PlayersHouse1FTVScript {
-    msgbox("There's a movie on\n"
-           "TV: Stars dot the\p"
-           "sky as two boys\n"
-           "ride on a train…\p"
-           "I'd better get\n"
-           "rolling too!", MSGBOX_SIGN)
+    msgbox(PlayersHouse1F_Text_PlayersHouse1FTVText, MSGBOX_SIGN)
 }
 
 raw `
@@ -84,10 +72,6 @@ PlayersHouse1F_MomScript_GotAPokemon::
 	releaseall
 	end
 
-PlayersHouse1F_HurryUpElmIsWaitingText:
-	.string "PROF.ELM is wait-\n"
-	.string "ing for you.\p"
-	.string "Hurry up, baby!$"
 
 PlayersHouse1F_MeetMomScript::
 	message PlayersHouse1F_ElmsLookingForYouText
@@ -106,51 +90,13 @@ PlayersHouse1F_MeetMomScript::
 	waitbuttonpress
 	goto PlayersHouse1F_MeetMomScript_SetDayOfWeek
 
-PlayersHouse1F_ImBehindYouText:
-	.string "{PLAYER}, do it!\p"
-	.string "I'm behind you all\n"
-	.string "the way!$"
 
-PlayersHouse1F_SoWhatWasProfElmsErrandText:
-	.string "So, what was PROF.\n"
-	.string "ELM's errand?\p"
-	.string "…\p"
-	.string "That does sound\n"
-	.string "challenging.\p"
-	.string "But, you should be\n"
-	.string "proud that people\l"
-	.string "rely on you.$"
 
-PlayersHouse1F_ElmsLookingForYouText:
-	.string "Oh, {PLAYER}…! Our\n"
-	.string "neighbor, PROF.\p"
-	.string "ELM, was looking\n"
-	.string "for you.\p"
-	.string "He said he wanted\n"
-	.string "you to do some-\l"
-	.string "thing for him.\p"
-	.string "Oh! I almost for-\n"
-	.string "got! Your POKéMON\p"
-	.string "GEAR is back from\n"
-	.string "the repair shop.\p"
-	.string "Here you go!$"
 
-PlayersHouse1F_PokegearName:
-	.string "POKéGEAR$"
 
 PlayersHouse1FReceiveItemStd_Call::
 	goto Crystal_Std_ReceiveItemScript_Call
 
-PlayersHouse1F_MomGivesPokegearText:
-	.string "POKéMON GEAR, or\n"
-	.string "just POKéGEAR.\p"
-	.string "It's essential if\n"
-	.string "you want to be a\l"
-	.string "good trainer.\p"
-	.string "Oh, the day of the\n"
-	.string "week isn't set.\p"
-	.string "You mustn't forget\n"
-	.string "that!$"
 
 PlayersHouse1F_MeetMomScript_SetDayOfWeek::
 	message PlayersHouse1F_IsItDSTText
@@ -165,9 +111,6 @@ PlayersHouse1F_MeetMomScript_SetDayOfWeek::
 	goto_if_eq PlayersHouse1F_MeetMomScript_SetDayOfWeek
 	goto PlayersHouse1F_MeetMomScript_DayOfWeekDone
 
-PlayersHouse1F_IsItDSTText:
-	.string "Is it Daylight\n"
-	.string "Saving Time now?$"
 
 PlayersHouse1F_MeetMomScript_WrongDay::
 	message Crystal_Text_DSTOff
@@ -185,14 +128,6 @@ PlayersHouse1F_MeetMomScript_DayOfWeekDone::
 	goto_if_eq PlayersHouse1F_MeetMomScript_ExplainPhone
 	goto PlayersHouse1F_MeetMomScript_KnowPhone
 
-PlayersHouse1F_ComeHomeForDSTText:
-	.string "Come home to\n"
-	.string "adjust your clock\p"
-	.string "for Daylight\n"
-	.string "Saving Time.\p"
-	.string "By the way, do you\n"
-	.string "know how to use\l"
-	.string "the PHONE?$"
 
 PlayersHouse1F_MeetMomScript_ExplainPhone::
 	message PlayersHouse1F_DontKnowTheInstructionsText
@@ -206,12 +141,6 @@ PlayersHouse1F_MeetMomScript_KnowPhone::
 	waitbuttonpress
 	goto PlayersHouse1F_MeetMomScript_FinishPhone
 
-PlayersHouse1F_DontKnowTheInstructionsText:
-	.string "I'll read the\n"
-	.string "instructions.\p"
-	.string "Turn the POKéGEAR\n"
-	.string "on and select the\l"
-	.string "PHONE icon.$"
 
 PlayersHouse1F_MeetMomScript_FinishPhone::
 	message PlayersHouse1F_InstructionsNextText
@@ -222,19 +151,7 @@ PlayersHouse1F_MeetMomScript_FinishPhone::
 	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, PlayersHouse1F_MeetMomScript_FromLeft
 	goto PlayersHouse1F_MeetMomScript_Finish
 
-PlayersHouse1F_KnowTheInstructionsText:
-	.string "Don't you just\n"
-	.string "turn the POKéGEAR\p"
-	.string "on and select the\n"
-	.string "PHONE icon?$"
 
-PlayersHouse1F_InstructionsNextText:
-	.string "Phone numbers are\n"
-	.string "stored in memory.\p"
-	.string "Just choose a name\n"
-	.string "you want to call.\p"
-	.string "Gee, isn't that\n"
-	.string "convenient?$"
 
 PlayersHouse1F_MeetMomScript_FromRight::
 	applymovement 1, PlayersHouse1F_MomTurnsBackMovement
@@ -292,10 +209,6 @@ PlayersHouse1F_NeighborScript_NiteScript::
 	waitbuttonpress
 	goto PlayersHouse1F_NeighborScript_Main
 
-PlayersHouse1F_NeighborMornIntroText:
-	.string "Good morning,\n"
-	.string "{PLAYER}!\p"
-	.string "I'm visiting!$"
 
 PlayersHouse1F_NeighborScript_Main::
 	message PlayersHouse1F_NeighborText
@@ -306,24 +219,8 @@ PlayersHouse1F_NeighborScript_Main::
 	releaseall
 	end
 
-PlayersHouse1F_NeighborDayIntroText:
-	.string "Hello, {PLAYER}!\n"
-	.string "I'm visiting!$"
 
-PlayersHouse1F_NeighborNiteIntroText:
-	.string "Good evening,\n"
-	.string "{PLAYER}!\p"
-	.string "I'm visiting!$"
 
-PlayersHouse1F_NeighborText:
-	.string "{PLAYER}, have you\n"
-	.string "heard?\p"
-	.string "My daughter is\n"
-	.string "adamant about\p"
-	.string "becoming PROF.\n"
-	.string "ELM's assistant.\p"
-	.string "She really loves\n"
-	.string "POKéMON!$"
 
 PlayersHouse1F_MeetMomLeftScript::
 	lockall

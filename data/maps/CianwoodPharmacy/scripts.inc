@@ -10,8 +10,7 @@ CianwoodPharmacy_CianwoodPharmacist::
 	message CianwoodPharmacy_PharmacistGiveSecretpotionText
 	waitmessage
 	waitbuttonpress
-	@ TODO: giveitem SECRETPOTION
-	setvar VAR_RESULT, FALSE
+	additem ITEM_SECRETPOTION, 1
 	message CianwoodPharmacy_ReceivedSecretpotionText
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
@@ -42,28 +41,8 @@ CianwoodPharmacy_CianwoodPharmacist_Mart::
 	releaseall
 	end
 
-CianwoodPharmacy_PharmacistGiveSecretpotionText:
-	.string "Your POKéMON ap-\n"
-	.string "pear to be fine.\p"
-	.string "Is something wor- \n"
-	.string "rying you?\p"
-	.string "…\p"
-	.string "The LIGHTHOUSE\n"
-	.string "POKéMON is in\l"
-	.string "trouble?\p"
-	.string "I got it!\p"
-	.string "This ought to do\n"
-	.string "the trick.$"
 
-CianwoodPharmacy_ReceivedSecretpotionText:
-	.string "{PLAYER} received\n"
-	.string "SECRETPOTION.$"
 
-CianwoodPharmacy_PharmacistDescribeSecretpotionText:
-	.string "My SECRETPOTION is\n"
-	.string "a tad too strong.\p"
-	.string "I only offer it in\n"
-	.string "an emergency.$"
 
 CianwoodPharmacyBookshelf::
 	lockall

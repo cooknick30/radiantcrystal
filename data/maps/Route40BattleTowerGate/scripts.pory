@@ -7,21 +7,11 @@ mapscripts Route40BattleTowerGate_MapScripts {
 }
 
 script Route40BattleTowerGateRockerScript {
-    msgbox("Are you going to\n"
-           "the BATTLE TOWER?\p"
-           "This is a secret,\n"
-           "but if you win a\p"
-           "whole lot, you can\n"
-           "win special gifts.", MSGBOX_NPC)
+    msgbox(Route40BattleTowerGate_Text_Route40BattleTowerGateRockerText, MSGBOX_NPC)
 }
 
 script Route40BattleTowerGateTwinScript {
-    msgbox("The levels of the\n"
-           "POKéMON I want to\p"
-           "use are all\n"
-           "different.\p"
-           "I have to go train\n"
-           "them now!", MSGBOX_NPC)
+    msgbox(Route40BattleTowerGate_Text_Route40BattleTowerGateTwinText, MSGBOX_NPC)
 }
 
 raw `

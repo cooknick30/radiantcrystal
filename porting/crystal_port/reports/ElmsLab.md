@@ -6,27 +6,27 @@
 
 ## Text
 
-- ElmText_Intro: unresolved constant in "ELM: <PLAY_G>!"
-- ElmText_Intro: unresolved constant in "it, <PLAY_G>."
-- ElmText_Accepted: unresolved constant in "Thanks, <PLAY_G>!"
-- ElmText_MissionFromMrPokemon: unresolved constant in "<PLAY_G>, can you"
-- ElmText_ChooseAPokemon: unresolved constant in "partner, <PLAY_G>!"
-- ElmGiveTicketText1: unresolved constant in "ELM: <PLAY_G>!"
-- ElmGiveTicketText2: unresolved constant in "already, <PLAY_G>."
-- ElmThoughtEggHatchedText: unresolved constant in "<PLAY_G>? I thought"
-- ElmGiveMasterBallText1: unresolved constant in "ELM: Hi, <PLAY_G>!"
-- ElmGiveMasterBallText2: unresolved constant in "can, <PLAY_G>!"
-- ElmText_CallYou: unresolved constant in "ELM: <PLAY_G>, I'll"
-- ElmGiveEverstoneText1: unresolved constant in "Thanks, <PLAY_G>!"
-- ShowElmTogepiText1: unresolved constant in "ELM: <PLAY_G>, you"
-- ElmAideHasEggText: unresolved constant in "ELM: <PLAY_G>?"
-- ElmAfterTheftText1: unresolved constant in "ELM: <PLAY_G>, this"
-- ElmAfterTheftText5: unresolved constant in "<PLAY_G>, is that"
-- ElmAfterTheftText5: unresolved constant in "Wow, <PLAY_G>. You"
-- ElmAfterTheftText6: unresolved constant in "…<PLAY_G>. The"
-- ElmDirectionsText3: unresolved constant in "<PLAY_G>, I'm"
-- AideText_GiveYouPotion: unresolved constant in "<PLAY_G>, I want"
-- AideText_GiveYouBalls: unresolved constant in "<PLAY_G>!"
+- ElmText_Intro: unresolved constant <PLAY_G>
+- ElmText_Intro: unresolved constant <PLAY_G>
+- ElmText_Accepted: unresolved constant <PLAY_G>
+- ElmText_MissionFromMrPokemon: unresolved constant <PLAY_G>
+- ElmText_ChooseAPokemon: unresolved constant <PLAY_G>
+- ElmGiveTicketText1: unresolved constant <PLAY_G>
+- ElmGiveTicketText2: unresolved constant <PLAY_G>
+- ElmThoughtEggHatchedText: unresolved constant <PLAY_G>
+- ElmGiveMasterBallText1: unresolved constant <PLAY_G>
+- ElmGiveMasterBallText2: unresolved constant <PLAY_G>
+- ElmText_CallYou: unresolved constant <PLAY_G>
+- ElmGiveEverstoneText1: unresolved constant <PLAY_G>
+- ShowElmTogepiText1: unresolved constant <PLAY_G>
+- ElmAideHasEggText: unresolved constant <PLAY_G>
+- ElmAfterTheftText1: unresolved constant <PLAY_G>
+- ElmAfterTheftText5: unresolved constant <PLAY_G>
+- ElmAfterTheftText5: unresolved constant <PLAY_G>
+- ElmAfterTheftText6: unresolved constant <PLAY_G>
+- ElmDirectionsText3: unresolved constant <PLAY_G>
+- AideText_GiveYouPotion: unresolved constant <PLAY_G>
+- AideText_GiveYouBalls: unresolved constant <PLAY_G>
 
 ## Sound
 

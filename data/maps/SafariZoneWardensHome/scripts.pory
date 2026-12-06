@@ -6,17 +6,11 @@ mapscripts SafariZoneWardensHome_MapScripts {
 }
 
 script WardenPhoto {
-    msgbox("It's a photo of a\n"
-           "grinning old man\p"
-           "who's surrounded\n"
-           "by POKéMON.", MSGBOX_SIGN)
+    msgbox(SafariZoneWardensHome_Text_WardenPhotoText, MSGBOX_SIGN)
 }
 
 script SafariZonePhoto {
-    msgbox("It's a photo of a\n"
-           "huge grassy plain\p"
-           "with rare POKéMON\n"
-           "frolicking in it.", MSGBOX_SIGN)
+    msgbox(SafariZoneWardensHome_Text_SafariZonePhotoText, MSGBOX_SIGN)
 }
 
 raw `
@@ -40,25 +34,7 @@ SafariZoneWardensHome_WardensGranddaughter_AlreadyMet::
 	releaseall
 	end
 
-SafariZoneWardensHome_WardensGranddaughterText1:
-	.string "My grandpa is the\n"
-	.string "SAFARI ZONE WAR-\l"
-	.string "DEN.\p"
-	.string "At least he was…\p"
-	.string "He decided to go\n"
-	.string "on a vacation and\p"
-	.string "took off overseas\n"
-	.string "all by himself.\p"
-	.string "He quit running\n"
-	.string "SAFARI ZONE just\l"
-	.string "like that.$"
 
-SafariZoneWardensHome_WardensGranddaughterText2:
-	.string "Many people were\n"
-	.string "disappointed that\p"
-	.string "SAFARI ZONE closed\n"
-	.string "down, but Grandpa\l"
-	.string "is so stubborn…$"
 
 SafariZoneWardensHome_WardensHomeBookshelf::
 	lockall

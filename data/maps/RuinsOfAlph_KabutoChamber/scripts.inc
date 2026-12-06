@@ -9,17 +9,17 @@ RuinsOfAlph_KabutoChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 RuinsOfAlphKabutoChamberReceptionistScript::
-	msgbox RuinsOfAlphKabutoChamberReceptionistScript_Text_0, MSGBOX_NPC
+	msgbox RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberReceptionistText, MSGBOX_NPC
 	return
 
 
 RuinsOfAlphKabutoChamberAncientReplica::
-	msgbox RuinsOfAlphKabutoChamberAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberAncientReplicaText, MSGBOX_SIGN
 	return
 
 
 RuinsOfAlphKabutoChamberDescriptionSign::
-	msgbox RuinsOfAlphKabutoChamberDescriptionSign_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphKabutoChamber_Text_RuinsOfAlphKabutoChamberDescriptionText, MSGBOX_SIGN
 	return
 
 
@@ -121,38 +121,9 @@ RuinsOfAlphKabutoChamberScientistScript_PuzzleIncomplete::
 	releaseall
 	end
 
-RuinsOfAlphKabutoChamberScientistTremorText:
-	.string "That tremor was\n"
-	.string "pretty scary!\p"
-	.string "But I'm more\n"
-	.string "concerned about\l"
-	.string "this wall here…$"
 
-RuinsOfAlphKabutoChamber_RuinsOfAlphResearchCenterScientist1Text_GotAllUnown:
-	.string "Our investigation,\n"
-	.string "with your help, is\p"
-	.string "giving us insight\n"
-	.string "into the RUINS.\p"
-	.string "The RUINS appear\n"
-	.string "to have been built\p"
-	.string "as a habitat for\n"
-	.string "POKéMON.$"
 
-RuinsOfAlphKabutoChamberScientistHoleText:
-	.string "Ah! Here's another\n"
-	.string "huge hole!\p"
-	.string "It's big enough to\n"
-	.string "go through!$"
 
-RuinsOfAlphKabutoChamberScientistCrypticText:
-	.string "Recently, strange,\n"
-	.string "cryptic patterns\l"
-	.string "have appeared.\p"
-	.string "It's odd. They\n"
-	.string "weren't here a\l"
-	.string "little while ago…\p"
-	.string "You should take a\n"
-	.string "look at the walls.$"
 
 RuinsOfAlphKabutoChamberPuzzle::
 	lockall
@@ -216,9 +187,6 @@ RuinsOfAlphKabutoChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphKabutoChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphKabutoChamberWallPatternRight::
 	lockall
@@ -238,40 +206,3 @@ RuinsOfAlphKabutoChamberWallPatternRight_WallOpen::
 	closemessage
 	releaseall
 	end
-
-RuinsOfAlphKabutoChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
-
-RuinsOfAlphKabutoChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
-
-RuinsOfAlphKabutoChamberReceptionistScript_Text_0:
-	.string "Welcome to this\n"
-	.string "chamber.\p"
-	.string "There are sliding\n"
-	.string "panels that depict\p"
-	.string "a POKéMON drawn by\n"
-	.string "the ancients.\p"
-	.string "Slide the panels\n"
-	.string "around to form the\l"
-	.string "picture.\p"
-	.string "To the right is a\n"
-	.string "description of the\l"
-	.string "POKéMON.\p"
-	.string "Scientists in the\n"
-	.string "back are examining\p"
-	.string "some newly found\n"
-	.string "patterns.$"
-
-RuinsOfAlphKabutoChamberAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"
-
-RuinsOfAlphKabutoChamberDescriptionSign_Text_0:
-	.string "A POKéMON that hid\n"
-	.string "on the sea floor.\p"
-	.string "Eyes on its back\n"
-	.string "scanned the area.$"

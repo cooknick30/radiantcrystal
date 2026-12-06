@@ -6,23 +6,11 @@ mapscripts BlackthornMart_MapScripts {
 }
 
 script BlackthornMartCooltrainerMScript {
-    msgbox("You can't buy MAX\n"
-           "REVIVE, but it\p"
-           "fully restores a\n"
-           "fainted POKéMON.\p"
-           "Beware--it won't\n"
-           "restore PP, the\p"
-           "POWER POINTS\n"
-           "needed for moves.", MSGBOX_NPC)
+    msgbox(BlackthornMart_Text_BlackthornMartCooltrainerMText, MSGBOX_NPC)
 }
 
 script BlackthornMartBlackBeltScript {
-    msgbox("MAX REPEL keeps\n"
-           "weak POKéMON away\l"
-           "from you.\p"
-           "It's the longest\n"
-           "lasting of the\l"
-           "REPEL sprays.", MSGBOX_NPC)
+    msgbox(BlackthornMart_Text_BlackthornMartBlackBeltText, MSGBOX_NPC)
 }
 
 raw `

@@ -9,12 +9,12 @@ BurnedTower1F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 BurnedTower1FEusineScript::
-	msgbox BurnedTower1FEusineScript_Text_0, MSGBOX_NPC
+	msgbox BurnedTower1F_Text_BurnedTower1FEusineText, MSGBOX_NPC
 	return
 
 
 BurnedTower1FMortyScript::
-	msgbox BurnedTower1FMortyScript_Text_0, MSGBOX_NPC
+	msgbox BurnedTower1F_Text_BurnedTower1FMortyText, MSGBOX_NPC
 	return
 
 
@@ -50,21 +50,6 @@ BurnedTower1FEusineMovement:
 	walk_down
 	step_end
 
-BurnedTower1FEusineIntroText:
-	.string "EUSINE: My name's\n"
-	.string "EUSINE.\p"
-	.string "I'm on the trail\n"
-	.string "of a POKéMON named\l"
-	.string "SUICUNE.\p"
-	.string "And you are…?\p"
-	.string "{PLAYER}? Glad to\n"
-	.string "meet you!\p"
-	.string "I heard rumors\n"
-	.string "that SUICUNE is in\p"
-	.string "this BURNED TOWER,\n"
-	.string "so I came to look.\p"
-	.string "But where exactly\n"
-	.string "could it be?$"
 
 BurnedTower1FHoleAndLadderCallback_Callback::
 	goto_if_set FLAG_HOLE_IN_BURNED_TOWER, BurnedTower1FHoleAndLadderCallback_KeepHoleOpen_Callback
@@ -99,8 +84,6 @@ BurnedTower1F_ObjectEvent::
 	releaseall
 	end
 
-BurnedTower1F_ObjectEventText:
-	.string "Object event$"
 
 BurnedTower1F_BurnedTowerRivalBattleScript::
 	lockall
@@ -135,21 +118,6 @@ BurnedTower1F_BurnedTowerMovement_RivalWalksToPlayer:
 	walk_right
 	step_end
 
-BurnedTower1F_BurnedTowerRival_BeforeText:
-	.string "…… …… ……\p"
-	.string "…Oh, it's you.\p"
-	.string "I came looking for\n"
-	.string "some legendary\p"
-	.string "POKéMON that they\n"
-	.string "say roosts here.\p"
-	.string "But there's\n"
-	.string "nothing here!\p"
-	.string "Nothing after all\n"
-	.string "the trouble of\p"
-	.string "coming to this\n"
-	.string "dump? No way!\p"
-	.string "It's all your\n"
-	.string "fault!$"
 
 BurnedTower1F_BurnedTowerRivalBattleScript_totodile::
 	setvar VAR_LAST_TALKED, 3
@@ -161,19 +129,7 @@ BurnedTower1F_BurnedTowerRivalBattleScript_chikorita::
 	trainerbattle_wintext TRAINER_RIVAL1_3_CYNDAQUIL, 0, BurnedTower1F_BurnedTowerRival_WinText, BurnedTower1F_BurnedTowerRival_LossText
 	goto BurnedTower1F_BurnedTowerRivalBattleScript_returnfrombattle
 
-BurnedTower1F_BurnedTowerRival_WinText:
-	.string "…Humph!\p"
-	.string "This is why I hate\n"
-	.string "battling wimps.\p"
-	.string "There's no\n"
-	.string "challenge in it.$"
 
-BurnedTower1F_BurnedTowerRival_LossText:
-	.string "…Humph!\p"
-	.string "This is why I hate\n"
-	.string "battling wimps.\p"
-	.string "It's just a waste\n"
-	.string "of my time.$"
 
 BurnedTower1F_BurnedTowerRivalBattleScript_returnfrombattle::
 	playbgm MUS_RIVAL_EXIT, FALSE
@@ -215,42 +171,7 @@ BurnedTower1F_BurnedTowerRivalBattleScript_returnfrombattle::
 	releaseall
 	end
 
-BurnedTower1F_BurnedTowerRival_AfterText1:
-	.string "…Aw, whatever.\p"
-	.string "You would never be\n"
-	.string "able to catch a\p"
-	.string "legendary POKéMON\n"
-	.string "anyway.$"
 
 BurnedTower1FMovement_PlayerStartsToFall:
 	@ TODO: skyfall_top
 	step_end
-
-BurnedTower1F_BurnedTowerRival_AfterText2:
-	.string "Humph!\p"
-	.string "What are you doing\n"
-	.string "falling into a\p"
-	.string "hole? Some genius\n"
-	.string "you are!\p"
-	.string "Serves you right!$"
-
-BurnedTower1FEusineScript_Text_0:
-	.string "EUSINE: I heard\n"
-	.string "that SUICUNE is in\p"
-	.string "this BURNED TOWER,\n"
-	.string "so I came to look.\p"
-	.string "But where exactly\n"
-	.string "could it be?$"
-
-BurnedTower1FMortyScript_Text_0:
-	.string "MORTY: ECRUTEAK's\n"
-	.string "GYM LEADER has to\p"
-	.string "study what are\n"
-	.string "said to be the\p"
-	.string "legendary POKéMON\n"
-	.string "--SUICUNE, ENTEI\l"
-	.string "and RAIKOU.\p"
-	.string "EUSINE is here, so\n"
-	.string "I've decided to\p"
-	.string "investigate the\n"
-	.string "TOWER with him.$"

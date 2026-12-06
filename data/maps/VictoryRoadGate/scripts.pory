@@ -6,20 +6,11 @@ mapscripts VictoryRoadGate_MapScripts {
 }
 
 script VictoryRoadGateLeftBlackBeltScript {
-    msgbox("This way leads to\n"
-           "MT.SILVER.\p"
-           "You'll see scary-\n"
-           "strong POKéMON out\l"
-           "there.", MSGBOX_NPC)
+    msgbox(VictoryRoadGate_Text_VictoryRoadGateLeftBlackBeltText, MSGBOX_NPC)
 }
 
 script VictoryRoadGateRightBlackBeltScript {
-    msgbox("Off to the POKéMON\n"
-           "LEAGUE, are you?\p"
-           "The ELITE FOUR are\n"
-           "so strong it's\p"
-           "scary, and they're\n"
-           "ready for you!", MSGBOX_NPC)
+    msgbox(VictoryRoadGate_Text_VictoryRoadGateRightBlackBeltText, MSGBOX_NPC)
 }
 
 raw `
@@ -44,10 +35,6 @@ VictoryRoadGate__VictoryRoadGateBadgeCheckScript::
 	releaseall
 	end
 
-VictoryRoadGateOfficerText:
-	.string "Only trainers who\n"
-	.string "have proven them-\l"
-	.string "selves may pass.$"
 
 VictoryRoadGate__VictoryRoadGateBadgeCheckScript_AllEightBadges::
 	message VictoryRoadGateEightBadgesText
@@ -58,23 +45,11 @@ VictoryRoadGate__VictoryRoadGateBadgeCheckScript_AllEightBadges::
 	releaseall
 	end
 
-VictoryRoadGateNotEnoughBadgesText:
-	.string "You don't have all\n"
-	.string "the GYM BADGES of\l"
-	.string "JOHTO.\p"
-	.string "I'm sorry, but I\n"
-	.string "can't let you go\l"
-	.string "through.$"
 
 VictoryRoadGateStepDownMovement:
 	walk_down
 	step_end
 
-VictoryRoadGateEightBadgesText:
-	.string "Oh! The eight\n"
-	.string "BADGES of JOHTO!\p"
-	.string "Please, go right\n"
-	.string "on through!$"
 
 VictoryRoadGateBadgeCheckScript::
 	lockall

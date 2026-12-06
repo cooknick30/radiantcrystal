@@ -25,17 +25,17 @@ GoldenrodDeptStoreB1FUltraBall::
 
 
 GoldenrodDeptStoreB1FBlackBelt1Script::
-	msgbox GoldenrodDeptStoreB1FBlackBelt1Script_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreB1F_Text_GoldenrodDeptStoreB1FBlackBelt1Text, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStoreB1FBlackBelt2Script::
-	msgbox GoldenrodDeptStoreB1FBlackBelt2Script_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreB1F_Text_GoldenrodDeptStoreB1FBlackBelt2Text, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStoreB1FBlackBelt3Script::
-	msgbox GoldenrodDeptStoreB1FBlackBelt3Script_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStoreB1F_Text_GoldenrodDeptStoreB1FBlackBelt3Text, MSGBOX_NPC
 	return
 
 
@@ -86,28 +86,3 @@ GoldenrodDeptStoreB1FMachopScript::
 	closemessage
 	releaseall
 	end
-
-GoldenrodDeptStoreB1FMachokeText:
-	.string "MACHOKE: Maaacho!$"
-
-GoldenrodDeptStoreB1FBlackBelt1Script_Text_0:
-	.string "Hey, kid! You're\n"
-	.string "holding us up!\p"
-	.string "Our policy is to\n"
-	.string "work behind the\p"
-	.string "scenes where no\n"
-	.string "one can see us!$"
-
-GoldenrodDeptStoreB1FBlackBelt2Script_Text_0:
-	.string "I lose my passion\n"
-	.string "for work if some-\l"
-	.string "one's watching.\p"
-	.string "Come on, kid,\n"
-	.string "scoot!$"
-
-GoldenrodDeptStoreB1FBlackBelt3Script_Text_0:
-	.string "Oohah! Oohah!\p"
-	.string "The stuff on the\n"
-	.string "ground's junk.\p"
-	.string "Take it if you\n"
-	.string "want it!$"

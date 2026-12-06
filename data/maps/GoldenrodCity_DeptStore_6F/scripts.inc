@@ -3,17 +3,17 @@ GoldenrodCity_DeptStore_6F_MapScripts::
 
 
 GoldenrodDeptStore6FLassScript::
-	msgbox GoldenrodDeptStore6FLassScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FLassText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore6FSuperNerdScript::
-	msgbox GoldenrodDeptStore6FSuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FSuperNerdText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore6FDirectory::
-	msgbox GoldenrodDeptStore6FDirectory_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -27,9 +27,6 @@ GoldenrodDeptStore6F_GoldenrodVendingMachine::
 	waitmessage
 	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
 
-GoldenrodDeptStore6F_GoldenrodVendingText:
-	.string "A vending machine!\n"
-	.string "Here's the menu.$"
 
 GoldenrodDeptStore6F_GoldenrodVendingMachine_Start::
 	showmoneybox 0, 0, 0
@@ -99,38 +96,3 @@ GoldenrodDeptStore6F_GoldenrodVendingMachine_VendItem::
 	waitmessage
 	waitbuttonpress
 	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
-
-GoldenrodDeptStore6F_GoldenrodVendingNoMoneyText:
-	.string "Oops, not enough\n"
-	.string "money.$"
-
-GoldenrodDeptStore6F_GoldenrodVendingNoSpaceText:
-	.string "There's no more\n"
-	.string "room for stuff.$"
-
-GoldenrodDeptStore6F_GoldenrodClangText:
-	.string "Clang! A can of\n"
-	.string "{STR_VAR_1}\l"
-	.string "popped out!$"
-
-GoldenrodDeptStore6FLassScript_Text_0:
-	.string "Do you listen to\n"
-	.string "LUCKY CHANNEL?\p"
-	.string "If you want to\n"
-	.string "win, trade POKéMON\p"
-	.string "with as many peo-\n"
-	.string "ple as possible to\p"
-	.string "get different ID\n"
-	.string "numbers.$"
-
-GoldenrodDeptStore6FSuperNerdScript_Text_0:
-	.string "If you're tired,\n"
-	.string "try the vending\l"
-	.string "machine's drinks.\p"
-	.string "Your POKéMON will\n"
-	.string "love them too.$"
-
-GoldenrodDeptStore6FDirectory_Text_0:
-	.string "Take a Break from\n"
-	.string "Shopping!\p"
-	.string "6F TRANQUIL SQUARE$"

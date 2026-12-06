@@ -3,12 +3,12 @@ SaffronMart_MapScripts::
 
 
 SaffronMartCooltrainerMScript::
-	msgbox SaffronMartCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox SaffronMart_Text_SaffronMartCooltrainerMText, MSGBOX_NPC
 	return
 
 
 SaffronMartCooltrainerFScript::
-	msgbox SaffronMartCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox SaffronMart_Text_SaffronMartCooltrainerFText, MSGBOX_NPC
 	return
 
 
@@ -33,15 +33,3 @@ SaffronMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-SaffronMartCooltrainerMScript_Text_0:
-	.string "There's a big\n"
-	.string "RADIO TOWER in\l"
-	.string "LAVENDER.$"
-
-SaffronMartCooltrainerFScript_Text_0:
-	.string "I want to become\n"
-	.string "stronger, but I'm\l"
-	.string "not good yet…\p"
-	.string "Could you show me\n"
-	.string "how sometime?$"

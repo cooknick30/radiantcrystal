@@ -10,7 +10,7 @@ GoldenrodUndergroundCoinCase::
 
 
 GoldenrodUndergroundNoEntrySign::
-	msgbox GoldenrodUndergroundNoEntrySign_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodUnderground_Text_GoldenrodUndergroundNoEntryText, MSGBOX_SIGN
 	return
 
 
@@ -126,16 +126,7 @@ GoldenrodUnderground_TrainerSupernerdEric::
 	trainerbattle_single TRAINER_ERIC, GoldenrodUnderground_SupernerdEricSeenText, GoldenrodUnderground_SupernerdEricBeatenText
 	goto GoldenrodUnderground_TrainerSupernerdEric_Script
 
-GoldenrodUnderground_SupernerdEricSeenText:
-	.string "I got booted out\n"
-	.string "of the GAME COR-\l"
-	.string "NER.\p"
-	.string "I was trying to\n"
-	.string "cheat using my\l"
-	.string "POKéMON…$"
 
-GoldenrodUnderground_SupernerdEricBeatenText:
-	.string "…Grumble…$"
 
 GoldenrodUnderground_TrainerSupernerdEric_Script::
 	message GoldenrodUnderground_SupernerdEricAfterBattleText
@@ -145,26 +136,12 @@ GoldenrodUnderground_TrainerSupernerdEric_Script::
 	releaseall
 	end
 
-GoldenrodUnderground_SupernerdEricAfterBattleText:
-	.string "I guess I have to\n"
-	.string "do things fair and\l"
-	.string "square…$"
 
 GoldenrodUnderground_TrainerSupernerdTeru::
 	trainerbattle_single TRAINER_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
 	goto GoldenrodUnderground_TrainerSupernerdTeru_Script
 
-GoldenrodUnderground_SupernerdTeruSeenText:
-	.string "Do you consider\n"
-	.string "type alignments in\l"
-	.string "battle?\p"
-	.string "If you know your\n"
-	.string "type advantages,\p"
-	.string "you'll do better\n"
-	.string "in battle.$"
 
-GoldenrodUnderground_SupernerdTeruBeatenText:
-	.string "Ow, ow, ow!$"
 
 GoldenrodUnderground_TrainerSupernerdTeru_Script::
 	message GoldenrodUnderground_SupernerdTeruAfterBattleText
@@ -174,24 +151,12 @@ GoldenrodUnderground_TrainerSupernerdTeru_Script::
 	releaseall
 	end
 
-GoldenrodUnderground_SupernerdTeruAfterBattleText:
-	.string "I know my POKéMON\n"
-	.string "type alignments.\p"
-	.string "But I only use one\n"
-	.string "type of POKéMON.$"
 
 GoldenrodUnderground_TrainerPokemaniacIssac::
 	trainerbattle_single TRAINER_ISAAC, GoldenrodUnderground_PokemaniacIssacSeenText, GoldenrodUnderground_PokemaniacIssacBeatenText
 	goto GoldenrodUnderground_TrainerPokemaniacIssac_Script
 
-GoldenrodUnderground_PokemaniacIssacSeenText:
-	.string "My POKéMON just\n"
-	.string "got a haircut!\p"
-	.string "I'll show you how\n"
-	.string "strong it is!$"
 
-GoldenrodUnderground_PokemaniacIssacBeatenText:
-	.string "Aiyeeee!$"
 
 GoldenrodUnderground_TrainerPokemaniacIssac_Script::
 	message GoldenrodUnderground_PokemaniacIssacAfterBattleText
@@ -201,25 +166,12 @@ GoldenrodUnderground_TrainerPokemaniacIssac_Script::
 	releaseall
 	end
 
-GoldenrodUnderground_PokemaniacIssacAfterBattleText:
-	.string "Your POKéMON will\n"
-	.string "like you more if\p"
-	.string "you give them\n"
-	.string "haircuts.$"
 
 GoldenrodUnderground_TrainerPokemaniacDonald::
 	trainerbattle_single TRAINER_DONALD, GoldenrodUnderground_PokemaniacDonaldSeenText, GoldenrodUnderground_PokemaniacDonaldBeatenText
 	goto GoldenrodUnderground_TrainerPokemaniacDonald_Script
 
-GoldenrodUnderground_PokemaniacDonaldSeenText:
-	.string "I think you have\n"
-	.string "some rare POKéMON\l"
-	.string "with you.\p"
-	.string "Let me see them!$"
 
-GoldenrodUnderground_PokemaniacDonaldBeatenText:
-	.string "Gaah! I lost!\n"
-	.string "That makes me mad!$"
 
 GoldenrodUnderground_TrainerPokemaniacDonald_Script::
 	message GoldenrodUnderground_PokemaniacDonaldAfterBattleText
@@ -229,16 +181,6 @@ GoldenrodUnderground_TrainerPokemaniacDonald_Script::
 	releaseall
 	end
 
-GoldenrodUnderground_PokemaniacDonaldAfterBattleText:
-	.string "Are you making a\n"
-	.string "POKéDEX? Here's a\l"
-	.string "hot tip.\p"
-	.string "The HIKER on ROUTE\n"
-	.string "33, ANTHONY, is a\l"
-	.string "good guy.\p"
-	.string "He'll phone you if\n"
-	.string "he sees any rare\l"
-	.string "POKéMON.$"
 
 GoldenrodUnderground_BargainMerchantScript::
 	lock
@@ -265,9 +207,6 @@ GoldenrodUnderground_BargainMerchantScript_CheckMorn::
 	releaseall
 	end
 
-GoldenrodUndergroundWeAreNotOpenTodayText:
-	.string "We're not open\n"
-	.string "today.$"
 
 GoldenrodUnderground_OlderHaircutBrotherScript::
 	lock
@@ -314,18 +253,6 @@ GoldenrodUnderground_OlderHaircutBrotherScript_AlreadyGotHaircut::
 	releaseall
 	end
 
-GoldenrodUndergroundOlderHaircutBrotherOfferHaircutText:
-	.string "Welcome!\p"
-	.string "I run the POKéMON\n"
-	.string "SALON!\p"
-	.string "I'm the older and\n"
-	.string "better of the two\l"
-	.string "HAIRCUT BROTHERS.\p"
-	.string "I can make your\n"
-	.string "POKéMON beautiful\l"
-	.string "for just ¥500.\p"
-	.string "Would you like me\n"
-	.string "to do that?$"
 
 GoldenrodUnderground_OlderHaircutBrotherScript_Refused::
 	message GoldenrodUndergroundOlderHaircutBrotherThatsAShameText
@@ -343,9 +270,6 @@ GoldenrodUnderground_OlderHaircutBrotherScript_NotEnoughMoney::
 	releaseall
 	end
 
-GoldenrodUndergroundOlderHaircutBrotherAskWhichMonText:
-	.string "Which POKéMON\n"
-	.string "should I work on?$"
 
 GoldenrodUnderground_OlderHaircutBrotherScript_two::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
@@ -365,18 +289,8 @@ GoldenrodUnderground_OlderHaircutBrotherScript_else::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
 	goto GoldenrodUnderground_OlderHaircutBrotherScript_then
 
-GoldenrodUndergroundOlderHaircutBrotherOneHaircutADayText:
-	.string "I do only one\n"
-	.string "haircut a day. I'm\l"
-	.string "done for today.$"
 
-GoldenrodUndergroundOlderHaircutBrotherThatsAShameText:
-	.string "Is that right?\n"
-	.string "That's a shame!$"
 
-GoldenrodUndergroundOlderHaircutBrotherYoullNeedMoreMoneyText:
-	.string "You'll need more\n"
-	.string "money than that.$"
 
 GoldenrodUnderground_OlderHaircutBrotherScript_then::
 	removemoney 500, 0
@@ -398,12 +312,7 @@ GoldenrodUnderground_OlderHaircutBrotherScript_then::
 	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, GoldenrodUnderground_EitherHaircutBrotherScript_Happier
 	goto GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier
 
-GoldenrodUndergroundOlderHaircutBrotherWatchItBecomeBeautifulText:
-	.string "OK! Watch it\n"
-	.string "become beautiful!$"
 
-GoldenrodUndergroundOlderHaircutBrotherAllDoneText:
-	.string "There! All done!$"
 
 GoldenrodUnderground_EitherHaircutBrotherScript_SlightlyHappier::
 	message GoldenrodUnderground_HaircutBrosText_SlightlyHappier
@@ -432,17 +341,8 @@ GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier::
 	releaseall
 	end
 
-GoldenrodUnderground_HaircutBrosText_SlightlyHappier:
-	.string "{STR_VAR_1} looks a\n"
-	.string "little happier.$"
 
-GoldenrodUnderground_HaircutBrosText_Happier:
-	.string "{STR_VAR_1} looks\n"
-	.string "happy.$"
 
-GoldenrodUnderground_HaircutBrosText_MuchHappier:
-	.string "{STR_VAR_1} looks\n"
-	.string "delighted!$"
 
 GoldenrodUnderground_YoungerHaircutBrotherScript::
 	lock
@@ -489,17 +389,6 @@ GoldenrodUnderground_YoungerHaircutBrotherScript_AlreadyGotHaircut::
 	releaseall
 	end
 
-GoldenrodUndergroundYoungerHaircutBrotherOfferHaircutText:
-	.string "Welcome to the\n"
-	.string "POKéMON SALON!\p"
-	.string "I'm the younger\n"
-	.string "and less expen-\l"
-	.string "sive of the two\l"
-	.string "HAIRCUT BROTHERS.\p"
-	.string "I'll spiff up your\n"
-	.string "POKéMON for just\l"
-	.string "¥300.\p"
-	.string "So? How about it?$"
 
 GoldenrodUnderground_YoungerHaircutBrotherScript_Refused::
 	message GoldenrodUndergroundYoungerHaircutBrotherHowDisappointingText
@@ -517,9 +406,6 @@ GoldenrodUnderground_YoungerHaircutBrotherScript_NotEnoughMoney::
 	releaseall
 	end
 
-GoldenrodUndergroundYoungerHaircutBrotherAskWhichMonText:
-	.string "OK, which POKéMON\n"
-	.string "should I do?$"
 
 GoldenrodUnderground_YoungerHaircutBrotherScript_two::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
@@ -539,19 +425,8 @@ GoldenrodUnderground_YoungerHaircutBrotherScript_else::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
 	goto GoldenrodUnderground_YoungerHaircutBrotherScript_then
 
-GoldenrodUndergroundYoungerHaircutBrotherOneHaircutADayText:
-	.string "I can do only one\n"
-	.string "haircut a day.\p"
-	.string "Sorry, but I'm all\n"
-	.string "done for today.$"
 
-GoldenrodUndergroundYoungerHaircutBrotherHowDisappointingText:
-	.string "No? \n"
-	.string "How disappointing!$"
 
-GoldenrodUndergroundYoungerHaircutBrotherShortOnFundsText:
-	.string "You're a little\n"
-	.string "short on funds.$"
 
 GoldenrodUnderground_YoungerHaircutBrotherScript_then::
 	removemoney 300, 0
@@ -573,13 +448,7 @@ GoldenrodUnderground_YoungerHaircutBrotherScript_then::
 	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, GoldenrodUnderground_EitherHaircutBrotherScript_Happier
 	goto GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier
 
-GoldenrodUndergroundYoungerHaircutBrotherIllMakeItLookCoolText:
-	.string "OK! I'll make it\n"
-	.string "look cool!$"
 
-GoldenrodUndergroundYoungerHaircutBrotherAllDoneText:
-	.string "There we go!\n"
-	.string "All done!$"
 
 GoldenrodUnderground_BitterMerchantScript::
 	lock
@@ -592,7 +461,7 @@ GoldenrodUnderground_BitterMerchantScript::
 
 	.align 2
 GoldenrodUnderground_MartUnderground:
-	.2byte ITEM_ENERGY_POWDER
+	.2byte ITEM_ENERGYPOWDER
 	.2byte ITEM_ENERGY_ROOT
 	.2byte ITEM_HEAL_POWDER
 	.2byte ITEM_REVIVAL_HERB
@@ -643,17 +512,3 @@ GoldenrodUnderground_BasementDoorScript_Unlock::
 	setflag FLAG_USED_BASEMENT_KEY
 	releaseall
 	end
-
-GoldenrodUndergroundTheDoorsLockedText:
-	.string "The door's locked…$"
-
-GoldenrodUndergroundTheDoorIsOpenText:
-	.string "The door is open.$"
-
-GoldenrodUndergroundBasementKeyOpenedDoorText:
-	.string "The BASEMENT KEY\n"
-	.string "opened the door.$"
-
-GoldenrodUndergroundNoEntrySign_Text_0:
-	.string "NO ENTRY BEYOND\n"
-	.string "THIS POINT$"

@@ -3,12 +3,12 @@ BlackthornMart_MapScripts::
 
 
 BlackthornMartCooltrainerMScript::
-	msgbox BlackthornMartCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox BlackthornMart_Text_BlackthornMartCooltrainerMText, MSGBOX_NPC
 	return
 
 
 BlackthornMartBlackBeltScript::
-	msgbox BlackthornMartBlackBeltScript_Text_0, MSGBOX_NPC
+	msgbox BlackthornMart_Text_BlackthornMartBlackBeltText, MSGBOX_NPC
 	return
 
 
@@ -34,21 +34,3 @@ BlackthornMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-BlackthornMartCooltrainerMScript_Text_0:
-	.string "You can't buy MAX\n"
-	.string "REVIVE, but it\p"
-	.string "fully restores a\n"
-	.string "fainted POKéMON.\p"
-	.string "Beware--it won't\n"
-	.string "restore PP, the\p"
-	.string "POWER POINTS\n"
-	.string "needed for moves.$"
-
-BlackthornMartBlackBeltScript_Text_0:
-	.string "MAX REPEL keeps\n"
-	.string "weak POKéMON away\l"
-	.string "from you.\p"
-	.string "It's the longest\n"
-	.string "lasting of the\l"
-	.string "REPEL sprays.$"

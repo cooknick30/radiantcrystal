@@ -6,43 +6,23 @@ mapscripts GoldenrodCity_DeptStore_1F_MapScripts {
 }
 
 script GoldenrodDeptStore1FReceptionistScript {
-    msgbox("Welcome to GOLDEN-\n"
-           "ROD DEPT.STORE.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore1F_Text_GoldenrodDeptStore1FReceptionistText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore1FPokefanFScript {
-    msgbox("I'm raring to shop\n"
-           "again today!", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore1F_Text_GoldenrodDeptStore1FPokefanFText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore1FBugCatcherScript {
-    msgbox("Mom's good at\n"
-           "bargain hunting.\p"
-           "She always buys\n"
-           "stuff at lower\l"
-           "prices.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore1F_Text_GoldenrodDeptStore1FBugCatcherText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore1FGentlemanScript {
-    msgbox("The DEPT.STORE\n"
-           "has a decent se-\l"
-           "lection.\p"
-           "But some items\n"
-           "are only available\p"
-           "as GAME CORNER\n"
-           "prizes.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore1F_Text_GoldenrodDeptStore1FGentlemanText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore1FDirectory {
-    msgbox("1F SERVICE COUNTER\p"
-           "2F TRAINER'S\n"
-           "   MARKET\p"
-           "3F BATTLE\n"
-           "   COLLECTION\p"
-           "4F MEDICINE BOX\p"
-           "5F TM CORNER\p"
-           "6F TRANQUIL SQUARE\p"
-           "ROOFTOP LOOKOUT", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStore1F_Text_GoldenrodDeptStore1FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `

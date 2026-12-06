@@ -53,22 +53,6 @@ DayCareManScript_Inside_AlreadyHaveOddEgg::
 	releaseall
 	end
 
-DayCareManText_GiveOddEgg:
-	.string "I'm the DAY-CARE\n"
-	.string "MAN.\p"
-	.string "Do you know about\n"
-	.string "EGGS?\p"
-	.string "I was raising\n"
-	.string "POKéMON with my\l"
-	.string "wife, you see.\p"
-	.string "We were shocked to\n"
-	.string "find an EGG!\p"
-	.string "How incredible is\n"
-	.string "that?\p"
-	.string "Well, wouldn't you\n"
-	.string "like this EGG?\p"
-	.string "Then fine, this is\n"
-	.string "yours to keep!$"
 
 DayCareManScript_Inside_PartyFull::
 	message DayCareText_PartyFull
@@ -78,23 +62,8 @@ DayCareManScript_Inside_PartyFull::
 	releaseall
 	end
 
-DayCareText_GotOddEgg:
-	.string "{PLAYER} received\n"
-	.string "ODD EGG!$"
 
-DayCareText_DescribeOddEgg:
-	.string "I found that when\n"
-	.string "I was caring for\p"
-	.string "someone's POKéMON\n"
-	.string "before.\p"
-	.string "But the trainer\n"
-	.string "didn't want the\p"
-	.string "EGG, so I'd kept\n"
-	.string "it around.$"
 
-DayCareText_PartyFull:
-	.string "You've no room for\n"
-	.string "this.$"
 
 DayCareLadyScript::
 	lock
@@ -114,9 +83,6 @@ DayCareLadyScript_HusbandWasLookingForYou::
 	releaseall
 	end
 
-DayCare_Text_GrampsLookingForYou:
-	.string "Gramps was looking\n"
-	.string "for you.$"
 
 DayCareBookshelf::
 	lockall

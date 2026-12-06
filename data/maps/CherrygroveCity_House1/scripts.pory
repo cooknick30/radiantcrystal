@@ -6,24 +6,11 @@ mapscripts CherrygroveCity_House1_MapScripts {
 }
 
 script CherrygroveGymSpeechHousePokefanMScript {
-    msgbox("You're trying to\n"
-           "see how good you\p"
-           "are as a POKéMON\n"
-           "trainer?\p"
-           "You better visit\n"
-           "the POKéMON GYMS\p"
-           "all over JOHTO and\n"
-           "collect BADGES.", MSGBOX_NPC)
+    msgbox(CherrygroveGymSpeechHouse_Text_CherrygroveGymSpeechHousePokefanMText, MSGBOX_NPC)
 }
 
 script CherrygroveGymSpeechHouseBugCatcherScript {
-    msgbox("When I get older,\n"
-           "I'm going to be a\l"
-           "GYM LEADER!\p"
-           "I make my POKéMON\n"
-           "battle with my\p"
-           "friend's to make\n"
-           "them tougher!", MSGBOX_NPC)
+    msgbox(CherrygroveGymSpeechHouse_Text_CherrygroveGymSpeechHouseBugCatcherText, MSGBOX_NPC)
 }
 
 raw `

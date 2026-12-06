@@ -4,22 +4,22 @@ CherrygroveCity_MapScripts::
 
 
 CherrygroveCitySign::
-	msgbox CherrygroveCitySign_Text_0, MSGBOX_SIGN
+	msgbox CherrygroveCity_Text_CherrygroveCitySignText, MSGBOX_SIGN
 	return
 
 
 GuideGentsHouseSign::
-	msgbox GuideGentsHouseSign_Text_0, MSGBOX_SIGN
+	msgbox CherrygroveCity_Text_GuideGentsHouseSignText, MSGBOX_SIGN
 	return
 
 
 CherrygroveCityMartSign::
-	msgbox CherrygroveCityMartSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_MartSignText, MSGBOX_SIGN
 	return
 
 
 CherrygroveCityPokecenterSign::
-	msgbox CherrygroveCityPokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
 
@@ -37,16 +37,6 @@ CherrygroveCityGuideGent::
 	goto_if_eq CherrygroveCityGuideGent_No
 	goto CherrygroveCityGuideGent_Yes
 
-CherrygroveCity_GuideGentIntroText:
-	.string "You're a rookie\n"
-	.string "trainer, aren't\l"
-	.string "you? I can tell!\p"
-	.string "That's OK! Every-\n"
-	.string "one is a rookie\l"
-	.string "at some point!\p"
-	.string "If you'd like, I\n"
-	.string "can teach you a\l"
-	.string "few things.$"
 
 CherrygroveCityGuideGent_No::
 	message CherrygroveCity_GuideGentNoText
@@ -121,15 +111,7 @@ CherrygroveCityGuideGent_Yes::
 	releaseall
 	end
 
-CherrygroveCity_GuideGentNoText:
-	.string "Oh… It's something\n"
-	.string "I enjoy doing…\p"
-	.string "Fine. Come see me\n"
-	.string "when you like.$"
 
-CherrygroveCity_GuideGentTourText1:
-	.string "OK, then!\n"
-	.string "Follow me!$"
 
 CherrygroveCity_GuideGentMovement1:
 	walk_left
@@ -139,15 +121,6 @@ CherrygroveCity_GuideGentMovement1:
 	face_up
 	step_end
 
-CherrygroveCity_GuideGentPokecenterText:
-	.string "This is a POKéMON\n"
-	.string "CENTER. They heal\p"
-	.string "your POKéMON in no\n"
-	.string "time at all.\p"
-	.string "You'll be relying\n"
-	.string "on them a lot, so\p"
-	.string "you better learn\n"
-	.string "about them.$"
 
 CherrygroveCity_GuideGentMovement2:
 	walk_left
@@ -159,13 +132,6 @@ CherrygroveCity_GuideGentMovement2:
 	face_up
 	step_end
 
-CherrygroveCity_GuideGentMartText:
-	.string "This is a POKéMON\n"
-	.string "MART.\p"
-	.string "They sell BALLS\n"
-	.string "for catching wild\p"
-	.string "POKéMON and other\n"
-	.string "useful items.$"
 
 CherrygroveCity_GuideGentMovement3:
 	walk_left
@@ -178,13 +144,6 @@ CherrygroveCity_GuideGentMovement3:
 	face_up
 	step_end
 
-CherrygroveCity_GuideGentRoute30Text:
-	.string "ROUTE 30 is out\n"
-	.string "this way.\p"
-	.string "Trainers will be\n"
-	.string "battling their\p"
-	.string "prized POKéMON\n"
-	.string "there.$"
 
 CherrygroveCity_GuideGentMovement4:
 	walk_left
@@ -198,12 +157,6 @@ CherrygroveCity_GuideGentMovement4:
 	face_left
 	step_end
 
-CherrygroveCity_GuideGentSeaText:
-	.string "This is the sea,\n"
-	.string "as you can see.\p"
-	.string "Some POKéMON are\n"
-	.string "found only in\l"
-	.string "water.$"
 
 CherrygroveCity_GuideGentMovement5:
 	walk_down
@@ -228,30 +181,12 @@ CherrygroveCity_GuideGentMovement5:
 	face_up
 	step_end
 
-CherrygroveCity_GuideGentGiftText:
-	.string "Here…\p"
-	.string "It's my house!\n"
-	.string "Thanks for your\l"
-	.string "company.\p"
-	.string "Let me give you a\n"
-	.string "small gift.$"
 
-CherrygroveCityGuideGent_mapcardname:
-	.string "MAP CARD$"
 
 CherrygroveCityGuideGent_JumpstdReceiveItem_Call::
 	goto Crystal_Std_ReceiveItemScript_Call
 
-CherrygroveCity_GotMapCardText:
-	.string "{PLAYER}'s POKéGEAR\n"
-	.string "now has a MAP!$"
 
-CherrygroveCity_GuideGentPokegearText:
-	.string "POKéGEAR becomes\n"
-	.string "more useful as you\l"
-	.string "add CARDS.\p"
-	.string "I wish you luck on\n"
-	.string "your journey!$"
 
 CherrygroveCity_GuideGentMovement6:
 	walk_up
@@ -268,8 +203,6 @@ CherrygroveCity_ObjectEvent::
 	releaseall
 	end
 
-CherrygroveCity_ObjectEventText:
-	.string "Object event$"
 
 CherrygroveCity_CherrygroveTeacherScript::
 	lock
@@ -290,18 +223,7 @@ CherrygroveCity_CherrygroveTeacherScript_HaveMapCard::
 	releaseall
 	end
 
-CherrygroveCity_CherrygroveTeacherText_NoMapCard:
-	.string "Did you talk to\n"
-	.string "the old man by the\l"
-	.string "POKéMON CENTER?\p"
-	.string "He'll put a MAP of\n"
-	.string "JOHTO on your\l"
-	.string "POKéGEAR.$"
 
-CherrygroveCity_CherrygroveTeacherText_HaveMapCard:
-	.string "When you're with\n"
-	.string "POKéMON, going\l"
-	.string "anywhere is fun.$"
 
 CherrygroveCity_CherrygroveYoungsterScript::
 	lock
@@ -322,19 +244,7 @@ CherrygroveCity_CherrygroveYoungsterScript_HavePokedex::
 	releaseall
 	end
 
-CherrygroveCity_CherrygroveYoungsterText_NoPokedex:
-	.string "MR.POKéMON's house\n"
-	.string "is still farther\l"
-	.string "up ahead.$"
 
-CherrygroveCity_CherrygroveYoungsterText_HavePokedex:
-	.string "I battled the\n"
-	.string "trainers on the\l"
-	.string "road.\p"
-	.string "My POKéMON lost.\n"
-	.string "They're a mess! I\p"
-	.string "must take them to\n"
-	.string "a POKéMON CENTER.$"
 
 CherrygroveCity_MysticWaterGuy::
 	lock
@@ -355,22 +265,12 @@ CherrygroveCity_MysticWaterGuy_After::
 	waitbuttonpress
 	goto CherrygroveCity_MysticWaterGuy_Exit
 
-CherrygroveCity_MysticWaterGuyTextBefore:
-	.string "A POKéMON I caught\n"
-	.string "had an item.\p"
-	.string "I think it's\n"
-	.string "MYSTIC WATER.\p"
-	.string "I don't need it,\n"
-	.string "so do you want it?$"
 
 CherrygroveCity_MysticWaterGuy_Exit::
 	closemessage
 	releaseall
 	end
 
-CherrygroveCity_MysticWaterGuyTextAfter:
-	.string "Back to fishing\n"
-	.string "for me, then.$"
 
 CherrygroveCity_CherrygroveRivalSceneNorth::
 	lockall
@@ -408,19 +308,6 @@ CherrygroveCity_RivalWalksToYou:
 	walk_left
 	step_end
 
-CherrygroveCity_CherrygroveRivalText_Seen:
-	.string "…… …… ……\p"
-	.string "You got a POKéMON\n"
-	.string "at the LAB.\p"
-	.string "What a waste.\n"
-	.string "A wimp like you.\p"
-	.string "…… …… ……\p"
-	.string "Don't you get what\n"
-	.string "I'm saying?\p"
-	.string "Well, I too, have\n"
-	.string "a good POKéMON.\p"
-	.string "I'll show you\n"
-	.string "what I mean!$"
 
 CherrygroveCity_CherrygroveRivalSceneNorth_Totodile::
 	setvar VAR_LAST_TALKED, 2
@@ -438,13 +325,7 @@ CherrygroveCity_CherrygroveRivalSceneNorth_Chikorita::
 	goto_if_eq CherrygroveCity_CherrygroveRivalSceneNorth_AfterVictorious
 	goto CherrygroveCity_CherrygroveRivalSceneNorth_AfterYourDefeat
 
-CherrygroveCity_RivalCherrygroveWinText:
-	.string "Humph. Are you\n"
-	.string "happy you won?$"
 
-CherrygroveCity_RivalCherrygroveLossText:
-	.string "Humph. That was a\n"
-	.string "waste of time.$"
 
 CherrygroveCity_CherrygroveRivalSceneNorth_AfterVictorious::
 	playbgm MUS_RIVAL_EXIT, FALSE
@@ -462,13 +343,6 @@ CherrygroveCity_CherrygroveRivalSceneNorth_AfterYourDefeat::
 	closemessage
 	goto CherrygroveCity_CherrygroveRivalSceneNorth_FinishRival
 
-CherrygroveCity_CherrygroveRivalText_YouWon:
-	.string "…… …… ……\p"
-	.string "My name's ???.\p"
-	.string "I'm going to be\n"
-	.string "the world's great-\l"
-	.string "est POKéMON\l"
-	.string "trainer.$"
 
 CherrygroveCity_CherrygroveRivalSceneNorth_FinishRival::
 	playse SE_SELECT
@@ -484,13 +358,6 @@ CherrygroveCity_CherrygroveRivalSceneNorth_FinishRival::
 	releaseall
 	end
 
-CherrygroveCity_CherrygroveRivalText_YouLost:
-	.string "…… …… ……\p"
-	.string "My name's ???.\p"
-	.string "I'm going to be\n"
-	.string "the world's great-\l"
-	.string "est POKéMON\l"
-	.string "trainer.$"
 
 CherrygroveCity_RivalPushesYouOutOfTheWay:
 	walk_fast_down
@@ -512,20 +379,3 @@ CherrygroveCity_CherrygroveRivalSceneSouth::
 	lockall
 	setobjectxyperm 2, 39, 7
 	goto CherrygroveCity_CherrygroveRivalSceneNorth
-
-CherrygroveCitySign_Text_0:
-	.string "CHERRYGROVE CITY\p"
-	.string "The City of Cute,\n"
-	.string "Fragrant Flowers$"
-
-GuideGentsHouseSign_Text_0:
-	.string "GUIDE GENT'S HOUSE$"
-
-CherrygroveCityMartSign_Text_0:
-	.string "For All Your\n"
-	.string "POKéMON Needs\p"
-	.string "POKéMON MART$"
-
-CherrygroveCityPokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"

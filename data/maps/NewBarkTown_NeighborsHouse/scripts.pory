@@ -6,28 +6,11 @@ mapscripts NewBarkTown_NeighborsHouse_MapScripts {
 }
 
 script PlayersNeighborsDaughterScript {
-    msgbox("PIKACHU is an\n"
-           "evolved POKéMON.\p"
-           "I was amazed by\n"
-           "PROF.ELM's find-\l"
-           "ings.\p"
-           "He's so famous for\n"
-           "his research on\l"
-           "POKéMON evolution.\p"
-           "…sigh…\p"
-           "I wish I could be\n"
-           "a researcher like\l"
-           "him…", MSGBOX_NPC)
+    msgbox(PlayersNeighborsHouse_Text_PlayersNeighborsDaughterText, MSGBOX_NPC)
 }
 
 script PlayersNeighborScript {
-    msgbox("My daughter is\n"
-           "adamant about\p"
-           "becoming PROF.\n"
-           "ELM's assistant.\p"
-           "She really loves\n"
-           "POKéMON!\p"
-           "But then, so do I!", MSGBOX_NPC)
+    msgbox(PlayersNeighborsHouse_Text_PlayersNeighborText, MSGBOX_NPC)
 }
 
 raw `
@@ -69,20 +52,8 @@ PlayersNeighborsHouseRadioScript_AbbreviatedRadio::
 	releaseall
 	end
 
-PlayersNeighborsHouse_PlayerNeighborRadioText1:
-	.string "PROF.OAK'S POKéMON\n"
-	.string "TALK! Please tune\l"
-	.string "in next time!$"
 
-PlayersNeighborsHouse_PlayerNeighborRadioText2:
-	.string "POKéMON CHANNEL!$"
 
-PlayersNeighborsHouse_PlayerNeighborRadioText3:
-	.string "This is DJ MARY,\n"
-	.string "your co-host!$"
 
-PlayersNeighborsHouse_PlayerNeighborRadioText4:
-	.string "POKéMON!\n"
-	.string "POKéMON CHANNEL…$"
 
 `

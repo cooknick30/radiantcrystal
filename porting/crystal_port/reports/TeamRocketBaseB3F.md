@@ -2,7 +2,7 @@
 
 ## Text
 
-- LanceGetPasswordText: unresolved constant in "<PLAY_G>, let's go"
+- LanceGetPasswordText: unresolved constant <PLAY_G>
 
 ## Sprites
 

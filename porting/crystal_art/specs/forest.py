@@ -1,0 +1,34 @@
+"""Ilex Forest (pokecrystal gfx/tilesets/forest.png): FireRed forest art."""
+from art import G, _module
+
+J = _module('johto')
+TREES = {0x280, 0x281, 0x282, 0x283}
+
+
+def _tree(cell):
+    """Crystal's 2x2 trees -> FireRed's 32px forest pieces."""
+    here = cell.at(0, 0)
+    side = 'L' if here in (0x280, 0x282) else 'R'
+    partner = cell.at(1 if side == 'L' else -1, 0) in TREES
+    up = cell.at(0, -1) in TREES or cell.outside(0, -1)
+    down = cell.at(0, 1) in TREES or cell.outside(0, 1)
+    if not partner or (not up and not down):
+        return 'single'
+    if not up:
+        return 'top' + side
+    if not down:
+        return 'bottom' + side
+    return ('upper' if here in (0x280, 0x281) else 'lower') + side
+
+
+GRASS = G(0x001)
+RULES = {
+    0x284: GRASS, 0x287: G(0x00D), 0x288: G(0x004),
+    0x28C: G(0x005),                                         # small trees
+    0x280: G(0x01C), 0x281: G(0x01D), 0x282: G(0x014), 0x283: G(0x015),
+    0x285: G(0x12B), 0x286: G(0x123), 0x28B: G(0x12A), 0x28D: G(0x12C),  # pond
+    0x28A: G(0x122), 0x28E: G(0x124),
+    0x292: G(0x087), 0x296: G(0x087), 0x295: G(0x087),      # ledges
+}
+VARIANTS = {q: (_tree, J.TREE_ART) for q in TREES}
+VARIANTS[0x284] = J.VARIANTS[0x282]

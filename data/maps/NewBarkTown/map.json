@@ -71,6 +71,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NewBarkTownRivalScript",
       "flag": "FLAG_RIVAL_NEW_BARK_TOWN"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_MOM",
+      "in_connection": false,
+      "x": 10,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [
@@ -121,6 +136,24 @@
       "var": "VAR_SCENE_NEW_BARK_TOWN",
       "var_value": "SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU",
       "script": "NewBarkTown_TeacherStopsYouScene2"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_SCENE_NEW_BARK_TOWN",
+      "var_value": "SCENE_NEWBARKTOWN_NOOP",
+      "script": "NewBarkTown_MomRunningShoesScene1"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_SCENE_NEW_BARK_TOWN",
+      "var_value": "SCENE_NEWBARKTOWN_NOOP",
+      "script": "NewBarkTown_MomRunningShoesScene2"
     }
   ],
   "bg_events": [

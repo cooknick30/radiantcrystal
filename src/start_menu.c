@@ -65,6 +65,7 @@ enum
     MENU_ACTION_RETIRE_FRONTIER,
     MENU_ACTION_PYRAMID_BAG,
     MENU_ACTION_RETIRE_BUG_CATCHING_CONTEST,
+    MENU_ACTION_RUN,
 };
 
 // Save status
@@ -102,6 +103,7 @@ static bool8 StartMenuPlayerNameCallback(void);
 static bool8 StartMenuSaveCallback(void);
 static bool8 StartMenuOptionCallback(void);
 static bool8 StartMenuExitCallback(void);
+static bool8 StartMenuRunToggleCallback(void);
 static bool8 StartMenuSafariZoneRetireCallback(void);
 static bool8 StartMenuRetireBugCatchingContestCallback(void);
 static bool8 StartMenuLinkModePlayerNameCallback(void);
@@ -194,6 +196,7 @@ static const struct MenuAction sStartMenuItems[] =
     {gText_MenuRetire, {.u8_void = StartMenuBattlePyramidRetireCallback}},
     {gText_MenuBag, {.u8_void = StartMenuBattlePyramidBagCallback}},
     {gText_MenuRetire, {.u8_void = StartMenuRetireBugCatchingContestCallback}},
+    {gText_MenuRunOff, {.u8_void = StartMenuRunToggleCallback}},
 };
 
 static const struct BgTemplate sPostLinkSaveMessageBgTemplates[] =
@@ -337,6 +340,10 @@ static void BuildNormalStartMenu(void)
     AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
+
+    if (FlagGet(FLAG_SYS_B_DASH) == TRUE)
+        AddStartMenuAction(MENU_ACTION_RUN);
+
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
 
@@ -494,6 +501,20 @@ static void RemoveExtraStartMenuWindows(void)
     }
 }
 
+// Nine entries (with RUN) only fit on screen with the window's top and
+// bottom padding dropped; see sub_81979C4.
+static u8 StartMenuTextTop(void)
+{
+    return sNumStartMenuActions > 8 ? 1 : 9;
+}
+
+static void PrintRunToggleOnWindow(u8 index)
+{
+    const u8 *text = FlagGet(FLAG_AUTO_RUN) ? gText_MenuRunOn : gText_MenuRunOff;
+
+    AddTextPrinterParameterized(GetStartMenuWindowId(), 2, text, 8, (index << 4) + StartMenuTextTop(), TEXT_SPEED_FF, NULL);
+}
+
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 {
     s8 index = *pIndex;
@@ -502,12 +523,16 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
     {
         if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
         {
-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
+            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + StartMenuTextTop());
+        }
+        else if (sCurrentStartMenuActions[index] == MENU_ACTION_RUN)
+        {
+            PrintRunToggleOnWindow(index);
         }
         else
         {
             StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
-            AddTextPrinterParameterized(GetStartMenuWindowId(), 2, gStringVar4, 8, (index << 4) + 9, TEXT_SPEED_FF, NULL);
+            AddTextPrinterParameterized(GetStartMenuWindowId(), 2, gStringVar4, 8, (index << 4) + StartMenuTextTop(), TEXT_SPEED_FF, NULL);
         }
 
         index++;
@@ -558,7 +583,7 @@ static bool32 InitStartMenuStep(void)
             sInitStartMenuData[0]++;
         break;
     case 5:
-        sStartMenuCursorPos = sub_81983AC(GetStartMenuWindowId(), 2, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
+        sStartMenuCursorPos = sub_81983AC(GetStartMenuWindowId(), 2, 0, StartMenuTextTop(), 16, sNumStartMenuActions, sStartMenuCursorPos);
         CopyWindowToVram(GetStartMenuWindowId(), TRUE);
         return TRUE;
     }
@@ -667,6 +692,7 @@ static bool8 HandleStartMenuInput(void)
 
         if (gMenuCallback != StartMenuSaveCallback
             && gMenuCallback != StartMenuExitCallback
+            && gMenuCallback != StartMenuRunToggleCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback
             && gMenuCallback != StartMenuBattlePyramidRetireCallback
             && gMenuCallback != StartMenuRetireBugCatchingContestCallback)
@@ -802,6 +828,25 @@ static bool8 StartMenuExitCallback(void)
     HideStartMenuWindow(); // Hide start menu
 
     return TRUE;
+}
+
+// Flips the saved always-run setting and redraws its menu line in place;
+// the menu stays open.
+static bool8 StartMenuRunToggleCallback(void)
+{
+    u8 windowId = GetStartMenuWindowId();
+
+    if (FlagGet(FLAG_AUTO_RUN))
+        FlagClear(FLAG_AUTO_RUN);
+    else
+        FlagSet(FLAG_AUTO_RUN);
+
+    FillWindowPixelRect(windowId, PIXEL_FILL(1), 8, (sStartMenuCursorPos << 4) + StartMenuTextTop(), 56, 16);
+    PrintRunToggleOnWindow(sStartMenuCursorPos);
+    CopyWindowToVram(windowId, 2);
+    gMenuCallback = HandleStartMenuInput;
+
+    return FALSE;
 }
 
 static bool8 StartMenuSafariZoneRetireCallback(void)

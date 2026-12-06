@@ -297,6 +297,10 @@ SPECIALS = {
     'AskRememberPassword': ['call Crystal_EventScript_AskRememberPassword'],
     'BuenasPassword': ['call Crystal_EventScript_BuenasPassword'],
     'BuenaPrize': ['call Crystal_EventScript_BuenaPrize'],
+    # Gold/Silver leftover: Crystal always runs on a Game Boy Color (GBCHECK_CGB)
+    'GameboyCheck': ['setvar VAR_RESULT, 2'],
+    # Carrie (Goldenrod Dept Store 5F) adds MYSTERY GIFT to the main menu
+    'UnlockMysteryGift': ['setflag FLAG_SYS_MYSTERY_GIFT_ENABLE'],
     # Only the Battle Tower's "save and end the session" resets the game in Crystal.
     'Reset': ['special Crystal_BattleTowerSaveAndReset'],
 }

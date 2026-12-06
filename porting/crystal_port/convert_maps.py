@@ -958,6 +958,12 @@ class ScriptWriter:
                 b = src.blocks.get(full, [])
                 if not b or b == ['end'] or b[0] == 'end':
                     continue
+                if 'special CheckMysteryGift' in b:
+                    # Shows the delivery guy after a link Mystery Gift (out of scope). The
+                    # scene never changes the scene variable, which in Emerald's frame
+                    # table would rerun it every frame and freeze the player.
+                    self.rep.add('Scenes', f'scene script {args[0]} (link Mystery Gift delivery) left out')
+                    continue
                 if not self.scene_var:
                     self.rep.add('Scenes', f'scene script {args[0]} has no scene variable; left out')
                     continue

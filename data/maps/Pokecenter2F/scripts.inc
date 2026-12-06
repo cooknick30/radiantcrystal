@@ -3,7 +3,6 @@ Pokecenter2F_MapScripts::
 	.byte 0
 
 Pokecenter2F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_CHECK_MYSTERY_GIFT, Pokecenter2FCheckMysteryGiftScene
 	map_script_2 VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_TRADE_CENTER, Pokecenter2FLeaveTradeCenterScene
 	map_script_2 VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_COLOSSEUM, Pokecenter2FLeaveColosseumScene
 	map_script_2 VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_TIME_CAPSULE, Pokecenter2FLeaveTimeCapsuleScene
@@ -11,26 +10,6 @@ Pokecenter2F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 	map_script_2 VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_MOBILE_BATTLE_ROOM, Pokecenter2FLeaveMobileBattleRoomScene
 	.2byte 0
 
-
-Pokecenter2FCheckMysteryGiftScene::
-	lockall
-	@ TODO(link): special CheckMysteryGift
-	compare VAR_RESULT, 0
-	goto_if_eq Pokecenter2FCheckMysteryGiftScene_done
-	clearflag FLAG_MYSTERY_GIFT_DELIVERY_GUY
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, Pokecenter2FCheckMysteryGiftScene_done
-	goto Pokecenter2F_AppearMysteryGiftDeliveryGuy
-
-Pokecenter2FCheckMysteryGiftScene_done::
-	releaseall
-	end
-
-Pokecenter2F_AppearMysteryGiftDeliveryGuy::
-	clearflag FLAG_MYSTERY_GIFT_DELIVERY_GUY
-	addobject 4
-	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
-	releaseall
-	end
 
 Pokecenter2FLeaveTradeCenterScene::
 	lockall

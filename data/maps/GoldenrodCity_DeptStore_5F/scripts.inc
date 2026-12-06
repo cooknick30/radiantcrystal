@@ -120,14 +120,14 @@ GoldenrodDeptStore5F_Mike::
 GoldenrodDeptStore5F_Carrie::
 	lock
 	faceplayer
-	@ TODO: special GameboyCheck
+	setvar VAR_RESULT, 2
 	compare VAR_RESULT, 2
 	goto_if_ne GoldenrodDeptStore5F_Carrie_NotGBC
 	message GoldenrodDeptStore5FCarrieMysteryGiftExplanationText
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special UnlockMysteryGift
+	setflag FLAG_SYS_MYSTERY_GIFT_ENABLE
 	releaseall
 	end
 

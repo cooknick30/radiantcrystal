@@ -4,6 +4,10 @@
 
 - LANDMARK_SPECIAL has no region map section; using MAPSEC_NONE
 
+## Scenes
+
+- scene script Pokecenter2FCheckMysteryGiftScene (link Mystery Gift delivery) left out
+
 ## Scripts
 
 - LinkReceptionistScript_Trade.NoMobile: `readmem wOtherPlayerLinkMode` has no equivalent yet; skipped

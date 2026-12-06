@@ -87,15 +87,23 @@ static u8 ExtIndex(u16 contact)
     return CRYSTAL_PHONE_EXT_COUNT;
 }
 
+// Also covers the gift-only callers of crystal_phone_gift.c, which share
+// the call plumbing below.
 bool8 CrystalPhoneIsRematchContact(u16 contact)
 {
-    return ExtIndex(contact) < CRYSTAL_PHONE_EXT_COUNT;
+    return ExtIndex(contact) < CRYSTAL_PHONE_EXT_COUNT
+        || CrystalPhoneGiftIndex(contact) < CRYSTAL_PHONE_GIFT_COUNT;
 }
 
 u16 CrystalPhoneRematchDisplayTrainer(u16 contact)
 {
     u8 i = ExtIndex(contact);
-    return i < CRYSTAL_PHONE_EXT_COUNT ? sCrystalPhoneRematchContacts[i].trainers[0] : TRAINER_NONE;
+    if (i >= CRYSTAL_PHONE_EXT_COUNT)
+    {
+        i = CrystalPhoneGiftIndex(contact);
+        return i < CRYSTAL_PHONE_GIFT_COUNT ? CrystalPhoneGiftTrainer(i) : TRAINER_NONE;
+    }
+    return sCrystalPhoneRematchContacts[i].trainers[0];
 }
 
 bool8 CrystalPhoneRematchContactOnCurrentMap(u16 contact)
@@ -103,7 +111,10 @@ bool8 CrystalPhoneRematchContactOnCurrentMap(u16 contact)
     u8 i = ExtIndex(contact);
     u16 map;
     if (i >= CRYSTAL_PHONE_EXT_COUNT)
-        return FALSE;
+    {
+        i = CrystalPhoneGiftIndex(contact);
+        return i < CRYSTAL_PHONE_GIFT_COUNT && CrystalPhoneGiftOnCurrentMap(i);
+    }
     map = sCrystalPhoneRematchContacts[i].map;
     return map == ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum);
 }
@@ -175,7 +186,16 @@ bool8 CrystalPhoneRematchStartCall(const struct PhoneContact *contact, bool8 inc
     u8 i = contact == NULL ? CRYSTAL_PHONE_EXT_COUNT : ExtIndex(contact - gPhoneContacts);
     u8 n = 0;
     if (i >= CRYSTAL_PHONE_EXT_COUNT)
-        return FALSE;
+    {
+        i = contact == NULL ? CRYSTAL_PHONE_GIFT_COUNT : CrystalPhoneGiftIndex(contact - gPhoneContacts);
+        if (i >= CRYSTAL_PHONE_GIFT_COUNT)
+            return FALSE;
+        sCallStep = 0;
+        n = CrystalPhoneGiftBuildCall(i, incoming, sCallLines, ARRAY_COUNT(sCallLines));
+        while (n < ARRAY_COUNT(sCallLines))
+            sCallLines[n++] = NULL;
+        return TRUE;
+    }
     sCall = i;
     sCallStep = 0;
     LoadNames(i);

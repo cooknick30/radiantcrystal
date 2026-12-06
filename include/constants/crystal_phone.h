@@ -75,6 +75,14 @@
 #define VAR_CRYSTAL_PHONE_EXT_3 0x40B8
 #define VAR_CRYSTAL_PHONE_EXT_4 0x40BB
 
+// Callers without rematches (src/crystal_phone_gift.c). Their state uses the
+// spare upper nibbles of VAR_CRYSTAL_PHONE_EXT_4.
+#define CRYSTAL_PHONE_GIFT_BEVERLY 0
+#define CRYSTAL_PHONE_GIFT_IRWIN 1
+#define CRYSTAL_PHONE_GIFT_DEREK 2
+#define CRYSTAL_PHONE_GIFT_KENJI 3
+#define CRYSTAL_PHONE_GIFT_COUNT 4
+
 #define CRYSTAL_PHONE_JOEY 0
 #define CRYSTAL_PHONE_WADE 1
 #define CRYSTAL_PHONE_RALPH 2

@@ -87,6 +87,8 @@ def house_kit(fr):
     plain_up = up.copy()
     up.paste(win, (16 - 11, 0))
     up.paste(win, (48 - 12, 0))
+    one_window = upper_plain.copy()
+    one_window.paste(win.crop((0, 0, 12, 16)), (2, 0))
     # single-row roof: top 8 rows of the roof + its bottom 8 rows
     single = Image.new('RGB', (80, 16))
     single.paste(h.crop((0, 0, 80, 8)), (0, 0))
@@ -98,7 +100,8 @@ def house_kit(fr):
          single.crop((0, 0, 16, 16)), single.crop((32, 0, 48, 16)), single.crop((64, 0, 80, 16))],
         # row 1: upper wall
         [plain_up.crop((0, 0, 16, 16)), up.crop((0, 0, 16, 16)), up.crop((16, 0, 32, 16)),
-         upper_plain, up.crop((32, 0, 48, 16)), up.crop((48, 0, 64, 16)), plain_up.crop((48, 0, 64, 16))],
+         upper_plain, up.crop((32, 0, 48, 16)), up.crop((48, 0, 64, 16)), plain_up.crop((48, 0, 64, 16)),
+         one_window],
         # row 2: lower wall
         [cell(0, 48), lower_plain, cell(16, 48), cell(64, 48)],
     ]
@@ -131,10 +134,51 @@ def mart_and_center(fr):
     return out
 
 
+def cut_tree(fr):
+    """FireRed's Cut tree object (first frame), for Crystal's Cut-tree squares."""
+    im = Image.open(os.path.join(fr, 'graphics/object_events/pics/misc/cut_tree.png'))
+    pal = read_jasc(os.path.join(fr, 'graphics/object_events/palettes/npc_green.pal'))
+    out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px, o = im.load(), out.load()
+    for y in range(16):
+        for x in range(16):
+            i = px[x, y]
+            if i:
+                o[x, y] = pal[i] + (255,)
+    return out
+
+
+def brick_paving():
+    """Goldenrod's pink sidewalk as a GBA-style clay brick paving (16x16)."""
+    mortar, base, light, dark = (197, 131, 123), (238, 180, 164), (255, 222, 205), (222, 156, 139)
+    im = Image.new('RGBA', (16, 16), mortar + (255,))
+    p = im.load()
+    for row in range(4):
+        y0 = row * 4
+        off = 0 if row % 2 == 0 else 4
+        for bx in range(-1, 3):
+            x0 = bx * 8 + off
+            for y in range(y0, y0 + 3):
+                for x in range(x0, x0 + 7):
+                    if 0 <= x < 16:
+                        c = light if y == y0 else dark if y == y0 + 2 else base
+                        if x == x0 + 6 and y > y0:
+                            c = dark
+                        p[x, y] = c + (255,)
+    return im
+
+
+def read_jasc(path):
+    v = open(path).read().split()
+    return [tuple(map(int, v[3 + i * 3:6 + i * 3])) for i in range(int(v[2]))]
+
+
 def main():
     fr = sys.argv[1] if len(sys.argv) > 1 else '../pokefirered'
     house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
+    cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
+    brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
 
 
 if __name__ == '__main__':

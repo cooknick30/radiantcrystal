@@ -4,7 +4,9 @@ Indices are metatile ids in the crystal_johto_* secondary tilesets
 (render them with porting/crystal_art/sheet.py). G(n) is a General
 primary-tileset metatile (FireRed art).
 """
-from art import G, A, over, flat, roof, region, hflip
+from art import G, A, over, flat, roof, region, hflip, toponly, piece
+
+H = 'johto_house.png'   # FireRed's Pallet Town house, re-cut (make_johto_art.py)
 
 RULES = {
     # ground
@@ -54,6 +56,44 @@ RULES = {
     # signs
     0x2E0: G(0x003),
 }
+
+# ---- traditional houses (Violet, Ecruteak) -------------------------------------
+# Same house kit: dark wooden shingle roof, plaster walls, one wall row.
+SHINGLE = ((156, 115, 82), (90, 57, 41))
+RULES.update({
+    0x2D1: roof(A(H, 0, 0), colors=SHINGLE), 0x2D0: roof(A(H, 1, 0), colors=SHINGLE), 0x2D2: roof(A(H, 2, 0), colors=SHINGLE),
+    0x2C2: roof(A(H, 3, 0), colors=SHINGLE), 0x2C3: roof(A(H, 4, 0), colors=SHINGLE), 0x2C6: roof(A(H, 5, 0), colors=SHINGLE),
+    0x2C4: roof(A(H, 3, 0), colors=SHINGLE), 0x2C8: roof(A(H, 5, 0), colors=SHINGLE),
+    0x2C5: roof(A(H, 4, 0), colors=SHINGLE), 0x2C7: roof(A(H, 4, 0), colors=SHINGLE),
+    0x2D3: A(H, 0, 2), 0x2D4: A(H, 1, 2), 0x2D5: A(H, 3, 2), 0x2CB: A(H, 2, 2),
+    0x2C9: A(H, 0, 2), 0x2CA: A(H, 1, 2), 0x2CC: A(H, 1, 2),
+    0x2CD: A(H, 0, 2), 0x2CE: A(H, 3, 2),
+    # thatched roofs
+    0x28C: roof(A(H, 0, 0), 'YELLOW'), 0x28D: roof(A(H, 1, 0), 'YELLOW'), 0x290: roof(A(H, 2, 0), 'YELLOW'),
+    0x28E: roof(A(H, 3, 0), 'YELLOW'), 0x28F: roof(A(H, 4, 0), 'YELLOW'), 0x291: roof(A(H, 5, 0), 'YELLOW'),
+})
+
+# ---- ledges and thin rock walls ---------------------------------------------
+PATH, GRASS = G(0x16E), G(0x001)
+LIP = (0, 9, 16, 16)                                    # the lip of FireRed's ledge 0x87
+LIP_DOWN = piece(G(0x087), LIP, at=(0, 9))
+LIP_LEFT = piece(G(0x087), LIP, at=(0, 0), rotate=-90)  # face on the left
+LIP_RIGHT = piece(G(0x087), LIP, at=(9, 0), rotate=90)
+RULES.update({
+    0x2ED: over(PATH, LIP_DOWN),
+    0x2E3: over(PATH, LIP_LEFT), 0x2E7: over(GRASS, LIP_LEFT),
+    0x2E6: over(PATH, LIP_RIGHT), 0x2EA: over(GRASS, LIP_RIGHT),
+    0x2EC: over(PATH, LIP_LEFT, LIP_DOWN), 0x2F1: over(GRASS, LIP_LEFT, LIP_DOWN),
+    0x2EF: over(PATH, LIP_RIGHT, LIP_DOWN), 0x2F3: over(GRASS, LIP_RIGHT, LIP_DOWN),
+    # cliff corners
+    0x2FE: G(0x068), 0x300: G(0x06A), 0x301: G(0x078), 0x303: G(0x07A),
+    0x305: G(0x0B2), 0x304: G(0x0B3),
+    0x306: G(0x0A9),                                    # cave mouth
+    # white fences
+    0x297: G(0x0E7), 0x2DB: G(0x0EC), 0x2DD: G(0x0ED),
+    0x2DC: over(PATH, toponly(G(0x0F4))), 0x2DE: over(PATH, toponly(G(0x0F5))),
+    0x2FA: over(GRASS, A('cut_tree.png', 0, 0)),        # Cut tree
+})
 
 # ---- context variants -------------------------------------------------------
 TREES = {0x286, 0x287}

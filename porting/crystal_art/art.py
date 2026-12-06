@@ -48,7 +48,7 @@ class Context:
         if pdir not in _primary_cache:
             _primary_cache[pdir] = gba.Primary(pdir)
         self.primary = _primary_cache[pdir]
-        self.rules = load_spec(base)
+        self.rules = load_spec(base, crystal)
         self.covered = 0
 
     def art(self, index, tids):
@@ -127,6 +127,32 @@ def flat(base, *layers):
     return f
 
 
+def toponly(rule):
+    """Just the top layer of a rule, to draw over something else."""
+    def f(ctx):
+        b, t = rule(ctx)
+        return (t if t is not None else Image.new('RGBA', (16, 16), (0, 0, 0, 0))), None
+    return f
+
+
+def piece(rule, box, at=(0, 0), rotate=0):
+    """Cut box (x0, y0, x1, y1) out of a rule's flattened art, optionally
+    rotate it (degrees counter-clockwise) and place it at `at` on a
+    transparent 16x16 layer."""
+    def f(ctx):
+        b, t = rule(ctx)
+        im = b.copy()
+        if t is not None:
+            im = Image.alpha_composite(im, t)
+        cut = im.crop(box)
+        if rotate:
+            cut = cut.rotate(rotate, expand=True)
+        out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        out.paste(cut, at)
+        return out, None
+    return f
+
+
 def hflip(rule):
     def f(ctx):
         b, t = rule(ctx)
@@ -158,15 +184,19 @@ def _lum(c):
     return 0.30 * c[0] + 0.59 * c[1] + 0.11 * c[2]
 
 
-def roof(rule):
+def roof(rule, pal_name='ROOF', colors=None):
     """Recolor the roof-marked pixels (pure greys in the art: r==g==b, not black/white)
-    to a ramp through the town's Crystal roof colors."""
+    to a ramp through the town's Crystal roof colors (or another Crystal palette's
+    two middle shades)."""
     def f(ctx):
-        pal = ctx.gbc_pals.get('ROOF')
-        if not pal:
-            return rule(ctx)
-        light = tuple(v * 255 // 31 for v in pal[1])
-        dark = tuple(v * 255 // 31 for v in pal[2])
+        if colors:
+            light, dark = colors
+        else:
+            pal = ctx.gbc_pals.get(pal_name)
+            if not pal:
+                return rule(ctx)
+            light = tuple(v * 255 // 31 for v in pal[1])
+            dark = tuple(v * 255 // 31 for v in pal[2])
         hl, ll, sl = colorsys.rgb_to_hls(*[v / 255 for v in light])
         hd, ld, sd = colorsys.rgb_to_hls(*[v / 255 for v in dark])
         out = []
@@ -223,38 +253,105 @@ class Cell:
         return not (0 <= x < self.W and 0 <= y < self.H)
 
 
-def load_variants(base):
-    load_spec(base)
+_variant_cache = {}
+_inherit = {}     # base -> (parent base, {own index: parent index})
+
+
+def _module(base):
     path = os.path.join(HERE, 'specs', base + '.py')
     if not os.path.exists(path):
-        return {}
-    return _variant_cache.get(base, {})
+        return None
+    spec = importlib.util.spec_from_file_location('crystal_art_spec_' + base, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-_variant_cache = {}
+def quad_keys(crystal, name):
+    """Crystal block quadrants of a tileset in metatile order (as convert_maps.py)."""
+    ts = crystal.tileset('TILESET_' + name.upper())
+    meta, coll = ts['metatiles'], ts['collision']
+    seen, out = set(), []
+    for b in range(len(meta) // 16):
+        blk = meta[b * 16:b * 16 + 16]
+        cl = coll[b] if b < len(coll) else ['WALL'] * 4
+        for qi, (qx, qy) in enumerate(((0, 0), (2, 0), (0, 2), (2, 2))):
+            key = (tuple(blk[(qy + dy) * 4 + qx + dx] for dy in (0, 1) for dx in (0, 1)), cl[qi])
+            if key not in seen:
+                seen.add(key)
+                out.append(key)
+    return out
 
 
-def load_spec(base):
+def _same_tiles(crystal, a, b, tids):
+    ta, tb = crystal.tileset('TILESET_' + a.upper()), crystal.tileset('TILESET_' + b.upper())
+    for t in tids:
+        if 0x0A <= t < 0x13:   # roof tiles: drawn from the town's roof set either way
+            continue
+        if crystal.tile_pixels(ta, t) != crystal.tile_pixels(tb, t):
+            return False
+    return True
+
+
+def load_spec(base, crystal=None):
+    """Rules for a Crystal tileset. A spec with INHERIT = 'other' also takes
+    the other tileset's rules and variants for every quadrant drawn with the
+    same Crystal tiles (needs crystal the first time)."""
     if base in _spec_cache:
         return _spec_cache[base]
-    path = os.path.join(HERE, 'specs', base + '.py')
-    rules, variants = {}, {}
-    if os.path.exists(path):
-        spec = importlib.util.spec_from_file_location('crystal_art_spec_' + base, path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        rules = mod.RULES
-        variants = getattr(mod, 'VARIANTS', {})
+    mod = _module(base)
+    rules = dict(getattr(mod, 'RULES', {})) if mod else {}
+    variants = dict(getattr(mod, 'VARIANTS', {})) if mod else {}
+    parent = getattr(mod, 'INHERIT', None) if mod else None
+    if parent and crystal is not None:
+        prules = load_spec(parent, crystal)
+        pvariants = _variant_cache[parent]
+        own, par = quad_keys(crystal, base), quad_keys(crystal, parent)
+        exact = {k: i for i, k in enumerate(par)}
+        loose = {}
+        for i, k in enumerate(par):
+            loose.setdefault(k[0], i)
+        mapping = {}
+        for i, k in enumerate(own):
+            j = exact.get(k, loose.get(k[0]))
+            if j is not None and _same_tiles(crystal, base, parent, k[0]):
+                mapping[i + gba.NUM_TILES_IN_PRIMARY] = j + gba.NUM_TILES_IN_PRIMARY
+        for m, pi in mapping.items():
+            if m not in rules and pi in prules:
+                rules[m] = prules[pi]
+        _inherit[base] = (parent, mapping)
+        back = {}
+        for m, pi in mapping.items():
+            back.setdefault(pi, []).append(m)
+        for pi, (chooser, names) in pvariants.items():
+            for m in back.get(pi, []):
+                if m not in variants:
+                    variants[m] = (_translated(base, chooser), names)
     _spec_cache[base] = rules
     _variant_cache[base] = variants
     return rules
 
 
+def _translated(base, chooser):
+    """Run a parent tileset's chooser on this tileset's grid, seen as parent ids."""
+    def f(cell):
+        mapping = _inherit[base][1]
+        grid = [[mapping.get(v, -1) for v in row] for row in cell.grid]
+        return chooser(Cell(grid, cell.W, cell.H, cell.x, cell.y))
+    return f
+
+
+def load_variants(base):
+    load_spec(base)
+    return _variant_cache.get(base, {})
+
+
 def variant_table(base, nbase):
-    """[(base index, name, rule)] in metatile order, starting after nbase quadrants."""
+    """[(base index, name, rule)] in metatile order, after the nbase quadrants."""
     out = []
-    for idx in sorted(load_variants(base)):
-        _, names = load_variants(base)[idx]
+    variants = load_variants(base)
+    for idx in sorted(variants):
+        _, names = variants[idx]
         for name in sorted(names):
             out.append((idx, name, names[name]))
     return out
@@ -277,6 +374,6 @@ def apply_variants(base, grid, first_id):
             if not v:
                 continue
             name = v[0](Cell(grid, W, H, x, y))
-            if name is not None:
+            if name is not None and (grid[y][x], name) in ids:
                 out[y][x] = ids[(grid[y][x], name)]
     return out

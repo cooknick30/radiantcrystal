@@ -30,6 +30,8 @@ rm -f build/*/data/maps.o && make                             # map.bin edits ar
 
 Covered so far: Johto, Johto modern (Goldenrod/Azalea), Kanto outdoors, cave, dark cave,
 Pokémon Centers, Marts, houses, tatami houses (art/tatami.png), the player's house,
-labs and gates. `room_variants` gives a whole room layout that many maps share
+labs, gates, Johto gyms, the Elite Four and Lance, towers (dojo art), Game
+Corners, Magnet Train stations, Radio Towers and Mr. Pokémon's facility tileset.
+`em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.

@@ -202,11 +202,32 @@ def frlg_secondaries(fr):
             if v and os.path.exists(os.path.join(fr, 'data/tilesets/secondary', k, 'tiles.png'))}
 
 
+def tatami():
+    """Two 16x16 tatami squares in FireRed's house palette (FireRed has no
+    tatami): weave across with a cloth edge on the sides, and the same turned."""
+    edge, dark, mid, light = (90, 99, 57), (148, 164, 82), (180, 197, 106), (205, 218, 139)
+    im = Image.new('RGBA', (32, 16))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            c = light if y % 4 == 1 else mid if y % 4 in (0, 2) else dark
+            if (x + (y // 4) * 3) % 8 == 0 and y % 4 != 3:
+                c = mid
+            if x in (0, 15):
+                c = edge
+            elif x in (1, 14):
+                c = (118, 107, 66)
+            px[x, y] = c
+            px[16 + y, x] = c   # the same mat turned a quarter
+    return im
+
+
 def main():
     fr = sys.argv[1] if len(sys.argv) > 1 else '../pokefirered'
     house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
+    tatami().save(os.path.join(HERE, 'art', 'tatami.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
     for name in ('cave',):
         frlg_sheet(fr, name).save(os.path.join(HERE, 'art', 'frlg_%s.png' % name))

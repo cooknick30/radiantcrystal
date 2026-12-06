@@ -1,1 +1,2 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2BD 281 shade

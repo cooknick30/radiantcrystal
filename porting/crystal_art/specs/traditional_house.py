@@ -1,0 +1,23 @@
+"""Traditional Johto houses (pokecrystal gfx/tilesets/traditional_house.png):
+FireRed house art over GBA-style tatami (art/tatami.png)."""
+from art import FR, A, below_wall
+
+H = FR('frlg_generic_building_1.png')
+RULES, VARIANTS = {}, {}
+
+BASE = {
+    0x281: 0x0A3, 0x282: 0x0A3,                              # back wall
+    0x283: 0x111, 0x28B: 0x109, 0x28A: 0x111, 0x2AC: 0x111,  # wood floor, step
+    0x28C: 0x147,                                            # exit mat
+    0x28F: 0x128, 0x292: 0x129, 0x291: 0x130, 0x293: 0x131,  # low table
+    0x290: 0x126,                                            # cushion
+    0x29B: 0x0B4, 0x29C: 0x0B5, 0x29D: 0x11C, 0x29E: 0x11D,  # cabinets
+    0x2A9: 0x178, 0x2AA: 0x0A3, 0x2AB: 0x030,                # scroll, chest
+    0x284: 0x073, 0x285: 0x074, 0x286: 0x07B, 0x287: 0x07C,  # souvenir shelves
+}
+for q, a in BASE.items():
+    RULES[q] = H(a)
+RULES[0x288] = A('tatami.png', 0, 0)
+RULES[0x289] = A('tatami.png', 1, 0)
+RULES[0x297] = RULES[0x289]
+RULES[0x295] = RULES[0x288]

@@ -29,6 +29,7 @@ script NewBarkTownElmsHouseSign {
 raw `
 NewBarkTownFlypointCallback_Callback::
 	setflag FLAG_VISITED_NEW_BARK_TOWN
+	setflag FLAG_TEMP_1 @ keep the Running Shoes scene's Mom hidden
 	clearflag FLAG_FIRST_TIME_BANKING_WITH_MOM
 	end
 
@@ -214,4 +215,139 @@ NewBarkTown_TeacherBringsYouBackMovement2:
 	face_left
 	step_end
 
+
+@ Radiant Crystal: the first time the player heads for Route 29 with a
+@ POKéMON, Mom runs out after them with the Running Shoes. Mom (object 4)
+@ waits off-screen at (10,7) until the scene adds her.
+NewBarkTown_MomRunningShoesScene1::
+	lockall
+	call NewBarkTown_MomRunningShoes_CallOut
+	applymovement 4, NewBarkTown_MomRunsToYouMovement1
+	waitmovement 0
+	call NewBarkTown_MomRunningShoes_Give
+	applymovement 4, NewBarkTown_MomRunsHomeMovement1
+	waitmovement 0
+	goto NewBarkTown_MomRunningShoes_End
+
+NewBarkTown_MomRunningShoesScene2::
+	lockall
+	call NewBarkTown_MomRunningShoes_CallOut
+	applymovement 4, NewBarkTown_MomRunsToYouMovement2
+	waitmovement 0
+	call NewBarkTown_MomRunningShoes_Give
+	applymovement 4, NewBarkTown_MomRunsHomeMovement2
+	waitmovement 0
+	goto NewBarkTown_MomRunningShoes_End
+
+NewBarkTown_MomRunningShoes_CallOut::
+	playbgm MUS_MOMS_THEME, FALSE
+	message NewBarkTown_Text_MomWaitUp
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestRight
+	waitmovement 0
+	clearflag FLAG_TEMP_1
+	addobject 4
+	return
+
+NewBarkTown_MomRunningShoes_Give::
+	message NewBarkTown_Text_MomBroughtRunningShoes
+	waitmessage
+	waitbuttonpress
+	playfanfare MUS_OBTAIN_ITEM
+	message NewBarkTown_Text_PutOnRunningShoes
+	waitmessage
+	waitfanfare
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	message NewBarkTown_Text_MomExplainsRunningShoes
+	waitmessage
+	waitbuttonpress
+	closemessage
+	return
+
+NewBarkTown_MomRunningShoes_End::
+	removeobject 4
+	setvar VAR_SCENE_NEW_BARK_TOWN, SCENE_NEWBARKTOWN_GOT_RUNNING_SHOES
+	fadedefaultbgm
+	releaseall
+	end
+
+NewBarkTown_MomRunsToYouMovement1:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	face_left
+	step_end
+
+NewBarkTown_MomRunsToYouMovement2:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	face_left
+	step_end
+
+NewBarkTown_MomRunsHomeMovement1:
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+NewBarkTown_MomRunsHomeMovement2:
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+NewBarkTown_Text_MomWaitUp:
+	.string "{PLAYER}!\n"
+	.string "Wait up!$"
+
+NewBarkTown_Text_MomBroughtRunningShoes:
+	.string "Phew… I was afraid I'd\n"
+	.string "missed you!\p"
+	.string "You can't head out on PROF. ELM's\n"
+	.string "errand in those old shoes.\p"
+	.string "Here, put these on. I bought them\n"
+	.string "for your big day!$"
+
+NewBarkTown_Text_PutOnRunningShoes:
+	.string "{PLAYER} put on the\n"
+	.string "RUNNING SHOES!$"
+
+NewBarkTown_Text_MomExplainsRunningShoes:
+	.string "They're RUNNING SHOES!\n"
+	.string "Hold the B Button and you'll run.\p"
+	.string "If your thumb gets tired, pick\n"
+	.string "RUN in the START menu, and you'll\l"
+	.string "run without holding anything.\p"
+	.string "Now go on, {PLAYER}!\n"
+	.string "And don't forget to call home!$"
 `

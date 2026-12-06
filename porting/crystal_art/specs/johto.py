@@ -4,13 +4,15 @@ Indices are metatile ids in the crystal_johto_* secondary tilesets
 (render them with porting/crystal_art/sheet.py). G(n) is a General
 primary-tileset metatile (FireRed art).
 """
-from art import G, A, over, flat, roof, region, hflip, toponly, piece, template_variants
+from art import G, A, over, flat, roof, region, hflip, toponly, piece, template_variants, dirt, DIRT_ART, dirt_chooser
+
+DIRT = dirt()   # FireRed route dirt (Crystal's paths)
 
 H = 'johto_house.png'   # FireRed's Pallet Town house, re-cut (make_johto_art.py)
 
 RULES = {
     # ground
-    0x281: G(0x16E),          # path -> town paving
+    0x281: DIRT,          # path -> town paving
     0x282: G(0x001),          # grass
     0x283: G(0x00D),          # tall grass
     0x284: G(0x004),          # flowers (animated)
@@ -20,11 +22,11 @@ RULES = {
     0x2E9: G(0x001),
     0x2F0: G(0x001),
     0x2F2: G(0x001),
-    0x2E4: G(0x16E),          # path, hops
-    0x2E5: G(0x16E),
-    0x2EB: G(0x16E),
-    0x2EE: G(0x16E),
-    0x2F9: G(0x16E),
+    0x2E4: DIRT,          # path, hops
+    0x2E5: DIRT,
+    0x2EB: DIRT,
+    0x2EE: DIRT,
+    0x2F9: DIRT,
     # trees
     0x286: G(0x005),
     0x287: G(0x005),
@@ -54,7 +56,7 @@ RULES = {
     0x294: G(0x078),
     0x295: G(0x07A),
     # signs
-    0x2E0: over(G(0x16E), toponly(G(0x003))),   # signs stand on the path
+    0x2E0: over(DIRT, toponly(G(0x003))),   # signs stand on the path
 }
 
 # ---- traditional houses (Violet, Ecruteak) -------------------------------------
@@ -74,7 +76,7 @@ RULES.update({
 })
 
 # ---- ledges and thin rock walls ---------------------------------------------
-PATH, GRASS = G(0x16E), G(0x001)
+PATH, GRASS = DIRT, G(0x001)
 LIP = (0, 9, 16, 16)                                    # the lip of FireRed's ledge 0x87
 LIP_DOWN = piece(G(0x087), LIP, at=(0, 9))
 LIP_LEFT = piece(G(0x087), LIP, at=(0, 0), rotate=-90)  # face on the left
@@ -228,3 +230,18 @@ def _whirlpool(tiles):
 
 
 RULES[0x289] = _whirlpool((0x32, 0x33, 0x42, 0x43))
+
+
+# ---- dirt rims and signs on grass --------------------------------------------
+GRASSY = {0x282, 0x283, 0x284, 0x285, 0x286, 0x287, 0x2CF, 0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
+          0x2E7, 0x2EA, 0x2F1, 0x2F3, 0x2FA, 0x2E2}
+VARIANTS[0x281] = (dirt_chooser(GRASSY), DIRT_ART)
+
+
+def _sign_ground(cell):
+    """Signs stand on whatever is beside them: grass unless there is path."""
+    side = [cell.at(dx, 0) for dx in (-1, 1) if not cell.outside(dx, 0)]
+    return 'grass' if side and all(v in GRASSY for v in side) else None
+
+
+VARIANTS[0x2E0] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})

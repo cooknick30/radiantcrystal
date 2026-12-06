@@ -567,3 +567,45 @@ def gym_front(n):
         row, l, r = (n >> 8) & 0xF, (n >> 4) & 0xF, n & 0xF
         return halves(A('frlg_gym.png', l, row), A('frlg_gym.png', r, row))
     return A('frlg_gym.png', n % 16, n // 16)
+
+
+def quads(tl, tr, bl, br):
+    """Assemble a metatile from four 8x8 quadrants; each argument is
+    (rule, qx, qy): quadrant (qx, qy) of that rule's flattened art."""
+    def f(ctx):
+        out = Image.new('RGBA', (16, 16))
+        for (rule, qx, qy), (ox, oy) in zip((tl, tr, bl, br), ((0, 0), (8, 0), (0, 8), (8, 8))):
+            b, t = rule(ctx)
+            im = b.copy()
+            if t is not None:
+                im = Image.alpha_composite(im, t)
+            out.paste(im.crop((qx * 8, qy * 8, qx * 8 + 8, qy * 8 + 8)), (ox, oy))
+        return out, None
+    return f
+
+
+# FireRed route dirt (general 0xD0-0xD2 / 0xE0-0xE2 is a 3x2 dirt patch with
+# a grass rim): a plain centre and rims on any side facing grass.
+_D = {k: G(0xD0 + k) for k in range(3)}
+_E = {k: G(0xE0 + k) for k in range(3)}
+
+
+def dirt(n=False, s=False, w=False, e=False):
+    tl = (_D[0], 0, 0) if n and w else (_D[1], 0, 0) if n else (_E[0], 0, 0) if w else (_E[1], 0, 0)
+    tr = (_D[2], 1, 0) if n and e else (_D[1], 1, 0) if n else (_E[2], 1, 0) if e else (_E[1], 1, 0)
+    bl = (_E[0], 0, 1) if s and w else (_E[1], 0, 1) if s else (_D[0], 0, 1) if w else (_D[1], 0, 1)
+    br = (_E[2], 1, 1) if s and e else (_E[1], 1, 1) if s else (_D[2], 1, 1) if e else (_D[1], 1, 1)
+    return quads(tl, tr, bl, br)
+
+
+DIRT_ART = {'%d%d%d%d' % (n, s, w, e): dirt(n, s, w, e)
+            for n in (0, 1) for s in (0, 1) for w in (0, 1) for e in (0, 1) if n or s or w or e}
+
+
+def dirt_chooser(grassy):
+    """Variant name for a dirt cell: rims where the neighbour is in `grassy`."""
+    def f(cell):
+        bits = tuple(int(not cell.outside(dx, dy) and cell.at(dx, dy) in grassy)
+                     for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)))
+        return '%d%d%d%d' % bits if any(bits) else None
+    return f

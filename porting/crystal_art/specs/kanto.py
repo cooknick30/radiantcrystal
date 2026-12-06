@@ -1,8 +1,8 @@
 """Kanto outdoor tileset (pokecrystal gfx/tilesets/kanto.png): FireRed art."""
-from art import G, A, over, roof, recolor, toponly, piece, _module, template_variants, F  # noqa: F401
+from art import G, A, over, roof, recolor, toponly, piece, _module, template_variants, F, dirt, DIRT_ART, dirt_chooser  # noqa: F401
 
 J = _module('johto')
-PATH, GRASS = G(0x16E), G(0x001)
+PATH, GRASS = dirt(), G(0x001)     # FireRed route dirt
 
 RULES = {
     # ground
@@ -173,3 +173,18 @@ RULES.update({
     0x300: A(MC, 2, 3, dx=8, dy=-4), 0x2FE: A(MC, 6, 3, dx=9, dy=-4),   # MART / POKé signs
     0x2E1: G(0x0B3),                                       # ledge end on a cliff
 })
+
+
+# ---- dirt rims and signs on grass --------------------------------------------
+GRASSY = {0x295, 0x28F, 0x296, 0x302, 0x301, 0x29D, 0x2CA, 0x2C7, 0x2C8,
+          0x2E6, 0x2E7, 0x2E8, 0x2E9, 0x2EA, 0x2EB, 0x2EC, 0x2ED}
+for _p in (0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308):
+    VARIANTS[_p] = (dirt_chooser(GRASSY), DIRT_ART)
+
+
+def _sign_ground(cell):
+    side = [cell.at(dx, 0) for dx in (-1, 1) if not cell.outside(dx, 0)]
+    return 'grass' if side and all(v in GRASSY for v in side) else None
+
+
+VARIANTS[0x292] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})

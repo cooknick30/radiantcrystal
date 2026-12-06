@@ -1,8 +1,9 @@
 # Radiant Crystal title screen
 
 Original artwork for the title screen: a large Suicune close-up on a dark night
-background with a faceted "RADIANT CRYSTAL" logo. Everything is drawn by
-code in this folder; no title-screen art is taken from another game.
+background. The Pokémon wordmark is cut from the game's own logo sheet
+(`graphics/title_screen/pokemon_logo.png`) and "RADIANT CRYSTAL" sits under it as the
+version subtitle; everything else is drawn by code in this folder.
 
     python3 porting/title_screen/build_title.py
 
@@ -11,8 +12,9 @@ preview PNGs, which `src/title_screen.c` includes.
 
 - `art_backdrop.py`: near-black night with a cold glow and an aurora mist (BG3, 4 palettes).
 - `art_portrait.py`: the large Suicune close-up, drawn from shapes and shaded (BG2).
-- `art_logo.py`: the logo, from Inter Black letter outlines with crystal shading (BG0, plus a
-  brighter copy on BG1 that only shows inside the moving light sweep).
+- `art_logo.py`: the RADIANT CRYSTAL subtitle, from Inter Black letter outlines with crystal
+  shading. The logo layer (BG0) has a brighter copy on BG1 that only shows inside the moving
+  light sweep.
 - `art_small.py`: PRESS START, twinkle sparkles and rising ice motes (OBJ).
 - `gbaimg.py`: palette quantising, ordered dithering, tile/map packing.
 

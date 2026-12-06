@@ -1,0 +1,126 @@
+"""Radiant Crystal logo: faceted ice-crystal lettering drawn from Inter Black outlines."""
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+FONT = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
+S = 4
+LW, LH = 240, 64
+
+PAL = [
+    (14, 12, 46),      # 1 outline
+    (58, 50, 140),     # 2 outer rim
+    (255, 255, 255),   # 3 top highlight
+    (206, 240, 255),   # 4 ice light
+    (148, 212, 252),   # 5 ice
+    (96, 160, 246),    # 6 lower blue light
+    (64, 110, 226),    # 7 lower blue
+    (92, 70, 204),     # 8 lower violet
+    (232, 214, 255),   # 9 CRYSTAL top
+    (190, 150, 255),   # 10 CRYSTAL mid
+    (140, 92, 236),    # 11 CRYSTAL low
+    (100, 60, 190),    # 12 CRYSTAL deep
+    (170, 250, 255),   # 13 inner bevel glint
+]
+
+
+def text_mask(txt, size, spacing, skew=0.0):
+    f = ImageFont.truetype(FONT, size * S)
+    widths = [f.getbbox(c)[2] - f.getbbox(c)[0] for c in txt]
+    tw = sum(widths) + spacing * S * (len(txt) - 1)
+    asc = f.getbbox('A')
+    th = asc[3] - asc[1]
+    im = Image.new('L', (tw + 8 * S, th + 8 * S), 0)
+    d = ImageDraw.Draw(im)
+    x = 4 * S
+    for c, wdt in zip(txt, widths):
+        bb = f.getbbox(c)
+        d.text((x - bb[0], 4 * S - asc[1]), c, font=f, fill=255)
+        x += wdt + spacing * S
+    if skew:
+        im = im.transform(im.size, Image.AFFINE, (1, skew, -skew * im.height / 2, 0, 1, 0), Image.BICUBIC)
+    small = im.resize((im.width // S, im.height // S), Image.BOX)
+    a = np.asarray(small) > 120
+    ys, xs = np.nonzero(a)
+    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
+def grow(m, r=1, diag=True):
+    o = m.copy()
+    h, w = m.shape
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            if not diag and abs(dx) + abs(dy) > r:
+                continue
+            sh = np.zeros_like(m)
+            sh[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] = m[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]
+            o |= sh
+    return o
+
+
+def shade_word(m, ramp_top, ramp_bot, split=0.48):
+    h, w = m.shape
+    idx = np.zeros((h, w), dtype=np.uint8)
+    ys = np.arange(h)[:, None].repeat(w, 1)
+    xs = np.arange(w)[None, :].repeat(h, 0)
+    t = ys / max(1, h - 1)
+    # chrome horizon: slanted split line gives a faceted crystal look
+    sp = split + (xs % 37 - 18) / 400.0
+    top = t < sp
+    tt = np.clip(t / sp, 0, 1)
+    bt = np.clip((t - sp) / (1 - sp), 0, 1)
+    nt = len(ramp_top); nb = len(ramp_bot)
+    it = np.minimum((tt * nt).astype(int), nt - 1)
+    ib = np.minimum((bt * nb).astype(int), nb - 1)
+    vt = np.array(ramp_top)[it]; vb = np.array(ramp_bot)[ib]
+    idx = np.where(top, vt, vb).astype(np.uint8)
+    idx[~m] = 0
+    # bevel: pixels on the upper-left inner edge glint, lower-right inner edge darken
+    up = np.zeros_like(m); up[1:] = m[:-1]
+    lf = np.zeros_like(m); lf[:, 1:] = m[:, :-1]
+    dn = np.zeros_like(m); dn[:-1] = m[1:]
+    edge_tl = m & (~up | ~lf)
+    edge_br = m & ~dn
+    idx[edge_tl & top] = 3
+    idx[edge_tl & ~top] = ramp_top[-1]
+    idx[edge_br] = ramp_bot[-1]
+    return idx
+
+
+def logo():
+    rad = text_mask('RADIANT', 30, 1, skew=0.0)
+    cry = text_mask('CRYSTAL', 15, 3)
+    canvas = np.zeros((LH, LW), dtype=np.uint8)
+    full = np.zeros((LH, LW), dtype=bool)
+    rx = (LW - rad.shape[1]) // 2; ry = 4
+    cx = (LW - cry.shape[1]) // 2; cy = ry + rad.shape[0] + 6
+    ri = shade_word(rad, [3, 4, 5], [6, 7, 8])
+    ci = shade_word(cry, [9, 10], [10, 11, 12], split=0.5)
+    for (m, ii, ox, oy) in [(rad, ri, rx, ry), (cry, ci, cx, cy)]:
+        sub = canvas[oy:oy + m.shape[0], ox:ox + m.shape[1]]
+        sub[m] = ii[m]
+        full[oy:oy + m.shape[0], ox:ox + m.shape[1]] |= m
+    # diamonds flanking CRYSTAL
+    for dx in (cx - 12, cx + cry.shape[1] + 5):
+        my = cy + cry.shape[0] // 2
+        for k in range(-3, 4):
+            for j in range(-(3 - abs(k)), 4 - abs(k)):
+                yy, xx = my + k, dx + 3 + j
+                canvas[yy, xx] = 13 if k < 0 else 10
+                full[yy, xx] = True
+    o1 = grow(full, 1, diag=True) & ~full
+    o2 = grow(full, 2, diag=False) & ~full & ~o1
+    canvas[o1] = 1
+    canvas[o2] = 2
+    return canvas
+
+
+def to_rgb(idx):
+    o = np.zeros(idx.shape + (4,), dtype=np.uint8)
+    for i, c in enumerate(PAL):
+        o[idx == i + 1] = (*c, 255)
+    return o
+
+
+if __name__ == '__main__':
+    lg = logo()
+    Image.fromarray(to_rgb(lg)).resize((LW * 3, LH * 3), Image.NEAREST).save('/tmp/look/logo.png')

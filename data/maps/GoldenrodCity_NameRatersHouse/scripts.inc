@@ -5,7 +5,7 @@ GoldenrodCity_NameRatersHouse_MapScripts::
 GoldenrodNameRater::
 	lock
 	faceplayer
-	@ TODO: special NameRater
+	call Crystal_EventScript_NameRater
 	waitbuttonpress
 	closemessage
 	releaseall

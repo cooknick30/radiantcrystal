@@ -317,7 +317,8 @@ GoldenrodUnderground_OlderHaircutBrotherScript_then::
 GoldenrodUnderground_EitherHaircutBrotherScript_SlightlyHappier::
 	message GoldenrodUnderground_HaircutBrosText_SlightlyHappier
 	waitmessage
-	@ TODO: special PlayCurMonCry
+	special Crystal_PlayCurMonCry
+	waitmoncry
 	waitbuttonpress
 	closemessage
 	releaseall
@@ -326,7 +327,8 @@ GoldenrodUnderground_EitherHaircutBrotherScript_SlightlyHappier::
 GoldenrodUnderground_EitherHaircutBrotherScript_Happier::
 	message GoldenrodUnderground_HaircutBrosText_Happier
 	waitmessage
-	@ TODO: special PlayCurMonCry
+	special Crystal_PlayCurMonCry
+	waitmoncry
 	waitbuttonpress
 	closemessage
 	releaseall
@@ -335,7 +337,8 @@ GoldenrodUnderground_EitherHaircutBrotherScript_Happier::
 GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier::
 	message GoldenrodUnderground_HaircutBrosText_MuchHappier
 	waitmessage
-	@ TODO: special PlayCurMonCry
+	special Crystal_PlayCurMonCry
+	waitmoncry
 	waitbuttonpress
 	closemessage
 	releaseall

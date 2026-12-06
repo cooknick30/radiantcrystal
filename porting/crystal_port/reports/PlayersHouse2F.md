@@ -10,7 +10,6 @@
 - PlayersHouseDoll1Script: `describedecoration DECODESC_LEFT_DOLL` (unknown command) skipped
 - PlayersHouseDoll2Script: `describedecoration DECODESC_RIGHT_DOLL` (unknown command) skipped
 - PlayersHouseBigDollScript: `describedecoration DECODESC_BIG_DOLL` (unknown command) skipped
-- PlayersHousePCScript: `special PlayersHousePC` has no equivalent yet; skipped
 
 ## Sprites
 

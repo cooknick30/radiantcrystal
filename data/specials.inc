@@ -622,3 +622,17 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_NPCTradeText
 	def_special Crystal_NPCTradeCheckMon
 	def_special Crystal_ShowDiploma
+	def_special Crystal_BattleTowerAction
+	def_special Crystal_GetBattleTowerLevelGroup
+	def_special Crystal_GetBattleTowerBeaten
+	def_special Crystal_CheckBattleTowerRules
+	def_special Crystal_CheckBattleTowerLevel
+	def_special Crystal_BattleTowerLevelMenu
+	def_special Crystal_LoadBattleTowerOpponent
+	def_special Crystal_BattleTowerText
+	def_special Crystal_BattleTowerBattle
+	def_special Crystal_BattleTowerSaveAndReset
+	def_special Crystal_FaceObject
+	def_special Crystal_GetBuenaPrize
+	def_special Crystal_CheckBuenaCellNum
+	def_special Crystal_RegisterBuenaCellNum

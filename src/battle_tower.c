@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_tower.h"
+#include "crystal_battle_tower.h"
 #include "apprentice.h"
 #include "event_data.h"
 #include "battle_setup.h"
@@ -1406,6 +1407,8 @@ void PutNewBattleTowerRecord(struct EmeraldBattleTowerRecord *newRecordEm)
 
 u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
+    if (trainerId == TRAINER_CRYSTAL_BATTLE_TOWER)
+        return Crystal_GetBattleTowerTrainerPic();
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)
@@ -1439,6 +1442,8 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 u8 GetFrontierOpponentClass(u16 trainerId)
 {
     u8 trainerClass = 0;
+    if (trainerId == TRAINER_CRYSTAL_BATTLE_TOWER)
+        return Crystal_GetBattleTowerTrainerClass();
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)
@@ -1517,6 +1522,11 @@ static u8 GetFrontierTrainerFacilityClass(u16 trainerId)
 void GetFrontierTrainerName(u8 *dst, u16 trainerId)
 {
     s32 i = 0;
+    if (trainerId == TRAINER_CRYSTAL_BATTLE_TOWER)
+    {
+        Crystal_GetBattleTowerTrainerName(dst);
+        return;
+    }
     SetFacilityPtrsGetLevel();
 
     if (trainerId == TRAINER_EREADER)

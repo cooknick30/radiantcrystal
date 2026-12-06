@@ -26,6 +26,7 @@ static const u8 sPhoneContactName_Mom[] = _("MOM");
 static const u8 sPhoneContactName_ProfessorElm[] = _("PROF. ELM");
 static const u8 sPhoneContactName_BikeShop[] = _("BIKE SHOP");
 static const u8 sPhoneContactName_Bill[] = _("BILL");
+static const u8 sPhoneContactName_Buena[] = _("BUENA");
 
 const struct PhoneContact gPhoneContacts[PHONE_CONTACT_COUNT] =
 {
@@ -376,6 +377,17 @@ const struct PhoneContact gPhoneContacts[PHONE_CONTACT_COUNT] =
         .canAcceptRematch = CanAcceptRematch_Never,
         .mapNum = MAP_NUM(ROUTE45),
         .mapGroup = MAP_GROUP(ROUTE45),
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_BUENA] = {
+        .customDisplayName = sPhoneContactName_Buena,
+        .phoneScript = PhoneScript_Buena,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(RADIO_TOWER_2F),
+        .mapGroup = MAP_GROUP(RADIO_TOWER_2F),
         .registeredFlag = 0,
         .rematchTrainerId = 0xFF,
         .availability = PHONE_AVAILABILITY_ALWAYS,

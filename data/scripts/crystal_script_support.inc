@@ -271,3 +271,12 @@ Crystal_EventScript_NPCTrade_Text:
 	message gStringVar4
 	waitmessage
 	return
+
+@ special PlayersHousePC: the bedroom PC (item storage, mailbox, decorations).
+@ VAR_RESULT = FALSE: Crystal's TRUE (warp after a mobile save) never happens.
+Crystal_EventScript_PlayersHousePC::
+	playse SE_PC_LOGIN
+	special BedroomPC
+	waitstate
+	setvar VAR_RESULT, FALSE
+	return

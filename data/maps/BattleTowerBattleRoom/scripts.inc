@@ -10,6 +10,7 @@ BattleTowerBattleRoom_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 BattleTowerBattleRoomEnterScene::
 	lockall
 	removeobject 1
+	setvar VAR_SCENE_BATTLE_TOWER_BATTLE_ROOM, SCENE_BATTLETOWERBATTLEROOM_NOOP
 	goto BattleTowerBattleRoom_Script_BattleRoom
 
 BattleTowerBattleRoom_Script_BattleRoom::
@@ -27,26 +28,28 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomPlayerWalksIn:
 
 BattleTowerBattleRoom_Script_BattleRoomLoop::
 	setvar VAR_RESULT, 1
-	@ TODO: special LoadOpponentTrainerAndPokemonWithOTSprite
+	special Crystal_LoadBattleTowerOpponent
 	clearflag FLAG_BATTLE_TOWER_BATTLE_ROOM_YOUNGSTER
 	addobject 1
-	@ TODO: warpsound
+	playse SE_EXIT
 	waitse
 	applymovement 1, BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomOpponentWalksIn
 	waitmovement 0
-	@ TODO: battletowertext BATTLETOWERTEXT_INTRO
+	setvar VAR_0x8004, 1
+	special Crystal_BattleTowerText
+	message gStringVar4
+	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special BattleTowerBattle
-	fadescreen FADE_TO_WHITE
+	call Crystal_EventScript_BattleTowerBattle
 	compare VAR_RESULT, 0
 	goto_if_ne BattleTowerBattleRoom_Script_FailedBattleTowerChallenge
-	@ TODO: readmem wNrOfBeatenBattleTowerTrainers
+	specialvar VAR_RESULT, Crystal_GetBattleTowerBeaten
 	compare VAR_RESULT, 7
 	goto_if_eq BattleTowerBattleRoom_Script_BeatenAllTrainers
 	applymovement 1, BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomOpponentWalksOut
 	waitmovement 0
-	@ TODO: warpsound
+	playse SE_EXIT
 	removeobject 1
 	applymovement 2, BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomReceptionistWalksToPlayer
 	waitmovement 0
@@ -58,7 +61,6 @@ BattleTowerBattleRoom_Script_BattleRoomLoop::
 	closemessage
 	playbgm MUS_HEAL, FALSE
 	fadescreen FADE_TO_WHITE
-	@ TODO: special LoadMapPalettes
 	delay 120
 	fadescreen FADE_FROM_WHITE
 	fadedefaultbgm
@@ -78,11 +80,16 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomOpponentWalksIn:
 
 BattleTowerBattleRoom_Script_FailedBattleTowerChallenge::
 	delay 120
-	@ TODO: special BattleTowerFade
+	fadescreen FADE_TO_WHITE
+	loadword 0, BattleTowerBattleRoom_Script_FailedBattleTowerChallenge_AfterWarp1
+	callnative Crystal_SetWarpContinuation
 	warp MAP_BATTLE_TOWER_1F, 255, 7, 7
 	waitstate
+BattleTowerBattleRoom_Script_FailedBattleTowerChallenge_AfterWarp1:
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	setvar VAR_RESULT, 4
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	message BattleTowerBattleRoom_Text_ThanksForVisiting
 	waitmessage
 	waitbuttonpress
@@ -92,9 +99,14 @@ BattleTowerBattleRoom_Script_FailedBattleTowerChallenge::
 
 BattleTowerBattleRoom_Script_BeatenAllTrainers::
 	delay 120
-	@ TODO: special BattleTowerFade
+	fadescreen FADE_TO_WHITE
+	loadword 0, BattleTowerBattleRoom_Script_BeatenAllTrainers_AfterWarp2
+	callnative Crystal_SetWarpContinuation
 	warp MAP_BATTLE_TOWER_1F, 255, 7, 7
 	waitstate
+BattleTowerBattleRoom_Script_BeatenAllTrainers_AfterWarp2:
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	goto BattleTowerBattleRoom_Script_BeatenAllTrainers2
 
 BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomOpponentWalksOut:
@@ -124,15 +136,15 @@ BattleTowerBattleRoom_Script_DontBattleNextOpponent::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BattleTowerBattleRoom_Script_DontSaveAndEndTheSession
 	setvar VAR_RESULT, 7
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	setvar VAR_RESULT, 31
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	setvar VAR_RESULT, 3
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	playse SE_SAVE
 	waitse
 	fadescreen FADE_TO_WHITE
-	@ TODO: special Reset
+	special Crystal_BattleTowerSaveAndReset
 	goto BattleTowerBattleRoom_Script_DontSaveAndEndTheSession
 
 BattleTowerBattleRoom_Script_ContinueAndBattleNextOpponent::
@@ -157,13 +169,18 @@ BattleTowerBattleRoom_Script_DontSaveAndEndTheSession::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BattleTowerBattleRoom_Script_ContinueAndBattleNextOpponent
 	setvar VAR_RESULT, 4
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	setvar VAR_RESULT, 6
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	closemessage
 	fadescreen FADE_TO_WHITE
+	loadword 0, BattleTowerBattleRoom_Script_DontSaveAndEndTheSession_AfterWarp3
+	callnative Crystal_SetWarpContinuation
 	warp MAP_BATTLE_TOWER_1F, 255, 7, 7
 	waitstate
+BattleTowerBattleRoom_Script_DontSaveAndEndTheSession_AfterWarp3:
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	goto BattleTowerBattleRoom_Script_BattleTowerHopeToServeYouAgain
 
 BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomPlayerTurnsToFaceNextOpponent:
@@ -181,18 +198,17 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomReceptionistWalksAway:
 
 BattleTowerBattleRoom_Script_GivePlayerHisPrize::
 	setvar VAR_RESULT, 28
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	setvar VAR_RESULT, 27
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 18
 	goto_if_eq BattleTowerBattleRoom_Script_YourPackIsStuffedFull
-	@ TODO: getitemname STRING_BUFFER_4, USE_SCRIPT_VAR
-	@ TODO: giveitem ITEM_FROM_MEM, BATTLETOWER_REWARD_QUANTITY
-	setvar VAR_RESULT, FALSE
+	bufferitemname 1, VAR_RESULT
+	additem VAR_RESULT, 5
 	message BattleTowerBattleRoom_Text_PlayerGotFive
 	waitmessage
 	setvar VAR_RESULT, 29
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	closemessage
 	releaseall
 	end

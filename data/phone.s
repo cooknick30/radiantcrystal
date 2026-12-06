@@ -397,6 +397,57 @@ Text_BikeShopOwnerCall:
 	.string "keep that BICYCLE.\p"
 	.string "Thanks again!$"
 
+@ Calling Buena (pokecrystal engine/phone/scripts/buena.asm, BuenaPhoneCalleeScript).
+@ Her own calls (BuenaPhoneCallerScript) are not ported.
+PhoneScript_Buena::
+	phone_initcall
+	phone_end_if_not_available
+	phone_goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, PhoneScript_Buena_Rocket
+	phone_goto_if_set FLAG_ROCKETS_IN_RADIO_TOWER, PhoneScript_Buena_Rocket
+	phone_gettime
+	phone_compare VAR_0x8000, 17
+	phone_goto_if_gt PhoneScript_Buena_OnAir
+	phone_compare VAR_0x8002, TIME_MORNING
+	phone_goto_if_eq PhoneScript_Buena_Morning
+	phone_compare VAR_0x8002, TIME_DAY
+	phone_goto_if_eq PhoneScript_Buena_Day
+	phone_message CrystalBuenaPhoneNiteAnswerText
+	phone_goto PhoneScript_Buena_Random
+
+PhoneScript_Buena_Morning:
+	phone_message CrystalBuenaPhoneMorningAnswerText
+	phone_goto PhoneScript_Buena_Random
+
+PhoneScript_Buena_Day:
+	phone_message CrystalBuenaPhoneDayAnswerText
+PhoneScript_Buena_Random:
+	phone_random 3
+	phone_compare VAR_RESULT, 0
+	phone_goto_if_eq PhoneScript_Buena_SlotMachine
+	phone_compare VAR_RESULT, 1
+	phone_goto_if_eq PhoneScript_Buena_Pokegear
+	phone_message CrystalBuenaPhoneCoopedUpInRadioTowerAnswerText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_Buena_SlotMachine:
+	phone_message CrystalBuenaPhoneFavoriteSlotMachineAnswerText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_Buena_Pokegear:
+	phone_message CrystalBuenaPhonePokegearAnswerText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_Buena_OnAir:
+	phone_message CrystalBuenaPhoneMidnightAnswerText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_Buena_Rocket:
+	phone_message CrystalBuenaPhoneRocketText
+PhoneScript_Buena_End:
+	phone_waitbuttonpress
+	phone_hangup
+	phone_end
+
 PhoneScript_Bill::
 	phone_initcall
 	phone_end_if_not_available

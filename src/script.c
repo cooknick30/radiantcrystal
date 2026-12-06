@@ -358,9 +358,28 @@ void RunOnDiveWarpMapScript(void)
     MapHeaderRunScriptType(MAP_SCRIPT_ON_DIVE_WARP);
 }
 
+// Crystal scripts continue on the new map after a warp. A converted script
+// stores where to resume (loadword 0, Label; callnative Crystal_SetWarpContinuation)
+// and it runs before the new map's frame scripts.
+static const u8 *sCrystalWarpContinuation;
+
+void Crystal_SetWarpContinuation(void)
+{
+    sCrystalWarpContinuation = (const u8 *)sScriptContext1.data[0];
+}
+
 bool8 TryRunOnFrameMapScript(void)
 {
-    u8 *ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
+    u8 *ptr;
+
+    if (sCrystalWarpContinuation != NULL)
+    {
+        ScriptContext1_SetupScript(sCrystalWarpContinuation);
+        sCrystalWarpContinuation = NULL;
+        return TRUE;
+    }
+
+    ptr = MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE);
 
     if (!ptr)
         return FALSE;

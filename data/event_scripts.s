@@ -683,6 +683,8 @@ gStdScripts_End:: @ 81DC2CC
 	.include "data/scripts/crystal_init_events.inc"
 	.include "data/scripts/crystal_std_scripts.inc"
 	.include "data/scripts/crystal_script_support.inc"
+	.include "data/scripts/crystal_battle_tower.inc"
+	.include "data/scripts/crystal_buena.inc"
 	.include "data/text/crystal_text.inc"
 
 ClearPokepicAndTextboxForEarlyScriptExit::

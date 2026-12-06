@@ -4,7 +4,6 @@
 
 mapscripts Pokecenter2F_MapScripts {
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_CHECK_MYSTERY_GIFT: Pokecenter2FCheckMysteryGiftScene
         VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_TRADE_CENTER: Pokecenter2FLeaveTradeCenterScene
         VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_COLOSSEUM: Pokecenter2FLeaveColosseumScene
         VAR_SCENE_POKECENTER_2F, SCENE_POKECENTER2F_LEAVE_TIME_CAPSULE: Pokecenter2FLeaveTimeCapsuleScene
@@ -14,26 +13,6 @@ mapscripts Pokecenter2F_MapScripts {
 }
 
 raw `
-Pokecenter2FCheckMysteryGiftScene::
-	lockall
-	@ TODO(link): special CheckMysteryGift
-	compare VAR_RESULT, 0
-	goto_if_eq Pokecenter2FCheckMysteryGiftScene_done
-	clearflag FLAG_MYSTERY_GIFT_DELIVERY_GUY
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, Pokecenter2FCheckMysteryGiftScene_done
-	goto Pokecenter2F_AppearMysteryGiftDeliveryGuy
-
-Pokecenter2FCheckMysteryGiftScene_done::
-	releaseall
-	end
-
-Pokecenter2F_AppearMysteryGiftDeliveryGuy::
-	clearflag FLAG_MYSTERY_GIFT_DELIVERY_GUY
-	addobject 4
-	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
-	releaseall
-	end
-
 Pokecenter2FLeaveTradeCenterScene::
 	lockall
 	goto Pokecenter2F_Script_LeftCableTradeCenter
@@ -946,7 +925,9 @@ Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleChangeApperance_Call::
 	setvar VAR_RESULT, 128
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerSpinsClockwiseEndsFacingDown
 	waitmovement 0
-	@ TODO: faceobject PLAYER, POKECENTER2F_TIME_CAPSULE_RECEPTIONIST
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 3
+	special Crystal_FaceObject
 	setflag FLAG_ENGINE_KRIS_IN_CABLE_CLUB
 	message Pokecenter2F_Text_LikeTheLook
 	waitmessage

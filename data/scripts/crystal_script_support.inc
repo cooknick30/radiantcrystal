@@ -307,8 +307,52 @@ Crystal_EventScript_PlayersHousePC::
 	playse SE_PC_LOGIN
 	special BedroomPC
 	waitstate
-	setvar VAR_RESULT, FALSE
+	specialvar VAR_RESULT, Crystal_DecorationsChanged
 	return
+
+@ describedecoration: VAR_0x8004 = DECODESC_* slot (0 poster, 1 left doll, 2 right doll,
+@ 3 big doll, 4 console). The wording is this project's own.
+Crystal_EventScript_DescribeDecoration::
+	specialvar VAR_RESULT, Crystal_DescribeDecoration
+	compare VAR_RESULT, FALSE
+	goto_if_eq Crystal_EventScript_DescribeDecoration_Done
+	switch VAR_0x8004
+	case 0, Crystal_EventScript_DescribeDecoration_Poster
+	case 3, Crystal_EventScript_DescribeDecoration_BigDoll
+	case 4, Crystal_EventScript_DescribeDecoration_Console
+	msgbox Crystal_Text_DecoOrnament, MSGBOX_DEFAULT
+	goto Crystal_EventScript_DescribeDecoration_Close
+Crystal_EventScript_DescribeDecoration_Poster:
+	compare VAR_CRYSTAL_DECO_POSTER, 16
+	goto_if_eq Crystal_EventScript_DescribeDecoration_TownMap
+	msgbox Crystal_Text_DecoPoster, MSGBOX_DEFAULT
+	goto Crystal_EventScript_DescribeDecoration_Close
+Crystal_EventScript_DescribeDecoration_TownMap:
+	msgbox Crystal_Text_DecoTownMap, MSGBOX_DEFAULT
+	closemessage
+	special FieldShowRegionMap
+	waitstate
+	return
+Crystal_EventScript_DescribeDecoration_BigDoll:
+	msgbox Crystal_Text_DecoBigDoll, MSGBOX_DEFAULT
+	goto Crystal_EventScript_DescribeDecoration_Close
+Crystal_EventScript_DescribeDecoration_Console:
+	msgbox Crystal_Text_DecoConsole, MSGBOX_DEFAULT
+Crystal_EventScript_DescribeDecoration_Close:
+	closemessage
+Crystal_EventScript_DescribeDecoration_Done:
+	return
+
+Crystal_Text_DecoOrnament:
+	.string "It's a {STR_VAR_1}.\nIt looks really cute!$"
+Crystal_Text_DecoPoster:
+	.string "It's a {STR_VAR_1}.\nIt brightens up the wall.$"
+Crystal_Text_DecoTownMap:
+	.string "It's the TOWN MAP.$"
+Crystal_Text_DecoBigDoll:
+	.string "It's a {STR_VAR_1}!\nIt's big, soft and squishy.$"
+Crystal_Text_DecoConsole:
+	.string "It's a {STR_VAR_1}.\nNo time to play right now!$"
 @ special DisplayUnownWords: VAR_RESULT is Crystal's UNOWNWORDS_* (ESCAPE, LIGHT,
 @ WATER, HO-OH); the word stays up in Unown letters until a button is pressed.
 Crystal_EventScript_DisplayUnownWords::

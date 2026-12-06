@@ -1,4 +1,5 @@
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalFruitTree;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalConsole;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMurkrow;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalAmpharos;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDiglett;
@@ -462,7 +463,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_CLEFAIRY_DOLL] =            &gObjectEventGraphicsInfo_ClefairyDoll,
     [OBJ_EVENT_GFX_DITTO_DOLL] =               &gObjectEventGraphicsInfo_DittoDoll,
     [OBJ_EVENT_GFX_SMOOCHUM_DOLL] =            &gObjectEventGraphicsInfo_SmoochumDoll,
-    [OBJ_EVENT_GFX_TREECKO_DOLL] =             &gObjectEventGraphicsInfo_TreeckoDoll,
+    [OBJ_EVENT_GFX_CONSOLE] = &gObjectEventGraphicsInfo_CrystalConsole,
     [OBJ_EVENT_GFX_TORCHIC_DOLL] =             &gObjectEventGraphicsInfo_TorchicDoll,
     [OBJ_EVENT_GFX_MUDKIP_DOLL] =              &gObjectEventGraphicsInfo_MudkipDoll,
     [OBJ_EVENT_GFX_DUSKULL_DOLL] =             &gObjectEventGraphicsInfo_DuskullDoll,

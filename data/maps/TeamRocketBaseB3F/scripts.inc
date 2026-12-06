@@ -329,8 +329,9 @@ TeamRocketBaseB3F_RocketBaseRivalLeavesMovement:
 
 TeamRocketBaseB3FLockedDoor::
 	lockall
-	@ TODO: conditional_event EVENT_OPENED_DOOR_TO_GIOVANNIS_OFFICE, .Script
-	goto TeamRocketBaseB3FLockedDoor_Script
+	goto_if_set FLAG_OPENED_DOOR_TO_GIOVANNIS_OFFICE, TeamRocketBaseB3FLockedDoor_Script
+	releaseall
+	end
 
 TeamRocketBaseB3FLockedDoor_Script::
 	goto_if_unset FLAG_LEARNED_SLOWPOKETAIL, TeamRocketBaseB3FLockedDoor_NeedsPassword

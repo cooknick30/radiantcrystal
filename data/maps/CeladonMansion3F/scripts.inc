@@ -37,7 +37,7 @@ CeladonMansion3F_GameFreakGameDesignerScript::
 	faceplayer
 	message CeladonMansion3F_GameFreakGameDesignerText
 	waitmessage
-	@ TODO: readvar VAR_DEXCAUGHT
+	specialvar VAR_RESULT, Crystal_GetDexCaught
 	compare VAR_RESULT, 248
 	goto_if_gt CeladonMansion3F_GameFreakGameDesignerScript_CompletedPokedex
 	waitbuttonpress
@@ -55,7 +55,8 @@ CeladonMansion3F_GameFreakGameDesignerScript_CompletedPokedex::
 	message CeladonMansion3F_GameFreakGameDesignerPauseForDiplomaText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special Diploma
+	special Crystal_ShowDiploma
+	waitstate
 	message CeladonMansion3F_GameFreakGameDesignerAfterDiplomaText
 	waitmessage
 	waitbuttonpress
@@ -84,7 +85,8 @@ CeladonMansion3F_GameFreakGraphicArtistScript_CanPrintDiploma::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq CeladonMansion3F_GameFreakGraphicArtistScript_Refused
-	@ TODO: special PrintDiploma
+	special Crystal_ShowDiploma
+	waitstate
 	closemessage
 	releaseall
 	end

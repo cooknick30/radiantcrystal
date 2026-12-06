@@ -52,7 +52,7 @@ OaksLab_Oak_CheckPokedex::
 	message OaksLab_OakLabDexCheckText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special ProfOaksPCBoot
+	call PokedexRating_EventScript_RatePokedex
 	message OaksLab_OakLabGoodbyeText
 	waitmessage
 	waitbuttonpress

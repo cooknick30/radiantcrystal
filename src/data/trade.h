@@ -1043,6 +1043,73 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = 10 // level
     },
+    // Crystal's NPC trades (data/events/npc_trades.asm). The IVs are Crystal's DVs (HP from
+    // their low bits); the engine derives gender and shininess from them, as Crystal does.
+    [INGAME_TRADE_VOLTORB] =
+    {
+        .nickname = _("VOLTY"),
+        .species = SPECIES_VOLTORB,
+        .ivs = {8, 9, 8, 8, 8, 8},
+        .abilityNum = 0,
+        .otId = 29189,
+        .heldItem = ITEM_PRZCUREBERRY,
+        .mailNum = -1,
+        .otName = _("TIM"),
+        .otGender = MALE,
+        .requestedSpecies = SPECIES_KRABBY
+    },
+    [INGAME_TRADE_DODRIO] =
+    {
+        .nickname = _("DORIS"),
+        .species = SPECIES_DODRIO,
+        .ivs = {12, 7, 7, 6, 6, 6},
+        .abilityNum = 0,
+        .otId = 283,
+        .heldItem = ITEM_SMOKE_BALL,
+        .mailNum = -1,
+        .otName = _("EMY"),
+        .otGender = FEMALE,
+        .requestedSpecies = SPECIES_DRAGONAIR
+    },
+    [INGAME_TRADE_XATU] =
+    {
+        .nickname = _("PAUL"),
+        .species = SPECIES_XATU,
+        .ivs = {8, 9, 6, 8, 6, 6},
+        .abilityNum = 0,
+        .otId = 15616,
+        .heldItem = ITEM_MYSTERYBERRY,
+        .mailNum = -1,
+        .otName = _("CHRIS"),
+        .otGender = MALE,
+        .requestedSpecies = SPECIES_HAUNTER
+    },
+    [INGAME_TRADE_AERODACTYL] =
+    {
+        .nickname = _("AEROY"),
+        .species = SPECIES_AERODACTYL,
+        .ivs = {8, 9, 6, 6, 6, 6},
+        .abilityNum = 0,
+        .otId = 26491,
+        .heldItem = ITEM_GOLD_BERRY,
+        .mailNum = -1,
+        .otName = _("KIM"),
+        .otGender = FEMALE,
+        .requestedSpecies = SPECIES_CHANSEY
+    },
+    [INGAME_TRADE_MAGNETON] =
+    {
+        .nickname = _("MAGGIE"),
+        .species = SPECIES_MAGNETON,
+        .ivs = {8, 9, 6, 6, 6, 6},
+        .abilityNum = 0,
+        .otId = 50082,
+        .heldItem = ITEM_METAL_COAT,
+        .mailNum = -1,
+        .otName = _("FOREST"),
+        .otGender = MALE,
+        .requestedSpecies = SPECIES_DUGTRIO
+    },
 };
 
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =

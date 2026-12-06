@@ -606,3 +606,19 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_ContestReturnMons
 	def_special Crystal_CheckPartyFullAfterContest
 	def_special Crystal_BufferLandmarkName
+	def_special Crystal_GetHour
+	def_special Crystal_GetPlayerX
+	def_special Crystal_GetPlayerY
+	def_special Crystal_GetDexCaught
+	def_special Crystal_GetElevatorOrigin
+	def_special Crystal_BillsGrandfather
+	def_special Crystal_DaisysGrooming
+	def_special Crystal_PlayCurMonCry
+	def_special Crystal_MonCheck
+	def_special Crystal_BeastsCheck
+	def_special Crystal_NameRaterIsTraded
+	def_special Crystal_NameRaterNameChanged
+	def_special Crystal_NPCTradeInfo
+	def_special Crystal_NPCTradeText
+	def_special Crystal_NPCTradeCheckMon
+	def_special Crystal_ShowDiploma

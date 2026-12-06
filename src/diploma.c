@@ -14,6 +14,7 @@
 #include "overworld.h"
 #include "menu.h"
 #include "pokedex.h"
+#include "script.h"
 #include "constants/rgb.h"
 
 extern const u8 gText_DexNational[];
@@ -30,6 +31,7 @@ static void InitDiplomaWindow(void);
 static void PrintDiplomaText(u8 *, u8, u8);
 
 EWRAM_DATA static u8 *sDiplomaTilemapPtr = NULL;
+EWRAM_DATA static bool8 sContinueScript = FALSE;
 
 static void VBlankCB(void)
 {
@@ -121,8 +123,24 @@ static void Task_DiplomaFadeOut(u8 taskId)
         Free(sDiplomaTilemapPtr);
         FreeAllWindowBuffers();
         DestroyTask(taskId);
-        SetMainCallback2(sub_80861E8);
+        if (sContinueScript)
+        {
+            sContinueScript = FALSE;
+            SetMainCallback2(CB2_ReturnToFieldContinueScript);
+        }
+        else
+        {
+            SetMainCallback2(sub_80861E8);
+        }
     }
+}
+
+// special Diploma / PrintDiploma from Crystal's scripts, which go on talking afterwards
+void Crystal_ShowDiploma(void)
+{
+    sContinueScript = TRUE;
+    SetMainCallback2(CB2_ShowDiploma);
+    ScriptContext2_Enable();
 }
 
 static void DisplayDiplomaText(void)

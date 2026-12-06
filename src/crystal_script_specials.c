@@ -3,15 +3,24 @@
 // that has no Emerald equivalent, and returns Crystal's values so the
 // converted scripts can compare against Crystal's constants unchanged.
 #include "global.h"
+#include "data.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "pokemon_storage_system.h"
+#include "sound.h"
+#include "trade.h"
+#include "tv.h"
 #include "region_map.h"
 #include "rtc.h"
 #include "string_util.h"
 #include "constants/day_night.h"
 #include "constants/flags.h"
+#include "constants/species.h"
+#include "constants/trade.h"
 
 u8 GetCurrentTimeOfDay(void);
 
@@ -62,4 +71,258 @@ u16 Crystal_GetWeekday(void)
 void Crystal_BufferLandmarkName(void)
 {
     GetMapName(gStringVar1, gMapHeader.regionMapSectionId, 0);
+}
+
+// ---- Kanto post-game specials --------------------------------------------
+
+// readvar VAR_HOUR
+u16 Crystal_GetHour(void)
+{
+    RtcCalcLocalTime();
+    return gLocalTime.hours;
+}
+
+// readvar VAR_XCOORD / VAR_YCOORD: converted maps keep Crystal's coordinates.
+u16 Crystal_GetPlayerX(void)
+{
+    return gSaveBlock1Ptr->pos.x;
+}
+
+u16 Crystal_GetPlayerY(void)
+{
+    return gSaveBlock1Ptr->pos.y;
+}
+
+// readvar VAR_DEXCAUGHT: Crystal counts the caught flags of its 251 Pokémon.
+u16 Crystal_GetDexCaught(void)
+{
+    return GetJohtoPokedexCount(FLAG_GET_CAUGHT);
+}
+
+// The map the player entered an elevator from (Crystal's wBackupMapGroup/Number).
+u16 Crystal_GetElevatorOrigin(void)
+{
+    return (gSaveBlock1Ptr->dynamicWarp.mapGroup << 8) | gSaveBlock1Ptr->dynamicWarp.mapNum;
+}
+
+// special BillsGrandfather, after ChoosePartyMon: VAR_RESULT is the species
+// shown (0 if cancelled) and STR_VAR_1 its name.
+u16 Crystal_BillsGrandfather(void)
+{
+    u16 species;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return 0;
+    species = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES2);
+    StringCopy(gStringVar1, gSpeciesNames[species]);
+    return species;
+}
+
+// special DaisysGrooming, after ChoosePartyMon: 0 cancelled, 1 Egg, 2 groomed.
+// Grooming is HAPPINESS_GROOMING: +3 below 100 happiness, +3 below 200, +1 above.
+u16 Crystal_DaisysGrooming(void)
+{
+    struct Pokemon *mon;
+    u16 friendship;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return 0;
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    if (GetMonData(mon, MON_DATA_SPECIES2) == SPECIES_EGG)
+        return 1;
+    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+    StringGetEnd10(gStringVar1);
+    friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    friendship += friendship < 200 ? 3 : 1;
+    if (friendship > MAX_FRIENDSHIP)
+        friendship = MAX_FRIENDSHIP;
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    return 2;
+}
+
+// special PlayCurMonCry: the party Pokémon picked last (VAR_0x8004, as ChoosePartyMon left it)
+void Crystal_PlayCurMonCry(void)
+{
+    if (gSpecialVar_0x8004 < PARTY_SIZE)
+        PlayCry1(GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES), 0);
+}
+
+// Crystal's CheckOwnMonAnywhere: a Pokémon of this species with the player's
+// OT name and ID, in the party or the PC (not the Day-Care, as in Crystal).
+static bool8 IsOwnMon(struct BoxPokemon *mon, u16 species)
+{
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+    u32 otId;
+
+    if (GetBoxMonData(mon, MON_DATA_SPECIES) != species)
+        return FALSE;
+    otId = GetBoxMonData(mon, MON_DATA_OT_ID);
+    if ((otId & 0xFFFF) != (GetPlayerIDAsU32() & 0xFFFF))
+        return FALSE;
+    GetBoxMonData(mon, MON_DATA_OT_NAME, otName);
+    return StringCompareN(otName, gSaveBlock2Ptr->playerName, PLAYER_NAME_LENGTH) == 0;
+}
+
+static bool8 CheckOwnMonAnywhere(u16 species)
+{
+    s32 i, j;
+
+    if (gPlayerPartyCount == 0)
+        return FALSE;
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (IsOwnMon(&gPlayerParty[i].box, species))
+            return TRUE;
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            if (IsOwnMon(GetBoxedMonPtr(i, j), species))
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// special MonCheck: is the species in VAR_RESULT the player's own?
+u16 Crystal_MonCheck(void)
+{
+    return CheckOwnMonAnywhere(gSpecialVar_Result);
+}
+
+// special BeastsCheck: Raikou, Entei and Suicune all owned
+u16 Crystal_BeastsCheck(void)
+{
+    return CheckOwnMonAnywhere(SPECIES_RAIKOU) && CheckOwnMonAnywhere(SPECIES_ENTEI)
+        && CheckOwnMonAnywhere(SPECIES_SUICUNE);
+}
+
+// special NameRater: Crystal's CheckIfMonIsYourOT compares the OT name and the
+// two public ID bytes. TRUE when the Pokémon came from a trade.
+u16 Crystal_NameRaterIsTraded(void)
+{
+    struct BoxPokemon *mon = &gPlayerParty[gSpecialVar_0x8004].box;
+
+    return !IsOwnMon(mon, GetBoxMonData(mon, MON_DATA_SPECIES));
+}
+
+// After the naming screen (ChangePokemonNickname keeps the old name in STR_VAR_3):
+// TRUE when the nickname changed. STR_VAR_1 is the nickname now.
+u16 Crystal_NameRaterNameChanged(void)
+{
+    GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar1);
+    StringGetEnd10(gStringVar1);
+    return StringCompare(gStringVar3, gStringVar1) != 0;
+}
+
+// ---- trade NPC_TRADE_*: Crystal's NPCTrade (engine/events/npc_trade.asm) ----
+// The trade itself is the engine's in-game trade (CreateInGameTradePokemon,
+// DoInGameTradeScene); these keep Crystal's checks, flags and dialogue.
+
+enum {
+    TRADE_DIALOGSET_COLLECTOR,
+    TRADE_DIALOGSET_HAPPY,
+    TRADE_DIALOGSET_NEWBIE,
+    TRADE_DIALOGSET_GIRL,
+};
+
+enum {
+    TRADE_GENDER_EITHER,
+    TRADE_GENDER_MALE,
+    TRADE_GENDER_FEMALE,
+};
+
+struct CrystalNPCTrade {
+    u16 requestedSpecies;
+    u16 flag;
+    u8 inGameTrade;
+    u8 dialogSet;
+    u8 gender;
+};
+
+// Indexed by Crystal's NPC_TRADE_* constants.
+static const struct CrystalNPCTrade sCrystalNPCTrades[] = {
+    {SPECIES_ABRA,       FLAG_NPC_TRADE_MIKE,   INGAME_TRADE_MACHOP,     TRADE_DIALOGSET_COLLECTOR, TRADE_GENDER_EITHER},
+    {SPECIES_BELLSPROUT, FLAG_NPC_TRADE_KYLE,   INGAME_TRADE_ONIX,       TRADE_DIALOGSET_COLLECTOR, TRADE_GENDER_EITHER},
+    {SPECIES_KRABBY,     FLAG_NPC_TRADE_TIM,    INGAME_TRADE_VOLTORB,    TRADE_DIALOGSET_HAPPY,     TRADE_GENDER_EITHER},
+    {SPECIES_DRAGONAIR,  FLAG_NPC_TRADE_EMY,    INGAME_TRADE_DODRIO,     TRADE_DIALOGSET_GIRL,      TRADE_GENDER_FEMALE},
+    {SPECIES_HAUNTER,    FLAG_NPC_TRADE_CHRIS,  INGAME_TRADE_XATU,       TRADE_DIALOGSET_NEWBIE,    TRADE_GENDER_EITHER},
+    {SPECIES_CHANSEY,    FLAG_NPC_TRADE_KIM,    INGAME_TRADE_AERODACTYL, TRADE_DIALOGSET_GIRL,      TRADE_GENDER_EITHER},
+    {SPECIES_DUGTRIO,    FLAG_NPC_TRADE_FOREST, INGAME_TRADE_MAGNETON,   TRADE_DIALOGSET_COLLECTOR, TRADE_GENDER_EITHER},
+};
+
+extern const u8 Crystal_Text_NPCTradeIntroText1[];
+extern const u8 Crystal_Text_NPCTradeIntroText2[];
+extern const u8 Crystal_Text_NPCTradeIntroText3[];
+extern const u8 Crystal_Text_NPCTradeCancelText1[];
+extern const u8 Crystal_Text_NPCTradeCancelText2[];
+extern const u8 Crystal_Text_NPCTradeCancelText3[];
+extern const u8 Crystal_Text_NPCTradeWrongText1[];
+extern const u8 Crystal_Text_NPCTradeWrongText2[];
+extern const u8 Crystal_Text_NPCTradeWrongText3[];
+extern const u8 Crystal_Text_NPCTradeCompleteText1[];
+extern const u8 Crystal_Text_NPCTradeCompleteText2[];
+extern const u8 Crystal_Text_NPCTradeCompleteText3[];
+extern const u8 Crystal_Text_NPCTradeCompleteText4[];
+extern const u8 Crystal_Text_NPCTradeAfterText1[];
+extern const u8 Crystal_Text_NPCTradeAfterText2[];
+extern const u8 Crystal_Text_NPCTradeAfterText3[];
+extern const u8 Crystal_Text_NPCTradeAfterText4[];
+
+// Crystal's TradeTexts: TRADE_DIALOG_* x TRADE_DIALOGSET_*
+static const u8 *const sCrystalNPCTradeTexts[][4] = {
+    {Crystal_Text_NPCTradeIntroText1, Crystal_Text_NPCTradeIntroText2, Crystal_Text_NPCTradeIntroText2, Crystal_Text_NPCTradeIntroText3},
+    {Crystal_Text_NPCTradeCancelText1, Crystal_Text_NPCTradeCancelText2, Crystal_Text_NPCTradeCancelText2, Crystal_Text_NPCTradeCancelText3},
+    {Crystal_Text_NPCTradeWrongText1, Crystal_Text_NPCTradeWrongText2, Crystal_Text_NPCTradeWrongText2, Crystal_Text_NPCTradeWrongText3},
+    {Crystal_Text_NPCTradeCompleteText1, Crystal_Text_NPCTradeCompleteText2, Crystal_Text_NPCTradeCompleteText4, Crystal_Text_NPCTradeCompleteText3},
+    {Crystal_Text_NPCTradeAfterText1, Crystal_Text_NPCTradeAfterText2, Crystal_Text_NPCTradeAfterText4, Crystal_Text_NPCTradeAfterText3},
+};
+
+static const u8 sText_TradeMale[] = _("♂");
+static const u8 sText_TradeFemale[] = _("♀");
+
+// VAR_0x8008: NPC_TRADE_*. Buffers Crystal's trade names (STR_VAR_1 the
+// requested Pokémon with its gender sign, STR_VAR_2 the offered one, STR_VAR_3
+// the requested one) and returns TRUE if this trade was already done.
+u16 Crystal_NPCTradeInfo(void)
+{
+    const struct CrystalNPCTrade *trade = &sCrystalNPCTrades[gSpecialVar_0x8008];
+
+    StringCopy(gStringVar2, gSpeciesNames[GetInGameTradeOfferedSpecies(trade->inGameTrade)]);
+    StringCopy(gStringVar3, gSpeciesNames[trade->requestedSpecies]);
+    StringCopy(gStringVar1, gSpeciesNames[trade->requestedSpecies]);
+    if (trade->gender == TRADE_GENDER_MALE)
+        StringAppend(gStringVar1, sText_TradeMale);
+    else if (trade->gender == TRADE_GENDER_FEMALE)
+        StringAppend(gStringVar1, sText_TradeFemale);
+    return FlagGet(trade->flag);
+}
+
+// VAR_0x8009: TRADE_DIALOG_* (intro, cancel, wrong, complete, after) -> gStringVar4
+void Crystal_NPCTradeText(void)
+{
+    const struct CrystalNPCTrade *trade = &sCrystalNPCTrades[gSpecialVar_0x8008];
+
+    StringExpandPlaceholders(gStringVar4, sCrystalNPCTradeTexts[gSpecialVar_0x8009][trade->dialogSet]);
+}
+
+// VAR_0x8005: the party slot picked. TRUE if it is the Pokémon asked for; then the
+// trade is marked done and VAR_0x8004 is set up for CreateInGameTradePokemon.
+u16 Crystal_NPCTradeCheckMon(void)
+{
+    const struct CrystalNPCTrade *trade = &sCrystalNPCTrades[gSpecialVar_0x8008];
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8005];
+    u8 gender;
+
+    if (GetMonData(mon, MON_DATA_SPECIES2) != trade->requestedSpecies)
+        return FALSE;
+    gender = GetMonGender(mon);
+    if (trade->gender == TRADE_GENDER_FEMALE && gender != MON_FEMALE)
+        return FALSE;
+    if (trade->gender == TRADE_GENDER_MALE && gender == MON_FEMALE)
+        return FALSE;
+    FlagSet(trade->flag);
+    gSpecialVar_0x8004 = trade->inGameTrade;
+    return TRUE;
 }

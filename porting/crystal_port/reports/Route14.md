@@ -5,7 +5,3 @@
 - CUT_TREE square at (5,8) is solid until Cut is wired up
 - CUT_TREE square at (11,14) is solid until Cut is wired up
 - CUT_TREE square at (3,24) is solid until Cut is wired up
-
-## Scripts
-
-- Kim: `trade NPC_TRADE_KIM` (unknown command) skipped

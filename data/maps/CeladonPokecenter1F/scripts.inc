@@ -27,10 +27,10 @@ CeladonPokecenter1F_CeladonEusine::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 245
-	@ TODO: special MonCheck
+	specialvar VAR_RESULT, Crystal_MonCheck
 	compare VAR_RESULT, FALSE
 	goto_if_eq CeladonPokecenter1F_CeladonEusine_NoSuicune
-	@ TODO: special BeastsCheck
+	specialvar VAR_RESULT, Crystal_BeastsCheck
 	compare VAR_RESULT, FALSE
 	goto_if_ne CeladonPokecenter1F_CeladonEusine_HoOh
 	message CeladonPokecenter1F_NoBeastsText

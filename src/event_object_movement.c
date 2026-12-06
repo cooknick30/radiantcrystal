@@ -9214,3 +9214,26 @@ u8 MovementAction_Fly_Finish(struct ObjectEvent *objectEvent, struct Sprite *spr
 {
     return TRUE;
 }
+
+// special LoadUsedSpritesGFX (Crystal): after a script changes a variable sprite
+// (variablesprite), objects on screen that use it take the new look straight away.
+void Crystal_LoadUsedSpritesGFX(void)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *objectEvent = &gObjectEvents[i];
+        struct ObjectEventTemplate *template;
+        u8 graphicsId;
+
+        if (!objectEvent->active || objectEvent->isPlayer)
+            continue;
+        template = GetObjectEventTemplateByLocalIdAndMap(objectEvent->localId, objectEvent->mapNum, objectEvent->mapGroup);
+        if (template == NULL || template->graphicsId < OBJ_EVENT_GFX_VARS)
+            continue;
+        graphicsId = VarGetObjectEventGraphicsId(template->graphicsId - OBJ_EVENT_GFX_VARS);
+        if (graphicsId != objectEvent->graphicsId)
+            ObjectEventSetGraphicsId(objectEvent, graphicsId);
+    }
+}

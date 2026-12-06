@@ -209,6 +209,7 @@ GoldenrodGameCornerPrizeMonVendorScript_Abra::
 	waitbuttonpress
 	setvar VAR_RESULT, 63
 	givemon SPECIES_ABRA, 5, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_ABRA
 	call Crystal_EventScript_GivePokeResult
 	removecoins 100
 	goto GoldenrodGameCornerPrizeMonVendorScript_loop
@@ -232,6 +233,7 @@ GoldenrodGameCornerPrizeMonVendorScript_Cubone::
 	waitbuttonpress
 	setvar VAR_RESULT, 104
 	givemon SPECIES_CUBONE, 15, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_CUBONE
 	call Crystal_EventScript_GivePokeResult
 	removecoins 800
 	goto GoldenrodGameCornerPrizeMonVendorScript_loop
@@ -255,6 +257,7 @@ GoldenrodGameCornerPrizeMonVendorScript_Wobbuffet::
 	waitbuttonpress
 	setvar VAR_RESULT, 202
 	givemon SPECIES_WOBBUFFET, 15, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_WOBBUFFET
 	call Crystal_EventScript_GivePokeResult
 	removecoins 1500
 	goto GoldenrodGameCornerPrizeMonVendorScript_loop

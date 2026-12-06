@@ -64,6 +64,7 @@ MountMortarB1FKiyoScript_BeatKiyo::
 	playfanfare MUS_CAUGHT
 	waitfanfare
 	givemon SPECIES_TYROGUE, 10, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_TYROGUE
 	call Crystal_EventScript_GivePokeResult
 	setflag FLAG_GOT_TYROGUE_FROM_KIYO
 	goto MountMortarB1FKiyoScript_GotTyrogue

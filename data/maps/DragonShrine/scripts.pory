@@ -346,6 +346,7 @@ DragonShrineElder1Script_GiveDratini::
 	playfanfare MUS_CAUGHT
 	waitfanfare
 	givemon SPECIES_DRATINI, 15, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_DRATINI
 	call Crystal_EventScript_GivePokeResult
 	@ TODO: special GiveDratini
 	setflag FLAG_GOT_DRATINI

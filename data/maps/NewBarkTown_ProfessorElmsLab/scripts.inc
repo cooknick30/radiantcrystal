@@ -499,6 +499,7 @@ ElmsLab_CyndaquilPokeBallScript::
 	waitfanfare
 	waitbuttonpress
 	givemon SPECIES_CYNDAQUIL, 5, ITEM_BERRY
+	setvar VAR_0x8004, SPECIES_CYNDAQUIL
 	call Crystal_EventScript_GivePokeResult
 	closemessage
 	specialvar VAR_RESULT, Crystal_GetPlayerFacing
@@ -594,6 +595,7 @@ ElmsLab_TotodilePokeBallScript::
 	waitfanfare
 	waitbuttonpress
 	givemon SPECIES_TOTODILE, 5, ITEM_BERRY
+	setvar VAR_0x8004, SPECIES_TOTODILE
 	call Crystal_EventScript_GivePokeResult
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterTotodileMovement
@@ -633,6 +635,7 @@ ElmsLab_ChikoritaPokeBallScript::
 	waitfanfare
 	waitbuttonpress
 	givemon SPECIES_CHIKORITA, 5, ITEM_BERRY
+	setvar VAR_0x8004, SPECIES_CHIKORITA
 	call Crystal_EventScript_GivePokeResult
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterChikoritaMovement

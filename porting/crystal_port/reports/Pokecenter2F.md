@@ -14,12 +14,6 @@
 - LinkReceptionistScript_Battle.NoMobile: `readmem wOtherPlayerLinkMode` has no equivalent yet; skipped
 - LinkReceptionistScript_TimeCapsule: `readmem wOtherPlayerLinkMode` has no equivalent yet; skipped
 
-## Text
-
-- Text_RejectNewMon: text uses commands that need porting by hand; shows a placeholder
-- Text_RejectMonWithNewMove: text uses commands that need porting by hand; shows a placeholder
-- Text_RejectMonWithMail: text uses commands that need porting by hand; shows a placeholder
-
 ## Warps
 
 - warp 1 at (5,0) to TradeCenter: check the warp number, that map was laid out separately

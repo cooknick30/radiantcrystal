@@ -27,6 +27,7 @@ BillsFamilysHouse_BillScript::
 	playfanfare MUS_CAUGHT
 	waitfanfare
 	givemon SPECIES_EEVEE, 20, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_EEVEE
 	call Crystal_EventScript_GivePokeResult
 	setflag FLAG_GOT_EEVEE
 	message BillsFamilysHouse_BillEeveeMayEvolveText

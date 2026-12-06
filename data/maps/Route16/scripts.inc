@@ -9,10 +9,10 @@ CyclingRoadSign::
 
 
 Route16AlwaysOnBikeCallback_Callback::
-	@ TODO: readvar VAR_YCOORD
+	specialvar VAR_RESULT, Crystal_GetPlayerY
 	compare VAR_RESULT, 5
 	goto_if_lt Route16AlwaysOnBikeCallback_CanWalk_Callback
-	@ TODO: readvar VAR_XCOORD
+	specialvar VAR_RESULT, Crystal_GetPlayerX
 	compare VAR_RESULT, 13
 	goto_if_gt Route16AlwaysOnBikeCallback_CanWalk_Callback
 	setflag FLAG_ENGINE_ALWAYS_ON_BIKE

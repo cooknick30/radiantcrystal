@@ -38,9 +38,8 @@ CeladonDeptStore6FVendingMachine::
 
 CeladonDeptStore6FVendingMachine_Start::
 	showmoneybox 0, 0, 0
-	@ TODO: loadmenu .MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 0, 2, MULTI_CRYSTAL_CELADONDEPTSTORE6FVENDINGMACHINE_MENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq CeladonDeptStore6FVendingMachine_FreshWater
 	compare VAR_RESULT, 2

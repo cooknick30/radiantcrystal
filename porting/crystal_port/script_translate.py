@@ -273,7 +273,21 @@ SPECIALS = {
     'BugContestJudging': ['call Crystal_EventScript_BugContestJudging'],
     'ContestReturnMons': ['special Crystal_ContestReturnMons'],
     'CheckPartyFullAfterContest': ['specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest'],
+    # Party-menu specials (data/scripts/crystal_script_support.inc, src/crystal_script_specials.c)
+    'BillsGrandfather': ['call Crystal_EventScript_BillsGrandfather'],
+    'DaisysGrooming': ['call Crystal_EventScript_DaisysGrooming'],
+    'PlayCurMonCry': ['special Crystal_PlayCurMonCry', 'waitmoncry'],
+    'NameRater': ['call Crystal_EventScript_NameRater'],
+    'MonCheck': ['specialvar VAR_RESULT, Crystal_MonCheck'],
+    'BeastsCheck': ['specialvar VAR_RESULT, Crystal_BeastsCheck'],
+    # The engine's Pokédex rating (Prof. Oak's PC) and diploma. There is no Game Boy
+    # Printer, so printing the diploma shows it again.
+    'ProfOaksPCBoot': ['call PokedexRating_EventScript_RatePokedex'],
+    'Diploma': ['special Crystal_ShowDiploma', 'waitstate'],
+    'PrintDiploma': ['special Crystal_ShowDiploma', 'waitstate'],
 }
+# Specials whose script helper leaves a result in VAR_RESULT
+SPECIAL_RESULTS = {'BugContestJudging', 'BillsGrandfather', 'DaisysGrooming'}
 # Text labels whose Crystal text is generated at build time (build_text.py), not stored
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
 # 'map': text label b of Crystal map a; 'std': text label b of Crystal's std scripts.
@@ -510,8 +524,8 @@ class Translator:
         if not cnt or len(items) < int(cnt.group(1)) or not all(items[:int(cnt.group(1))]):
             return None
         n = int(cnt.group(1))
-        if any('{' in m.group(1) for m in items[:n]):
-            return None  # number fields (prices) need porting by hand
+        if any(re.search(r'\{(?!d:\w+\})', m.group(1)) for m in items[:n]):
+            return None  # other text fields need porting by hand
         base = re.sub(r'\W', '_', header.replace('.', '_')).upper()
         name = f'MULTI_CRYSTAL_{base}'
         MENUS[name] = (header, n)
@@ -521,6 +535,49 @@ class Translator:
         x, y = int(coords.group(1)), int(coords.group(2))
         # Crystal's screen is 20x18 tiles, Emerald's 30x20.
         return name, min(x * 3 // 2, 29), y, max(int(default.group(1)) - 1, 0) if default else 0, 'DISABLE_B' in md[0]
+
+    def elevator(self, data):
+        """Crystal's `elevator` (engine/events/elevator.asm) as a subroutine for this
+        elevator: ask which floor ("Now on:" window, floor list), and point the
+        elevator door's dynamic warp at the floor picked. VAR_RESULT is TRUE if the
+        elevator moves. Returns the subroutine's label, or None."""
+        db = self.src.blocks.get(data)
+        floors = []
+        for ins in (db or [])[1:]:
+            m = re.match(r'elevfloor\s+(FLOOR_\w+),\s*(\w+),\s*(\w+)', ins)
+            if m:
+                mid = self.map_id(m.group(3))
+                if not mid:
+                    return None
+                floors.append((m.group(1), int(self.num(m.group(2))), mid))
+        if not floors:
+            return None
+        lab = self.label(data)
+        base = re.sub(r'\W', '_', data).upper()
+        name = f'MULTI_CRYSTAL_{base}'
+        MENUS[name] = (data, len(floors))
+        names = {'FLOOR_ROOF': 'ROOF'}
+        for i, (fl, _, _) in enumerate(floors):
+            TEXT_REGISTRY[f'gCrystalMenu_{base}_{i}'] = ('str', names.get(fl, fl[len('FLOOR_'):]), '')
+        out = [f'{lab}::', '\tspecialvar VAR_RESULT, Crystal_GetElevatorOrigin']
+        for i, (fl, _, mid) in enumerate(floors):
+            out += [f'\tsetvar VAR_0x8006, ELEVATOR_FLOORNUM_{fl[len("FLOOR_"):].replace("ROOF", "ROOFTOP")}',
+                    f'\tsetvar VAR_0x8007, {i}', f'\tcompare VAR_RESULT, {mid}', f'\tgoto_if_eq {lab}_Ask']
+        out += ['\tsetvar VAR_RESULT, FALSE', '\treturn', f'{lab}_Ask:',
+                '\tspecial DrawElevatorCurrentFloorWindow',
+                '\tmessage Crystal_Text_AskFloorElevator', '\twaitmessage',
+                # the engine's "Now on:" window is at the top right, so the floor list goes left
+                f'\tmultichoicedefault 0, 0, {name}, 0, FALSE',
+                '\tspecial CloseDeptStoreElevatorWindow',
+                '\tcompare VAR_RESULT, VAR_0x8007', f'\tgoto_if_eq {lab}_Stay']
+        for i in range(len(floors)):
+            out += [f'\tcompare VAR_RESULT, {i}', f'\tgoto_if_eq {lab}_{i}']
+        out += [f'{lab}_Stay:', '\tsetvar VAR_RESULT, FALSE', '\treturn']
+        for i, (_, warp, mid) in enumerate(floors):
+            out += [f'{lab}_{i}:', f'\tsetdynamicwarp {mid}, {warp - 1}, 0, 0',
+                    '\tsetvar VAR_RESULT, TRUE', '\treturn']
+        self.out[lab] = out
+        return lab
 
     def emit_text(self, full, _ctx):
         name = self.label(full)
@@ -843,7 +900,14 @@ class Translator:
                 return ['\tspecialvar VAR_RESULT, Crystal_GetContestMinutes'], False
             if v == 'VAR_BOXSPACE':
                 return ['\tspecialvar VAR_RESULT, Crystal_GetBoxSpace'], False
+            simple = {'VAR_HOUR': 'Crystal_GetHour', 'VAR_DEXCAUGHT': 'Crystal_GetDexCaught',
+                      'VAR_XCOORD': 'Crystal_GetPlayerX', 'VAR_YCOORD': 'Crystal_GetPlayerY'}
+            if v in simple:
+                return [f'\tspecialvar VAR_RESULT, {simple[v]}'], False
             return self.todo_line(ins, full), False
+        if cmd == 'checkver':
+            st['cond'] = ('var',)
+            return ['\tsetvar VAR_RESULT, 0  @ GS_VERSION: this is Crystal'], False
         if cmd == 'checktime':
             st['cond'] = ('time', TIMES.get(a[0], 'TIME_DAY'))
             return ['\tspecialvar VAR_RESULT, Crystal_GetTimeOfDay'], False
@@ -989,7 +1053,7 @@ class Translator:
                 lines = SPECIALS[a[0]]
                 if a[0] == 'PlaceMoneyTopRight':
                     st['money_box'] = True
-                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or lines[-1].startswith('call Crystal_EventScript_BugContest')):
+                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or a[0] in SPECIAL_RESULTS):
                     st['cond'] = ('var',)
                 return [f'\t{l}' for l in lines], False
             if a[0] in LINK_SPECIALS:
@@ -1034,6 +1098,15 @@ class Translator:
                 st['shiny'] = True
                 return [], False
             return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
+        if cmd == 'trade' and a and a[0] in self.src.cvalues:
+            # Crystal's NPCTrade with the engine's in-game trade (crystal_script_support.inc)
+            return [f'\tsetvar VAR_0x8008, {self.src.cvalues[a[0]]}  @ {a[0]}',
+                    '\tcall Crystal_EventScript_NPCTrade'], False
+        if cmd == 'elevator' and a:
+            lab = self.elevator(self.src.resolve(a[0], full, self.rel))
+            if lab:
+                st['cond'] = ('var',)
+                return [f'\tcall {lab}'], False
         if cmd == 'giveegg':
             # Crystal checks the party size itself before giveegg; the engine's giveegg
             # sets VAR_RESULT like givemon does.
@@ -1119,7 +1192,7 @@ class Translator:
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
                    'checkphonecall', 'trainertext', 'trainerflagaction', 'talkaftercancel', 'scripttalkafter',
                    'gettrainerclassname', 'halloffame', 'credits', 'newloadmap', 'warpsound', 'givecoins',
-                   'checkcoins', 'takecoins', 'wildon', 'wildoff', 'xycompare', 'checkver', 'loadtemptrainer',
+                   'checkcoins', 'takecoins', 'wildon', 'wildoff', 'xycompare', 'loadtemptrainer',
                    'readcoins', 'readmoney', 'getbuttonsound', 'memcall', 'memjump', 'ptcall', 'ptjump',
                    'ptpriorityjump', 'stopandsjump', 'swarm', 'fruittree', 'itemball', 'hiddenitem', 'callback',
                    'dw', 'db', 'dbw', 'dwb', 'dba', 'dab'):

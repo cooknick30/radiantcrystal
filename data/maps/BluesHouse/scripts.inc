@@ -5,7 +5,7 @@ BluesHouse_MapScripts::
 BluesHouse_DaisyScript::
 	lock
 	faceplayer
-	@ TODO: readvar VAR_HOUR
+	specialvar VAR_RESULT, Crystal_GetHour
 	compare VAR_RESULT, 15
 	goto_if_eq BluesHouse_DaisyScript_ThreePM
 	message BluesHouse_DaisyHelloText
@@ -25,7 +25,7 @@ BluesHouse_DaisyScript_ThreePM::
 	message BluesHouse_DaisyWhichMonText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special DaisysGrooming
+	call Crystal_EventScript_DaisysGrooming
 	compare VAR_RESULT, 0
 	goto_if_eq BluesHouse_DaisyScript_Refused
 	compare VAR_RESULT, 1
@@ -42,7 +42,8 @@ BluesHouse_DaisyScript_ThreePM::
 	fadedefaultbgm
 	message BluesHouse_GroomedMonLooksContentText
 	waitmessage
-	@ TODO: special PlayCurMonCry
+	special Crystal_PlayCurMonCry
+	waitmoncry
 	waitbuttonpress
 	message BluesHouse_DaisyAllDoneText
 	waitmessage

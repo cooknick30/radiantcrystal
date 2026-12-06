@@ -9,8 +9,7 @@ MrPsychicsHouse_MrPsychic::
 	message MrPsychicsHouse_MrPsychicText1
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem TM_PSYCHIC_M
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_TM29_PSYCHIC, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq MrPsychicsHouse_MrPsychic_Done
 	setflag FLAG_GOT_TM29_PSYCHIC

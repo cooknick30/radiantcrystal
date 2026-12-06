@@ -3,7 +3,7 @@
 #
 #   porting/release/build_patch.sh
 #
-# Needs: git, make, gcc/g++, libpng, curl, unzip, python3, and the
+# Needs: git, make, gcc/g++, libpng, curl, unzip, python3 with Pillow, and the
 # arm-none-eabi binutils + gcc (Debian/Ubuntu: binutils-arm-none-eabi
 # gcc-arm-none-eabi). Everything else is fetched at the commits pinned in
 # pins.env into .deps/ (override with DEPS_DIR).
@@ -39,6 +39,8 @@ fetch() {
 for tool in arm-none-eabi-as arm-none-eabi-cpp; do
     command -v "$tool" >/dev/null || { echo "error: $tool not found (install binutils-arm-none-eabi and gcc-arm-none-eabi)" >&2; exit 1; }
 done
+
+python3 -c "import PIL" 2>/dev/null || { echo "error: python3 Pillow not found (pip install Pillow, or apt install python3-pil)" >&2; exit 1; }
 
 log "agbcc $AGBCC_SHA"
 if [ ! -x "$DEPS/agbcc/agbcc" ] || [ "$(git -C "$DEPS/agbcc" rev-parse HEAD 2>/dev/null)" != "$AGBCC_SHA" ]; then

@@ -28,9 +28,9 @@ byte-identical to the retail ROM), builds Radiant Crystal and writes
 porting/release/build_patch.sh
 ```
 
-It needs `git`, `make`, `gcc`/`g++`, `libpng`, `curl`, `unzip`, `python3` and
-the ARM toolchain (`binutils-arm-none-eabi gcc-arm-none-eabi` on
-Debian/Ubuntu). See the top of the script for overrides (`CRYSTAL_DIR`,
+It needs `git`, `make`, `gcc`/`g++`, `libpng`, `curl`, `unzip`, `python3` with Pillow
+and the ARM toolchain (`binutils-arm-none-eabi gcc-arm-none-eabi python3-pil`
+on Debian/Ubuntu). See the top of the script for overrides (`CRYSTAL_DIR`,
 `BASE_ROM`, `FLIPS`).
 
 If you already have a working build setup, `make patch` does the last step on

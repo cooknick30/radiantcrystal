@@ -26,7 +26,7 @@ jobs:
       - name: Install ARM toolchain
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev
+          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev python3-pil
 
       # Compiler, patcher and pokecrystal source only. The rebuilt Emerald ROM
       # is deliberately not cached.

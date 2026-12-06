@@ -158,3 +158,18 @@ Crystal_EventScript_PlayersHousePC::
 	waitstate
 	setvar VAR_RESULT, FALSE
 	return
+
+@ special BillsGrandfather: choose a party Pokemon to show him.
+@ VAR_RESULT = its species (STR_VAR_1 = its name), or 0 if cancelled.
+Crystal_EventScript_BillsGrandfather::
+	special ChoosePartyMon
+	waitstate
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge Crystal_EventScript_BillsGrandfather_Cancel
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	bufferspeciesname 0, VAR_RESULT
+	return
+
+Crystal_EventScript_BillsGrandfather_Cancel:
+	setvar VAR_RESULT, 0
+	return

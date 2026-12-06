@@ -303,6 +303,8 @@ SPECIALS = {
     'UnlockMysteryGift': ['setflag FLAG_SYS_MYSTERY_GIFT_ENABLE'],
     # the bedroom PC: item storage, mailbox, decorations (Emerald's BedroomPC)
     'PlayersHousePC': ['call Crystal_EventScript_PlayersHousePC'],
+    # Bill's grandpa (Route 25): pick a party mon, VAR_RESULT = its species (0 if cancelled)
+    'BillsGrandfather': ['call Crystal_EventScript_BillsGrandfather'],
     # Only the Battle Tower's "save and end the session" resets the game in Crystal.
     'Reset': ['special Crystal_BattleTowerSaveAndReset'],
 }
@@ -1198,6 +1200,10 @@ class Translator:
             if heal in heal_locations():
                 return [f'\tsetrespawn {heal}'], False
             return self.todo_line(ins, full, f'(no {heal} yet)'), False
+        if cmd == 'checkver':
+            # GS_VERSION: 0 in Crystal (Gold's choice, e.g. Bill's grandpa asks for Growlithe)
+            st['cond'] = ('var',)
+            return ['\tsetvar VAR_RESULT, 0'], False
         if cmd == 'writevar' and a and a[0] == 'VAR_BLUECARDBALANCE':
             return ['\tcopyvar VAR_BLUE_CARD_BALANCE, VAR_RESULT'], False
         if a and a[0] == 'PHONE_BUENA' and cmd in ('checkcellnum', 'askforphonenumber', 'addcellnum'):

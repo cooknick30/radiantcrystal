@@ -45,7 +45,7 @@ BillsHouse_BillsGrandpa_MetGrandpa::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	call BillsHouse_BillsGrandpa_ExcitedToSee_Call
-	@ TODO: special BillsGrandfather
+	call Crystal_EventScript_BillsGrandfather
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	compare VAR_RESULT, 108
@@ -166,7 +166,7 @@ BillsHouse_BillsGrandpa_GotFireStone::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	call BillsHouse_BillsGrandpa_ExcitedToSee_Call
-	@ TODO: special BillsGrandfather
+	call Crystal_EventScript_BillsGrandfather
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	compare VAR_RESULT, 172
@@ -176,8 +176,9 @@ BillsHouse_BillsGrandpa_GotFireStone::
 	goto BillsHouse_BillsGrandpa_ShowedPichu
 
 BillsHouse_BillsGrandpa_GotWaterStone::
-	@ TODO: checkver
-	goto_if_set FLAG_GOT_WATER_STONE_FROM_BILLS_GRANDPA, BillsHouse_BillsGrandpa_AskVulpix
+	setvar VAR_RESULT, 0
+	compare VAR_RESULT, FALSE
+	goto_if_ne BillsHouse_BillsGrandpa_AskVulpix
 	message BillsHouse_BillsGrandpaGrowlitheText
 	waitmessage
 	waitbuttonpress
@@ -187,7 +188,7 @@ BillsHouse_BillsGrandpa_GotWaterStone::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	call BillsHouse_BillsGrandpa_ExcitedToSee_Call
-	@ TODO: special BillsGrandfather
+	call Crystal_EventScript_BillsGrandfather
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	compare VAR_RESULT, 58
@@ -206,7 +207,7 @@ BillsHouse_BillsGrandpa_GotLeafStone::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	call BillsHouse_BillsGrandpa_ExcitedToSee_Call
-	@ TODO: special BillsGrandfather
+	call Crystal_EventScript_BillsGrandfather
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	compare VAR_RESULT, 120
@@ -225,7 +226,7 @@ BillsHouse_BillsGrandpa_GotEverstone::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	call BillsHouse_BillsGrandpa_ExcitedToSee_Call
-	@ TODO: special BillsGrandfather
+	call Crystal_EventScript_BillsGrandfather
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	compare VAR_RESULT, 43
@@ -250,7 +251,7 @@ BillsHouse_BillsGrandpa_AskVulpix::
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	call BillsHouse_BillsGrandpa_ExcitedToSee_Call
-	@ TODO: special BillsGrandfather
+	call Crystal_EventScript_BillsGrandfather
 	compare VAR_RESULT, FALSE
 	goto_if_eq BillsHouse_BillsGrandpa_SaidNo
 	compare VAR_RESULT, 37

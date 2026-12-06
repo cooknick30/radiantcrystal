@@ -86,16 +86,23 @@ def shade_word(m, ramp_top, ramp_bot, split=0.48):
     return idx
 
 
-def logo(LW=LW, LH=LH, rad_size=30, cry_size=15, cry_spacing=3):
+def logo(LW=LW, LH=LH, rad_size=30, cry_size=15, cry_spacing=3, top_word=None, top_size=16):
     rad = text_mask('RADIANT', rad_size, 1, skew=0.0)
     cry = text_mask('CRYSTAL', cry_size, cry_spacing)
     canvas = np.zeros((LH, LW), dtype=np.uint8)
     full = np.zeros((LH, LW), dtype=bool)
-    rx = (LW - rad.shape[1]) // 2; ry = 4
+    words = []
+    ry = 4
+    if top_word:
+        top = text_mask(top_word, top_size, 2)
+        tx = (LW - top.shape[1]) // 2
+        words.append((top, shade_word(top, [3, 4], [5, 6]), tx, 3))
+        ry = 3 + top.shape[0] + 4
+    rx = (LW - rad.shape[1]) // 2
     cx = (LW - cry.shape[1]) // 2; cy = ry + rad.shape[0] + 5
     ri = shade_word(rad, [3, 4, 5], [6, 7, 8])
     ci = shade_word(cry, [9, 10], [10, 11, 12], split=0.5)
-    for (m, ii, ox, oy) in [(rad, ri, rx, ry), (cry, ci, cx, cy)]:
+    for (m, ii, ox, oy) in words + [(rad, ri, rx, ry), (cry, ci, cx, cy)]:
         sub = canvas[oy:oy + m.shape[0], ox:ox + m.shape[1]]
         sub[m] = ii[m]
         full[oy:oy + m.shape[0], ox:ox + m.shape[1]] |= m
@@ -124,3 +131,23 @@ def to_rgb(idx):
 if __name__ == '__main__':
     lg = logo()
     Image.fromarray(to_rgb(lg)).resize((LW * 3, LH * 3), Image.NEAREST).save('/tmp/look/logo.png')
+
+
+def subtitle(size=12, spacing=2):
+    """RADIANT CRYSTAL on one line, in crystal lettering, as a version subtitle."""
+    rad = text_mask('RADIANT', size, spacing)
+    cry = text_mask('CRYSTAL', size, spacing)
+    gap = 7
+    h = max(rad.shape[0], cry.shape[0])
+    w = rad.shape[1] + gap + cry.shape[1]
+    canvas = np.zeros((h + 4, w + 4), dtype=np.uint8)
+    full = np.zeros_like(canvas, dtype=bool)
+    for m, ii, ox in [(rad, shade_word(rad, [3, 4, 5], [6, 7, 8]), 2), (cry, shade_word(cry, [9, 10], [10, 11, 12], split=0.5), 2 + rad.shape[1] + gap)]:
+        sub = canvas[2:2 + m.shape[0], ox:ox + m.shape[1]]
+        sub[m] = ii[m]
+        full[2:2 + m.shape[0], ox:ox + m.shape[1]] |= m
+    o1 = grow(full, 1, diag=True) & ~full
+    o2 = grow(full, 2, diag=False) & ~full & ~o1
+    canvas[o1] = 1
+    canvas[o2] = 2
+    return canvas

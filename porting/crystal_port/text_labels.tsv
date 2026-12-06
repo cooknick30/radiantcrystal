@@ -650,6 +650,7 @@ CrystalBuena_ComeAgainText	tr	_BuenaComeAgainText
 CrystalBuena_HereYouGoText	tr	_BuenaHereYouGoText	
 CrystalBuena_NoRoomText	tr	_BuenaNoRoomText	
 CrystalBuena_NotEnoughPointsText	tr	_BuenaNotEnoughPointsText	
+Crystal_PhoneText_ElmGift	asm	data/phone/text/elm.asm	ElmPhoneGiftText
 Crystal_StdText_MartSignText	std	PewterCity	MartSignText
 Crystal_StdText_PokecenterSignText	std	PewterCity	PokecenterSignText
 Crystal_Std_AlanAskNumber1Text	tr	AlanAskNumber1Text	

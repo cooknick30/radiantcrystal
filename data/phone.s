@@ -383,6 +383,11 @@ VioletCity_Text_ElmCall:
 	.string "CENTER in VIOLET CITY.\l"
 	.string "Could you talk to him?$"
 
+@ Elm's post-Hall of Fame call; the line comes from your pokecrystal checkout at build time
+PhoneScript_ElmSSTicketCall::
+	phone_stdcall Crystal_PhoneText_ElmGift
+	phone_end
+
 PhoneScript_BikeShop::
 	phone_stdcall Text_BikeShopOwnerCall
 	phone_clearflag FLAG_BIKE_SHOP_LOAN_ACTIVE

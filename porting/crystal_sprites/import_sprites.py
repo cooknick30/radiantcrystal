@@ -7,7 +7,8 @@ kept as an alias so the Hoenn data still builds.
 
 Sources:
   frlg:<Name>   - the real FireRed/LeafGreen overworld sprite (pret/pokefirered);
-                  its NPC palettes are identical to Emerald's, so indices carry over.
+                  this port's NPC palettes 0-3 are FRLG's npc_blue/pink/green/white,
+                  so indices carry over. frlg:<Name>@<n> forces NPC palette n.
   art:<file>    - sprite drawn for this port in GBA style (porting/crystal_sprites/art/).
 
 Run from the repo root:  python3 porting/crystal_sprites/import_sprites.py [path/to/pokefirered]
@@ -46,8 +47,8 @@ SPRITES = [
     ('DAISY', 'Daisy', 'frlg:Daisy', 'KYOGRE_1'),
     ('REDS_MOM', 'RedsMom', 'frlg:Mom', 'KYOGRE_2'),
     ('SUICUNE', 'Suicune', 'frlg:Suicune', 'KYOGRE_3'),
-    ('ENTEI', 'Entei', 'frlg:Entei', 'GROUDON_1'),
-    ('RAIKOU', 'Raikou', 'frlg:Raikou', 'GROUDON_2'),
+    ('ENTEI', 'Entei', 'frlg:Entei@3', 'GROUDON_1'),
+    ('RAIKOU', 'Raikou', 'frlg:Raikou@0', 'GROUDON_2'),
     ('VOLTORB', 'Voltorb', 'frlg:Voltorb', 'GROUDON_3'),
     ('CLEFAIRY', 'Clefairy', 'frlg:Clefairy', 'RAYQUAZA_1'),
     ('MACHOP', 'Machop', 'frlg:Machop', 'RAYQUAZA_2'),
@@ -57,7 +58,7 @@ SPRITES = [
     ('NIDORAN_M', 'NidoranM', 'frlg:NidoranM', 'DEOXYS'),
     ('NIDORINO', 'Nidorino', 'frlg:Nidorino', 'DEOXYS_TRIANGLE'),
     ('PSYDUCK', 'Psyduck', 'frlg:Psyduck', 'QUINTY_PLUMP'),
-    ('POLIWRATH', 'Poliwrath', 'frlg:Poliwrath', 'RIVAL_BRENDAN_MACH_BIKE'),
+    ('POLIWRATH', 'Poliwrath', 'frlg:Poliwrath@1', 'RIVAL_BRENDAN_MACH_BIKE'),
     ('FEAROW', 'Fearow', 'frlg:Fearow', 'RIVAL_BRENDAN_ACRO_BIKE'),
     ('SPEAROW', 'Spearow', 'frlg:Spearow', 'RIVAL_BRENDAN_SURFING'),
     ('DODUO', 'Doduo', 'frlg:Doduo', 'RIVAL_BRENDAN_FIELD_MOVE'),
@@ -123,8 +124,13 @@ def build():
     for const, name, source, slot in SPRITES:
         kind, arg = source.split(':')
         if kind == 'frlg':
+            arg, _, override = arg.partition('@')
             i = info[arg]
             im = Image.open(i['png']); w, h, pal = i['w'], i['h'], i['pal']
+            if override:
+                # Some FRLG Pokemon sprites were never shown in FRLG and carry the
+                # wrong NPC palette (a green Raikou); same indices, better palette.
+                pal = int(override)
             order = i['frames'][:9]
             if len(order) == 1:
                 order = [0]

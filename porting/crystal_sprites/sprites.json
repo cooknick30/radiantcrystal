@@ -236,7 +236,7 @@
   "slot": "GROUDON_1",
   "w": 16,
   "h": 16,
-  "pal": 0,
+  "pal": 3,
   "n": 9,
   "path": "graphics/object_events/pics/crystal/16x16/entei.png",
   "inanimate": false
@@ -247,7 +247,7 @@
   "slot": "GROUDON_2",
   "w": 16,
   "h": 16,
-  "pal": 2,
+  "pal": 0,
   "n": 9,
   "path": "graphics/object_events/pics/crystal/16x16/raikou.png",
   "inanimate": false
@@ -357,7 +357,7 @@
   "slot": "RIVAL_BRENDAN_MACH_BIKE",
   "w": 16,
   "h": 16,
-  "pal": 0,
+  "pal": 1,
   "n": 9,
   "path": "graphics/object_events/pics/crystal/16x16/poliwrath.png",
   "inanimate": false

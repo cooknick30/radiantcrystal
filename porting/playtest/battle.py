@@ -1,13 +1,18 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from emu import *
-F_ACTION=0x0805a698; F_MOVE=0x0805ad68
+def _player_ctl(name):
+    # the player's battle controller (battle_controller_player.c) has the lowest address
+    out=subprocess.run(['arm-none-eabi-nm',ROMDIR+'/CrystalDust_legacy.elf'],capture_output=True,text=True).stdout
+    return min(int(l.split()[0],16) for l in out.splitlines() if l.endswith(' '+name))
+F_ACTION=_player_ctl('HandleInputChooseAction'); F_MOVE=_player_ctl('HandleInputChooseMove')
 def party(e,sym='gEnemyParty',n=6):
     raw=e.r(sym,100*n); out=[]
     for i in range(n):
         m=decode_mon(raw[i*100:(i+1)*100])
         if m: out.append(m)
     return out
-def fmt(m): return '%s L%d item=%s moves=%s iv=%s hp=%d/%d'%(sp(m['species'])[8:],m['level'],it(m['item'])[5:],','.join(mv(x)[5:] for x in m['moves'] if x),m['iv'],m['hp'],m['maxhp'])
+def _nm(v,n): return v[n:] if isinstance(v,str) else str(v)
+def fmt(m): return '%s L%d item=%s moves=%s iv=%s hp=%d/%d'%(_nm(sp(m['species']),8),m['level'],_nm(it(m['item']),5),','.join(_nm(mv(x),5) for x in m['moves'] if x),m['iv'],m['hp'],m['maxhp'])
 _MOVES={}
 def move_power(e,m):
     if m not in _MOVES: _MOVES[m]=e.r(e.sym['gBattleMoves']+12*m,12)

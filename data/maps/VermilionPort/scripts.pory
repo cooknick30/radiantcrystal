@@ -26,7 +26,7 @@ VermilionPortLeaveShipScript::
 	clearflag FLAG_OLIVINE_PORT_PASSAGE_POKEFAN_M
 	setflag FLAG_FAST_SHIP_FIRST_TIME
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
-	@ TODO: blackoutmod VERMILION_CITY
+	setrespawn HEAL_LOCATION_VERMILION_CITY
 	releaseall
 	end
 

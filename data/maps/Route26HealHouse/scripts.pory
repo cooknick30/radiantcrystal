@@ -14,7 +14,6 @@ Route26HealHouseTeacherScript::
 	waitbuttonpress
 	closemessage
 	fadescreen FADE_TO_BLACK
-	@ TODO: special StubbedTrainerRankings_Healings
 	playbgm MUS_HEAL, FALSE
 	special HealPlayerParty
 	delay 120

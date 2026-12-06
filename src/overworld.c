@@ -961,6 +961,23 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     gRunPreStepEvents = TRUE;
 }
 
+extern const struct Tileset gTileset_CrystalPokecenterIn;
+extern const struct Tileset gTileset_CrystalPokecomCenterIn;
+
+// Crystal's warp_connection.asm: walking into a Pokémon Center (or the Pokécom Center)
+// from a town makes that town the blackout respawn point.
+static void TrySetPokecenterRespawn(void)
+{
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
+    u32 healLocationId;
+
+    if (secondary != &gTileset_CrystalPokecenterIn && secondary != &gTileset_CrystalPokecomCenterIn)
+        return;
+    healLocationId = GetHealLocationIndexByMap(gLastUsedWarp.mapGroup, gLastUsedWarp.mapNum);
+    if (healLocationId)
+        SetLastHealLocationWarp(healLocationId);
+}
+
 static void LoadMapFromWarp(bool32 a1)
 {
     bool8 isOutdoors;
@@ -983,6 +1000,8 @@ static void LoadMapFromWarp(bool32 a1)
     isOutdoors = IsMapTypeOutdoors(gMapHeader.mapType);
     isIndoors = IsMapTypeIndoors(gMapHeader.mapType);
 
+    if (a1 != TRUE)
+        TrySetPokecenterRespawn();
     CheckLeftFriendsSecretBase();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();

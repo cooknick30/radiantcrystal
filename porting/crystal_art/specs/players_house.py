@@ -1,0 +1,48 @@
+"""The player's house, Elm's house, Copycat's house (pokecrystal
+gfx/tilesets/players_house.png): FireRed art from Red's house
+(gTileset_Building + GenericBuilding1)."""
+from art import FR, room_variants, below_wall
+
+H = FR('frlg_generic_building_1.png')
+RULES, VARIANTS = {}, {}
+
+WALLS = [0x282, 0x284, 0x287, 0x288, 0x295, 0x298, 0x281, 0x2A0, 0x2A2, 0x2A3]
+BASE = {
+    0x283: 0x001, 0x291: 0x001, 0x293: 0x001, 0x294: 0x001,  # parquet floor
+    0x2A7: 0x001, 0x2A9: 0x001,
+    0x282: 0x028, 0x284: 0x028, 0x295: 0x035, 0x2A0: 0x028,  # wall, fridge top
+    0x281: 0x169,                                            # window
+    0x287: 0x031, 0x288: 0x032, 0x289: 0x039, 0x28A: 0x03A,  # sink and stove
+    0x297: 0x03D,                                            # fridge
+    0x285: 0x288, 0x29A: 0x288, 0x29C: 0x288,                # TV
+    0x296: 0x030, 0x29E: 0x038, 0x29B: 0x03E,                # dresser, cabinet
+    0x28B: 0x04B,                                            # chair
+    0x28C: 0x04C, 0x28D: 0x04D, 0x290: 0x054, 0x292: 0x055,  # table
+    0x2AB: 0x04C, 0x2AC: 0x04D, 0x2AD: 0x054, 0x2AE: 0x055,
+    0x286: 0x013,                                            # exit mat
+    0x28E: 0x017, 0x28F: 0x017,                              # stairs
+    0x298: 0x28F, 0x299: 0x297,                              # PC
+    0x2A2: 0x0B4, 0x2A3: 0x0B5, 0x2A4: 0x11C, 0x2A5: 0x11D,  # bookcases
+}
+
+# the player's 1F
+room_variants(RULES, VARIANTS, BASE, 'home', '''
+287 288 295 296 284 282 282 282 282 28E
+289 28A 297 296 29A 29B 283 283 283 283
+283 283 283 29E 283 283 283 283 283 283
+283 283 283 282 28B 28C 28D 28B 283 283
+283 283 283 283 28B 290 292 28B 283 283
+283 283 283 283 283 291 293 283 283 283
+283 283 283 283 283 283 283 283 283 283
+283 283 283 283 283 283 286 286 283 283
+''', '''
+031 032 035 028 028 028 029 02A 028 016
+039 03A 03D 030 288 . 009 009 009 017
+. . . 038 . . . . . .
+. . . 001 04B 04C 04D 04E . .
+. . . . 04B 054 055 04E . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . 013 013 . .
+''', H)
+below_wall(VARIANTS, [0x283], WALLS, H(0x009))

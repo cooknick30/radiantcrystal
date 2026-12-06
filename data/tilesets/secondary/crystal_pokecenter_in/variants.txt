@@ -1,1 +1,19 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2B2 286 center_3_0
+2B3 286 center_4_0
+2B4 286 center_6_0
+2B5 286 center_7_0
+2B6 286 center_8_0
+2B7 288 center_3_1
+2B8 288 center_4_1
+2B9 288 center_6_1
+2BA 288 center_7_1
+2BB 288 center_8_1
+2BC 288 center_9_2
+2BD 289 center_5_0
+2BE 28C center_0_2
+2BF 28C center_1_2
+2C0 28C center_3_2
+2C1 28E center_4_2
+2C2 2A6 center_8_5
+2C3 2A6 center_8_7

@@ -104,6 +104,16 @@ def F(sheet_name, n):
     return A(sheet_name, i % 16, i // 16)
 
 
+def FR(sec_sheet, pri_sheet='frlg_building.png'):
+    """Rule maker for FireRed interiors: ids below 0x280 come from the primary
+    sheet (frlg_building.png, ids from 0), the rest from sec_sheet."""
+    def rule(n):
+        if n < gba.NUM_TILES_IN_PRIMARY:
+            return A(pri_sheet, n % 16, n // 16)
+        return F(sec_sheet, n)
+    return rule
+
+
 def over(base, *layers):
     """Draw layers above base; they go to the top layer (base's top layer is merged in)."""
     def f(ctx):
@@ -435,3 +445,91 @@ def template_variants(variants, template, kinds, sheet_name):
                     variants[quad] = entry
                 entry[1]['%s%d%d' % (kind, tx, ty)] = A(sheet_name, col0 + tx, ty)
     return members
+
+
+def _grid(text):
+    return [[None if t == '.' else int(t, 16) for t in line.split()]
+            for line in text.strip().splitlines() if line.strip()]
+
+
+class _Rooms:
+    """Chooser shared by every quadrant that appears in a room template."""
+    def __init__(self):
+        self.rooms = []   # (name, quads grid)
+
+    def __call__(self, cell):
+        here = cell.at(0, 0)
+        for name, quads in self.rooms:
+            h, w = len(quads), len(quads[0])
+            for ty in range(h):
+                for tx in range(w):
+                    if quads[ty][tx] != here:
+                        continue
+                    x0, y0 = cell.x - tx, cell.y - ty
+                    if x0 < 0 or y0 < 0 or x0 + w > cell.W or y0 + h > cell.H:
+                        continue
+                    if all(quads[yy][xx] is None or cell.grid[y0 + yy][x0 + xx] == quads[yy][xx]
+                           for yy in range(h) for xx in range(w)):
+                        return '%s_%d_%d' % (name, tx, ty)
+        return None
+
+
+def room_variants(rules, variants, base, name, quads, arts, make):
+    """Whole-room art for a Crystal room layout that many maps share.
+
+    quads: text grid of the Crystal metatile ids (hex, '.' = any), arts: the
+    same-sized text grid of art ids for make(id) (e.g. FR(...)). base maps a
+    Crystal id to its default art id; squares whose art differs from it get a
+    variant used only where the map matches the whole template. Ids in base
+    also become RULES."""
+    for q, a in base.items():
+        rules.setdefault(q, make(a))
+    qg, ag = _grid(quads), _grid(arts)
+    assert len(qg) == len(ag) and all(len(a) == len(b) for a, b in zip(qg, ag)), name
+    for ty, row in enumerate(qg):
+        for tx, q in enumerate(row):
+            a = ag[ty][tx]
+            if q is None or a is None or base.get(q) == a:
+                continue
+            chain, names = _chain(variants, q)
+            rooms = next((c for c in chain.choosers if isinstance(c, _Rooms)), None)
+            if rooms is None:
+                rooms = _Rooms()
+                chain.choosers.insert(0, rooms)   # whole rooms win over local rules
+            if not any(n == name for n, _ in rooms.rooms):
+                rooms.rooms.append((name, qg))
+            names['%s_%d_%d' % (name, tx, ty)] = make(a)
+
+
+class _Chain:
+    """Several choosers for one quadrant; the first answer wins."""
+    def __init__(self, choosers):
+        self.choosers = choosers
+
+    def __call__(self, cell):
+        for c in self.choosers:
+            name = c(cell)
+            if name is not None:
+                return name
+        return None
+
+
+def _chain(variants, q):
+    chooser, names = variants.get(q, (None, {}))
+    if not isinstance(chooser, _Chain):
+        chooser = _Chain([chooser] if chooser else [])
+    variants[q] = (chooser, names)
+    return chooser, names
+
+
+def below_wall(variants, floors, walls, rule, name='shade'):
+    """Floor squares right under a back-wall square (or the map's top edge
+    row 1 when the row above is wall) get rule, FireRed's shaded floor."""
+    walls = set(walls)
+
+    def choose(cell):
+        return name if cell.at(0, -1) in walls and not cell.outside(0, -1) else None
+    for q in floors:
+        chain, names = _chain(variants, q)
+        chain.choosers.append(choose)
+        names[name] = rule

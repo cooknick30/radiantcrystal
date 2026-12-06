@@ -1,1 +1,20 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2D4 29A mart_11_4
+2D5 29A mart_11_6
+2D6 29B mart_11_5
+2D7 29C mart_10_0
+2D8 29C mart_6_0
+2D9 29C mart_8_0
+2DA 29D mart_11_0
+2DB 29D mart_7_0
+2DC 29D mart_9_0
+2DD 29E mart_10_1
+2DE 29E mart_6_1
+2DF 29E mart_8_1
+2E0 29F mart_11_1
+2E1 29F mart_7_1
+2E2 29F mart_9_1
+2E3 2A2 mart_0_4
+2E4 2A2 mart_1_4
+2E5 2A3 mart_0_5
+2E6 2A3 mart_1_5

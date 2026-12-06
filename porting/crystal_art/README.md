@@ -28,5 +28,8 @@ python3 porting/crystal_art/rebuild.py --crystal ../pokecrystal  # tilesets + ma
 rm -f build/*/data/maps.o && make                             # map.bin edits aren't tracked by make
 ```
 
-Covered so far: Johto, Johto modern (Goldenrod/Azalea), Kanto outdoors, cave
-and dark cave. Interiors and the remaining dungeons still use Crystal's tiles.
+Covered so far: Johto, Johto modern (Goldenrod/Azalea), Kanto outdoors, cave, dark cave,
+Pokémon Centers, Marts, houses, tatami houses (art/tatami.png), the player's house,
+labs and gates. `room_variants` gives a whole room layout that many maps share
+its own art; `below_wall` shades floor under the back wall. The remaining
+interiors and dungeons still use Crystal's tiles.

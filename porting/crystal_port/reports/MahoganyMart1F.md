@@ -13,8 +13,3 @@
 
 - MahoganyMart1FLanceUncoversStaircaseScript: `follow MAHOGANYMART1F_LANCE, PLAYER`: the follower stays put (no follow in this engine yet)
 
-## Sprites
-
-- object 1 (MahoganyMart1FPharmacistScript): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 3 (ObjectEvent): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 4 (ObjectEvent): SPRITE_DRAGON has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

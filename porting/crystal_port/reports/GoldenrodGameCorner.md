@@ -34,10 +34,6 @@
 
 ## Sprites
 
-- object 4 (GoldenrodGameCornerPharmacistScript): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 5 (GoldenrodGameCornerPharmacistScript): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 7 (GoldenrodGameCornerCooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 9 (GoldenrodGameCornerCooltrainerFScript): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
 
 ## Time of day
 

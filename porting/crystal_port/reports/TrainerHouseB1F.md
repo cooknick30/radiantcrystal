@@ -2,7 +2,6 @@
 
 ## Sprites
 
-- object 2 (ObjectEvent): SPRITE_CHRIS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Scripts
 

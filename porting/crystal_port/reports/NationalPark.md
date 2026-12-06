@@ -2,9 +2,6 @@
 
 ## Sprites
 
-- object 3 (NationalParkTeacher1Script): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 6 (NationalParkTeacher2Script): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 7 (NationalParkPersian): SPRITE_GROWLITHE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Scripts
 

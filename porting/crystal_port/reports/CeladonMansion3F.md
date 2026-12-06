@@ -2,8 +2,6 @@
 
 ## Sprites
 
-- object 1 (GameFreakGameDesignerScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 2 (GameFreakGraphicArtistScript): SPRITE_GYM_GUIDE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_2
 
 ## Scripts
 

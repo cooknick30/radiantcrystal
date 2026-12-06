@@ -6,7 +6,6 @@
 
 ## Sprites
 
-- object 1 (ManiaScript): SPRITE_ROCKER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_5
 
 ## Scripts
 

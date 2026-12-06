@@ -2,7 +2,6 @@
 
 ## Sprites
 
-- object 1 (Tim): SPRITE_FISHING_GURU has no GBA sprite; stand-in OBJ_EVENT_GFX_OLD_MAN
 
 ## Scripts
 

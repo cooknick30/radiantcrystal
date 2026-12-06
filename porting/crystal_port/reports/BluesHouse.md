@@ -2,7 +2,6 @@
 
 ## Sprites
 
-- object 1 (DaisyScript): SPRITE_DAISY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Scripts
 

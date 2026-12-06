@@ -19,11 +19,6 @@
 
 ## Sprites
 
-- object 1 (LakeOfRageLanceScript): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 4 (LakeOfRageCooltrainerFScript): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
-- object 7 (TrainerCooltrainermAaron): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 8 (TrainerCooltrainerfLois): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
-- object 9 (RedGyarados): SPRITE_GYARADOS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Movement
 

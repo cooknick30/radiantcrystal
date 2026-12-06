@@ -2,9 +2,6 @@
 
 ## Sprites
 
-- object 3 (AzaleaTownTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 9 (WhiteApricornTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 12 (AzaleaTownKurtScript): SPRITE_KURT_OUTSIDE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Fruit trees
 

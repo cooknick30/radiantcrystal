@@ -6,7 +6,6 @@
 
 ## Sprites
 
-- object 8 (Route32CooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
 
 ## Scripts
 

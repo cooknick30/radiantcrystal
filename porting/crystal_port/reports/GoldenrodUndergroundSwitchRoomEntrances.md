@@ -76,8 +76,3 @@
 
 - script: EVENT_DOOR_{d:n}_OPEN has no engine flag yet
 
-## Sprites
-
-- object 1 (TrainerBurglarDuncan): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 2 (TrainerBurglarEddie): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 7 (GoldenrodUndergroundSwitchRoomEntrancesTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2

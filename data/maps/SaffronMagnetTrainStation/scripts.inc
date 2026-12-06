@@ -41,12 +41,12 @@ SaffronMagnetTrainStationOfficerScript_MagnetTrainToGoldenrod::
 	applymovement OBJ_EVENT_ID_PLAYER, SaffronMagnetTrainStationPlayerApproachAndEnterTrainMovement
 	waitmovement 0
 	setvar VAR_RESULT, 1
-	@ TODO: special MagnetTrain
+	call Crystal_EventScript_MagnetTrain
 	call Crystal_EventScript_WarpCheck
-	@ TODO: newloadmap MAPSETUP_TRAIN
+	end
 	applymovement OBJ_EVENT_ID_PLAYER, SaffronMagnetTrainStationOfficerScript_MovementBoardTheTrain
 	waitmovement 0
-	@ TODO: wait 20
+	delay 120
 	releaseall
 	end
 

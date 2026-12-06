@@ -22,6 +22,8 @@ SilverCaveRoom3_Red::
 	fadescreen FADE_FROM_BLACK
 	delay 60
 	special HealPlayerParty
-	@ TODO: credits
+	fadescreen FADE_TO_WHITE
+	special Crystal_RedCredits
+	waitstate
 	releaseall
 	end

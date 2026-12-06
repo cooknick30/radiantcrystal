@@ -102,5 +102,6 @@ extern const struct RadioStation gRadioStationData[];
 extern const u8 *const gRadioShowNames[];
 
 void Task_PlayRadioShow(u8 taskId);
+u8 Radio_GetRegion(void);
 
 #endif

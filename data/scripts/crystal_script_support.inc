@@ -171,6 +171,14 @@ Crystal_EventScript_WarpCheck::
 Crystal_EventScript_WarpCheck_None:
 	return
 
+@ special MagnetTrain: Crystal plays its train animation to MUSIC_MAGNET_TRAIN here; this
+@ fades to black over the same music. The `warpcheck` that follows does the warp.
+Crystal_EventScript_MagnetTrain::
+	fadescreen FADE_TO_BLACK
+	playbgm MUS_MAGNET_TRAIN, FALSE
+	delay 180
+	return
+
 @ special BillsGrandfather: pick a party Pokémon. VAR_RESULT is its species
 @ (0 if cancelled), STR_VAR_1 its name.
 Crystal_EventScript_BillsGrandfather::

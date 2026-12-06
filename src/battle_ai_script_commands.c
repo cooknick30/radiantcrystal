@@ -4,6 +4,7 @@
 #include "battle_ai_script_commands.h"
 #include "battle_script_commands.h"
 #include "crystal_battle_math.h"
+#include "crystal_ai.h"
 #include "crystal_whitney_ai.h"
 #include "battle_factory.h"
 #include "battle_setup.h"
@@ -497,6 +498,7 @@ void BattleAI_HandleItemUseBeforeAISetup(u8 defaultScoreMoves)
         }
     }
 
+    CrystalAI_InitBattle();
     BattleAI_SetupAIData(defaultScoreMoves);
 }
 

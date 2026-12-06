@@ -620,5 +620,42 @@ CrystalPhoneNpc_Gift:
 CrystalPhoneNpc_Return:
 	return
 
+@ For the other Crystal phone trainers, from their defeated-trainer
+@ interaction: setvar VAR_0x8008, CRYSTAL_PHONE_EXT_* then call this.
+CrystalPhoneRematchNpcScript::
+	callnative CrystalPhoneRematchNpcPrepare
+	compare VAR_RESULT, 1
+	goto_if_eq CrystalPhoneRematchNpc_Battle
+	compare VAR_RESULT, 4
+	goto_if_eq CrystalPhoneRematchNpc_Ask
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+CrystalPhoneRematchNpc_Ask:
+	msgbox gStringVar4, MSGBOX_YESNO
+	callnative CrystalPhoneRematchNpcRegister
+	compare VAR_RESULT, 2
+	goto_if_eq CrystalPhoneRematchNpc_Registered
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+CrystalPhoneRematchNpc_Registered:
+	message gStringVar4
+	waitmessage
+	playfanfare MUS_REGISTER_PHONE
+	waitfanfare
+	waitbuttonpress
+	callnative CrystalPhoneRematchNpcAccepted
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	return
+CrystalPhoneRematchNpc_Battle:
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	callnative CrystalPhoneRematchStartBattle
+	compare VAR_RESULT, TRUE
+	goto_if_ne CrystalPhoneRematchNpc_Return
+	waitstate
+	callnative CrystalPhoneRematchFinishBattle
+CrystalPhoneRematchNpc_Return:
+	return
+
 PhoneScript_CrystalMomWorried::
 	phone_goto PhoneScript_Mom_BeginPhoneBanking

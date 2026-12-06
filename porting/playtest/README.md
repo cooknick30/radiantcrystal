@@ -1,0 +1,44 @@
+# Headless play-test harness
+
+Drives the built ROM in mGBA (libmgba) with no window, so trainer battles, wild
+encounters and item use can be checked against pret/pokecrystal in a real
+running game instead of only in the data tables.
+
+## Setup
+
+```sh
+sudo apt-get install libmgba-dev python3-pil      # plus the normal build tools (agbcc, poryscript 2.14)
+make                                               # builds CrystalDust_legacy.gba/.elf
+gcc -O2 -o porting/playtest/h porting/playtest/h.c -lmgba
+python3 porting/playtest/boot.py                   # new game -> out/ow.ss (standing in the player's room)
+```
+
+`POKECRYSTAL` points at a pret/pokecrystal checkout (default `../pokecrystal`).
+Output goes to `porting/playtest/out/` (or `PLAYTEST_OUT`).
+
+## Pieces
+
+- `h.c`: line-based emulator server: run frames with keys, read/write memory,
+  screenshots, save states, and a controllable RTC (`time <unix>`).
+- `emu.py`: Python client. Symbols come from the `.elf`; `run_script(e, body)`
+  assembles any event-script text with the game's own macros and runs it from
+  EWRAM, so a test can `givemon`, `additem`, `warp`, `setflag` or start a
+  `trainerbattle` without walking there.
+- `battle.py`: plays a battle to the end (best-power move each turn) and logs
+  every battle message and the enemy party as loaded in RAM.
+- `batch_trainers.py SPECIES_X [count]`: fights every Crystal trainer
+  (`LVADD` = player level over the trainer's top level, default 5);
+  `check_tr.py out/trainers_SPECIES_X.json` compares species, levels, held
+  items, moves, class DVs and prize money (Crystal pays base x level x 4)
+  with pokecrystal.
+- `batch_enc.py N [workers] [MAP,MAP]`: for every Crystal grass/cave map that
+  is converted, walks back and forth on a grass (or cave floor) tile at
+  morning, day and night and compares the species/level spread with
+  pokecrystal's grass tables.
+- `nav.py in.ss out.ss KEYS...`: step through menus by hand (`A`, `DOWN`,
+  `w60` waits 60 frames, `shot` saves a screenshot, `script:file` runs a script).
+
+Notes: set the RTC (`e.time`) before loading a state, or the game sees the day
+change and clears daily flags (swarms, rematches). The Crystal phone storage
+initialises lazily, so a test that writes phone vars directly must also set
+`VAR_CRYSTAL_PHONE_FORMAT`.

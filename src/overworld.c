@@ -814,7 +814,21 @@ void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y)
 {
     if (IsDummyWarp(&sFixedHoleWarp) == TRUE)
+    {
+        // Crystal maps put a warp event on each hole (e.g. Ecruteak Gym pits): use it.
+        const struct MapEvents *events = gMapHeader.events;
+        u8 i;
+        for (i = 0; i < events->warpCount; i++)
+        {
+            const struct WarpEvent *w = &events->warps[i];
+            if (w->x == x && w->y == y)
+            {
+                SetWarpDestination(w->mapGroup, w->mapNum, w->warpId, -1, -1);
+                return;
+            }
+        }
         sWarpDestination = gLastUsedWarp;
+    }
     else
         SetWarpDestination(sFixedHoleWarp.mapGroup, sFixedHoleWarp.mapNum, -1, x, y);
 }

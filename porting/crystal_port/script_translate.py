@@ -389,7 +389,11 @@ SUPPORT_TEXTS = {'Crystal_Text_NoCoins': '_NoCoinsText', 'Crystal_Text_NoCoinCas
                  'Crystal_Text_LuckyNumberMatchPC': '_LuckyNumberMatchPCText'}
 # text_ram buffers that hold something else in one particular Crystal text.
 TEXT_RAM_LOCAL = {'_LuckyNumberMatchPartyText': {'wStringBuffer1': '{STR_VAR_1}'},
-                  '_LuckyNumberMatchPCText': {'wStringBuffer1': '{STR_VAR_1}'}}
+                  '_LuckyNumberMatchPCText': {'wStringBuffer1': '{STR_VAR_1}'},
+                  # Time Capsule rejections: the Pokémon's name, then the move's name
+                  'Text_RejectNewMon': {'wStringBuffer1': '{STR_VAR_1}'},
+                  'Text_RejectMonWithNewMove': {'wStringBuffer1': '{STR_VAR_1}', 'wStringBuffer2': '{STR_VAR_2}'},
+                  'Text_RejectMonWithMail': {'wStringBuffer1': '{STR_VAR_1}'}}
 # Text labels whose Crystal text is generated at build time (build_text.py), not stored
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
 # 'map': text label b of Crystal map a; 'std': text label b of Crystal's std scripts.
@@ -1319,8 +1323,8 @@ class Translator:
         if cmd == 'givepoke':
             it = self.item_name(a[2]) if len(a) > 2 and a[2] not in ('0', 'NO_ITEM') else None
             st['cond'] = ('var',)
-            self.report('Scripts', f'{full.split("@")[0]}: `{ins}` gives the Pokémon without the nickname prompt')
             return [f'\tgivemon {species(a[0])}, {self.num(a[1])}, {it or "ITEM_NONE"}',
+                    f'\tsetvar VAR_0x8004, {species(a[0])}',
                     '\tcall Crystal_EventScript_GivePokeResult'], False
         if cmd == 'startbattle' and st.get('wild'):
             mon, lvl = st.pop('wild')

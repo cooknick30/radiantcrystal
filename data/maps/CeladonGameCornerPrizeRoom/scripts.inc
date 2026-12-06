@@ -186,6 +186,7 @@ CeladonGameCornerPrizeRoomPokemonVendor_Pikachu::
 	waitbuttonpress
 	setvar VAR_RESULT, 25
 	givemon SPECIES_PIKACHU, 25, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_PIKACHU
 	call Crystal_EventScript_GivePokeResult
 	removecoins 2222
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop
@@ -209,6 +210,7 @@ CeladonGameCornerPrizeRoomPokemonVendor_Porygon::
 	waitbuttonpress
 	setvar VAR_RESULT, 137
 	givemon SPECIES_PORYGON, 15, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_PORYGON
 	call Crystal_EventScript_GivePokeResult
 	removecoins 5555
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop
@@ -232,6 +234,7 @@ CeladonGameCornerPrizeRoomPokemonVendor_Larvitar::
 	waitbuttonpress
 	setvar VAR_RESULT, 246
 	givemon SPECIES_LARVITAR, 40, ITEM_NONE
+	setvar VAR_0x8004, SPECIES_LARVITAR
 	call Crystal_EventScript_GivePokeResult
 	removecoins 8888
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop

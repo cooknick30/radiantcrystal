@@ -36,10 +36,25 @@ Crystal_Text_BattlePlaceholder:
 	.string "It counts as a win for now.)$"
 
 @ givepoke: Crystal's result is TRUE when the Pokémon was received.
+@ givepoke: VAR_0x8004 = species. VAR_RESULT from givemon: 0 party, 1 PC box, 2 no room.
 Crystal_EventScript_GivePokeResult::
 	compare VAR_RESULT, 2
 	goto_if_eq Crystal_EventScript_GivePokeFailed
 	setflag FLAG_SYS_POKEMON_GET
+	copyvar VAR_0x8005, VAR_RESULT
+	bufferspeciesname 0, VAR_0x8004
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	compare VAR_RESULT, NO
+	goto_if_eq Crystal_EventScript_GivePokeDone
+	compare VAR_0x8005, 1
+	goto_if_eq Crystal_EventScript_GivePokeNameBoxMon
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Crystal_EventScript_GivePokeDone
+
+Crystal_EventScript_GivePokeNameBoxMon:
+	call Common_EventScript_NameReceivedBoxMon
+Crystal_EventScript_GivePokeDone:
 	setvar VAR_RESULT, TRUE
 	return
 

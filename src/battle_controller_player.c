@@ -1503,13 +1503,24 @@ static void MoveSelectionDisplayMoveType(void)
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleBufferA[gActiveBattler][4]);
 
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
+    u16 move = moveInfo->moves[gMoveSelectionCursor[gActiveBattler]];
+    u8 type = GetBattlerMoveType(gActiveBattler, move);
+
+    // [category icon] TYPE NAME, in place of "TYPE/TYPE NAME".
+    txtPtr = gDisplayedStringBattle;
+    *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;
+    *(txtPtr)++ = EXT_CTRL_CODE_SKIP;
+    *(txtPtr)++ = 19;
     *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;
     *(txtPtr)++ = EXT_CTRL_CODE_FONT;
     *(txtPtr)++ = 2;
 
-    StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
+    StringCopy(txtPtr, gTypeNames[type]);
     BattlePutTextOnWindow(gDisplayedStringBattle, 10);
+
+    LoadPalette(gMoveCategoryIconColors_Battle, 0x55, 6 * sizeof(u16));
+    BlitBitmapToWindow(10, gMoveCategoryIcons_Battle + GetMoveCategory(move, type) * MOVE_CATEGORY_ICON_SIZE, 1, 0, 16, 16);
+    CopyWindowToVram(10, 2);
 }
 
 static void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 arg1)

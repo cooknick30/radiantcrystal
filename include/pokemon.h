@@ -436,4 +436,18 @@ void sub_806F47C(u8 id);
 u8 *sub_806F4F8(u8 id, u8 arg1);
 u32 GenerateMonPersonality(u32 otId, bool8 forceShiny);
 
+// Move categories as the game decides them: Gen 2 rules, where a damaging
+// move is physical or special by its type and a move with no power is status.
+#define MOVE_CATEGORY_PHYSICAL 0
+#define MOVE_CATEGORY_SPECIAL  1
+#define MOVE_CATEGORY_STATUS   2
+u8 GetHiddenPowerType(u16 species, u8 hpIV, u8 attackIV, u8 defenseIV, u8 speedIV, u8 spAttackIV, u8 spDefenseIV);
+u8 GetMonMoveType(struct Pokemon *mon, u16 move);
+u8 GetBattlerMoveType(u8 battlerId, u16 move);
+u8 GetMoveCategory(u16 move, u8 moveType);
+extern const u8 gMoveCategoryIcons_Battle[];
+extern const u8 gMoveCategoryIcons_Summary[];
+extern const u16 gMoveCategoryIconColors_Battle[];
+#define MOVE_CATEGORY_ICON_SIZE (16 * 16 / 2)
+
 #endif // GUARD_POKEMON_H

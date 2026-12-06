@@ -42,6 +42,7 @@ static void Task_StaircaseWarpIn(u8);
 static void Task_DoContestHallWarp(u8);
 static void FillPalBufferWhite(void);
 static void Task_ExitDoor(u8);
+void Crystal_TryCoordEventAfterDoorExit(void);
 static bool32 WaitForWeatherFadeIn(void);
 static void Task_TeleportTileWarpExit(u8 taskId);
 static void Task_StaircaseWarpOut(u8 taskId);
@@ -413,6 +414,7 @@ static void Task_ExitDoor(u8 taskId)
         UnfreezeObjectEvents();
         ScriptContext2_Disable();
         DestroyTask(taskId);
+        Crystal_TryCoordEventAfterDoorExit();
         break;
     }
 }
@@ -451,6 +453,7 @@ static void Task_ExitNonAnimDoor(u8 taskId)
     case 3:
         ScriptContext2_Disable();
         DestroyTask(taskId);
+        Crystal_TryCoordEventAfterDoorExit();
         break;
     }
 }

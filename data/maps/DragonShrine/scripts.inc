@@ -41,9 +41,8 @@ DragonShrineTakeTestScript_Question1::
 	message DragonShrineQuestion1Text
 	waitmessage
 	waitbuttonpress
-	@ TODO: loadmenu DragonShrineQuestion1_MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 12, 4, MULTI_CRYSTAL_DRAGONSHRINEQUESTION1_MENUHEADER, 0, TRUE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq DragonShrineTakeTestScript_RightAnswer
 	compare VAR_RESULT, 2
@@ -182,12 +181,14 @@ DragonShrineTakeTestScript_Question5::
 	message DragonShrineQuestion5Text
 	waitmessage
 	waitbuttonpress
-	@ TODO: loadmenu DragonShrineQuestion5_MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_5, DragonShrineTakeTestScript_WrongAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_5, DragonShrineTakeTestScript_RightAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_5, DragonShrineTakeTestScript_WrongAnswer
+	multichoicedefault 18, 4, MULTI_CRYSTAL_DRAGONSHRINEQUESTION5_MENUHEADER, 0, TRUE
+	addvar VAR_RESULT, 1
+	compare VAR_RESULT, 1
+	goto_if_eq DragonShrineTakeTestScript_WrongAnswer
+	compare VAR_RESULT, 2
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
+	compare VAR_RESULT, 3
+	goto_if_eq DragonShrineTakeTestScript_WrongAnswer
 	goto DragonShrineTakeTestScript_RightAnswer
 
 DragonShrineTakeTestScript_Question4::
@@ -195,12 +196,14 @@ DragonShrineTakeTestScript_Question4::
 	message DragonShrineQuestion4Text
 	waitmessage
 	waitbuttonpress
-	@ TODO: loadmenu DragonShrineQuestion4_MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_4, DragonShrineTakeTestScript_RightAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_4, DragonShrineTakeTestScript_WrongAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_4, DragonShrineTakeTestScript_RightAnswer
+	multichoicedefault 12, 4, MULTI_CRYSTAL_DRAGONSHRINEQUESTION4_MENUHEADER, 0, TRUE
+	addvar VAR_RESULT, 1
+	compare VAR_RESULT, 1
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
+	compare VAR_RESULT, 2
+	goto_if_eq DragonShrineTakeTestScript_WrongAnswer
+	compare VAR_RESULT, 3
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
 	goto DragonShrineTakeTestScript_Question5
 
 DragonShrineTakeTestScript_Question3::
@@ -208,12 +211,14 @@ DragonShrineTakeTestScript_Question3::
 	message DragonShrineQuestion3Text
 	waitmessage
 	waitbuttonpress
-	@ TODO: loadmenu DragonShrineQuestion3_MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3, DragonShrineTakeTestScript_WrongAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3, DragonShrineTakeTestScript_RightAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3, DragonShrineTakeTestScript_RightAnswer
+	multichoicedefault 7, 4, MULTI_CRYSTAL_DRAGONSHRINEQUESTION3_MENUHEADER, 0, TRUE
+	addvar VAR_RESULT, 1
+	compare VAR_RESULT, 1
+	goto_if_eq DragonShrineTakeTestScript_WrongAnswer
+	compare VAR_RESULT, 2
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
+	compare VAR_RESULT, 3
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
 	goto DragonShrineTakeTestScript_Question4
 
 DragonShrineTakeTestScript_Question2::
@@ -221,12 +226,14 @@ DragonShrineTakeTestScript_Question2::
 	message DragonShrineQuestion2Text
 	waitmessage
 	waitbuttonpress
-	@ TODO: loadmenu DragonShrineQuestion2_MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, DragonShrineTakeTestScript_RightAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, DragonShrineTakeTestScript_RightAnswer
-	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, DragonShrineTakeTestScript_WrongAnswer
+	multichoicedefault 13, 4, MULTI_CRYSTAL_DRAGONSHRINEQUESTION2_MENUHEADER, 0, TRUE
+	addvar VAR_RESULT, 1
+	compare VAR_RESULT, 1
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
+	compare VAR_RESULT, 2
+	goto_if_eq DragonShrineTakeTestScript_RightAnswer
+	compare VAR_RESULT, 3
+	goto_if_eq DragonShrineTakeTestScript_WrongAnswer
 	goto DragonShrineTakeTestScript_Question3
 
 

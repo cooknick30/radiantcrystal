@@ -4950,9 +4950,8 @@ Crystal_Std_BugContestResults_FinishUp_Call::
 
 Crystal_Std_CoinVendor_IntroScript_loop::
 	@ TODO: special DisplayMoneyAndCoinBalance
-	@ TODO: loadmenu .MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 0, 4, MULTI_CRYSTAL_COINVENDOR_INTROSCRIPT_MENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_Buy50
 	compare VAR_RESULT, 2
@@ -4961,9 +4960,8 @@ Crystal_Std_CoinVendor_IntroScript_loop::
 
 Crystal_Std_CoinVendor_IntroScript_loop_Call::
 	@ TODO: special DisplayMoneyAndCoinBalance
-	@ TODO: loadmenu .MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 0, 4, MULTI_CRYSTAL_COINVENDOR_INTROSCRIPT_MENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_Buy50_Call
 	compare VAR_RESULT, 2

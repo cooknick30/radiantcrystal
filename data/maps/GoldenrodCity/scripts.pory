@@ -218,9 +218,8 @@ GoldenrodCity_MoveTutorScript::
 	goto_if_eq GoldenrodCity_MoveTutorScript_NotEnoughMoney
 	message GoldenrodCityMoveTutorWhichMoveShouldITeachText
 	waitmessage
-	@ TODO: loadmenu .MoveMenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 0, 2, MULTI_CRYSTAL_MOVETUTORSCRIPT_MOVEMENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq GoldenrodCity_MoveTutorScript_Flamethrower
 	compare VAR_RESULT, 2

@@ -1233,3 +1233,13 @@ int SetCableClubWarp(void)
     SetupWarp(&gMapHeader, GetWarpEventAtMapPosition(&gMapHeader, &position), &position);
     return 0;
 }
+
+// Crystal checks coord events on the tile you step out onto from a door (e.g. Clair
+// waiting outside the Dragon Shrine); Emerald's door-exit walk skips them.
+void Crystal_TryCoordEventAfterDoorExit(void)
+{
+    struct MapPosition position;
+
+    GetPlayerPosition(&position);
+    TryStartCoordEventScript(&position);
+}

@@ -3,9 +3,10 @@
 // Crystal commands that have no equivalent yet.
 
 mapscripts RuinsOfAlph_OmanyteChamber_MapScripts {
+    MAP_SCRIPT_ON_RESUME: RuinsOfAlphOmanyteChamber_SceneGuardResume
     MAP_SCRIPT_ON_LOAD: RuinsOfAlphOmanyteChamberHiddenDoorsCallback_Callback
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_SCENE_RUINS_OF_ALPH_OMANYTE_CHAMBER, SCENE_RUINSOFALPHOMANYTECHAMBER_CHECK_WALL: RuinsOfAlphOmanyteChamberCheckWallScene
+        VAR_TEMP_F, 1: RuinsOfAlphOmanyteChamberCheckWallScene_Guarded
     ]
 }
 
@@ -20,7 +21,7 @@ script RuinsOfAlphOmanyteChamberDescriptionSign {
 raw `
 RuinsOfAlphOmanyteChamberCheckWallScene::
 	lockall
-	@ TODO: special OmanyteChamber
+	special Crystal_OmanyteChamber
 	goto_if_set FLAG_WALL_OPENED_IN_OMANYTE_CHAMBER, RuinsOfAlphOmanyteChamberCheckWallScene_OpenWall
 	releaseall
 	end
@@ -56,6 +57,25 @@ RuinsOfAlphOmanyteChamberWallOpenScript::
 	releaseall
 	end
 
+RuinsOfAlphOmanyteChamberCheckWallScene_Guard::
+	special Crystal_OmanyteChamber
+	compare VAR_SCENE_RUINS_OF_ALPH_OMANYTE_CHAMBER, SCENE_RUINSOFALPHOMANYTECHAMBER_CHECK_WALL
+	goto_if_ne RuinsOfAlphOmanyteChamberCheckWallScene_Guard_Done
+	goto_if_set FLAG_WALL_OPENED_IN_OMANYTE_CHAMBER, RuinsOfAlphOmanyteChamberCheckWallScene_Guard_On
+RuinsOfAlphOmanyteChamberCheckWallScene_Guard_Done:
+	return
+RuinsOfAlphOmanyteChamberCheckWallScene_Guard_On:
+	setvar VAR_TEMP_F, 1
+	return
+
+RuinsOfAlphOmanyteChamberCheckWallScene_Guarded::
+	setvar VAR_TEMP_F, 0
+	goto RuinsOfAlphOmanyteChamberCheckWallScene
+
+RuinsOfAlphOmanyteChamber_SceneGuardResume::
+	call RuinsOfAlphOmanyteChamberCheckWallScene_Guard
+	return
+
 RuinsOfAlphOmanyteChamberHiddenDoorsCallback_Callback::
 	goto_if_set FLAG_WALL_OPENED_IN_OMANYTE_CHAMBER, RuinsOfAlphOmanyteChamberHiddenDoorsCallback_WallOpen_Callback
 	setmetatile 4, 0, 680, TRUE
@@ -82,7 +102,8 @@ RuinsOfAlphOmanyteChamberHiddenDoorsCallback_FloorClosed_Callback::
 RuinsOfAlphOmanyteChamberPuzzle::
 	lockall
 	setvar VAR_RESULT, 1
-	@ TODO: special UnownPuzzle
+	special Crystal_UnownPuzzle
+	waitstate
 	closemessage
 	compare VAR_RESULT, FALSE
 	goto_if_ne RuinsOfAlphOmanyteChamberPuzzle_PuzzleComplete
@@ -128,7 +149,7 @@ RuinsOfAlphOmanyteChamberPuzzle_PuzzleComplete::
 	end
 
 RuinsOfAlphOmanyteChamberSkyfallTopMovement:
-	@ TODO: skyfall_top
+	fly_up
 	step_end
 
 RuinsOfAlphOmanyteChamberWallPatternLeft::
@@ -136,7 +157,7 @@ RuinsOfAlphOmanyteChamberWallPatternLeft::
 	message RuinsOfAlphOmanyteChamberWallPatternLeftText
 	waitmessage
 	setvar VAR_RESULT, 2
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end
@@ -148,7 +169,7 @@ RuinsOfAlphOmanyteChamberWallPatternRight::
 	message RuinsOfAlphOmanyteChamberWallPatternRightText
 	waitmessage
 	setvar VAR_RESULT, 2
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end

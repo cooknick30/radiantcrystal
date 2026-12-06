@@ -95,6 +95,7 @@ SECTIONS {
         src/crystal_phone.o(.text);
         src/crystal_script_specials.o(.text);
         src/crystal_bug_contest_bridge.o(.text);
+        src/crystal_ruins_of_alph.o(.text);
         src/crystal_phone_rematch.o(.text);
         src/crystal_follow.o(.text);
         src/crystal_phone_gift.o(.text);
@@ -736,6 +737,7 @@ SECTIONS {
         src/card_flip.o(.rodata);
         src/ruins_of_alph_puzzle.o(.rodata);
         src/bug_catching_contest.o(.rodata);
+        src/crystal_ruins_of_alph.o(.rodata);
         src/phone_script.o(.rodata);
         src/buenas_password.o(.rodata);
         src/mom_bank.o(.rodata);

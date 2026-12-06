@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_ruins_of_alph.h"
 #include "braille_puzzles.h"
 #include "event_data.h"
 #include "event_scripts.h"
@@ -84,7 +85,7 @@ bool8 SetUpFieldMove_Flash(void)
         gPostMenuFieldCallback = SetUpPuzzleEffectRegisteel;
         return TRUE;
     }
-    else if (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH))
+    else if (Crystal_TryAerodactylChamberFlash() || (gMapHeader.cave == TRUE && !FlagGet(FLAG_SYS_USE_FLASH)))
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_Flash;

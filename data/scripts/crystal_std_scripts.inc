@@ -305,28 +305,6 @@ Crystal_Std_DayToTextScript_Call::
 	bufferstring 0, Crystal_Std_DayToTextScript_SundayText
 	return
 
-Crystal_Std_BugContestResultsWarpScript::
-	call Crystal_Std_BugContestResults_CopyContestantsToResults_Call
-	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
-	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
-	setflag FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4
-	waitstate
-	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Std_Movement_ContestResults_WalkAfterWarp
-	waitmovement 0
-	goto Crystal_Std_BugContestResultsScript
-
-Crystal_Std_BugContestResultsWarpScript_Call::
-	call Crystal_Std_BugContestResults_CopyContestantsToResults_Call
-	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
-	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
-	setflag FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4
-	waitstate
-	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Std_Movement_ContestResults_WalkAfterWarp
-	waitmovement 0
-	goto Crystal_Std_BugContestResultsScript_Call
-
 Crystal_Std_BugContestResultsScript::
 	clearflag FLAG_ENGINE_BUG_CONTEST_TIMER
 	clearflag FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
@@ -657,7 +635,7 @@ Crystal_Std_InitializeEventsScript_Call::
 	setflag FLAG_SAFFRON_TRAIN_STATION_POPULATION
 	setflag FLAG_INDIGO_PLATEAU_POKECENTER_RIVAL
 	setflag FLAG_INITIALIZED_EVENTS
-	end
+	return
 
 Crystal_Std_AskNumber1MScript::
 	@ TODO: special RandomPhoneMon
@@ -1766,6 +1744,17 @@ Crystal_Std_HappinessCheckScript_Call::
 	closemessage
 	return
 
+Crystal_Std_BugContestResults_CopyContestantsToResults_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_1A, Crystal_Std_BugContestResults_CopyContestantsToResults_skip1_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_1B
+	goto Crystal_Std_BugContestResults_CopyContestantsToResults_skip1_Call
+
+Crystal_Std_Movement_ContestResults_WalkAfterWarp:
+	walk_right
+	walk_down
+	face_up
+	step_end
+
 
 
 
@@ -1833,17 +1822,6 @@ Crystal_Std_DayToTextScript_Friday_Call::
 Crystal_Std_DayToTextScript_Saturday_Call::
 	bufferstring 0, Crystal_Std_DayToTextScript_SaturdayText
 	return
-
-Crystal_Std_BugContestResults_CopyContestantsToResults_Call::
-	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_1A, Crystal_Std_BugContestResults_CopyContestantsToResults_skip1_Call
-	clearflag FLAG_BUG_CATCHING_CONTESTANT_1B
-	goto Crystal_Std_BugContestResults_CopyContestantsToResults_skip1_Call
-
-Crystal_Std_Movement_ContestResults_WalkAfterWarp:
-	walk_right
-	walk_down
-	face_up
-	step_end
 
 
 Crystal_Std_BugContestResults_FirstPlace::
@@ -4667,16 +4645,16 @@ Crystal_Std_HappinessCheckScript_KindaHappy_Call::
 	closemessage
 	return
 
-
-
-
-
-
-
 Crystal_Std_BugContestResults_CopyContestantsToResults_skip1_Call::
 	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_2A, Crystal_Std_BugContestResults_CopyContestantsToResults_skip2_Call
 	clearflag FLAG_BUG_CATCHING_CONTESTANT_2B
 	goto Crystal_Std_BugContestResults_CopyContestantsToResults_skip2_Call
+
+
+
+
+
+
 
 
 Crystal_Std_BugContestResults_NoRoomForSunStone::
@@ -5085,7 +5063,7 @@ Crystal_Std_BugContestResults_CopyContestantsToResults_skip3_Call::
 
 Crystal_Std_BugContestResults_CleanUp::
 	closemessage
-	setvar VAR_RESULT, SCENE_ROUTE36NATIONALPARKGATE_NOOP
+	setvar VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_NOOP
 	setvar VAR_SCENE_ROUTE_35_NATIONAL_PARK_GATE, SCENE_ROUTE35NATIONALPARKGATE_NOOP
 	setflag FLAG_BUG_CATCHING_CONTESTANT_1A
 	setflag FLAG_BUG_CATCHING_CONTESTANT_2A
@@ -5115,7 +5093,7 @@ Crystal_Std_BugContestResults_CleanUp::
 
 Crystal_Std_BugContestResults_CleanUp_Call::
 	closemessage
-	setvar VAR_RESULT, SCENE_ROUTE36NATIONALPARKGATE_NOOP
+	setvar VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_NOOP
 	setvar VAR_SCENE_ROUTE_35_NATIONAL_PARK_GATE, SCENE_ROUTE35NATIONALPARKGATE_NOOP
 	setflag FLAG_BUG_CATCHING_CONTESTANT_1A
 	setflag FLAG_BUG_CATCHING_CONTESTANT_2A

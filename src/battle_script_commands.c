@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_ruins_of_alph.h"
 #include "battle.h"
 #include "crystal_whitney_battle.h"
 #include "crystal_freeze.h"
@@ -10500,6 +10501,7 @@ static void Cmd_handleballthrow(void)
 
 static void Cmd_givecaughtmon(void)
 {
+    Crystal_RecordCaughtUnown(&gEnemyParty[gBattlerPartyIndexes[gBattlerAttacker ^ BIT_SIDE]]);
     if (GiveMonToPlayer(&gEnemyParty[gBattlerPartyIndexes[gBattlerAttacker ^ BIT_SIDE]]) != MON_GIVEN_TO_PARTY)
     {
         if (!ShouldShowBoxWasFullMessage())

@@ -42,13 +42,13 @@ LakeOfRageWesleyCallback_WesleyAppears_Callback::
 	clearflag FLAG_LAKE_OF_RAGE_WESLEY_OF_WEDNESDAY
 	end
 
-LakeOfRage_MAP_SCRIPT_ON_TRANSITION_Chain::
-	call LakeOfRageFlypointCallback_Callback_Ret
-	goto LakeOfRageWesleyCallback_Callback
-
-LakeOfRageFlypointCallback_Callback_Ret::
-	call LakeOfRageFlypointCallback_Callback
+LakeOfRageFlypointCallback_Call::
+	setflag FLAG_ENGINE_FLYPOINT_LAKE_OF_RAGE
 	return
+
+LakeOfRage_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call LakeOfRageFlypointCallback_Call
+	goto LakeOfRageWesleyCallback_Callback
 
 LakeOfRageLanceScript::
 	lock

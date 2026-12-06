@@ -174,5 +174,5 @@ BurnedTower1F_BurnedTowerRivalBattleScript_returnfrombattle::
 
 
 BurnedTower1FMovement_PlayerStartsToFall:
-	@ TODO: skyfall_top
+	fly_up
 	step_end

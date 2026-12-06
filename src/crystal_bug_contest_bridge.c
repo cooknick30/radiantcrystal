@@ -11,6 +11,7 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
+#include "string_util.h"
 #include "rtc.h"
 #include "constants/flags.h"
 #include "constants/frontier_util.h"
@@ -28,9 +29,11 @@
 extern u32 gBugCatchingContestStartSeconds;
 void GiveCaughtBugCatchingContestMon(void);
 
-// special CheckFirstMonIsEgg
+// special CheckFirstMonIsEgg: also puts the first Pokémon's species name in
+// STR_VAR_1 for "You'll have to use <MON>, the first #MON in your party."
 u16 Crystal_CheckFirstMonIsEgg(void)
 {
+    GetSpeciesName(gStringVar1, GetMonData(&gPlayerParty[0], MON_DATA_SPECIES));
     return GetMonData(&gPlayerParty[0], MON_DATA_IS_EGG) ? TRUE : FALSE;
 }
 
@@ -69,6 +72,7 @@ void Crystal_GiveParkBalls(void)
 void Crystal_SelectRandomBugContestContestants(void)
 {
     int i, chosen;
+    u8 inContest[5];
 
     for (i = 0; i < CRYSTAL_NUM_BUG_CONTESTANTS; i++)
         FlagClear(FLAG_BUG_CATCHING_CONTESTANT_1A + i);
@@ -81,6 +85,12 @@ void Crystal_SelectRandomBugContestContestants(void)
             chosen++;
         }
     }
+    for (i = 0, chosen = 0; i < CRYSTAL_NUM_BUG_CONTESTANTS; i++)
+    {
+        if (!FlagGet(FLAG_BUG_CATCHING_CONTESTANT_1A + i))
+            inContest[chosen++] = i;
+    }
+    SetBugCatchingContestNPCsByCrystalIndex(inContest);
 }
 
 // readvar VAR_CONTESTMINUTES

@@ -78,13 +78,13 @@ BlackthornCitySantosCallback_SantosAppears_Callback::
 	clearflag FLAG_BLACKTHORN_CITY_SANTOS_OF_SATURDAY
 	end
 
-BlackthornCity_MAP_SCRIPT_ON_TRANSITION_Chain::
-	call BlackthornCityFlypointCallback_Callback_Ret
-	goto BlackthornCitySantosCallback_Callback
-
-BlackthornCityFlypointCallback_Callback_Ret::
-	call BlackthornCityFlypointCallback_Callback
+BlackthornCityFlypointCallback_Call::
+	setflag FLAG_ENGINE_FLYPOINT_BLACKTHORN
 	return
+
+BlackthornCity_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call BlackthornCityFlypointCallback_Call
+	goto BlackthornCitySantosCallback_Callback
 
 BlackthornCity_BlackthornSuperNerdScript::
 	lock

@@ -639,3 +639,7 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_GetFruitTreeItem
 	def_special Crystal_CheckFruitTree
 	def_special Crystal_PickFruitTree
+	def_special Crystal_UnownPuzzle
+	def_special Crystal_HoOhChamber
+	def_special Crystal_OmanyteChamber
+	def_special Crystal_GetUnownCount

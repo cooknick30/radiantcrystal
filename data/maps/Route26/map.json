@@ -2,7 +2,7 @@
   "id": "MAP_ROUTE_26",
   "name": "Route26",
   "layout": "LAYOUT_ROUTE_26",
-  "music": "MUS_ROUTE30",
+  "music": "MUS_ROUTE26",
   "region_map_section": "MAPSEC_ROUTE_26",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",

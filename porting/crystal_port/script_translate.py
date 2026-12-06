@@ -280,6 +280,9 @@ SPECIALS = {
     'NameRater': ['call Crystal_EventScript_NameRater'],
     'MonCheck': ['specialvar VAR_RESULT, Crystal_MonCheck'],
     'BeastsCheck': ['specialvar VAR_RESULT, Crystal_BeastsCheck'],
+    'GetFirstPokemonHappiness': ['specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness'],
+    # Crystal's trainer rankings are stubbed out: nothing to do
+    'StubbedTrainerRankings_Healings': [],
     # The engine's Pokédex rating (Prof. Oak's PC) and diploma. There is no Game Boy
     # Printer, so printing the diploma shows it again.
     'ProfOaksPCBoot': ['call PokedexRating_EventScript_RatePokedex'],
@@ -644,6 +647,13 @@ class Translator:
                     lines.append('\tset_visible')
                 elif cmd == 'show_emote':
                     lines.append('\temote_exclamation_mark')
+                elif cmd == 'teleport_from':
+                    # Crystal spins counterclockwise (down, right, up, left; 4 frames a
+                    # facing) for 16 frames, then keeps spinning while rising out of sight.
+                    lines.append('\t@ teleport_from: spin, then rise out of sight')
+                    lines += [f'\t{a}' for _ in range(2) for d in ('down', 'right', 'up', 'left')
+                              for a in (f'face_{d}', 'delay_2')]
+                    lines.append('\tfly_up')
                 elif cmd == 'step_sleep' and args:
                     lines += delays(int(self.num(args[0])))
                 elif cmd in ('set_sliding', 'remove_sliding', 'hide_emote', 'step_wait_end'):
@@ -769,6 +779,10 @@ class Translator:
         obj = self.obj
         if cmd == 'warpcheck':
             return ['\tcall Crystal_EventScript_WarpCheck'], False
+        if cmd == 'credits':
+            # RedCredits: fade to white, play the credits without saving, then the
+            # game goes on outside the Mt. Silver Pokemon Center (SPAWN_MT_SILVER)
+            return ['\tfadescreen FADE_TO_WHITE', '\tspecial Crystal_RedCredits', '\twaitstate'], False
         if cmd in ('opentext', 'endifjustbattled', 'itemnotify', 'dontrestartmapmusic', 'reanchormap',
                    'refreshscreen', 'closepokepic', 'loademote', 'encountermusic',
                    'checkjustbattled', 'wait_for_link', 'writeunusedbyte', 'variablesprite'):

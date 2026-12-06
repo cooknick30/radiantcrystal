@@ -613,6 +613,27 @@ gSongTable:: @ 86B49F0
 	song ph_nurse_blend, 2, 2
 	song ph_nurse_held, 2, 2
 	song ph_nurse_solo, 2, 2
+	song mus_magnet_train, 0, 0
+	song mus_route2, 0, 0
+	song mus_mt_moon_square, 0, 0
+	song mus_ecruteak, 0, 0
+	song mus_encounter_mysticalman, 0, 0
+	song mus_tin_tower, 0, 0
+	song mus_burned_tower, 0, 0
+	song mus_lighthouse, 0, 0
+	song mus_lake_of_rage, 0, 0
+	song mus_indigo_plateau, 0, 0
+	song mus_dragons_den, 0, 0
+	song mus_vs_johto_wild_night, 0, 0
+	song mus_route26, 0, 0
+	song mus_dancing_hall, 0, 0
+	song mus_rocket_radio, 0, 0
+	song mus_printer, 0, 0
+	song mus_post_credits, 0, 0
+	song mus_clair, 0, 0
+	song mus_battle_tower, 0, 0
+	song mus_battle_tower_lobby, 0, 0
+	song mus_ss_aqua, 0, 0
 
 	.align 2
 dummy_song_header: @ 86B5D00
@@ -673,7 +694,7 @@ gGBSSongTable::
 	song_gbs MUS_TITLE,					gbs_titlescreen_Header,			0, 0	@ Title Screen
 	song_gbs MUS_INTRO,					gbs_crystalopening_Header,		0, 0	@ Opening Movie
 	song_gbs MUS_ENCOUNTER_RIVAL,		gbs_lookrival_Header,			0, 0	@ Rival's Theme
-	song_gbs MUS_ENCOUNTER_SAGE,		gbs_lookmysticalman_Header,		0, 0	@ Trainers' Eyes Meet (Sage)
+	song_gbs MUS_ENCOUNTER_SAGE,		gbs_looksage_Header,			0, 0	@ Trainers' Eyes Meet (Sage)
 	song_gbs MUS_ENCOUNTER_OFFICER,		gbs_lookofficer_Header,			0, 0	@ Trainers' Eyes Meet (Officer)
 	song_gbs MUS_MAIN_MENU,				gbs_mainmenu_Header,			0, 0	@ An Adventure Begins!
 	song_gbs MUS_ENCOUNTER_ROCKET,		gbs_lookrocket_Header,			0, 0	@ Trainers' Eyes Meet (Team Rocket)
@@ -701,4 +722,44 @@ gGBSSongTable::
 	song_gbs MUS_VS_KANTO_LEADER,		gbs_kantogymbattle_Header,		0, 0	@ Battle! (Gym Leader - Kanto)
 	song_gbs MUS_VS_KANTO_TRAINER,		gbs_kantotrainerbattle_Header,	0, 0	@ Battle! (Trainer - Kanto)
 	song_gbs MUS_RG_CAUGHT_INTRO,		gbs_sfx_caughtmon_Header,		2, 2	@ You Caught a Pokémon!
+	song_gbs MUS_MAGNET_TRAIN,           gbs_magnettrain_Header,	0, 0	@ Magnet Train
+	song_gbs MUS_ROUTE2,                 gbs_route2_Header,	0, 0	@ Route 2
+	song_gbs MUS_MT_MOON_SQUARE,         gbs_mtmoonsquare_Header,	0, 0	@ Mt. Moon Square
+	song_gbs MUS_ECRUTEAK,               gbs_ecruteakcity_Header,	0, 0	@ Ecruteak City
+	song_gbs MUS_ENCOUNTER_MYSTICALMAN,  gbs_lookmysticalman_Header,	0, 0	@ Trainers' Eyes Meet (Mysticalman)
+	song_gbs MUS_TIN_TOWER,              gbs_tintower_Header,	0, 0	@ Tin Tower
+	song_gbs MUS_BURNED_TOWER,           gbs_burnedtower_Header,	0, 0	@ Burned Tower
+	song_gbs MUS_LIGHTHOUSE,             gbs_lighthouse_Header,	0, 0	@ Lighthouse
+	song_gbs MUS_LAKE_OF_RAGE,           gbs_lakeofrage_Header,	0, 0	@ Lake of Rage
+	song_gbs MUS_INDIGO_PLATEAU,         gbs_indigoplateau_Header,	0, 0	@ Indigo Plateau
+	song_gbs MUS_DRAGONS_DEN,            gbs_dragonsden_Header,	0, 0	@ Dragon's Den
+	song_gbs MUS_VS_JOHTO_WILD_NIGHT,    gbs_johtowildbattlenight_Header,	0, 0	@ Battle! (Wild Pokémon - Johto, night)
+	song_gbs MUS_ROUTE26,                gbs_route26_Header,	0, 0	@ Route 26
+	song_gbs MUS_DANCING_HALL,           gbs_dancinghall_Header,	0, 0	@ Dancing Hall
+	song_gbs MUS_ROCKET_RADIO,           gbs_lakeofragerocketradio_Header,	0, 0	@ Lake of Rage Rocket radio signal
+	song_gbs MUS_PRINTER,                gbs_printer_Header,	0, 0	@ Printer
+	song_gbs MUS_POST_CREDITS,           gbs_postcredits_Header,	0, 0	@ Post-credits
+	song_gbs MUS_CLAIR,                  gbs_clair_Header,	0, 0	@ Clair's theme
+	song_gbs MUS_BATTLE_TOWER,           gbs_battletowertheme_Header,	0, 0	@ Battle Tower
+	song_gbs MUS_BATTLE_TOWER_LOBBY,     gbs_battletowerlobby_Header,	0, 0	@ Battle Tower Lobby
+	song_gbs MUS_SS_AQUA,                gbs_ssaqua_Header,	0, 0	@ S.S. Aqua
+	song_gbs MUS_RG_OBTAIN_KEY_ITEM,     gbs_keyitem_Header,	2, 2	@ Got a Key Item!
+	song_gbs MUS_VICTORY_ROAD,           gbs_victoryroad_Header,	0, 0	@ Victory Road
+	song_gbs MUS_HALL_OF_FAME,           gbs_halloffame_Header,	0, 0	@ Hall of Fame
+	song_gbs MUS_CREDITS,                gbs_credits_Header,	0, 0	@ Ending
+	song_gbs MUS_GSC_PEWTER,             gbs_viridiancity_Header,	0, 0	@ Viridian City
+	song_gbs MUS_GSC_ROUTE38,            gbs_route37_Header,	0, 0	@ Route 37
+	song_gbs MUS_C_VS_LEGEND_BEAST,      gbs_suicunebattle_Header,	0, 0	@ Battle! (Suicune)
+	song_gbs MUS_ENCOUNTER_FISHERMAN,    gbs_lookhiker_Header,	0, 0	@ Trainers' Eyes Meet (Hiker)
+	song_gbs MUS_RG_VS_WILD,             gbs_kantowildbattle_Header,	0, 0	@ Battle! (Wild Pokémon - Kanto)
+	song_gbs MUS_RG_ROUTE1,              gbs_route1_Header,	0, 0	@ Route 1
+	song_gbs MUS_RG_ROUTE3,              gbs_route3_Header,	0, 0	@ Route 3
+	song_gbs MUS_RG_ROUTE11,             gbs_route12_Header,	0, 0	@ Route 12
+	song_gbs MUS_RG_PALLET,              gbs_pallettown_Header,	0, 0	@ Pallet Town
+	song_gbs MUS_RG_LAVENDER,            gbs_lavendertown_Header,	0, 0	@ Lavender Town
+	song_gbs MUS_RG_CELADON,             gbs_celadoncity_Header,	0, 0	@ Celadon City
+	song_gbs MUS_RG_VERMILLION,          gbs_vermilioncity_Header,	0, 0	@ Vermilion City
+	song_gbs MUS_RG_MT_MOON,             gbs_mtmoon_Header,	0, 0	@ Mt. Moon
+	song_gbs MUS_RG_ROCKET_HIDEOUT,      gbs_rockethideout_Header,	0, 0	@ Rocket Hideout
+	song_gbs MUS_RG_POKE_FLUTE,          gbs_pokeflutechannel_Header,	2, 2	@ Poké Flute channel
 	.4byte 0xFFFFFFFF

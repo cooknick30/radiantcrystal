@@ -399,7 +399,7 @@ static bool8 Task_ProcessSoundCheckMenuInput(u8 taskId) // sub_080E8688
             if (gTasks[taskId].tBgmIndex > 0)
                 gTasks[taskId].tBgmIndex--;
             else
-                gTasks[taskId].tBgmIndex = (PH_NURSE_SOLO - (MUS_LITTLEROOT_TEST - 1));
+                gTasks[taskId].tBgmIndex = (MUS_SS_AQUA - (MUS_LITTLEROOT_TEST - 1));
         }
         return TRUE;
     }
@@ -414,7 +414,7 @@ static bool8 Task_ProcessSoundCheckMenuInput(u8 taskId) // sub_080E8688
         }
         else
         {
-            if (gTasks[taskId].tBgmIndex < (PH_NURSE_SOLO - (MUS_LITTLEROOT_TEST - 1)))
+            if (gTasks[taskId].tBgmIndex < (MUS_SS_AQUA - (MUS_LITTLEROOT_TEST - 1)))
                 gTasks[taskId].tBgmIndex++;
             else
                 gTasks[taskId].tBgmIndex = 0;
@@ -1287,7 +1287,28 @@ static void DestroyWindow(u8 windowId) // sub_080E9750
     X(PH_CURE_SOLO, "PH-CURE-SOLO") \
     X(PH_NURSE_BLEND, "PH-NURSE-BLEND") \
     X(PH_NURSE_HELD, "PH-NURSE-HELD") \
-    X(PH_NURSE_SOLO, "PH-NURSE-SOLO")
+    X(PH_NURSE_SOLO, "PH-NURSE-SOLO") \
+    X(MUS_MAGNET_TRAIN, "MUS-MAGNET-TRAIN") \
+    X(MUS_ROUTE2, "MUS-ROUTE2") \
+    X(MUS_MT_MOON_SQUARE, "MUS-MT-MOON-SQUARE") \
+    X(MUS_ECRUTEAK, "MUS-ECRUTEAK") \
+    X(MUS_ENCOUNTER_MYSTICALMAN, "MUS-ENCOUNTER-MYSTICALMAN") \
+    X(MUS_TIN_TOWER, "MUS-TIN-TOWER") \
+    X(MUS_BURNED_TOWER, "MUS-BURNED-TOWER") \
+    X(MUS_LIGHTHOUSE, "MUS-LIGHTHOUSE") \
+    X(MUS_LAKE_OF_RAGE, "MUS-LAKE-OF-RAGE") \
+    X(MUS_INDIGO_PLATEAU, "MUS-INDIGO-PLATEAU") \
+    X(MUS_DRAGONS_DEN, "MUS-DRAGONS-DEN") \
+    X(MUS_VS_JOHTO_WILD_NIGHT, "MUS-VS-JOHTO-WILD-NIGHT") \
+    X(MUS_ROUTE26, "MUS-ROUTE26") \
+    X(MUS_DANCING_HALL, "MUS-DANCING-HALL") \
+    X(MUS_ROCKET_RADIO, "MUS-ROCKET-RADIO") \
+    X(MUS_PRINTER, "MUS-PRINTER") \
+    X(MUS_POST_CREDITS, "MUS-POST-CREDITS") \
+    X(MUS_CLAIR, "MUS-CLAIR") \
+    X(MUS_BATTLE_TOWER, "MUS-BATTLE-TOWER") \
+    X(MUS_BATTLE_TOWER_LOBBY, "MUS-BATTLE-TOWER-LOBBY") \
+    X(MUS_SS_AQUA, "MUS-SS-AQUA")
 
 #define SOUND_LIST_SE \
     X(SE_STOP, "STOP") \

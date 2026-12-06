@@ -125,6 +125,8 @@
 	.include "src/field_region_map.o"
 	.include "src/hall_of_fame.o"
 	.include "src/credits.o"
+	.align 2
+	.include "src/crystal_credits.o"
 	.include "src/lottery_corner.o"
 	.include "src/diploma.o"
 	.include "src/berry_tag_screen.o"

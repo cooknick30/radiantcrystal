@@ -133,7 +133,7 @@ if __name__ == '__main__':
     Image.fromarray(to_rgb(lg)).resize((LW * 3, LH * 3), Image.NEAREST).save('/tmp/look/logo.png')
 
 
-def subtitle(size=12, spacing=2):
+def subtitle(size=11, spacing=2):
     """RADIANT CRYSTAL on one line, in crystal lettering, as a version subtitle."""
     rad = text_mask('RADIANT', size, spacing)
     cry = text_mask('CRYSTAL', size, spacing)

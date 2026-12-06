@@ -13,18 +13,20 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gbaimg as G
-import art_backdrop, art_portrait, art_logo, art_small
+import art_backdrop, art_suicune, art_logo, art_small
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'graphics', 'title_screen', 'radiant')
 
 BG_BANDS = [(0, 6), (6, 12), (12, 16), (16, 20)]
 PAL_SUICUNE, PAL_LOGO, PAL_SUB = 4, 5, 7
-LOGO_ROWS = 9
+LOGO_ROWS = 10
 PK_X, PK_Y = 4, 0          # wordmark inside the logo layer
-SUB_Y = 56
-PORTRAIT_X, PORTRAIT_Y = 130, 36          # multiple of 4 / 8 handled below
-LOGO_X, LOGO_Y = 0, 4
+SUB_Y = 64
+PORTRAIT_X, PORTRAIT_Y = 128, 40     # tile position; BG2 scroll nudges it below
+SUICUNE_HOFS, SUICUNE_VOFS = 2, -4  # -> Suicune spans x 126-239, y 44-159
+SUICUNE_PALS = (4, 9, 10, 11, 12)
+LOGO_X, LOGO_Y = 0, 6
 
 
 def pal16(cols):
@@ -53,8 +55,10 @@ def pokemon_wordmark():
     rgb = np.array(im.convert('RGB'))
     keep = idx != 0
     keep[:, 172:] = False
-    keep[51:, 36:] = False      # banner text under the wordmark
-    keep[54:, :] = False
+    keep[59:, :] = False        # the CrystalDust banner starts below the wordmark
+    keep[51, 42:120] = False    # ...and its top edge reaches up between the letters
+    keep[52:, 42:140] = False
+    keep[53:, 158:] = False     # the TM mark
     ys, xs = np.nonzero(keep)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     out = np.zeros((y1 - y0, x1 - x0, 4), dtype=np.uint8)
@@ -78,13 +82,26 @@ def main():
     bd_map = G.build_map(bidx, btp, ts0)
     G.preview(bidx, bpals, btp, 1).save(os.path.join(OUT, 'backdrop.png'))
 
-    # --- Suicune portrait (BG2), same char block ---
-    por = art_portrait.portrait()
-    pidx = place(por, 240, 160, PORTRAIT_X, PORTRAIT_Y)
+    # --- Suicune (BG2): converted from the Crystal box art, same char block ---
+    fig, fslot, fpals = art_suicune.figure()
+    fh, fw = fig.shape
+    pidx = place(fig, 240, 160, PORTRAIT_X, PORTRAIT_Y)
+    assert PORTRAIT_X % 8 == 0 and PORTRAIT_Y % 8 == 0
+    ppn = np.zeros((20, 30), int)
+    for ty in range(fh // 8):
+        for tx in range(fw // 8):
+            yy, xx = ty + PORTRAIT_Y // 8, tx + PORTRAIT_X // 8
+            if yy < 20 and xx < 30:
+                ppn[yy, xx] = SUICUNE_PALS[fslot[ty, tx]]
     n_before = len(ts0.tiles)
-    por_map = G.build_map(pidx, np.full((20, 30), PAL_SUICUNE), ts0)
-    bgpal += pal16(art_portrait.PAL)
-    Image.fromarray(art_portrait.to_rgb(por)).save(os.path.join(OUT, 'suicune.png'))
+    por_map = G.build_map(pidx, ppn, ts0)
+    fig_rgba = np.zeros((fh, fw, 4), np.uint8)
+    for y in range(fh):
+        for x in range(fw):
+            if fig[y, x]:
+                fig_rgba[y, x] = (*fpals[fslot[y // 8, x // 8]][fig[y, x] - 1], 255)
+    Image.fromarray(fig_rgba).save(os.path.join(OUT, 'suicune.png'))
+    bgpal += pal16(fpals[0])                     # slot 4
 
     # --- logo (BG0) and its shine copy (BG1), char block 2 ---
     # The Pokemon wordmark comes from the game's own title graphics
@@ -101,7 +118,7 @@ def main():
     ph, pw = pidx_logo.shape
     canvas[PK_Y:PK_Y + ph, PK_X:PK_X + pw] = pidx_logo
     sh_, sw_ = sub.shape
-    sub_x = PK_X + (pw - sw_) // 2
+    sub_x = PK_X + 4
     canvas[SUB_Y:SUB_Y + sh_, sub_x:sub_x + sw_] = sub
     palnum[SUB_Y // 8:] = PAL_SUB
     assert (PK_Y + ph) <= (SUB_Y // 8) * 8, 'wordmark and subtitle must not share tile rows'
@@ -116,6 +133,9 @@ def main():
     bgpal += pal16(art_logo.PAL)
     shine = bright(art_logo.PAL)
     bgpal += pal16(shine)
+    for p in fpals[1:]:                          # slots 9-12
+        bgpal += pal16(p)
+    assert len(bgpal) == 16 * 13
     lg = canvas
     prev_logo = np.zeros(canvas.shape + (4,), dtype=np.uint8)
     for ty in range(LOGO_ROWS):
@@ -135,12 +155,14 @@ def main():
     ps_tiles = b''.join(G.sprite_tiles(ps[:, x:x + 32]) for x in (0, 32, 64))
     spark = b''.join(G.sprite_tiles(f) for f in art_small.sparkle_frames())
     motes = b''.join(G.sprite_tiles(f) for f in art_small.mote_frames())
+    aura = G.sprite_tiles(art_small.aura())
+    glowpal = pal16(art_small.AURA_PAL)
 
     # whole-screen preview
     prev = np.zeros((160, 240, 4), dtype=np.uint8)
     prev[..., :3] = np.asarray(G.preview(bidx, bpals, btp, 1)); prev[..., 3] = 255
     im = Image.fromarray(prev)
-    im.alpha_composite(Image.fromarray(art_portrait.to_rgb(por)), (PORTRAIT_X, PORTRAIT_Y))
+    im.alpha_composite(Image.fromarray(fig_rgba), (PORTRAIT_X - SUICUNE_HOFS, PORTRAIT_Y - SUICUNE_VOFS))
     im.alpha_composite(Image.fromarray(prev_logo), (LOGO_X, LOGO_Y))
     im.save(os.path.join(OUT, 'preview.png'))
 
@@ -154,6 +176,8 @@ def main():
          '#define RADIANT_LOGO_BOTTOM %d' % (LOGO_Y + int(np.nonzero(lg.any(1))[0][-1]) + 1),
          '#define RADIANT_PAL_SUICUNE %d' % PAL_SUICUNE,
          '#define RADIANT_PAL_LOGO %d' % PAL_LOGO,
+         '#define RADIANT_SUICUNE_HOFS %d' % SUICUNE_HOFS,
+         '#define RADIANT_SUICUNE_VOFS %d' % SUICUNE_VOFS,
          '']
     h.append(G.c_array('sRadiantBgTiles', ts0.data()))
     h.append(G.c_array('sRadiantLogoTiles', ts2.data()))
@@ -166,6 +190,8 @@ def main():
     h.append(G.c_array('sRadiantPressStartTiles', ps_tiles))
     h.append(G.c_array('sRadiantSparkleTiles', spark))
     h.append(G.c_array('sRadiantMoteTiles', motes))
+    h.append(G.c_array('sRadiantAuraTiles', aura))
+    h.append(u16('sRadiantGlowPalette', glowpal))
     open(os.path.join(OUT, 'assets.h'), 'w').write('\n'.join(h) + '\n')
     print('bg+suicune tiles', len(ts0.tiles), '(suicune %d)' % (len(ts0.tiles) - n_before), 'logo tiles', len(ts2.tiles))
 

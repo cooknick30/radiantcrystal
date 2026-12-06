@@ -6,7 +6,6 @@
 
 ## Sprites
 
-- object 6 (VioletCityFruitTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Fruit trees
 

@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_FARFETCHD",
       "in_connection": false,
       "x": 14,
       "y": 31,
@@ -63,7 +63,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKER",
       "in_connection": false,
       "x": 15,
       "y": 14,

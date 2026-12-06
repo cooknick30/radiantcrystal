@@ -8,6 +8,3 @@
 
 - LANDMARK_FAST_SHIP has no region map section; using MAPSEC_NONE
 
-## Sprites
-
-- object 10 (TrainerTeacherShirley): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2

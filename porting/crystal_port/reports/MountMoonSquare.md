@@ -8,7 +8,3 @@
 
 - two MAPCALLBACK_OBJECTS callbacks; check the order of MountMoonSquareDisappearMoonStoneCallback_Callback and MountMoonSquareDisappearRockCallback_Callback
 
-## Sprites
-
-- object 1 (ObjectEvent): SPRITE_FAIRY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 2 (ObjectEvent): SPRITE_FAIRY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

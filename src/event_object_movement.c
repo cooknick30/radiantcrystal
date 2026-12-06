@@ -452,6 +452,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/crystal_object_events.h"
 #include "crystal_daycare_yard_graphics.inc"
 
 const struct SpritePalette sObjectEventSpritePalettes[] = {

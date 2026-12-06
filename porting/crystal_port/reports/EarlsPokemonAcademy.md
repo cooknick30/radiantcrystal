@@ -2,7 +2,6 @@
 
 ## Sprites
 
-- object 6 (AcademyNotebook): SPRITE_POKEDEX has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Scripts
 

@@ -2,7 +2,6 @@
 
 ## Sprites
 
-- object 2 (CeladonGameCornerPrizeRoomPharmacistScript): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Text
 

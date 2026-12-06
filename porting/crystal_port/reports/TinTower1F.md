@@ -13,8 +13,3 @@
 - TinTower1FNPCsCallback.FaceBeasts: `special MonCheck` has no equivalent yet; skipped
 - TinTower1FNPCsCallback.CheckEntei: `special MonCheck` has no equivalent yet; skipped
 
-## Sprites
-
-- object 1 (ObjectEvent): SPRITE_SUICUNE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 2 (ObjectEvent): SPRITE_RAIKOU has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 3 (ObjectEvent): SPRITE_ENTEI has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

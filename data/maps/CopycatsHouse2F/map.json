@@ -18,7 +18,7 @@
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_KRIS_NORMAL",
       "in_connection": false,
       "x": 4,
       "y": 3,
@@ -33,7 +33,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_DODUO",
       "in_connection": false,
       "x": 6,
       "y": 4,
@@ -48,7 +48,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_CLEFAIRY_DOLL",
       "in_connection": false,
       "x": 6,
       "y": 1,
@@ -63,7 +63,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_RHYDON",
       "in_connection": false,
       "x": 2,
       "y": 1,
@@ -78,7 +78,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_PIDGEY",
       "in_connection": false,
       "x": 7,
       "y": 1,
@@ -93,7 +93,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_KRIS_NORMAL",
       "in_connection": false,
       "x": 4,
       "y": 3,

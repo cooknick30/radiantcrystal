@@ -163,12 +163,55 @@ SPRITES = {
     # variable sprites, as InitializeEventsScript first sets them
     'OLIVINE_RIVAL': 'RIVAL', 'WEIRD_TREE': 'SUDOWOODO', 'AZALEA_ROCKET': 'ROCKET_GRUNT_M',
 }
-STAND_INS = {
-    'COOLTRAINER_M': 'MAN_3', 'COOLTRAINER_F': 'WOMAN_5', 'TWIN': 'LITTLE_GIRL',
-    'TEACHER': 'WOMAN_2', 'BEAUTY': 'WOMAN_4', 'ROCKER': 'MAN_5', 'KIMONO_GIRL': 'WOMAN_3',
-    'FISHING_GURU': 'OLD_MAN', 'BIKER': 'MAN_5', 'PHARMACIST': 'MAN_1', 'GYM_GUIDE': 'MAN_2',
-    'CAPTAIN': 'SAILOR', 'ELDER': 'SAGE', 'CAL': 'MAN_3',
+# Sprites drawn or imported for the port (porting/crystal_sprites).
+SPRITES.update({
+    'COOLTRAINER_M': 'COOLTRAINER_M', 'COOLTRAINER_F': 'COOLTRAINER_F', 'BEAUTY': 'BEAUTY',
+    'ROCKER': 'ROCKER', 'BIKER': 'BIKER', 'CAPTAIN': 'CAPTAIN', 'GYM_GUIDE': 'GYM_GUIDE',
+    'FISHING_GURU': 'FISHING_GURU', 'TEACHER': 'TEACHER', 'KIMONO_GIRL': 'KIMONO_GIRL',
+    'TWIN': 'LITTLE_GIRL', 'PHARMACIST': 'SCIENTIST', 'ELDER': 'SAGE', 'CAL': 'COOLTRAINER_M',
+    'FALKNER': 'FALKNER', 'MORTY': 'MORTY', 'CHUCK': 'CHUCK', 'JASMINE': 'JASMINE', 'PRYCE': 'PRYCE',
+    'CLAIR': 'CLAIR', 'WILL': 'WILL', 'KOGA': 'KOGA', 'BRUNO': 'BRUNO', 'KAREN': 'KAREN',
+    'LANCE': 'LANCE', 'BROCK': 'BROCK', 'MISTY': 'MISTY', 'SURGE': 'SURGE', 'ERIKA': 'ERIKA',
+    'JANINE': 'JANINE', 'SABRINA': 'SABRINA', 'BLAINE': 'BLAINE', 'BLUE': 'BLUE', 'DAISY': 'DAISY',
+    'REDS_MOM': 'REDS_MOM', 'KURT_OUTSIDE': 'KURT', 'CHRIS': 'GOLD_NORMAL', 'COPYCAT': 'KRIS_NORMAL',
+    # variable sprites, as InitializeEventsScript first sets them: the disguised
+    # Fuchsia Gym trainers all start out looking like Janine
+    'JANINE_IMPERSONATOR': 'JANINE', 'FUCHSIA_GYM_1': 'JANINE', 'FUCHSIA_GYM_2': 'JANINE',
+    'FUCHSIA_GYM_3': 'JANINE', 'FUCHSIA_GYM_4': 'JANINE',
+    'SUICUNE': 'SUICUNE', 'ENTEI': 'ENTEI', 'RAIKOU': 'RAIKOU', 'VOLTORB': 'VOLTORB',
+    'MACHOP': 'MACHOP', 'SURF': 'LAPRAS', 'POLIWAG': 'POLIWRATH', 'BIG_SNORLAX': 'SNORLAX',
+    'POKEDEX': 'POKEDEX', 'TAUROS': 'MILTANK', 'GYARADOS': 'GYARADOS_RED', 'RHYDON': 'RHYDON',
+    'ZUBAT': 'ZUBAT', 'DIGLETT': 'DIGLETT', 'DRAGON': 'DRAGONITE', 'EKANS': 'DRATINI',
+    'JYNX': 'ABRA', 'ODDISH': 'BAYLEEF', 'FRUIT_TREE': 'FRUIT_TREE', 'CLEFAIRY': 'CLEFAIRY',
+    'FAIRY': 'CLEFAIRY', 'BIRD': 'PIDGEY', 'MOLTRES': 'FEAROW', 'GROWLITHE': 'MEOWTH',
+    'MONSTER': 'RHYDON',
+})
+# Crystal reuses one generic sprite for many species; these objects get the
+# sprite of the Pokemon they actually are. Keyed by (Crystal map, script label),
+# or (Crystal map, 1-based object number) where the script label is shared.
+OBJECT_SPRITES = {
+    ('IlexForest', 'IlexForestFarfetchdScript'): 'FARFETCHD',
+    ('CharcoalKiln', 'CharcoalKilnFarfetchd'): 'FARFETCHD',
+    ('Route28SteelWingHouse', 'CelebritysFearow'): 'FEAROW',
+    ('CopycatsHouse2F', 'CopycatsDodrio'): 'DODUO',
+    ('MrFujisHouse', 'MrFujisPidgey'): 'PIDGEY',
+    ('MrFujisHouse', 'MrFujisNidorino'): 'NIDORINO',
+    ('MrFujisHouse', 'MrFujisPsyduck'): 'PSYDUCK',
+    ('TeamRocketBaseB3F', 'RocketBaseMurkrow'): 'MURKROW',
+    ('ViridianNicknameSpeechHouse', 'Speary'): 'SPEAROW',
+    ('ViridianNicknameSpeechHouse', 'Rattey'): 'RATTATA',
+    ('CeladonMansion1F', 'CeladonMansion1FMeowth'): 'MEOWTH',
+    ('CeladonMansion1F', 'CeladonMansion1FNidoranF'): 'NIDORAN_F',
+    ('NationalPark', 'NationalParkPersian'): 'PERSIAN',
+    ('PewterNidoranSpeechHouse', 'PewterNidoran'): 'NIDORAN_M',
+    ('RadioTower4F', 'RadioTowerMeowth'): 'MEOWTH',
+    ('CopycatsHouse1F', 'CopycatsHouse1FBlisseyScript'): 'CHANSEY',
+    ('PokemonFanClub', 'PokemonFanClubClefairyDollScript'): 'CLEFAIRY_DOLL',
+    ('OlivineLighthouse6F', 'OlivineLighthouseAmphy'): 'AMPHAROS',
+    ('Route30', 6): 'RATTATA', ('Route30', 7): 'RATTATA',
+    ('CopycatsHouse2F', 3): 'CLEFAIRY_DOLL', ('CopycatsHouse2F', 4): 'RHYDON', ('CopycatsHouse2F', 5): 'PIDGEY',
 }
+STAND_INS = {}
 
 MUSIC = {
     'MUSIC_NEW_BARK_TOWN': 'MUS_NEW_BARK', 'MUSIC_ROUTE_29': 'MUS_ROUTE29',
@@ -694,7 +737,7 @@ class MapConverter:
         objs = []
         for i, o in enumerate(ev.objects, 1):
             sprite = o['sprite'][len('SPRITE_'):]
-            gfx = SPRITES.get(sprite)
+            gfx = OBJECT_SPRITES.get((label, o['script'])) or OBJECT_SPRITES.get((label, i)) or SPRITES.get(sprite)
             if not gfx:
                 gfx = STAND_INS.get(sprite, 'MAN_1')
                 rep.add('Sprites', f'object {i} ({o["script"]}): SPRITE_{sprite} has no GBA sprite; stand-in OBJ_EVENT_GFX_{gfx}')

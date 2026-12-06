@@ -14,7 +14,3 @@
 - MoveTutorScript.TeachMove: `takecoins 4000` has no equivalent yet; skipped
 - MoveTutorScript.TeachMove: `special DisplayCoinCaseBalance` has no equivalent yet; skipped
 
-## Sprites
-
-- object 3 (GoldenrodCityCooltrainerF1Script): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
-- object 4 (GoldenrodCityCooltrainerF2Script): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5

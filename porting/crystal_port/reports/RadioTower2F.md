@@ -6,8 +6,6 @@
 
 ## Sprites
 
-- object 2 (RadioTower2FTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 10 (Buena): SPRITE_BEAUTY has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_4
 
 ## Scripts
 

@@ -6,8 +6,6 @@
 
 ## Sprites
 
-- object 1 (IlexForestFarfetchdScript): SPRITE_BIRD has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 4 (IlexForestHeadbuttGuyScript): SPRITE_ROCKER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_5
 
 ## Scripts
 

@@ -2,7 +2,6 @@
 
 ## Sprites
 
-- object 1 (MrPsychic): SPRITE_FISHING_GURU has no GBA sprite; stand-in OBJ_EVENT_GFX_OLD_MAN
 
 ## Scripts
 

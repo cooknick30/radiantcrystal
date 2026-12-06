@@ -11,7 +11,3 @@
 - Kurt1.GiveLoveBall: `verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
 - Kurt1.AskApricorn: `special SelectApricornForKurt` has no equivalent yet; skipped
 
-## Sprites
-
-- object 2 (KurtsGranddaughter1): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL
-- object 5 (KurtsGranddaughter2): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL

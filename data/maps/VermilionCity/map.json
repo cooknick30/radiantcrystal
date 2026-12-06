@@ -29,7 +29,7 @@
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_TEACHER",
       "in_connection": false,
       "x": 18,
       "y": 9,
@@ -59,7 +59,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_MACHOP",
       "in_connection": false,
       "x": 26,
       "y": 7,
@@ -89,7 +89,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
       "in_connection": false,
       "x": 34,
       "y": 8,

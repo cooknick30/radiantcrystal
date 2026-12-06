@@ -26,9 +26,3 @@
 - DragonShrineElder1Script.GiveDratini: `givepoke DRATINI, 15` gives the Pokémon without the nickname prompt
 - DragonShrineElder1Script.GiveDratini: `special GiveDratini` has no equivalent yet; skipped
 
-## Sprites
-
-- object 1 (DragonShrineElder1Script): SPRITE_ELDER has no GBA sprite; stand-in OBJ_EVENT_GFX_SAGE
-- object 2 (DragonShrineElder2Script): SPRITE_ELDER has no GBA sprite; stand-in OBJ_EVENT_GFX_SAGE
-- object 3 (DragonShrineElder3Script): SPRITE_ELDER has no GBA sprite; stand-in OBJ_EVENT_GFX_SAGE
-- object 4 (ObjectEvent): SPRITE_CLAIR has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

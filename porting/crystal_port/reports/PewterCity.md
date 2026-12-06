@@ -2,9 +2,6 @@
 
 ## Sprites
 
-- object 1 (PewterCityCooltrainerFScript): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
-- object 4 (PewterCityFruitTree1): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 5 (PewterCityFruitTree2): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Fruit trees
 

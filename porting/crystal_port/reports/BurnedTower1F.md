@@ -10,7 +10,6 @@
 
 ## Sprites
 
-- object 4 (BurnedTower1FMortyScript): SPRITE_MORTY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Movement
 

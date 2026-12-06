@@ -4,7 +4,3 @@
 
 - MUSIC_INDIGO_PLATEAU has no GBA arrangement yet; using MUS_VIOLET
 
-## Sprites
-
-- object 3 (IndigoPlateauPokecenter1FCooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 6 (AbraScript): SPRITE_JYNX has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

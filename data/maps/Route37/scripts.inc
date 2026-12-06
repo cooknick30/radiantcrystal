@@ -3,6 +3,24 @@ Route37_MapScripts::
 	.byte 0
 
 
+Route37FruitTree1::
+	setvar VAR_0x8004, 17
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+Route37FruitTree2::
+	setvar VAR_0x8004, 18
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+Route37FruitTree3::
+	setvar VAR_0x8004, 19
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route37Sign::
 	msgbox Route37_Text_Route37SignText, MSGBOX_SIGN
 	return

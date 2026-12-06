@@ -5,6 +5,11 @@
 mapscripts Route45_MapScripts {
 }
 
+script Route45FruitTree {
+    setvar(VAR_0x8004, 12)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route45Nugget {
     finditem(ITEM_NUGGET)
 }

@@ -1109,6 +1109,13 @@ class ScriptWriter:
             return [f'    finditem({it}{qty})']
         return None
 
+    def fruit_trees(self):
+        """Crystal's FRUITTREE_* constants in order (tree n is index n - 1)."""
+        if not hasattr(ScriptWriter, '_fruit'):
+            src = open(self.c.path('constants/script_constants.asm')).read()
+            ScriptWriter._fruit = re.findall(r'const (FRUITTREE_\w+)', src)
+        return ScriptWriter._fruit
+
     def _emit(self, label, lines):
         self.out[label] = [f'script {self.name(label)} {{'] + lines + ['}']
         self.n_auto += 1
@@ -1139,8 +1146,14 @@ class ScriptWriter:
             return self._emit(label, lines)
         body = self.body(label)
         if body and body[0].startswith('fruittree'):
-            self.rep.add('Fruit trees', f'object {i}: {body[0]} needs a fruit tree entry')
-            return '0x0'
+            tree = body[0].split(None, 1)[1].strip()
+            if tree not in self.fruit_trees():
+                self.rep.add('Fruit trees', f'object {i}: {body[0]}: unknown fruit tree')
+                return '0x0'
+            # Crystal_EventScript_FruitTree (data/scripts/crystal_fruit_trees.inc) gives the
+            # tree's fruit once a day; the fruit table is Crystal's (src/fruit_tree.c).
+            return self._emit(label, [f'    setvar(VAR_0x8004, {self.fruit_trees().index(tree) + 1})',
+                                      '    goto(Crystal_EventScript_FruitTree)'])
         return self._translated(label, 'object') or '0x0'
 
     def sign_script(self, label):

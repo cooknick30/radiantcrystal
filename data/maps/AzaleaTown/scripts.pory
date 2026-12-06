@@ -18,6 +18,11 @@ script AzaleaTownYoungsterScript {
     msgbox(AzaleaTown_Text_AzaleaTownYoungsterText, MSGBOX_NPC)
 }
 
+script WhiteApricornTree {
+    setvar(VAR_0x8004, 20)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script AzaleaTownRocket2Script {
     msgbox(AzaleaTown_Text_AzaleaTownRocket2Text, MSGBOX_NPC)
 }

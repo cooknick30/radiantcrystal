@@ -5,6 +5,11 @@
 mapscripts Route8_MapScripts {
 }
 
+script Route8FruitTree {
+    setvar(VAR_0x8004, 27)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route8UndergroundPathSign {
     msgbox(Route8_Text_Route8UndergroundPathSignText, MSGBOX_SIGN)
 }

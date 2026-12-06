@@ -3,7 +3,3 @@
 ## Field moves
 
 - CUT_TREE square at (17,6) is solid until Cut is wired up
-
-## Fruit trees
-
-- object 10: fruittree FRUITTREE_ROUTE_35 needs a fruit tree entry

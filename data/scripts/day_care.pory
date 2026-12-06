@@ -87,7 +87,9 @@ script CrystalDaycare_Service {
                 waitmoncry
                 msgbox(CrystalDaycare_Text_ComeBackLaterText, MSGBOX_DEFAULT)
                 incrementgamestat(GAME_STAT_USED_DAYCARE)
+                // Crystal's DayCare_DepositPokemonText ends here, without "Come again."
                 release
+                end
             } else { goto(CrystalDaycare_ComeAgain) }
         case 2:
             msgbox(CrystalDaycare_Text_CantAcceptEggText, MSGBOX_DEFAULT)

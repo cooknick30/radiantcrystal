@@ -2,6 +2,18 @@ Route30_MapScripts::
 	.byte 0
 
 
+Route30FruitTree1::
+	setvar VAR_0x8004, 2
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+Route30FruitTree2::
+	setvar VAR_0x8004, 5
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route30CooltrainerFScript::
 	msgbox Route30_Text_Route30CooltrainerFText, MSGBOX_NPC
 	return

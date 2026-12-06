@@ -5,6 +5,11 @@
 mapscripts Route39_MapScripts {
 }
 
+script Route39FruitTree {
+    setvar(VAR_0x8004, 15)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route39TrainerTips {
     msgbox(Route39_Text_Route39TrainerTipsText, MSGBOX_SIGN)
 }

@@ -23,6 +23,12 @@ VioletCityYoungsterScript::
 	return
 
 
+VioletCityFruitTree::
+	setvar VAR_0x8004, 9
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 VioletCityPPUp::
 	finditem ITEM_PP_UP
 	return

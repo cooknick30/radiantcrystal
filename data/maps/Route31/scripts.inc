@@ -13,6 +13,12 @@ Route31CooltrainerMScript::
 	return
 
 
+Route31FruitTree::
+	setvar VAR_0x8004, 7
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route31Potion::
 	finditem ITEM_POTION
 	return

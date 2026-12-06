@@ -7,6 +7,12 @@ Route33LassScript::
 	return
 
 
+Route33FruitTree::
+	setvar VAR_0x8004, 6
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route33Sign::
 	msgbox Route33_Text_Route33SignText, MSGBOX_SIGN
 	return

@@ -13,6 +13,12 @@ Route29TeacherScript::
 	return
 
 
+Route29FruitTree::
+	setvar VAR_0x8004, 1
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route29FisherScript::
 	msgbox Route29_Text_Route29FisherText, MSGBOX_NPC
 	return

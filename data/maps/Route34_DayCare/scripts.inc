@@ -4,7 +4,7 @@ Route34_DayCare_MapScripts::
 
 
 DayCareEggCheckCallback_Callback::
-	goto_if_set FLAG_ENGINE_DAY_CARE_MAN_HAS_EGG, DayCareEggCheckCallback_PutDayCareManOutside_Callback
+	goto_if_set FLAG_PENDING_DAYCARE_EGG, DayCareEggCheckCallback_PutDayCareManOutside_Callback
 	clearflag FLAG_DAY_CARE_MAN_IN_DAY_CARE
 	setflag FLAG_DAY_CARE_MAN_ON_ROUTE_34
 	end
@@ -64,7 +64,7 @@ DayCareManScript_Inside_PartyFull::
 DayCareLadyScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_ENGINE_DAY_CARE_MAN_HAS_EGG, DayCareLadyScript_HusbandWasLookingForYou
+	goto_if_set FLAG_PENDING_DAYCARE_EGG, DayCareLadyScript_HusbandWasLookingForYou
 	@ TODO: special DayCareLady
 	waitbuttonpress
 	closemessage

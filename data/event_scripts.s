@@ -1128,6 +1128,7 @@ EventScript_ElevatorButton::
 	.include "data/scripts/item_ball_scripts.inc"
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care.inc"
+	.include "data/scripts/crystal_fruit_trees.inc"
 	.include "data/scripts/flash.inc"
 	.include "data/scripts/berry_blender.inc"
 	.include "data/text/mauville_man.inc"

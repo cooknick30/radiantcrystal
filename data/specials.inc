@@ -636,3 +636,6 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_GetBuenaPrize
 	def_special Crystal_CheckBuenaCellNum
 	def_special Crystal_RegisterBuenaCellNum
+	def_special Crystal_GetFruitTreeItem
+	def_special Crystal_CheckFruitTree
+	def_special Crystal_PickFruitTree

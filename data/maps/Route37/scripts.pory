@@ -6,6 +6,21 @@ mapscripts Route37_MapScripts {
     MAP_SCRIPT_ON_TRANSITION: Route37SunnyCallback_Callback
 }
 
+script Route37FruitTree1 {
+    setvar(VAR_0x8004, 17)
+    goto(Crystal_EventScript_FruitTree)
+}
+
+script Route37FruitTree2 {
+    setvar(VAR_0x8004, 18)
+    goto(Crystal_EventScript_FruitTree)
+}
+
+script Route37FruitTree3 {
+    setvar(VAR_0x8004, 19)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route37Sign {
     msgbox(Route37_Text_Route37SignText, MSGBOX_SIGN)
 }

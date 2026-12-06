@@ -25,6 +25,18 @@ ENGINE_FLAG_ALIASES = {'ENGINE_BUENAS_PASSWORD': 'FLAG_BUENAS_PASSWORD_SET',
 def engine_flag(name):
     return ENGINE_FLAG_ALIASES.get(name) or _engine_flag(name)
 
+# Crystal engine flags that live in the engine's own flags (so the engine clears or sets
+# them): Crystal resets ENGINE_KURT_MAKING_BALLS every day (wDailyFlags1), and the day-care
+# man has an egg when the engine's daycare says so.
+ENGINE_FLAG_ALIASES = {'ENGINE_KURT_MAKING_BALLS': 'FLAG_DAILY_KURT_MAKING_BALLS',
+                       'ENGINE_DAY_CARE_MAN_HAS_EGG': 'FLAG_PENDING_DAYCARE_EGG'}
+_gen_engine_flag = engine_flag
+
+
+def engine_flag(name):  # noqa: F811
+    return ENGINE_FLAG_ALIASES.get(name) or _gen_engine_flag(name)
+
+
 # ---------------------------------------------------------------------------
 # Crystal source index
 
@@ -317,11 +329,17 @@ SPECIALS = {
     'PlayersHousePC': ['call Crystal_EventScript_PlayersHousePC'],
     # Only the Battle Tower's "save and end the session" resets the game in Crystal.
     'Reset': ['special Crystal_BattleTowerSaveAndReset'],
+    # Kurt: the engine's Apricorn menu (src/apricorn_menu.c); VAR_RESULT = the Apricorn given, or 0
+    'SelectApricornForKurt': ['call Crystal_EventScript_SelectApricornForKurt'],
 }
 # Specials whose script helper leaves a result in VAR_RESULT
 SPECIAL_RESULTS = {'BugContestJudging', 'BillsGrandfather', 'DaisysGrooming',
                    'CheckForBattleTowerRules', 'BattleTowerRoomMenu', 'Menu_ChallengeExplanationCancel',
                    'BattleTowerBattle', 'AskRememberPassword', 'BuenasPassword', 'BuenaPrize', 'PlayersHousePC'}
+# Specials above whose VAR_RESULT is an item id (ifequal compares it with Crystal item names).
+ITEM_RESULT_SPECIALS = {'SelectApricornForKurt'}
+# Crystal variables that hold an item quantity -> the engine variable that holds it.
+ITEM_QTY_VARS = {'VAR_KURT_APRICORNS': 'VAR_KURT_GIVEN_APRICORN_QTY'}
 # Text labels whose Crystal text is generated at build time (build_text.py), not stored
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
 # 'map': text label b of Crystal map a; 'std': text label b of Crystal's std scripts.
@@ -800,6 +818,8 @@ class Translator:
             return str(CRYSTAL_DIR_VALUE[v])
         if c and c[0] == 'money' and v in MONEY:
             return MONEY[v]
+        if c and c[0] == 'item' and v not in ('FALSE', 'TRUE', '0') and self.item_name(v):
+            return self.item_name(v)
         if v in WEEKDAYS:
             return str(WEEKDAYS[v])
         if self.objects and v in self.objects:
@@ -980,6 +1000,13 @@ class Translator:
             st['cond'] = ('var',)
             return [{'checkitem': f'\tcheckitem {it}, {q}', 'verbosegiveitem': f'\tgiveitem {it}, {q}',
                      'giveitem': f'\tadditem {it}, {q}', 'takeitem': f'\tremoveitem {it}, {q}'}[cmd]], False
+        if cmd == 'verbosegiveitemvar' and len(a) > 1 and a[1] in ITEM_QTY_VARS:
+            # Kurt's balls: the quantity is the number of Apricorns given to him.
+            it = self.item_name(a[0])
+            st['cond'] = ('var',)
+            if not it:
+                return self.todo_line(ins, full) + ['\tsetvar VAR_RESULT, FALSE'], False
+            return [f'\tgiveitem {it}, {ITEM_QTY_VARS[a[1]]}'], False
         if cmd in ('checkmoney', 'givemoney', 'takemoney'):
             amount = self.num(a[1])
             if cmd == 'checkmoney':
@@ -1129,6 +1156,9 @@ class Translator:
                 lines = SPECIALS[a[0]]
                 if a[0] == 'BattleTowerBattle':
                     st['bt_battle'] = True
+                if a[0] in ITEM_RESULT_SPECIALS:  # VAR_RESULT holds an item, compared with item names
+                    st['cond'] = ('item',)
+                    return [f'\t{l}' for l in lines], False
                 if a[0] == 'PlaceMoneyTopRight':
                     st['money_box'] = True
                 if lines and (lines[-1].startswith('specialvar VAR_RESULT') or a[0] in SPECIAL_RESULTS):

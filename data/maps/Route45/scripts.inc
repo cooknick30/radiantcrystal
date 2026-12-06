@@ -2,6 +2,12 @@ Route45_MapScripts::
 	.byte 0
 
 
+Route45FruitTree::
+	setvar VAR_0x8004, 12
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route45Nugget::
 	finditem ITEM_NUGGET
 	return

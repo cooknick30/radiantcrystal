@@ -50,7 +50,7 @@ static bool8 CrystalDaycareReflectionObject(const struct ObjectEvent *object)
      || object->mapGroup != MAP_GROUP(ROUTE34) || object->mapNum != MAP_NUM(ROUTE34)
      || object->localId < 8 || object->localId > 9
      || gMapHeader.events == NULL || gMapHeader.events->objectEvents == NULL
-     || gMapHeader.events->objectEventCount != 14) return FALSE;
+     || gMapHeader.events->objectEventCount < 9) return FALSE;
     slot = object->localId - 8;
     entry = &gMapHeader.events->objectEvents[slot + 7];
     return entry->localId == object->localId

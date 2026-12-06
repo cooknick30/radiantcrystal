@@ -129,11 +129,11 @@ RadioTower2F_Buena::
 	faceplayer
 	goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, RadioTower2F_Buena_MidRocketTakeover
 	goto_if_unset FLAG_MET_BUENA, RadioTower2F_Buena_Introduction
-	goto_if_set FLAG_DAILY_PLAYED_BUENAS_PASSWORD, RadioTower2F_Buena_PlayedAlready
+	goto_if_set FLAG_ENGINE_BUENAS_PASSWORD_2, RadioTower2F_Buena_PlayedAlready
 	specialvar VAR_RESULT, Crystal_GetHour
 	compare VAR_RESULT, 18
 	goto_if_lt RadioTower2F_Buena_TooEarly
-	goto_if_unset FLAG_BUENAS_PASSWORD_SET, RadioTower2F_Buena_TuneIn
+	goto_if_unset FLAG_ENGINE_BUENAS_PASSWORD, RadioTower2F_Buena_TuneIn
 	checkitem ITEM_BLUE_CARD, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq RadioTower2F_Buena_NoBlueCard
@@ -263,7 +263,7 @@ RadioTower2F_Buena_DontNeedToMove::
 	copyvar VAR_BLUE_CARD_BALANCE, VAR_RESULT
 	waitse
 	playse SE_SHOP
-	setflag FLAG_DAILY_PLAYED_BUENAS_PASSWORD
+	setflag FLAG_ENGINE_BUENAS_PASSWORD_2
 	delay 40
 	turnobject 10, DIR_EAST
 	message RadioTower2FBuenaThanksForComingText
@@ -324,7 +324,7 @@ RadioTower2F_Buena_Registered3::
 
 
 RadioTower2F_Buena_WrongAnswer::
-	setflag FLAG_DAILY_PLAYED_BUENAS_PASSWORD
+	setflag FLAG_ENGINE_BUENAS_PASSWORD_2
 	message RadioTower2FBuenaDidYouForgetText
 	waitmessage
 	waitbuttonpress

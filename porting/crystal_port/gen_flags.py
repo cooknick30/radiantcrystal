@@ -15,6 +15,7 @@ so hidden-until-later NPCs start hidden.
 import argparse
 import os
 import re
+import sys
 
 CRYSTAL_FLAGS_START = 0x1000
 CRYSTAL_FLAGS_COUNT = 0xB0 * 8   # SaveBlock1.crystalFlags[0xB0]
@@ -107,6 +108,15 @@ def main():
            '@ engine/events/std_scripts.asm InitializeEventsScript.', '',
            'Crystal_EventScript_InitializeEvents::']
     inc += [f'\tsetflag {f}' for f in sets]
+    # Starting looks of Crystal's variable sprites (Sudowoodo's tree, the Fuchsia Gym
+    # disguises, ...). FLAG_INITIALIZED_EVENTS is set here, so the room's own
+    # InitializeEventsScript never runs on a new game and these must be set here too.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import convert_maps, script_translate
+    for spr, gfx in re.findall(r'variablesprite (SPRITE_\w+), (SPRITE_\w+)', body):
+        var, g = script_translate.VAR_SPRITES.get(spr), convert_maps._sprite_gfx(gfx)
+        if var and g:
+            inc.append(f'\tsetvar {var}, {g}')
     inc += ['\treturn', '']
     open(R('data/scripts/crystal_init_events.inc'), 'w').write('\n'.join(inc))
     nv = gen_vars(a.crystal, R)

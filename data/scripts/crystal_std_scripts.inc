@@ -478,10 +478,10 @@ Crystal_Std_InitializeEventsScript::
 	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_SUDOWOODO
 	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_RIVAL
 	setvar VAR_OBJ_GFX_ID_B, OBJ_EVENT_GFX_ROCKET_GRUNT_M
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: this variable sprite keeps its first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: this variable sprite keeps its first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: this variable sprite keeps its first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: this variable sprite keeps its first look for now
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_JANINE
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_JANINE
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_JANINE
+	setvar VAR_OBJ_GFX_ID_A, OBJ_EVENT_GFX_JANINE
 	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
 	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: this variable sprite keeps its first look for now
 	setflag FLAG_FOUND_MACHINE_PART_IN_CERULEAN_GYM
@@ -617,10 +617,10 @@ Crystal_Std_InitializeEventsScript_Call::
 	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_SUDOWOODO
 	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_RIVAL
 	setvar VAR_OBJ_GFX_ID_B, OBJ_EVENT_GFX_ROCKET_GRUNT_M
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: this variable sprite keeps its first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: this variable sprite keeps its first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: this variable sprite keeps its first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: this variable sprite keeps its first look for now
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_JANINE
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_JANINE
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_JANINE
+	setvar VAR_OBJ_GFX_ID_A, OBJ_EVENT_GFX_JANINE
 	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
 	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: this variable sprite keeps its first look for now
 	setflag FLAG_FOUND_MACHINE_PART_IN_CERULEAN_GYM
@@ -1719,7 +1719,7 @@ Crystal_Std_GameCornerCoinVendorScript_Call::
 
 Crystal_Std_HappinessCheckScript::
 	faceplayer
-	@ TODO: special GetFirstPokemonHappiness
+	specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness
 	compare VAR_RESULT, 50
 	goto_if_lt Crystal_Std_HappinessCheckScript_Unhappy
 	compare VAR_RESULT, 150
@@ -1733,7 +1733,7 @@ Crystal_Std_HappinessCheckScript::
 
 Crystal_Std_HappinessCheckScript_Call::
 	faceplayer
-	@ TODO: special GetFirstPokemonHappiness
+	specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness
 	compare VAR_RESULT, 50
 	goto_if_lt Crystal_Std_HappinessCheckScript_Unhappy_Call
 	compare VAR_RESULT, 150

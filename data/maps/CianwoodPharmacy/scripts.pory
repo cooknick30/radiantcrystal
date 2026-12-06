@@ -19,6 +19,8 @@ CianwoodPharmacy_CianwoodPharmacist::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_SECRETPOTION
+	call Crystal_EventScript_ItemNotify
 	setflag FLAG_GOT_SECRETPOTION_FROM_PHARMACY
 	message CianwoodPharmacy_PharmacistDescribeSecretpotionText
 	waitmessage

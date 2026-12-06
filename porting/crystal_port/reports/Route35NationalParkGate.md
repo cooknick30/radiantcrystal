@@ -2,7 +2,7 @@
 
 ## Scripts
 
-- two MAPCALLBACK_OBJECTS callbacks; check the order of Route35NationalParkGateCheckIfContestRunningCallback_Callback and Route35NationalParkGateCheckIfContestAvailableCallback_Callback
+- 2 MAPCALLBACK_OBJECTS callbacks; run in Crystal's order
 
 ## Sound
 

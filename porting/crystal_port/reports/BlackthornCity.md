@@ -2,4 +2,4 @@
 
 ## Scripts
 
-- two MAPCALLBACK_OBJECTS callbacks; check the order of BlackthornCityFlypointCallback_Callback and BlackthornCitySantosCallback_Callback
+- 2 MAPCALLBACK_OBJECTS callbacks; run in Crystal's order

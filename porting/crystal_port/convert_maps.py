@@ -880,9 +880,11 @@ def item_const(repo, name):
     name = name.strip()
     if name.startswith('TM_') or name.startswith('HM_'):
         move = name[3:]
-        for it in repo.items:
-            if re.fullmatch(r'ITEM_%s\d\d_%s' % (name[:2], move), it):
-                return it
+        # Crystal's PSYCHIC_M (the move, not the type) is plain PSYCHIC here.
+        for m in (move, move[:-2] if move.endswith('_M') else None):
+            for it in repo.items:
+                if m and re.fullmatch(r'ITEM_%s\d\d_%s' % (name[:2], m), it):
+                    return it
         return None
     name = ITEM_ALIASES.get(name, name)
     it = 'ITEM_' + name
@@ -909,6 +911,7 @@ class ScriptWriter:
         self.n_auto = 0
         self.n_stubs = 0
         self.mapscripts = OrderedDict()
+        self.callback_labels = {}
         self.frame_table = []
         self.scene_var = None
 
@@ -971,13 +974,15 @@ class ScriptWriter:
                     self.rep.add('Scripts', f'callback {args[0]} {args[1]} needs porting by hand')
                     continue
                 name = self.tr.entry(args[1], 'callback')
-                if kind in self.mapscripts:
-                    # two callbacks of one kind: chain them
-                    prev = self.mapscripts[kind]
+                cbs = self.callback_labels.setdefault(kind, [])
+                cbs.append(args[1])
+                if len(cbs) > 1:
+                    # several callbacks of one kind: call the earlier ones (as callbacks that
+                    # return instead of ending the script), then run the last one
                     chain = f'{self.map}_{kind}_Chain'
-                    self.tr.out[chain] = [f'{chain}::', f'\tcall {prev}_Ret', f'\tgoto {name}']
-                    self.tr.out[prev + '_Ret'] = [f'{prev}_Ret::', f'\tcall {prev}', '\treturn']
-                    self.rep.add('Scripts', f'two {args[0]} callbacks; check the order of {prev} and {name}')
+                    calls = [f'\tcall {self.tr.entry(c, "callback_sub")}' for c in cbs[:-1]]
+                    self.tr.out[chain] = [f'{chain}::'] + calls + [f'\tgoto {name}']
+                    self.rep.add('Scripts', f'{len(cbs)} {args[0]} callbacks; run in Crystal\'s order')
                     name = chain
                 self.mapscripts[kind] = name
 

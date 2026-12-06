@@ -2,4 +2,4 @@
 
 ## Scripts
 
-- two MAPCALLBACK_OBJECTS callbacks; check the order of MountMoonSquareDisappearMoonStoneCallback_Callback and MountMoonSquareDisappearRockCallback_Callback
+- 2 MAPCALLBACK_OBJECTS callbacks; run in Crystal's order

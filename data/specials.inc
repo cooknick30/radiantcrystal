@@ -606,3 +606,8 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_ContestReturnMons
 	def_special Crystal_CheckPartyFullAfterContest
 	def_special Crystal_BufferLandmarkName
+	def_special Crystal_CheckCoins
+	def_special Crystal_DisplayCoinCaseBalance
+	def_special Crystal_DisplayMoneyAndCoinBalance
+	def_special Crystal_CheckCoinsAndCoinCase
+	def_special Crystal_PlaySlotMachine

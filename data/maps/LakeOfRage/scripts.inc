@@ -43,13 +43,13 @@ LakeOfRageWesleyCallback_WesleyAppears_Callback::
 	clearflag FLAG_LAKE_OF_RAGE_WESLEY_OF_WEDNESDAY
 	end
 
-LakeOfRage_MAP_SCRIPT_ON_TRANSITION_Chain::
-	call LakeOfRageFlypointCallback_Callback_Ret
-	goto LakeOfRageWesleyCallback_Callback
-
-LakeOfRageFlypointCallback_Callback_Ret::
-	call LakeOfRageFlypointCallback_Callback
+LakeOfRageFlypointCallback_CallbackSub::
+	setflag FLAG_ENGINE_FLYPOINT_LAKE_OF_RAGE
 	return
+
+LakeOfRage_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call LakeOfRageFlypointCallback_CallbackSub
+	goto LakeOfRageWesleyCallback_Callback
 
 LakeOfRageLanceScript::
 	lock
@@ -212,6 +212,8 @@ LakeOfRage_RedGyarados_NotBeaten::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_RED_SCALE
+	call Crystal_EventScript_ItemNotify
 	closemessage
 	setvar VAR_RESULT, 0
 	clearflag FLAG_LAKE_OF_RAGE_LANCE

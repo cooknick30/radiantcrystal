@@ -10,7 +10,7 @@
 
 ## Scripts
 
-- two MAPCALLBACK_OBJECTS callbacks; check the order of LakeOfRageFlypointCallback_Callback and LakeOfRageWesleyCallback_Callback
+- 2 MAPCALLBACK_OBJECTS callbacks; run in Crystal's order
 - MagikarpHouseSignScript.MagikarpLengthRecord: `special MagikarpHouseSign` has no equivalent yet; skipped
 
 ## Movement

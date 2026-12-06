@@ -65,10 +65,9 @@ GoldenrodGameCornerPrizeVendor_NoCoinCaseScript::
 
 
 GoldenrodGameCornerTMVendor_LoopScript::
-	@ TODO: special DisplayCoinCaseBalance
-	@ TODO: loadmenu GoldenrodGameCornerTMVendorMenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	special Crystal_DisplayCoinCaseBalance
+	multichoicedefault 0, 2, MULTI_CRYSTAL_GOLDENRODGAMECORNERTMVENDORMENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq GoldenrodGameCornerTMVendor_LoopScript_Thunder
 	compare VAR_RESULT, 2
@@ -79,7 +78,8 @@ GoldenrodGameCornerTMVendor_LoopScript::
 
 
 GoldenrodGameCornerTMVendor_LoopScript_Thunder::
-	@ TODO: checkcoins GOLDENRODGAMECORNER_TM25_COINS
+	setvar VAR_0x8004, 5500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	bufferitemname 0, ITEM_TM25_THUNDER
@@ -89,11 +89,12 @@ GoldenrodGameCornerTMVendor_LoopScript_Thunder::
 	additem ITEM_TM25_THUNDER, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	@ TODO: takecoins GOLDENRODGAMECORNER_TM25_COINS
+	removecoins 5500
 	goto GoldenrodGameCornerTMVendor_FinishScript
 
 GoldenrodGameCornerTMVendor_LoopScript_Blizzard::
-	@ TODO: checkcoins GOLDENRODGAMECORNER_TM14_COINS
+	setvar VAR_0x8004, 5500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	bufferitemname 0, ITEM_TM14_BLIZZARD
@@ -103,11 +104,12 @@ GoldenrodGameCornerTMVendor_LoopScript_Blizzard::
 	additem ITEM_TM14_BLIZZARD, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	@ TODO: takecoins GOLDENRODGAMECORNER_TM14_COINS
+	removecoins 5500
 	goto GoldenrodGameCornerTMVendor_FinishScript
 
 GoldenrodGameCornerTMVendor_LoopScript_FireBlast::
-	@ TODO: checkcoins GOLDENRODGAMECORNER_TM38_COINS
+	setvar VAR_0x8004, 5500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	bufferitemname 0, ITEM_TM38_FIRE_BLAST
@@ -117,7 +119,7 @@ GoldenrodGameCornerTMVendor_LoopScript_FireBlast::
 	additem ITEM_TM38_FIRE_BLAST, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	@ TODO: takecoins GOLDENRODGAMECORNER_TM38_COINS
+	removecoins 5500
 	goto GoldenrodGameCornerTMVendor_FinishScript
 
 GoldenrodGameCornerPrizeVendor_CancelPurchaseScript::
@@ -177,10 +179,9 @@ GoldenrodGameCornerPrizeMonVendorScript::
 GoldenrodGameCornerPrizeMonVendorScript_loop::
 	message GoldenrodGameCornerPrizeVendorWhichPrizeText
 	waitmessage
-	@ TODO: special DisplayCoinCaseBalance
-	@ TODO: loadmenu .MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	special Crystal_DisplayCoinCaseBalance
+	multichoicedefault 0, 2, MULTI_CRYSTAL_GOLDENRODGAMECORNERPRIZEMONVENDORSCRIPT_MENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq GoldenrodGameCornerPrizeMonVendorScript_Abra
 	compare VAR_RESULT, 2
@@ -190,7 +191,8 @@ GoldenrodGameCornerPrizeMonVendorScript_loop::
 	goto GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
 GoldenrodGameCornerPrizeMonVendorScript_Abra::
-	@ TODO: checkcoins GOLDENRODGAMECORNER_ABRA_COINS
+	setvar VAR_0x8004, 100
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getpartysize
@@ -206,14 +208,14 @@ GoldenrodGameCornerPrizeMonVendorScript_Abra::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 63
-	@ TODO: special GameCornerPrizeMonCheckDex
 	givemon SPECIES_ABRA, 5, ITEM_NONE
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: takecoins GOLDENRODGAMECORNER_ABRA_COINS
+	removecoins 100
 	goto GoldenrodGameCornerPrizeMonVendorScript_loop
 
 GoldenrodGameCornerPrizeMonVendorScript_Cubone::
-	@ TODO: checkcoins GOLDENRODGAMECORNER_CUBONE_COINS
+	setvar VAR_0x8004, 800
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getpartysize
@@ -229,14 +231,14 @@ GoldenrodGameCornerPrizeMonVendorScript_Cubone::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 104
-	@ TODO: special GameCornerPrizeMonCheckDex
 	givemon SPECIES_CUBONE, 15, ITEM_NONE
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: takecoins GOLDENRODGAMECORNER_CUBONE_COINS
+	removecoins 800
 	goto GoldenrodGameCornerPrizeMonVendorScript_loop
 
 GoldenrodGameCornerPrizeMonVendorScript_Wobbuffet::
-	@ TODO: checkcoins GOLDENRODGAMECORNER_WOBBUFFET_COINS
+	setvar VAR_0x8004, 1500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getpartysize
@@ -252,10 +254,9 @@ GoldenrodGameCornerPrizeMonVendorScript_Wobbuffet::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 202
-	@ TODO: special GameCornerPrizeMonCheckDex
 	givemon SPECIES_WOBBUFFET, 15, ITEM_NONE
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: takecoins GOLDENRODGAMECORNER_WOBBUFFET_COINS
+	removecoins 1500
 	goto GoldenrodGameCornerPrizeMonVendorScript_loop
 
 GoldenrodGameCornerPharmacistScript::
@@ -347,21 +348,21 @@ GoldenrodGameCornerSlotsMachineScript::
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodGameCornerLuckySlotsMachineScript
 	setvar VAR_RESULT, 0
-	@ TODO: special SlotMachine
+	call Crystal_EventScript_SlotMachine
 	closemessage
 	releaseall
 	end
 
 GoldenrodGameCornerLuckySlotsMachineScript::
 	setvar VAR_RESULT, 1
-	@ TODO: special SlotMachine
+	call Crystal_EventScript_SlotMachine
 	closemessage
 	releaseall
 	end
 
 GoldenrodGameCornerCardFlipMachineScript::
 	lockall
-	@ TODO: special CardFlip
+	call Crystal_EventScript_CardFlip
 	closemessage
 	releaseall
 	end

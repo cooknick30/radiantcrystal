@@ -4949,7 +4949,7 @@ Crystal_Std_BugContestResults_FinishUp_Call::
 
 
 Crystal_Std_CoinVendor_IntroScript_loop::
-	@ TODO: special DisplayMoneyAndCoinBalance
+	special Crystal_DisplayMoneyAndCoinBalance
 	multichoicedefault 0, 4, MULTI_CRYSTAL_COINVENDOR_INTROSCRIPT_MENUHEADER, 0, FALSE
 	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
@@ -4959,7 +4959,7 @@ Crystal_Std_CoinVendor_IntroScript_loop::
 	goto Crystal_Std_CoinVendor_IntroScript_Cancel
 
 Crystal_Std_CoinVendor_IntroScript_loop_Call::
-	@ TODO: special DisplayMoneyAndCoinBalance
+	special Crystal_DisplayMoneyAndCoinBalance
 	multichoicedefault 0, 4, MULTI_CRYSTAL_COINVENDOR_INTROSCRIPT_MENUHEADER, 0, FALSE
 	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
@@ -5000,13 +5000,14 @@ Crystal_Std_BugContestResults_DidNotLeaveMons_Call::
 	goto Crystal_Std_BugContestResults_CleanUp_Call
 
 Crystal_Std_CoinVendor_IntroScript_Buy50::
-	@ TODO: checkcoins MAX_COINS - 50
+	setvar VAR_0x8004, 9949
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 0
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_CoinCaseFull
 	checkmoney 1000, 0
 	compare VAR_RESULT, FALSE
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_NotEnoughMoney
-	@ TODO: givecoins 50
+	addcoins 50
 	removemoney 1000, 0
 	waitse
 	playse SE_SHOP
@@ -5016,13 +5017,14 @@ Crystal_Std_CoinVendor_IntroScript_Buy50::
 	goto Crystal_Std_CoinVendor_IntroScript_loop
 
 Crystal_Std_CoinVendor_IntroScript_Buy500::
-	@ TODO: checkcoins MAX_COINS - 500
+	setvar VAR_0x8004, 9499
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 0
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_CoinCaseFull
 	checkmoney 10000, 0
 	compare VAR_RESULT, FALSE
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_NotEnoughMoney
-	@ TODO: givecoins 500
+	addcoins 500
 	removemoney 10000, 0
 	waitse
 	playse SE_SHOP
@@ -5040,13 +5042,14 @@ Crystal_Std_CoinVendor_IntroScript_Cancel::
 	end
 
 Crystal_Std_CoinVendor_IntroScript_Buy50_Call::
-	@ TODO: checkcoins MAX_COINS - 50
+	setvar VAR_0x8004, 9949
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 0
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_CoinCaseFull_Call
 	checkmoney 1000, 0
 	compare VAR_RESULT, FALSE
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_NotEnoughMoney_Call
-	@ TODO: givecoins 50
+	addcoins 50
 	removemoney 1000, 0
 	waitse
 	playse SE_SHOP
@@ -5056,13 +5059,14 @@ Crystal_Std_CoinVendor_IntroScript_Buy50_Call::
 	goto Crystal_Std_CoinVendor_IntroScript_loop_Call
 
 Crystal_Std_CoinVendor_IntroScript_Buy500_Call::
-	@ TODO: checkcoins MAX_COINS - 500
+	setvar VAR_0x8004, 9499
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 0
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_CoinCaseFull_Call
 	checkmoney 10000, 0
 	compare VAR_RESULT, FALSE
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_NotEnoughMoney_Call
-	@ TODO: givecoins 500
+	addcoins 500
 	removemoney 10000, 0
 	waitse
 	playse SE_SHOP

@@ -45,6 +45,8 @@ MrPokemonsHouseMrPokemonEventScript::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_MYSTERY_EGG
+	call Crystal_EventScript_ItemNotify
 	setflag FLAG_GOT_MYSTERY_EGG_FROM_MR_POKEMON
 	setrespawn HEAL_LOCATION_CHERRYGROVE_CITY
 	message MrPokemonsHouse_MrPokemonIntroText3

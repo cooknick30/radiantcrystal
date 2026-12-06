@@ -82,6 +82,9 @@ u8 LoadStation_LuckyChannel(void);
 u8 LoadStation_BuenasPassword(void);
 u8 LoadStation_UnownRadio(void);
 u8 LoadStation_EvolutionRadio(void);
+u8 LoadStation_PlacesAndPeople(void);
+u8 LoadStation_LetsAllSing(void);
+u8 LoadStation_PokeFluteRadio(void);
 
 const struct RadioStation gRadioStationData[] = {
     { RADIO_FREQ(4.5), REGION_JOHTO, LoadStation_PokemonChannel },
@@ -90,6 +93,10 @@ const struct RadioStation gRadioStationData[] = {
     { RADIO_FREQ(10.5), REGION_JOHTO, LoadStation_BuenasPassword },
     { RADIO_FREQ(13.5), REGION_JOHTO, LoadStation_UnownRadio },
     { RADIO_FREQ(20.5), REGION_JOHTO, LoadStation_EvolutionRadio },
+    // Kanto stations, heard with the EXPN Card (Crystal's RadioChannels)
+    { RADIO_FREQ(16.5), REGION_KANTO, LoadStation_PlacesAndPeople },
+    { RADIO_FREQ(18.5), REGION_KANTO, LoadStation_LetsAllSing },
+    { RADIO_FREQ(20.0), REGION_KANTO, LoadStation_PokeFluteRadio },
     { 0xFF, 0xFF, NULL }
 };
 
@@ -715,6 +722,35 @@ u8 LoadStation_EvolutionRadio(void)
     }
 
     return 0xFF;
+}
+
+u8 LoadStation_PlacesAndPeople(void)
+{
+    return FlagGet(FLAG_ENGINE_EXPN_CARD) ? PLACES_AND_PEOPLE : NO_RADIO_SHOW;
+}
+
+u8 LoadStation_LetsAllSing(void)
+{
+    return FlagGet(FLAG_ENGINE_EXPN_CARD) ? LETS_ALL_SING : NO_RADIO_SHOW;
+}
+
+u8 LoadStation_PokeFluteRadio(void)
+{
+    return FlagGet(FLAG_ENGINE_EXPN_CARD) ? POKE_FLUTE_RADIO : NO_RADIO_SHOW;
+}
+
+// Crystal's .InJohto (engine/pokegear/pokegear.asm): the radio hears Kanto stations on
+// Kanto landmarks (Routes 26-28, Victory Road and the Indigo Plateau included) and Johto
+// stations everywhere else, the Fast Ship too.
+u8 Radio_GetRegion(void)
+{
+    u8 mapsec = gMapHeader.regionMapSectionId;
+
+    if ((mapsec >= MAPSEC_PALLET_TOWN && mapsec <= MAPSEC_POWER_PLANT)
+     || mapsec == MAPSEC_ROUTE_26 || mapsec == MAPSEC_ROUTE_27 || mapsec == MAPSEC_ROUTE_28
+     || mapsec == MAPSEC_VICTORY_ROAD)
+        return REGION_KANTO;
+    return REGION_JOHTO;
 }
 
 #define tTimer data[0]

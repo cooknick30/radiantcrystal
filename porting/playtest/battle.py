@@ -1,6 +1,10 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from emu import *
-F_ACTION=0x0805a698; F_MOVE=0x0805ad68
+def _player_ctl(name):
+    # the player's battle controller (battle_controller_player.c) has the lowest address
+    out=subprocess.run(['arm-none-eabi-nm',ROMDIR+'/CrystalDust_legacy.elf'],capture_output=True,text=True).stdout
+    return min(int(l.split()[0],16) for l in out.splitlines() if l.endswith(' '+name))
+F_ACTION=_player_ctl('HandleInputChooseAction'); F_MOVE=_player_ctl('HandleInputChooseMove')
 def party(e,sym='gEnemyParty',n=6):
     raw=e.r(sym,100*n); out=[]
     for i in range(n):

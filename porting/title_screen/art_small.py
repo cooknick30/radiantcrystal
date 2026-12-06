@@ -79,3 +79,18 @@ def splash_frames():
                     a[y + 1, x] = 3
         frames.append(a)
     return frames
+
+
+def mote_frames():
+    """8x8 rising ice motes, large to small."""
+    frames = []
+    for r in (3, 2, 1, 0):
+        a = np.zeros((8, 8), dtype=np.uint8)
+        c = 3
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                if abs(dx) + abs(dy) <= r:
+                    a[c + dy, c + dx] = 5 if abs(dx) + abs(dy) == r and r > 0 else (2 if abs(dx) + abs(dy) <= r // 2 else 3)
+        a[c, c] = 2
+        frames.append(a)
+    return frames

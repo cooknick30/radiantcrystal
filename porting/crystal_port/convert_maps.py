@@ -909,6 +909,7 @@ class ScriptWriter:
         self.n_auto = 0
         self.n_stubs = 0
         self.mapscripts = OrderedDict()
+        self.callback_full = {}
         self.frame_table = []
         self.scene_var = None
 
@@ -971,14 +972,24 @@ class ScriptWriter:
                     self.rep.add('Scripts', f'callback {args[0]} {args[1]} needs porting by hand')
                     continue
                 name = self.tr.entry(args[1], 'callback')
+                full_cb = src.resolve(args[1], args[1], f'maps/{self.map}.asm')
                 if kind in self.mapscripts:
-                    # two callbacks of one kind: chain them
+                    # two callbacks of one kind: chain them. The first one runs as a
+                    # subroutine copy (its endcallback becomes return), since an `end`
+                    # reached through `call` would stop the whole map script.
                     prev = self.mapscripts[kind]
+                    prev_full = self.callback_full.get(kind)
                     chain = f'{self.map}_{kind}_Chain'
-                    self.tr.out[chain] = [f'{chain}::', f'\tcall {prev}_Ret', f'\tgoto {name}']
-                    self.tr.out[prev + '_Ret'] = [f'{prev}_Ret::', f'\tcall {prev}', '\treturn']
+                    if prev_full:
+                        sub = self.tr.want('script', prev_full, st.Ctx.SUB)
+                        self.tr.run()
+                        self.tr.out[chain] = [f'{chain}::', f'\tcall {sub}', f'\tgoto {name}']
+                    else:
+                        self.tr.out[chain] = [f'{chain}::', f'\tcall {prev}_Ret', f'\tgoto {name}']
+                        self.tr.out[prev + '_Ret'] = [f'{prev}_Ret::', f'\tcall {prev}', '\treturn']
                     self.rep.add('Scripts', f'two {args[0]} callbacks; check the order of {prev} and {name}')
                     name = chain
+                self.callback_full[kind] = None if kind in self.mapscripts else full_cb
                 self.mapscripts[kind] = name
 
     def _stone_table(self, src, cb):

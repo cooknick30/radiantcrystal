@@ -114,13 +114,29 @@ GoldenrodUndergroundCheckDayOfWeekCallback_NotMondayMorning_Callback::
 	setflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
 	end
 
-GoldenrodUnderground_MAP_SCRIPT_ON_TRANSITION_Chain::
-	call GoldenrodUndergroundResetSwitchesCallback_Callback_Ret
-	goto GoldenrodUndergroundCheckDayOfWeekCallback_Callback
-
-GoldenrodUndergroundResetSwitchesCallback_Callback_Ret::
-	call GoldenrodUndergroundResetSwitchesCallback_Callback
+GoldenrodUndergroundResetSwitchesCallback_Call::
+	clearflag FLAG_SWITCH_1
+	clearflag FLAG_SWITCH_2
+	clearflag FLAG_SWITCH_3
+	clearflag FLAG_EMERGENCY_SWITCH
+	clearflag FLAG_DOOR_1_OPEN
+	clearflag FLAG_DOOR_2_OPEN
+	clearflag FLAG_DOOR_3_OPEN
+	clearflag FLAG_DOOR_4_OPEN
+	clearflag FLAG_DOOR_5_OPEN
+	clearflag FLAG_DOOR_6_OPEN
+	clearflag FLAG_DOOR_7_OPEN
+	clearflag FLAG_DOOR_8_OPEN
+	clearflag FLAG_DOOR_9_OPEN
+	clearflag FLAG_DOOR_10_OPEN
+	clearflag FLAG_DOOR_11_OPEN
+	setvar VAR_RESULT, 0
+	copyvar VAR_CRYSTAL_UNDERGROUND_SWITCH_POSITIONS, VAR_RESULT
 	return
+
+GoldenrodUnderground_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call GoldenrodUndergroundResetSwitchesCallback_Call
+	goto GoldenrodUndergroundCheckDayOfWeekCallback_Callback
 
 GoldenrodUnderground_TrainerSupernerdEric::
 	trainerbattle_single TRAINER_ERIC, GoldenrodUnderground_SupernerdEricSeenText, GoldenrodUnderground_SupernerdEricBeatenText

@@ -519,7 +519,30 @@ void DetermineBugCatchingContestStandings(void)
     }
     InsertContestantStanding(gBugCatchingContestStandings, &count, NUM_BUG_CONTEST_NPCS);
 
-    SetAwardsCeremonyBugContestObjectEventScripts();
+    // The converted Crystal gatehouse has its own contestant objects and scripts
+    // (BugCatchingContestant1B..10B); rewriting templates 0-4 would replace the officer's.
+    if (!(gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ROUTE36_NATIONAL_PARK_GATEHOUSE)
+       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ROUTE36_NATIONAL_PARK_GATEHOUSE))
+     && !(gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ROUTE35_NATIONAL_PARK_GATEHOUSE)
+       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ROUTE35_NATIONAL_PARK_GATEHOUSE)))
+        SetAwardsCeremonyBugContestObjectEventScripts();
+}
+
+// Crystal's SelectRandomBugContestContestants picks which five of the ten
+// contestants (Crystal order: Don, Ed, Nick, William, Benny, Barry, Cindy,
+// Josh, Samuel, Kipp) are in the park; judge those same five.
+void SetBugCatchingContestNPCsByCrystalIndex(const u8 *crystalIndices)
+{
+    int i, j;
+
+    for (i = 0; i < NUM_BUG_CONTEST_NPCS; i++)
+    {
+        for (j = 0; j < (int)ARRAY_COUNT(sBugContestNPCTemplates); j++)
+        {
+            if (sBugContestNPCTemplates[j].crystalIndex == crystalIndices[i])
+                gBugCatchingContestNPCs[i].templateId = j;
+        }
+    }
 }
 
 void BugCatchingContestQuitPrompt(void)

@@ -133,13 +133,19 @@ GoldenrodCityMoveTutorCallback_MoveTutorAppear_Callback::
 	clearflag FLAG_GOLDENROD_CITY_MOVE_TUTOR
 	goto GoldenrodCityMoveTutorCallback_MoveTutorDone_Callback
 
-GoldenrodCity_MAP_SCRIPT_ON_TRANSITION_Chain::
-	call GoldenrodCityFlypointAndFloriaCallback_Callback_Ret
-	goto GoldenrodCityMoveTutorCallback_Callback
+GoldenrodCityFlypointAndFloriaCallback_Call::
+	setflag FLAG_VISITED_GOLDENROD_CITY
+	setflag FLAG_ENGINE_REACHED_GOLDENROD
+	goto_if_set FLAG_MET_FLORIA, GoldenrodCityFlypointAndFloriaCallback_FloriaDone_Call
+	clearflag FLAG_FLORIA_AT_SUDOWOODO
+	goto GoldenrodCityFlypointAndFloriaCallback_FloriaDone_Call
 
-GoldenrodCityFlypointAndFloriaCallback_Callback_Ret::
-	call GoldenrodCityFlypointAndFloriaCallback_Callback
+GoldenrodCityFlypointAndFloriaCallback_FloriaDone_Call::
 	return
+
+GoldenrodCity_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call GoldenrodCityFlypointAndFloriaCallback_Call
+	goto GoldenrodCityMoveTutorCallback_Callback
 
 GoldenrodCityCooltrainerF1Script::
 	lock

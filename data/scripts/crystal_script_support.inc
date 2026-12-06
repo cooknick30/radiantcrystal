@@ -117,6 +117,12 @@ Crystal_EventScript_BugContestWarpToResults::
 	waitstate
 	end
 
+@ std BugContestResultsWarpScript (leaving the contest early at the Route 35
+@ gate): the same warp to the Route 36 gate's ceremony.
+Crystal_Std_BugContestResultsWarpScript::
+Crystal_Std_BugContestResultsWarpScript_Call::
+	goto Crystal_EventScript_BugContestWarpToResults
+
 @ Runs from the gatehouse's frame table once the player arrives.
 Crystal_EventScript_BugContestAfterWarp::
 	lockall

@@ -784,6 +784,7 @@ class Translator:
                 elif cmd == 'show_emote':
                     lines.append('\temote_exclamation_mark')
                 elif cmd == 'skyfall_top':
+                    lines.append('\tfly_up')
                 elif cmd == 'teleport_from':
                     # Crystal spins counterclockwise (down, right, up, left; 4 frames a
                     # facing) for 16 frames, then keeps spinning while rising out of sight.

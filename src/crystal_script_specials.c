@@ -387,6 +387,8 @@ u16 Crystal_RegisterBuenaCellNum(void)
     if (CrystalPhoneHasContact(PHONE_CONTACT_BUENA) || CrystalPhoneAddContact(PHONE_CONTACT_BUENA))
         return 0;
     return 1;
+}
+
 // special SnorlaxAwake (engine/events/specials.asm): TRUE if the Poké Flute channel is
 // playing (the Pokégear radio keeps its music after the Pokégear closes) and the player
 // stands next to Vermilion's Snorlax.

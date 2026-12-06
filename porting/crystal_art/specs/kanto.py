@@ -66,3 +66,60 @@ template_variants(VARIANTS, [[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                              [0x2F6, 0x2F9, 0x2CC, 0x2FB],
                              [0x2CD, 0x286, None, 0x2FF]],
                   {'mart': (0x300, 0), 'pc': (0x2FE, 4)}, 'johto_mart_center.png')
+
+
+# ---- leftovers: big buildings, streets, bridges, water edges, ledges ----------
+from art import F  # noqa: E402
+
+SAF = 'frlg_saffron_city.png'
+LAV = 'frlg_lavender_town.png'
+
+
+def S(n):
+    return F(SAF, n)
+
+
+RULES.update({
+    # big grey-roofed buildings -> FireRed Saffron buildings
+    0x2B1: S(0x295), 0x2B2: S(0x296), 0x2B5: S(0x297),
+    0x2B3: S(0x2A5), 0x2B4: S(0x2A6), 0x2B6: S(0x2A7),
+    0x2CB: S(0x298), 0x2F6: S(0x298),
+    0x2CC: S(0x299), 0x2F7: S(0x299), 0x2CF: S(0x29A), 0x2F9: S(0x29A),
+    0x2F8: S(0x29B), 0x2D0: S(0x29B),
+    0x2FA: S(0x29C), 0x2FB: S(0x29C),
+    0x2CD: S(0x2A0), 0x2CE: S(0x2A1), 0x2FF: S(0x2A4),
+    # street curbs and the Cycling Road edges
+    0x2B7: PATH, 0x2B8: PATH, 0x2B9: PATH, 0x2BA: PATH, 0x2BB: PATH,
+    0x2C0: PATH, 0x2C1: PATH, 0x2C2: PATH, 0x2DA: PATH, 0x2DB: PATH,
+    0x2EF: PATH, 0x2F0: PATH,
+    # signs, caves, Cut trees
+    0x292: over(PATH, toponly(G(0x003))),
+    0x28D: G(0x0A9),
+    0x2CA: over(GRASS, A('cut_tree.png', 0, 0)),
+    # water edges
+    0x307: G(0x123), 0x2AC: G(0x12B), 0x2AF: G(0x12B), 0x2C5: G(0x12B), 0x2C6: G(0x12B),
+    # ledges on grass and cliff corners
+    0x2C7: G(0x087), 0x2C8: G(0x087),
+    0x2E7: GRASS, 0x2E8: GRASS, 0x2EA: GRASS, 0x2EC: GRASS,
+    0x2E6: over(GRASS, J.LIP_RIGHT), 0x2E9: over(GRASS, J.LIP_LEFT),
+    0x2EB: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN), 0x2ED: over(GRASS, J.LIP_LEFT, J.LIP_DOWN),
+    0x2D2: G(0x078), 0x2D9: G(0x07A), 0x2C3: G(0x0B3), 0x2BD: G(0x0B2),
+    # bridges (Routes 12, 20, 21, 24, 25): FireRed's Silence Bridge planks
+    0x28B: F(LAV, 0x2FC),
+})
+
+
+def _bridge(cell):
+    """Planks run across a bridge: compare the bridge's run in each direction."""
+    def run(dx, dy):
+        n = 1
+        for sgn in (1, -1):
+            k = 1
+            while k < 12 and not cell.outside(sgn * k * dx, sgn * k * dy) and cell.at(sgn * k * dx, sgn * k * dy) == 0x28B:
+                n += 1
+                k += 1
+        return n
+    return 'across' if run(1, 0) > run(0, 1) else None
+
+
+VARIANTS[0x28B] = (_bridge, {'across': F(LAV, 0x2F4)})

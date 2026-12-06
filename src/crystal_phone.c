@@ -313,6 +313,20 @@ void CrystalPhoneActivateDunsparceSwarm(void)
     FlagSet(FLAG_CRYSTAL_PHONE_DUNSPARCE_SWARM);
 }
 
+// Crystal's swarm SWARM_YANMA, ROUTE_35 (Arnie). The swarm table is keyed to
+// Route 35, so only the flag is stored.
+bool8 CrystalPhoneYanmaSwarmActive(void)
+{
+    return CrystalPhoneEnsureInitialized() && FlagGet(FLAG_CRYSTAL_PHONE_YANMA_SWARM);
+}
+
+void CrystalPhoneActivateYanmaSwarm(void)
+{
+    if (!CrystalPhoneEnsureInitialized())
+        return;
+    FlagSet(FLAG_CRYSTAL_PHONE_YANMA_SWARM);
+}
+
 // Canonical script execution. Generated programs retain original control flow
 // and text; the existing phone VM owns asynchronous messages/button prompts.
 enum {

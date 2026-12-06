@@ -64,6 +64,8 @@
 #define FLAG_CRYSTAL_PHONE_TIME_GINA 0x945
 #define FLAG_CRYSTAL_PHONE_GINA_HAS_LEAF_STONE 0x946
 #define FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE 0x947
+// Daily, like Crystal's wSwarmFlags. Arnie (Route 35) sets it when his calls are ported.
+#define FLAG_CRYSTAL_PHONE_YANMA_SWARM 0x94F
 
 // Rematch state of the other phone trainers (src/crystal_phone_rematch.c):
 // four contacts per word, a nibble each. Audited unused vars.

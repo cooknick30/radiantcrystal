@@ -5,68 +5,9 @@
 #ifndef GUARD_CRYSTAL_HEADBUTT_DATA_H
 #define GUARD_CRYSTAL_HEADBUTT_DATA_H
 #include "crystal_headbutt_rules.h"
+#include "crystal_exact_layouts.h"
 
-const struct CrystalHeadbuttMon gCrystalHeadbuttMons[3][2][6] = {
-    { // Original TreeMonSet_Town
-        {
-            {50, SPECIES_SPEAROW, 10},
-            {15, SPECIES_EKANS, 10},
-            {15, SPECIES_SPEAROW, 10},
-            {10, SPECIES_AIPOM, 10},
-            {5, SPECIES_AIPOM, 10},
-            {5, SPECIES_AIPOM, 10},
-        },
-        {
-            {50, SPECIES_SPEAROW, 10},
-            {15, SPECIES_HERACROSS, 10},
-            {15, SPECIES_HERACROSS, 10},
-            {10, SPECIES_AIPOM, 10},
-            {5, SPECIES_AIPOM, 10},
-            {5, SPECIES_AIPOM, 10},
-        },
-    },
-    { // Original TreeMonSet_Route
-        {
-            {50, SPECIES_HOOTHOOT, 10},
-            {15, SPECIES_SPINARAK, 10},
-            {15, SPECIES_LEDYBA, 10},
-            {10, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-        },
-        {
-            {50, SPECIES_HOOTHOOT, 10},
-            {15, SPECIES_PINECO, 10},
-            {15, SPECIES_PINECO, 10},
-            {10, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-        },
-    },
-    { // Original TreeMonSet_Kanto
-        {
-            {50, SPECIES_HOOTHOOT, 10},
-            {15, SPECIES_EKANS, 10},
-            {15, SPECIES_HOOTHOOT, 10},
-            {10, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-        },
-        {
-            {50, SPECIES_HOOTHOOT, 10},
-            {15, SPECIES_PINECO, 10},
-            {15, SPECIES_PINECO, 10},
-            {10, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-            {5, SPECIES_EXEGGCUTE, 10},
-        },
-    },
-};
-
-const struct CrystalHeadbuttMon gCrystalForestHeadbuttMons[2][6] = {
-    {{50, SPECIES_HOOTHOOT, 10}, {15, SPECIES_PINECO, 10}, {15, SPECIES_PINECO, 10}, {10, SPECIES_NOCTOWL, 10}, {5, SPECIES_BUTTERFREE, 10}, {5, SPECIES_BEEDRILL, 10}},
-    {{50, SPECIES_HOOTHOOT, 10}, {15, SPECIES_CATERPIE, 10}, {15, SPECIES_WEEDLE, 10}, {10, SPECIES_HOOTHOOT, 10}, {5, SPECIES_METAPOD, 10}, {5, SPECIES_KAKUNA, 10}},
-};
+#include "crystal_treemon_data.h"
 
 const u16 gCrystalHeadbuttAsleepSpecies[3][12] = {
     {SPECIES_VENONAT, SPECIES_HOOTHOOT, SPECIES_NOCTOWL, SPECIES_SPINARAK, SPECIES_HERACROSS, 0},
@@ -74,15 +15,10 @@ const u16 gCrystalHeadbuttAsleepSpecies[3][12] = {
     {SPECIES_CATERPIE, SPECIES_METAPOD, SPECIES_BUTTERFREE, SPECIES_WEEDLE, SPECIES_KAKUNA, SPECIES_BEEDRILL, SPECIES_SPEAROW, SPECIES_EKANS, SPECIES_EXEGGCUTE, SPECIES_LEDYBA, SPECIES_AIPOM, 0},
 };
 
-const struct CrystalHeadbuttRoute gCrystalHeadbuttRoutes[5] = {
-    {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), CRYSTAL_HEADBUTT_SET_ROUTE},
-    {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), CRYSTAL_HEADBUTT_SET_ROUTE},
-    {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), CRYSTAL_HEADBUTT_SET_ROUTE},
-    {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), CRYSTAL_HEADBUTT_SET_KANTO},
-    {MAP_GROUP(ROUTE33), MAP_NUM(ROUTE33), CRYSTAL_HEADBUTT_SET_TOWN},
-};
 
 const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE29) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_29)
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 13, 2, 11, 0},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 14, 2, 12, 0},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 15, 2, 13, 0},
@@ -154,6 +90,9 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 44, 15, 34, 13},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 32, 21, 24, 17},
     {MAP_GROUP(ROUTE29), MAP_NUM(ROUTE29), 33, 21, 25, 17},
+#endif
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE30) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_30)
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 14, 2, 12, 2},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 15, 2, 13, 2},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 16, 2, 14, 2},
@@ -167,6 +106,9 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 10, 14, 7, 14},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 13, 16, 10, 16},
     {MAP_GROUP(ROUTE30), MAP_NUM(ROUTE30), 14, 16, 11, 16},
+#endif
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE31) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_31)
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 15, 4, 13, 4},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 16, 4, 14, 4},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 17, 4, 15, 4},
@@ -179,6 +121,9 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 33, 15, 27, 13},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 25, 16, 21, 14},
     {MAP_GROUP(ROUTE31), MAP_NUM(ROUTE31), 25, 17, 21, 15},
+#endif
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE32) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_32)
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 12, 24, 11, 19},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 12, 25, 9, 22},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 10, 28, 8, 23},
@@ -207,8 +152,13 @@ const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[] = {
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 11, 83, 12, 76},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 12, 83, 13, 76},
     {MAP_GROUP(ROUTE32), MAP_NUM(ROUTE32), 16, 90, 12, 77},
+#endif
+// Old CrystalDust geometry; unused once the converter marks the map exact.
+#if defined(MAP_ROUTE33) && !defined(CRYSTAL_EXACT_LAYOUT_ROUTE_33)
     {MAP_GROUP(ROUTE33), MAP_NUM(ROUTE33), 4, 10, 4, 10},
     {MAP_GROUP(ROUTE33), MAP_NUM(ROUTE33), 5, 10, 5, 10},
+#endif
+    {0xFF, 0xFF, 0, 0, 0, 0}, // terminator; never matches a real map
 };
 const u16 gCrystalHeadbuttTreeMappingCount = sizeof(gCrystalHeadbuttTreeMappings) / sizeof(gCrystalHeadbuttTreeMappings[0]);
 #endif

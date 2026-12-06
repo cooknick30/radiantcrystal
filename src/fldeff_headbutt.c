@@ -27,19 +27,17 @@ bool8 CrystalGetOpeningHeadbuttInfo(u8 *set, u8 *score)
     if (mapSet == CRYSTAL_HEADBUTT_SET_NONE)
         return FALSE;
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    if (mapSet == CRYSTAL_HEADBUTT_SET_FOREST
-     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ROUTE34)
-      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ROUTE34)))
+    if (!CrystalHeadbuttMapHasRelocations(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
     {
+        // Maps converted 1:1 from Crystal (and Ilex/Route 34, which keep GBA
+        // geometry) use the tree's own coordinates. GBA coords carry a 7-tile
+        // border; Crystal scores (x + 4, y + 4).
         if (!MetatileBehavior_IsHeadbuttTree(MapGridGetMetatileBehaviorAt(x, y)))
             return FALSE;
         if (set != NULL)
             *set = mapSet;
         if (score != NULL)
             *score = CrystalHeadbuttScore(x - 7 + 4, y - 7 + 4, GetPlayerTrainerIdOnesDigit());
-        // These two maps still use adapted GBA geometry. The byte algorithm,
-        // source encounter sets and levels are restored; source tree identity
-        // equivalence requires a reviewed terrain mapping, not a stretch guess.
         return TRUE;
     }
     // GBA currentCoords include a seven-tile border. Crystal's scoring uses

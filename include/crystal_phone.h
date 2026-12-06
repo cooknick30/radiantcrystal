@@ -23,6 +23,8 @@ u8 CrystalPhoneGetFishingSwarm(void);
 void CrystalPhoneActivateFishingSwarm(u8 selector);
 bool8 CrystalPhoneDunsparceSwarmActive(u8 group, u8 map);
 void CrystalPhoneActivateDunsparceSwarm(void);
+bool8 CrystalPhoneYanmaSwarmActive(void);
+void CrystalPhoneActivateYanmaSwarm(void);
 void CrystalPhoneStartCanonicalScript(const struct PhoneContact *contact, bool8 incoming);
 void CrystalPhoneNextMessage(const struct PhoneContact *contact, bool8 incoming);
 const u8 *CrystalPhoneCurrentMessage(void);

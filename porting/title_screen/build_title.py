@@ -13,7 +13,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gbaimg as G
-import art_backdrop, art_portrait, art_logo, art_small
+import art_backdrop, art_portrait, art_fullbody, art_logo, art_small
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'graphics', 'title_screen', 'radiant')
@@ -23,7 +23,7 @@ PAL_SUICUNE, PAL_LOGO, PAL_SUB = 4, 5, 7
 LOGO_ROWS = 9
 PK_X, PK_Y = 4, 0          # wordmark inside the logo layer
 SUB_Y = 56
-PORTRAIT_X, PORTRAIT_Y = 130, 36          # multiple of 4 / 8 handled below
+PORTRAIT_X, PORTRAIT_Y = 118, 58          # multiple of 4 / 8 handled below
 LOGO_X, LOGO_Y = 0, 4
 
 
@@ -78,8 +78,8 @@ def main():
     bd_map = G.build_map(bidx, btp, ts0)
     G.preview(bidx, bpals, btp, 1).save(os.path.join(OUT, 'backdrop.png'))
 
-    # --- Suicune portrait (BG2), same char block ---
-    por = art_portrait.portrait()
+    # --- full-body Suicune (BG2), same char block ---
+    por = art_fullbody.fullbody()
     pidx = place(por, 240, 160, PORTRAIT_X, PORTRAIT_Y)
     n_before = len(ts0.tiles)
     por_map = G.build_map(pidx, np.full((20, 30), PAL_SUICUNE), ts0)
@@ -101,7 +101,7 @@ def main():
     ph, pw = pidx_logo.shape
     canvas[PK_Y:PK_Y + ph, PK_X:PK_X + pw] = pidx_logo
     sh_, sw_ = sub.shape
-    sub_x = PK_X + (pw - sw_) // 2
+    sub_x = PK_X + 4
     canvas[SUB_Y:SUB_Y + sh_, sub_x:sub_x + sw_] = sub
     palnum[SUB_Y // 8:] = PAL_SUB
     assert (PK_Y + ph) <= (SUB_Y // 8) * 8, 'wordmark and subtitle must not share tile rows'

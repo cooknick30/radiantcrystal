@@ -72,12 +72,13 @@ CeladonGameCornerFisherScript::
 	checkitem ITEM_COIN_CASE, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq CeladonGameCornerFisherScript_NoCoinCase
-	@ TODO: checkcoins MAX_COINS - 1
+	setvar VAR_0x8004, 9998
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 0
 	goto_if_eq CeladonGameCornerFisherScript_FullCoinCase
 	bufferstring 1, CeladonGameCornerFisherScript_coinname
 	call CeladonGameCornerFisherScript_GiveCoins_Call
-	@ TODO: givecoins 18
+	addcoins 18
 	setflag FLAG_GOT_COINS_FROM_GAMBLER_AT_CELADON
 	goto CeladonGameCornerFisherScript_GotCoins
 
@@ -141,7 +142,7 @@ CeladonGameCornerGrampsScript::
 
 CeladonGameCornerCardFlipScript::
 	lockall
-	@ TODO: special CardFlip
+	call Crystal_EventScript_CardFlip
 	closemessage
 	releaseall
 	end
@@ -151,7 +152,7 @@ CeladonGameCornerSodaCanScript::
 	message CeladonGameCornerSodaCanText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special CardFlip
+	call Crystal_EventScript_CardFlip
 	closemessage
 	releaseall
 	end
@@ -163,14 +164,14 @@ CeladonGameCornerLuckySlotMachineScript::
 	compare VAR_RESULT, 0
 	goto_if_eq CeladonGameCornerSlotMachineScript
 	setvar VAR_RESULT, 0
-	@ TODO: special SlotMachine
+	call Crystal_EventScript_SlotMachine
 	closemessage
 	releaseall
 	end
 
 CeladonGameCornerSlotMachineScript::
 	setvar VAR_RESULT, 1
-	@ TODO: special SlotMachine
+	call Crystal_EventScript_SlotMachine
 	closemessage
 	releaseall
 	end

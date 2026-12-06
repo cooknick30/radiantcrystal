@@ -211,6 +211,8 @@ LakeOfRage_RedGyarados_NotBeaten::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_RED_SCALE
+	call Crystal_EventScript_ItemNotify
 	closemessage
 	setvar VAR_RESULT, 0
 	clearflag FLAG_LAKE_OF_RAGE_LANCE

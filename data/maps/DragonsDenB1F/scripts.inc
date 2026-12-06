@@ -47,6 +47,8 @@ DragonsDenB1FDragonFangScript::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_DRAGON_FANG
+	call Crystal_EventScript_ItemNotify
 	closemessage
 	releaseall
 	end
@@ -186,6 +188,8 @@ DragonsDenB1F_ClairScene::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	setvar VAR_0x8000, ITEM_TM24_DRAGONBREATH
+	call Crystal_EventScript_ItemNotify
 	setflag FLAG_GOT_TM24_DRAGONBREATH
 	message DragonsDenB1F_ClairText_DescribeDragonbreathDragonDen
 	waitmessage

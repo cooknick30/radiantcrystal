@@ -42,7 +42,7 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_NoCoinCase::
 
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop::
-	@ TODO: special DisplayCoinCaseBalance
+	special Crystal_DisplayCoinCaseBalance
 	multichoicedefault 0, 2, MULTI_CRYSTAL_CELADONPRIZEROOM_TMMENUHEADER, 0, FALSE
 	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
@@ -55,7 +55,8 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop::
 
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_DoubleTeam::
-	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_TM32_COINS
+	setvar VAR_0x8004, 1500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughcoins
 	bufferitemname 0, ITEM_TM32_DOUBLE_TEAM
@@ -65,11 +66,12 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_DoubleTeam::
 	additem ITEM_TM32_DOUBLE_TEAM, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughroom
-	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_TM32_COINS
+	removecoins 1500
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_purchased
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_Psychic::
-	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_TM29_COINS
+	setvar VAR_0x8004, 3500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughcoins
 	bufferitemname 0, ITEM_TM29_PSYCHIC
@@ -79,11 +81,12 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_Psychic::
 	additem ITEM_TM29_PSYCHIC, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughroom
-	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_TM29_COINS
+	removecoins 3500
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_purchased
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_HyperBeam::
-	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_TM15_COINS
+	setvar VAR_0x8004, 7500
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughcoins
 	bufferitemname 0, ITEM_TM15_HYPER_BEAM
@@ -93,7 +96,7 @@ CeladonGameCornerPrizeRoom_CeladonPrizeRoom_tmcounterloop_HyperBeam::
 	additem ITEM_TM15_HYPER_BEAM, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughroom
-	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_TM15_COINS
+	removecoins 7500
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_purchased
 
 CeladonGameCornerPrizeRoom_CeladonPrizeRoom_CancelPurchaseScript::
@@ -153,7 +156,7 @@ CeladonGameCornerPrizeRoomPokemonVendor::
 CeladonGameCornerPrizeRoomPokemonVendor_loop::
 	message CeladonGameCornerPrizeRoom_CeladonPrizeRoom_AskWhichPrizeText
 	waitmessage
-	@ TODO: special DisplayCoinCaseBalance
+	special Crystal_DisplayCoinCaseBalance
 	multichoicedefault 0, 2, MULTI_CRYSTAL_CELADONGAMECORNERPRIZEROOMPOKEMONVENDOR_MENUHEADER, 0, FALSE
 	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
@@ -165,7 +168,8 @@ CeladonGameCornerPrizeRoomPokemonVendor_loop::
 	goto CeladonGameCornerPrizeRoom_CeladonPrizeRoom_CancelPurchaseScript
 
 CeladonGameCornerPrizeRoomPokemonVendor_Pikachu::
-	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
+	setvar VAR_0x8004, 2222
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughcoins
 	getpartysize
@@ -181,14 +185,14 @@ CeladonGameCornerPrizeRoomPokemonVendor_Pikachu::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 25
-	@ TODO: special GameCornerPrizeMonCheckDex
 	givemon SPECIES_PIKACHU, 25, ITEM_NONE
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
+	removecoins 2222
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop
 
 CeladonGameCornerPrizeRoomPokemonVendor_Porygon::
-	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
+	setvar VAR_0x8004, 5555
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughcoins
 	getpartysize
@@ -204,14 +208,14 @@ CeladonGameCornerPrizeRoomPokemonVendor_Porygon::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 137
-	@ TODO: special GameCornerPrizeMonCheckDex
 	givemon SPECIES_PORYGON, 15, ITEM_NONE
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
+	removecoins 5555
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop
 
 CeladonGameCornerPrizeRoomPokemonVendor_Larvitar::
-	@ TODO: checkcoins CELADONGAMECORNERPRIZEROOM_LARVITAR_COINS
+	setvar VAR_0x8004, 8888
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq CeladonGameCornerPrizeRoom_CeladonPrizeRoom_notenoughcoins
 	getpartysize
@@ -227,8 +231,7 @@ CeladonGameCornerPrizeRoomPokemonVendor_Larvitar::
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 246
-	@ TODO: special GameCornerPrizeMonCheckDex
 	givemon SPECIES_LARVITAR, 40, ITEM_NONE
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: takecoins CELADONGAMECORNERPRIZEROOM_LARVITAR_COINS
+	removecoins 8888
 	goto CeladonGameCornerPrizeRoomPokemonVendor_loop

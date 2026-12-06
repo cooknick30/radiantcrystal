@@ -643,3 +643,8 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_HoOhChamber
 	def_special Crystal_OmanyteChamber
 	def_special Crystal_GetUnownCount
+	def_special Crystal_CheckCoins
+	def_special Crystal_DisplayCoinCaseBalance
+	def_special Crystal_DisplayMoneyAndCoinBalance
+	def_special Crystal_CheckCoinsAndCoinCase
+	def_special Crystal_PlaySlotMachine

@@ -797,6 +797,8 @@ ElmsLab_AideScript_GiveYouBalls_Call::
 	message ElmsLab_AideText_ExplainBalls
 	waitmessage
 	waitbuttonpress
+	setvar VAR_0x8000, ITEM_POKE_BALL
+	call Crystal_EventScript_ItemNotify
 	closemessage
 	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
 	return

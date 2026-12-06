@@ -16,7 +16,7 @@ KurtsHouseCelebiStatue::
 KurtsHouseKurtCallback_Callback::
 	goto_if_unset FLAG_CLEARED_SLOWPOKE_WELL, KurtsHouseKurtCallback_Done_Callback
 	goto_if_set FLAG_FOREST_IS_RESTLESS, KurtsHouseKurtCallback_Done_Callback
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouseKurtCallback_MakingBalls_Callback
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouseKurtCallback_MakingBalls_Callback
 	setflag FLAG_KURTS_HOUSE_KURT_2
 	clearflag FLAG_KURTS_HOUSE_KURT_1
 	setflag FLAG_KURTS_HOUSE_GRANDDAUGHTER_2
@@ -110,7 +110,7 @@ KurtsHouse_Kurt1_WaitForApricorns::
 	end
 
 KurtsHouse_Kurt1_GiveLevelBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -121,7 +121,7 @@ KurtsHouse_Kurt1_GiveLevelBall::
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveLureBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -132,7 +132,7 @@ KurtsHouse_Kurt1_GiveLureBall::
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveMoonBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -143,7 +143,7 @@ KurtsHouse_Kurt1_GiveMoonBall::
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveFriendBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -154,7 +154,7 @@ KurtsHouse_Kurt1_GiveFriendBall::
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveFastBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -165,7 +165,7 @@ KurtsHouse_Kurt1_GiveFastBall::
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveHeavyBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -176,7 +176,7 @@ KurtsHouse_Kurt1_GiveHeavyBall::
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveLoveBall::
-	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
@@ -197,7 +197,7 @@ KurtsHouse_Kurt1_CanGiveGSBallToKurt::
 	closemessage
 	setflag FLAG_GAVE_GS_BALL_TO_KURT
 	removeitem ITEM_GS_BALL, 1
-	setflag FLAG_DAILY_KURT_MAKING_BALLS
+	setflag FLAG_ENGINE_KURT_MAKING_BALLS
 	releaseall
 	end
 
@@ -241,7 +241,7 @@ KurtsHouse_Kurt1__ThatTurnedOutGreat::
 	goto KurtsHouse_Kurt1_ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GaveGSBallToKurt::
-	goto_if_unset FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NotMakingBalls
+	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NotMakingBalls
 	message KurtsHouseKurtImCheckingItNowText
 	waitmessage
 	waitbuttonpress
@@ -409,7 +409,7 @@ KurtsHouse_Kurt1_Pnk::
 
 KurtsHouse_Kurt1_GaveKurtApricorns::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
-	setflag FLAG_DAILY_KURT_MAKING_BALLS
+	setflag FLAG_ENGINE_KURT_MAKING_BALLS
 	goto KurtsHouse_Kurt1_WaitForApricorns
 
 

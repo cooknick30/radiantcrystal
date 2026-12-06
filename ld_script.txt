@@ -218,6 +218,7 @@ SECTIONS {
         src/slot_machine.o(.text);
         src/crystal_slots_core.o(.text);
         src/crystal_slots.o(.text);
+        src/crystal_game_corner.o(.text);
         src/contest_painting.o(.text);
         src/battle_ai_script_commands.o(.text);
         src/trader.o(.text);

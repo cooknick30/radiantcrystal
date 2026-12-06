@@ -232,13 +232,14 @@ GoldenrodCity_MoveTutorScript::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodCity_MoveTutorScript_Refused
-	@ TODO: special DisplayCoinCaseBalance
+	special Crystal_DisplayCoinCaseBalance
 	message GoldenrodCityMoveTutorAsk4000CoinsOkayText
 	waitmessage
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq GoldenrodCity_MoveTutorScript_Refused2
-	@ TODO: checkcoins 4000
+	setvar VAR_0x8004, 4000
+	specialvar VAR_RESULT, Crystal_CheckCoins
 	compare VAR_RESULT, 2
 	goto_if_eq GoldenrodCity_MoveTutorScript_NotEnoughMoney
 	message GoldenrodCityMoveTutorWhichMoveShouldITeachText
@@ -284,7 +285,7 @@ GoldenrodCity_MoveTutorScript_Flamethrower::
 	setvar VAR_RESULT, 1
 	message GoldenrodCityMoveTutorMoveText
 	waitmessage
-	@ TODO: special MoveTutor
+	call Crystal_EventScript_MoveTutor
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodCity_MoveTutorScript_TeachMove
 	goto GoldenrodCity_MoveTutorScript_Incompatible
@@ -293,7 +294,7 @@ GoldenrodCity_MoveTutorScript_Thunderbolt::
 	setvar VAR_RESULT, 2
 	message GoldenrodCityMoveTutorMoveText
 	waitmessage
-	@ TODO: special MoveTutor
+	call Crystal_EventScript_MoveTutor
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodCity_MoveTutorScript_TeachMove
 	goto GoldenrodCity_MoveTutorScript_Incompatible
@@ -302,7 +303,7 @@ GoldenrodCity_MoveTutorScript_IceBeam::
 	setvar VAR_RESULT, 3
 	message GoldenrodCityMoveTutorMoveText
 	waitmessage
-	@ TODO: special MoveTutor
+	call Crystal_EventScript_MoveTutor
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodCity_MoveTutorScript_TeachMove
 	goto GoldenrodCity_MoveTutorScript_Incompatible
@@ -323,10 +324,10 @@ GoldenrodCity_MoveTutorScript_TeachMove::
 	message GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
 	waitmessage
 	waitbuttonpress
-	@ TODO: takecoins 4000
+	removecoins 4000
 	waitse
 	playse SE_SHOP
-	@ TODO: special DisplayCoinCaseBalance
+	special Crystal_DisplayCoinCaseBalance
 	message GoldenrodCityMoveTutorFarewellKidText
 	waitmessage
 	waitbuttonpress

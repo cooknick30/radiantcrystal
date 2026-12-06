@@ -24,7 +24,7 @@ script DayCareSign {
 
 raw `
 Route34EggCheckCallback_Callback::
-	goto_if_set FLAG_PENDING_DAYCARE_EGG, Route34EggCheckCallback_PutDayCareManOutside_Callback
+	goto_if_set FLAG_ENGINE_DAY_CARE_MAN_HAS_EGG, Route34EggCheckCallback_PutDayCareManOutside_Callback
 	clearflag FLAG_DAY_CARE_MAN_IN_DAY_CARE
 	setflag FLAG_DAY_CARE_MAN_ON_ROUTE_34
 	goto Route34EggCheckCallback_CheckMon1_Callback
@@ -171,7 +171,7 @@ Route34_DayCareManScript_Outside::
 	closemessage
 	compare VAR_RESULT, 1
 	goto_if_eq Route34_DayCareManScript_Outside_end_fail
-	clearflag FLAG_PENDING_DAYCARE_EGG
+	clearflag FLAG_ENGINE_DAY_CARE_MAN_HAS_EGG
 	specialvar VAR_RESULT, Crystal_GetPlayerFacing
 	compare VAR_RESULT, 3
 	goto_if_eq Route34_DayCareManScript_Outside_walk_around_player

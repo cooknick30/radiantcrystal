@@ -497,15 +497,15 @@ Crystal_Std_InitializeEventsScript::
 	setflag FLAG_BATTLE_TOWER_OPEN_CIVILIANS
 	setflag FLAG_ENGINE_ROCKET_SIGNAL_ON_CH20
 	setflag FLAG_ENGINE_ROCKETS_IN_MAHOGANY
-	@ variablesprite SPRITE_WEIRD_TREE, SPRITE_SUDOWOODO: variable sprites keep their first look for now
-	@ variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_RIVAL: variable sprites keep their first look for now
-	@ variablesprite SPRITE_AZALEA_ROCKET, SPRITE_ROCKET: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: variable sprites keep their first look for now
-	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_SUDOWOODO
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_RIVAL
+	setvar VAR_OBJ_GFX_ID_B, OBJ_EVENT_GFX_ROCKET_GRUNT_M
+	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: this variable sprite keeps its first look for now
 	setflag FLAG_FOUND_MACHINE_PART_IN_CERULEAN_GYM
 	setflag FLAG_CERULEAN_GYM_ROCKET
 	setflag FLAG_ROUTE_24_ROCKET
@@ -636,15 +636,15 @@ Crystal_Std_InitializeEventsScript_Call::
 	setflag FLAG_BATTLE_TOWER_OPEN_CIVILIANS
 	setflag FLAG_ENGINE_ROCKET_SIGNAL_ON_CH20
 	setflag FLAG_ENGINE_ROCKETS_IN_MAHOGANY
-	@ variablesprite SPRITE_WEIRD_TREE, SPRITE_SUDOWOODO: variable sprites keep their first look for now
-	@ variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_RIVAL: variable sprites keep their first look for now
-	@ variablesprite SPRITE_AZALEA_ROCKET, SPRITE_ROCKET: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: variable sprites keep their first look for now
-	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: variable sprites keep their first look for now
-	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_SUDOWOODO
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_RIVAL
+	setvar VAR_OBJ_GFX_ID_B, OBJ_EVENT_GFX_ROCKET_GRUNT_M
+	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: this variable sprite keeps its first look for now
 	setflag FLAG_FOUND_MACHINE_PART_IN_CERULEAN_GYM
 	setflag FLAG_CERULEAN_GYM_ROCKET
 	setflag FLAG_ROUTE_24_ROCKET

@@ -111,7 +111,7 @@ Route36_WateredWeirdTreeScript::
 	compare VAR_RESULT, 2
 	goto_if_eq Route36_DidntCatchSudowoodo
 	removeobject 3
-	@ variablesprite SPRITE_WEIRD_TREE, SPRITE_TWIN: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_LITTLE_GIRL
 	releaseall
 	end
 
@@ -121,7 +121,7 @@ Route36_DidntCatchSudowoodo::
 	applymovement 3, Route36_WeirdTreeMovement_Flee
 	waitmovement 0
 	removeobject 3
-	@ variablesprite SPRITE_WEIRD_TREE, SPRITE_TWIN: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_LITTLE_GIRL
 	releaseall
 	end
 

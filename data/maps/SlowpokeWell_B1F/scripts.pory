@@ -59,7 +59,7 @@ SlowpokeWellB1F_TrainerGruntM1_Script::
 	waitbuttonpress
 	closemessage
 	setflag FLAG_CLEARED_SLOWPOKE_WELL
-	@ variablesprite SPRITE_AZALEA_ROCKET, SPRITE_RIVAL: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_B, OBJ_EVENT_GFX_RIVAL
 	setvar VAR_SCENE_AZALEA_TOWN, SCENE_AZALEATOWN_RIVAL_BATTLE
 	clearflag FLAG_ILEX_FOREST_APPRENTICE
 	clearflag FLAG_ILEX_FOREST_FARFETCHD

@@ -43,7 +43,7 @@ CopycatsHouse2F_Copycat::
 	applymovement 1, CopycatsHouse2F_CopycatSpinAroundMovementData
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_CHRIS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_CHRIS: this variable sprite keeps its first look for now
 	goto CopycatsHouse2F_Copycat_Default_Merge_1
 
 CopycatsHouse2F_Copycat_GotPass::
@@ -53,7 +53,7 @@ CopycatsHouse2F_Copycat_GotPass::
 	applymovement 1, CopycatsHouse2F_CopycatSpinAroundMovementData
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_CHRIS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_CHRIS: this variable sprite keeps its first look for now
 	goto CopycatsHouse2F_Copycat_GotPass_Merge_1
 
 CopycatsHouse2F_Copycat_TryGivePassAgain::
@@ -72,7 +72,7 @@ CopycatsHouse2F_Copycat_Default_Female_1::
 	applymovement 6, CopycatsHouse2F_CopycatSpinAroundMovementData
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_KRIS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_KRIS: this variable sprite keeps its first look for now
 	goto CopycatsHouse2F_Copycat_Default_Merge_1
 
 CopycatsHouse2F_CopycatSpinAroundMovementData:
@@ -100,7 +100,7 @@ CopycatsHouse2F_Copycat_GotPass_Female_1::
 	applymovement 6, CopycatsHouse2F_CopycatSpinAroundMovementData
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_KRIS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_KRIS: this variable sprite keeps its first look for now
 	goto CopycatsHouse2F_Copycat_GotPass_Merge_1
 
 CopycatsHouse2F_Copycat_GotPass_Merge_1::
@@ -198,7 +198,7 @@ CopycatsHouse2F_Copycat_Default_Female_3a::
 
 CopycatsHouse2F_Copycat_Default_Merge_3a::
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
 	message CopycatsHouse2F_CopycatText_QuickMimicking
 	waitmessage
 	waitbuttonpress
@@ -214,7 +214,7 @@ CopycatsHouse2F_Copycat_GotPass_Female_3::
 
 CopycatsHouse2F_Copycat_GotPass_Merge_3::
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
 	message CopycatsHouse2F_CopycatText_ItsAScream
 	waitmessage
 	waitbuttonpress
@@ -228,7 +228,7 @@ CopycatsHouse2F_Copycat_Default_Female_3b::
 
 CopycatsHouse2F_Copycat_Default_Merge_3b::
 	faceplayer
-	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
 	message CopycatsHouse2F_CopycatText_Worried
 	waitmessage
 	waitbuttonpress

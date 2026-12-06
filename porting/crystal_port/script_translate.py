@@ -278,6 +278,11 @@ SPECIALS = {
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
 # 'map': text label b of Crystal map a; 'std': text label b of Crystal's std scripts.
 EXTERNAL_TEXT = True
+# Crystal variable sprites that change during the story -> Emerald's spare variable-graphics slots
+# (B, C and D are not used by any other script).
+VAR_SPRITES = {'SPRITE_AZALEA_ROCKET': 'VAR_OBJ_GFX_ID_B', 'SPRITE_OLIVINE_RIVAL': 'VAR_OBJ_GFX_ID_C',
+               'SPRITE_WEIRD_TREE': 'VAR_OBJ_GFX_ID_D'}
+SPRITE_GFX = None  # set by convert_maps.py: SPRITE_x -> OBJ_EVENT_GFX_y
 TEXT_REGISTRY = OrderedDict()
 
 
@@ -677,7 +682,10 @@ class Translator:
             if cmd == 'encountermusic':
                 return [f'\t@ {ins}: the trainer music plays with the battle'], False
             if cmd == 'variablesprite':
-                return [f'\t@ {ins}: variable sprites keep their first look for now'], False
+                var, gfx = VAR_SPRITES.get(a[0]), SPRITE_GFX(a[1]) if SPRITE_GFX else None
+                if var and gfx:
+                    return [f'\tsetvar {var}, {gfx}'], False
+                return [f'\t@ {ins}: this variable sprite keeps its first look for now'], False
             return [], False
         if cmd in ('writetext', 'farwritetext'):
             t = self.text_ref(a[0], full)

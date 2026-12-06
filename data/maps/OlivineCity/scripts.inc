@@ -112,7 +112,7 @@ OlivineCityRivalSceneTop::
 	setvar VAR_SCENE_OLIVINE_CITY, SCENE_OLIVINECITY_NOOP
 	removeobject 4
 	fadedefaultbgm
-	@ variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_SWIMMER_M
 	releaseall
 	end
 
@@ -169,7 +169,7 @@ OlivineCityRivalSceneBottom::
 	removeobject 4
 	setvar VAR_SCENE_OLIVINE_CITY, SCENE_OLIVINECITY_NOOP
 	fadedefaultbgm
-	@ variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY: variable sprites keep their first look for now
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_SWIMMER_M
 	releaseall
 	end
 

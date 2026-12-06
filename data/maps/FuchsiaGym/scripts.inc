@@ -18,10 +18,10 @@ FuchsiaGymJanineScript::
 	setflag FLAG_BEAT_LASS_LINDA
 	setflag FLAG_BEAT_PICNICKER_CINDY
 	setflag FLAG_BEAT_CAMPER_BARRY
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_LASS: variable sprites keep their first look for now
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_YOUNGSTER: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_LASS: this variable sprite keeps its first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_YOUNGSTER: this variable sprite keeps its first look for now
 	message FuchsiaGym_Text_ReceivedSoulBadge
 	waitmessage
 	playfanfare MUS_OBTAIN_BADGE
@@ -79,7 +79,7 @@ FuchsiaGym_LassAliceScript::
 	applymovement 2, FuchsiaGym_Movement_NinjaSpin
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS: this variable sprite keeps its first look for now
 	goto FuchsiaGym_LassAliceScript_AliceUnmasked
 
 FuchsiaGym_LassAliceScript_AliceUnmasked::
@@ -106,7 +106,7 @@ FuchsiaGym_LassAliceScript_AliceAfterScript::
 
 
 FuchsiaGym_LassAliceScript_AliceBecomesJanine::
-	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE: this variable sprite keeps its first look for now
 	releaseall
 	end
 
@@ -117,7 +117,7 @@ FuchsiaGym_LassLindaScript::
 	applymovement 3, FuchsiaGym_Movement_NinjaSpin
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS: this variable sprite keeps its first look for now
 	goto FuchsiaGym_LassLindaScript_LindaUnmasked
 
 FuchsiaGym_LassLindaScript_LindaUnmasked::
@@ -144,7 +144,7 @@ FuchsiaGym_LassLindaScript_LindaAfterScript::
 
 
 FuchsiaGym_LassLindaScript_LindaBecomesJanine::
-	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE: this variable sprite keeps its first look for now
 	releaseall
 	end
 
@@ -155,7 +155,7 @@ FuchsiaGym_PicnickerCindyScript::
 	applymovement 4, FuchsiaGym_Movement_NinjaSpin
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_LASS: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_LASS: this variable sprite keeps its first look for now
 	goto FuchsiaGym_PicnickerCindyScript_CindyUnmasked
 
 FuchsiaGym_PicnickerCindyScript_CindyUnmasked::
@@ -182,7 +182,7 @@ FuchsiaGym_PicnickerCindyScript_CindyAfterScript::
 
 
 FuchsiaGym_PicnickerCindyScript_CindyBecomesJanine::
-	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE: this variable sprite keeps its first look for now
 	releaseall
 	end
 
@@ -193,7 +193,7 @@ FuchsiaGym_CamperBarryScript::
 	applymovement 5, FuchsiaGym_Movement_NinjaSpin
 	waitmovement 0
 	faceplayer
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_YOUNGSTER: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_YOUNGSTER: this variable sprite keeps its first look for now
 	goto FuchsiaGym_CamperBarryScript_BarryUnmasked
 
 FuchsiaGym_CamperBarryScript_BarryUnmasked::
@@ -220,7 +220,7 @@ FuchsiaGym_CamperBarryScript_BarryAfterScript::
 
 
 FuchsiaGym_CamperBarryScript_BarryBecomesJanine::
-	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: variable sprites keep their first look for now
+	@ variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE: this variable sprite keeps its first look for now
 	releaseall
 	end
 

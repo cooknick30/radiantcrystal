@@ -737,7 +737,9 @@ class MapConverter:
         objs = []
         for i, o in enumerate(ev.objects, 1):
             sprite = o['sprite'][len('SPRITE_'):]
-            gfx = OBJECT_SPRITES.get((label, o['script'])) or OBJECT_SPRITES.get((label, i)) or SPRITES.get(sprite)
+            gfx = (OBJECT_SPRITES.get((label, o['script'])) or OBJECT_SPRITES.get((label, i))
+                   or ('VAR_' + st.VAR_SPRITES['SPRITE_' + sprite][-1] if 'SPRITE_' + sprite in st.VAR_SPRITES else None)
+                   or SPRITES.get(sprite))
             if not gfx:
                 gfx = STAND_INS.get(sprite, 'MAN_1')
                 rep.add('Sprites', f'object {i} ({o["script"]}): SPRITE_{sprite} has no GBA sprite; stand-in OBJ_EVENT_GFX_{gfx}')
@@ -1198,6 +1200,14 @@ BRIDGES = {
     },
 }
 
+
+def _sprite_gfx(const):
+    name = const[len('SPRITE_'):]
+    g = SPRITES.get(name) or STAND_INS.get(name)
+    return 'OBJ_EVENT_GFX_' + g if g else None
+
+
+st.SPRITE_GFX = _sprite_gfx
 
 TEXT_REGISTRY_PATH = 'porting/crystal_port/text_labels.tsv'
 

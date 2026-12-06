@@ -73,7 +73,7 @@ COLLISION = {
     'LONG_GRASS': ('MB_LONG_GRASS', False, 3),
     'WATER': WATER, 'WATER_21': WATER,
     'BUOY': ('MB_NORMAL', True, 1),
-    'WHIRLPOOL': ('MB_NORMAL', True, 1),  # needs Whirlpool support
+    'WHIRLPOOL': ('MB_WHIRLPOOL', True, 1),  # cleared with the Whirlpool field move
     'WATERFALL': ('MB_WATERFALL', False, 1),
     'WATERFALL_UP': ('MB_WATERFALL', False, 1),
     'ICE': ('MB_ICE', False, 3),
@@ -649,9 +649,9 @@ class MapConverter:
                 for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
                     grid[by * 2 + dy][bx * 2 + dx] = entry(b, qi)
                     cname = ts['block_quads'][b][qi][1]
-                    if cname in ('CUT_TREE', 'WHIRLPOOL'):
+                    if cname == 'CUT_TREE':
                         rep.add('Field moves', f'{cname} square at ({bx * 2 + dx},{by * 2 + dy}) is solid until '
-                                f'{"Cut" if cname == "CUT_TREE" else "Whirlpool"} is wired up')
+                                'Cut is wired up')
 
         grid = variant_grid(ts, grid)
 
@@ -878,7 +878,7 @@ def item_const(repo, name):
     """Engine ITEM_ constant for a Crystal item name, or None."""
     name = name.strip()
     if name.startswith('TM_') or name.startswith('HM_'):
-        move = name[3:]
+        move = re.sub(r'_M$', '', name[3:])  # TM_PSYCHIC_M: Crystal's _M keeps it apart from the PSYCHIC type
         for it in repo.items:
             if re.fullmatch(r'ITEM_%s\d\d_%s' % (name[:2], move), it):
                 return it

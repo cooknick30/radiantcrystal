@@ -50,7 +50,8 @@ Route14_TrainerPokefanmTrevor_Script::
 Route14_Kim::
 	lock
 	faceplayer
-	@ TODO: trade NPC_TRADE_KIM
+	setvar VAR_0x8008, 5  @ NPC_TRADE_KIM
+	call Crystal_EventScript_NPCTrade
 	waitbuttonpress
 	closemessage
 	releaseall

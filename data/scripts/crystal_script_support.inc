@@ -149,3 +149,125 @@ Crystal_EventScript_WarpCheck::
 	waitstate
 Crystal_EventScript_WarpCheck_None:
 	return
+
+@ special BillsGrandfather: pick a party Pokémon. VAR_RESULT is its species
+@ (0 if cancelled), STR_VAR_1 its name.
+Crystal_EventScript_BillsGrandfather::
+	special ChoosePartyMon
+	waitstate
+	specialvar VAR_RESULT, Crystal_BillsGrandfather
+	return
+
+@ special DaisysGrooming: VAR_RESULT 0 cancelled, 1 an Egg, 2 groomed (STR_VAR_1 its nickname).
+Crystal_EventScript_DaisysGrooming::
+	special ChoosePartyMon
+	waitstate
+	specialvar VAR_RESULT, Crystal_DaisysGrooming
+	return
+
+@ special NameRater: Crystal's _NameRater (engine/events/name_rater.asm) with the
+@ engine's party menu and naming screen. The last text stays on screen.
+Crystal_EventScript_NameRater::
+	message Crystal_Text_NameRaterHelloText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, NO
+	goto_if_eq Crystal_EventScript_NameRater_ComeAgain
+	message Crystal_Text_NameRaterWhichMonText
+	waitmessage
+	waitbuttonpress
+	special ChoosePartyMon
+	waitstate
+	compare VAR_0x8004, 0xFF
+	goto_if_eq Crystal_EventScript_NameRater_ComeAgain
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	compare VAR_RESULT, SPECIES_EGG
+	goto_if_eq Crystal_EventScript_NameRater_Egg
+	bufferpartymonnick 0, VAR_0x8004
+	specialvar VAR_RESULT, Crystal_NameRaterIsTraded
+	compare VAR_RESULT, TRUE
+	goto_if_eq Crystal_EventScript_NameRater_Traded
+	message Crystal_Text_NameRaterBetterNameText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, NO
+	goto_if_eq Crystal_EventScript_NameRater_ComeAgain
+	message Crystal_Text_NameRaterWhatNameText
+	waitmessage
+	waitbuttonpress
+	call Common_EventScript_NameReceivedPartyMon
+	specialvar VAR_RESULT, Crystal_NameRaterNameChanged
+	message Crystal_Text_NameRaterNamedText
+	waitmessage
+	waitbuttonpress
+	compare VAR_RESULT, FALSE
+	goto_if_eq Crystal_EventScript_NameRater_SameName
+	message Crystal_Text_NameRaterFinishedText
+	waitmessage
+	return
+
+Crystal_EventScript_NameRater_SameName:
+	message Crystal_Text_NameRaterSameNameText
+	waitmessage
+	return
+
+Crystal_EventScript_NameRater_Traded:
+	message Crystal_Text_NameRaterPerfectNameText
+	waitmessage
+	return
+
+Crystal_EventScript_NameRater_Egg:
+	message Crystal_Text_NameRaterEggText
+	waitmessage
+	return
+
+Crystal_EventScript_NameRater_ComeAgain:
+	message Crystal_Text_NameRaterComeAgainText
+	waitmessage
+	return
+
+@ trade NPC_TRADE_*: Crystal's NPCTrade (engine/events/npc_trade.asm). VAR_0x8008 is
+@ the trade; src/crystal_script_specials.c has Crystal's trade table and texts.
+@ VAR_0x8009 picks the text: 0 intro, 1 cancel, 2 wrong, 3 complete, 4 after.
+@ The last text stays on screen.
+Crystal_EventScript_NPCTrade::
+	specialvar VAR_RESULT, Crystal_NPCTradeInfo
+	setvar VAR_0x8009, 4
+	compare VAR_RESULT, TRUE
+	goto_if_eq Crystal_EventScript_NPCTrade_Text
+	setvar VAR_0x8009, 0
+	special Crystal_NPCTradeText
+	message gStringVar4
+	waitmessage
+	yesnobox 20, 8
+	setvar VAR_0x8009, 1
+	compare VAR_RESULT, NO
+	goto_if_eq Crystal_EventScript_NPCTrade_Text
+	special ChoosePartyMon
+	waitstate
+	compare VAR_0x8004, 0xFF
+	goto_if_eq Crystal_EventScript_NPCTrade_Text
+	copyvar VAR_0x8005, VAR_0x8004
+	specialvar VAR_RESULT, Crystal_NPCTradeCheckMon
+	setvar VAR_0x8009, 2
+	compare VAR_RESULT, FALSE
+	goto_if_eq Crystal_EventScript_NPCTrade_Text
+	message Crystal_Text_NPCTradeCableText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	special CreateInGameTradePokemon
+	special DoInGameTradeScene
+	waitstate
+	specialvar VAR_RESULT, Crystal_NPCTradeInfo
+	message Crystal_Text_NPCTraded
+	waitmessage
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	setvar VAR_0x8009, 3
+Crystal_EventScript_NPCTrade_Text:
+	specialvar VAR_RESULT, Crystal_NPCTradeInfo
+	special Crystal_NPCTradeText
+	message gStringVar4
+	waitmessage
+	return

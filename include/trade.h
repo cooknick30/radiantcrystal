@@ -23,5 +23,6 @@ void InitTradeSequenceBgGpuRegs(void);
 void LinkTradeDrawWindow(void);
 void InitTradeBg(void);
 void DrawTextOnTradeWindow(u8, const u8 *, u8);
+u16 GetInGameTradeOfferedSpecies(u8 whichInGameTrade);
 
 #endif //GUARD_TRADE_H

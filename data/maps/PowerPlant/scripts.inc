@@ -194,7 +194,8 @@ PowerPlantManager_NoRoom::
 PowerPlant_Forest::
 	lock
 	faceplayer
-	@ TODO: trade NPC_TRADE_FOREST
+	setvar VAR_0x8008, 6  @ NPC_TRADE_FOREST
+	call Crystal_EventScript_NPCTrade
 	waitbuttonpress
 	closemessage
 	releaseall

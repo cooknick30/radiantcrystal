@@ -30,7 +30,8 @@ PewterPokecenter1F_PewterJigglypuff::
 PewterPokecenter1F_Chris::
 	lock
 	faceplayer
-	@ TODO: trade NPC_TRADE_CHRIS
+	setvar VAR_0x8008, 4  @ NPC_TRADE_CHRIS
+	call Crystal_EventScript_NPCTrade
 	waitbuttonpress
 	closemessage
 	releaseall

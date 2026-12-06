@@ -5,7 +5,7 @@ LavenderNameRater_MapScripts::
 LavenderNameRater::
 	lock
 	faceplayer
-	@ TODO: special NameRater
+	call Crystal_EventScript_NameRater
 	waitbuttonpress
 	closemessage
 	releaseall

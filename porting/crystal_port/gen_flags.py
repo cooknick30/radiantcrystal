@@ -84,6 +84,12 @@ def main():
             continue
         out.append(f'#define {engine_flag(e):<60} (CRYSTAL_FLAGS_START + 0x{n:03X})')
         n += 1
+    # Crystal's NPC trades (wTradeFlags): done-flags for the trade command
+    out.append('')
+    out.append('// Crystal NPC trades done (wTradeFlags)')
+    for t in re.findall(r'const (NPC_TRADE_\w+)', open(P('constants/npc_trade_constants.asm')).read()):
+        out.append(f'#define {"FLAG_" + t:<60} (CRYSTAL_FLAGS_START + 0x{n:03X})')
+        n += 1
     if n > CRYSTAL_FLAGS_COUNT:
         raise SystemExit(f'{n} flags exceed {CRYSTAL_FLAGS_COUNT}')
     out += ['', f'#define CRYSTAL_FLAGS_USED {n}', '', '#endif // GUARD_CONSTANTS_CRYSTAL_FLAGS_H', '']

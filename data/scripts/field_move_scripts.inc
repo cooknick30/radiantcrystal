@@ -345,3 +345,44 @@ Text_WantToHeadbutt:
 
 Text_HeadbuttNothing::
 	.string "Nope. Nothing…$"
+
+@ Crystal's Whirlpool field move (see src/fldeff_whirlpool.c)
+EventScript_Whirlpool::
+	lockall
+	checkpartymove MOVE_WHIRLPOOL
+	compare VAR_RESULT, PARTY_SIZE
+	goto_if_eq EventScript_CantWhirlpool
+	setfieldeffectargument 0, VAR_RESULT
+	bufferpartymonnick 0, VAR_RESULT
+	buffermovename 1, MOVE_WHIRLPOOL
+	msgbox Text_WantToWhirlpool, MSGBOX_YESNO
+	compare VAR_RESULT, NO
+	goto_if_eq EventScript_EndWhirlpool
+	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
+	closemessage
+	goto EventScript_DoWhirlpool
+	end
+
+EventScript_UseWhirlpool::
+	lockall
+EventScript_DoWhirlpool:
+	dofieldeffect FLDEFF_USE_WHIRLPOOL
+	waitstate
+	releaseall
+	end
+
+EventScript_CannotUseWhirlpool::
+	lockall
+EventScript_CantWhirlpool:
+	msgbox Text_CantWhirlpool, MSGBOX_DEFAULT
+EventScript_EndWhirlpool:
+	releaseall
+	end
+
+Text_CantWhirlpool:
+	.string "It's a vicious whirlpool!\p"
+	.string "A POKéMON may be able to pass it.$"
+
+Text_WantToWhirlpool:
+	.string "A whirlpool is in the way.\p"
+	.string "Want to use WHIRLPOOL?$"

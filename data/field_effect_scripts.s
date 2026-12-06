@@ -73,6 +73,7 @@ gFieldEffectScriptPointers:: @ 82DB9D4
 	.4byte gFieldEffectScript_DestroyDeoxysRock         @ FLDEFF_DESTROY_DEOXYS_ROCK
 	.4byte gFieldEffectScript_MoveDeoxysRock            @ FLDEFF_MOVE_DEOXYS_ROCK
 	.4byte gFieldEffectScript_UseHeadbutt				@ FLDEFF_USE_HEADBUTT
+	.4byte gFieldEffectScript_UseWhirlpool              @ FLDEFF_USE_WHIRLPOOL
 
 gFieldEffectScript_ExclamationMarkIcon1:: @ 82DBAE0
 	field_eff_loadfadedpalnotint_callnative gFieldEffectObjectPaletteInfo11, FldEff_ExclamationMarkIcon
@@ -347,4 +348,8 @@ gFieldEffectScript_MoveDeoxysRock:: @ 82DBCFF
 
 gFieldEffectScript_UseHeadbutt::
 	field_eff_callnative FldEff_UseHeadbutt
+	field_eff_end
+
+gFieldEffectScript_UseWhirlpool::
+	field_eff_callnative FldEff_UseWhirlpool
 	field_eff_end

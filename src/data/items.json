@@ -577,7 +577,7 @@
       "secondaryId": 0
     },
     {
-      "english": "ELIXIR",
+      "english": "ELIXER",
       "itemId": "ITEM_ELIXIR",
       "price": 3000,
       "holdEffect": "HOLD_EFFECT_NONE",
@@ -593,7 +593,7 @@
       "secondaryId": 0
     },
     {
-      "english": "MAX ELIXIR",
+      "english": "MAX ELIXER",
       "itemId": "ITEM_MAX_ELIXIR",
       "price": 4500,
       "holdEffect": "HOLD_EFFECT_NONE",
@@ -849,19 +849,19 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "RAGECANDYBAR",
+      "itemId": "ITEM_RAGECANDYBAR",
+      "price": 300,
       "holdEffect": "HOLD_EFFECT_NONE",
-      "holdEffectParam": 0,
-      "description_english": "?????",
+      "holdEffectParam": 20,
+      "description_english": "Restores POKéMON\\nHP by 20.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
-      "type": 4,
-      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
-      "battleUsage": 0,
-      "battleUseFunc": "NULL",
+      "type": 1,
+      "fieldUseFunc": "ItemUseOutOfBattle_Medicine",
+      "battleUsage": 1,
+      "battleUseFunc": "ItemUseInBattle_Medicine",
       "secondaryId": 0
     },
     {
@@ -1937,12 +1937,12 @@
       "secondaryId": 0
     },
     {
-      "english": "ORANGE MAIL",
+      "english": "PORTRAITMAIL",
       "itemId": "ITEM_ORANGE_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a cute\\nZIGZAGOON print.\\nIt is to be held by a POKéMON.",
+      "description_english": "MAIL featuring the\\nholder's likeness.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -1953,12 +1953,12 @@
       "secondaryId": 0
     },
     {
-      "english": "HARBOR MAIL",
+      "english": "LITEBLUEMAIL",
       "itemId": "ITEM_HARBOR_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a cute\\nWINGULL print.\\nIt is to be held by a POKéMON.",
+      "description_english": "DRATINI-print\\nMAIL. (HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -1969,12 +1969,12 @@
       "secondaryId": 1
     },
     {
-      "english": "GLITTER MAIL",
+      "english": "LOVELY MAIL",
       "itemId": "ITEM_GLITTER_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a cute\\nPIKACHU print.\\nIt is to be held by a POKéMON.",
+      "description_english": "Heart-print MAIL.\\n(HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -2017,12 +2017,12 @@
       "secondaryId": 4
     },
     {
-      "english": "WAVE MAIL",
+      "english": "SURF MAIL",
       "itemId": "ITEM_WAVE_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a cute\\nWAILMER print.\\nIt is to be held by a POKéMON.",
+      "description_english": "LAPRAS-print MAIL.\\n(HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -2033,12 +2033,12 @@
       "secondaryId": 5
     },
     {
-      "english": "BEAD MAIL",
+      "english": "BLUESKY MAIL",
       "itemId": "ITEM_BEAD_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL to be held by a\\nPOKéMON. It will bear the print of\\nthe POKéMON holding it.",
+      "description_english": "Sky-print MAIL.\\n(HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -2049,12 +2049,12 @@
       "secondaryId": 6
     },
     {
-      "english": "SHADOW MAIL",
+      "english": "MORPH MAIL",
       "itemId": "ITEM_SHADOW_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a cute\\nDUSKULL print.\\nIt is to be held by a POKéMON.",
+      "description_english": "DITTO-print MAIL.\\n(HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -2074,8 +2074,8 @@
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
-      "type": 4,
-      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
+      "type": 0,
+      "fieldUseFunc": "ItemUseOutOfBattle_Mail",
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 8
@@ -2090,19 +2090,19 @@
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
-      "type": 4,
-      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
+      "type": 0,
+      "fieldUseFunc": "ItemUseOutOfBattle_Mail",
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 9
     },
     {
-      "english": "FAB MAIL",
+      "english": "MUSIC MAIL",
       "itemId": "ITEM_FAB_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a\\ngorgeous, extravagant print.\\nIt is to be held by a POKéMON.",
+      "description_english": "NATU-print MAIL.\\n(HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -2113,12 +2113,12 @@
       "secondaryId": 10
     },
     {
-      "english": "RETRO MAIL",
+      "english": "MIRAGE MAIL",
       "itemId": "ITEM_RETRO_MAIL",
       "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A piece of MAIL featuring a print\\nof three cute POKéMON.\\nIt is to be held by a POKéMON.",
+      "description_english": "MEW-print MAIL.\\n(HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -2913,7 +2913,7 @@
       "secondaryId": 0
     },
     {
-      "english": "EXP. SHARE",
+      "english": "EXP.SHARE",
       "itemId": "ITEM_EXP_SHARE",
       "price": 3000,
       "holdEffect": "HOLD_EFFECT_EXP_SHARE",
@@ -3313,7 +3313,7 @@
       "secondaryId": 0
     },
     {
-      "english": "BLACK BELT",
+      "english": "BLACKBELT",
       "itemId": "ITEM_BLACK_BELT",
       "price": 100,
       "holdEffect": "HOLD_EFFECT_FIGHTING_POWER",
@@ -3617,12 +3617,12 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
-      "holdEffect": "HOLD_EFFECT_NONE",
+      "english": "BERSERK GENE",
+      "itemId": "ITEM_BERSERK_GENE",
+      "price": 200,
+      "holdEffect": "HOLD_EFFECT_BERSERK_GENE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "Boosts ATTACK but\\ncauses confusion.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -3633,12 +3633,12 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
-      "holdEffect": "HOLD_EFFECT_NONE",
-      "holdEffectParam": 0,
-      "description_english": "?????",
+      "english": "POLKADOT BOW",
+      "itemId": "ITEM_POLKADOT_BOW",
+      "price": 100,
+      "holdEffect": "HOLD_EFFECT_NORMAL_POWER",
+      "holdEffectParam": 10,
+      "description_english": "Powers up normal-\\ntype moves. (HOLD)",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -3649,12 +3649,12 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "SILVER LEAF",
+      "itemId": "ITEM_SILVER_LEAF",
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "A strange, silver-\\ncolored leaf.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -3665,12 +3665,12 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "GOLD LEAF",
+      "itemId": "ITEM_GOLD_LEAF",
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "A strange, gold-\\ncolored leaf.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -3681,12 +3681,12 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "SLOWPOKETAIL",
+      "itemId": "ITEM_SLOWPOKETAIL",
+      "price": 9800,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "Very tasty. Sell\\nhigh.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -3697,12 +3697,12 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "BRICK PIECE",
+      "itemId": "ITEM_BRICK_PIECE",
+      "price": 50,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "A rare chunk of\\ntile.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
@@ -3713,15 +3713,47 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
+      "english": "NORMAL BOX",
+      "itemId": "ITEM_NORMAL_BOX",
+      "price": 10,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
+      "description_english": "Open it and see\\nwhat's inside.",
       "importance": 0,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_ITEMS",
+      "type": 4,
+      "fieldUseFunc": "ItemUseOutOfBattle_TrophyBox",
+      "battleUsage": 0,
+      "battleUseFunc": "NULL",
+      "secondaryId": 0
+    },
+    {
+      "english": "GORGEOUS BOX",
+      "itemId": "ITEM_GORGEOUS_BOX",
+      "price": 10,
+      "holdEffect": "HOLD_EFFECT_NONE",
+      "holdEffectParam": 0,
+      "description_english": "Open it and see\\nwhat's inside.",
+      "importance": 0,
+      "exitsBagOnUse": 0,
+      "pocket": "POCKET_ITEMS",
+      "type": 4,
+      "fieldUseFunc": "ItemUseOutOfBattle_TrophyBox",
+      "battleUsage": 0,
+      "battleUseFunc": "NULL",
+      "secondaryId": 0
+    },
+    {
+      "english": "SECRETPOTION",
+      "itemId": "ITEM_SECRETPOTION",
+      "price": 0,
+      "holdEffect": "HOLD_EFFECT_NONE",
+      "holdEffectParam": 0,
+      "description_english": "Fully heals any\\nPOKéMON.",
+      "importance": 1,
+      "exitsBagOnUse": 0,
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3729,15 +3761,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "CLEAR BELL",
+      "itemId": "ITEM_CLEAR_BELL",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "Makes a gentle\\nringing.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3745,15 +3777,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "SILVER WING",
+      "itemId": "ITEM_SILVER_WING",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "A strange, silver-\\ncolored feather.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3761,15 +3793,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "RAINBOW WING",
+      "itemId": "ITEM_RAINBOW_WING",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "A mystical feather\\nof rainbow colors.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3777,15 +3809,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "GS BALL",
+      "itemId": "ITEM_GS_BALL",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "The mysterious\\nBALL.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3793,15 +3825,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "MACHINE PART",
+      "itemId": "ITEM_MACHINE_PART",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "A machine part for\\nthe POWER PLANT.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3809,15 +3841,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "LOST ITEM",
+      "itemId": "ITEM_LOST_ITEM",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "The POKé DOLL lost\\nby the COPYCAT.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -3825,47 +3857,15 @@
       "secondaryId": 0
     },
     {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
+      "english": "PASS",
+      "itemId": "ITEM_PASS",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
+      "description_english": "A ticket for the\\nMAGNET TRAIN.",
+      "importance": 1,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
-      "type": 4,
-      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
-      "battleUsage": 0,
-      "battleUseFunc": "NULL",
-      "secondaryId": 0
-    },
-    {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
-      "holdEffect": "HOLD_EFFECT_NONE",
-      "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
-      "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
-      "type": 4,
-      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
-      "battleUsage": 0,
-      "battleUseFunc": "NULL",
-      "secondaryId": 0
-    },
-    {
-      "english": "????????",
-      "itemId": "ITEM_NONE",
-      "price": 0,
-      "holdEffect": "HOLD_EFFECT_NONE",
-      "holdEffectParam": 0,
-      "description_english": "?????",
-      "importance": 0,
-      "exitsBagOnUse": 0,
-      "pocket": "POCKET_ITEMS",
+      "pocket": "POCKET_KEY_ITEMS",
       "type": 4,
       "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
@@ -4241,12 +4241,12 @@
       "secondaryId": 2
     },
     {
-      "english": "S.S. TICKET",
+      "english": "S.S.TICKET",
       "itemId": "ITEM_SS_TICKET",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "The ticket required for sailing on\\nthe ferry S.S. ANNE.\\nIt has a drawing of a ship on it.",
+      "description_english": "A ticket for the\\nS.S.AQUA.",
       "importance": 2,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_KEY_ITEMS",
@@ -4342,7 +4342,7 @@
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "The key to NEW MAUVILLE, which\\nwas constructed beneath MAUVILLE\\nCITY.",
+      "description_english": "Opens doors.",
       "importance": 2,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_KEY_ITEMS",
@@ -4639,7 +4639,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "FocusPunch"
+      "moveId": "DynamicPunch"
     },
     {
       "english": "TM02",
@@ -4673,12 +4673,12 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "WaterPulse"
+      "moveId": "Curse"
     },
     {
       "english": "TM04",
       "itemId": "ITEM_TM04",
-      "price": 3000,
+      "price": 2000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "The user calms its spirit and\\nfocuses its mind to raise its\\nSP. ATK and SP. DEF stats.",
@@ -4690,7 +4690,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "CalmMind"
+      "moveId": "Rollout"
     },
     {
       "english": "TM05",
@@ -4729,7 +4729,7 @@
     {
       "english": "TM07",
       "itemId": "ITEM_TM07",
-      "price": 3000,
+      "price": 2000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Summons a hailstorm that lasts for\\nfive turns. The hailstorm damages\\nall types except the ICE type.",
@@ -4741,7 +4741,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "Hail"
+      "moveId": "ZapCannon"
     },
     {
       "english": "TM08",
@@ -4763,7 +4763,7 @@
     {
       "english": "TM09",
       "itemId": "ITEM_TM09",
-      "price": 3000,
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "The user shoots seeds at the foe\\nin rapid succession. Two to five\\nseeds are shot at once.",
@@ -4775,7 +4775,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "BulletSeed"
+      "moveId": "PsychUp"
     },
     {
       "english": "TM10",
@@ -4831,7 +4831,7 @@
     {
       "english": "TM13",
       "itemId": "ITEM_TM13",
-      "price": 3000,
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "An icy-cold beam is shot at the\\nfoe. It may leave the target\\nfrozen.",
@@ -4843,7 +4843,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "IceBeam"
+      "moveId": "Snore"
     },
     {
       "english": "TM14",
@@ -4865,7 +4865,7 @@
     {
       "english": "TM15",
       "itemId": "ITEM_TM15",
-      "price": 7500,
+      "price": 3000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A harsh attack that inflicts severe\\ndamage on the foe. However, the\\nuser must rest the next turn.",
@@ -4894,7 +4894,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "LightScreen"
+      "moveId": "IcyWind"
     },
     {
       "english": "TM17",
@@ -4962,7 +4962,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "Safeguard"
+      "moveId": "Endure"
     },
     {
       "english": "TM21",
@@ -5030,7 +5030,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "Thunderbolt"
+      "moveId": "DragonBreath"
     },
     {
       "english": "TM25",
@@ -5188,7 +5188,7 @@
     {
       "english": "TM34",
       "itemId": "ITEM_TM34",
-      "price": 3000,
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A rapid jolt of electricity strikes\\nthe foe. This attack is impossible\\nto evade.",
@@ -5200,12 +5200,12 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "ShockWave"
+      "moveId": "Swagger"
     },
     {
       "english": "TM35",
       "itemId": "ITEM_TM35",
-      "price": 3000,
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "The foe is roasted with a heavy\\nblast of fire. It may leave the\\ntarget with a burn.",
@@ -5217,7 +5217,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "Flamethrower"
+      "moveId": "SleepTalk"
     },
     {
       "english": "TM36",
@@ -5290,7 +5290,7 @@
     {
       "english": "TM40",
       "itemId": "ITEM_TM40",
-      "price": 3000,
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "An extremely fast attack against\\none target. It is impossible to\\nevade.",
@@ -5302,7 +5302,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "AerialAce"
+      "moveId": "DefenseCurl"
     },
     {
       "english": "TM41",
@@ -5336,12 +5336,12 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "Facade"
+      "moveId": "DreamEater"
     },
     {
       "english": "TM43",
       "itemId": "ITEM_TM43",
-      "price": 3000,
+      "price": 1000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "An attack move that may have an\\nadditional effect depending on the\\nbattle terrain.",
@@ -5353,7 +5353,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "SecretPower"
+      "moveId": "Detect"
     },
     {
       "english": "TM44",
@@ -5574,7 +5574,7 @@
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0,
-      "moveId": "RockSmash"
+      "moveId": "Whirlpool"
     },
     {
       "english": "HM07",
@@ -5594,38 +5594,36 @@
       "moveId": "Waterfall"
     },
     {
-      "english": "HM08",
-      "itemId": "ITEM_HM08",
+      "english": "????????",
+      "itemId": "ITEM_NONE",
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A 2-turn attack in which the user\\ndives underwater on the first turn,\\nthen strikes in the next turn.",
-      "importance": 2,
-      "exitsBagOnUse": 0,
-      "pocket": "POCKET_TM_HM",
-      "type": 1,
-      "fieldUseFunc": "ItemUseOutOfBattle_TMHM",
-      "battleUsage": 0,
-      "battleUseFunc": "NULL",
-      "secondaryId": 0,
-      "moveId": "Dive"
-    },
-    {
-      "english": "TM04",
-      "itemId": "ITEM_TM04_ROLLOUT",
-      "price": 2000,
-      "holdEffect": "HOLD_EFFECT_NONE",
-      "holdEffectParam": 0,
-      "description_english": "Hits for five turns,\\ngrowing stronger each turn.",
+      "description_english": "?????",
       "importance": 0,
       "exitsBagOnUse": 0,
-      "pocket": "POCKET_TM_HM",
-      "type": 1,
-      "fieldUseFunc": "ItemUseOutOfBattle_TMHM",
+      "pocket": "POCKET_ITEMS",
+      "type": 4,
+      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
       "battleUsage": 0,
       "battleUseFunc": "NULL",
-      "secondaryId": 0,
-      "moveId": "Rollout"
+      "secondaryId": 0
+    },
+    {
+      "english": "????????",
+      "itemId": "ITEM_NONE",
+      "price": 0,
+      "holdEffect": "HOLD_EFFECT_NONE",
+      "holdEffectParam": 0,
+      "description_english": "?????",
+      "importance": 0,
+      "exitsBagOnUse": 0,
+      "pocket": "POCKET_ITEMS",
+      "type": 4,
+      "fieldUseFunc": "ItemUseOutOfBattle_CannotUse",
+      "battleUsage": 0,
+      "battleUseFunc": "NULL",
+      "secondaryId": 0
     },
     {
       "english": "????????",
@@ -5745,7 +5743,7 @@
       "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
-      "description_english": "A card-type key that unlocks doors\\nin SILPH CO.'s HEAD OFFICE in\\nSAFFRON CITY.",
+      "description_english": "Opens shutters in\\nthe RADIO TOWER.",
       "importance": 2,
       "exitsBagOnUse": 0,
       "pocket": "POCKET_KEY_ITEMS",
@@ -6110,7 +6108,7 @@
     {
       "english": "RED APRICORN",
       "itemId": "ITEM_RED_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A red APRICORN.\\nIt assails your nostrils.",
@@ -6126,7 +6124,7 @@
     {
       "english": "BLU APRICORN",
       "itemId": "ITEM_BLU_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A blue APRICORN.\\nIt smells a bit like grass.",
@@ -6142,7 +6140,7 @@
     {
       "english": "YLW APRICORN",
       "itemId": "ITEM_YLW_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A yellow APRICORN.\\nIt has an invigorating scent.",
@@ -6158,7 +6156,7 @@
     {
       "english": "GRN APRICORN",
       "itemId": "ITEM_GRN_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A green APRICORN.\\nIt has a mysterious, aromatic scent.",
@@ -6174,7 +6172,7 @@
     {
       "english": "WHT APRICORN",
       "itemId": "ITEM_WHT_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A white APRICORN.\\nIt doesn't smell like anything.",
@@ -6190,7 +6188,7 @@
     {
       "english": "BLK APRICORN",
       "itemId": "ITEM_BLK_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A black APRICORN.\\nIt has an indescribable scent.",
@@ -6206,7 +6204,7 @@
     {
       "english": "PNK APRICORN",
       "itemId": "ITEM_PNK_APRICORN",
-      "price": 100,
+      "price": 200,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A pink APRICORN.\\nIt has a nice, sweet scent.",
@@ -6334,7 +6332,7 @@
     {
       "english": "PARK BALL",
       "itemId": "ITEM_PARK_BALL",
-      "price": 150,
+      "price": 0,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A special POKé BALL for\\nuse in the Bug-Catching Contest.",

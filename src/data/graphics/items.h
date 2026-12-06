@@ -787,3 +787,15 @@ const u32 gItemIconPalette_Squirtbottle[] = INCBIN_U32("graphics/items/icon_pale
 
 const u32 gItemIcon_GBPlayer[] = INCBIN_U32("graphics/items/icons/gb_player.4bpp.lz");
 const u32 gItemIconPalette_GBPlayer[] = INCBIN_U32("graphics/items/icon_palettes/gb_player.gbapal.lz");
+
+// Crystal items: recoloured palettes over existing icon shapes
+const u32 gItemIconPalette_GSBall[] = INCBIN_U32("graphics/items/icon_palettes/gs_ball.gbapal.lz");
+const u32 gItemIconPalette_SilverLeaf[] = INCBIN_U32("graphics/items/icon_palettes/silver_leaf.gbapal.lz");
+const u32 gItemIconPalette_GoldLeaf[] = INCBIN_U32("graphics/items/icon_palettes/gold_leaf.gbapal.lz");
+const u32 gItemIconPalette_SilverWing[] = INCBIN_U32("graphics/items/icon_palettes/silver_wing.gbapal.lz");
+const u32 gItemIconPalette_RainbowWing[] = INCBIN_U32("graphics/items/icon_palettes/rainbow_wing.gbapal.lz");
+const u32 gItemIconPalette_ClearBell[] = INCBIN_U32("graphics/items/icon_palettes/clear_bell.gbapal.lz");
+const u32 gItemIconPalette_SecretPotion[] = INCBIN_U32("graphics/items/icon_palettes/secretpotion.gbapal.lz");
+const u32 gItemIconPalette_BrickPiece[] = INCBIN_U32("graphics/items/icon_palettes/brick_piece.gbapal.lz");
+const u32 gItemIconPalette_Slowpoketail[] = INCBIN_U32("graphics/items/icon_palettes/slowpoketail.gbapal.lz");
+const u32 gItemIconPalette_BerserkGene[] = INCBIN_U32("graphics/items/icon_palettes/berserk_gene.gbapal.lz");

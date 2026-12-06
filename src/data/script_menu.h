@@ -274,6 +274,14 @@ static const struct MenuAction MultichoiceList_GameCornerTMs[] =
     {gText_Exit},
 };
 
+static const struct MenuAction MultichoiceList_GoldenrodMoveTutor[] =
+{
+    {gText_MoveTutorFlamethrower},
+    {gText_MoveTutorThunderbolt},
+    {gText_MoveTutorIceBeam},
+    {gText_Cancel2},
+};
+
 static const struct MenuAction MultichoiceList_GameCornerCoins[] =
 {
     {gText_50CoinsAndPrice},
@@ -899,6 +907,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_SLATEPORT_TENT_RULES]       = MULTICHOICE(MultichoiceList_SlateportTentRules),
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
+    [MULTI_GOLDENROD_MOVE_TUTOR]       = MULTICHOICE(MultichoiceList_GoldenrodMoveTutor),
 };
 
 const u8 *const gStdStrings[] =

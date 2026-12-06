@@ -59,6 +59,8 @@ enum {
 
 bool8 SetUpFieldMove_Headbutt(void);
 bool8 FldEff_UseHeadbutt(void);
+bool8 SetUpFieldMove_Whirlpool(void);
+bool8 FldEff_UseWhirlpool(void);
 u32 HeadbuttTreeScoreCalc(void);
 
 #endif // GUARD_FLDEFF_H

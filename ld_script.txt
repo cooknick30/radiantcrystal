@@ -222,6 +222,7 @@ SECTIONS {
         src/pokeblock.o(.text);
         src/fldeff_flash.o(.text);
         src/fldeff_headbutt.o(.text);
+        src/fldeff_whirlpool.o(.text);
         src/post_battle_event_funcs.o(.text);
         src/time_events.o(.text);
         src/prof_pc.o(.text);

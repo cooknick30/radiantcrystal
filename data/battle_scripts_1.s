@@ -4399,6 +4399,17 @@ BattleScript_WhiteHerbEnd2::
 	call BattleScript_WhiteHerbRet
 	end2
 
+BattleScript_BerserkGeneEnd2::
+	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT, NULL
+	statbuffchange MOVE_EFFECT_AFFECTS_USER | STAT_BUFF_ALLOW_PTR, BattleScript_BerserkGeneConfuse
+	setbyte cMULTISTRING_CHOOSER, 0x4
+	call BattleScript_StatUp
+BattleScript_BerserkGeneConfuse::
+	setmoveeffect MOVE_EFFECT_CONFUSION | MOVE_EFFECT_AFFECTS_USER
+	seteffectprimary
+	removeitem BS_ATTACKER
+	end2
+
 BattleScript_WhiteHerbRet::
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT, NULL
 	printstring STRINGID_PKMNSITEMRESTOREDSTATUS

@@ -1,0 +1,68 @@
+// Crystal's Goldenrod City move tutor (Flamethrower, Thunderbolt, Ice Beam for 4000 coins).
+// Call it from the tutor's object script. VAR_RESULT is TRUE when a move was taught and paid
+// for, so the map script can walk the tutor into the Game Corner and hide him for the day.
+
+
+script GoldenrodCity_EventScript_CrystalMoveTutor {
+    msgbox("I can teach your POKéMON amazing\n"
+           "moves if you'd like.\p"
+           "Should I teach a new move?", MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox("Aww… But they're amazing…")
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    showcoinsbox(0, 0)
+    msgbox("It will cost you 4000 coins. Okay?", MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        hidecoinsbox(0, 0)
+        msgbox("Hm, too bad. I'll have to get\n"
+               "some cash from home…")
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    checkcoins(VAR_TEMP_1)
+    if (var(VAR_TEMP_1) < 4000) {
+        hidecoinsbox(0, 0)
+        msgbox("…You don't have enough coins here…")
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    message("Wahahah! You won't regret it!\p"
+            "Which move should I teach?")
+    waitmessage
+    multichoice(17, 0, MULTI_GOLDENROD_MOVE_TUTOR, FALSE)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8005, TUTOR_MOVE_FLAMETHROWER)
+        case 1:
+            setvar(VAR_0x8005, TUTOR_MOVE_THUNDERBOLT)
+        case 2:
+            setvar(VAR_0x8005, TUTOR_MOVE_ICE_BEAM)
+        default:
+            hidecoinsbox(0, 0)
+            msgbox("B-but…")
+            setvar(VAR_RESULT, FALSE)
+            return
+    }
+    special(ChooseMonForMoveTutor)
+    waitstate
+    lock
+    faceplayer
+    if (var(VAR_RESULT) == 0) {
+        hidecoinsbox(0, 0)
+        msgbox("B-but…")
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    msgbox("If you understand what's so amazing\n"
+           "about this move, you've made it as\l"
+           "a trainer.")
+    removecoins(4000)
+    updatecoinsbox(0, 0)
+    playse(SE_SHOP)
+    waitse
+    msgbox("Wahahah! Farewell, kid!")
+    hidecoinsbox(0, 0)
+    setvar(VAR_RESULT, TRUE)
+}

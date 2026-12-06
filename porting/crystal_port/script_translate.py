@@ -1166,6 +1166,7 @@ def delays(n):
 
 PHONE_EARLY = {'JOEY': 0, 'WADE': 1, 'RALPH': 2, 'LIZ': 3, 'ANTHONY': 4, 'TODD': 5, 'GINA': 6}
 _PHONE_EXT = None
+PHONE_GIFT = ('BEVERLY', 'IRWIN', 'DEREK', 'KENJI')
 
 
 def phone_npc_hook(const):
@@ -1176,6 +1177,8 @@ def phone_npc_hook(const):
         names = re.findall(r'\.contact\s*=\s*PHONE_CONTACT_(?:CRYSTAL_)?(\w+)', open(path).read()) if os.path.exists(path) else []
         _PHONE_EXT = {n: i for i, n in enumerate(names)}
     name = const.split('_')[-1]
+    if name in PHONE_GIFT:
+        return f'CRYSTAL_PHONE_GIFT_{name}', 'CrystalPhoneGiftNpcScript'
     if name in PHONE_EARLY:
         return PHONE_EARLY[name], 'CrystalPhoneNpcScript'
     if name in _PHONE_EXT:

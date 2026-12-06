@@ -8,9 +8,6 @@
 
 - LANDMARK_FAST_SHIP has no region map section; using MAPSEC_NONE
 
-## Sprites
-
-
 ## Scripts
 
 - FastShipBed: `special StubbedTrainerRankings_Healings` has no equivalent yet; skipped

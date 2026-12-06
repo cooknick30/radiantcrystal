@@ -10,4 +10,3 @@
 - Kurt1.GiveHeavyBall: `verbosegiveitemvar HEAVY_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
 - Kurt1.GiveLoveBall: `verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
 - Kurt1.AskApricorn: `special SelectApricornForKurt` has no equivalent yet; skipped
-

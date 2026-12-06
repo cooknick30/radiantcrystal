@@ -7,4 +7,3 @@
 ## Music
 
 - MUSIC_ROUTE_26 has no GBA arrangement yet; using MUS_ROUTE30
-

@@ -8,9 +8,6 @@
 
 - LANDMARK_BURNED_TOWER has no region map section; using MAPSEC_NONE
 
-## Sprites
-
-
 ## Movement
 
 - BurnedTower1FMovement_PlayerStartsToFall: `skyfall_top` has no Emerald movement yet; skipped

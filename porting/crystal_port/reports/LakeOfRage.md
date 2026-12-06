@@ -17,9 +17,6 @@
 - two MAPCALLBACK_OBJECTS callbacks; check the order of LakeOfRageFlypointCallback_Callback and LakeOfRageWesleyCallback_Callback
 - MagikarpHouseSignScript.MagikarpLengthRecord: `special MagikarpHouseSign` has no equivalent yet; skipped
 
-## Sprites
-
-
 ## Movement
 
 - LakeOfRageLanceTeleportIntoSkyMovement: `teleport_from` has no Emerald movement yet; skipped

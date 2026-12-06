@@ -1,8 +1,5 @@
 # EarlsPokemonAcademy: items left to port by hand
 
-## Sprites
-
-
 ## Scripts
 
 - AcademyBlackboard.Loop: `loadmenu .BlackboardMenuHeader` (unknown command) skipped

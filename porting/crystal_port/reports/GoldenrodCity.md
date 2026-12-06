@@ -13,4 +13,3 @@
 - MoveTutorScript.IceBeam: `special MoveTutor` has no equivalent yet; skipped
 - MoveTutorScript.TeachMove: `takecoins 4000` has no equivalent yet; skipped
 - MoveTutorScript.TeachMove: `special DisplayCoinCaseBalance` has no equivalent yet; skipped
-

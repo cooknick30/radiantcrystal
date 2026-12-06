@@ -109,81 +109,10 @@ NationalPark_TrainerPokefanfBeverly1::
 
 
 NationalPark_TrainerPokefanfBeverly1_Script::
-	@ TODO: loadvar VAR_CALLERID, PHONE_POKEFAN_BEVERLY
-	goto_if_set FLAG_ENGINE_BEVERLY_HAS_NUGGET, NationalPark_TrainerPokefanfBeverly1_GiveNugget
-	@ TODO: checkcellnum PHONE_POKEFAN_BEVERLY
-	goto_if_set FLAG_ENGINE_BEVERLY_HAS_NUGGET, NationalPark_TrainerPokefanfBeverly1_NumberAccepted
-	@ TODO: checkpoke MARILL
-	goto_if_unset FLAG_ENGINE_BEVERLY_HAS_NUGGET, NationalPark_TrainerPokefanfBeverly1_NoMarill
-	goto_if_set FLAG_BEVERLY_ASKED_FOR_PHONE_NUMBER, NationalPark_TrainerPokefanfBeverly1_AskAgain
-	message NationalPark_PokefanBeverlyCuteMonText
-	waitmessage
-	waitbuttonpress
-	setflag FLAG_BEVERLY_ASKED_FOR_PHONE_NUMBER
-	call NationalPark_TrainerPokefanfBeverly1_AskNumber1_Call
-	goto NationalPark_TrainerPokefanfBeverly1_RequestNumber
-
-NationalPark_TrainerPokefanfBeverly1_GiveNugget::
-	call NationalPark_TrainerPokefanfBeverly1_Gift_Call
-	giveitem ITEM_NUGGET, 1
-	compare VAR_RESULT, FALSE
-	goto_if_eq NationalPark_TrainerPokefanfBeverly1_NoRoom
-	clearflag FLAG_ENGINE_BEVERLY_HAS_NUGGET
-	goto NationalPark_TrainerPokefanfBeverly1_NumberAccepted
-
-NationalPark_TrainerPokefanfBeverly1_NumberAccepted::
-	goto Crystal_Std_NumberAcceptedFScript
-
-NationalPark_TrainerPokefanfBeverly1_NoMarill::
-	message NationalPark_PokefanFBeverlyMarillFriendText
-	waitmessage
-	waitbuttonpress
-	closemessage
+	setvar VAR_0x8008, CRYSTAL_PHONE_GIFT_BEVERLY
+	call CrystalPhoneGiftNpcScript
 	releaseall
 	end
-
-NationalPark_TrainerPokefanfBeverly1_AskAgain::
-	call NationalPark_TrainerPokefanfBeverly1_AskNumber2_Call
-	goto NationalPark_TrainerPokefanfBeverly1_RequestNumber
-
-
-NationalPark_TrainerPokefanfBeverly1_AskNumber1_Call::
-	goto Crystal_Std_AskNumber1FScript_Call
-
-NationalPark_TrainerName_BEVERLY1:
-	.string "BEVERLY$"
-
-NationalPark_TrainerPokefanfBeverly1_RequestNumber::
-	@ TODO: askforphonenumber PHONE_POKEFAN_BEVERLY
-	compare VAR_RESULT, 1
-	goto_if_eq NationalPark_TrainerPokefanfBeverly1_PhoneFull
-	compare VAR_RESULT, 2
-	goto_if_eq NationalPark_TrainerPokefanfBeverly1_NumberDeclined
-	bufferstring 0, NationalPark_TrainerName_BEVERLY1
-	call NationalPark_TrainerPokefanfBeverly1_RegisteredNumber_Call
-	goto NationalPark_TrainerPokefanfBeverly1_NumberAccepted
-
-NationalPark_TrainerPokefanfBeverly1_Gift_Call::
-	goto Crystal_Std_GiftFScript_Call
-
-NationalPark_TrainerPokefanfBeverly1_NoRoom::
-	goto NationalPark_TrainerPokefanfBeverly1_PackFull
-
-
-NationalPark_TrainerPokefanfBeverly1_AskNumber2_Call::
-	goto Crystal_Std_AskNumber2FScript_Call
-
-NationalPark_TrainerPokefanfBeverly1_PhoneFull::
-	goto Crystal_Std_PhoneFullFScript
-
-NationalPark_TrainerPokefanfBeverly1_NumberDeclined::
-	goto Crystal_Std_NumberDeclinedFScript
-
-NationalPark_TrainerPokefanfBeverly1_RegisteredNumber_Call::
-	goto Crystal_Std_RegisteredNumberFScript_Call
-
-NationalPark_TrainerPokefanfBeverly1_PackFull::
-	goto Crystal_Std_PackFullFScript
 
 NationalPark_TrainerPokefanmWilliam::
 	trainerbattle_single TRAINER_WILLIAM, NationalPark_PokefanmWilliamSeenText, NationalPark_PokefanmWilliamBeatenText

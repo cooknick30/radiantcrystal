@@ -7,4 +7,3 @@
 ## Sound
 
 - SFX_GOT_SAFARI_BALLS has no Emerald sound yet; using SE_SELECT
-

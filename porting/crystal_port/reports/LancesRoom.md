@@ -3,8 +3,3 @@
 ## Music
 
 - MUSIC_INDIGO_PLATEAU has no GBA arrangement yet; using MUS_VIOLET
-
-## Sprites
-
-- object 1 (LancesRoomLanceScript): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 2 (ObjectEvent): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2

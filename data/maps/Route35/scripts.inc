@@ -121,53 +121,10 @@ Route35_TrainerJugglerIrwin::
 
 
 Route35_TrainerJugglerIrwin_Script::
-	@ TODO: loadvar VAR_CALLERID, PHONE_JUGGLER_IRWIN
-	@ TODO: checkcellnum PHONE_JUGGLER_IRWIN
-	compare VAR_RESULT, FALSE
-	goto_if_ne Route35NumberAcceptedM
-	goto_if_set FLAG_IRWIN_ASKED_FOR_PHONE_NUMBER, Route35_TrainerJugglerIrwin_AskedAlready
-	message Route35_JugglerIrwinAfterBattleText
-	waitmessage
-	waitbuttonpress
-	setflag FLAG_IRWIN_ASKED_FOR_PHONE_NUMBER
-	call Route35AskNumber1M_Call
-	goto Route35_TrainerJugglerIrwin_AskForNumber
-
-Route35NumberAcceptedM::
-	goto Crystal_Std_NumberAcceptedMScript
-
-Route35_TrainerJugglerIrwin_AskedAlready::
-	call Route35AskNumber2M_Call
-	goto Route35_TrainerJugglerIrwin_AskForNumber
-
-
-Route35AskNumber1M_Call::
-	goto Crystal_Std_AskNumber1MScript_Call
-
-Route35_TrainerName_IRWIN1:
-	.string "IRWIN$"
-
-Route35_TrainerJugglerIrwin_AskForNumber::
-	@ TODO: askforphonenumber PHONE_JUGGLER_IRWIN
-	compare VAR_RESULT, 1
-	goto_if_eq Route35PhoneFullM
-	compare VAR_RESULT, 2
-	goto_if_eq Route35NumberDeclinedM
-	bufferstring 0, Route35_TrainerName_IRWIN1
-	call Route35RegisteredNumberM_Call
-	goto Route35NumberAcceptedM
-
-Route35AskNumber2M_Call::
-	goto Crystal_Std_AskNumber2MScript_Call
-
-Route35PhoneFullM::
-	goto Crystal_Std_PhoneFullMScript
-
-Route35NumberDeclinedM::
-	goto Crystal_Std_NumberDeclinedMScript
-
-Route35RegisteredNumberM_Call::
-	goto Crystal_Std_RegisteredNumberMScript_Call
+	setvar VAR_0x8008, CRYSTAL_PHONE_GIFT_IRWIN
+	call CrystalPhoneGiftNpcScript
+	releaseall
+	end
 
 Route35_TrainerOfficerDirk::
 	lock

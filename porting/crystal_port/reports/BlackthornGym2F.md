@@ -3,4 +3,3 @@
 ## Scripts
 
 - callback MAPCALLBACK_CMDQUEUE BlackthornGym2FSetUpStoneTableCallback needs porting by hand
-

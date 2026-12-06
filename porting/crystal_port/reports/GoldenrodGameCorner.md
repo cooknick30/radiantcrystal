@@ -32,9 +32,6 @@
 - GoldenrodGameCornerLuckySlotsMachineScript: `special SlotMachine` has no equivalent yet; skipped
 - GoldenrodGameCornerCardFlipMachineScript: `special CardFlip` has no equivalent yet; skipped
 
-## Sprites
-
-
 ## Time of day
 
 - object 4 (GoldenrodGameCornerPharmacistScript) only appears at hours/period -1,DAY; shown all day for now

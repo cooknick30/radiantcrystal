@@ -12,4 +12,3 @@
 - TinTower1FNPCsCallback: `special BeastsCheck` has no equivalent yet; skipped
 - TinTower1FNPCsCallback.FaceBeasts: `special MonCheck` has no equivalent yet; skipped
 - TinTower1FNPCsCallback.CheckEntei: `special MonCheck` has no equivalent yet; skipped
-

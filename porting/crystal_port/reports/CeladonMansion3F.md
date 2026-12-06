@@ -1,8 +1,5 @@
 # CeladonMansion3F: items left to port by hand
 
-## Sprites
-
-
 ## Scripts
 
 - GameFreakGameDesignerScript: `readvar VAR_DEXCAUGHT` has no equivalent yet; skipped

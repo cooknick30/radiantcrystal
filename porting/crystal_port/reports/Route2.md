@@ -12,9 +12,6 @@
 
 - MUSIC_ROUTE_2 has no GBA arrangement yet; using MUS_ROUTE30
 
-## Sprites
-
-
 ## Fruit trees
 
 - object 8: fruittree FRUITTREE_ROUTE_2 needs a fruit tree entry

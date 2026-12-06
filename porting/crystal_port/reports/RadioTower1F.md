@@ -17,4 +17,3 @@
 - SFX_1ST_PLACE has no Emerald sound yet; using SE_SELECT
 - SFX_2ND_PLACE has no Emerald sound yet; using SE_SELECT
 - SFX_3RD_PLACE has no Emerald sound yet; using SE_SELECT
-

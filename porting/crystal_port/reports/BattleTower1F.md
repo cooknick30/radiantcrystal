@@ -31,4 +31,3 @@
 - Script_ChooseChallenge: `special BattleTowerAction` has no equivalent yet; skipped
 - Script_BattleTowerSkipExplanation: `special BattleTowerAction` has no equivalent yet; skipped
 - Script_MobileError: `special BattleTowerMobileError` has no equivalent yet; skipped
-

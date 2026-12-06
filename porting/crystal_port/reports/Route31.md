@@ -10,9 +10,6 @@
 - Route31CheckMomCallCallback.DoMomCall: `specialphonecall SPECIALCALL_WORRIED` has no equivalent yet; skipped
 - Route31MailRecipientScript.TryGiveKenya: `checkpokemail ReceivedSpearowMailText` has no equivalent yet; skipped
 
-## Sprites
-
-
 ## Fruit trees
 
 - object 5: fruittree FRUITTREE_ROUTE_31 needs a fruit tree entry

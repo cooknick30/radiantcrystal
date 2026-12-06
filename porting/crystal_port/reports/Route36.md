@@ -9,9 +9,6 @@
 
 - SudowoodoShakeMovement: `tree_shake` has no Emerald movement yet; skipped
 
-## Sprites
-
-
 ## Fruit trees
 
 - object 6: fruittree FRUITTREE_ROUTE_36 needs a fruit tree entry

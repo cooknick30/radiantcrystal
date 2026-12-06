@@ -5,9 +5,6 @@
 - CUT_TREE square at (30,9) is solid until Cut is wired up
 - CUT_TREE square at (21,11) is solid until Cut is wired up
 
-## Sprites
-
-
 ## Scripts
 
 - CatchingTutorialDudeScript: `catchtutorial BATTLETYPE_TUTORIAL` has no equivalent yet; skipped

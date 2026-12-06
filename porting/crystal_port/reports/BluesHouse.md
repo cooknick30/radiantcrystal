@@ -1,8 +1,5 @@
 # BluesHouse: items left to port by hand
 
-## Sprites
-
-
 ## Scripts
 
 - DaisyScript: `readvar VAR_HOUR` has no equivalent yet; skipped

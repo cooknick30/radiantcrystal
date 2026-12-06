@@ -4,9 +4,6 @@
 
 - CUT_TREE square at (8,25) is solid until Cut is wired up
 
-## Sprites
-
-
 ## Scripts
 
 - IlexForestShrineScript.CelebiEvent: `special CelebiShrineEvent` has no equivalent yet; skipped

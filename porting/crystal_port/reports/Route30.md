@@ -13,9 +13,6 @@
 - SFX_TACKLE has no Emerald sound yet; using SE_SELECT
 - SFX_TACKLE has no Emerald sound yet; using SE_SELECT
 
-## Sprites
-
-
 ## Fruit trees
 
 - object 8: fruittree FRUITTREE_ROUTE_30_1 needs a fruit tree entry

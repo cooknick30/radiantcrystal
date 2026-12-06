@@ -3,4 +3,3 @@
 ## Music
 
 - MUSIC_INDIGO_PLATEAU has no GBA arrangement yet; using MUS_VIOLET
-

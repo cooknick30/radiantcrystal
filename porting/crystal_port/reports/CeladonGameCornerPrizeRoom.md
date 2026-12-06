@@ -1,8 +1,5 @@
 # CeladonGameCornerPrizeRoom: items left to port by hand
 
-## Sprites
-
-
 ## Text
 
 - CeladonGameCornerPrizeRoomPharmacistText: text uses commands that need porting by hand; shows a placeholder

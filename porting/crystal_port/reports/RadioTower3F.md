@@ -3,4 +3,3 @@
 ## Music
 
 - RADIO_TOWER_MUSIC | MUSIC_GOLDENROD_CITY has no GBA arrangement yet; using MUS_VIOLET
-

@@ -75,4 +75,3 @@
 ## Flags
 
 - script: EVENT_DOOR_{d:n}_OPEN has no engine flag yet
-

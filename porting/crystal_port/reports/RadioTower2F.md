@@ -4,9 +4,6 @@
 
 - RADIO_TOWER_MUSIC | MUSIC_GOLDENROD_CITY has no GBA arrangement yet; using MUS_VIOLET
 
-## Sprites
-
-
 ## Scripts
 
 - Buena: `readvar VAR_HOUR` has no equivalent yet; skipped

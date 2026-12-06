@@ -7,4 +7,3 @@
 ## Map header
 
 - LANDMARK_BATTLE_TOWER has no region map section; using MAPSEC_NONE
-

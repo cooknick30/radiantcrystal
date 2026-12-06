@@ -8,9 +8,6 @@
 
 - MUSIC_LAKE_OF_RAGE has no GBA arrangement yet; using MUS_ROUTE30
 
-## Sprites
-
-
 ## Fruit trees
 
 - object 4: fruittree FRUITTREE_ROUTE_42_1 needs a fruit tree entry

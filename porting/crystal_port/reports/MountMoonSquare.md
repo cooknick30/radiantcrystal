@@ -7,4 +7,3 @@
 ## Scripts
 
 - two MAPCALLBACK_OBJECTS callbacks; check the order of MountMoonSquareDisappearMoonStoneCallback_Callback and MountMoonSquareDisappearRockCallback_Callback
-

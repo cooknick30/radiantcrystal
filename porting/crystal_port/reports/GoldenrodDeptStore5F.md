@@ -1,8 +1,5 @@
 # GoldenrodDeptStore5F: items left to port by hand
 
-## Sprites
-
-
 ## Scripts
 
 - Mike: `trade NPC_TRADE_MIKE` (unknown command) skipped

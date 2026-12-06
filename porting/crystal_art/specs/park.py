@@ -1,6 +1,6 @@
 """National Park (pokecrystal gfx/tilesets/park.png): FireRed outdoor art from
 the General tileset (trees, grass, paving, pond, wooden fences)."""
-from art import G, over, toponly, _module
+from art import G, E, over, toponly, _module
 
 J = _module('johto')
 PATH, GRASS, WATER = G(0x16E), G(0x001), G(0x12B)
@@ -23,6 +23,10 @@ RULES = {
     0x28C: G(0x123), 0x294: WATER,                           # top and bottom shore
     0x28D: WATER, 0x290: WATER,                              # left and right shore
     0x28B: G(0x120), 0x28F: G(0x121), 0x293: WATER, 0x295: WATER,
+    # benches: Emerald's Lilycove bench
+    0x296: E('em_lilycove.png', 0x293), 0x297: E('em_lilycove.png', 0x295),
+    0x298: PATH, 0x299: PATH,
+    0x29A: E('em_lilycove.png', 0x248), 0x2C9: E('em_lilycove.png', 0x288),   # bin, statue
     # flower beds
     0x2A8: G(0x004), 0x2A9: G(0x004), 0x2AC: G(0x004), 0x2AE: G(0x004),
     0x2B6: G(0x004), 0x2B7: G(0x004), 0x2B8: G(0x004), 0x2B9: G(0x004),

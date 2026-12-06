@@ -1,5 +1,5 @@
 """Kanto outdoor tileset (pokecrystal gfx/tilesets/kanto.png): FireRed art."""
-from art import G, A, over, roof, recolor, toponly, piece, _module, template_variants  # noqa: F401
+from art import G, A, over, roof, recolor, toponly, piece, _module, template_variants, F  # noqa: F401
 
 J = _module('johto')
 PATH, GRASS = G(0x16E), G(0x001)
@@ -10,7 +10,7 @@ RULES = {
     0x291: PATH, 0x2A9: PATH, 0x282: PATH, 0x281: PATH, 0x280: PATH, 0x308: PATH,
     0x296: G(0x00D),                        # tall grass
     0x302: G(0x004), 0x301: G(0x004),       # flowers
-    0x2E5: A('brick_paving.png', 0, 0),
+    0x2E5: F('frlg_saffron_city.png', 0x2E9),
     # water
     0x2A6: G(0x12B), 0x2AD: G(0x123), 0x2AE: G(0x12A), 0x2B0: G(0x12C),
     # plateau and cliffs
@@ -123,3 +123,9 @@ def _bridge(cell):
 
 
 VARIANTS[0x28B] = (_bridge, {'across': F(LAV, 0x2F4)})
+
+RULES.update({
+    0x28A: PATH, 0x2A7: PATH, 0x2A8: PATH,                  # entrance mats
+    0x2EE: over(PATH, J.LIP_DOWN),
+    0x2DE: PATH, 0x2DF: PATH, 0x2F1: PATH, 0x2F2: PATH,     # curb corners
+})

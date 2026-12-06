@@ -26,7 +26,7 @@ jobs:
       - name: Install ARM toolchain
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev python3-pil
+          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev python3-pil cmake zlib1g-dev
 
       # Compiler, patcher and pokecrystal source only. The rebuilt Emerald ROM
       # is deliberately not cached.
@@ -37,10 +37,23 @@ jobs:
             .deps/agbcc
             .deps/Flips
             .deps/pokecrystal
+            .deps/vbam
           key: deps-${{ runner.os }}-${{ hashFiles('porting/release/pins.env') }}
 
       - name: Build ROM and patch
         run: porting/release/build_patch.sh
+
+      # Delta (iOS) runs on VBA-M: boot, title, new game, save and reload there.
+      - name: Smoke test on VBA-M
+        run: porting/release/vbam_smoke.sh
+
+      - name: Upload smoke test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vbam-smoke-${{ github.sha }}
+          path: porting/playtest/out/smoke_*.png
+          if-no-files-found: ignore
 
       - name: Summary
         run: |

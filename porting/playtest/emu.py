@@ -15,7 +15,9 @@ def load_syms(elf):
     return s
 class Emu:
     def __init__(self,rom=ROMDIR+'/CrystalDust_legacy.gba',save=OUT+'/test.sav'):
-        self.p=subprocess.Popen([os.path.join(HERE,'h'),rom,save],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+        # EMU_HOST=hr runs the same protocol on a libretro core (VBA-M, see hr.c)
+        host=os.environ.get('EMU_HOST','h')
+        self.p=subprocess.Popen([os.path.join(HERE,host),rom,save],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
         self.sym=load_syms(rom.replace('.gba','.elf'))
     def cmd(self,c):
         self.p.stdin.write(c+'\n');self.p.stdin.flush()
@@ -45,6 +47,8 @@ class Emu:
     def ss(self,p): return self.cmd('ss '+p)
     def ls(self,p): return self.cmd('ls '+p)
     def time(self,t): return self.cmd('time %d'%t)
+    def quit(self):
+        self.p.stdin.write('q\n'); self.p.stdin.flush(); self.p.wait(30)
     def cb2(self): return self.r32(self.sym['gMain']+4)&~1
     def name(self,addr):
         best=None

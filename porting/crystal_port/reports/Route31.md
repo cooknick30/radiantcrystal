@@ -9,14 +9,6 @@
 
 - Route31CheckMomCallCallback.DoMomCall: `specialphonecall SPECIALCALL_WORRIED` has no equivalent yet; skipped
 - Route31MailRecipientScript.TryGiveKenya: `checkpokemail ReceivedSpearowMailText` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.Script: `loadvar VAR_CALLERID, PHONE_BUG_CATCHER_WADE` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.Script: `checkcellnum PHONE_BUG_CATCHER_WADE` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.WadeRematch: `readmem wWadeFightCount` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.Continue: `askforphonenumber PHONE_BUG_CATCHER_WADE` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.LoadFight0: `loadmem wWadeFightCount, 1` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.LoadFight3: `loadmem wWadeFightCount, 4` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.LoadFight2: `loadmem wWadeFightCount, 3` has no equivalent yet; skipped
-- TrainerBugCatcherWade1.LoadFight1: `loadmem wWadeFightCount, 2` has no equivalent yet; skipped
 
 ## Sprites
 

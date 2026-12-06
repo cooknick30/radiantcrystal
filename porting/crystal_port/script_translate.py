@@ -957,6 +957,13 @@ class Translator:
         if cmd == 'loadwildmon':
             st['wild'] = (a[0], self.num(a[1]))
             return [], False
+        if cmd == 'loadvar' and len(a) > 1 and a[0] == 'VAR_CALLERID':
+            hook = phone_npc_hook(a[1])
+            if hook:
+                # The engine's phone system (src/crystal_phone*.c) runs the whole
+                # number / rematch / gift exchange for this trainer.
+                idx, script = hook
+                return [f'\tsetvar VAR_0x8008, {idx}', f'\tcall {script}'] + self.end_lines(ctx), True
         if cmd == 'loadvar' and a and a[0] == 'VAR_BATTLETYPE':
             return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
         if cmd == 'giveegg':
@@ -1149,6 +1156,25 @@ def delays(n):
             out.append(f'\tdelay_{step}')
             n -= step
     return out
+
+
+PHONE_EARLY = {'JOEY': 0, 'WADE': 1, 'RALPH': 2, 'LIZ': 3, 'ANTHONY': 4, 'TODD': 5, 'GINA': 6}
+_PHONE_EXT = None
+
+
+def phone_npc_hook(const):
+    """(VAR_0x8008 value, engine script) for Crystal phone contact `const`, or None."""
+    global _PHONE_EXT
+    if _PHONE_EXT is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/data/crystal_phone_rematches.h')
+        names = re.findall(r'\.contact\s*=\s*PHONE_CONTACT_(?:CRYSTAL_)?(\w+)', open(path).read()) if os.path.exists(path) else []
+        _PHONE_EXT = {n: i for i, n in enumerate(names)}
+    name = const.split('_')[-1]
+    if name in PHONE_EARLY:
+        return PHONE_EARLY[name], 'CrystalPhoneNpcScript'
+    if name in _PHONE_EXT:
+        return _PHONE_EXT[name], 'CrystalPhoneRematchNpcScript'
+    return None
 
 
 def convert_chars(s):

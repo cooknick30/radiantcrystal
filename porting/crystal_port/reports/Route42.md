@@ -8,16 +8,6 @@
 
 - MUSIC_LAKE_OF_RAGE has no GBA arrangement yet; using MUS_ROUTE30
 
-## Scripts
-
-- TrainerFisherTully.Script: `loadvar VAR_CALLERID, PHONE_FISHER_TULLY` has no equivalent yet; skipped
-- TrainerFisherTully.Script: `checkcellnum PHONE_FISHER_TULLY` has no equivalent yet; skipped
-- TrainerFisherTully.WantsBattle: `readmem wTullyFightCount` has no equivalent yet; skipped
-- TrainerFisherTully.AskForNumber: `askforphonenumber PHONE_FISHER_TULLY` has no equivalent yet; skipped
-- TrainerFisherTully.LoadFight0: `loadmem wTullyFightCount, 1` has no equivalent yet; skipped
-- TrainerFisherTully.LoadFight2: `loadmem wTullyFightCount, 3` has no equivalent yet; skipped
-- TrainerFisherTully.LoadFight1: `loadmem wTullyFightCount, 2` has no equivalent yet; skipped
-
 ## Sprites
 
 - object 4 (Route42FruitTree1): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

@@ -129,3 +129,32 @@ RULES.update({
     0x2EE: over(PATH, J.LIP_DOWN),
     0x2DE: PATH, 0x2DF: PATH, 0x2F1: PATH, 0x2F2: PATH,     # curb corners
 })
+
+# ---- gyms: FireRed's gym front (art/frlg_gym.png, cut from Pewter City) --------
+from art import room_variants, gym_front  # noqa: E402
+
+# the six-wide gym block of Viridian, Pewter, Vermilion, Celadon, Fuchsia, Saffron
+room_variants(RULES, VARIANTS, {0x2A1: 0x42, 0x2A2: 0x43}, 'gym', '''
+297 298 298 298 298 29B
+299 29A 29A 29A 29A 29C
+29E 29F 2A1 2A2 29F 2A3
+2A0 288 288 288 286 2A4
+''', '''
+00 01 1025 1052 03 1046
+20 21 1225 1252 23 1246
+30 31 1325 1352 33 1346
+40 41 1425 1452 43 1446
+''', gym_front)
+
+# Cerulean's eight-wide gym
+room_variants(RULES, VARIANTS, {}, 'gym8', '''
+297 298 298 298 298 298 298 29B
+299 29A 29A 29A 29A 29A 29A 29C
+29E 29F 2A1 2A2 2A1 2A2 29F 2A3
+2A0 288 288 288 288 288 286 2A4
+''', '''
+00 01 1025 05 05 1052 03 1046
+20 21 1225 25 25 1252 23 1246
+30 31 1325 35 35 1352 33 1346
+40 41 1425 45 45 1452 43 1446
+''', gym_front)

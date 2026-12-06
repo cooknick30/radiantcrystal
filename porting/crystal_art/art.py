@@ -542,3 +542,28 @@ def below_wall(variants, floors, walls, rule, name='shade'):
         chain, names = _chain(variants, q)
         chain.choosers.append(choose)
         names[name] = rule
+
+
+def halves(left, right):
+    """Left 8px from one rule, right 8px from another."""
+    def f(ctx):
+        lb, lt = left(ctx)
+        rb, rt = right(ctx)
+        b = lb.copy()
+        b.paste(rb.crop((8, 0, 16, 16)), (8, 0))
+        t = None
+        if lt is not None or rt is not None:
+            from PIL import Image
+            t = (lt or Image.new('RGBA', (16, 16))).copy()
+            t.paste((rt or Image.new('RGBA', (16, 16))).crop((8, 0, 16, 16)), (8, 0))
+        return b, t
+    return f
+
+
+def gym_front(n):
+    """art/frlg_gym.png cells: n = row*16 + col, or 0x1000 + row*256 + left*16 + right
+    for a cell made of two columns' halves."""
+    if n >= 0x1000:
+        row, l, r = (n >> 8) & 0xF, (n >> 4) & 0xF, n & 0xF
+        return halves(A('frlg_gym.png', l, row), A('frlg_gym.png', r, row))
+    return A('frlg_gym.png', n % 16, n // 16)

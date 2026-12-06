@@ -167,3 +167,29 @@ template_variants(VARIANTS, [[0x2AE, 0x2AF, 0x2AF, 0x2B2],
                              [0x2B0, 0x2B1, 0x2B1, 0x2B3],
                              [0x2A7, 0x29C, 0x29C, 0x29D],
                              [0x2A0, 0x2A8, None, 0x2A2]], MART_PC, 'johto_mart_center.png')
+
+# ---- gate houses and the brick walk (Routes 26/27/32) --------------------------
+from art import F  # noqa: E402
+
+RULES.update({
+    0x2A7: A(H, 0, 1), 0x29E: A(H, 1, 1), 0x29F: A(H, 4, 1), 0x29A: A(H, 4, 1),
+    0x29B: A(H, 5, 1), 0x29C: A(H, 3, 1), 0x29D: A(H, 6, 1),
+    0x2A0: A(H, 0, 2), 0x2A1: A(H, 1, 2), 0x2A2: A(H, 3, 2),
+    0x296: PATH, 0x298: PATH, 0x299: PATH,                  # gate entrance mats
+    0x288: F('frlg_saffron_city.png', 0x2E9),               # brick walkway
+})
+
+# ---- gyms: FireRed's gym front (art/frlg_gym.png), door on the left -------------
+from art import room_variants, gym_front  # noqa: E402
+
+room_variants(RULES, VARIANTS, {}, 'gym', '''
+2AE 2AF 2AF 2AF 2AF 2B2
+2B0 2B1 2B1 2B1 2B1 2B3
+2B5 2B6 2B7 2AC 2B8 2B9
+2A5 2A6 2A8 2A6 2A6 2AA
+''', '''
+00 1052 03 04 05 06
+20 1252 23 24 25 26
+30 1352 33 34 35 36
+40 1452 43 44 45 46
+''', gym_front)

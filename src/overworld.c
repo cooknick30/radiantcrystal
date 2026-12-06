@@ -1739,6 +1739,30 @@ void CB2_WhiteOut(void)
     }
 }
 
+// Crystal: after Red's credits (Crystal_RedCredits) the game is not saved or
+// reset; the player is put outside the Mt. Silver Pokemon Center (SPAWN_MT_SILVER).
+void CB2_ReturnToFieldAfterRedCredits(void)
+{
+    u8 state = 0;
+
+    ResetTasks();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetPaletteFade();
+    FieldClearVBlankHBlankCallbacks();
+    StopMapMusic();
+    SetWarpDestination(MAP_GROUP(SILVER_CAVE_OUTSIDE), MAP_NUM(SILVER_CAVE_OUTSIDE), -1, 23, 20);
+    WarpIntoMap();
+    ResetInitialPlayerAvatarState();
+    ScriptContext1_Init();
+    ScriptContext2_Disable();
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    DoMapLoadLoop(&state);
+    SetFieldVBlankCallback();
+    SetMainCallback1(CB1_Overworld);
+    SetMainCallback2(CB2_Overworld);
+}
+
 void CB2_LoadMap(void)
 {
     FieldClearVBlankHBlankCallbacks();

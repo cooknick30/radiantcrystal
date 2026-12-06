@@ -86,13 +86,13 @@ def shade_word(m, ramp_top, ramp_bot, split=0.48):
     return idx
 
 
-def logo():
-    rad = text_mask('RADIANT', 30, 1, skew=0.0)
-    cry = text_mask('CRYSTAL', 15, 3)
+def logo(LW=LW, LH=LH, rad_size=30, cry_size=15, cry_spacing=3):
+    rad = text_mask('RADIANT', rad_size, 1, skew=0.0)
+    cry = text_mask('CRYSTAL', cry_size, cry_spacing)
     canvas = np.zeros((LH, LW), dtype=np.uint8)
     full = np.zeros((LH, LW), dtype=bool)
     rx = (LW - rad.shape[1]) // 2; ry = 4
-    cx = (LW - cry.shape[1]) // 2; cy = ry + rad.shape[0] + 6
+    cx = (LW - cry.shape[1]) // 2; cy = ry + rad.shape[0] + 5
     ri = shade_word(rad, [3, 4, 5], [6, 7, 8])
     ci = shade_word(cry, [9, 10], [10, 11, 12], split=0.5)
     for (m, ii, ox, oy) in [(rad, ri, rx, ry), (cry, ci, cx, cy)]:

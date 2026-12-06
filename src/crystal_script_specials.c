@@ -19,6 +19,7 @@
 #include "string_util.h"
 #include "constants/day_night.h"
 #include "constants/flags.h"
+#include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/trade.h"
 #include "constants/items.h"
@@ -33,6 +34,12 @@ u16 Crystal_CountBadges(void)
     u16 i, n = 0;
 
     for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+    {
+        if (FlagGet(i))
+            n++;
+    }
+    // Crystal's VAR_BADGES counts the Kanto badges too (Oak opens Mt. Silver at 16)
+    for (i = FLAG_ENGINE_BOULDERBADGE; i <= FLAG_ENGINE_EARTHBADGE; i++)
     {
         if (FlagGet(i))
             n++;
@@ -186,6 +193,21 @@ static bool8 CheckOwnMonAnywhere(u16 species)
         }
     }
     return FALSE;
+}
+
+// special GetFirstPokemonHappiness: the happiness of the first party Pokémon
+// that is not an Egg; its species name goes to STR_VAR_1 (wStringBuffer3).
+u16 Crystal_GetFirstPokemonHappiness(void)
+{
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE - 1; i++)
+    {
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            break;
+    }
+    StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[i], MON_DATA_SPECIES)]);
+    return GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
 }
 
 // special MonCheck: is the species in VAR_RESULT the player's own?
@@ -365,4 +387,28 @@ u16 Crystal_RegisterBuenaCellNum(void)
     if (CrystalPhoneHasContact(PHONE_CONTACT_BUENA) || CrystalPhoneAddContact(PHONE_CONTACT_BUENA))
         return 0;
     return 1;
+}
+
+// special SnorlaxAwake (engine/events/specials.asm): TRUE if the Poké Flute channel is
+// playing (the Pokégear radio keeps its music after the Pokégear closes) and the player
+// stands next to Vermilion's Snorlax.
+u16 Crystal_SnorlaxAwake(void)
+{
+    static const s8 sProximityCoords[][2] = {
+        {33, 8}, // left
+        {34, 10}, // below
+        {35, 10}, // below
+        {36, 8}, // right
+        {36, 9}, // right
+    };
+    u32 i;
+
+    if (GetCurrentMapMusic() != MUS_POKE_FLUTE_RADIO)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sProximityCoords); i++)
+    {
+        if (gSaveBlock1Ptr->pos.x == sProximityCoords[i][0] && gSaveBlock1Ptr->pos.y == sProximityCoords[i][1])
+            return TRUE;
+    }
+    return FALSE;
 }

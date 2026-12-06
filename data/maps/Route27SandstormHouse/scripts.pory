@@ -10,11 +10,12 @@ Route27SandstormHouse_SandstormHouseWoman::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_TM37_SANDSTORM, Route27SandstormHouse_SandstormHouseWoman_AlreadyGotItem
-	@ TODO: special GetFirstPokemonHappiness
+	specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness
 	message Route27SandstormHouse_SandstormHouseWomanText1
 	waitmessage
 	waitbuttonpress
-	goto_if_set FLAG_GOT_TM37_SANDSTORM, Route27SandstormHouse_SandstormHouseWoman_Loyal
+	compare VAR_RESULT, 149
+	goto_if_gt Route27SandstormHouse_SandstormHouseWoman_Loyal
 	goto Route27SandstormHouse_SandstormHouseWoman_Disloyal
 
 Route27SandstormHouse_SandstormHouseWoman_AlreadyGotItem::

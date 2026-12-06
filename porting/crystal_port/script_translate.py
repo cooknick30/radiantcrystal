@@ -314,6 +314,9 @@ SPECIALS = {
     'NameRater': ['call Crystal_EventScript_NameRater'],
     'MonCheck': ['specialvar VAR_RESULT, Crystal_MonCheck'],
     'BeastsCheck': ['specialvar VAR_RESULT, Crystal_BeastsCheck'],
+    'GetFirstPokemonHappiness': ['specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness'],
+    # Crystal's trainer rankings are stubbed out: nothing to do
+    'StubbedTrainerRankings_Healings': [],
     # The engine's Pokédex rating (Prof. Oak's PC) and diploma. There is no Game Boy
     # Printer, so printing the diploma shows it again.
     'ProfOaksPCBoot': ['call PokedexRating_EventScript_RatePokedex'],
@@ -364,6 +367,11 @@ SPECIALS = {
     'CheckForLuckyNumberWinners': ['call Crystal_EventScript_CheckForLuckyNumberWinners'],
     # Goldenrod's move tutor: the engine's party menu teaches the move.
     'MoveTutor': ['call Crystal_EventScript_MoveTutor'],
+    # Vermilion's Snorlax wakes to the Pokégear's Poké Flute channel (src/crystal_script_specials.c)
+    'SnorlaxAwake': ['specialvar VAR_RESULT, Crystal_SnorlaxAwake'],
+    # The Magnet Train ride: a fade (Crystal plays its train animation here), then
+    # `warpcheck` takes the player through the warp they stand on.
+    'MagnetTrain': ['call Crystal_EventScript_MagnetTrain'],
 }
 # Specials whose script helper leaves a result in VAR_RESULT
 SPECIAL_RESULTS = {'BugContestJudging', 'BillsGrandfather', 'DaisysGrooming',
@@ -777,6 +785,13 @@ class Translator:
                     lines.append('\temote_exclamation_mark')
                 elif cmd == 'skyfall_top':
                     lines.append('\tfly_up')
+                elif cmd == 'teleport_from':
+                    # Crystal spins counterclockwise (down, right, up, left; 4 frames a
+                    # facing) for 16 frames, then keeps spinning while rising out of sight.
+                    lines.append('\t@ teleport_from: spin, then rise out of sight')
+                    lines += [f'\t{a}' for _ in range(2) for d in ('down', 'right', 'up', 'left')
+                              for a in (f'face_{d}', 'delay_2')]
+                    lines.append('\tfly_up')
                 elif cmd == 'step_sleep' and args:
                     lines += delays(int(self.num(args[0])))
                 elif cmd in ('set_sliding', 'remove_sliding', 'hide_emote', 'step_wait_end'):
@@ -916,6 +931,10 @@ class Translator:
         if cmd == 'itemnotify' and st.get('given'):
             # Crystal says which pocket the item just given went into.
             return [f'\tsetvar VAR_0x8000, {st["given"]}', '\tcall Crystal_EventScript_ItemNotify'], False
+        if cmd == 'credits':
+            # RedCredits: fade to white, play the credits without saving, then the
+            # game goes on outside the Mt. Silver Pokemon Center (SPAWN_MT_SILVER)
+            return ['\tfadescreen FADE_TO_WHITE', '\tspecial Crystal_RedCredits', '\twaitstate'], False
         if cmd in ('opentext', 'endifjustbattled', 'itemnotify', 'dontrestartmapmusic', 'reanchormap',
                    'refreshscreen', 'closepokepic', 'loademote', 'encountermusic',
                    'checkjustbattled', 'wait_for_link', 'writeunusedbyte', 'variablesprite'):
@@ -1306,6 +1325,9 @@ class Translator:
             if a[1] == 'BATTLETYPE_FORCESHINY':
                 st['shiny'] = True
                 return [], False
+            if a[1] == 'BATTLETYPE_FORCEITEM':
+                st['forceitem'] = True   # the wild mon holds its base-data item 1
+                return [], False
             return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
         if cmd == 'trade' and a and a[0] in self.src.cvalues:
             # Crystal's NPCTrade with the engine's in-game trade (crystal_script_support.inc)
@@ -1328,7 +1350,13 @@ class Translator:
                     '\tcall Crystal_EventScript_GivePokeResult'], False
         if cmd == 'startbattle' and st.get('wild'):
             mon, lvl = st.pop('wild')
-            out = [f'\tsetwildbattle {species(mon)}, {lvl}, ITEM_NONE']
+            held = 'ITEM_NONE'
+            if st.pop('forceitem', False):
+                stats = os.path.join(self.src.root, 'data/pokemon/base_stats', mon.lower() + '.asm')
+                m = os.path.exists(stats) and re.search(r'db (\w+), \w+ ; items', open(stats).read())
+                if m and m.group(1) != 'NO_ITEM':
+                    held = self.item_name(m.group(1)) or held
+            out = [f'\tsetwildbattle {species(mon)}, {lvl}, {held}']
             if st.pop('shiny', False):
                 out.append('\tspecial Crystal_MakeScriptedWildMonShiny')
             # Crystal leaves WIN/LOSE/DRAW in the script result for `ifequal LOSE`.
@@ -1402,6 +1430,11 @@ class Translator:
                     '\tspecial GameClear', '\twaitstate'], False
         if cmd == 'specialphonecall' and a and a[0] in FORCED_CALLS:
             return [f'\tsetflag {FORCED_CALLS[a[0]]}'], False
+        if cmd == 'newloadmap' and a and a[0] == 'MAPSETUP_TRAIN':
+            # The Magnet Train's warpcheck has warped; Crystal's newloadmap stops the script.
+            return ['\tend'], False
+        if cmd == 'wait' and a:
+            return [f'\tdelay {int(self.num(a[0])) * 6}'], False  # Crystal waits 6 frames per unit
         if cmd == 'blackoutmod' and a:
             heal = f'HEAL_LOCATION_{a[0]}'
             if heal in heal_locations():

@@ -23,6 +23,7 @@
 #include "constants/flags.h"
 #include "constants/vars.h"
 #include "event_data.h"
+#include "overworld.h"
 #include "random.h"
 #include "constants/species.h"
 
@@ -155,6 +156,7 @@ static EWRAM_DATA u16 gUnknown_0203BCE2 = 0; // TASK A
 EWRAM_DATA bool8 gHasHallOfFameRecords = 0;
 static EWRAM_DATA u8 gUnknown_0203BCE5 = 0;
 static EWRAM_DATA struct CreditsData *sCreditsData = {0};
+static EWRAM_DATA bool8 sCreditsAfterRed = FALSE;
 
 static const u16 gUnknown_085E56F0[][16] =
 {
@@ -1488,7 +1490,25 @@ static void Task_CreditsTheEnd6(u8 taskIdA)
 static void Task_CreditsSoftReset(u8 taskIdA)
 {
     if (!gPaletteFade.active)
+    {
+        if (sCreditsAfterRed)
+        {
+            // Crystal: after Red's credits the game goes on at Mt. Silver
+            sCreditsAfterRed = FALSE;
+            SetMainCallback2(CB2_ReturnToFieldAfterRedCredits);
+            return;
+        }
         SoftReset(0xFF);
+    }
+}
+
+// Crystal's `credits` script command (RedCredits, after beating Red in
+// Silver Cave): the credits play without a save, then the player stands
+// outside the Mt. Silver Pokemon Center (SpawnAfterRed in intro_menu.asm).
+void Crystal_RedCredits(void)
+{
+    sCreditsAfterRed = TRUE;
+    SetMainCallback2(CB2_StartCreditsSequence);
 }
 
 static void ResetGpuAndVram(void)

@@ -173,7 +173,7 @@ def read_jasc(path):
     return [tuple(map(int, v[3 + i * 3:6 + i * 3])) for i in range(int(v[2]))]
 
 
-def frlg_sheet(fr, name, primary='general'):
+def frlg_sheet(fr, name, primary='general', npt=640, nps=7):
     """Every metatile of a FireRed secondary tileset (over its FireRed primary),
     16 per row, so specs can pick them by id (see art.F). name None dumps the
     primary itself (ids from 0)."""
@@ -181,8 +181,8 @@ def frlg_sheet(fr, name, primary='general'):
     from tsrender import render
     pri = os.path.join(fr, 'data/tilesets/primary', primary)
     if name is None:
-        return render(pri, None, 'pri', 640, 7, cols=16).convert('RGBA')
-    return render(pri, os.path.join(fr, 'data/tilesets/secondary', name), 'sec', 640, 7, cols=16).convert('RGBA')
+        return render(pri, None, 'pri', npt, nps, cols=16).convert('RGBA')
+    return render(pri, os.path.join(fr, 'data/tilesets/secondary', name), 'sec', npt, nps, cols=16).convert('RGBA')
 
 
 def frlg_secondaries(fr):
@@ -197,7 +197,8 @@ def frlg_secondaries(fr):
         snake = lambda label: re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])', '_',
                                      label[len('gTileset_'):]).lower()
         out.setdefault(snake(lay['secondary_tileset']), snake(lay['primary_tileset']))
-    out['ss_anne'] = 'building'
+    if os.path.isdir(os.path.join(fr, 'data/tilesets/secondary/ss_anne')):
+        out['ss_anne'] = 'building'
     return {k: v for k, v in out.items()
             if v and os.path.exists(os.path.join(fr, 'data/tilesets/secondary', k, 'tiles.png'))}
 
@@ -229,9 +230,16 @@ def main():
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
     tatami().save(os.path.join(HERE, 'art', 'tatami.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
+    frlg_sheet(os.path.join(os.path.dirname(os.path.abspath(fr)), 'pokeemerald'), None, 'building', 512, 6).save(
+        os.path.join(HERE, 'art', 'em_building.png'))
     for name in ('cave',):
         frlg_sheet(fr, name).save(os.path.join(HERE, 'art', 'frlg_%s.png' % name))
     frlg_sheet(fr, None, 'building').save(os.path.join(HERE, 'art', 'frlg_building.png'))
+    # every Emerald secondary too, as em_<name>.png (ids from 0x200, see art.E)
+    em = os.path.join(os.path.dirname(os.path.abspath(fr)), 'pokeemerald')
+    if os.path.isdir(em):
+        for name, primary in sorted(frlg_secondaries(em).items()):
+            frlg_sheet(em, name, primary, 512, 6).save(os.path.join(HERE, 'art', 'em_%s.png' % name))
     # every FireRed secondary over its own primary, for art.F / art.FR
     for name, primary in sorted(frlg_secondaries(fr).items()):
         if name != 'cave':

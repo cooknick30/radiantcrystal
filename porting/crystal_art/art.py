@@ -104,6 +104,15 @@ def F(sheet_name, n):
     return A(sheet_name, i % 16, i // 16)
 
 
+def E(sheet_name, n, pri_sheet=None):
+    """Metatile n of an Emerald tileset sheet (em_<name>.png, secondary ids
+    from 0x200; ids below 0x200 come from pri_sheet, e.g. em_building.png)."""
+    if n < 0x200:
+        return A(pri_sheet, n % 16, n // 16)
+    i = n - 0x200
+    return A(sheet_name, i % 16, i // 16)
+
+
 def FR(sec_sheet, pri_sheet='frlg_building.png'):
     """Rule maker for FireRed interiors: ids below 0x280 come from the primary
     sheet (frlg_building.png, ids from 0), the rest from sec_sheet."""

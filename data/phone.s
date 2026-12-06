@@ -402,11 +402,14 @@ Text_BikeShopOwnerCall:
 	.string "keep that BICYCLE.\p"
 	.string "Thanks again!$"
 
-@ Calling Buena (pokecrystal engine/phone/scripts/buena.asm, BuenaPhoneCalleeScript).
-@ Her own calls (BuenaPhoneCallerScript) are not ported.
+@ Buena (pokecrystal engine/phone/scripts/buena.asm): BuenaPhoneCalleeScript when the player
+@ calls, BuenaPhoneCallerScript when she calls. Lines come from your pokecrystal checkout at build time.
 PhoneScript_Buena::
 	phone_initcall
 	phone_end_if_not_available
+	phone_callnativecontext CrystalPhoneSetIncoming
+	phone_compare VAR_RESULT, TRUE
+	phone_goto_if_eq PhoneScript_BuenaCaller
 	phone_goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, PhoneScript_Buena_Rocket
 	phone_goto_if_set FLAG_ROCKETS_IN_RADIO_TOWER, PhoneScript_Buena_Rocket
 	phone_gettime
@@ -444,6 +447,118 @@ PhoneScript_Buena_Pokegear:
 
 PhoneScript_Buena_OnAir:
 	phone_message CrystalBuenaPhoneMidnightAnswerText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller:
+	phone_goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, PhoneScript_Buena_Rocket
+	phone_goto_if_set FLAG_ROCKETS_IN_RADIO_TOWER, PhoneScript_Buena_Rocket
+	phone_gettime
+	phone_compare VAR_0x8000, 17
+	phone_goto_if_gt PhoneScript_BuenaCaller_OnAir
+	phone_compare VAR_0x8002, TIME_MORNING
+	phone_goto_if_eq PhoneScript_BuenaCaller_Morning
+	phone_compare VAR_0x8002, TIME_DAY
+	phone_goto_if_eq PhoneScript_BuenaCaller_Day
+	phone_message CrystalBuenaPhoneNiteText
+	phone_goto PhoneScript_BuenaCaller_Random
+
+PhoneScript_BuenaCaller_Morning:
+	phone_message CrystalBuenaPhoneMorningText
+	phone_goto PhoneScript_BuenaCaller_Random
+
+PhoneScript_BuenaCaller_Day:
+	phone_message CrystalBuenaPhoneDayText
+	phone_goto PhoneScript_BuenaCaller_Random
+
+PhoneScript_BuenaCaller_OnAir:
+	phone_message CrystalBuenaPhoneMidnightText
+PhoneScript_BuenaCaller_Random:
+	phone_waitbuttonpress
+	phone_goto_if_set FLAG_BEAT_ELITE_FOUR, PhoneScript_BuenaCaller_PostE4
+	phone_random 11
+	phone_goto PhoneScript_BuenaCaller_Topic
+PhoneScript_BuenaCaller_PostE4:
+	phone_random 14
+PhoneScript_BuenaCaller_Topic:
+	phone_compare VAR_RESULT, 0
+	phone_goto_if_eq PhoneScript_BuenaCaller_WentOutWithBen
+	phone_compare VAR_RESULT, 1
+	phone_goto_if_eq PhoneScript_BuenaCaller_Receptionist
+	phone_compare VAR_RESULT, 2
+	phone_goto_if_eq PhoneScript_BuenaCaller_LuckyNumberShow
+	phone_compare VAR_RESULT, 3
+	phone_goto_if_eq PhoneScript_BuenaCaller_StressedFromWork
+	phone_compare VAR_RESULT, 4
+	phone_goto_if_eq PhoneScript_BuenaCaller_ProfessorOak
+	phone_compare VAR_RESULT, 5
+	phone_goto_if_eq PhoneScript_BuenaCaller_GotACold
+	phone_compare VAR_RESULT, 6
+	phone_goto_if_eq PhoneScript_BuenaCaller_RadioCardQuestions
+	phone_compare VAR_RESULT, 7
+	phone_goto_if_eq PhoneScript_BuenaCaller_PikachuFanClub
+	phone_compare VAR_RESULT, 8
+	phone_goto_if_eq PhoneScript_BuenaCaller_RadioTowerDirector
+	phone_compare VAR_RESULT, 9
+	phone_goto_if_eq PhoneScript_BuenaCaller_WhenDoYouRelax
+	phone_compare VAR_RESULT, 10
+	phone_goto_if_eq PhoneScript_BuenaCaller_StarterPokemon
+	phone_compare VAR_RESULT, 11
+	phone_goto_if_eq PhoneScript_BuenaCaller_CompanyVacation
+	phone_compare VAR_RESULT, 12
+	phone_goto_if_eq PhoneScript_BuenaCaller_BenAndFern
+	phone_message CrystalBuenaPhoneGoingShoppingText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_WentOutWithBen:
+	phone_message CrystalBuenaPhoneWentOutWithBenText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_Receptionist:
+	phone_message CrystalBuenaPhoneReceptionistText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_LuckyNumberShow:
+	phone_message CrystalBuenaPhoneLuckyNumberShowText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_StressedFromWork:
+	phone_message CrystalBuenaPhoneStressedFromWorkText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_ProfessorOak:
+	phone_message CrystalBuenaPhoneProfessorOakText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_GotACold:
+	phone_message CrystalBuenaPhoneGotAColdText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_RadioCardQuestions:
+	phone_message CrystalBuenaPhoneRadioCardQuestionsText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_PikachuFanClub:
+	phone_message CrystalBuenaPhonePikachuFanClubText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_RadioTowerDirector:
+	phone_message CrystalBuenaPhoneRadioTowerDirectorText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_WhenDoYouRelax:
+	phone_message CrystalBuenaPhoneWhenDoYouRelaxText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_StarterPokemon:
+	phone_message CrystalBuenaPhoneStarterPokemonText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_CompanyVacation:
+	phone_message CrystalBuenaPhoneCompanyVacationText
+	phone_goto PhoneScript_Buena_End
+
+PhoneScript_BuenaCaller_BenAndFern:
+	phone_message CrystalBuenaPhoneBenAndFernText
 	phone_goto PhoneScript_Buena_End
 
 PhoneScript_Buena_Rocket:

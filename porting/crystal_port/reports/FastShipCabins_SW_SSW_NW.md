@@ -10,8 +10,6 @@
 
 ## Sprites
 
-- object 3 (TrainerBeautyCassie): SPRITE_BEAUTY has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_4
-- object 4 (TrainerGuitaristClyde): SPRITE_ROCKER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_5
 
 ## Scripts
 

@@ -11,6 +11,3 @@
 
 - HallOfFame_LanceText: unresolved constant in "<PLAY_G>, allow me"
 
-## Sprites
-
-- object 1 (ObjectEvent): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

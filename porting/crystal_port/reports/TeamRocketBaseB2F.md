@@ -2,14 +2,6 @@
 
 ## Sprites
 
-- object 3 (ObjectEvent): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 4 (ObjectEvent): SPRITE_DRAGON has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 5 (RocketElectrode1): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 6 (RocketElectrode2): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 7 (RocketElectrode3): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 8 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 9 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 10 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Scripts
 

@@ -11,7 +11,3 @@
 - ClefairyDance: `follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2`: the follower stays put (no follow in this engine yet)
 - ClefairyDance: `follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2`: the follower stays put (no follow in this engine yet)
 
-## Sprites
-
-- object 1 (ObjectEvent): SPRITE_FAIRY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 2 (ObjectEvent): SPRITE_FAIRY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

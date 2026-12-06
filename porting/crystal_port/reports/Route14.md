@@ -8,7 +8,6 @@
 
 ## Sprites
 
-- object 4 (Kim): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
 
 ## Scripts
 

@@ -7,11 +7,6 @@
 
 ## Sprites
 
-- object 1 (CatchingTutorialDudeScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 3 (Route29TeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 4 (Route29FruitTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 6 (Route29CooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 7 (TuscanyScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
 
 ## Scripts
 

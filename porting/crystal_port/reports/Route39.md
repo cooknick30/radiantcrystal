@@ -9,11 +9,6 @@
 
 ## Sprites
 
-- object 4 (Route39Miltank): SPRITE_TAUROS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 5 (Route39Miltank): SPRITE_TAUROS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 6 (Route39Miltank): SPRITE_TAUROS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 7 (Route39Miltank): SPRITE_TAUROS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 9 (Route39FruitTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Fruit trees
 

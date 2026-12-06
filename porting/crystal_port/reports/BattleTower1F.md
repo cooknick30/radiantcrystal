@@ -33,6 +33,3 @@
 - Script_BattleTowerSkipExplanation: `special BattleTowerAction` has no equivalent yet; skipped
 - Script_MobileError: `special BattleTowerMobileError` has no equivalent yet; skipped
 
-## Sprites
-
-- object 3 (BattleTower1FCooltrainerFScript): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5

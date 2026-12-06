@@ -26,11 +26,6 @@
 
 ## Sprites
 
-- object 6 (ObjectEvent): SPRITE_MONSTER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 7 (ObjectEvent): SPRITE_MONSTER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 8 (Route30FruitTree1): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 9 (Route30FruitTree2): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 10 (Route30CooltrainerFScript): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
 
 ## Fruit trees
 

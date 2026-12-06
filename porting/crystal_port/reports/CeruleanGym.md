@@ -6,8 +6,6 @@
 
 ## Sprites
 
-- object 2 (CeruleanGymMistyScript): SPRITE_MISTY has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 6 (CeruleanGymGuideScript): SPRITE_GYM_GUIDE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_2
 
 ## Hidden items
 

@@ -13,7 +13,3 @@
 - Kurt1.CanGiveGSBallToKurt: `takeitem GS_BALL` item GS_BALL is not in the engine yet; treated as not there
 - Kurt1.AskApricorn: `special SelectApricornForKurt` has no equivalent yet; skipped
 
-## Sprites
-
-- object 2 (KurtsGranddaughter1): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL
-- object 5 (KurtsGranddaughter2): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL

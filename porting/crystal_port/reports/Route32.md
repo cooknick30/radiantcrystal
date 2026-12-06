@@ -24,6 +24,3 @@
 - TrainerPicnickerLiz1.LoadFight1: `loadmem wLizFightCount, 2` has no equivalent yet; skipped
 - Route32CooltrainerMStopsYouScene: `follow PLAYER, ROUTE32_COOLTRAINER_M`: the follower stays put (no follow in this engine yet)
 
-## Sprites
-
-- object 8 (Route32CooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3

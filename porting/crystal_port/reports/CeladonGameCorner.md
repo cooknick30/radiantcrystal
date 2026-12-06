@@ -2,9 +2,6 @@
 
 ## Sprites
 
-- object 4 (CeladonGameCornerTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 5 (CeladonGameCornerFishingGuruScript): SPRITE_FISHING_GURU has no GBA sprite; stand-in OBJ_EVENT_GFX_OLD_MAN
-- object 8 (CeladonGymGuideScript): SPRITE_GYM_GUIDE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_2
 
 ## Text
 

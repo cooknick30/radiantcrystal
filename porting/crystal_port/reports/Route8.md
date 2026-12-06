@@ -7,10 +7,6 @@
 
 ## Sprites
 
-- object 1 (TrainerBikerDwayne): SPRITE_BIKER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_5
-- object 2 (TrainerBikerHarris): SPRITE_BIKER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_5
-- object 3 (TrainerBikerZeke): SPRITE_BIKER has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_5
-- object 6 (Route8FruitTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Fruit trees
 

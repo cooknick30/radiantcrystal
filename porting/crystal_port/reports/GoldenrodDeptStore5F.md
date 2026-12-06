@@ -2,8 +2,6 @@
 
 ## Sprites
 
-- object 3 (Mike): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 5 (Carrie): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL
 
 ## Scripts
 

@@ -6,9 +6,6 @@
 
 ## Sprites
 
-- object 1 (VermilionCityTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
-- object 3 (VermilionMachop): SPRITE_MACHOP has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 5 (VermilionSnorlax): SPRITE_BIG_SNORLAX has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Scripts
 

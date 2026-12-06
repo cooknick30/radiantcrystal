@@ -20,8 +20,6 @@
 
 ## Sprites
 
-- object 4 (Route31CooltrainerMScript): SPRITE_COOLTRAINER_M has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_3
-- object 5 (Route31FruitTree): SPRITE_FRUIT_TREE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Fruit trees
 

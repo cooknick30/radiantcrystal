@@ -6,8 +6,6 @@
 
 ## Sprites
 
-- object 1 (LanceGetPasswordScript): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
-- object 3 (RocketBaseMurkrow): SPRITE_MOLTRES has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
 ## Sound
 

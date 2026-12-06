@@ -6,7 +6,6 @@
 
 ## Sprites
 
-- object 1 (CianwoodPhotoStudioFishingGuruScript): SPRITE_FISHING_GURU has no GBA sprite; stand-in OBJ_EVENT_GFX_OLD_MAN
 
 ## Scripts
 

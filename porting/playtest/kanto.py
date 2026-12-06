@@ -206,6 +206,11 @@ def multichoice_open(e):
     return f is not None and (f & ~1) in tasks(e)
 
 
+def BATTLE_CB2(e):
+    return {e.sym[n] & ~1 for n in ('BattleMainCB2', 'CB2_InitBattle', 'CB2_HandleStartBattle',
+                                     'CB2_InitBattleInternal', 'CB2_PreInitMultiBattle') if n in e.sym}
+
+
 def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, choose=None):
     """Press A (or start by A) and follow the script until the player is free again.
     `answers`: list of True/False for successive yes/no boxes (default yes).
@@ -226,11 +231,13 @@ def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, ch
             if s.strip():
                 texts.append(s)
                 if log: log('  TEXT: ' + s.replace('\\n', ' ').replace('\\l', ' ').replace('\\p', ' '))
-        if e.r32('gBattleTypeFlags') and e.cb2() != e.sym['CB2_Overworld']:
+        if e.cb2() in BATTLE_CB2(e):
             out = run_battle(e, log=battle_log or (lambda *_: None))
+            if out is None: e.shot(OUT + '/stuck_battle.png')
             texts.append('<BATTLE outcome=%s>' % out)
             if log: log('  BATTLE outcome %s' % out)
-            e.w32(e.sym['gBattleTypeFlags'], 0) if False else None
+            if out is None:
+                raise RuntimeError('battle did not finish')
             continue
         if yesno_open(e):
             a = answers.pop(0) if answers else True
@@ -309,10 +316,27 @@ def _passable(e):
     return ok
 
 
+def local_warps(e):
+    """Warps of the current map that lead elsewhere on the same map: (x, y) -> (x, y)."""
+    ev = e.r32(e.sym['gMapHeader'] + 4)
+    n = e.r8(ev + 1)
+    wp = e.r32(ev + 8)
+    raw = e.r(wp, 8 * n) if n else b''
+    ws = [struct.unpack('<hhBBBB', raw[i * 8:i * 8 + 8]) for i in range(n)]
+    sb = e.r32('gSaveBlock1Ptr')
+    g, m = struct.unpack('<bb', e.r(sb + 4, 2))
+    out = {}
+    for x, y, _, wid, mnum, mgrp in ws:
+        if (mgrp, mnum) == (g & 0xFF, m & 0xFF) and wid < n:
+            out[(x, y)] = ws[wid][0:2]
+    return out
+
+
 def path_to(e, tx, ty, adjacent=False):
     """BFS over the collision map; returns a list of directions."""
     from collections import deque
     ok = _passable(e)
+    jumps = local_warps(e)
     start = pos(e)
     goals = {(tx, ty)} if not adjacent else {(tx + dx, ty + dy) for dx, dy in DIRS.values()}
     prev = {start: None}
@@ -328,6 +352,8 @@ def path_to(e, tx, ty, adjacent=False):
             return out[::-1]
         for d, (dx, dy) in DIRS.items():
             n = (p[0] + dx, p[1] + dy)
+            if n in jumps and n not in goals:
+                n = jumps[n]   # a warp pad to elsewhere on this map
             if n not in prev and (ok(*n) or n in goals and not adjacent and n == (tx, ty)):
                 prev[n] = (p, d)
                 q.append(n)

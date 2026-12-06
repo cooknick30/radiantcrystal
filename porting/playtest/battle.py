@@ -11,7 +11,8 @@ def party(e,sym='gEnemyParty',n=6):
         m=decode_mon(raw[i*100:(i+1)*100])
         if m: out.append(m)
     return out
-def fmt(m): return '%s L%d item=%s moves=%s iv=%s hp=%d/%d'%(sp(m['species'])[8:],m['level'],it(m['item'])[5:],','.join(mv(x)[5:] for x in m['moves'] if x),m['iv'],m['hp'],m['maxhp'])
+def _nm(v,n): return v[n:] if isinstance(v,str) else str(v)
+def fmt(m): return '%s L%d item=%s moves=%s iv=%s hp=%d/%d'%(_nm(sp(m['species']),8),m['level'],_nm(it(m['item']),5),','.join(_nm(mv(x),5) for x in m['moves'] if x),m['iv'],m['hp'],m['maxhp'])
 _MOVES={}
 def move_power(e,m):
     if m not in _MOVES: _MOVES[m]=e.r(e.sym['gBattleMoves']+12*m,12)

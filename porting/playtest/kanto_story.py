@@ -94,6 +94,101 @@ def power_plant(e):
     check(has_item(e, 'ITEM_TM07'), 'TM07 Zap Cannon')
 
 
+@step
+def misty(e):
+    """Misty's date on Route 25 (Cerulean Cape) sends her back to her gym."""
+    warp(e, 'MAP_ROUTE_25', 40, 6)
+    goto(e, 42, 6, log=LOG)
+    talk(e, press=False, log=LOG)
+    check(not flag(e, 'FLAG_TRAINERS_IN_CERULEAN_GYM'), 'Misty and her trainers are back in the gym')
+    warp(e, 'MAP_CERULEAN_GYM', 4, 14)
+    talk_to(e, 2, log=LOG)
+    check(flag(e, 'FLAG_ENGINE_CASCADEBADGE') and flag(e, 'FLAG_BEAT_MISTY'), 'Cascade Badge')
+    for i in (3, 4, 5):
+        talk_to(e, i, log=LOG)
+
+
+@step
+def expn_card(e):
+    warp(e, 'MAP_LAV_RADIO_TOWER_1F', 2, 6)
+    talk_to(e, 4, log=LOG)
+    check(flag(e, 'FLAG_ENGINE_EXPN_CARD'), 'EXPN Card from the director')
+    for f, show in ((16.5, 'PLACES_AND_PEOPLE'), (18.5, 'LETS_ALL_SING'), (20.0, 'POKE_FLUTE_RADIO')):
+        warp(e, 'MAP_LAVENDER_TOWN', 5, 7)
+        st, song = radio(e, f)
+        print('  radio %.1f -> station %d, music %d' % (f, st, song), flush=True)
+    check(song == const('MUS_POKE_FLUTE_RADIO'), 'Poke Flute channel plays in Kanto')
+
+
+@step
+def snorlax(e):
+    warp(e, 'MAP_VERMILION_CITY', 33, 8)
+    face(e, 'RIGHT')
+    t = talk(e, log=LOG)
+    check(any('snoring' in x for x in t), 'Snorlax sleeps without the radio')
+    st, song = radio(e, 20.0)
+    check(song == const('MUS_POKE_FLUTE_RADIO'), 'tuned to the Poke Flute channel')
+    face(e, 'RIGHT')
+    t = talk(e, log=LOG)
+    check(any('woke up' in x for x in t) and flag(e, 'FLAG_FOUGHT_SNORLAX'), 'Snorlax woke up and was fought')
+    check(not any(o[0] == 5 for o in objects(e)), 'Snorlax is gone')
+
+
+@step
+def copycat(e):
+    warp(e, 'MAP_COPYCATS_HOUSE_2F', 3, 1)
+    talk_to(e, 1, log=LOG)
+    check(flag(e, 'FLAG_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM'), 'Copycat lost her doll')
+    warp(e, 'MAP_POKEMON_FAN_CLUB', 2, 6)
+    talk_to(e, 3, log=LOG)
+    check(has_item(e, 'ITEM_LOST_ITEM'), 'got the Lost Item at the Fan Club')
+    warp(e, 'MAP_COPYCATS_HOUSE_2F', 3, 1)
+    talk_to(e, 1 if not flag(e, 'FLAG_COPYCAT_1') else 6, log=LOG)
+    check(has_item(e, 'ITEM_PASS') and flag(e, 'FLAG_GOT_PASS_FROM_COPYCAT'), 'Magnet Train Pass')
+
+
+@step
+def magnet_train(e):
+    warp(e, 'MAP_SAFFRON_MAGNET_TRAIN_STATION', 9, 12)
+    goto(e, 9, 10, log=LOG)
+    face(e, 'UP')
+    talk(e, log=LOG)
+    check(map_name(e) == 'MAP_GOLDENROD_CITY_MAGNET_TRAIN_STATION' and pos(e) == (9, 10), 'rode to Goldenrod')
+    face(e, 'UP')
+    talk(e, log=LOG)
+    check(map_name(e) == 'MAP_SAFFRON_MAGNET_TRAIN_STATION' and pos(e) == (9, 10), 'rode back to Saffron')
+
+
+def gym(e, mapc, x, y, leader, badge, tm=None, trainers=()):
+    warp(e, mapc, x, y)
+    for i in list(trainers) + [leader]:
+        script(e, '\tspecial HealPlayerParty\n')   # the test party's PP, not the game's business
+        talk_to(e, i, log=LOG)
+    check(flag(e, badge), badge)
+    if tm:
+        check(has_item(e, tm), tm)
+
+
+@step
+def sabrina(e):
+    gym(e, 'MAP_SAFFRON_GYM', 8, 16, 1, 'FLAG_ENGINE_MARSHBADGE')
+
+
+@step
+def erika(e):
+    gym(e, 'MAP_CELADON_GYM', 4, 16, 1, 'FLAG_ENGINE_RAINBOWBADGE', 'ITEM_TM19', trainers=(5, 3, 2, 4))
+
+
+@step
+def janine(e):
+    gym(e, 'MAP_FUCHSIA_GYM', 4, 16, 1, 'FLAG_ENGINE_SOULBADGE', 'ITEM_TM06', trainers=(3, 2))
+
+
+@step
+def brock(e):
+    gym(e, 'MAP_PEWTER_GYM', 4, 12, 1, 'FLAG_ENGINE_BOULDERBADGE', trainers=(2,))
+
+
 STEP_NAMES = [f.__name__ for f in STEPS]
 
 
@@ -108,6 +203,7 @@ def run(names):
         if i > 0:
             e.ls(state(STEPS[i - 1].__name__))
             e.f(5)
+        script(e, '\tspecial HealPlayerParty\n')
         f(e)
         e.ss(state(f.__name__))
 

@@ -2,6 +2,12 @@ Route39_MapScripts::
 	.byte 0
 
 
+Route39FruitTree::
+	setvar VAR_0x8004, 15
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route39TrainerTips::
 	msgbox Route39_Text_Route39TrainerTipsText, MSGBOX_SIGN
 	return

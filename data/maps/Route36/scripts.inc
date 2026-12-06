@@ -3,6 +3,12 @@ Route36_MapScripts::
 	.byte 0
 
 
+Route36FruitTree::
+	setvar VAR_0x8004, 13
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route36TrainerTips2::
 	msgbox Route36_Text_Route36TrainerTips2Text, MSGBOX_SIGN
 	return

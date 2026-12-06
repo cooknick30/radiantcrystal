@@ -606,3 +606,6 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_ContestReturnMons
 	def_special Crystal_CheckPartyFullAfterContest
 	def_special Crystal_BufferLandmarkName
+	def_special Crystal_GetFruitTreeItem
+	def_special Crystal_CheckFruitTree
+	def_special Crystal_PickFruitTree

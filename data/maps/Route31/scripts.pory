@@ -14,6 +14,11 @@ script Route31CooltrainerMScript {
     msgbox(Route31_Text_Route31CooltrainerMText, MSGBOX_NPC)
 }
 
+script Route31FruitTree {
+    setvar(VAR_0x8004, 7)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route31Potion {
     finditem(ITEM_POTION)
 }

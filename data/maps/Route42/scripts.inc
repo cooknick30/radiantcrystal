@@ -2,6 +2,24 @@ Route42_MapScripts::
 	.byte 0
 
 
+Route42FruitTree1::
+	setvar VAR_0x8004, 21
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+Route42FruitTree2::
+	setvar VAR_0x8004, 22
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+Route42FruitTree3::
+	setvar VAR_0x8004, 23
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route42UltraBall::
 	finditem ITEM_ULTRA_BALL
 	return

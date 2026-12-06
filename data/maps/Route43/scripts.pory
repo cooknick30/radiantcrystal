@@ -6,6 +6,11 @@ mapscripts Route43_MapScripts {
     MAP_SCRIPT_ON_TRANSITION: Route43CheckIfRocketsScene_Callback
 }
 
+script Route43FruitTree {
+    setvar(VAR_0x8004, 8)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route43MaxEther {
     finditem(ITEM_MAX_ETHER)
 }

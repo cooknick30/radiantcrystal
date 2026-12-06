@@ -18,6 +18,11 @@ script FuchsiaCityTeacher {
     msgbox(FuchsiaCity_Text_FuchsiaCityTeacherText, MSGBOX_NPC)
 }
 
+script FuchsiaCityFruitTree {
+    setvar(VAR_0x8004, 30)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script FuchsiaCitySign {
     msgbox(FuchsiaCity_Text_FuchsiaCitySignText, MSGBOX_SIGN)
 }

@@ -14,6 +14,16 @@ script PewterCityBugCatcherScript {
     msgbox(PewterCity_Text_PewterCityBugCatcherText, MSGBOX_NPC)
 }
 
+script PewterCityFruitTree1 {
+    setvar(VAR_0x8004, 28)
+    goto(Crystal_EventScript_FruitTree)
+}
+
+script PewterCityFruitTree2 {
+    setvar(VAR_0x8004, 29)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script PewterCitySign {
     msgbox(PewterCity_Text_PewterCitySignText, MSGBOX_SIGN)
 }

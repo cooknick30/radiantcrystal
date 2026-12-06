@@ -2,6 +2,12 @@ Route38_MapScripts::
 	.byte 0
 
 
+Route38FruitTree::
+	setvar VAR_0x8004, 3
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route38Sign::
 	msgbox Route38_Text_Route38SignText, MSGBOX_SIGN
 	return

@@ -22,6 +22,11 @@ script VioletCityYoungsterScript {
     msgbox(VioletCity_Text_VioletCityYoungsterText, MSGBOX_NPC)
 }
 
+script VioletCityFruitTree {
+    setvar(VAR_0x8004, 9)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script VioletCityPPUp {
     finditem(ITEM_PP_UP)
 }

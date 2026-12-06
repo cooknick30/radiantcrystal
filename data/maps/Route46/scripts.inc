@@ -2,6 +2,18 @@ Route46_MapScripts::
 	.byte 0
 
 
+Route46FruitTree1::
+	setvar VAR_0x8004, 4
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+Route46FruitTree2::
+	setvar VAR_0x8004, 10
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route46XSpeed::
 	finditem ITEM_X_SPEED
 	return

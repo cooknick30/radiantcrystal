@@ -13,6 +13,18 @@ PewterCityBugCatcherScript::
 	return
 
 
+PewterCityFruitTree1::
+	setvar VAR_0x8004, 28
+	goto Crystal_EventScript_FruitTree
+	return
+
+
+PewterCityFruitTree2::
+	setvar VAR_0x8004, 29
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 PewterCitySign::
 	msgbox PewterCity_Text_PewterCitySignText, MSGBOX_SIGN
 	return

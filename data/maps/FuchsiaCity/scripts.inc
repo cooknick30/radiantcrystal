@@ -18,6 +18,12 @@ FuchsiaCityTeacher::
 	return
 
 
+FuchsiaCityFruitTree::
+	setvar VAR_0x8004, 30
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 FuchsiaCitySign::
 	msgbox FuchsiaCity_Text_FuchsiaCitySignText, MSGBOX_SIGN
 	return

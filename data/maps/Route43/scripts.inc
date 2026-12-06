@@ -3,6 +3,12 @@ Route43_MapScripts::
 	.byte 0
 
 
+Route43FruitTree::
+	setvar VAR_0x8004, 8
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route43MaxEther::
 	finditem ITEM_MAX_ETHER
 	return

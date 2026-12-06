@@ -2,6 +2,12 @@ Route35_MapScripts::
 	.byte 0
 
 
+Route35FruitTree::
+	setvar VAR_0x8004, 11
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route35TMRollout::
 	finditem ITEM_TM04_ROLLOUT
 	return

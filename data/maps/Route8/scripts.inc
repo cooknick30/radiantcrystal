@@ -2,6 +2,12 @@ Route8_MapScripts::
 	.byte 0
 
 
+Route8FruitTree::
+	setvar VAR_0x8004, 27
+	goto Crystal_EventScript_FruitTree
+	return
+
+
 Route8UndergroundPathSign::
 	msgbox Route8_Text_Route8UndergroundPathSignText, MSGBOX_SIGN
 	return

@@ -5,6 +5,11 @@
 mapscripts Route35_MapScripts {
 }
 
+script Route35FruitTree {
+    setvar(VAR_0x8004, 11)
+    goto(Crystal_EventScript_FruitTree)
+}
+
 script Route35TMRollout {
     finditem(ITEM_TM04_ROLLOUT)
 }

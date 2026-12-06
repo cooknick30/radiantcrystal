@@ -16,7 +16,7 @@ KurtsHouseCelebiStatue::
 KurtsHouseKurtCallback_Callback::
 	goto_if_unset FLAG_CLEARED_SLOWPOKE_WELL, KurtsHouseKurtCallback_Done_Callback
 	goto_if_set FLAG_FOREST_IS_RESTLESS, KurtsHouseKurtCallback_Done_Callback
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouseKurtCallback_MakingBalls_Callback
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouseKurtCallback_MakingBalls_Callback
 	setflag FLAG_KURTS_HOUSE_KURT_2
 	clearflag FLAG_KURTS_HOUSE_KURT_1
 	setflag FLAG_KURTS_HOUSE_GRANDDAUGHTER_2
@@ -110,72 +110,79 @@ KurtsHouse_Kurt1_WaitForApricorns::
 	end
 
 KurtsHouse_Kurt1_GiveLevelBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar LEVEL_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_LEVEL_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_RED_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveLureBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar LURE_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_LURE_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_BLU_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveMoonBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar MOON_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_MOON_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_YLW_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveFriendBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar FRIEND_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_FRIEND_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_GRN_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveFastBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_FAST_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_WHT_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveHeavyBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar HEAVY_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_HEAVY_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_BLK_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GiveLoveBall::
-	goto_if_set FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
+	goto_if_set FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_KurtMakingBallsScript
 	message KurtsHouseKurtJustFinishedYourBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NoRoomForBall
+	giveitem ITEM_LOVE_BALL, VAR_KURT_GIVEN_APRICORN_QTY
+	compare VAR_RESULT, FALSE
+	goto_if_eq KurtsHouse_Kurt1_NoRoomForBall
 	clearflag FLAG_GAVE_KURT_PNK_APRICORN
 	goto KurtsHouse_Kurt1__ThatTurnedOutGreat
 
@@ -190,7 +197,7 @@ KurtsHouse_Kurt1_CanGiveGSBallToKurt::
 	closemessage
 	setflag FLAG_GAVE_GS_BALL_TO_KURT
 	removeitem ITEM_GS_BALL, 1
-	setflag FLAG_ENGINE_KURT_MAKING_BALLS
+	setflag FLAG_DAILY_KURT_MAKING_BALLS
 	releaseall
 	end
 
@@ -234,7 +241,7 @@ KurtsHouse_Kurt1__ThatTurnedOutGreat::
 	goto KurtsHouse_Kurt1_ThatTurnedOutGreat
 
 KurtsHouse_Kurt1_GaveGSBallToKurt::
-	goto_if_unset FLAG_ENGINE_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NotMakingBalls
+	goto_if_unset FLAG_DAILY_KURT_MAKING_BALLS, KurtsHouse_Kurt1_NotMakingBalls
 	message KurtsHouseKurtImCheckingItNowText
 	waitmessage
 	waitbuttonpress
@@ -321,20 +328,20 @@ KurtsHouse_Kurt1_AskApricorn::
 	waitmessage
 	waitbuttonpress
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
-	@ TODO: special SelectApricornForKurt
+	call Crystal_EventScript_SelectApricornForKurt
 	compare VAR_RESULT, 0
 	goto_if_eq KurtsHouse_Kurt1_Cancel
-	compare VAR_RESULT, 89
+	compare VAR_RESULT, ITEM_BLU_APRICORN
 	goto_if_eq KurtsHouse_Kurt1_Blu
-	compare VAR_RESULT, 92
+	compare VAR_RESULT, ITEM_YLW_APRICORN
 	goto_if_eq KurtsHouse_Kurt1_Ylw
-	compare VAR_RESULT, 93
+	compare VAR_RESULT, ITEM_GRN_APRICORN
 	goto_if_eq KurtsHouse_Kurt1_Grn
-	compare VAR_RESULT, 97
+	compare VAR_RESULT, ITEM_WHT_APRICORN
 	goto_if_eq KurtsHouse_Kurt1_Wht
-	compare VAR_RESULT, 99
+	compare VAR_RESULT, ITEM_BLK_APRICORN
 	goto_if_eq KurtsHouse_Kurt1_Blk
-	compare VAR_RESULT, 101
+	compare VAR_RESULT, ITEM_PNK_APRICORN
 	goto_if_eq KurtsHouse_Kurt1_Pnk
 	setflag FLAG_GAVE_KURT_RED_APRICORN
 	goto KurtsHouse_Kurt1_GaveKurtApricorns
@@ -402,7 +409,7 @@ KurtsHouse_Kurt1_Pnk::
 
 KurtsHouse_Kurt1_GaveKurtApricorns::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
-	setflag FLAG_ENGINE_KURT_MAKING_BALLS
+	setflag FLAG_DAILY_KURT_MAKING_BALLS
 	goto KurtsHouse_Kurt1_WaitForApricorns
 
 

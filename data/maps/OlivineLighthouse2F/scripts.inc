@@ -1,0 +1,29 @@
+OlivineLighthouse2F_MapScripts::
+	.byte 0
+
+
+OlivineLighthouse2F_TrainerSailorHuey::
+	trainerbattle_single TRAINER_SAILOR_HUEY_1, OlivineLighthouse2F_SailorHueySeenText, OlivineLighthouse2F_SailorHueyBeatenText
+	goto OlivineLighthouse2F_TrainerSailorHuey_Script
+
+
+
+OlivineLighthouse2F_TrainerSailorHuey_Script::
+	setvar VAR_0x8008, 1
+	call CrystalPhoneRematchNpcScript
+	releaseall
+	end
+
+OlivineLighthouse2F_TrainerGentlemanAlfred::
+	trainerbattle_single TRAINER_GENTLEMAN_ALFRED, OlivineLighthouse2F_GentlemanAlfredSeenText, OlivineLighthouse2F_GentlemanAlfredBeatenText
+	goto OlivineLighthouse2F_TrainerGentlemanAlfred_Script
+
+
+
+OlivineLighthouse2F_TrainerGentlemanAlfred_Script::
+	message OlivineLighthouse2F_GentlemanAlfredAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

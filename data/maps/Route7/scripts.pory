@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/Route7.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route7_MapScripts {
+}
+
+script Route7UndergroundPathSign {
+    msgbox(Route7_Text_Route7UndergroundPathSignText, MSGBOX_SIGN)
+}
+
+script Route7LockedDoor {
+    msgbox(Route7_Text_Route7LockedDoorText, MSGBOX_SIGN)
+}

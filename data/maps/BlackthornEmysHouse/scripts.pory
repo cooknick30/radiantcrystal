@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/BlackthornEmysHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BlackthornEmysHouse_MapScripts {
+}
+
+raw `
+BlackthornEmysHouse_Emy::
+	lock
+	faceplayer
+	@ TODO: trade NPC_TRADE_EMY
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BlackthornEmysHouse_EmysHouseBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+`

@@ -1,0 +1,116 @@
+// Converted from pret/pokecrystal maps/LakeOfRageMagikarpHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts LakeOfRageMagikarpHouse_MapScripts {
+}
+
+raw `
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_LAKE_OF_RAGE_ELIXIR_ON_STANDBY, LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_GetReward
+	goto_if_set FLAG_LAKE_OF_RAGE_ASKED_FOR_MAGIKARP, LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_AskedForMagikarp
+	goto_if_set FLAG_CLEARED_ROCKET_HIDEOUT, LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ClearedRocketHideout
+	goto_if_set FLAG_LAKE_OF_RAGE_EXPLAINED_WEIRD_MAGIKARP, LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ExplainedHistory
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_LakeOfRageHistory
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_LAKE_OF_RAGE_EXPLAINED_WEIRD_MAGIKARP
+	releaseall
+	end
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_GetReward::
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_Memento
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_ELIXIR, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NoRoom
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_Bonus
+	waitmessage
+	waitbuttonpress
+	closemessage
+	clearflag FLAG_LAKE_OF_RAGE_ELIXIR_ON_STANDBY
+	releaseall
+	end
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_AskedForMagikarp::
+	setvar VAR_RESULT, 129
+	@ TODO: special FindPartyMonThatSpecies
+	compare VAR_RESULT, FALSE
+	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ClearedRocketHideout
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_YouHaveAMagikarp
+	waitmessage
+	waitbuttonpress
+	@ TODO: special CheckMagikarpLength
+	compare VAR_RESULT, 0
+	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NotMagikarp
+	compare VAR_RESULT, 1
+	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_Refused
+	compare VAR_RESULT, 2
+	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_TooShort
+	goto LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_GetReward
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ClearedRocketHideout::
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_WorldsLargestMagikarp
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_LAKE_OF_RAGE_ASKED_FOR_MAGIKARP
+	releaseall
+	end
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ExplainedHistory::
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_MenInBlack
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NoRoom::
+	closemessage
+	setflag FLAG_LAKE_OF_RAGE_ELIXIR_ON_STANDBY
+	releaseall
+	end
+
+
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NotMagikarp::
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_NotMagikarp
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_Refused::
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_Refused
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_TooShort::
+	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_TooShort
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+
+LakeOfRageMagikarpHouse_MagikarpHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

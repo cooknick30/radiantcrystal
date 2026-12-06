@@ -1,0 +1,51 @@
+Route27SandstormHouse_MapScripts::
+	.byte 0
+
+
+Route27SandstormHouse_SandstormHouseWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_TM37_SANDSTORM, Route27SandstormHouse_SandstormHouseWoman_AlreadyGotItem
+	@ TODO: special GetFirstPokemonHappiness
+	message Route27SandstormHouse_SandstormHouseWomanText1
+	waitmessage
+	waitbuttonpress
+	goto_if_set FLAG_GOT_TM37_SANDSTORM, Route27SandstormHouse_SandstormHouseWoman_Loyal
+	goto Route27SandstormHouse_SandstormHouseWoman_Disloyal
+
+Route27SandstormHouse_SandstormHouseWoman_AlreadyGotItem::
+	message Route27SandstormHouse_SandstormHouseSandstormDescription
+	waitmessage
+	waitbuttonpress
+	goto Route27SandstormHouse_SandstormHouseWoman_Done
+
+
+Route27SandstormHouse_SandstormHouseWoman_Loyal::
+	message Route27SandstormHouse_SandstormHouseWomanLoyalText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM37_SANDSTORM, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route27SandstormHouse_SandstormHouseWoman_Done
+	setflag FLAG_GOT_TM37_SANDSTORM
+	goto Route27SandstormHouse_SandstormHouseWoman_AlreadyGotItem
+
+Route27SandstormHouse_SandstormHouseWoman_Disloyal::
+	message Route27SandstormHouse_SandstormHouseWomanDisloyalText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route27SandstormHouse_SandstormHouseWoman_Done::
+	closemessage
+	releaseall
+	end
+
+
+
+Route27SandstormHouse_SandstormHouseBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript

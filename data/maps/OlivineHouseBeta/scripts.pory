@@ -1,0 +1,32 @@
+// Converted from pret/pokecrystal maps/OlivineHouseBeta.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivineHouseBeta_MapScripts {
+}
+
+script OlivineHouseBetaTeacherScript {
+    msgbox(OlivineHouseBeta_Text_OlivineHouseBetaTeacherText, MSGBOX_NPC)
+}
+
+raw `
+OlivineHouseBetaRhydonScript::
+	lock
+	message OlivineHouseBetaRhydonText
+	waitmessage
+	playmoncry SPECIES_RHYDON, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+OlivineHouseBetaBookshelf1::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+OlivineHouseBetaBookshelf2::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+`

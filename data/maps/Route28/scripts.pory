@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/Route28.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route28_MapScripts {
+}
+
+script Route28Sign {
+    msgbox(Route28_Text_Route28SignText, MSGBOX_SIGN)
+}

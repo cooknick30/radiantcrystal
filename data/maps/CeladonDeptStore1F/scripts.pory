@@ -1,0 +1,29 @@
+// Converted from pret/pokecrystal maps/CeladonDeptStore1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonDeptStore1F_MapScripts {
+}
+
+script CeladonDeptStore1FReceptionistScript {
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FReceptionistText, MSGBOX_NPC)
+}
+
+script CeladonDeptStore1FGentlemanScript {
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FGentlemanText, MSGBOX_NPC)
+}
+
+script CeladonDeptStore1FTeacherScript {
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FTeacherText, MSGBOX_NPC)
+}
+
+script CeladonDeptStore1FDirectory {
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FDirectoryText, MSGBOX_SIGN)
+}
+
+raw `
+CeladonDeptStore1FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
+
+`

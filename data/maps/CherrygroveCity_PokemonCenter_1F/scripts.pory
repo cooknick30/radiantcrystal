@@ -1,0 +1,42 @@
+// Converted from pret/pokecrystal maps/CherrygrovePokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CherrygroveCity_PokemonCenter_1F_MapScripts {
+}
+
+script CherrygrovePokecenter1FFisherScript {
+    msgbox(CherrygrovePokecenter1F_Text_CherrygrovePokecenter1FFisherText, MSGBOX_NPC)
+}
+
+script CherrygrovePokecenter1FGentlemanScript {
+    msgbox(CherrygrovePokecenter1F_Text_CherrygrovePokecenter1FGentlemanText, MSGBOX_NPC)
+}
+
+raw `
+CherrygrovePokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+CherrygrovePokecenter1FTeacherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, CherrygrovePokecenter1FTeacherScript_CommCenterOpen
+	message CherrygrovePokecenter1FTeacherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CherrygrovePokecenter1FTeacherScript_CommCenterOpen::
+	message CherrygrovePokecenter1FTeacherText_CommCenterOpen
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+`

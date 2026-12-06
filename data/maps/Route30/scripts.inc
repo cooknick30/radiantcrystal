@@ -1,128 +1,144 @@
-Route30_MapScripts:: @ 81EC0E0
+Route30_MapScripts::
 	.byte 0
 
-Route30_EventScript_Directions::
-	msgbox Route30_Text_Directions, MSGBOX_SIGN
-	end
 
-Route30_EventScript_MrPokemonsHouseAhead::
-	msgbox Route30_Text_MrPokemonsHouseAhead, MSGBOX_SIGN
-	end
+Route30CooltrainerFScript::
+	msgbox Route30_Text_Route30CooltrainerFText, MSGBOX_NPC
+	return
 
-Route30_EventScript_MrPokemonsHouse::
-	msgbox Route30_Text_MrPokemonsHouse, MSGBOX_SIGN
-	end
 
-Route30_EventScript_TrainerTips::
-	msgbox Route30_Text_TrainerTips, MSGBOX_SIGN
-	end
+Route30Antidote::
+	finditem ITEM_ANTIDOTE
+	return
 
-Route30_EventScript_NotATrainerGirl::
-	msgbox Route30_Text_NotATrainerShh, MSGBOX_NPC
-	end
 
-Route30_EventScript_DirectionsBoy::
-	lock
-	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, Route30_EventScript_DirectionsBoyPostEgg
-	msgbox Route30_Text_DirectionsBoy
-	release
-	end
+Route30Sign::
+	msgbox Route30_Text_Route30SignText, MSGBOX_SIGN
+	return
 
-Route30_EventScript_DirectionsBoyPostEgg:
-	msgbox Route30_Text_DirectionsBoyPostEgg
-	release
-	end
 
-Route30_EventScript_BattlingYoungster::
+MrPokemonsHouseDirectionsSign::
+	msgbox Route30_Text_MrPokemonsHouseDirectionsSignText, MSGBOX_SIGN
+	return
+
+
+MrPokemonsHouseSign::
+	msgbox Route30_Text_MrPokemonsHouseSignText, MSGBOX_SIGN
+	return
+
+
+Route30TrainerTips::
+	msgbox Route30_Text_Route30TrainerTipsText, MSGBOX_SIGN
+	return
+
+
+Route30_YoungsterJoey_ImportantBattleScript::
 	lock
 	waitse
-	playbgm MUS_VS_JOHTO_TRAINER, 0
-	message Route30_Text_BattlingYoungster_UseTackle
+	@ TODO: playmusic MUSIC_JOHTO_TRAINER_BATTLE
+	message Route30_Text_UseTackle
 	waitmessage
-	delay 30
+	delay 60
 	closemessage
-	playse SE_M_COMET_PUNCH
-	applymovement 7, Route30_Movement_RattataTackle
+	playse SE_SELECT
+	applymovement 7, Route30_JoeysRattataAttacksMovement
 	waitmovement 0
 	faceplayer
-	msgbox Route30_Text_BattlingYoungster_LeaveMeAlone
+	message Route30_Text_ThisIsABigBattle
+	waitmessage
+	waitbuttonpress
+	turnobject 1, DIR_NORTH
 	closemessage
-	turnobject VAR_LAST_TALKED, 2
-	playse SE_M_COMET_PUNCH
-	applymovement 6, Route30_Movement_OtherRattataTackle
+	playse SE_SELECT
+	applymovement 6, Route30_MikeysRattataAttacksMovement
 	waitmovement 0
-	savebgm MUS_DUMMY
 	fadedefaultbgm
-	release
+	releaseall
 	end
 
-Route30_Movement_RattataTackle:
+
+Route30_JoeysRattataAttacksMovement:
 	lock_facing_direction
 	walk_fast_up
 	walk_fast_down
-	unlock_facing_direction
 	step_end
 
-Route30_Movement_OtherRattataTackle:
+
+Route30_MikeysRattataAttacksMovement:
 	lock_facing_direction
 	walk_fast_down
 	walk_fast_up
-	unlock_facing_direction
 	step_end
 
-Route30_EventScript_Trainer_Joey::
-	trainerbattle_single TRAINER_JOEY_1, Trainer_Text_Joey_See, Trainer_Text_Joey_Beat
+Route30_TrainerYoungsterJoey::
+	trainerbattle_single TRAINER_JOEY_1, Route30_YoungsterJoey1SeenText, Route30_YoungsterJoey1BeatenText
+	goto Route30_TrainerYoungsterJoey_Script
+
+
+
+Route30_TrainerYoungsterJoey_Script::
 	setvar VAR_0x8008, 0
 	call CrystalPhoneNpcScript
-	release
+	releaseall
 	end
 
-Route30_EventScript_Trainer_Mikey::
-	trainerbattle_single TRAINER_MIKEY, Trainer_Text_Mikey_See, Trainer_Text_Mikey_Beat
-	msgbox Trainer_Text_Mikey_After, MSGBOX_AUTOCLOSE
+Route30_TrainerYoungsterMikey::
+	trainerbattle_single TRAINER_MIKEY, Route30_YoungsterMikeySeenText, Route30_YoungsterMikeyBeatenText
+	goto Route30_TrainerYoungsterMikey_Script
+
+
+
+Route30_TrainerYoungsterMikey_Script::
+	message Route30_YoungsterMikeyAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
 
-Route30_EventScript_Trainer_Don::
-	trainerbattle_single TRAINER_DON, Trainer_Text_Don_See, Trainer_Text_Don_Beat
-	msgbox Trainer_Text_Don_After, MSGBOX_AUTOCLOSE
+
+Route30_TrainerBugCatcherDon::
+	trainerbattle_single TRAINER_DON, Route30_BugCatcherDonSeenText, Route30_BugCatcherDonBeatenText
+	goto Route30_TrainerBugCatcherDon_Script
+
+
+
+Route30_TrainerBugCatcherDon_Script::
+	message Route30_BugCatcherDonAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
 
-Route30_Text_DirectionsBoy:
-	.string "MR. POKéMON's house?\n"
-	.string "It's a bit farther ahead.$"
 
-Route30_Text_DirectionsBoyPostEgg:
-	.string "Everyone's having fun battling!\n"
-	.string "You should too!$"
+Route30YoungsterScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, Route30YoungsterScript_CompletedEggQuest
+	message Route30YoungsterText_DirectionsToMrPokemonsHouse
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-Route30_Text_NotATrainerShh:
-	.string "I'm not a TRAINER.\p"
-	.string "But if you look one in the eyes,\n"
-	.string "prepare to battle.$"
+Route30YoungsterScript_CompletedEggQuest::
+	message Route30YoungsterText_EveryoneIsBattling
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-Route30_Text_BattlingYoungster_UseTackle:
-	.string "Go, RATTATA!\p"
-	.string "TACKLE!$"
 
-Route30_Text_BattlingYoungster_LeaveMeAlone:
-	.string "What? This is a big battle!\n"
-	.string "Leave me alone!$"
 
-Route30_Text_Directions:
-	.string "ROUTE 30\n"
-	.string "VIOLET CITY - CHERRYGROVE CITY$"
-
-Route30_Text_MrPokemonsHouseAhead:
-	.string "MR. POKéMON'S HOUSE\n"
-	.string "STRAIGHT AHEAD!$"
-
-Route30_Text_MrPokemonsHouse:
-	.string "MR. POKéMON'S HOUSE$"
-
-Route30_Text_TrainerTips:
-	.string "TRAINER TIPS\p"
-	.string "There's no stealing of other\n"
-	.string "people's POKéMON!\p"
-	.string "POKé BALLS are to be thrown only\n"
-	.string "at wild POKéMON!$"
+Route30_ObjectEvent::
+	lock
+	faceplayer
+	message Route30_ObjectEventText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

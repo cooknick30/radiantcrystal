@@ -1,0 +1,25 @@
+// Converted from pret/pokecrystal maps/OlivinePokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivinePokecenter1F_MapScripts {
+}
+
+script OlivinePokecenter1FFisherScript {
+    msgbox(OlivinePokecenter1F_Text_OlivinePokecenter1FFisherText, MSGBOX_NPC)
+}
+
+script OlivinePokecenter1FTeacherScript {
+    msgbox(OlivinePokecenter1F_Text_OlivinePokecenter1FTeacherText, MSGBOX_NPC)
+}
+
+raw `
+OlivinePokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+OlivinePokecenter1FFishingGuruScript::
+	lock
+	goto Crystal_Std_HappinessCheckScript
+
+`

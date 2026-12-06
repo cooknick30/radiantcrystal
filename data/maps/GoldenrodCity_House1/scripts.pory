@@ -1,50 +1,99 @@
-mapscripts GoldenrodCity_House1_MapScripts { }
+// Converted from pret/pokecrystal maps/GoldenrodHappinessRater.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script GoldenrodCity_House1_EventScript_HappinessRater {
-    lock
-    faceplayer
-    specialvar(VAR_RESULT, GetLeadMonIndex)
-    bufferpartymonnick(0, VAR_RESULT)
-    msgbox("If you treat your POKéMON nicely,\n"
-           "they will love you in return.\p"
-           "Oh?\n"
-           "Let me see your {STR_VAR_1}…")
-    specialvar(VAR_RESULT, GetLeadMonFriendshipScore)
-    switch (var(VAR_RESULT))
-    {
-        case 6:
-            msgbox("It looks really happy!\n"
-                   "It must love you a lot.")
-        case 5:
-            msgbox("I get the feeling that it really\n"
-                   "trusts you.")
-        case 4:
-            msgbox("It's friendly toward you.\n"
-                   "It looks sort of happy.")
-        case 3:
-            msgbox("It's quite cute.")
-        case 2:
-            msgbox("You should treat it better.\n"
-                   "It's not used to you.")
-        default:
-            msgbox("It doesn't seem to like you at all.\n"
-                   "It looks mean.")
-    }
-    release
+mapscripts GoldenrodCity_House1_MapScripts {
 }
 
-script GoldenrodCity_House1_EventScript_LoserWoman {
-    msgbox("I keep losing in battles, and my\n"
-           "POKéMON end up fainting…\p"
-           "Maybe that's why my POKéMON don't\n"
-           "like me much…", MSGBOX_NPC)
+script GoldenrodHappinessRaterPokefanMScript {
+    msgbox(GoldenrodHappinessRater_Text_GoldenrodHappinessRaterPokefanMText, MSGBOX_NPC)
 }
 
-script GoldenrodCity_House1_EventScript_ItemGirl {
-    msgbox("When I use an item on my POKéMON,\n"
-           "it acts really glad!", MSGBOX_NPC)
+script GoldenrodHappinessRaterTwinScript {
+    msgbox(GoldenrodHappinessRater_Text_GoldenrodHappinessRaterTwinText, MSGBOX_NPC)
 }
 
-script GoldenrodCity_House1_EventScript_DifficultBooks {
-    msgbox("It's full of difficult books.", MSGBOX_SIGN)
-}
+raw `
+GoldenrodHappinessRaterTeacherScript::
+	lock
+	faceplayer
+	@ TODO: special GetFirstPokemonHappiness
+	message GoldenrodHappinessRaterTeacherText
+	waitmessage
+	waitbuttonpress
+	compare VAR_RESULT, 249
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_LovesYouALot
+	compare VAR_RESULT, 199
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_ReallyTrustsYou
+	compare VAR_RESULT, 149
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_SortOfHappy
+	compare VAR_RESULT, 99
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_QuiteCute
+	compare VAR_RESULT, 49
+	goto_if_gt GoldenrodHappinessRaterTeacherScript_NotUsedToYou
+	goto GoldenrodHappinessRaterTeacherScript_LooksMean
+
+
+GoldenrodHappinessRaterTeacherScript_LovesYouALot::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_LovesYouALot
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodHappinessRaterTeacherScript_ReallyTrustsYou::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_ReallyTrustsYou
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodHappinessRaterTeacherScript_SortOfHappy::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_SortOfHappy
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodHappinessRaterTeacherScript_QuiteCute::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_QuiteCute
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodHappinessRaterTeacherScript_NotUsedToYou::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_NotUsedToYou
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodHappinessRaterTeacherScript_LooksMean::
+	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_LooksMean
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+
+
+GoldenrodHappinessRater_HappinessRatersHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+GoldenrodHappinessRater_HappinessRatersHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+`

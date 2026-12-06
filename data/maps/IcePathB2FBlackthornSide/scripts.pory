@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/IcePathB2FBlackthornSide.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts IcePathB2FBlackthornSide_MapScripts {
+}
+
+script IcePathB2FBlackthornSideTMRest {
+    finditem(ITEM_TM44_REST)
+}

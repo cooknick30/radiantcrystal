@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/CeladonMansionRoof.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonMansionRoof_MapScripts {
+}
+
+script CeladonMansionRoofFisherScript {
+    msgbox(CeladonMansionRoof_Text_CeladonMansionRoofFisherText, MSGBOX_NPC)
+}
+
+script CeladonMansionRoofGraffiti {
+    msgbox(CeladonMansionRoof_Text_CeladonMansionRoofGraffitiText, MSGBOX_SIGN)
+}

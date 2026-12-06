@@ -1,477 +1,514 @@
 GoldenrodCity_Underground_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_LOAD
-	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodUnderground_MAP_SCRIPT_ON_TRANSITION_Chain
+	map_script MAP_SCRIPT_ON_LOAD, GoldenrodUndergroundCheckBasementKeyCallback_Callback
 	.byte 0
 
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_LOAD:
-	goto_if_unset FLAG_GOLDENROD_CITY_UNDERGROUND_DOOR_UNLOCKED, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_LOAD_1
+
+GoldenrodUndergroundCoinCase::
+	finditem ITEM_COIN_CASE
 	return
 
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_LOAD_1:
-	setmetatile 24, 8, METATILE_Underground_Door_Closed, TRUE
+
+GoldenrodUndergroundNoEntrySign::
+	msgbox GoldenrodUnderground_Text_GoldenrodUndergroundNoEntryText, MSGBOX_SIGN
 	return
 
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	gettime
-	switch VAR_0x8003
-	case DAY_MONDAY, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-	case DAY_TUESDAY, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-	case DAY_WEDNESDAY, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-	case DAY_THURSDAY, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-	case DAY_FRIDAY, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
-	case DAY_SATURDAY, GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
+
+GoldenrodUndergroundResetSwitchesCallback_Callback::
+	clearflag FLAG_SWITCH_1
+	clearflag FLAG_SWITCH_2
+	clearflag FLAG_SWITCH_3
+	clearflag FLAG_EMERGENCY_SWITCH
+	clearflag FLAG_DOOR_1_OPEN
+	clearflag FLAG_DOOR_2_OPEN
+	clearflag FLAG_DOOR_3_OPEN
+	clearflag FLAG_DOOR_4_OPEN
+	clearflag FLAG_DOOR_5_OPEN
+	clearflag FLAG_DOOR_6_OPEN
+	clearflag FLAG_DOOR_7_OPEN
+	clearflag FLAG_DOOR_8_OPEN
+	clearflag FLAG_DOOR_9_OPEN
+	clearflag FLAG_DOOR_10_OPEN
+	clearflag FLAG_DOOR_11_OPEN
+	setvar VAR_RESULT, 0
+	copyvar VAR_CRYSTAL_UNDERGROUND_SWITCH_POSITIONS, VAR_RESULT
+	end
+
+GoldenrodUndergroundCheckBasementKeyCallback_Callback::
+	goto_if_unset FLAG_USED_BASEMENT_KEY, GoldenrodUndergroundCheckBasementKeyCallback_LockBasementDoor_Callback
+	end
+
+GoldenrodUndergroundCheckBasementKeyCallback_LockBasementDoor_Callback::
+	setmetatile 18, 6, 691, TRUE
+	setmetatile 19, 6, 690, TRUE
+	setmetatile 18, 7, 643, FALSE
+	setmetatile 19, 7, 643, FALSE
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Callback::
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodUndergroundCheckDayOfWeekCallback_Monday_Callback
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodUndergroundCheckDayOfWeekCallback_Tuesday_Callback
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodUndergroundCheckDayOfWeekCallback_Wednesday_Callback
+	compare VAR_RESULT, 4
+	goto_if_eq GoldenrodUndergroundCheckDayOfWeekCallback_Thursday_Callback
+	compare VAR_RESULT, 5
+	goto_if_eq GoldenrodUndergroundCheckDayOfWeekCallback_Friday_Callback
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodUndergroundCheckDayOfWeekCallback_Saturday_Callback
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	setflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	clearflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	clearflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Monday_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_MORNING
+	goto_if_ne GoldenrodUndergroundCheckDayOfWeekCallback_NotMondayMorning_Callback
+	clearflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	goto GoldenrodUndergroundCheckDayOfWeekCallback_NotMondayMorning_Callback
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Tuesday_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	clearflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Wednesday_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	setflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	clearflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Thursday_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	clearflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Friday_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	setflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	clearflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_Saturday_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRAMPS
+	clearflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	clearflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUndergroundCheckDayOfWeekCallback_NotMondayMorning_Callback::
+	setflag FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
+	setflag FLAG_GOLDENROD_UNDERGROUND_GRANNY
+	end
+
+GoldenrodUnderground_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call GoldenrodUndergroundResetSwitchesCallback_Callback_Ret
+	goto GoldenrodUndergroundCheckDayOfWeekCallback_Callback
+
+GoldenrodUndergroundResetSwitchesCallback_Callback_Ret::
+	call GoldenrodUndergroundResetSwitchesCallback_Callback
 	return
 
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-	compare VAR_0x8002, TIME_MORNING
-	goto_if_ne GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
-	return
-
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
-	return
-
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
-	return
-
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
-	return
-
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
-	return
-
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER
-	clearflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN
-	return
-
-GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
-	setflag FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN
-	goto GoldenrodCity_Underground_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
+GoldenrodUnderground_TrainerSupernerdEric::
+	trainerbattle_single TRAINER_ERIC, GoldenrodUnderground_SupernerdEricSeenText, GoldenrodUnderground_SupernerdEricBeatenText
+	goto GoldenrodUnderground_TrainerSupernerdEric_Script
 
 
-GoldenrodCity_Underground_EventScript_BargainMerchant::
-	lock
-	faceplayer
-	dotimebasedevents
-	gettime
-	compare VAR_0x8002, TIME_MORNING
-	goto_if_ne GoldenrodCity_Underground_EventScript_BargainMerchant_2
-	compare VAR_0x8003, DAY_MONDAY
-	goto_if_ne GoldenrodCity_Underground_EventScript_BargainMerchant_2
-	goto_if_set FLAG_DAILY_GOLDENROD_UNDERGROUND_BARGAINS, GoldenrodCity_Underground_EventScript_BargainMerchant_3
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_2
-	special BargainShop
-	waitstate
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_3
-GoldenrodCity_Underground_EventScript_BargainMerchant_1:
-	release
-	return
 
-GoldenrodCity_Underground_EventScript_BargainMerchant_2:
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_0
-	goto GoldenrodCity_Underground_EventScript_BargainMerchant_1
-
-GoldenrodCity_Underground_EventScript_BargainMerchant_3:
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_1
-	goto GoldenrodCity_Underground_EventScript_BargainMerchant_1
-
-
-GoldenrodCity_Underground_EventScript_HerbMerchant::
-	lock
-	faceplayer
-	dotimebasedevents
-	gettime
-	compare VAR_0x8003, DAY_SUNDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_HerbMerchant_2
-	compare VAR_0x8003, DAY_SATURDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_HerbMerchant_2
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_0
-GoldenrodCity_Underground_EventScript_HerbMerchant_1:
-	release
-	return
-
-GoldenrodCity_Underground_EventScript_HerbMerchant_2:
-	msgbox GoldenrodCity_Underground_EventScript_HerbMerchant_Text_0
-	special HerbShop
-	waitstate
-	msgbox GoldenrodCity_Underground_EventScript_HerbMerchant_Text_1
-	goto GoldenrodCity_Underground_EventScript_HerbMerchant_1
-
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother::
-	lock
-	faceplayer
-	dotimebasedevents
-	gettime
-	compare VAR_0x8003, DAY_TUESDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_OlderHaircutBrother_2
-	compare VAR_0x8003, DAY_THURSDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_OlderHaircutBrother_2
-	compare VAR_0x8003, DAY_SATURDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_OlderHaircutBrother_2
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_0
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_1:
-	release
-	return
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_2:
-	goto_if_set FLAG_DAILY_GOLDENROD_UNDERGROUND_HAIRCUT, GoldenrodCity_Underground_EventScript_OlderHaircutBrother_9
-	showmoneybox 0, 0, FALSE
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_1, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq GoldenrodCity_Underground_EventScript_OlderHaircutBrother_13
-	call GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_12:
-	hidemoneybox
-	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_1
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_9:
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_0
-	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_1
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_13:
-	checkmoney 500, FALSE
-	compare VAR_RESULT, TRUE
-	goto_if_eq GoldenrodCity_Underground_EventScript_OlderHaircutBrother_16
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_5
-	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_12
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_16:
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_2
-	special ChoosePartyMon
-	waitstate
-	compare VAR_0x8004, 0xFF
-	goto_if_ne GoldenrodCity_Underground_EventScript_OlderHaircutBrother_19
-	call GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected
-	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_12
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_19:
-	specialvar VAR_RESULT, IsSelectedMonEgg
-	compare VAR_RESULT, 0
-	goto_if_ne GoldenrodCity_Underground_EventScript_OlderHaircutBrother_23
-	removemoney 500, FALSE
-	showmoneybox 0, 0, FALSE
-	playse SE_RG_SHOP
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_3
+GoldenrodUnderground_TrainerSupernerdEric_Script::
+	message GoldenrodUnderground_SupernerdEricAfterBattleText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	hidemoneybox
-	fadescreen FADE_TO_BLACK
-	special OlderHaircutBrother
-	playfanfare MUS_HEAL
-	waitfanfare
-	fadescreen FADE_FROM_BLACK
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_4
-	call GoldenrodCity_Underground_EventScript_Haircut_Result
-	setflag FLAG_DAILY_GOLDENROD_UNDERGROUND_HAIRCUT
-	goto GoldenrodCity_Underground_EventScript_OlderHaircutBrother_12
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_23:
-	call GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected
-	hidemoneybox
-	release
+	releaseall
 	end
 
 
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected::
-	msgbox GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected_Text_0
-	return
+GoldenrodUnderground_TrainerSupernerdTeru::
+	trainerbattle_single TRAINER_TERU, GoldenrodUnderground_SupernerdTeruSeenText, GoldenrodUnderground_SupernerdTeruBeatenText
+	goto GoldenrodUnderground_TrainerSupernerdTeru_Script
 
 
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother::
-	lock
-	faceplayer
-	dotimebasedevents
-	gettime
-	compare VAR_0x8003, DAY_SUNDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_2
-	compare VAR_0x8003, DAY_WEDNESDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_2
-	compare VAR_0x8003, DAY_FRIDAY
-	goto_if_eq GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_2
-	msgbox GoldenrodCity_Underground_EventScript_BargainMerchant_Text_0
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_1:
-	release
-	return
 
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_2:
-	goto_if_set FLAG_DAILY_GOLDENROD_UNDERGROUND_HAIRCUT, GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_9
-	showmoneybox 0, 0, FALSE
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_1, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_13
-	call GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_12:
-	hidemoneybox
-	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_1
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_9:
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_0
-	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_1
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_13:
-	checkmoney 300, FALSE
-	compare VAR_RESULT, TRUE
-	goto_if_eq GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_16
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_5
-	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_12
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_16:
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_2
-	special ChoosePartyMon
-	waitstate
-	compare VAR_0x8004, 0xFF
-	goto_if_ne GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_19
-	call GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected
-	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_12
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_19:
-	specialvar VAR_RESULT, IsSelectedMonEgg
-	compare VAR_RESULT, 0
-	goto_if_ne GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_23
-	removemoney 300, FALSE
-	showmoneybox 0, 0, FALSE
-	playse SE_RG_SHOP
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_3
+GoldenrodUnderground_TrainerSupernerdTeru_Script::
+	message GoldenrodUnderground_SupernerdTeruAfterBattleText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	hidemoneybox
-	fadescreen FADE_TO_BLACK
-	special YoungerHaircutBrother
-	playfanfare MUS_HEAL
-	waitfanfare
-	fadescreen FADE_FROM_BLACK
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_4
-	call GoldenrodCity_Underground_EventScript_Haircut_Result
-	setflag FLAG_DAILY_GOLDENROD_UNDERGROUND_HAIRCUT
-	goto GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_12
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_23:
-	call GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected
-	hidemoneybox
-	release
+	releaseall
 	end
 
 
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected::
-	msgbox GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected_Text_0
-	return
+GoldenrodUnderground_TrainerPokemaniacIssac::
+	trainerbattle_single TRAINER_ISAAC, GoldenrodUnderground_PokemaniacIssacSeenText, GoldenrodUnderground_PokemaniacIssacBeatenText
+	goto GoldenrodUnderground_TrainerPokemaniacIssac_Script
 
 
-GoldenrodCity_Underground_EventScript_Haircut_Result::
-	bufferpartymonnick 0, VAR_0x8004
-	special PlayChosenMonCry
-	textcolor MSG_COLOR_SYS
-	switch VAR_RESULT
-	case 0, GoldenrodCity_Underground_EventScript_Haircut_Result_3
-	case 1, GoldenrodCity_Underground_EventScript_Haircut_Result_4
-	case 2, GoldenrodCity_Underground_EventScript_Haircut_Result_5
-GoldenrodCity_Underground_EventScript_Haircut_Result_1:
-	waitmoncry
-	textcolor MSG_COLOR_PREV
-	return
 
-GoldenrodCity_Underground_EventScript_Haircut_Result_3:
-	msgbox GoldenrodCity_Underground_EventScript_Haircut_Result_Text_0
-	goto GoldenrodCity_Underground_EventScript_Haircut_Result_1
-
-GoldenrodCity_Underground_EventScript_Haircut_Result_4:
-	msgbox GoldenrodCity_Underground_EventScript_Haircut_Result_Text_1
-	goto GoldenrodCity_Underground_EventScript_Haircut_Result_1
-
-GoldenrodCity_Underground_EventScript_Haircut_Result_5:
-	msgbox GoldenrodCity_Underground_EventScript_Haircut_Result_Text_2
-	goto GoldenrodCity_Underground_EventScript_Haircut_Result_1
+GoldenrodUnderground_TrainerPokemaniacIssac_Script::
+	message GoldenrodUnderground_PokemaniacIssacAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-GoldenrodCity_Underground_EventScript_Eric::
-	trainerbattle_single TRAINER_ERIC, GoldenrodCity_Underground_Text_EricIntro, GoldenrodCity_Underground_Text_EricDefeated
-	msgbox GoldenrodCity_Underground_Text_EricPostBattle, MSGBOX_DEFAULT
-	release
-	return
+GoldenrodUnderground_TrainerPokemaniacDonald::
+	trainerbattle_single TRAINER_DONALD, GoldenrodUnderground_PokemaniacDonaldSeenText, GoldenrodUnderground_PokemaniacDonaldBeatenText
+	goto GoldenrodUnderground_TrainerPokemaniacDonald_Script
 
 
-GoldenrodCity_Underground_EventScript_Teru::
-	trainerbattle_single TRAINER_TERU, GoldenrodCity_Underground_Text_TeruIntro, GoldenrodCity_Underground_Text_TeruDefeated
-	msgbox GoldenrodCity_Underground_Text_TeruPostBattle, MSGBOX_DEFAULT
-	release
-	return
+
+GoldenrodUnderground_TrainerPokemaniacDonald_Script::
+	message GoldenrodUnderground_PokemaniacDonaldAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-GoldenrodCity_Underground_EventScript_Isaac::
-	trainerbattle_single TRAINER_ISAAC, GoldenrodCity_Underground_Text_IsaacIntro, GoldenrodCity_Underground_Text_IsaacDefeated
-	msgbox GoldenrodCity_Underground_Text_IsaacPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-GoldenrodCity_Underground_EventScript_Donald::
-	trainerbattle_single TRAINER_DONALD, GoldenrodCity_Underground_Text_DonaldIntro, GoldenrodCity_Underground_Text_DonaldDefeated
-	msgbox GoldenrodCity_Underground_Text_DonaldPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-GoldenrodCity_Underground_EventScript_Door::
+GoldenrodUnderground_BargainMerchantScript::
 	lock
-	goto_if_set FLAG_GOLDENROD_CITY_UNDERGROUND_DOOR_UNLOCKED, GoldenrodCity_Underground_EventScript_Door_2
+	goto_if_set FLAG_ENGINE_GOLDENROD_UNDERGROUND_MERCHANT_CLOSED, GoldenrodUndergroundScript_ShopClosed
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodUnderground_BargainMerchantScript_CheckMorn
+	goto GoldenrodUndergroundScript_ShopClosed
+
+GoldenrodUndergroundScript_ShopClosed::
+	message GoldenrodUndergroundWeAreNotOpenTodayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodUnderground_BargainMerchantScript_CheckMorn::
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_MORNING
+	goto_if_ne GoldenrodUndergroundScript_ShopClosed
+	@ TODO: pokemart MARTTYPE_BARGAIN, 0
+	closemessage
+	releaseall
+	end
+
+
+GoldenrodUnderground_OlderHaircutBrotherScript::
+	lock
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_DoHaircut
+	compare VAR_RESULT, 4
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_DoHaircut
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_DoHaircut
+	goto GoldenrodUndergroundScript_ShopClosed
+
+GoldenrodUnderground_OlderHaircutBrotherScript_DoHaircut::
+	goto_if_set FLAG_ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT, GoldenrodUnderground_OlderHaircutBrotherScript_AlreadyGotHaircut
+	showmoneybox 0, 0, 0
+	message GoldenrodUndergroundOlderHaircutBrotherOfferHaircutText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_Refused
+	checkmoney 500, 0
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_NotEnoughMoney
+	message GoldenrodUndergroundOlderHaircutBrotherAskWhichMonText
+	waitmessage
+	waitbuttonpress
+	@ TODO: special OlderHaircutBrother
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_Refused
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_Refused
+	setflag FLAG_ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_two
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_three
+	goto GoldenrodUnderground_OlderHaircutBrotherScript_else
+
+GoldenrodUnderground_OlderHaircutBrotherScript_AlreadyGotHaircut::
+	message GoldenrodUndergroundOlderHaircutBrotherOneHaircutADayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+GoldenrodUnderground_OlderHaircutBrotherScript_Refused::
+	message GoldenrodUndergroundOlderHaircutBrotherThatsAShameText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodUnderground_OlderHaircutBrotherScript_NotEnoughMoney::
+	message GoldenrodUndergroundOlderHaircutBrotherYoullNeedMoreMoneyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+GoldenrodUnderground_OlderHaircutBrotherScript_two::
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	goto GoldenrodUnderground_OlderHaircutBrotherScript_then
+
+GoldenrodUnderground_OlderHaircutBrotherScript_three::
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	goto GoldenrodUnderground_OlderHaircutBrotherScript_then
+
+GoldenrodUnderground_OlderHaircutBrotherScript_else::
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	goto GoldenrodUnderground_OlderHaircutBrotherScript_then
+
+
+
+
+GoldenrodUnderground_OlderHaircutBrotherScript_then::
+	removemoney 500, 0
+	showmoneybox 0, 0, 0
+	message GoldenrodUndergroundOlderHaircutBrotherWatchItBecomeBeautifulText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	hidemoneybox
+	fadescreen FADE_TO_WHITE
+	playbgm MUS_HEAL, FALSE
+	delay 120
+	fadescreen FADE_FROM_WHITE
+	fadedefaultbgm
+	message GoldenrodUndergroundOlderHaircutBrotherAllDoneText
+	waitmessage
+	waitbuttonpress
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, GoldenrodUnderground_EitherHaircutBrotherScript_SlightlyHappier
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, GoldenrodUnderground_EitherHaircutBrotherScript_Happier
+	goto GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier
+
+
+
+GoldenrodUnderground_EitherHaircutBrotherScript_SlightlyHappier::
+	message GoldenrodUnderground_HaircutBrosText_SlightlyHappier
+	waitmessage
+	@ TODO: special PlayCurMonCry
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodUnderground_EitherHaircutBrotherScript_Happier::
+	message GoldenrodUnderground_HaircutBrosText_Happier
+	waitmessage
+	@ TODO: special PlayCurMonCry
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier::
+	message GoldenrodUnderground_HaircutBrosText_MuchHappier
+	waitmessage
+	@ TODO: special PlayCurMonCry
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+GoldenrodUnderground_YoungerHaircutBrotherScript::
+	lock
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_DoHaircut
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_DoHaircut
+	compare VAR_RESULT, 5
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_DoHaircut
+	goto GoldenrodUndergroundScript_ShopClosed
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_DoHaircut::
+	goto_if_set FLAG_ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT, GoldenrodUnderground_YoungerHaircutBrotherScript_AlreadyGotHaircut
+	showmoneybox 0, 0, 0
+	message GoldenrodUndergroundYoungerHaircutBrotherOfferHaircutText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_Refused
+	checkmoney 300, 0
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_NotEnoughMoney
+	message GoldenrodUndergroundYoungerHaircutBrotherAskWhichMonText
+	waitmessage
+	waitbuttonpress
+	@ TODO: special YoungerHaircutBrother
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_Refused
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_Refused
+	setflag FLAG_ENGINE_GOLDENROD_UNDERGROUND_GOT_HAIRCUT
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_two
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_three
+	goto GoldenrodUnderground_YoungerHaircutBrotherScript_else
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_AlreadyGotHaircut::
+	message GoldenrodUndergroundYoungerHaircutBrotherOneHaircutADayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_Refused::
+	message GoldenrodUndergroundYoungerHaircutBrotherHowDisappointingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_NotEnoughMoney::
+	message GoldenrodUndergroundYoungerHaircutBrotherShortOnFundsText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_two::
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	goto GoldenrodUnderground_YoungerHaircutBrotherScript_then
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_three::
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	goto GoldenrodUnderground_YoungerHaircutBrotherScript_then
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_else::
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
+	clearflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
+	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_3
+	goto GoldenrodUnderground_YoungerHaircutBrotherScript_then
+
+
+
+
+GoldenrodUnderground_YoungerHaircutBrotherScript_then::
+	removemoney 300, 0
+	showmoneybox 0, 0, 0
+	message GoldenrodUndergroundYoungerHaircutBrotherIllMakeItLookCoolText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	hidemoneybox
+	fadescreen FADE_TO_WHITE
+	playbgm MUS_HEAL, FALSE
+	delay 120
+	fadescreen FADE_FROM_WHITE
+	fadedefaultbgm
+	message GoldenrodUndergroundYoungerHaircutBrotherAllDoneText
+	waitmessage
+	waitbuttonpress
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, GoldenrodUnderground_EitherHaircutBrotherScript_SlightlyHappier
+	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, GoldenrodUnderground_EitherHaircutBrotherScript_Happier
+	goto GoldenrodUnderground_EitherHaircutBrotherScript_MuchHappier
+
+
+
+GoldenrodUnderground_BitterMerchantScript::
+	lock
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 0
+	goto_if_eq GoldenrodUnderground_BitterMerchantScript_Open
+	compare VAR_RESULT, 6
+	goto_if_eq GoldenrodUnderground_BitterMerchantScript_Open
+	goto GoldenrodUndergroundScript_ShopClosed
+
+	.align 2
+GoldenrodUnderground_MartUnderground:
+	.2byte ITEM_ENERGYPOWDER
+	.2byte ITEM_ENERGY_ROOT
+	.2byte ITEM_HEAL_POWDER
+	.2byte ITEM_REVIVAL_HERB
+	.2byte ITEM_NONE
+
+GoldenrodUnderground_BitterMerchantScript_Open::
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart GoldenrodUnderground_MartUnderground
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+GoldenrodUnderground_BasementDoorScript::
+	lockall
+	goto_if_set FLAG_USED_BASEMENT_KEY, GoldenrodUnderground_BasementDoorScript_Open
 	checkitem ITEM_BASEMENT_KEY, 1
-	compare VAR_RESULT, 0
-	goto_if_ne GoldenrodCity_Underground_EventScript_Door_5
-	msgbox GoldenrodCity_Underground_EventScript_Door_Text_2
-GoldenrodCity_Underground_EventScript_Door_1:
-	release
-	return
+	compare VAR_RESULT, FALSE
+	goto_if_ne GoldenrodUnderground_BasementDoorScript_Unlock
+	message GoldenrodUndergroundTheDoorsLockedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_Underground_EventScript_Door_2:
-	msgbox GoldenrodCity_Underground_EventScript_Door_Text_0
-	goto GoldenrodCity_Underground_EventScript_Door_1
+GoldenrodUnderground_BasementDoorScript_Open::
+	message GoldenrodUndergroundTheDoorIsOpenText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodCity_Underground_EventScript_Door_5:
-	playse SE_CLICK
-	waitse
-	msgbox GoldenrodCity_Underground_EventScript_Door_Text_1
-	setmetatile 24, 8, METATILE_Underground_Door_Open, TRUE
+GoldenrodUnderground_BasementDoorScript_Unlock::
+	playse SE_SHOP
+	message GoldenrodUndergroundBasementKeyOpenedDoorText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setmetatile 18, 6, 645, FALSE
+	setmetatile 19, 6, 690, TRUE
+	setmetatile 18, 7, 643, FALSE
+	setmetatile 19, 7, 643, FALSE
 	special DrawWholeMapView
-	setflag FLAG_GOLDENROD_CITY_UNDERGROUND_DOOR_UNLOCKED
-	goto GoldenrodCity_Underground_EventScript_Door_1
-
-
-GoldenrodCity_Underground_EventScript_NoEntry::
-	msgbox GoldenrodCity_Underground_EventScript_NoEntry_Text_0, MSGBOX_SIGN
-	return
-
-
-GoldenrodCity_Underground_EventScript_BargainMerchant_Text_0:
-	.string "We're not open today.$"
-
-GoldenrodCity_Underground_EventScript_BargainMerchant_Text_1:
-	.string "Sorry, I'm closing up shop.\n"
-	.string "Come back another time.$"
-
-GoldenrodCity_Underground_EventScript_BargainMerchant_Text_2:
-	.string "Hiya!\n"
-	.string "Care to see some bargains?\p"
-	.string "I sell rare items that nobody else\n"
-	.string "carries--but only one of each item.$"
-
-GoldenrodCity_Underground_EventScript_BargainMerchant_Text_3:
-	.string "Come by again sometime.$"
-
-GoldenrodCity_Underground_EventScript_HerbMerchant_Text_0:
-	.string "Hello, dear.\n"
-	.string "I sell inexpensive herbal medicine.\p"
-	.string "They're good but a trifle bitter.\n"
-	.string "Your POKéMON may not like them.\l"
-	.string "Hehehehe…$"
-
-GoldenrodCity_Underground_EventScript_HerbMerchant_Text_1:
-	.string "Come again, dear.\n"
-	.string "Hehehehe…$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_0:
-	.string "I do only one haircut a day.\n"
-	.string "I'm done for today.$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_1:
-	.string "Welcome!\n"
-	.string "I run the POKéMON SALON!\p"
-	.string "I'm the older and better of the two\n"
-	.string "HAIRCUT BROTHERS.\p"
-	.string "I can make your POKéMON beautiful\n"
-	.string "for just ¥500.\p"
-	.string "Would you like me to do that?$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_2:
-	.string "Which POKéMON should I work on?$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_3:
-	.string "Okay!\n"
-	.string "Watch it become beautiful!$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_4:
-	.string "There!\n"
-	.string "All done!$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Text_5:
-	.string "You'll need more money than that.$"
-
-GoldenrodCity_Underground_EventScript_OlderHaircutBrother_Rejected_Text_0:
-	.string "Is that right?\n"
-	.string "That's a shame!$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_0:
-	.string "I can do only one haircut a day.\n"
-	.string "Sorry, but I'm all done for today.$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_1:
-	.string "Welcome to the POKéMON SALON!\p"
-	.string "I'm the younger and less expensive\n"
-	.string "of the two HAIRCUT BROTHERS.\p"
-	.string "I'll spiff up your POKéMON for\n"
-	.string "just ¥300.\p"
-	.string "So? How about it?$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_2:
-	.string "Okay, which POKéMON should I do?$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_3:
-	.string "Okay!\n"
-	.string "I'll make it look cool!$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_4:
-	.string "There we go!\n"
-	.string "All done!$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Text_5:
-	.string "You're a little short on funds.$"
-
-GoldenrodCity_Underground_EventScript_YoungerHaircutBrother_Rejected_Text_0:
-	.string "No?\n"
-	.string "How disappointing!$"
-
-GoldenrodCity_Underground_EventScript_Haircut_Result_Text_0:
-	.string "{STR_VAR_1} looks a little happier.$"
-
-GoldenrodCity_Underground_EventScript_Haircut_Result_Text_1:
-	.string "{STR_VAR_1} looks happy.$"
-
-GoldenrodCity_Underground_EventScript_Haircut_Result_Text_2:
-	.string "{STR_VAR_1} looks delighted!$"
-
-GoldenrodCity_Underground_EventScript_Door_Text_0:
-	.string "The door is open.$"
-
-GoldenrodCity_Underground_EventScript_Door_Text_1:
-	.string "The BASEMENT KEY opened the door.$"
-
-GoldenrodCity_Underground_EventScript_Door_Text_2:
-	.string "The door's locked…$"
-
-GoldenrodCity_Underground_EventScript_NoEntry_Text_0:
-	.string "NO ENTRY BEYOND THIS POINT$"
+	closemessage
+	setflag FLAG_USED_BASEMENT_KEY
+	releaseall
+	end

@@ -1,0 +1,43 @@
+// Converted from pret/pokecrystal maps/SafariZoneWardensHome.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SafariZoneWardensHome_MapScripts {
+}
+
+script WardenPhoto {
+    msgbox(SafariZoneWardensHome_Text_WardenPhotoText, MSGBOX_SIGN)
+}
+
+script SafariZonePhoto {
+    msgbox(SafariZoneWardensHome_Text_SafariZonePhotoText, MSGBOX_SIGN)
+}
+
+raw `
+SafariZoneWardensHome_WardensGranddaughter::
+	lock
+	faceplayer
+	goto_if_set FLAG_TALKED_TO_WARDENS_GRANDDAUGHTER, SafariZoneWardensHome_WardensGranddaughter_AlreadyMet
+	message SafariZoneWardensHome_WardensGranddaughterText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_TALKED_TO_WARDENS_GRANDDAUGHTER
+	releaseall
+	end
+
+SafariZoneWardensHome_WardensGranddaughter_AlreadyMet::
+	message SafariZoneWardensHome_WardensGranddaughterText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+SafariZoneWardensHome_WardensHomeBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

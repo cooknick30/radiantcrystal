@@ -1,0 +1,39 @@
+// Converted from pret/pokecrystal maps/ViridianNicknameSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts ViridianNicknameSpeechHouse_MapScripts {
+}
+
+script ViridianNicknameSpeechHousePokefanMScript {
+    msgbox(ViridianNicknameSpeechHouse_Text_ViridianNicknameSpeechHousePokefanMText, MSGBOX_NPC)
+}
+
+script ViridianNicknameSpeechHouseLassScript {
+    msgbox(ViridianNicknameSpeechHouse_Text_ViridianNicknameSpeechHouseLassText, MSGBOX_NPC)
+}
+
+raw `
+ViridianNicknameSpeechHouse_Speary::
+	lock
+	message ViridianNicknameSpeechHouse_SpearyText
+	waitmessage
+	playmoncry SPECIES_SPEAROW, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+ViridianNicknameSpeechHouse_Rattey::
+	lock
+	message ViridianNicknameSpeechHouse_RatteyText
+	waitmessage
+	playmoncry SPECIES_RATTATA, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

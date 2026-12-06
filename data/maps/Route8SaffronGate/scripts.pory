@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/Route8SaffronGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route8SaffronGate_MapScripts {
+}
+
+script Route8SaffronGateOfficerScript {
+    msgbox(Route8SaffronGate_Text_Route8SaffronGateOfficerText, MSGBOX_NPC)
+}

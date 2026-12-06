@@ -1,0 +1,8 @@
+Route5UndergroundPathEntrance_MapScripts::
+	.byte 0
+
+
+Route5UndergroundPathEntranceTeacherScript::
+	msgbox Route5UndergroundPathEntrance_Text_Route5UndergroundPathEntranceTeacherText, MSGBOX_NPC
+	return
+

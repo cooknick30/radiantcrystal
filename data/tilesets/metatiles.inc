@@ -565,3 +565,547 @@ gMetatiles_NationalPark::
 	.align 1
 gMetatileAttributes_NationalPark::
 	.incbin "data/tilesets/secondary/national_park/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoVioletOutG4::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoVioletOutG4::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoVioletOutG10::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoVioletOutG10::
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoOlivineOutG1::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g1/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoOlivineOutG1::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g1/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalGateIn::
+	.incbin "data/tilesets/secondary/crystal_gate_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalGateIn::
+	.incbin "data/tilesets/secondary/crystal_gate_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTraditionalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTraditionalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_house_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalHouseIn::
+	.incbin "data/tilesets/secondary/crystal_house_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPokecenterIn::
+	.incbin "data/tilesets/secondary/crystal_pokecenter_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPokecenterIn::
+	.incbin "data/tilesets/secondary/crystal_pokecenter_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalMartIn::
+	.incbin "data/tilesets/secondary/crystal_mart_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalMartIn::
+	.incbin "data/tilesets/secondary/crystal_mart_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTowerIn::
+	.incbin "data/tilesets/secondary/crystal_tower_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTowerIn::
+	.incbin "data/tilesets/secondary/crystal_tower_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTowerCave::
+	.incbin "data/tilesets/secondary/crystal_tower_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTowerCave::
+	.incbin "data/tilesets/secondary/crystal_tower_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalCaveCave::
+	.incbin "data/tilesets/secondary/crystal_cave_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalCaveCave::
+	.incbin "data/tilesets/secondary/crystal_cave_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalChampionsRoomIn::
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalChampionsRoomIn::
+	.incbin "data/tilesets/secondary/crystal_champions_room_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalGameCornerIn::
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalGameCornerIn::
+	.incbin "data/tilesets/secondary/crystal_game_corner_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalLighthouseCave::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalLighthouseCave::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPortOutG15::
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPortOutG15::
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalUndergroundIn::
+	.incbin "data/tilesets/secondary/crystal_underground_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalUndergroundIn::
+	.incbin "data/tilesets/secondary/crystal_underground_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoOlivineOutG22::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoOlivineOutG22::
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalDarkCaveCave::
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalDarkCaveCave::
+	.incbin "data/tilesets/secondary/crystal_dark_cave_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalBattleTowerOutsideOutG22::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalBattleTowerOutsideOutG22::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoNewBarkOutG24::
+	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g24/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoNewBarkOutG24::
+	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g24/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoNewBarkOutG26::
+	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g26/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoNewBarkOutG26::
+	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g26/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoModernAzaleaOutG8::
+	.incbin "data/tilesets/secondary/crystal_johto_modern_azalea_out_g8/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoModernAzaleaOutG8::
+	.incbin "data/tilesets/secondary/crystal_johto_modern_azalea_out_g8/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoModernGoldenrodOutG11::
+	.incbin "data/tilesets/secondary/crystal_johto_modern_goldenrod_out_g11/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoModernGoldenrodOutG11::
+	.incbin "data/tilesets/secondary/crystal_johto_modern_goldenrod_out_g11/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoAzaleaOutG5::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g5/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoAzaleaOutG5::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g5/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalParkOutG3::
+	.incbin "data/tilesets/secondary/crystal_park_out_g3/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalParkOutG3::
+	.incbin "data/tilesets/secondary/crystal_park_out_g3/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalRadioTowerIn::
+	.incbin "data/tilesets/secondary/crystal_radio_tower_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalRadioTowerIn::
+	.incbin "data/tilesets/secondary/crystal_radio_tower_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoOutG3::
+	.incbin "data/tilesets/secondary/crystal_johto_out_g3/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoOutG3::
+	.incbin "data/tilesets/secondary/crystal_johto_out_g3/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalRuinsOfAlphCave::
+	.incbin "data/tilesets/secondary/crystal_ruins_of_alph_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalRuinsOfAlphCave::
+	.incbin "data/tilesets/secondary/crystal_ruins_of_alph_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalFacilityIn::
+	.incbin "data/tilesets/secondary/crystal_facility_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalFacilityIn::
+	.incbin "data/tilesets/secondary/crystal_facility_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKabutoWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_kabuto_word_room_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKabutoWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_kabuto_word_room_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalForestCave::
+	.incbin "data/tilesets/secondary/crystal_forest_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalForestCave::
+	.incbin "data/tilesets/secondary/crystal_forest_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalGateCave::
+	.incbin "data/tilesets/secondary/crystal_gate_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalGateCave::
+	.incbin "data/tilesets/secondary/crystal_gate_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalUndergroundCave::
+	.incbin "data/tilesets/secondary/crystal_underground_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalUndergroundCave::
+	.incbin "data/tilesets/secondary/crystal_underground_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalEliteFourRoomIn::
+	.incbin "data/tilesets/secondary/crystal_elite_four_room_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalEliteFourRoomIn::
+	.incbin "data/tilesets/secondary/crystal_elite_four_room_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalLabIn::
+	.incbin "data/tilesets/secondary/crystal_lab_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalLabIn::
+	.incbin "data/tilesets/secondary/crystal_lab_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTrainStationIn::
+	.incbin "data/tilesets/secondary/crystal_train_station_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTrainStationIn::
+	.incbin "data/tilesets/secondary/crystal_train_station_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPokecomCenterIn::
+	.incbin "data/tilesets/secondary/crystal_pokecom_center_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPokecomCenterIn::
+	.incbin "data/tilesets/secondary/crystal_pokecom_center_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPlayersHouseIn::
+	.incbin "data/tilesets/secondary/crystal_players_house_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPlayersHouseIn::
+	.incbin "data/tilesets/secondary/crystal_players_house_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPlayersRoomIn::
+	.incbin "data/tilesets/secondary/crystal_players_room_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPlayersRoomIn::
+	.incbin "data/tilesets/secondary/crystal_players_room_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalHoOhWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_ho_oh_word_room_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalHoOhWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_ho_oh_word_room_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalOmanyteWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_omanyte_word_room_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalOmanyteWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_omanyte_word_room_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalAerodactylWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_aerodactyl_word_room_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalAerodactylWordRoomCave::
+	.incbin "data/tilesets/secondary/crystal_aerodactyl_word_room_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalEliteFourRoomCave::
+	.incbin "data/tilesets/secondary/crystal_elite_four_room_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalEliteFourRoomCave::
+	.incbin "data/tilesets/secondary/crystal_elite_four_room_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoAzaleaOutG2::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g2/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoAzaleaOutG2::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g2/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoAzaleaOutG9::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g9/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoAzaleaOutG9::
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g9/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalFacilityCave::
+	.incbin "data/tilesets/secondary/crystal_facility_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalFacilityCave::
+	.incbin "data/tilesets/secondary/crystal_facility_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalIcePathCave::
+	.incbin "data/tilesets/secondary/crystal_ice_path_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalIcePathCave::
+	.incbin "data/tilesets/secondary/crystal_ice_path_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalJohtoCave::
+	.incbin "data/tilesets/secondary/crystal_johto_cave/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalJohtoCave::
+	.incbin "data/tilesets/secondary/crystal_johto_cave/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalTowerOutG15::
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalTowerOutG15::
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG19::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g19/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG19::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g19/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalIcePathIn::
+	.incbin "data/tilesets/secondary/crystal_ice_path_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalIcePathIn::
+	.incbin "data/tilesets/secondary/crystal_ice_path_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalLighthouseIn::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalLighthouseIn::
+	.incbin "data/tilesets/secondary/crystal_lighthouse_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalBattleTowerInsideIn::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_inside_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalBattleTowerInsideIn::
+	.incbin "data/tilesets/secondary/crystal_battle_tower_inside_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG12::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g12/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG12::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g12/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG25::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g25/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG25::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g25/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG21::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g21/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG21::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g21/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG18::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g18/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG18::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g18/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG7::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g7/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG7::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g7/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalPortIn::
+	.incbin "data/tilesets/secondary/crystal_port_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalPortIn::
+	.incbin "data/tilesets/secondary/crystal_port_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalMansionIn::
+	.incbin "data/tilesets/secondary/crystal_mansion_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalMansionIn::
+	.incbin "data/tilesets/secondary/crystal_mansion_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG17::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g17/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG17::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g17/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG6::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g6/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG6::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g6/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalCaveIn::
+	.incbin "data/tilesets/secondary/crystal_cave_in/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalCaveIn::
+	.incbin "data/tilesets/secondary/crystal_cave_in/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG13::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g13/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG13::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g13/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG23::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g23/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG23::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g23/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG16::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g16/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG16::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g16/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG14::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g14/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG14::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g14/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CrystalKantoOutG15::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CrystalKantoOutG15::
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/metatile_attributes.bin"

@@ -1,18 +1,18 @@
-mapscripts Route32_Gatehouse_MapScripts { }
+// Converted from pret/pokecrystal maps/Route32RuinsOfAlphGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script Route32_Gatehouse_Officer {
-    msgbox("RUINS OF ALPH: a look-and-touch\n"
-           "tourist site.\p"
-           "Try the sliding stone panels!", MSGBOX_NPC)
+mapscripts Route32_Gatehouse_MapScripts {
 }
 
-script Route32_Gatehouse_Man {
-    msgbox("You're studying the RUINS?\n"
-           "I see a scientist in the making.", MSGBOX_NPC)
+script Route32RuinsOfAlphGateOfficerScript {
+    msgbox(Route32RuinsOfAlphGate_Text_Route32RuinsOfAlphGateOfficerText, MSGBOX_NPC)
 }
 
-script Route32_Gatehouse_Boy {
-    msgbox("There are drawings on stone panels.\n"
-           "I tried moving them.\l"
-           "I wonder what they are.", MSGBOX_NPC)
+script Route32RuinsOfAlphGatePokefanMScript {
+    msgbox(Route32RuinsOfAlphGate_Text_Route32RuinsOfAlphGatePokefanMText, MSGBOX_NPC)
+}
+
+script Route32RuinsOfAlphGateYoungsterScript {
+    msgbox(Route32RuinsOfAlphGate_Text_Route32RuinsOfAlphGateYoungsterText, MSGBOX_NPC)
 }

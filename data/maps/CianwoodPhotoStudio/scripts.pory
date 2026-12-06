@@ -1,0 +1,37 @@
+// Converted from pret/pokecrystal maps/CianwoodPhotoStudio.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CianwoodPhotoStudio_MapScripts {
+}
+
+raw `
+CianwoodPhotoStudioFishingGuruScript::
+	lock
+	faceplayer
+	message CianwoodPhotoStudioFishingGuruText_Question
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq CianwoodPhotoStudioFishingGuruScript_Refused
+	message CianwoodPhotoStudioFishingGuruText_Yes
+	waitmessage
+	waitbuttonpress
+	@ TODO: special PhotoStudio
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+CianwoodPhotoStudioFishingGuruScript_Refused::
+	message CianwoodPhotoStudioFishingGuruText_No
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+`

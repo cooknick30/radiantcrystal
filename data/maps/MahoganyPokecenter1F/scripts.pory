@@ -1,0 +1,25 @@
+// Converted from pret/pokecrystal maps/MahoganyPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MahoganyPokecenter1F_MapScripts {
+}
+
+script MahoganyPokecenter1FPokefanMScript {
+    msgbox(MahoganyPokecenter1F_Text_MahoganyPokecenter1FPokefanMText, MSGBOX_NPC)
+}
+
+script MahoganyPokecenter1FYoungsterScript {
+    msgbox(MahoganyPokecenter1F_Text_MahoganyPokecenter1FYoungsterText, MSGBOX_NPC)
+}
+
+script MahoganyPokecenter1FCooltrainerFScript {
+    msgbox(MahoganyPokecenter1F_Text_MahoganyPokecenter1FCooltrainerFText, MSGBOX_NPC)
+}
+
+raw `
+MahoganyPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+`

@@ -1,0 +1,17 @@
+EcruteakLugiaSpeechHouse_MapScripts::
+	.byte 0
+
+
+EcruteakLugiaSpeechHouseGrampsScript::
+	msgbox EcruteakLugiaSpeechHouse_Text_EcruteakLugiaSpeechHouseGrampsText, MSGBOX_NPC
+	return
+
+
+EcruteakLugiaSpeechHouseYoungsterScript::
+	msgbox EcruteakLugiaSpeechHouse_Text_EcruteakLugiaSpeechHouseYoungsterText, MSGBOX_NPC
+	return
+
+
+EcruteakLugiaSpeechHouse_LugiaSpeechHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script

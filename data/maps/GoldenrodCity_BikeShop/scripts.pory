@@ -1,47 +1,56 @@
-mapscripts GoldenrodCity_BikeShop_MapScripts {}
+// Converted from pret/pokecrystal maps/GoldenrodBikeShop.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script GoldenrodCity_BikeShop_EventScript_Owner {
-    lock
-    faceplayer
-    if (flag(FLAG_RECEIVED_BIKE))
-    {
-        msgbox(GoldenrodCity_BikeShop_Text_OwnerPostGiveBike)
-    }
-    else
-    {
-        msgbox("…sigh… I moved here, but I can't\n"
-               "sell my BICYCLES. Why is that?\p"
-               "Could you ride a BICYCLE and\n"
-               "advertise for me?", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == NO)
-        {
-            msgbox("…sigh…\n"
-                   "Oh, for the kindness of people…")
-        }
-        else
-        {
-            msgbox("Really? Great!\p"
-                   "Give me your name and phone number,\n"
-                   "and I'll loan you a BICYCLE.")
-            giveitem_msg("{PLAYER} borrowed a BICYCLE\n"
-                         "from the owner.", ITEM_BICYCLE)
-            if (!var(VAR_RESULT))
-            {
-                goto(Common_EventScript_ShowBagIsFull)
-            }
-            setflag(FLAG_RECEIVED_BIKE)
-            setflag(FLAG_BIKE_SHOP_LOAN_ACTIVE)
-            msgbox(GoldenrodCity_BikeShop_Text_OwnerPostGiveBike)
-        }
-    }
-    release
+mapscripts GoldenrodCity_BikeShop_MapScripts {
 }
 
-text GoldenrodCity_BikeShop_Text_OwnerPostGiveBike {
-    "My BICYCLES are first-rate!\n"
-    "You can ride them anywhere."
+script GoldenrodBikeShopBicycle {
+    msgbox(GoldenrodBikeShop_Text_GoldenrodBikeShopBicycleText, MSGBOX_SIGN)
 }
 
-script GoldenrodCity_BikeShop_EventScript_Bicycles {
-    msgbox("It's a shiny new BICYCLE!", MSGBOX_SIGN)
-}
+raw `
+GoldenrodBikeShopClerkScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_BICYCLE, GoldenrodBikeShopClerkScript_GotBicycle
+	message GoldenrodBikeShopClerkIntroText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodBikeShopClerkScript_Refused
+	message GoldenrodBikeShopClerkAgreedText
+	waitmessage
+	waitbuttonpress
+	waitse
+	additem ITEM_BICYCLE, 1
+	message GoldenrodBikeShop_BorrowedABicycleText
+	waitmessage
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	setflag FLAG_ENGINE_BIKE_SHOP_CALL_ENABLED
+	setflag FLAG_GOT_BICYCLE
+	goto GoldenrodBikeShopClerkScript_GotBicycle
+
+GoldenrodBikeShopClerkScript_GotBicycle::
+	message GoldenrodBikeShopClerkFirstRateBikesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+GoldenrodBikeShopClerkScript_Refused::
+	message GoldenrodBikeShopClerkRefusedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+`

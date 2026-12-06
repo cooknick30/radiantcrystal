@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/OlivinePortPassage.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivinePortPassage_MapScripts {
+}
+
+script OlivinePortPassagePokefanMScript {
+    msgbox(OlivinePortPassage_Text_OlivinePortPassagePokefanMText, MSGBOX_NPC)
+}

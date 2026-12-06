@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/TinTower7F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TinTower7F_MapScripts {
+}
+
+script TinTower7FMaxRevive {
+    finditem(ITEM_MAX_REVIVE)
+}

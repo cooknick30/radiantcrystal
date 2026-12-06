@@ -1,15 +1,29 @@
-mapscripts GoldenrodCity_House2_MapScripts { }
+// Converted from pret/pokecrystal maps/GoldenrodPPSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script GoldenrodCity_House2_EventScript_NoPPMan {
-    msgbox("Once while I was battling, my\n"
-           "POKéMON couldn't make any moves.\p"
-           "The POWER POINTS, or PP, of its\n"
-           "moves were all gone.", MSGBOX_NPC)
+mapscripts GoldenrodCity_House2_MapScripts {
 }
 
-script GoldenrodCity_House2_EventScript_PPTipGirl {
-    msgbox("Sometimes, a healthy POKéMON\n"
-           "may be unable to use its moves.\p"
-           "If that happens, heal it at a\n"
-           "POKéMON CENTER or use an item.", MSGBOX_NPC)
+script GoldenrodPPSpeechHouseFisherScript {
+    msgbox(GoldenrodPPSpeechHouse_Text_GoldenrodPPSpeechHouseFisherText, MSGBOX_NPC)
 }
+
+script GoldenrodPPSpeechHouseLassScript {
+    msgbox(GoldenrodPPSpeechHouse_Text_GoldenrodPPSpeechHouseLassText, MSGBOX_NPC)
+}
+
+raw `
+GoldenrodPPSpeechHouseBookshelf1::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+GoldenrodPPSpeechHouseBookshelf2::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+GoldenrodPPSpeechHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+`

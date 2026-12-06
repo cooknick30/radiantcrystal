@@ -1,12 +1,14 @@
-mapscripts Route34_IlexEastGatehouse_MapScripts { }
+// Converted from pret/pokecrystal maps/IlexForestAzaleaGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script Route34_IlexEastGatehouse_EventScript_Officer {
-    msgbox("ILEX FOREST is big. Be careful!\n"
-           "Don't get lost.", MSGBOX_NPC)
+mapscripts Route34_IlexEastGatehouse_MapScripts {
 }
 
-script Route34_IlexEastGatehouse_EventScript_OldWoman {
-    msgbox("The FOREST is watched over by\n"
-           "its protector.\l"
-           "Stay out of mischief!", MSGBOX_NPC)
+script IlexForestAzaleaGateOfficerScript {
+    msgbox(IlexForestAzaleaGate_Text_IlexForestAzaleaGateOfficerText, MSGBOX_NPC)
+}
+
+script IlexForestAzaleaGateGrannyScript {
+    msgbox(IlexForestAzaleaGate_Text_IlexForestAzaleaGateGrannyText, MSGBOX_NPC)
 }

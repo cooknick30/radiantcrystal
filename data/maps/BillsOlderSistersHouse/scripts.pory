@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/BillsOlderSistersHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BillsOlderSistersHouse_MapScripts {
+}
+
+script BillsOlderSisterScript {
+    msgbox(BillsOlderSistersHouse_Text_BillsOlderSisterText, MSGBOX_NPC)
+}
+
+script BillsOlderSistersHouseYoungsterScript {
+    msgbox(BillsOlderSistersHouse_Text_BillsOlderSistersHouseYoungsterText, MSGBOX_NPC)
+}

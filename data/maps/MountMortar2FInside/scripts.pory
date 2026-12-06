@@ -1,0 +1,48 @@
+// Converted from pret/pokecrystal maps/MountMortar2FInside.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MountMortar2FInside_MapScripts {
+}
+
+script MountMortar2FInsideMaxPotion {
+    finditem(ITEM_MAX_POTION)
+}
+
+script MountMortar2FInsideRareCandy {
+    finditem(ITEM_RARE_CANDY)
+}
+
+script MountMortar2FInsideTMDefenseCurl {
+    finditem(ITEM_TM40_DEFENSE_CURL)
+}
+
+script MountMortar2FInsideDragonScale {
+    finditem(ITEM_DRAGON_SCALE)
+}
+
+script MountMortar2FInsideElixer {
+    finditem(ITEM_ELIXIR)
+}
+
+script MountMortar2FInsideEscapeRope {
+    finditem(ITEM_ESCAPE_ROPE)
+}
+
+raw `
+MountMortar2FInside_TrainerSupernerdHugh::
+	trainerbattle_single TRAINER_SUPER_NERD_HUGH, MountMortar2FInside_SupernerdHughSeenText, MountMortar2FInside_SupernerdHughBeatenText
+	goto MountMortar2FInside_TrainerSupernerdHugh_Script
+
+
+
+MountMortar2FInside_TrainerSupernerdHugh_Script::
+	message MountMortar2FInside_SupernerdHughAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

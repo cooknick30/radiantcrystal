@@ -14,90 +14,125 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_KURT",
       "in_connection": false,
-      "x": 4,
-      "y": 3,
+      "x": 3,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AzaleaTown_KurtsHouse_EventScript_Kurt",
-      "flag": "FLAG_HIDE_AZALEA_TOWN_KURTS_HOUSE_KURT"
+      "script": "KurtsHouse_Kurt1",
+      "flag": "FLAG_KURTS_HOUSE_KURT_1"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
       "in_connection": false,
-      "x": 6,
-      "y": 5,
+      "x": 5,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AzaleaTown_KurtsHouse_EventScript_KurtsGranddaughter",
-      "flag": "0"
+      "script": "KurtsHouse_KurtsGranddaughter1",
+      "flag": "FLAG_KURTS_HOUSE_GRANDDAUGHTER_1"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_SLOWPOKE_TAILLESS",
+      "graphics_id": "OBJ_EVENT_GFX_SLOWPOKE",
       "in_connection": false,
-      "x": 7,
-      "y": 5,
+      "x": 6,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AzaleaTown_KurtsHouse_EventScript_Slowpoke",
-      "flag": "FLAG_HIDE_AZALEA_TOWN_SLOWPOKES"
+      "script": "KurtsHouseSlowpoke",
+      "flag": "FLAG_KURTS_HOUSE_SLOWPOKE"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_KURT",
+      "in_connection": false,
+      "x": 14,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "KurtsHouse_Kurt2",
+      "flag": "FLAG_KURTS_HOUSE_KURT_2"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "in_connection": false,
+      "x": 11,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "KurtsHouse_KurtsGranddaughter2",
+      "flag": "FLAG_KURTS_HOUSE_GRANDDAUGHTER_2"
     }
   ],
   "warp_events": [
     {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_AZALEA_TOWN",
+      "dest_warp_id": 3
+    },
+    {
       "x": 4,
-      "y": 8,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_AZALEA_TOWN",
       "dest_warp_id": 3
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 2,
+      "x": 6,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "KurtsHouseRadio"
     },
     {
       "type": "sign",
-      "x": 3,
-      "y": 1,
+      "x": 8,
+      "y": 0,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "KurtsHouseOakPhoto"
     },
     {
       "type": "sign",
-      "x": 4,
-      "y": 1,
+      "x": 9,
+      "y": 0,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "KurtsHouseOakPhoto"
     },
     {
       "type": "sign",
@@ -105,31 +140,31 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "AzaleaTown_KurtsHouse_EventScript_CelebiStatue"
+      "script": "KurtsHouseBookshelf"
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 2,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_Radio2"
+      "script": "KurtsHouseBookshelf"
     },
     {
       "type": "sign",
-      "x": 9,
+      "x": 3,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "AzaleaTown_KurtsHouse_EventScript_OakPhoto"
+      "script": "KurtsHouseBookshelf"
     },
     {
       "type": "sign",
-      "x": 10,
+      "x": 4,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "AzaleaTown_KurtsHouse_EventScript_OakPhoto"
+      "script": "KurtsHouseCelebiStatue"
     }
   ]
 }

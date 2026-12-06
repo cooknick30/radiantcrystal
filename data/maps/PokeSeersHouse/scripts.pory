@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/PokeSeersHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts PokeSeersHouse_MapScripts {
+}
+
+raw `
+PokeSeersHouse_SeerScript::
+	lock
+	faceplayer
+	@ TODO: special PokeSeer
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+`

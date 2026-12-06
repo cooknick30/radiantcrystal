@@ -1,0 +1,21 @@
+// Converted from pret/pokecrystal maps/CherrygroveGymSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CherrygroveCity_House1_MapScripts {
+}
+
+script CherrygroveGymSpeechHousePokefanMScript {
+    msgbox(CherrygroveGymSpeechHouse_Text_CherrygroveGymSpeechHousePokefanMText, MSGBOX_NPC)
+}
+
+script CherrygroveGymSpeechHouseBugCatcherScript {
+    msgbox(CherrygroveGymSpeechHouse_Text_CherrygroveGymSpeechHouseBugCatcherText, MSGBOX_NPC)
+}
+
+raw `
+CherrygroveGymSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

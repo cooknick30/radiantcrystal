@@ -1,5 +1,6 @@
 #if DEBUG
 #include "global.h"
+#include "script_pokemon_util.h"
 #include "battle.h"
 #include "battle_transition.h"
 #include "clock.h"
@@ -125,6 +126,7 @@ static void DebugMenu_SetRespawn(u8 taskId);
 static void DebugMenu_SetRespawn_ProcessInput(u8 taskId);
 static void DebugMenu_CreateDaycareEgg(u8 taskId);
 static void DebugMenu_PoisonAllMons(u8 taskId);
+static void DebugMenu_PartyToLv100(u8 taskId);
 static void DebugMenu_FillThePC(u8 taskId);
 static void DebugMenu_RemoveMenu(u8 taskId);
 static void DebugMenu_InitNewSubmenu(u8 taskId, const struct DebugMenuBouncer *bouncer);
@@ -171,6 +173,7 @@ static const u8 sText_TestFanfares[] = _("Test fanfares");
 static const u8 sText_TestBattleTransition[] = _("Test battle transition");
 static const u8 sText_CreateDaycareEgg[] = _("Create daycare egg");
 static const u8 sText_PoisonAllMons[] = _("Poison all Pokémon");
+static const u8 sText_PartyToLv100[] = _("Party to Lv. 100");
 static const u8 sText_FillThePC[] = _("Fill the PC");
 static const u8 sText_Terrain[] = _("Override terrain");
 static const u8 sText_100Or0CatchRate[] = _("Normal/100%/0% catch rate");
@@ -273,6 +276,7 @@ static const struct DebugMenuAction sDebugMenu_PokemonActions[] =
 {
     { sText_CreateDaycareEgg, DebugMenu_CreateDaycareEgg, NULL },
     { sText_PoisonAllMons, DebugMenu_PoisonAllMons, NULL },
+    { sText_PartyToLv100, DebugMenu_PartyToLv100, NULL },
     { sText_ForcePartyEggsHatch, DebugMenu_ForcePartyEggsHatch, NULL },
     { sText_ForceEvolution, DebugMenu_ForceEvolution, NULL },
     { sText_FillThePC, DebugMenu_FillThePC, NULL },
@@ -1098,6 +1102,24 @@ static void DebugMenu_TestBattleTransition(u8 taskId)
 static void DebugMenu_CreateDaycareEgg(u8 taskId)
 {
     TriggerPendingDaycareEgg();
+}
+
+static void DebugMenu_PartyToLv100(u8 taskId)
+{
+    int i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, 0);
+        if (species && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG, 0))
+        {
+            u32 exp = gExperienceTables[gBaseStats[species].growthRate][MAX_LEVEL];
+            SetMonData(&gPlayerParty[i], MON_DATA_EXP, &exp);
+            CalculateMonStats(&gPlayerParty[i]);
+            GiveMonInitialMoveset(&gPlayerParty[i]);
+        }
+    }
+    HealPlayerParty();
+    PlaySE(SE_EXP_MAX);
 }
 
 static void DebugMenu_PoisonAllMons(u8 taskId)

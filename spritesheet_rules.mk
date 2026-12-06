@@ -680,3 +680,17 @@ $(FLDEFFGFXDIR)/secret_power_tree.4bpp: %.4bpp: %.png
 
 $(FLDEFFGFXDIR)/record_mix_lights.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 4 -mheight 1
+
+# Crystal characters added by porting/crystal_sprites/import_sprites.py
+CRYSTAL_OBJ_16x16 := $(patsubst %.png,%.4bpp,$(wildcard $(OBJEVENTGFXDIR)/crystal/16x16/*.png))
+CRYSTAL_OBJ_16x32 := $(patsubst %.png,%.4bpp,$(wildcard $(OBJEVENTGFXDIR)/crystal/16x32/*.png))
+CRYSTAL_OBJ_32x32 := $(patsubst %.png,%.4bpp,$(wildcard $(OBJEVENTGFXDIR)/crystal/32x32/*.png))
+
+$(CRYSTAL_OBJ_16x16): %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 2
+
+$(CRYSTAL_OBJ_16x32): %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(CRYSTAL_OBJ_32x32): %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4

@@ -1,0 +1,17 @@
+VermilionMagnetTrainSpeechHouse_MapScripts::
+	.byte 0
+
+
+VermilionMagnetTrainSpeechHousePokefanFScript::
+	msgbox VermilionMagnetTrainSpeechHouse_Text_VermilionMagnetTrainSpeechHousePokefanFText, MSGBOX_NPC
+	return
+
+
+VermilionMagnetTrainSpeechHouseYoungsterScript::
+	msgbox VermilionMagnetTrainSpeechHouse_Text_VermilionMagnetTrainSpeechHouseYoungsterText, MSGBOX_NPC
+	return
+
+
+VermilionMagnetTrainSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript

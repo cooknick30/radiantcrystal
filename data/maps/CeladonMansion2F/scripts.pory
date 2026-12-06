@@ -1,0 +1,21 @@
+// Converted from pret/pokecrystal maps/CeladonMansion2F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonMansion2F_MapScripts {
+}
+
+script CeladonMansion2FComputer {
+    msgbox(CeladonMansion2F_Text_CeladonMansion2FComputerText, MSGBOX_SIGN)
+}
+
+script CeladonMansion2FMeetingRoomSign {
+    msgbox(CeladonMansion2F_Text_CeladonMansion2FMeetingRoomSignText, MSGBOX_SIGN)
+}
+
+raw `
+CeladonMansion2FBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

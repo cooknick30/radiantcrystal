@@ -1,52 +1,156 @@
-const ANNOYED_BOY = 1
+// Converted from pret/pokecrystal maps/RuinsOfAlphOutside.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-mapscripts RuinsOfAlph_Outside_MapScripts { }
-
-script RuinsOfAlph_Outside_EventScript_Boy1 {
-    msgbox("There are many kinds of UNOWN, so\n"
-           "we use them for our secret codes.", MSGBOX_NPC)
+mapscripts RuinsOfAlph_Outside_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: RuinsOfAlphOutsideScientistCallback_Callback
 }
 
-script RuinsOfAlph_Outside_EventScript_Boy2 {
-    lock
-    msgbox("A… H… E… A… D…\n"
-           "Hm?\p"
-           "What?\n"
-           "I'm decoding this message!")
-    turnobject(ANNOYED_BOY, DIR_NORTH)
-    release
+script RuinsOfAlphOutsideMysteryChamberSign {
+    msgbox(RuinsOfAlphOutside_Text_RuinsOfAlphOutsideMysteryChamberSignText, MSGBOX_SIGN)
 }
 
-script RuinsOfAlph_Outside_EventScript_ScaredMan {
-    lock
-    faceplayer
-    if (flag(FLAG_TALKED_TO_RUINS_COWARD))
-    {
-        msgbox("The RUINS hide a huge secret!\n"
-               "…I think…")
-    }
-    else
-    {
-        msgbox("While exploring the RUINS, we\n"
-               "suddenly noticed an odd presence.\p"
-               "We all got scared and ran away.\n"
-               "You should be careful, too.\p"
-               "The RUINS hide a huge secret!\n"
-               "…I think…")
-    }
-    release
+script RuinsOfAlphSign {
+    msgbox(RuinsOfAlphOutside_Text_RuinsOfAlphSignText, MSGBOX_SIGN)
 }
 
-script RuinsOfAlph_Outside_EventScript_MysteryChamber {
-    msgbox("MYSTERY STONE PANEL CHAMBER", MSGBOX_SIGN)
+script RuinsOfAlphResearchCenterSign {
+    msgbox(RuinsOfAlphOutside_Text_RuinsOfAlphResearchCenterSignText, MSGBOX_SIGN)
 }
 
-script RuinsOfAlph_Outside_EventScript_Welcome {
-    msgbox("RUINS OF ALPH\n"
-           "VISITORS WELCOME", MSGBOX_SIGN)
-}
+raw `
+RuinsOfAlphOutsideScientistCallback_Callback::
+	goto_if_set FLAG_ENGINE_UNOWN_DEX, RuinsOfAlphOutsideScientistCallback_NoScientist_Callback
+	goto_if_set FLAG_MADE_UNOWN_APPEAR_IN_RUINS, RuinsOfAlphOutsideScientistCallback_MaybeScientist_Callback
+	goto RuinsOfAlphOutsideScientistCallback_NoScientist_Callback
 
-script RuinsOfAlph_Outside_EventScript_ResearchCenter {
-    msgbox("RUINS OF ALPH RESEARCH CENTER\n"
-           "THE AUTHORITY ON THE RUINS OF ALPH", MSGBOX_SIGN)
-}
+RuinsOfAlphOutsideScientistCallback_NoScientist_Callback::
+	setflag FLAG_RUINS_OF_ALPH_OUTSIDE_SCIENTIST
+	setvar VAR_SCENE_RUINS_OF_ALPH_OUTSIDE, SCENE_RUINSOFALPHOUTSIDE_NOOP
+	end
+
+RuinsOfAlphOutsideScientistCallback_MaybeScientist_Callback::
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 2
+	goto_if_gt RuinsOfAlphOutsideScientistCallback_YesScientist_Callback
+	goto RuinsOfAlphOutsideScientistCallback_NoScientist_Callback
+
+RuinsOfAlphOutsideScientistCallback_YesScientist_Callback::
+	clearflag FLAG_RUINS_OF_ALPH_OUTSIDE_SCIENTIST
+	setvar VAR_SCENE_RUINS_OF_ALPH_OUTSIDE, SCENE_RUINSOFALPHOUTSIDE_GET_UNOWN_DEX
+	end
+
+RuinsOfAlphOutside_TrainerPsychicNathan::
+	trainerbattle_single TRAINER_PSYCHIC_NATHAN, RuinsOfAlphOutside_PsychicNathanSeenText, RuinsOfAlphOutside_PsychicNathanBeatenText
+	goto RuinsOfAlphOutside_TrainerPsychicNathan_Script
+
+
+
+RuinsOfAlphOutside_TrainerPsychicNathan_Script::
+	message RuinsOfAlphOutside_PsychicNathanAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+RuinsOfAlphOutsideScientistScript::
+	lock
+	faceplayer
+	goto RuinsOfAlphOutsideScientistSceneContinue
+
+RuinsOfAlphOutsideScientistSceneContinue::
+	message RuinsOfAlphOutsideScientistText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	playbgm MUS_FOLLOW_ME, FALSE
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
+	applymovement 2, RuinsOfAlphOutsideScientistWalkToLabMovement
+	waitmovement 0
+	removeobject 2
+	special Crystal_StopFollow
+	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlphOutsidePlayerEnterLabMovement
+	waitmovement 0
+	setvar VAR_SCENE_RUINS_OF_ALPH_RESEARCH_CENTER, SCENE_RUINSOFALPHRESEARCHCENTER_GET_UNOWN_DEX
+	call Crystal_EventScript_WarpCheck
+	releaseall
+	end
+
+
+RuinsOfAlphOutsideScientistWalkToLabMovement:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+RuinsOfAlphOutsidePlayerEnterLabMovement:
+	walk_up
+	step_end
+
+RuinsOfAlphOutsideFisherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_TALKED_TO_RUINS_COWARD, RuinsOfAlphOutsideFisherScript_Next
+	setflag FLAG_TALKED_TO_RUINS_COWARD
+	message RuinsOfAlphOutsideFisherText1
+	waitmessage
+	waitbuttonpress
+	goto RuinsOfAlphOutsideFisherScript_Next
+
+RuinsOfAlphOutsideFisherScript_Next::
+	message RuinsOfAlphOutsideFisherText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+RuinsOfAlphOutsideYoungster1Script::
+	lock
+	faceplayer
+	message RuinsOfAlphOutsideYoungster1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+RuinsOfAlphOutsideYoungster2Script::
+	lock
+	faceplayer
+	message RuinsOfAlphOutsideYoungster2Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 5, DIR_NORTH
+	releaseall
+	end
+
+
+RuinsOfAlphOutsideScientistScene1::
+	lockall
+	turnobject 2, DIR_NORTH
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	goto RuinsOfAlphOutsideScientistSceneContinue
+
+RuinsOfAlphOutsideScientistScene2::
+	lockall
+	turnobject 2, DIR_WEST
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	goto RuinsOfAlphOutsideScientistSceneContinue
+
+`

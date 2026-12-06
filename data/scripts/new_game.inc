@@ -112,4 +112,5 @@ EventScript_ResetAllMapFlags:: @ 82715DE
 	setflag FLAG_HIDE_ROUTE_36_FLORIA
 	setflag FLAG_HIDE_ROUTE_36_SIERRA
 	call EventScript_ResetAllBerries
+	call Crystal_EventScript_InitializeEvents
 	end

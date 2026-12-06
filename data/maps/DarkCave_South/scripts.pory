@@ -1,5 +1,29 @@
+// Converted from pret/pokecrystal maps/DarkCaveVioletEntrance.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts DarkCave_South_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_LANDMARK_DARK_CAVE)
-    }
 }
+
+script DarkCaveVioletEntrancePotion {
+    finditem(ITEM_POTION)
+}
+
+script DarkCaveVioletEntranceFullHeal {
+    finditem(ITEM_FULL_HEAL)
+}
+
+script DarkCaveVioletEntranceHyperPotion {
+    finditem(ITEM_HYPER_POTION)
+}
+
+script DarkCaveVioletEntranceDireHit {
+    finditem(ITEM_DIRE_HIT)
+}
+
+raw `
+DarkCaveVioletEntranceRock::
+	lock
+	goto Crystal_Std_SmashRockScript
+
+`

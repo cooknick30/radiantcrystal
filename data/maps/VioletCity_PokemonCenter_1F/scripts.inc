@@ -1,160 +1,121 @@
 VioletCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, VioletCity_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
 	.byte 0
 
-VioletCity_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setrespawn HEAL_LOCATION_VIOLET_CITY
+
+VioletPokecenter1FGameboyKidScript::
+	msgbox VioletPokecenter1F_Text_VioletPokecenter1FGameboyKidText, MSGBOX_NPC
 	return
 
 
-VioletCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, 1
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
+VioletPokecenter1FGentlemanScript::
+	msgbox VioletPokecenter1F_Text_VioletPokecenter1FGentlemanText, MSGBOX_NPC
 	return
 
 
-VioletCity_PokemonCenter_1F_EventScript_Gameboy_Kid::
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Gameboy_Kid_Text_0, MSGBOX_NPC
+VioletPokecenter1FYoungsterScript::
+	msgbox VioletPokecenter1F_Text_VioletPokecenter1FYoungsterText, MSGBOX_NPC
 	return
 
 
-VioletCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Gentleman_Text_0, MSGBOX_NPC
-	return
+VioletPokecenter1F_VioletPokecenterNurse::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
 
-
-VioletCity_PokemonCenter_1F_EventScript_Youngster::
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Youngster_Text_0, MSGBOX_NPC
-	return
-
-
-VioletCity_PokemonCenter_1F_EventScript_Aide::
+VioletPokecenter1F_ElmsAideScript::
 	lock
 	faceplayer
-	goto_if_unset FLAG_REFUSED_ELMS_EGG, VioletCity_PokemonCenter_1F_EventScript_Aide_2
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Aide_Text_1, MSGBOX_YESNO
-VioletCity_PokemonCenter_1F_EventScript_Aide_1:
-	compare VAR_RESULT, YES
-	goto_if_eq VioletCity_PokemonCenter_1F_EventScript_Aide_6
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Aide_Text_5
-	setflag FLAG_REFUSED_ELMS_EGG
-VioletCity_PokemonCenter_1F_EventScript_Aide_5:
-	release
-	return
+	goto_if_set FLAG_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE, VioletPokecenter1F_ElmsAideScript_SecondTimeAsking
+	message VioletPokecenter1F_VioletPokecenterElmsAideFavorText
+	waitmessage
+	goto VioletPokecenter1F_ElmsAideScript_AskTakeEgg
 
-VioletCity_PokemonCenter_1F_EventScript_Aide_2:
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Aide_Text_0, MSGBOX_YESNO
-	goto VioletCity_PokemonCenter_1F_EventScript_Aide_1
+VioletPokecenter1F_ElmsAideScript_SecondTimeAsking::
+	message VioletPokecenter1F_VioletPokecenterElmsAideAskEggText
+	waitmessage
+	goto VioletPokecenter1F_ElmsAideScript_AskTakeEgg
 
-VioletCity_PokemonCenter_1F_EventScript_Aide_6:
+
+VioletPokecenter1F_ElmsAideScript_AskTakeEgg::
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq VioletPokecenter1F_ElmsAideScript_RefusedEgg
 	getpartysize
 	compare VAR_RESULT, 6
-	goto_if_ne VioletCity_PokemonCenter_1F_EventScript_Aide_9
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Aide_Text_4
-	goto VioletCity_PokemonCenter_1F_EventScript_Aide_5
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_9:
-	textcolor MSG_COLOR_SYS
-	setflag FLAG_GOT_ELMS_EGG
-	playfanfare MUS_OBTAIN_EGG
-	message VioletCity_PokemonCenter_1F_EventScript_Aide_Text_2
-	waitfanfare
+	goto_if_eq VioletPokecenter1F_ElmsAideScript_PartyFull
 	giveegg SPECIES_TOGEPI
-	clearflag FLAG_HATCHED_ELMS_EGG
-	textcolor MSG_COLOR_PREV
-	msgbox VioletCity_PokemonCenter_1F_EventScript_Aide_Text_3
+	bufferstring 1, VioletPokecenter1F_ElmsAideScript_eggname
+	call VioletPokecenter1F_ElmsAideScript_AideGivesEgg_Call
+	setflag FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	clearflag FLAG_ELMS_AIDE_IN_LAB
+	clearflag FLAG_TOGEPI_HATCHED
+	setvar VAR_SCENE_ROUTE_32, SCENE_ROUTE32_OFFER_SLOWPOKETAIL
+	message VioletPokecenter1F_VioletPokecenterElmsAideGiveEggText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	compare VAR_FACING, DIR_NORTH
-	goto_if_eq VioletCity_PokemonCenter_1F_EventScript_Aide_13
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestDown
-	applymovement 5, VioletCity_PokemonCenter_1F_Movement_AideStraightOut
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 1
+	goto_if_eq VioletPokecenter1F_ElmsAideScript_AideWalksAroundPlayer
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	applymovement 5, VioletPokecenter1F_MovementData_AideWalksStraightOutOfPokecenter
 	waitmovement 0
-VioletCity_PokemonCenter_1F_EventScript_Aide_12:
 	playse SE_EXIT
 	removeobject 5
 	waitse
-	clearflag FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_AIDE
-	setvar VAR_ROUTE32_STATE, 1
-	goto VioletCity_PokemonCenter_1F_EventScript_Aide_5
+	releaseall
+	end
 
-VioletCity_PokemonCenter_1F_EventScript_Aide_13:
-	applymovement OBJ_EVENT_ID_PLAYER, VioletCity_PokemonCenter_1F_Movement_PlayerWatchesAide
-	applymovement 5, VioletCity_PokemonCenter_1F_Movement_AideAroundPlayer
+
+VioletPokecenter1F_ElmsAideScript_RefusedEgg::
+	message VioletPokecenter1F_VioletPokecenterElmsAideRefuseText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE
+	releaseall
+	end
+
+VioletPokecenter1F_ElmsAideScript_PartyFull::
+	message VioletPokecenter1F_VioletCityElmsAideFullPartyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+VioletPokecenter1F_ElmsAideScript_AideGivesEgg_Call::
+	goto Crystal_Std_ReceiveTogepiEggScript_Call
+
+
+VioletPokecenter1F_ElmsAideScript_AideWalksAroundPlayer::
+	applymovement 5, VioletPokecenter1F_MovementData_AideWalksLeftToExitPokecenter
 	waitmovement 0
-	goto VioletCity_PokemonCenter_1F_EventScript_Aide_12
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	applymovement 5, VioletPokecenter1F_MovementData_AideFinishesLeavingPokecenter
+	waitmovement 0
+	playse SE_EXIT
+	removeobject 5
+	waitse
+	releaseall
+	end
 
-
-VioletCity_PokemonCenter_1F_Movement_AideStraightOut:
+VioletPokecenter1F_MovementData_AideWalksStraightOutOfPokecenter:
 	walk_down
-	walk_right
+	walk_down
 	walk_down
 	walk_down
 	step_end
 
-VioletCity_PokemonCenter_1F_Movement_AideAroundPlayer:
-	walk_right
+
+
+VioletPokecenter1F_MovementData_AideWalksLeftToExitPokecenter:
+	walk_left
+	walk_down
+	step_end
+
+VioletPokecenter1F_MovementData_AideFinishesLeavingPokecenter:
 	walk_down
 	walk_down
 	walk_down
 	step_end
-
-VioletCity_PokemonCenter_1F_Movement_PlayerWatchesAide:
-	delay_16
-	walk_in_place_fastest_right
-	delay_16
-	walk_in_place_fastest_down
-	step_end
-
-VioletCity_PokemonCenter_1F_EventScript_Gameboy_Kid_Text_0:
-	.string "A guy named BILL made the POKéMON\n"
-	.string "PC storage system.$"
-
-VioletCity_PokemonCenter_1F_EventScript_Gentleman_Text_0:
-	.string "Around three years ago, TEAM ROCKET\n"
-	.string "was up to no good with POKéMON.\p"
-	.string "But justice prevailed--a young kid\n"
-	.string "broke 'em up.$"
-
-VioletCity_PokemonCenter_1F_EventScript_Youngster_Text_0:
-	.string "POKéMON are smart. They won't obey\n"
-	.string "a TRAINER they don't respect.\p"
-	.string "Without the right GYM BADGES,\n"
-	.string "they'll do just as they please.$"
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_Text_0:
-	.string "{PLAYER}!\n"
-	.string "Long time, no see.\p"
-	.string "PROF. ELM asked me to find you.\n"
-	.string "He has another favor to ask.\p"
-	.string "Would you take the POKéMON EGG?$"
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_Text_1:
-	.string "{PLAYER}, will you take the EGG?$"
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_Text_2:
-	.string "{PLAYER} received the EGG\n"
-	.string "from ELM's AIDE.$"
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_Text_3:
-	.string "We discovered that a POKéMON won't\n"
-	.string "hatch until it grows in the EGG.\p"
-	.string "It also has to be with other active\n"
-	.string "POKéMON to hatch.\p"
-	.string "{PLAYER}, you're the only person\n"
-	.string "we can rely on.\p"
-	.string "Please call PROF. ELM when that\n"
-	.string "EGG hatches!$"
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_Text_4:
-	.string "Oh, no. You can't carry any more\n"
-	.string "POKéMON with you.\p"
-	.string "I'll wait here while you make\n"
-	.string "room for the EGG.$"
-
-VioletCity_PokemonCenter_1F_EventScript_Aide_Text_5:
-	.string "B-but…\n"
-	.string "PROF. ELM asked for you…$"

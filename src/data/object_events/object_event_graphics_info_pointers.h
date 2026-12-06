@@ -1,3 +1,64 @@
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalFruitTree;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMurkrow;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalAmpharos;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDiglett;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBayleef;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalAbra;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDragonite;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDratini;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalZubat;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalRhydon;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalGyaradosRed;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMiltank;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalTeacher;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalKimonoGirl;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalJanine;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalKaren;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalWill;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalClair;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalPryce;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalChuck;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalJasmine;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMorty;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalPokedex;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalSnorlax;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalChansey;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDoduo;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalSpearow;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalFearow;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalPoliwrath;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalPsyduck;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalNidorino;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalNidoranM;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalNidoranF;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMeowth;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalLapras;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMachop;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalClefairy;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalVoltorb;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalRaikou;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalEntei;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalSuicune;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalRedsMom;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDaisy;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBruno;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalLance;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBlue;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBlaine;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalSabrina;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalKoga;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalErika;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalSurge;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMisty;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBrock;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalFishingGuru;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalGymGuide;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalCaptain;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBiker;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalRocker;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBeauty;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalCooltrainerF;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalCooltrainerM;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldNormal;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldBike;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanSurfing;
@@ -251,16 +312,16 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_GOLD_BIKE] =        &gObjectEventGraphicsInfo_GoldBike,
     [OBJ_EVENT_GFX_BRENDAN_SURFING] =          &gObjectEventGraphicsInfo_BrendanSurfing,
     [OBJ_EVENT_GFX_GOLD_FIELD_MOVE] =       &gObjectEventGraphicsInfo_GoldFieldMove,
-    [OBJ_EVENT_GFX_QUINTY_PLUMP] =             &gObjectEventGraphicsInfo_QuintyPlump,
+    [OBJ_EVENT_GFX_PSYDUCK] = &gObjectEventGraphicsInfo_CrystalPsyduck,
     [OBJ_EVENT_GFX_NINJA_BOY] =                &gObjectEventGraphicsInfo_NinjaBoy,
     [OBJ_EVENT_GFX_BILL] =                     &gObjectEventGraphicsInfo_Bill,
     [OBJ_EVENT_GFX_BOY_1] =                    &gObjectEventGraphicsInfo_Boy1,
     [OBJ_EVENT_GFX_GIRL_1] =                   &gObjectEventGraphicsInfo_Girl1,
-    [OBJ_EVENT_GFX_BOY_2] =                    &gObjectEventGraphicsInfo_Boy2,
+    [OBJ_EVENT_GFX_BAYLEEF] = &gObjectEventGraphicsInfo_CrystalBayleef,
     [OBJ_EVENT_GFX_GIRL_2] =                   &gObjectEventGraphicsInfo_Girl2,
     [OBJ_EVENT_GFX_LITTLE_BOY] =               &gObjectEventGraphicsInfo_LittleBoy,
     [OBJ_EVENT_GFX_LITTLE_GIRL] =              &gObjectEventGraphicsInfo_LittleGirl,
-    [OBJ_EVENT_GFX_BOY_3] =                    &gObjectEventGraphicsInfo_Boy3,
+    [OBJ_EVENT_GFX_DIGLETT] = &gObjectEventGraphicsInfo_CrystalDiglett,
     [OBJ_EVENT_GFX_GIRL_3] =                   &gObjectEventGraphicsInfo_Girl3,
     [OBJ_EVENT_GFX_RICH_BOY] =                 &gObjectEventGraphicsInfo_RichBoy,
     [OBJ_EVENT_GFX_WOMAN_1] =                  &gObjectEventGraphicsInfo_Woman1,
@@ -288,7 +349,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_SCHOOL_KID_M] =             &gObjectEventGraphicsInfo_SchoolKidM,
     [OBJ_EVENT_GFX_POKEMANIAC] =               &gObjectEventGraphicsInfo_Pokemaniac,
     [OBJ_EVENT_GFX_KURT] =                     &gObjectEventGraphicsInfo_Kurt,
-    [OBJ_EVENT_GFX_RAYQUAZA_1] =               &gObjectEventGraphicsInfo_Rayquaza1,
+    [OBJ_EVENT_GFX_CLEFAIRY] = &gObjectEventGraphicsInfo_CrystalClefairy,
     [OBJ_EVENT_GFX_SWIMMER_M] =                &gObjectEventGraphicsInfo_SwimmerM,
     [OBJ_EVENT_GFX_SWIMMER_F] =                &gObjectEventGraphicsInfo_SwimmerF,
     [OBJ_EVENT_GFX_BLACK_BELT] =               &gObjectEventGraphicsInfo_BlackBelt,
@@ -323,72 +384,72 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_SPENSER] =                  &gObjectEventGraphicsInfo_Spenser,
     [OBJ_EVENT_GFX_NOLAND] =                   &gObjectEventGraphicsInfo_Noland,
     [OBJ_EVENT_GFX_LUCY] =                     &gObjectEventGraphicsInfo_Lucy,
-    [OBJ_EVENT_GFX_UNUSED_NATU_DOLL] =         &gObjectEventGraphicsInfo_UnusedNatuDoll,
-    [OBJ_EVENT_GFX_UNUSED_MAGNEMITE_DOLL] =    &gObjectEventGraphicsInfo_UnusedMagnemiteDoll,
-    [OBJ_EVENT_GFX_UNUSED_SQUIRTLE_DOLL] =     &gObjectEventGraphicsInfo_UnusedSquirtleDoll,
-    [OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL] =       &gObjectEventGraphicsInfo_UnusedWooperDoll,
-    [OBJ_EVENT_GFX_UNUSED_PIKACHU_DOLL] =      &gObjectEventGraphicsInfo_UnusedPikachuDoll,
-    [OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL] =     &gObjectEventGraphicsInfo_UnusedPorygon2Doll,
+    [OBJ_EVENT_GFX_JASMINE] = &gObjectEventGraphicsInfo_CrystalJasmine,
+    [OBJ_EVENT_GFX_CHUCK] = &gObjectEventGraphicsInfo_CrystalChuck,
+    [OBJ_EVENT_GFX_PRYCE] = &gObjectEventGraphicsInfo_CrystalPryce,
+    [OBJ_EVENT_GFX_CLAIR] = &gObjectEventGraphicsInfo_CrystalClair,
+    [OBJ_EVENT_GFX_WILL] = &gObjectEventGraphicsInfo_CrystalWill,
+    [OBJ_EVENT_GFX_KAREN] = &gObjectEventGraphicsInfo_CrystalKaren,
     [OBJ_EVENT_GFX_CUTTABLE_TREE] =            &gObjectEventGraphicsInfo_CuttableTree,
     [OBJ_EVENT_GFX_MART_EMPLOYEE] =            &gObjectEventGraphicsInfo_MartEmployee,
-    [OBJ_EVENT_GFX_ROOFTOP_SALE_WOMAN] =       &gObjectEventGraphicsInfo_RooftopSaleWoman,
+    [OBJ_EVENT_GFX_JANINE] = &gObjectEventGraphicsInfo_CrystalJanine,
     [OBJ_EVENT_GFX_TEALA] =                    &gObjectEventGraphicsInfo_Teala,
     [OBJ_EVENT_GFX_BREAKABLE_ROCK] =           &gObjectEventGraphicsInfo_BreakableRock,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER] =         &gObjectEventGraphicsInfo_PushableBoulder,
-    [OBJ_EVENT_GFX_MR_BRINEYS_BOAT] =          &gObjectEventGraphicsInfo_MrBrineysBoat,
+    [OBJ_EVENT_GFX_KIMONO_GIRL] = &gObjectEventGraphicsInfo_CrystalKimonoGirl,
     [OBJ_EVENT_GFX_KRIS_NORMAL] =              &gObjectEventGraphicsInfo_KrisNormal,
     [OBJ_EVENT_GFX_KRIS_BIKE] =                &gObjectEventGraphicsInfo_KrisBike,
     [OBJ_EVENT_GFX_MAY_ACRO_BIKE] =            &gObjectEventGraphicsInfo_MayAcroBike,
     [OBJ_EVENT_GFX_MAY_SURFING] =              &gObjectEventGraphicsInfo_MaySurfing,
     [OBJ_EVENT_GFX_KRIS_FIELD_MOVE] =          &gObjectEventGraphicsInfo_KrisFieldMove,
-    [OBJ_EVENT_GFX_TRUCK] =                    &gObjectEventGraphicsInfo_Truck,
+    [OBJ_EVENT_GFX_TEACHER] = &gObjectEventGraphicsInfo_CrystalTeacher,
     [OBJ_EVENT_GFX_FARFETCHD] =                &gObjectEventGraphicsInfo_Farfetchd,
-    [OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY] =     &gObjectEventGraphicsInfo_VigorothFacingAway,
-    [OBJ_EVENT_GFX_BIRCHS_BAG] =               &gObjectEventGraphicsInfo_BirchsBag,
+    [OBJ_EVENT_GFX_MILTANK] = &gObjectEventGraphicsInfo_CrystalMiltank,
+    [OBJ_EVENT_GFX_GYARADOS_RED] = &gObjectEventGraphicsInfo_CrystalGyaradosRed,
     [OBJ_EVENT_GFX_WOOPER] =                   &gObjectEventGraphicsInfo_Wooper,
     [OBJ_EVENT_GFX_SUPER_NERD] =               &gObjectEventGraphicsInfo_SuperNerd,
     [OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL] =     &gObjectEventGraphicsInfo_RivalBrendanNormal,
-    [OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE] =  &gObjectEventGraphicsInfo_RivalBrendanMachBike,
-    [OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE] =  &gObjectEventGraphicsInfo_RivalBrendanAcroBike,
-    [OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING] =    &gObjectEventGraphicsInfo_RivalBrendanSurfing,
-    [OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE] = &gObjectEventGraphicsInfo_RivalBrendanFieldMove,
+    [OBJ_EVENT_GFX_POLIWRATH] = &gObjectEventGraphicsInfo_CrystalPoliwrath,
+    [OBJ_EVENT_GFX_FEAROW] = &gObjectEventGraphicsInfo_CrystalFearow,
+    [OBJ_EVENT_GFX_SPEAROW] = &gObjectEventGraphicsInfo_CrystalSpearow,
+    [OBJ_EVENT_GFX_DODUO] = &gObjectEventGraphicsInfo_CrystalDoduo,
     [OBJ_EVENT_GFX_RIVAL_MAY_NORMAL] =         &gObjectEventGraphicsInfo_RivalMayNormal,
-    [OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE] =      &gObjectEventGraphicsInfo_RivalMayMachBike,
-    [OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE] =      &gObjectEventGraphicsInfo_RivalMayAcroBike,
-    [OBJ_EVENT_GFX_RIVAL_MAY_SURFING] =        &gObjectEventGraphicsInfo_RivalMaySurfing,
-    [OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE] =     &gObjectEventGraphicsInfo_RivalMayFieldMove,
-    [OBJ_EVENT_GFX_FIREBREATHER] =             &gObjectEventGraphicsInfo_Firebreather,
+    [OBJ_EVENT_GFX_CHANSEY] = &gObjectEventGraphicsInfo_CrystalChansey,
+    [OBJ_EVENT_GFX_SNORLAX] = &gObjectEventGraphicsInfo_CrystalSnorlax,
+    [OBJ_EVENT_GFX_POKEDEX] = &gObjectEventGraphicsInfo_CrystalPokedex,
+    [OBJ_EVENT_GFX_MORTY] = &gObjectEventGraphicsInfo_CrystalMorty,
+    [OBJ_EVENT_GFX_RHYDON] = &gObjectEventGraphicsInfo_CrystalRhydon,
     [OBJ_EVENT_GFX_BRENDAN_UNDERWATER] =       &gObjectEventGraphicsInfo_BrendanUnderwater,
     [OBJ_EVENT_GFX_MAY_UNDERWATER] =           &gObjectEventGraphicsInfo_MayUnderwater,
-    [OBJ_EVENT_GFX_MOVING_BOX] =               &gObjectEventGraphicsInfo_MovingBox,
-    [OBJ_EVENT_GFX_CABLE_CAR] =                &gObjectEventGraphicsInfo_CableCar,
+    [OBJ_EVENT_GFX_FRUIT_TREE] = &gObjectEventGraphicsInfo_CrystalFruitTree,
+    [OBJ_EVENT_GFX_AMPHAROS] = &gObjectEventGraphicsInfo_CrystalAmpharos,
     [OBJ_EVENT_GFX_OFFICER] =                  &gObjectEventGraphicsInfo_Officer,
     [OBJ_EVENT_GFX_KURT_LYING_DOWN] =          &gObjectEventGraphicsInfo_KurtLyingDown,
     [OBJ_EVENT_GFX_ROCKET_GRUNT_M] =           &gObjectEventGraphicsInfo_RocketGruntM,
     [OBJ_EVENT_GFX_ROCKET_GRUNT_F] =           &gObjectEventGraphicsInfo_RocketGruntF,
-    [OBJ_EVENT_GFX_MAGMA_MEMBER_M] =           &gObjectEventGraphicsInfo_MagmaMemberM,
-    [OBJ_EVENT_GFX_MAGMA_MEMBER_F] =           &gObjectEventGraphicsInfo_MagmaMemberF,
-    [OBJ_EVENT_GFX_SIDNEY] =                   &gObjectEventGraphicsInfo_Sidney,
-    [OBJ_EVENT_GFX_PHOEBE] =                   &gObjectEventGraphicsInfo_Phoebe,
-    [OBJ_EVENT_GFX_GLACIA] =                   &gObjectEventGraphicsInfo_Glacia,
-    [OBJ_EVENT_GFX_DRAKE] =                    &gObjectEventGraphicsInfo_Drake,
+    [OBJ_EVENT_GFX_BLAINE] = &gObjectEventGraphicsInfo_CrystalBlaine,
+    [OBJ_EVENT_GFX_BLUE] = &gObjectEventGraphicsInfo_CrystalBlue,
+    [OBJ_EVENT_GFX_COOLTRAINER_M] = &gObjectEventGraphicsInfo_CrystalCooltrainerM,
+    [OBJ_EVENT_GFX_COOLTRAINER_F] = &gObjectEventGraphicsInfo_CrystalCooltrainerF,
+    [OBJ_EVENT_GFX_BEAUTY] = &gObjectEventGraphicsInfo_CrystalBeauty,
+    [OBJ_EVENT_GFX_ROCKER] = &gObjectEventGraphicsInfo_CrystalRocker,
     [OBJ_EVENT_GFX_FALKNER] =                  &gObjectEventGraphicsInfo_Falkner,
     [OBJ_EVENT_GFX_BUGSY] =                    &gObjectEventGraphicsInfo_Bugsy,
     [OBJ_EVENT_GFX_WHITNEY] =                  &gObjectEventGraphicsInfo_Whitney,
-    [OBJ_EVENT_GFX_FLANNERY] =                 &gObjectEventGraphicsInfo_Flannery,
-    [OBJ_EVENT_GFX_NORMAN] =                   &gObjectEventGraphicsInfo_Norman,
-    [OBJ_EVENT_GFX_WINONA] =                   &gObjectEventGraphicsInfo_Winona,
-    [OBJ_EVENT_GFX_LIZA] =                     &gObjectEventGraphicsInfo_Liza,
-    [OBJ_EVENT_GFX_TATE] =                     &gObjectEventGraphicsInfo_Tate,
-    [OBJ_EVENT_GFX_WALLACE] =                  &gObjectEventGraphicsInfo_Wallace,
-    [OBJ_EVENT_GFX_STEVEN] =                   &gObjectEventGraphicsInfo_Steven,
+    [OBJ_EVENT_GFX_BIKER] = &gObjectEventGraphicsInfo_CrystalBiker,
+    [OBJ_EVENT_GFX_CAPTAIN] = &gObjectEventGraphicsInfo_CrystalCaptain,
+    [OBJ_EVENT_GFX_GYM_GUIDE] = &gObjectEventGraphicsInfo_CrystalGymGuide,
+    [OBJ_EVENT_GFX_FISHING_GURU] = &gObjectEventGraphicsInfo_CrystalFishingGuru,
+    [OBJ_EVENT_GFX_BROCK] = &gObjectEventGraphicsInfo_CrystalBrock,
+    [OBJ_EVENT_GFX_MISTY] = &gObjectEventGraphicsInfo_CrystalMisty,
+    [OBJ_EVENT_GFX_SURGE] = &gObjectEventGraphicsInfo_CrystalSurge,
     [OBJ_EVENT_GFX_RIVAL] =                    &gObjectEventGraphicsInfo_Silver,
-    [OBJ_EVENT_GFX_LITTLE_BOY_3] =             &gObjectEventGraphicsInfo_RubySapphireLittleBoy,
+    [OBJ_EVENT_GFX_ZUBAT] = &gObjectEventGraphicsInfo_CrystalZubat,
     [OBJ_EVENT_GFX_GOLD_FISHING] =             &gObjectEventGraphicsInfo_BrendanFishing,
     [OBJ_EVENT_GFX_KRIS_FISHING] =             &gObjectEventGraphicsInfo_MayFishing,
-    [OBJ_EVENT_GFX_HOT_SPRINGS_OLD_WOMAN] =    &gObjectEventGraphicsInfo_HotSpringsOldWoman,
+    [OBJ_EVENT_GFX_DRATINI] = &gObjectEventGraphicsInfo_CrystalDratini,
     [OBJ_EVENT_GFX_SS_TIDAL] =                 &gObjectEventGraphicsInfo_SSTidal,
-    [OBJ_EVENT_GFX_SUBMARINE_SHADOW] =         &gObjectEventGraphicsInfo_SubmarineShadow,
+    [OBJ_EVENT_GFX_MURKROW] = &gObjectEventGraphicsInfo_CrystalMurkrow,
     [OBJ_EVENT_GFX_PICHU_DOLL] =               &gObjectEventGraphicsInfo_PichuDoll,
     [OBJ_EVENT_GFX_PIKACHU_DOLL] =             &gObjectEventGraphicsInfo_PikachuDoll,
     [OBJ_EVENT_GFX_MARILL_DOLL] =              &gObjectEventGraphicsInfo_MarillDoll,
@@ -434,44 +495,44 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_BIG_REGIROCK_DOLL] =        &gObjectEventGraphicsInfo_BigRegirockDoll,
     [OBJ_EVENT_GFX_BIG_REGICE_DOLL] =          &gObjectEventGraphicsInfo_BigRegiceDoll,
     [OBJ_EVENT_GFX_BIG_REGISTEEL_DOLL] =       &gObjectEventGraphicsInfo_BigRegisteelDoll,
-    [OBJ_EVENT_GFX_LATIAS] =                   &gObjectEventGraphicsInfo_Latias,
-    [OBJ_EVENT_GFX_LATIOS] =                   &gObjectEventGraphicsInfo_Latios,
+    [OBJ_EVENT_GFX_LANCE] = &gObjectEventGraphicsInfo_CrystalLance,
+    [OBJ_EVENT_GFX_BRUNO] = &gObjectEventGraphicsInfo_CrystalBruno,
     [OBJ_EVENT_GFX_GAMEBOY_KID] =              &gObjectEventGraphicsInfo_GameboyKid,
     [OBJ_EVENT_GFX_CONTEST_JUDGE] =            &gObjectEventGraphicsInfo_ContestJudge,
     [OBJ_EVENT_GFX_BRENDAN_WATERING] =         &gObjectEventGraphicsInfo_BrendanWatering,
     [OBJ_EVENT_GFX_MAY_WATERING] =             &gObjectEventGraphicsInfo_MayWatering,
     [OBJ_EVENT_GFX_BRENDAN_DECORATING] =       &gObjectEventGraphicsInfo_BrendanDecorating,
     [OBJ_EVENT_GFX_MAY_DECORATING] =           &gObjectEventGraphicsInfo_MayDecorating,
-    [OBJ_EVENT_GFX_ARCHIE] =                   &gObjectEventGraphicsInfo_Archie,
-    [OBJ_EVENT_GFX_MAXIE] =                    &gObjectEventGraphicsInfo_Maxie,
-    [OBJ_EVENT_GFX_KYOGRE_1] =                 &gObjectEventGraphicsInfo_Kyogre1,
-    [OBJ_EVENT_GFX_GROUDON_1] =                &gObjectEventGraphicsInfo_Groudon1,
+    [OBJ_EVENT_GFX_KOGA] = &gObjectEventGraphicsInfo_CrystalKoga,
+    [OBJ_EVENT_GFX_SABRINA] = &gObjectEventGraphicsInfo_CrystalSabrina,
+    [OBJ_EVENT_GFX_DAISY] = &gObjectEventGraphicsInfo_CrystalDaisy,
+    [OBJ_EVENT_GFX_ENTEI] = &gObjectEventGraphicsInfo_CrystalEntei,
     [OBJ_EVENT_GFX_FOSSIL] =                   &gObjectEventGraphicsInfo_Fossil,
-    [OBJ_EVENT_GFX_REGIROCK] =                 &gObjectEventGraphicsInfo_Regirock,
-    [OBJ_EVENT_GFX_REGICE] =                   &gObjectEventGraphicsInfo_Regice,
-    [OBJ_EVENT_GFX_REGISTEEL] =                &gObjectEventGraphicsInfo_Registeel,
+    [OBJ_EVENT_GFX_LAPRAS] = &gObjectEventGraphicsInfo_CrystalLapras,
+    [OBJ_EVENT_GFX_MEOWTH] = &gObjectEventGraphicsInfo_CrystalMeowth,
+    [OBJ_EVENT_GFX_NIDORAN_F] = &gObjectEventGraphicsInfo_CrystalNidoranF,
     [OBJ_EVENT_GFX_PIDGEY] =                   &gObjectEventGraphicsInfo_Pidgey,
     [OBJ_EVENT_GFX_RATTATA] =                  &gObjectEventGraphicsInfo_Rattata,
-    [OBJ_EVENT_GFX_KYOGRE_2] =                 &gObjectEventGraphicsInfo_Kyogre2,
-    [OBJ_EVENT_GFX_GROUDON_2] =                &gObjectEventGraphicsInfo_Groudon2,
-    [OBJ_EVENT_GFX_RAYQUAZA_2] =               &gObjectEventGraphicsInfo_Rayquaza2,
+    [OBJ_EVENT_GFX_REDS_MOM] = &gObjectEventGraphicsInfo_CrystalRedsMom,
+    [OBJ_EVENT_GFX_RAIKOU] = &gObjectEventGraphicsInfo_CrystalRaikou,
+    [OBJ_EVENT_GFX_MACHOP] = &gObjectEventGraphicsInfo_CrystalMachop,
     [OBJ_EVENT_GFX_SLOWPOKE] =                 &gObjectEventGraphicsInfo_Slowpoke,
     [OBJ_EVENT_GFX_PIKACHU] =                  &gObjectEventGraphicsInfo_Pikachu,
     [OBJ_EVENT_GFX_SLOWPOKE_TAILLESS] =        &gObjectEventGraphicsInfo_SlowpokeTailless,
     [OBJ_EVENT_GFX_BUTTERFREE] =               &gObjectEventGraphicsInfo_Butterfree,
     [OBJ_EVENT_GFX_MACHOKE] =                  &gObjectEventGraphicsInfo_Machoke,
-    [OBJ_EVENT_GFX_TUBER_M_SWIMMING] =         &gObjectEventGraphicsInfo_TuberMSwimming,
+    [OBJ_EVENT_GFX_ABRA] = &gObjectEventGraphicsInfo_CrystalAbra,
     [OBJ_EVENT_GFX_JIGGLYPUFF] =               &gObjectEventGraphicsInfo_Jigglypuff,
     [OBJ_EVENT_GFX_MOM] =                      &gObjectEventGraphicsInfo_Mom,
     [OBJ_EVENT_GFX_EM_BRENDAN] =               &gObjectEventGraphicsInfo_EmeraldBrendan,
     [OBJ_EVENT_GFX_EM_MAY] =                   &gObjectEventGraphicsInfo_EmeraldMay,
-    [OBJ_EVENT_GFX_JUAN] =                     &gObjectEventGraphicsInfo_Juan,
+    [OBJ_EVENT_GFX_ERIKA] = &gObjectEventGraphicsInfo_CrystalErika,
     [OBJ_EVENT_GFX_SCOTT] =                    &gObjectEventGraphicsInfo_Scott,
     [OBJ_EVENT_GFX_MARILL] =                   &gObjectEventGraphicsInfo_Marill,
-    [OBJ_EVENT_GFX_KYOGRE_3] =                 &gObjectEventGraphicsInfo_Kyogre3,
-    [OBJ_EVENT_GFX_GROUDON_3] =                &gObjectEventGraphicsInfo_Groudon3,
+    [OBJ_EVENT_GFX_SUICUNE] = &gObjectEventGraphicsInfo_CrystalSuicune,
+    [OBJ_EVENT_GFX_VOLTORB] = &gObjectEventGraphicsInfo_CrystalVoltorb,
     [OBJ_EVENT_GFX_MYSTERY_GIFT_MAN] =         &gObjectEventGraphicsInfo_MysteryEventDeliveryman,
-    [OBJ_EVENT_GFX_TRICK_HOUSE_STATUE] =       &gObjectEventGraphicsInfo_Statue,
+    [OBJ_EVENT_GFX_DRAGONITE] = &gObjectEventGraphicsInfo_CrystalDragonite,
     [OBJ_EVENT_GFX_PERSIAN] =                  &gObjectEventGraphicsInfo_Persian,
     [OBJ_EVENT_GFX_SENTRET] =                  &gObjectEventGraphicsInfo_Sentret,
     [OBJ_EVENT_GFX_UNION_ROOM_NURSE] =         &gObjectEventGraphicsInfo_UnionRoomAttendant,
@@ -479,8 +540,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_MEW] =                      &gObjectEventGraphicsInfo_Mew,
     [OBJ_EVENT_GFX_RED] =                      &gObjectEventGraphicsInfo_Red,
     [OBJ_EVENT_GFX_LEAF] =                     &gObjectEventGraphicsInfo_Leaf,
-    [OBJ_EVENT_GFX_DEOXYS] =                   &gObjectEventGraphicsInfo_Deoxys,
-    [OBJ_EVENT_GFX_DEOXYS_TRIANGLE] =          &gObjectEventGraphicsInfo_BirthIslandStone,
+    [OBJ_EVENT_GFX_NIDORAN_M] = &gObjectEventGraphicsInfo_CrystalNidoranM,
+    [OBJ_EVENT_GFX_NIDORINO] = &gObjectEventGraphicsInfo_CrystalNidorino,
     [OBJ_EVENT_GFX_BRANDON] =                  &gObjectEventGraphicsInfo_Brandon,
     [OBJ_EVENT_GFX_RS_BRENDAN] =               &gObjectEventGraphicsInfo_RubySapphireBrendan,
     [OBJ_EVENT_GFX_RS_MAY] =                   &gObjectEventGraphicsInfo_RubySapphireMay,

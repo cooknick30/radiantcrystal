@@ -1,0 +1,28 @@
+// Converted from pret/pokecrystal maps/CeruleanPoliceStation.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeruleanPoliceStation_MapScripts {
+}
+
+script CeruleanPoliceStationFishingGuruScript {
+    msgbox(CeruleanPoliceStation_Text_CeruleanPoliceStationFishingGuruText, MSGBOX_NPC)
+}
+
+script CeruleanPoliceStationPokefanFScript {
+    msgbox(CeruleanPoliceStation_Text_CeruleanPoliceStationPokefanFText, MSGBOX_NPC)
+}
+
+raw `
+CeruleanPoliceStation_CeruleanDiglett::
+	lock
+	message CeruleanPoliceStation_CeruleanDiglettText
+	waitmessage
+	playmoncry SPECIES_DIGLETT, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

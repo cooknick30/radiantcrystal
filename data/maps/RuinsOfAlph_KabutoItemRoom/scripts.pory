@@ -1,0 +1,26 @@
+// Converted from pret/pokecrystal maps/RuinsOfAlphKabutoItemRoom.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RuinsOfAlph_KabutoItemRoom_MapScripts {
+}
+
+script RuinsOfAlphKabutoItemRoomBerry {
+    finditem(ITEM_BERRY)
+}
+
+script RuinsOfAlphKabutoItemRoomPsncureberry {
+    finditem(ITEM_PSNCUREBERRY)
+}
+
+script RuinsOfAlphKabutoItemRoomHealPowder {
+    finditem(ITEM_HEAL_POWDER)
+}
+
+script RuinsOfAlphKabutoItemRoomEnergypowder {
+    finditem(ITEM_ENERGYPOWDER)
+}
+
+script RuinsOfAlphKabutoItemRoomAncientReplica {
+    msgbox(RuinsOfAlphKabutoItemRoom_Text_RuinsOfAlphKabutoItemRoomAncientReplicaText, MSGBOX_SIGN)
+}

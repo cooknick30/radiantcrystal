@@ -1,105 +1,196 @@
 GoldenrodCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodCity_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
 	.byte 0
 
-GoldenrodCity_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setrespawn HEAL_LOCATION_GOLDENROD_CITY
-	setflag FLAG_HIDE_GOLDENROD_PC_DORMANT_LINK
+
+GoldenrodPokecenter1FGameboyKidScript::
+	msgbox GoldenrodPokecenter1F_Text_GoldenrodPokecenter1FGameboyKidText, MSGBOX_NPC
 	return
 
 
-GoldenrodCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, 1
-	call Common_EventScript_PkmnCenterNurse
+GoldenrodPokecenter1FLassScript::
+	msgbox GoldenrodPokecenter1F_Text_GoldenrodPokecenter1FLassText, MSGBOX_NPC
+	return
+
+
+GoldenrodPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+GoldenrodPokecenter1F_ObjectEvent::
+	lock
+	faceplayer
+	message GoldenrodPokecenter1F_ObjectEventText
 	waitmessage
 	waitbuttonpress
-	release
-	return
-
-
-GoldenrodCity_PokemonCenter_1F_EventScript_DormantLink::
+	closemessage
+	releaseall
 	end
 
 
-GoldenrodCity_PokemonCenter_1F_EventScript_GameBoyKid::
-	msgbox GoldenrodOriginal_Text_GameboyKidText, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_PokemonCenter_1F_EventScript_TypeAdvantageGirl::
-	msgbox GoldenrodOriginal_Text_LassText, MSGBOX_NPC
-	return
-
-
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail::
+GoldenrodPokecenter1FPokefanF::
 	lock
 	faceplayer
-	msgbox GoldenrodOriginal_Text_PokefanFDoYouHaveEonMailText, MSGBOX_DEFAULT
-	msgbox GoldenrodOriginal_Text_AskGiveAwayAnEonMailText, MSGBOX_YESNO
-	compare VAR_RESULT, NO
-	goto_if_eq GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_2
-	specialvar VAR_RESULT, CrystalExchangeEonMail
-	switch VAR_RESULT
-	case 0, GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_6
-	case 2, GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_7
-	case 1, GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_8
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_1:
-	release
-	return
-
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_2:
-	msgbox GoldenrodOriginal_Text_PokefanFTooBadText, MSGBOX_DEFAULT
-	goto GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_1
-
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_6:
-	msgbox GoldenrodOriginal_Text_PokefanFTooBadText, MSGBOX_DEFAULT
-	goto GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_1
-
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_7:
-	msgbox GoldenrodOriginal_Text_PlayerGaveAwayTheEonMailText, MSGBOX_DEFAULT
-	msgbox GoldenrodOriginal_Text_PokefanFThisIsForYouText, MSGBOX_DEFAULT
-	msgbox GoldenrodOriginal_Text_PokefanFAnotherTimeThenText, MSGBOX_DEFAULT
-	goto GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_1
-
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_8:
-	msgbox GoldenrodOriginal_Text_PlayerGaveAwayTheEonMailText, MSGBOX_DEFAULT
-	msgbox GoldenrodOriginal_Text_PokefanFThisIsForYouText, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_ITEM
-	message GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_Text_0
+	message GoldenrodPokecenter1FPokefanFDoYouHaveEonMailText
 	waitmessage
-	waitfanfare
 	waitbuttonpress
-	msgbox GoldenrodOriginal_Text_PokefanFDaughterWillBeDelightedText, MSGBOX_DEFAULT
-	goto GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_1
+	message GoldenrodPokecenter1FAskGiveAwayAnEonMailText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodPokecenter1FPokefanF_NoEonMail
+	removeitem ITEM_EON_MAIL, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodPokecenter1FPokefanF_NoEonMail
+	message GoldenrodPokecenter1FPlayerGaveAwayTheEonMailText
+	waitmessage
+	waitbuttonpress
+	message GoldenrodPokecenter1FPokefanFThisIsForYouText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_REVIVE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodPokecenter1FPokefanF_NoRoom
+	message GoldenrodPokecenter1FPokefanFDaughterWillBeDelightedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-GoldenrodCity_PokemonCenter_1F_EventScript_EonMail_Text_0:
-	.string "{PLAYER} received REVIVE!$"
 
-GoldenrodOriginal_Text_GameboyKidText::
-	.string "The COLOSSEUM\nupstairs is for\llink battles.\pBattle records are\nposted on the\pwall, so I can't\nafford to lose.$"
+GoldenrodPokecenter1FPokefanF_NoEonMail::
+	message GoldenrodPokecenter1FPokefanFTooBadText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodOriginal_Text_LassText::
-	.string "A higher level\nPOKéMON doesn't\lalways win.\pAfter all, it may\nhave a type dis-\ladvantage.\pI don't think\nthere is a single\pPOKéMON that is\nthe toughest.$"
 
-GoldenrodOriginal_Text_PokefanFDoYouHaveEonMailText::
-	.string "Oh my, your pack\nlooks so heavy!\pOh! Do you happen\nto have something\lnamed EON MAIL?\pMy daughter is\nafter one.\pYou can part with\none, can't you?$"
 
-GoldenrodOriginal_Text_AskGiveAwayAnEonMailText::
-	.string "Give away an EON\nMAIL?$"
+GoldenrodPokecenter1FPokefanF_NoRoom::
+	additem ITEM_EON_MAIL, 1
+	message GoldenrodPokecenter1FPokefanFAnotherTimeThenText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-GoldenrodOriginal_Text_PokefanFThisIsForYouText::
-	.string "Oh, that's great!\nThank you, honey!\pHere, this is for\nyou in return!$"
 
-GoldenrodOriginal_Text_PokefanFDaughterWillBeDelightedText::
-	.string "My daughter will\nbe delighted!$"
 
-GoldenrodOriginal_Text_PokefanFTooBadText::
-	.string "Oh? You don't have\none? Too bad.$"
 
-GoldenrodOriginal_Text_PokefanFAnotherTimeThenText::
-	.string "Oh… Well, another\ntime, then.$"
+GoldenrodPokecenter1F_GSBallSceneLeft::
+	lockall
+	setvar VAR_RESULT, 11
+	@ TODO: special BattleTowerAction
+	compare VAR_RESULT, 11
+	goto_if_eq GoldenrodPokecenter1F_GSBallSceneLeft_gsball
+	releaseall
+	end
 
-GoldenrodOriginal_Text_PlayerGaveAwayTheEonMailText::
-	.string "{PLAYER} gave away\nthe EON MAIL.$"
+GoldenrodPokecenter1F_GSBallSceneLeft_gsball::
+	goto_if_set FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER, GoldenrodPokecenter1F_GSBallSceneLeft_cancel
+	playse SE_EXIT
+	setobjectxyperm 2, 0, 7
+	removeobject 2
+	addobject 2
+	playbgm MUS_FOLLOW_ME, FALSE
+	applymovement 2, GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtLeftDoorwayTileMovement
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_GS_BALL, 1
+	setflag FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
+	setflag FLAG_CAN_GIVE_GS_BALL_TO_KURT
+	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 2, GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftDoorwayTileMovement
+	waitmovement 0
+	fadedefaultbgm
+	removeobject 2
+	playse SE_EXIT
+	goto GoldenrodPokecenter1F_GSBallSceneLeft_cancel
+
+GoldenrodPokecenter1F_GSBallSceneLeft_cancel::
+	releaseall
+	end
+
+GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtLeftDoorwayTileMovement:
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+
+
+GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftDoorwayTileMovement:
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+GoldenrodPokecenter1F_GSBallSceneRight::
+	lockall
+	setvar VAR_RESULT, 11
+	@ TODO: special BattleTowerAction
+	compare VAR_RESULT, 11
+	goto_if_eq GoldenrodPokecenter1F_GSBallSceneRight_gsball
+	releaseall
+	end
+
+GoldenrodPokecenter1F_GSBallSceneRight_gsball::
+	goto_if_set FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER, GoldenrodPokecenter1F_GSBallSceneRight_cancel
+	playse SE_EXIT
+	setobjectxyperm 2, 0, 7
+	removeobject 2
+	addobject 2
+	playbgm MUS_FOLLOW_ME, FALSE
+	applymovement 2, GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtRightDoorwayTileMovement
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_GS_BALL, 1
+	setflag FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
+	setflag FLAG_CAN_GIVE_GS_BALL_TO_KURT
+	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 2, GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromRightDoorwayTileMovement
+	waitmovement 0
+	fadedefaultbgm
+	removeobject 2
+	playse SE_EXIT
+	goto GoldenrodPokecenter1F_GSBallSceneRight_cancel
+
+GoldenrodPokecenter1F_GSBallSceneRight_cancel::
+	releaseall
+	end
+
+GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtRightDoorwayTileMovement:
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromRightDoorwayTileMovement:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end

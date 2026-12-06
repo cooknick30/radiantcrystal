@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/Route5UndergroundPathEntrance.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route5UndergroundPathEntrance_MapScripts {
+}
+
+script Route5UndergroundPathEntranceTeacherScript {
+    msgbox(Route5UndergroundPathEntrance_Text_Route5UndergroundPathEntranceTeacherText, MSGBOX_NPC)
+}

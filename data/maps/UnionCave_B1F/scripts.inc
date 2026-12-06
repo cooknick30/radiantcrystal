@@ -2,35 +2,76 @@ UnionCave_B1F_MapScripts::
 	.byte 0
 
 
-UnionCave_B1F_EventScript_Phillip::
-	trainerbattle_single TRAINER_PHILLIP, UnionCave_B1F_Text_PhillipIntro, UnionCave_B1F_Text_PhillipDefeat
-	msgbox UnionCave_B1F_Text_PhillipPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-UnionCave_B1F_EventScript_Leonard::
-	trainerbattle_single TRAINER_LEONARD, UnionCave_B1F_Text_LeonardIntro, UnionCave_B1F_Text_LeonardDefeat
-	msgbox UnionCave_B1F_Text_LeonardPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-UnionCave_B1F_EventScript_Andrew::
-	trainerbattle_single TRAINER_ANDREW, UnionCave_B1F_Text_AndrewIntro, UnionCave_B1F_Text_AndrewDefeat
-	msgbox UnionCave_B1F_Text_AndrewPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-UnionCave_B1F_EventScript_Calvin::
-	trainerbattle_single TRAINER_CALVIN, UnionCave_B1F_Text_CalvinIntro, UnionCave_B1F_Text_CalvinDefeat
-	msgbox UnionCave_B1F_Text_CalvinPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-UnionCave_B1F_EventScript_ItemTM39::
+UnionCaveB1FTMSwift::
 	finditem ITEM_TM39_SWIFT
+	return
+
+
+UnionCaveB1FXDefend::
+	finditem ITEM_X_DEFEND
+	return
+
+
+UnionCaveB1F_TrainerHikerPhillip::
+	trainerbattle_single TRAINER_PHILLIP, UnionCaveB1F_HikerPhillipSeenText, UnionCaveB1F_HikerPhillipBeatenText
+	goto UnionCaveB1F_TrainerHikerPhillip_Script
+
+
+
+UnionCaveB1F_TrainerHikerPhillip_Script::
+	message UnionCaveB1F_HikerPhillipAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
 
+
+UnionCaveB1F_TrainerHikerLeonard::
+	trainerbattle_single TRAINER_LEONARD, UnionCaveB1F_HikerLeonardSeenText, UnionCaveB1F_HikerLeonardBeatenText
+	goto UnionCaveB1F_TrainerHikerLeonard_Script
+
+
+
+UnionCaveB1F_TrainerHikerLeonard_Script::
+	message UnionCaveB1F_HikerLeonardAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCaveB1F_TrainerPokemaniacAndrew::
+	trainerbattle_single TRAINER_ANDREW, UnionCaveB1F_PokemaniacAndrewSeenText, UnionCaveB1F_PokemaniacAndrewBeatenText
+	goto UnionCaveB1F_TrainerPokemaniacAndrew_Script
+
+
+
+UnionCaveB1F_TrainerPokemaniacAndrew_Script::
+	message UnionCaveB1F_PokemaniacAndrewAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCaveB1F_TrainerPokemaniacCalvin::
+	trainerbattle_single TRAINER_CALVIN, UnionCaveB1F_PokemaniacCalvinSeenText, UnionCaveB1F_PokemaniacCalvinBeatenText
+	goto UnionCaveB1F_TrainerPokemaniacCalvin_Script
+
+
+
+UnionCaveB1F_TrainerPokemaniacCalvin_Script::
+	message UnionCaveB1F_PokemaniacCalvinAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCaveB1FBoulder::
+	lock
+	goto Crystal_Std_StrengthBoulderScript

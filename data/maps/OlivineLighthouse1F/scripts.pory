@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/OlivineLighthouse1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts OlivineLighthouse1F_MapScripts {
+}
+
+script OlivineLighthouse1FSailorScript {
+    msgbox(OlivineLighthouse1F_Text_OlivineLighthouse1FSailorText, MSGBOX_NPC)
+}
+
+script OlivineLighthouse1FPokefanFScript {
+    msgbox(OlivineLighthouse1F_Text_OlivineLighthouse1FPokefanFText, MSGBOX_NPC)
+}

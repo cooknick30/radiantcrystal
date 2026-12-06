@@ -1,11 +1,38 @@
-DarkCave_B1F_MapScripts:: @ 822DC5E
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, CaveHole_CheckFallDownHole
-	map_script MAP_SCRIPT_ON_TRANSITION, CaveHole_FixCrackedGround
-	map_script MAP_SCRIPT_ON_RESUME, DarkCave_B1F_SetHoleWarp
+DarkCave_B1F_MapScripts::
 	.byte 0
 
-DarkCave_B1F_SetHoleWarp: @ 822DC6E
-	setstepcallback 7
-	setholewarp MAP_UNION_CAVE_B1F, 255, 0, 0
-	end
 
+DarkCaveBlackthornEntranceRevive::
+	finditem ITEM_REVIVE
+	return
+
+
+DarkCaveBlackthornEntranceTMSnore::
+	finditem ITEM_TM13_SNORE
+	return
+
+
+DarkCaveBlackthornEntrancePharmacistScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_BLACKGLASSES_IN_DARK_CAVE, DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses
+	message DarkCaveBlackthornEntrancePharmacistText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_BLACK_GLASSES, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq DarkCaveBlackthornEntrancePharmacistScript_PackFull
+	setflag FLAG_GOT_BLACKGLASSES_IN_DARK_CAVE
+	goto DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses
+
+DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses::
+	message DarkCaveBlackthornEntrancePharmacistText2
+	waitmessage
+	waitbuttonpress
+	goto DarkCaveBlackthornEntrancePharmacistScript_PackFull
+
+
+DarkCaveBlackthornEntrancePharmacistScript_PackFull::
+	closemessage
+	releaseall
+	end

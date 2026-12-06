@@ -1,0 +1,25 @@
+// Converted from pret/pokecrystal maps/CianwoodLugiaSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CianwoodLugiaSpeechHouse_MapScripts {
+}
+
+script CianwoodLugiaSpeechHouseTeacherScript {
+    msgbox(CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseTeacherText, MSGBOX_NPC)
+}
+
+script CianwoodLugiaSpeechHouseLassScript {
+    msgbox(CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseLassText, MSGBOX_NPC)
+}
+
+script CianwoodLugiaSpeechHouseTwinScript {
+    msgbox(CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseTwinText, MSGBOX_NPC)
+}
+
+raw `
+CianwoodLugiaSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

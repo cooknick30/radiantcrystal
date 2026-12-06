@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/Route2Gate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route2Gate_MapScripts {
+}
+
+script Route2GateScientistScript {
+    msgbox(Route2Gate_Text_Route2GateScientistText, MSGBOX_NPC)
+}

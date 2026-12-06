@@ -1,7 +1,7 @@
 {
   "id": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F",
   "name": "CherrygroveCity_PokemonCenter_1F",
-  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "layout": "LAYOUT_CHERRYGROVE_POKECENTER_1F",
   "music": "MUS_POKE_CENTER",
   "region_map_section": "MAPSEC_CHERRYGROVE_CITY",
   "requires_flash": false,
@@ -14,89 +14,92 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_NURSE",
       "in_connection": false,
-      "x": 7,
-      "y": 2,
+      "x": 3,
+      "y": 1,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_PokemonCenter_1F_EventScript_Nurse",
+      "script": "CherrygrovePokecenter1FNurseScript",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "in_connection": false,
-      "x": 5,
-      "y": 4,
+      "x": 2,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_PokemonCenter_1F_EventScript_FatMan",
+      "script": "CherrygrovePokecenter1FFisherScript",
       "flag": "0"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
       "in_connection": false,
-      "x": 12,
-      "y": 5,
+      "x": 8,
+      "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_PokemonCenter_1F_EventScript_Gentleman",
+      "script": "CherrygrovePokecenter1FGentlemanScript",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+      "graphics_id": "OBJ_EVENT_GFX_TEACHER",
       "in_connection": false,
-      "x": 2,
-      "y": 5,
+      "x": 1,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CherrygroveCity_PokemonCenter_1F_EventScript_Teacher",
+      "script": "CherrygrovePokecenter1FTeacherScript",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 7,
-      "y": 8,
-      "elevation": 3,
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
       "dest_map": "MAP_CHERRYGROVE_CITY",
-      "dest_warp_id": 2
+      "dest_warp_id": 1
     },
     {
-      "x": 1,
-      "y": 6,
-      "elevation": 4,
-      "dest_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_2F",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_CHERRYGROVE_CITY",
+      "dest_warp_id": 1
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_POKECENTER_2F",
       "dest_warp_id": 0
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

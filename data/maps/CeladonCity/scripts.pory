@@ -1,0 +1,98 @@
+// Converted from pret/pokecrystal maps/CeladonCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeladonCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: CeladonCityFlypointCallback_Callback
+}
+
+script CeladonCityFisherScript {
+    msgbox(CeladonCity_Text_CeladonCityFisherText, MSGBOX_NPC)
+}
+
+script CeladonCityGramps1Script {
+    msgbox(CeladonCity_Text_CeladonCityGramps1Text, MSGBOX_NPC)
+}
+
+script CeladonCityGramps2Script {
+    msgbox(CeladonCity_Text_CeladonCityGramps2Text, MSGBOX_NPC)
+}
+
+script CeladonCityYoungster1Script {
+    msgbox(CeladonCity_Text_CeladonCityYoungster1Text, MSGBOX_NPC)
+}
+
+script CeladonCityYoungster2Script {
+    msgbox(CeladonCity_Text_CeladonCityYoungster2Text, MSGBOX_NPC)
+}
+
+script CeladonCityTeacher2Script {
+    msgbox(CeladonCity_Text_CeladonCityTeacher2Text, MSGBOX_NPC)
+}
+
+script CeladonCityLassScript {
+    msgbox(CeladonCity_Text_CeladonCityLassText, MSGBOX_NPC)
+}
+
+script CeladonCitySign {
+    msgbox(CeladonCity_Text_CeladonCitySignText, MSGBOX_SIGN)
+}
+
+script CeladonGymSign {
+    msgbox(CeladonCity_Text_CeladonGymSignText, MSGBOX_SIGN)
+}
+
+script CeladonCityDeptStoreSign {
+    msgbox(CeladonCity_Text_CeladonCityDeptStoreSignText, MSGBOX_SIGN)
+}
+
+script CeladonCityMansionSign {
+    msgbox(CeladonCity_Text_CeladonCityMansionSignText, MSGBOX_SIGN)
+}
+
+script CeladonCityTrainerTips {
+    msgbox(CeladonCity_Text_CeladonCityTrainerTipsText, MSGBOX_SIGN)
+}
+
+script CeladonCityPokecenterSign {
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
+}
+
+raw `
+CeladonCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_CELADON
+	end
+
+CeladonCityPoliwrath::
+	lock
+	message CeladonCityPoliwrathText
+	waitmessage
+	playmoncry SPECIES_POLIWRATH, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+CeladonCityTeacher1Script::
+	lock
+	faceplayer
+	message CeladonCityTeacher1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+CeladonCityGameCornerSign::
+	lockall
+	message CeladonCityGameCornerSignText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

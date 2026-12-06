@@ -1,0 +1,294 @@
+// Converted from pret/pokecrystal maps/FastShipCabins_SE_SSE_CaptainsCabin.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FastShipCabins_SE_SSE_CaptainsCabin_MapScripts {
+}
+
+raw `
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptain::
+	lock
+	faceplayer
+	goto_if_set FLAG_FAST_SHIP_FIRST_TIME, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptain_LaterTrip
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptainExhaustingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptain_LaterTrip::
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptainHowDoYouLikeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpa::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_METAL_COAT_FROM_GRANDPA_ON_SS_AQUA, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGotMetalCoat
+	goto_if_set FLAG_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_2, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaFoundGranddaughter
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCantFindGranddaughterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_FAST_SHIP_1F, SCENE_FASTSHIP1F_NOOP
+	releaseall
+	end
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGotMetalCoat::
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpaTravellingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaFoundGranddaughter::
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpaHaveThisText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_METAL_COAT, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq FastShipCabins_SE_SSE_CaptainsCabin_SSAquaFoundGranddaughter_NoRoom
+	setflag FLAG_GOT_METAL_COAT_FROM_GRANDPA_ON_SS_AQUA
+	goto FastShipCabins_SE_SSE_CaptainsCabin_SSAquaFoundGranddaughter_NoRoom
+
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaFoundGranddaughter_NoRoom::
+	closemessage
+	releaseall
+	end
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterAfter::
+	lock
+	faceplayer
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterHadFunText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore::
+	lock
+	turnobject 4, DIR_EAST
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterCaptainPlayWithMeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	faceplayer
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterHasToFindGrandpaText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject 4
+	applymovement OBJ_EVENT_ID_PLAYER, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptainsCabinWarpsToGrandpasCabinMovement
+	waitmovement 0
+	setobjectxyperm 3, 3, 19
+	clearflag FLAG_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
+	addobject 3
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	turnobject 3, DIR_NORTH
+	fadescreen FADE_FROM_BLACK
+	turnobject 2, DIR_SOUTH
+	applymovement 2, Crystal_Movement_EmoteShock
+	waitmovement 0
+	applymovement 3, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterEntersCabinMovement
+	waitmovement 0
+	turnobject 2, DIR_EAST
+	checkplayergender
+	compare VAR_RESULT, FALSE
+	goto_if_ne FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore_PlayerIsFemale
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterWasPlayingMText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	goto FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore_cont
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptainsCabinWarpsToGrandpasCabinMovement:
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterEntersCabinMovement:
+	walk_up
+	walk_up
+	face_left
+	step_end
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore_PlayerIsFemale::
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterWasPlayingFText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	goto FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore_cont
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore_cont::
+	turnobject 4, DIR_SOUTH
+	applymovement 2, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpaApproachesPlayerMovement
+	waitmovement 0
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaEntertainedGranddaughterText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_VERMILION_PORT_SAILOR_AT_GANGWAY
+	setvar VAR_SCENE_FAST_SHIP_1F, SCENE_FASTSHIP1F_NOOP
+	goto FastShipCabins_SE_SSE_CaptainsCabin_SSAquaMetalCoatAndDocking
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpaApproachesPlayerMovement:
+	walk_down
+	step_end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaMetalCoatAndDocking::
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGrandpaHaveThisText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_METAL_COAT, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq FastShipCabins_SE_SSE_CaptainsCabin_SSAquaMetalCoatAndDocking_NoRoom
+	setflag FLAG_GOT_METAL_COAT_FROM_GRANDPA_ON_SS_AQUA
+	goto FastShipCabins_SE_SSE_CaptainsCabin_SSAquaMetalCoatAndDocking_NoRoom
+
+FastShipCabins_SE_SSE_CaptainsCabin_SSAquaMetalCoatAndDocking_NoRoom::
+	closemessage
+	waitse
+	playse SE_DING_DONG
+	delay 60
+	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaHasArrivedVermilionText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_FAST_SHIP_HAS_ARRIVED
+	setflag FLAG_FAST_SHIP_FOUND_GIRL
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmColin::
+	trainerbattle_single TRAINER_POKEFAN_M_COLIN, FastShipCabins_SE_SSE_CaptainsCabin_PokefanmColinSeenText, FastShipCabins_SE_SSE_CaptainsCabin_PokefanmColinBeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmColin_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmColin_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_PokefanmColinAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg1::
+	trainerbattle_single TRAINER_TWINS_MEGANDPEG_1, FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg1SeenText, FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg1BeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg1_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg1_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg1AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg2::
+	trainerbattle_single TRAINER_TWINS_MEGANDPEG_2, FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg2SeenText, FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg2BeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg2_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerTwinsMegandpeg2_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_TwinsMegandpeg2AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPsychicRodney::
+	trainerbattle_single TRAINER_PSYCHIC_RODNEY, FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneySeenText, FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneyBeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerPsychicRodney_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPsychicRodney_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_PsychicRodneyAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmJeremy::
+	trainerbattle_single TRAINER_POKEFAN_M_JEREMY, FastShipCabins_SE_SSE_CaptainsCabin_PokefanmJeremySeenText, FastShipCabins_SE_SSE_CaptainsCabin_PokefanmJeremyBeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmJeremy_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanmJeremy_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_PokefanmJeremyAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanfGeorgia::
+	trainerbattle_single TRAINER_POKEFAN_F_GEORGIA, FastShipCabins_SE_SSE_CaptainsCabin_PokefanfGeorgiaSeenText, FastShipCabins_SE_SSE_CaptainsCabin_PokefanfGeorgiaBeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanfGeorgia_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerPokefanfGeorgia_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_PokefanfGeorgiaAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerSupernerdShawn::
+	trainerbattle_single TRAINER_SUPER_NERD_SHAWN, FastShipCabins_SE_SSE_CaptainsCabin_SupernerdShawnSeenText, FastShipCabins_SE_SSE_CaptainsCabin_SupernerdShawnBeatenText
+	goto FastShipCabins_SE_SSE_CaptainsCabin_TrainerSupernerdShawn_Script
+
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_TrainerSupernerdShawn_Script::
+	message FastShipCabins_SE_SSE_CaptainsCabin_SupernerdShawnAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SE_SSE_CaptainsCabin_FastShipCaptainsCabinTrashcan::
+	lockall
+	goto Crystal_Std_TrashCanScript
+
+`

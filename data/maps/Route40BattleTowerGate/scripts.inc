@@ -1,0 +1,18 @@
+Route40BattleTowerGate_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route40BattleTowerGate_RouteBattleTowerGateShowSailorCallback_Callback
+	.byte 0
+
+
+Route40BattleTowerGateRockerScript::
+	msgbox Route40BattleTowerGate_Text_Route40BattleTowerGateRockerText, MSGBOX_NPC
+	return
+
+
+Route40BattleTowerGateTwinScript::
+	msgbox Route40BattleTowerGate_Text_Route40BattleTowerGateTwinText, MSGBOX_NPC
+	return
+
+
+Route40BattleTowerGate_RouteBattleTowerGateShowSailorCallback_Callback::
+	clearflag FLAG_BATTLE_TOWER_OPEN_CIVILIANS
+	end

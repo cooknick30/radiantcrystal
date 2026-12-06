@@ -1,0 +1,26 @@
+// Converted from pret/pokecrystal maps/RuinsOfAlphHoOhItemRoom.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RuinsOfAlph_HoOhItemRoom_MapScripts {
+}
+
+script RuinsOfAlphHoOhItemRoomGoldBerry {
+    finditem(ITEM_GOLD_BERRY)
+}
+
+script RuinsOfAlphHoOhItemRoomMysteryberry {
+    finditem(ITEM_MYSTERYBERRY)
+}
+
+script RuinsOfAlphHoOhItemRoomRevivalHerb {
+    finditem(ITEM_REVIVAL_HERB)
+}
+
+script RuinsOfAlphHoOhItemRoomCharcoal {
+    finditem(ITEM_CHARCOAL)
+}
+
+script RuinsOfAlphHoOhItemRoomAncientReplica {
+    msgbox(RuinsOfAlphHoOhItemRoom_Text_RuinsOfAlphHoOhItemRoomAncientReplicaText, MSGBOX_SIGN)
+}

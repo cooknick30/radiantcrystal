@@ -1,0 +1,38 @@
+// Converted from pret/pokecrystal maps/TrainerHouse1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TrainerHouse1F_MapScripts {
+}
+
+script TrainerHouse1FReceptionistScript {
+    msgbox(TrainerHouse1F_Text_TrainerHouse1FReceptionistText, MSGBOX_NPC)
+}
+
+script TrainerHouse1FCooltrainerMScript {
+    msgbox(TrainerHouse1F_Text_TrainerHouse1FCooltrainerMText, MSGBOX_NPC)
+}
+
+script TrainerHouse1FCooltrainerFScript {
+    msgbox(TrainerHouse1F_Text_TrainerHouse1FCooltrainerFText, MSGBOX_NPC)
+}
+
+script TrainerHouse1FYoungsterScript {
+    msgbox(TrainerHouse1F_Text_TrainerHouse1FYoungsterText, MSGBOX_NPC)
+}
+
+script TrainerHouse1FGentlemanScript {
+    msgbox(TrainerHouse1F_Text_TrainerHouse1FGentlemanText, MSGBOX_NPC)
+}
+
+script TrainerHouseSign1 {
+    msgbox(TrainerHouse1F_Text_TrainerHouseSign1Text, MSGBOX_SIGN)
+}
+
+script TrainerHouseSign2 {
+    msgbox(TrainerHouse1F_Text_TrainerHouseSign2Text, MSGBOX_SIGN)
+}
+
+script TrainerHouseIllegibleBook {
+    msgbox(TrainerHouse1F_Text_TrainerHouseIllegibleText, MSGBOX_SIGN)
+}

@@ -1,383 +1,397 @@
-const ROADBLOCK_MAN = 1
-const SLOWPOKETAIL_MAN = 12
+// Converted from pret/pokecrystal maps/Route32.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
 mapscripts Route32_MapScripts {
-	MAP_SCRIPT_ON_TRANSITION {
-		gettime
-		if (var(VAR_0x8003) == DAY_FRIDAY)
-		{
-			clearflag(FLAG_HIDE_ROUTE_32_FRIEDA)
-		}
-		else
-		{
-			setflag(FLAG_HIDE_ROUTE_32_FRIEDA)
-		}
-	}
+    MAP_SCRIPT_ON_TRANSITION: Route32FriedaCallback_Callback
 }
 
-script Route32_EventScript_RoadblockManTrigger_1 {
-    lockall
-    setvar(VAR_TEMP_1, 0)
-    goto(Route32_EventScript_RoadblockManTrigger_All)
+script Route32GreatBall {
+    finditem(ITEM_GREAT_BALL)
 }
 
-script Route32_EventScript_RoadblockManTrigger_2 {
-    lockall
-    setvar(VAR_TEMP_1, 1)
-    goto(Route32_EventScript_RoadblockManTrigger_All)
+script Route32Repel {
+    finditem(ITEM_REPEL)
 }
 
-script Route32_EventScript_RoadblockManTrigger_All {
-    playse(SE_PIN)
-    applymovement(ROADBLOCK_MAN, Route32_Movement_RoadblockMan_NoticePlayer)
-	waitmovement(0)
-	applymovement(ROADBLOCK_MAN, Common_Movement_Delay48)
-	waitmovement(0)
-    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestRight)
-    waitmovement(0)
-    textcolor(MSG_COLOR_BLUE)
-    msgbox("Wait up!\n"
-           "What's the hurry?")
-    closemessage
-
-    if (var(VAR_TEMP_1) == 0)
-    {
-        applymovement(OBJ_EVENT_ID_PLAYER, Route32_Movement_RoadblockMan_PlayerFromLeft)
-        applymovement(ROADBLOCK_MAN, Route32_Movement_RoadblockMan_ManFromLeft)
-        waitmovement(0)
-    }
-    else
-    {
-        applymovement(OBJ_EVENT_ID_PLAYER, Route32_Movement_RoadblockMan_PlayerFromRight)
-        applymovement(ROADBLOCK_MAN, Route32_Movement_RoadblockMan_ManFromRight)
-        waitmovement(0)
-    }
-
-    call(Route32_EventScript_RoadblockMan_Common)
-    closemessage
-    
-    if (var(VAR_TEMP_1) == 0)
-    {
-        applymovement(ROADBLOCK_MAN, Route32_Movement_RoadblockMan_ManResetFromLeft)
-        waitmovement(0)
-    }
-    else
-    {
-        applymovement(ROADBLOCK_MAN, Route32_Movement_RoadblockMan_ManResetFromRight)
-        waitmovement(0)
-    }
-
-    releaseall
+script Route32Sign {
+    msgbox(Route32_Text_Route32SignText, MSGBOX_SIGN)
 }
 
-script Route32_EventScript_RoadblockMan {
-    lock
-    faceplayer
-    call(Route32_EventScript_RoadblockMan_Common)
-    release
+script Route32RuinsSign {
+    msgbox(Route32_Text_Route32RuinsSignText, MSGBOX_SIGN)
 }
 
-script Route32_EventScript_RoadblockMan_Common {
-    if (flag(FLAG_GOT_MIRACLE_SEED_ROUTE_32))
-    {
-        call(Route32_EventScript_RoadblockMan_AfterItem)
-    }
-    elif (!flag(FLAG_BADGE01_GET))
-    {
-        msgbox("Have you gone to the POKéMON\n"
-               "GYM in VIOLET yet?\p"
-               "You can test your POKéMON and\n"
-               "yourself there.\p"
-               "It's a rite of passage for all\n"
-               "TRAINERS!")
-    }
-    elif (flag(FLAG_GOT_ELMS_EGG))
-    {
-        msgbox("Looks like you have some good\n"
-               "POKéMON there.\p"
-               "It must be from the training you\n"
-               "gave them around VIOLET CITY.\p"
-               "The training at the GYM must have\n"
-               "been especially helpful.\p"
-               "As a souvenir of VIOLET CITY,\n"
-               "take this.\p"
-               "It increases the power of GRASS-\n"
-               "type moves.")
-        giveitem(ITEM_MIRACLE_SEED)
-        if (!var(VAR_RESULT))
-        {
-			goto(Common_EventScript_ShowBagIsFull)
-        }
-        else
-        {
-            setflag(FLAG_GOT_MIRACLE_SEED_ROUTE_32)
-            call(Route32_EventScript_RoadblockMan_AfterItem)
-        }
-    }
-    else
-    {
-        msgbox("{PLAYER}, right?\n"
-               "Some guy wearing glasses was\l"
-               "looking for you.\p"
-               "Go see for yourself. He's waiting\n"
-               "for you at the POKéMON CENTER.")
-    }
+script Route32UnionCaveSign {
+    msgbox(Route32_Text_Route32UnionCaveSignText, MSGBOX_SIGN)
 }
 
-script Route32_EventScript_RoadblockMan_AfterItem {
-    msgbox("Your experiences in VIOLET CITY\n"
-           "should be useful for your journey.")
+script Route32PokecenterSign {
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
-movement Route32_Movement_RoadblockMan_NoticePlayer {
-    emote_exclamation_mark
-    face_left
-}
+raw `
+Route32FriedaCallback_Callback::
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 5
+	goto_if_eq Route32FriedaCallback_FriedaAppears_Callback
+	setflag FLAG_ROUTE_32_FRIEDA_OF_FRIDAY
+	end
 
-movement Route32_Movement_RoadblockMan_PlayerFromLeft {
-    delay_16
-    walk_up * 2
-    face_down
-}
+Route32FriedaCallback_FriedaAppears_Callback::
+	clearflag FLAG_ROUTE_32_FRIEDA_OF_FRIDAY
+	end
 
-movement Route32_Movement_RoadblockMan_ManFromLeft {
-    walk_left * 2
-    walk_up
-}
+Route32_TrainerFisherJustin::
+	trainerbattle_single TRAINER_JUSTIN, Route32_FisherJustinSeenText, Route32_FisherJustinBeatenText
+	goto Route32_TrainerFisherJustin_Script
 
-movement Route32_Movement_RoadblockMan_PlayerFromRight {
-    walk_up * 2
-    face_down
-}
 
-movement Route32_Movement_RoadblockMan_ManFromRight {
-    walk_left
-    walk_up
-}
 
-movement Route32_Movement_RoadblockMan_ManResetFromLeft {
-    walk_down
-    walk_right * 2
-    face_left
-}
-
-movement Route32_Movement_RoadblockMan_ManResetFromRight {
-    walk_down
-    walk_right
-    face_left
-}
-
-script Route32_EventScript_SlowpokeTailManTrigger1 {
-    lockall
-    setvar(VAR_TEMP_1, 0)
-    goto(Route32_EventScript_SlowpokeTailManTrigger_All)
-}
-
-script Route32_EventScript_SlowpokeTailManTrigger2 {
-    lockall
-    setvar(VAR_TEMP_1, 1)
-    goto(Route32_EventScript_SlowpokeTailManTrigger_All)
-}
-
-script Route32_EventScript_SlowpokeTailManTrigger_All {
-	textcolor(MSG_COLOR_BLUE)
-    playse(SE_PIN)
-    applymovement(SLOWPOKETAIL_MAN, Common_Movement_ExclamationMark)
-	waitmovement(0)
-	applymovement(SLOWPOKETAIL_MAN, Common_Movement_Delay48)
-	waitmovement(0)
-	msgbox("Hey, kid!\n"
-		   "Hold on a sec!")
-	if (var(VAR_TEMP_1) == 0)
-	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Route32_Movement_FaceUp)
-		waitmovement(0)
-	}
-	else
-	{
-		closemessage
-		applymovement(OBJ_EVENT_ID_PLAYER, Route32_Movement_StepUp)
-		waitmovement(0)
-	}
-	call(Route32_EventScript_SlowpokeTailMan_Common)
+Route32_TrainerFisherJustin_Script::
+	message Route32_FisherJustinAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
 	releaseall
-}
+	end
 
-movement Route32_Movement_FaceUp {
-	walk_in_place_fastest_up
-}
 
-movement Route32_Movement_StepUp {
+Route32_TrainerFisherRalph1::
+	trainerbattle_single TRAINER_RALPH_1, Route32_FisherRalph1SeenText, Route32_FisherRalph1BeatenText
+	goto Route32_TrainerFisherRalph1_Script
+
+
+
+Route32_TrainerFisherRalph1_Script::
+	setvar VAR_0x8008, 2
+	call CrystalPhoneNpcScript
+	releaseall
+	end
+
+Route32_TrainerFisherHenry::
+	trainerbattle_single TRAINER_HENRY, Route32_FisherHenrySeenText, Route32_FisherHenryBeatenText
+	goto Route32_TrainerFisherHenry_Script
+
+
+
+Route32_TrainerFisherHenry_Script::
+	message Route32_FisherHenryAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route32_TrainerYoungsterAlbert::
+	trainerbattle_single TRAINER_ALBERT, Route32_YoungsterAlbertSeenText, Route32_YoungsterAlbertBeatenText
+	goto Route32_TrainerYoungsterAlbert_Script
+
+
+
+Route32_TrainerYoungsterAlbert_Script::
+	message Route32_YoungsterAlbertAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route32_TrainerYoungsterGordon::
+	trainerbattle_single TRAINER_GORDON, Route32_YoungsterGordonSeenText, Route32_YoungsterGordonBeatenText
+	goto Route32_TrainerYoungsterGordon_Script
+
+
+
+Route32_TrainerYoungsterGordon_Script::
+	message Route32_YoungsterGordonAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route32_TrainerCamperRoland::
+	trainerbattle_single TRAINER_ROLAND, Route32_CamperRolandSeenText, Route32_CamperRolandBeatenText
+	goto Route32_TrainerCamperRoland_Script
+
+
+
+Route32_TrainerCamperRoland_Script::
+	message Route32_CamperRolandAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route32_TrainerPicnickerLiz1::
+	trainerbattle_single TRAINER_LIZ_1, Route32_PicnickerLiz1SeenText, Route32_PicnickerLiz1BeatenText
+	goto Route32_TrainerPicnickerLiz1_Script
+
+
+
+Route32_TrainerPicnickerLiz1_Script::
+	setvar VAR_0x8008, 3
+	call CrystalPhoneNpcScript
+	releaseall
+	end
+
+Route32CooltrainerMScript::
+	lock
+	faceplayer
+	goto Route32CooltrainerMContinueScene
+
+Route32CooltrainerMContinueScene::
+	goto_if_set FLAG_GOT_MIRACLE_SEED_IN_ROUTE_32, Route32CooltrainerMContinueScene_GotMiracleSeed
+	goto_if_unset FLAG_BADGE01_GET, Route32CooltrainerMContinueScene_DontHaveZephyrBadge
+	goto_if_set FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, Route32CooltrainerMContinueScene_GiveMiracleSeed
+	message Route32CooltrainerMText_AideIsWaiting
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route32CooltrainerMContinueScene_GotMiracleSeed::
+	message Route32CooltrainerMText_ExperiencesShouldBeUseful
+	waitmessage
+	waitbuttonpress
+	goto Route32CooltrainerMContinueScene_BagFull
+
+Route32CooltrainerMContinueScene_DontHaveZephyrBadge::
+	message Route32CooltrainerMText_VioletGym
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route32CooltrainerMContinueScene_GiveMiracleSeed::
+	message Route32CooltrainerMText_HaveThisSeed
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_MIRACLE_SEED, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route32CooltrainerMContinueScene_BagFull
+	setflag FLAG_GOT_MIRACLE_SEED_IN_ROUTE_32
+	goto Route32CooltrainerMContinueScene_GotMiracleSeed
+
+
+
+Route32CooltrainerMContinueScene_BagFull::
+	closemessage
+	releaseall
+	end
+
+
+
+Route32_TrainerBirdKeeperPeter::
+	trainerbattle_single TRAINER_PETER, Route32_BirdKeeperPeterSeenText, Route32_BirdKeeperPeterBeatenText
+	goto Route32_TrainerBirdKeeperPeter_Script
+
+
+
+Route32_TrainerBirdKeeperPeter_Script::
+	message Route32_BirdKeeperPeterAfterText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route32_SlowpokeTailSalesmanScript::
+	lock
+	faceplayer
+	goto Route32__OfferToSellSlowpokeTail
+
+Route32__OfferToSellSlowpokeTail::
+	setvar VAR_SCENE_ROUTE_32, SCENE_ROUTE32_NOOP
+	message Route32_Text_MillionDollarSlowpokeTail
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route32__OfferToSellSlowpokeTail_refused
+	message Route32_Text_ThoughtKidsWereLoaded
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route32__OfferToSellSlowpokeTail_refused::
+	message Route32_Text_RefusedToBuySlowpokeTail
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route32RoarTMGuyScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_TM05_ROAR, Route32RoarTMGuyScript_AlreadyHaveRoar
+	message Route32_Text_RoarIntro
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM05_ROAR, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route32RoarTMGuyScript_Finish
+	setflag FLAG_GOT_TM05_ROAR
+	goto Route32RoarTMGuyScript_AlreadyHaveRoar
+
+Route32RoarTMGuyScript_AlreadyHaveRoar::
+	message Route32_Text_RoarOutro
+	waitmessage
+	waitbuttonpress
+	goto Route32RoarTMGuyScript_Finish
+
+
+Route32RoarTMGuyScript_Finish::
+	closemessage
+	releaseall
+	end
+
+
+Route32_FriedaScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_POISON_BARB_FROM_FRIEDA, Route32_FriedaScript_Friday
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 5
+	goto_if_ne Route32_FriedaScript_NotFriday
+	goto_if_set FLAG_MET_FRIEDA_OF_FRIDAY, Route32_FriedaScript_MetFrieda
+	message Route32_MeetFriedaText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_MET_FRIEDA_OF_FRIDAY
+	goto Route32_FriedaScript_MetFrieda
+
+Route32_FriedaScript_Friday::
+	message Route32_FriedaFridayText
+	waitmessage
+	waitbuttonpress
+	goto Route32_FriedaScript_Done
+
+Route32_FriedaScript_NotFriday::
+	message Route32_FriedaNotFridayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route32_FriedaScript_MetFrieda::
+	message Route32_FriedaGivesGiftText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_POISON_BARB, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route32_FriedaScript_Done
+	setflag FLAG_GOT_POISON_BARB_FROM_FRIEDA
+	message Route32_FriedaGaveGiftText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route32_FriedaScript_Done::
+	closemessage
+	releaseall
+	end
+
+
+
+
+Route32CooltrainerMStopsYouScene::
+	lockall
+	turnobject 8, DIR_WEST
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	message Route32CooltrainerMText_WhatsTheHurry
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 8
+	special Crystal_StartFollow
+	applymovement OBJ_EVENT_ID_PLAYER, Route32_Movement_Route32CooltrainerMPushesYouBackToViolet
+	waitmovement 0
+	special Crystal_StopFollow
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call Route32CooltrainerMContinueScene_Call
+	applymovement 8, Route32_Movement_Route32CooltrainerMReset1
+	waitmovement 0
+	applymovement 8, Route32_Movement_Route32CooltrainerMReset2
+	waitmovement 0
+	releaseall
+	end
+
+
+Route32_Movement_Route32CooltrainerMPushesYouBackToViolet:
 	walk_up
-}
+	walk_up
+	step_end
 
-script Route32_EventScript_SlowpokeTailMan {
-	lock
-	faceplayer
-	call(Route32_EventScript_SlowpokeTailMan_Common)
-	release
-}
+Route32CooltrainerMContinueScene_Call::
+	goto_if_set FLAG_GOT_MIRACLE_SEED_IN_ROUTE_32, Route32CooltrainerMContinueScene_GotMiracleSeed_Call
+	goto_if_unset FLAG_BADGE01_GET, Route32CooltrainerMContinueScene_DontHaveZephyrBadge_Call
+	goto_if_set FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, Route32CooltrainerMContinueScene_GiveMiracleSeed_Call
+	message Route32CooltrainerMText_AideIsWaiting
+	waitmessage
+	waitbuttonpress
+	closemessage
+	return
 
-script Route32_EventScript_SlowpokeTailMan_Common {
-	setvar(VAR_ROUTE32_STATE, 2)
-	showmoneybox(0, 0, 0)
-	msgbox("How would you like to have this\n"
-		   "tasty, nutritious SLOWPOKETAIL?\p"
-		   "For you right now, it costs just\n"
-		   "¥1,000,000!\p"
-		   "You'll want this!", MSGBOX_YESNO)
-    hidemoneybox
-	if (var(VAR_RESULT) == YES)
-	{
-		msgbox("Tch! And here I thought kids these\n"
-			   "days were loaded…")
-	}
-	else
-	{
-		msgbox("You don't want it? You're sure?\n"
-			   "Then scram. Shoo!")
-	}
-}
+Route32_Movement_Route32CooltrainerMReset1:
+	walk_down
+	step_end
 
-script Route32_EventScript_RoarTMGuy {
-	lock
-	faceplayer
-	if (!flag(FLAG_RECEIVED_TM05_ROAR))
-	{
-		msgbox("WROOOOAR!\p"
-			   "PEOPLE RUN WHEN I ROAR!\n"
-			   "BUT YOU CAME LOOKING!\p"
-			   "THAT PLEASES ME!\n"
-			   "NOW TAKE THIS!")
-		giveitem(ITEM_TM05)
-		if (!var(VAR_RESULT))
-		{
-			goto(Common_EventScript_ShowBagIsFull)
-		}
-		else
-		{
-			setflag(FLAG_RECEIVED_TM05_ROAR)
-		}
-	}
-	msgbox("WROOOAR!\n"
-		   "IT'S ROAR!\p"
-		   "EVEN POKéMON WILL RUN FROM A\n"
-		   "GOOD ROAR!")
-	release
-}
+Route32_Movement_Route32CooltrainerMReset2:
+	walk_right
+	step_end
 
-script Route32_EventScript_Frieda {
-	lock
-	faceplayer
-	if (!flag(FLAG_RECEIVED_POISON_BARB_FROM_FRIEDA))
-	{
-		gettime
-		if (var(VAR_0x8003) == DAY_FRIDAY)
-		{
-			if (!flag(FLAG_MET_FRIEDA_OF_FRIDAY))
-			{
-				msgbox("FRIEDA: Yahoo!\n"
-                       "It's FRIDAY!\p"
-                       "I'm FRIEDA of FRIDAY!\n"
-                       "Nice to meet you!\p"
-                       "Here's a POISON BARB for you!")
-				setflag(FLAG_MET_FRIEDA_OF_FRIDAY)
-			}
-			else
-			{
-				msgbox("FRIEDA:Here's a POISON BARB\n"
-                       "for you!")
-			}
-			giveitem(ITEM_POISON_BARB)
-			if (!var(VAR_RESULT))
-			{
-				goto(Common_EventScript_ShowBagIsFull)
-			}
-			setflag(FLAG_RECEIVED_POISON_BARB_FROM_FRIEDA)
-			msgbox("FRIEDA: Give it to a POKéMON that\n"
-                   "has POISON-type moves.\p"
-                   "Oh!\n"
-                   "It's wicked!\p"
-                   "You'll be shocked how good it makes\n"
-                   "POISON-type moves!")
-		}
-		else
-		{
-			msgbox("FRIEDA: Isn't it FRIDAY today?\n"
-                   "It's so boring when it's not!")
-		}
-	}
-	else
-	{
-		msgbox("FRIEDA: Hiya!\n"
-               "What day do you like?\p"
-               "I love FRIDAY.\n"
-               "There's no doubt about it!\p"
-               "Don't you think it's great too?")
-	}
-	release
-}
+Route32CooltrainerMContinueScene_GotMiracleSeed_Call::
+	message Route32CooltrainerMText_ExperiencesShouldBeUseful
+	waitmessage
+	waitbuttonpress
+	goto Route32CooltrainerMContinueScene_BagFull_Call
 
-script Route32_EventScript_Albert {
-    trainerbattle_single(TRAINER_ALBERT, Route32_Text_AlbertIntro, Route32_Text_AlbertDefeat)
-	msgbox(Route32_Text_AlbertPostBattle, MSGBOX_DEFAULT)
-	release
-}
+Route32CooltrainerMContinueScene_DontHaveZephyrBadge_Call::
+	message Route32CooltrainerMText_VioletGym
+	waitmessage
+	waitbuttonpress
+	closemessage
+	return
 
-script Route32_EventScript_Liz {
-    trainerbattle_single(TRAINER_LIZ_1, Route32_Text_LizIntro, Route32_Text_LizDefeat)
-    setvar(VAR_0x8008, 3)
-    call(CrystalPhoneNpcScript)
-	release
-}
+Route32CooltrainerMContinueScene_GiveMiracleSeed_Call::
+	message Route32CooltrainerMText_HaveThisSeed
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_MIRACLE_SEED, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route32CooltrainerMContinueScene_BagFull_Call
+	setflag FLAG_GOT_MIRACLE_SEED_IN_ROUTE_32
+	goto Route32CooltrainerMContinueScene_GotMiracleSeed_Call
 
-script Route32_EventScript_Roland {
-    trainerbattle_single(TRAINER_ROLAND, Route32_Text_RolandIntro, Route32_Text_RolandDefeat)
-	msgbox(Route32_Text_RolandPostBattle, MSGBOX_DEFAULT)
-	release
-}
+Route32CooltrainerMContinueScene_BagFull_Call::
+	closemessage
+	return
 
-script Route32_EventScript_Henry {
-    trainerbattle_single(TRAINER_HENRY, Route32_Text_HenryIntro, Route32_Text_HenryDefeat)
-	msgbox(Route32_Text_HenryPostBattle, MSGBOX_DEFAULT)
-	release
-}
+Route32WannaBuyASlowpokeTailScript::
+	lockall
+	turnobject 10, DIR_SOUTH
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	goto Route32__OfferToSellSlowpokeTail
 
-script Route32_EventScript_Justin {
-    trainerbattle_single(TRAINER_JUSTIN, Route32_Text_JustinIntro, Route32_Text_JustinDefeat)
-	msgbox(Route32_Text_JustinPostBattle, MSGBOX_DEFAULT)
-	release
-}
-
-script Route32_EventScript_Ralph {
-    trainerbattle_single(TRAINER_RALPH_1, Route32_Text_RalphIntro, Route32_Text_RalphDefeat)
-    setvar(VAR_0x8008, 2)
-    call(CrystalPhoneNpcScript)
-	release
-}
-
-script Route32_EventScript_Gordon {
-    trainerbattle_single(TRAINER_GORDON, Route32_Text_GordonIntro, Route32_Text_GordonDefeat)
-	msgbox(Route32_Text_GordonPostBattle, MSGBOX_DEFAULT)
-	release
-}
-
-script Route32_EventScript_Peter {
-    trainerbattle_single(TRAINER_PETER, Route32_Text_PeterIntro, Route32_Text_PeterDefeat)
-	msgbox(Route32_Text_PeterPostBattle, MSGBOX_DEFAULT)
-	release
-}
-
-script Route32_EventScript_RuinsOfAlphSign {
-    msgbox("RUINS OF ALPH\n"
-           "EAST ENTRANCE", MSGBOX_SIGN)
-}
-
-script Route32_EventScript_DirectionsSign {
-    msgbox("ROUTE 32\n"
-           "VIOLET CITY - AZALEA TOWN", MSGBOX_SIGN)
-}
-
-script Route32_EventScript_UnionCaveSign {
-    msgbox("UNION CAVE AHEAD", MSGBOX_SIGN)
-}
+`

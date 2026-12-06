@@ -1,31 +1,48 @@
+// Converted from pret/pokecrystal maps/SproutTower1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
 mapscripts SproutTower_1F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION { setflag(FLAG_LANDMARK_SPROUT_TOWER) }
 }
 
-script SproutTower_1F_EventScript_SageHM {
-    msgbox("Only if you reach the top will you\n"
-           "obtain an HM.", MSGBOX_NPC)
+script SproutTower1FSage1Script {
+    msgbox(SproutTower1F_Text_SproutTower1FSage1Text, MSGBOX_NPC)
 }
 
-script SproutTower_1F_EventScript_SageHistorian {
-    msgbox("SPROUT TOWER was built long ago\n"
-           "as a place for POKéMON training.", MSGBOX_NPC)
+script SproutTower1FSage2Script {
+    msgbox(SproutTower1F_Text_SproutTower1FSage2Text, MSGBOX_NPC)
 }
 
-script SproutTower_1F_EventScript_OldWoman {
-    msgbox("A BELLSPROUT over a hundred feet\n"
-           "tall…\p"
-           "People say that it became the center\n"
-           "pillar here.", MSGBOX_NPC)
+script SproutTower1FGrannyScript {
+    msgbox(SproutTower1F_Text_SproutTower1FGrannyText, MSGBOX_NPC)
 }
 
-script SproutTower_1F_EventScript_Woman {
-    msgbox("See the pillar shaking?\n"
-           "People are training upstairs.", MSGBOX_NPC)
+script SproutTower1FTeacherScript {
+    msgbox(SproutTower1F_Text_SproutTower1FTeacherText, MSGBOX_NPC)
 }
 
-script SproutTower_1F_EventScript_SageChow {
-    trainerbattle_single(TRAINER_CHOW, Trainer_Text_Chow_See, Trainer_Text_Chow_Beat)
-	msgbox(Trainer_Text_Chow_After, MSGBOX_DEFAULT)
-	release
+script SproutTower1FParlyzHeal {
+    finditem(ITEM_PARALYZE_HEAL)
 }
+
+script SproutTower1FStatue {
+    msgbox(SproutTower1F_Text_SproutTower1FStatueText, MSGBOX_SIGN)
+}
+
+raw `
+SproutTower1F_TrainerSageChow::
+	trainerbattle_single TRAINER_CHOW, SproutTower1F_SageChowSeenText, SproutTower1F_SageChowBeatenText
+	goto SproutTower1F_TrainerSageChow_Script
+
+
+
+SproutTower1F_TrainerSageChow_Script::
+	message SproutTower1F_SageChowAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

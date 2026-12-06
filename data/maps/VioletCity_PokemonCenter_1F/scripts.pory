@@ -1,131 +1,124 @@
-const ELMS_AIDE = 5
+// Converted from pret/pokecrystal maps/VioletPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
 mapscripts VioletCity_PokemonCenter_1F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setrespawn(HEAL_LOCATION_VIOLET_CITY)
-    }
-    MAP_SCRIPT_ON_RESUME: CableClub_OnResume
 }
 
-script VioletCity_PokemonCenter_1F_EventScript_Nurse {
-    setvar(VAR_0x800B, 1)
-	call(Common_EventScript_PkmnCenterNurse)
+script VioletPokecenter1FGameboyKidScript {
+    msgbox(VioletPokecenter1F_Text_VioletPokecenter1FGameboyKidText, MSGBOX_NPC)
+}
+
+script VioletPokecenter1FGentlemanScript {
+    msgbox(VioletPokecenter1F_Text_VioletPokecenter1FGentlemanText, MSGBOX_NPC)
+}
+
+script VioletPokecenter1FYoungsterScript {
+    msgbox(VioletPokecenter1F_Text_VioletPokecenter1FYoungsterText, MSGBOX_NPC)
+}
+
+raw `
+VioletPokecenter1F_VioletPokecenterNurse::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+VioletPokecenter1F_ElmsAideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE, VioletPokecenter1F_ElmsAideScript_SecondTimeAsking
+	message VioletPokecenter1F_VioletPokecenterElmsAideFavorText
+	waitmessage
+	goto VioletPokecenter1F_ElmsAideScript_AskTakeEgg
+
+VioletPokecenter1F_ElmsAideScript_SecondTimeAsking::
+	message VioletPokecenter1F_VioletPokecenterElmsAideAskEggText
+	waitmessage
+	goto VioletPokecenter1F_ElmsAideScript_AskTakeEgg
+
+
+VioletPokecenter1F_ElmsAideScript_AskTakeEgg::
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq VioletPokecenter1F_ElmsAideScript_RefusedEgg
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq VioletPokecenter1F_ElmsAideScript_PartyFull
+	giveegg SPECIES_TOGEPI
+	bufferstring 1, VioletPokecenter1F_ElmsAideScript_eggname
+	call VioletPokecenter1F_ElmsAideScript_AideGivesEgg_Call
+	setflag FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	clearflag FLAG_ELMS_AIDE_IN_LAB
+	clearflag FLAG_TOGEPI_HATCHED
+	setvar VAR_SCENE_ROUTE_32, SCENE_ROUTE32_OFFER_SLOWPOKETAIL
+	message VioletPokecenter1F_VioletPokecenterElmsAideGiveEggText
 	waitmessage
 	waitbuttonpress
-	release
-}
+	closemessage
+	specialvar VAR_RESULT, Crystal_GetPlayerFacing
+	compare VAR_RESULT, 1
+	goto_if_eq VioletPokecenter1F_ElmsAideScript_AideWalksAroundPlayer
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	applymovement 5, VioletPokecenter1F_MovementData_AideWalksStraightOutOfPokecenter
+	waitmovement 0
+	playse SE_EXIT
+	removeobject 5
+	waitse
+	releaseall
+	end
 
-script VioletCity_PokemonCenter_1F_EventScript_Gameboy_Kid {
-    msgbox("A guy named BILL made the POKéMON\n"
-           "PC storage system.", MSGBOX_NPC)
-}
 
-script VioletCity_PokemonCenter_1F_EventScript_Gentleman {
-    msgbox("Around three years ago, TEAM ROCKET\n"
-           "was up to no good with POKéMON.\p"
-           "But justice prevailed--a young kid\n"
-           "broke 'em up.", MSGBOX_NPC)
-}
+VioletPokecenter1F_ElmsAideScript_RefusedEgg::
+	message VioletPokecenter1F_VioletPokecenterElmsAideRefuseText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE
+	releaseall
+	end
 
-script VioletCity_PokemonCenter_1F_EventScript_Youngster {
-    msgbox("POKéMON are smart. They won't obey\n"
-           "a TRAINER they don't respect.\p"
-           "Without the right GYM BADGES,\n"
-           "they'll do just as they please.", MSGBOX_NPC)
-}
+VioletPokecenter1F_ElmsAideScript_PartyFull::
+	message VioletPokecenter1F_VioletCityElmsAideFullPartyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script VioletCity_PokemonCenter_1F_EventScript_Aide {
-    lock
-    faceplayer
 
-    if (!flag(FLAG_REFUSED_ELMS_EGG))
-    {
-        msgbox("{PLAYER}!\n"
-               "Long time, no see.\p"
-               "PROF. ELM asked me to find you.\n"
-               "He has another favor to ask.\p"
-               "Would you take the POKéMON EGG?", MSGBOX_YESNO)
-    }
-    else
-    {
-        msgbox("{PLAYER}, will you take the EGG?", MSGBOX_YESNO)
-    }
+VioletPokecenter1F_ElmsAideScript_AideGivesEgg_Call::
+	goto Crystal_Std_ReceiveTogepiEggScript_Call
 
-    if (var(VAR_RESULT) == YES)
-    {
-        getpartysize
-        if (var(VAR_RESULT) != 6)
-        {
-	        textcolor(MSG_COLOR_SYS)
-            setflag(FLAG_GOT_ELMS_EGG)
-	        playfanfare(MUS_OBTAIN_EGG)
-            message("{PLAYER} received the EGG\n"
-                    "from ELM's AIDE.")
-            waitfanfare
-            giveegg(SPECIES_TOGEPI)
-            clearflag(FLAG_HATCHED_ELMS_EGG)
-            textcolor(MSG_COLOR_PREV)
-            msgbox("We discovered that a POKéMON won't\n"
-                   "hatch until it grows in the EGG.\p"
-                   "It also has to be with other active\n"
-                   "POKéMON to hatch.\p"
-                   "{PLAYER}, you're the only person\n"
-                   "we can rely on.\p"
-                   "Please call PROF. ELM when that\n"
-                   "EGG hatches!")
-            closemessage
 
-            if (var(VAR_FACING) == DIR_NORTH)
-            {
-                applymovement(OBJ_EVENT_ID_PLAYER, VioletCity_PokemonCenter_1F_Movement_PlayerWatchesAide)
-                applymovement(ELMS_AIDE, VioletCity_PokemonCenter_1F_Movement_AideAroundPlayer)
-                waitmovement(0)
-            }
-            else
-            {
-                applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFastestDown)
-                applymovement(ELMS_AIDE, VioletCity_PokemonCenter_1F_Movement_AideStraightOut)
-                waitmovement(0)
-            }
-            
-	        playse(SE_EXIT)
-            removeobject(ELMS_AIDE)
-            waitse
-            clearflag(FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_AIDE)
-            setvar(VAR_ROUTE32_STATE, 1)
-        }
-        else
-        {
-            msgbox("Oh, no. You can't carry any more\n"
-                   "POKéMON with you.\p"
-                   "I'll wait here while you make\n"
-                   "room for the EGG.")
-        }
-    }
-    else
-    {
-        msgbox("B-but…\n"
-               "PROF. ELM asked for you…")
-        setflag(FLAG_REFUSED_ELMS_EGG)
-    }
+VioletPokecenter1F_ElmsAideScript_AideWalksAroundPlayer::
+	applymovement 5, VioletPokecenter1F_MovementData_AideWalksLeftToExitPokecenter
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	applymovement 5, VioletPokecenter1F_MovementData_AideFinishesLeavingPokecenter
+	waitmovement 0
+	playse SE_EXIT
+	removeobject 5
+	waitse
+	releaseall
+	end
 
-    release
-}
+VioletPokecenter1F_MovementData_AideWalksStraightOutOfPokecenter:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
-movement VioletCity_PokemonCenter_1F_Movement_AideStraightOut {
-    walk_down * 1
-    walk_right
-    walk_down * 2
-}
 
-movement VioletCity_PokemonCenter_1F_Movement_AideAroundPlayer {
-    walk_right
-    walk_down * 3
-}
 
-movement VioletCity_PokemonCenter_1F_Movement_PlayerWatchesAide {
-    delay_16
-    walk_in_place_fastest_right
-    delay_16
-    walk_in_place_fastest_down
-}
+VioletPokecenter1F_MovementData_AideWalksLeftToExitPokecenter:
+	walk_left
+	walk_down
+	step_end
+
+VioletPokecenter1F_MovementData_AideFinishesLeavingPokecenter:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+`

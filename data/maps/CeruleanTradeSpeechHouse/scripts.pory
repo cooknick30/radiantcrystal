@@ -1,0 +1,39 @@
+// Converted from pret/pokecrystal maps/CeruleanTradeSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CeruleanTradeSpeechHouse_MapScripts {
+}
+
+script CeruleanTradeSpeechHouseGrannyScript {
+    msgbox(CeruleanTradeSpeechHouse_Text_CeruleanTradeSpeechHouseGrannyText, MSGBOX_NPC)
+}
+
+script CeruleanTradeSpeechHouseGrampsScript {
+    msgbox(CeruleanTradeSpeechHouse_Text_CeruleanTradeSpeechHouseGrampsText, MSGBOX_NPC)
+}
+
+raw `
+CeruleanTradeSpeechHouseRhydonScript::
+	lock
+	message CeruleanTradeSpeechHouseRhydonText
+	waitmessage
+	playmoncry SPECIES_KANGASKHAN, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+CeruleanTradeSpeechHouseZubatScript::
+	lock
+	message CeruleanTradeSpeechHouseZubatText
+	waitmessage
+	playmoncry SPECIES_ZUBAT, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

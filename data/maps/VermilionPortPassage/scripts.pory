@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/VermilionPortPassage.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionPortPassage_MapScripts {
+}
+
+script VermilionPortPassageTeacherScript {
+    msgbox(VermilionPortPassage_Text_VermilionPortPassageTeacherText, MSGBOX_NPC)
+}

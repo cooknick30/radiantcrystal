@@ -1,0 +1,17 @@
+// Converted from pret/pokecrystal maps/IcePathB3F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts IcePathB3F_MapScripts {
+}
+
+script IcePathB3FNevermeltice {
+    finditem(ITEM_NEVER_MELT_ICE)
+}
+
+raw `
+IcePathB3FRock::
+	lock
+	goto Crystal_Std_SmashRockScript
+
+`

@@ -1,0 +1,168 @@
+// Converted from pret/pokecrystal maps/Route39Barn.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route39Barn_MapScripts {
+}
+
+raw `
+Route39BarnTwin1Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_HEALED_MOOMOO, Route39BarnTwin1Script_FeedingMooMoo
+	message Route39BarnTwinMoomooIsSickText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 1, DIR_EAST
+	releaseall
+	end
+
+Route39BarnTwin1Script_FeedingMooMoo::
+	message Route39BarnTwinWereFeedingMoomooText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 1, DIR_EAST
+	releaseall
+	end
+
+
+
+Route39BarnTwin2Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_HEALED_MOOMOO, Route39BarnTwin2Script_FeedingMooMoo
+	message Route39BarnTwinMoomooIsSickText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 2, DIR_WEST
+	releaseall
+	end
+
+Route39BarnTwin2Script_FeedingMooMoo::
+	message Route39BarnTwinWereFeedingMoomooText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 2, DIR_WEST
+	releaseall
+	end
+
+Route39Barn_MoomooScript::
+	lock
+	goto_if_set FLAG_HEALED_MOOMOO, Route39Barn_MoomooScript_HappyCow
+	message Route39Barn_MoomooWeakMooText
+	waitmessage
+	setvar VAR_RESULT, 241
+	waitmoncry
+	waitbuttonpress
+	message Route39BarnItsCryIsWeakText
+	waitmessage
+	goto_if_set FLAG_TALKED_TO_FARMER_ABOUT_MOOMOO, Route39Barn_MoomooScript_GiveBerry
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route39Barn_MoomooScript_HappyCow::
+	message Route39Barn_MoomooHappyMooText
+	waitmessage
+	playmoncry SPECIES_MILTANK, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route39Barn_MoomooScript_GiveBerry::
+	waitbuttonpress
+	message Route39BarnAskGiveBerryText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route39Barn_MoomooScript_Refused
+	checkitem ITEM_BERRY, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route39Barn_MoomooScript_NoBerriesInBag
+	removeitem ITEM_BERRY, 1
+	copyvar VAR_RESULT, VAR_CRYSTAL_MOO_MOO_BERRIES
+	addvar VAR_RESULT, 1
+	copyvar VAR_CRYSTAL_MOO_MOO_BERRIES, VAR_RESULT
+	compare VAR_RESULT, 3
+	goto_if_eq Route39Barn_MoomooScript_ThreeBerries
+	compare VAR_RESULT, 5
+	goto_if_eq Route39Barn_MoomooScript_FiveBerries
+	compare VAR_RESULT, 7
+	goto_if_eq Route39Barn_MoomooScript_SevenBerries
+	message Route39BarnGaveBerryText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route39Barn_MoomooScript_Refused::
+	message Route39BarnRefusedBerryText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route39Barn_MoomooScript_NoBerriesInBag::
+	message Route39BarnNoBerriesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route39Barn_MoomooScript_ThreeBerries::
+	message Route39BarnGaveBerryText
+	waitmessage
+	waitbuttonpress
+	message Route39BarnLittleHealthierText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route39Barn_MoomooScript_FiveBerries::
+	message Route39BarnGaveBerryText
+	waitmessage
+	waitbuttonpress
+	message Route39BarnQuiteHealthyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route39Barn_MoomooScript_SevenBerries::
+	playbgm MUS_HEAL, FALSE
+	message Route39BarnGaveBerryText
+	waitmessage
+	delay 120
+	waitbuttonpress
+	fadedefaultbgm
+	message Route39BarnTotallyHealthyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_HEALED_MOOMOO
+	releaseall
+	end
+
+
+
+
+
+
+
+`

@@ -1,0 +1,22 @@
+CianwoodLugiaSpeechHouse_MapScripts::
+	.byte 0
+
+
+CianwoodLugiaSpeechHouseTeacherScript::
+	msgbox CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseTeacherText, MSGBOX_NPC
+	return
+
+
+CianwoodLugiaSpeechHouseLassScript::
+	msgbox CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseLassText, MSGBOX_NPC
+	return
+
+
+CianwoodLugiaSpeechHouseTwinScript::
+	msgbox CianwoodLugiaSpeechHouse_Text_CianwoodLugiaSpeechHouseTwinText, MSGBOX_NPC
+	return
+
+
+CianwoodLugiaSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript

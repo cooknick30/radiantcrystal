@@ -2,101 +2,128 @@
   "id": "MAP_RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
   "name": "RuinsOfAlph_HoOhItemRoom",
   "layout": "LAYOUT_RUINS_OF_ALPH_HO_OH_ITEM_ROOM",
-  "music": "MUS_ILEX_FOREST",
+  "music": "MUS_UNION_CAVE",
   "region_map_section": "MAPSEC_RUINS_OF_ALPH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
-  "allow_cycling": false,
+  "allow_cycling": true,
   "allow_escaping": true,
-  "allow_running": true,
+  "allow_running": false,
   "show_map_name": true,
   "floor_number": 0,
   "phone_service": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
-
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "in_connection": false,
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RuinsOfAlphHoOhItemRoomGoldBerry",
+      "flag": "FLAG_PICKED_UP_GOLD_BERRY_FROM_HO_OH_ITEM_ROOM"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "in_connection": false,
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RuinsOfAlphHoOhItemRoomMysteryberry",
+      "flag": "FLAG_PICKED_UP_MYSTERYBERRY_FROM_HO_OH_ITEM_ROOM"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "in_connection": false,
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RuinsOfAlphHoOhItemRoomRevivalHerb",
+      "flag": "FLAG_PICKED_UP_REVIVAL_HERB_FROM_HO_OH_ITEM_ROOM"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "in_connection": false,
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RuinsOfAlphHoOhItemRoomCharcoal",
+      "flag": "FLAG_PICKED_UP_CHARCOAL_FROM_HO_OH_ITEM_ROOM"
+    }
   ],
   "warp_events": [
     {
       "x": 3,
-      "y": 8,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 0
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_HO_OH_CHAMBER",
+      "dest_warp_id": 4
     },
     {
-      "x": 6,
-      "y": 8,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 2
-    },
-    {
-      "x": 9,
-      "y": 8,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_HO_OH_CHAMBER",
       "dest_warp_id": 4
     },
     {
       "x": 3,
-      "y": 3,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 6
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "dest_warp_id": 0
     },
     {
-      "x": 6,
-      "y": 3,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 7
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "elevation": 3,
-      "dest_map": "MAP_RUINS_OF_ALPH_KABUTO_WORD_ROOM",
-      "dest_warp_id": 8
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_RUINS_OF_ALPH_HO_OH_WORD_ROOM",
+      "dest_warp_id": 1
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
-      "y": 8,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "RuinsOfAlph_HoOhItemRoom_EventScript_Room1Door"
-    },
-    {
-      "type": "sign",
-      "x": 6,
-      "y": 8,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "RuinsOfAlph_HoOhItemRoom_EventScript_Room2Door"
-    },
-    {
-      "type": "sign",
-      "x": 3,
-      "y": 4,
+      "x": 2,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "RuinsOfAlph_HoOhItemRoom_EventScript_Room4Door"
+      "script": "RuinsOfAlphHoOhItemRoomAncientReplica"
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 4,
+      "x": 5,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "RuinsOfAlph_HoOhItemRoom_EventScript_Room6Door"
+      "script": "RuinsOfAlphHoOhItemRoomAncientReplica"
     }
   ]
 }

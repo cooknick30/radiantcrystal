@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/MountMortar1FOutside.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts MountMortar1FOutside_MapScripts {
+}
+
+script MountMortar1FOutsideEther {
+    finditem(ITEM_ETHER)
+}
+
+script MountMortar1FOutsideRevive {
+    finditem(ITEM_REVIVE)
+}

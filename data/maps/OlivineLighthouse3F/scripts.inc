@@ -1,0 +1,52 @@
+OlivineLighthouse3F_MapScripts::
+	.byte 0
+
+
+OlivineLighthouse3FEther::
+	finditem ITEM_ETHER
+	return
+
+
+OlivineLighthouse3F_TrainerSailorTerrell::
+	trainerbattle_single TRAINER_SAILOR_TERRELL, OlivineLighthouse3F_SailorTerrellSeenText, OlivineLighthouse3F_SailorTerrellBeatenText
+	goto OlivineLighthouse3F_TrainerSailorTerrell_Script
+
+
+
+OlivineLighthouse3F_TrainerSailorTerrell_Script::
+	message OlivineLighthouse3F_SailorTerrellAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+OlivineLighthouse3F_TrainerGentlemanPreston::
+	trainerbattle_single TRAINER_GENTLEMAN_PRESTON, OlivineLighthouse3F_GentlemanPrestonSeenText, OlivineLighthouse3F_GentlemanPrestonBeatenText
+	goto OlivineLighthouse3F_TrainerGentlemanPreston_Script
+
+
+
+OlivineLighthouse3F_TrainerGentlemanPreston_Script::
+	message OlivineLighthouse3F_GentlemanPrestonAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+OlivineLighthouse3F_TrainerBirdKeeperTheo::
+	trainerbattle_single TRAINER_BIRD_KEEPER_THEO, OlivineLighthouse3F_BirdKeeperTheoSeenText, OlivineLighthouse3F_BirdKeeperTheoBeatenText
+	goto OlivineLighthouse3F_TrainerBirdKeeperTheo_Script
+
+
+
+OlivineLighthouse3F_TrainerBirdKeeperTheo_Script::
+	message OlivineLighthouse3F_BirdKeeperTheoAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

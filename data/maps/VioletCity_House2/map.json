@@ -1,7 +1,7 @@
 {
   "id": "MAP_VIOLET_CITY_HOUSE2",
   "name": "VioletCity_House2",
-  "layout": "LAYOUT_HOUSE2",
+  "layout": "LAYOUT_VIOLET_KYLES_HOUSE",
   "music": "MUS_VIOLET",
   "region_map_section": "MAPSEC_VIOLET_CITY",
   "requires_flash": false,
@@ -14,52 +14,55 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
-      "x": 4,
-      "y": 4,
+      "x": 2,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_House2_EventScript_Man",
+      "script": "VioletKylesHousePokefanMScript",
       "flag": "0"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "in_connection": false,
-      "x": 8,
+      "x": 6,
       "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_DOWN_AND_UP",
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_House2_EventScript_Kyle",
+      "script": "VioletKylesHouse_Kyle",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_VIOLET_CITY",
+      "dest_warp_id": 5
+    },
+    {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_VIOLET_CITY",
-      "dest_warp_id": 4
+      "dest_warp_id": 5
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

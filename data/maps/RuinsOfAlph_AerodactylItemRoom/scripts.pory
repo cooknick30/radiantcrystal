@@ -1,0 +1,26 @@
+// Converted from pret/pokecrystal maps/RuinsOfAlphAerodactylItemRoom.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RuinsOfAlph_AerodactylItemRoom_MapScripts {
+}
+
+script RuinsOfAlphAerodactylItemRoomGoldBerry {
+    finditem(ITEM_GOLD_BERRY)
+}
+
+script RuinsOfAlphAerodactylItemRoomMoonStone {
+    finditem(ITEM_MOON_STONE)
+}
+
+script RuinsOfAlphAerodactylItemRoomHealPowder {
+    finditem(ITEM_HEAL_POWDER)
+}
+
+script RuinsOfAlphAerodactylItemRoomEnergyRoot {
+    finditem(ITEM_ENERGY_ROOT)
+}
+
+script RuinsOfAlphAerodactylItemRoomAncientReplica {
+    msgbox(RuinsOfAlphAerodactylItemRoom_Text_RuinsOfAlphAerodactylItemRoomAncientReplicaText, MSGBOX_SIGN)
+}

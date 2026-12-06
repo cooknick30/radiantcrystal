@@ -1,0 +1,25 @@
+// Converted from pret/pokecrystal maps/ElmsHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts NewBarkTown_ElmsHouse_MapScripts {
+}
+
+script ElmsWife {
+    msgbox(ElmsHouse_Text_ElmsWifeText, MSGBOX_NPC)
+}
+
+script ElmsSon {
+    msgbox(ElmsHouse_Text_ElmsSonText, MSGBOX_NPC)
+}
+
+script ElmsHousePC {
+    msgbox(ElmsHouse_Text_ElmsHousePCText, MSGBOX_SIGN)
+}
+
+raw `
+ElmsHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript
+
+`

@@ -1,0 +1,6 @@
+// Converted from pret/pokecrystal maps/UndergroundPath.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts UndergroundPath_MapScripts {
+}

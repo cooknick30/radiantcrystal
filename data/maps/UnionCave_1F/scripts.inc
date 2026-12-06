@@ -1,43 +1,97 @@
 UnionCave_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, UnionCave_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION
 	.byte 0
 
-UnionCave_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setflag FLAG_LANDMARK_UNION_CAVE
+
+UnionCave1FGreatBall::
+	finditem ITEM_GREAT_BALL
 	return
 
 
-UnionCave_1F_EventScript_Daniel::
-	trainerbattle_single TRAINER_DANIEL, UnionCave_1F_Text_DanielIntro, UnionCave_1F_Text_DanielDefeat
-	msgbox UnionCave_1F_Text_DanielPostBattle
-	release
+UnionCave1FXAttack::
+	finditem ITEM_X_ATTACK
 	return
 
 
-UnionCave_1F_EventScript_Larry::
-	trainerbattle_single TRAINER_LARRY, UnionCave_1F_Text_LarryIntro, UnionCave_1F_Text_LarryDefeat
-	msgbox UnionCave_1F_Text_LarryPostBattle
-	release
+UnionCave1FPotion::
+	finditem ITEM_POTION
 	return
 
 
-UnionCave_1F_EventScript_Russell::
-	trainerbattle_single TRAINER_RUSSELL, UnionCave_1F_Text_RussellIntro, UnionCave_1F_Text_RussellDefeat
-	msgbox UnionCave_1F_Text_RussellPostBattle
-	release
+UnionCave1FAwakening::
+	finditem ITEM_AWAKENING
 	return
 
 
-UnionCave_1F_EventScript_Ray::
-	trainerbattle_single TRAINER_RAY, UnionCave_1F_Text_RayIntro, UnionCave_1F_Text_RayDefeat
-	msgbox UnionCave_1F_Text_RayPostBattle
-	release
-	return
+UnionCave1F_TrainerHikerDaniel::
+	trainerbattle_single TRAINER_DANIEL, UnionCave1F_HikerDanielSeenText, UnionCave1F_HikerDanielBeatenText
+	goto UnionCave1F_TrainerHikerDaniel_Script
 
 
-UnionCave_1F_EventScript_Bill::
-	trainerbattle_single TRAINER_BILL, UnionCave_1F_Text_BillIntro, UnionCave_1F_Text_BillDefeat
-	msgbox UnionCave_1F_Text_BillPostBattle
-	release
-	return
 
+UnionCave1F_TrainerHikerDaniel_Script::
+	message UnionCave1F_HikerDanielAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCave1F_TrainerPokemaniacLarry::
+	trainerbattle_single TRAINER_LARRY, UnionCave1F_PokemaniacLarrySeenText, UnionCave1F_PokemaniacLarryBeatenText
+	goto UnionCave1F_TrainerPokemaniacLarry_Script
+
+
+
+UnionCave1F_TrainerPokemaniacLarry_Script::
+	message UnionCave1F_PokemaniacLarryAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCave1F_TrainerHikerRussell::
+	trainerbattle_single TRAINER_RUSSELL, UnionCave1F_HikerRussellSeenText, UnionCave1F_HikerRussellBeatenText
+	goto UnionCave1F_TrainerHikerRussell_Script
+
+
+
+UnionCave1F_TrainerHikerRussell_Script::
+	message UnionCave1F_HikerRussellAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCave1F_TrainerFirebreatherRay::
+	trainerbattle_single TRAINER_RAY, UnionCave1F_FirebreatherRaySeenText, UnionCave1F_FirebreatherRayBeatenText
+	goto UnionCave1F_TrainerFirebreatherRay_Script
+
+
+
+UnionCave1F_TrainerFirebreatherRay_Script::
+	message UnionCave1F_FirebreatherRayAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+UnionCave1F_TrainerFirebreatherBill::
+	trainerbattle_single TRAINER_BILL, UnionCave1F_FirebreatherBillSeenText, UnionCave1F_FirebreatherBillBeatenText
+	goto UnionCave1F_TrainerFirebreatherBill_Script
+
+
+
+UnionCave1F_TrainerFirebreatherBill_Script::
+	message UnionCave1F_FirebreatherBillAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

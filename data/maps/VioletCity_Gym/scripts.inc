@@ -2,164 +2,134 @@ VioletCity_Gym_MapScripts::
 	.byte 0
 
 
-VioletCity_Gym_EventScript_Falkner::
-	trainerbattle_single TRAINER_FALKNER, VioletCity_Gym_Text_FalknerPreBattle, VioletCity_Gym_Text_FalknerDefeat, VioletCity_Gym_EventScript_FalknerDefeated, NO_MUSIC
-	goto_if_unset FLAG_GOT_TM40_FROM_FALKNER, VioletCity_Gym_EventScript_Falkner_2
-VioletCity_Gym_EventScript_Falkner_1:
-	msgbox VioletCity_Gym_EventScript_Falkner_Text_0
-	release
-	return
-
-VioletCity_Gym_EventScript_Falkner_2:
-	goto VioletCity_Gym_EventScript_GiveMudSlap
-	goto VioletCity_Gym_EventScript_Falkner_1
-
-
-VioletCity_Gym_EventScript_FalknerDefeated::
-	textcolor MSG_COLOR_SYS
-	message VioletCity_Gym_EventScript_FalknerDefeated_Text_0
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	textcolor MSG_COLOR_PREV
-	setflag FLAG_DEFEATED_VIOLET_GYM
-	setflag FLAG_BADGE01_GET
-	setflag FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET
-	setgymtrainers 1
-	goto VioletCity_Gym_EventScript_GiveMudSlap
-	return
-
-
-VioletCity_Gym_EventScript_GiveMudSlap::
-	msgbox VioletCity_Gym_EventScript_GiveMudSlap_Text_0
-	checkitemspace ITEM_TM31_MUD_SLAP, 1
-	compare VAR_RESULT, 0
-	goto_if_eq VioletCity_Gym_EventScript_GiveMudSlap_2
-	givetmhm_msg VioletCity_Gym_EventScript_GiveMudSlap_Text_1, ITEM_TM31_MUD_SLAP
-	setflag FLAG_GOT_TM40_FROM_FALKNER
-	msgbox VioletCity_Gym_EventScript_GiveMudSlap_Text_2
-VioletCity_Gym_EventScript_GiveMudSlap_1:
-	release
-	return
-
-VioletCity_Gym_EventScript_GiveMudSlap_2:
-	goto Common_EventScript_ShowBagIsFull
-	goto VioletCity_Gym_EventScript_GiveMudSlap_1
-
-
-VioletCity_Gym_EventScript_Abe::
-	trainerbattle_single TRAINER_ABE, VioletCity_Gym_Text_AbeIntro, VioletCity_Gym_Text_AbeDefeat
-	msgbox VioletCity_Gym_Text_AbePostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-VioletCity_Gym_EventScript_Rod::
-	trainerbattle_single TRAINER_ROD, VioletCity_Gym_Text_RodIntro, VioletCity_Gym_Text_RodDefeat
-	msgbox VioletCity_Gym_Text_RodPostBattle, MSGBOX_DEFAULT
-	release
-	return
-
-
-VioletCity_Gym_EventScript_GymStatue::
-	lockall
-	goto_if_set FLAG_BADGE01_GET, VioletCity_Gym_EventScript_GymStatue_2
-	msgbox VioletCity_Gym_EventScript_GymStatue_Text_1
-VioletCity_Gym_EventScript_GymStatue_1:
-	releaseall
-	return
-
-VioletCity_Gym_EventScript_GymStatue_2:
-	msgbox VioletCity_Gym_EventScript_GymStatue_Text_0
-	goto VioletCity_Gym_EventScript_GymStatue_1
-
-
-VioletCity_Gym_EventScript_GymGuide::
+VioletGymFalknerScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_VIOLET_GYM, VioletCity_Gym_EventScript_GymGuide_2
-	msgbox VioletCity_Gym_EventScript_GymGuide_Text_1
-VioletCity_Gym_EventScript_GymGuide_1:
-	release
+	goto_if_set FLAG_BEAT_FALKNER, VioletGymFalknerScript_FightDone
+	message VioletGym_FalknerIntroText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	trainerbattle_no_intro TRAINER_FALKNER, VioletGym_FalknerWinLossText
+	setflag FLAG_BEAT_FALKNER
+	message VioletGym_ReceivedZephyrBadgeText
+	waitmessage
+	playfanfare MUS_OBTAIN_BADGE
+	waitfanfare
+	setflag FLAG_BADGE01_GET
+	specialvar VAR_RESULT, Crystal_CountBadges
+	call VioletGymActivateRockets_Call
+	goto VioletGymFalknerScript_FightDone
+
+VioletGymFalknerScript_FightDone::
+	goto_if_set FLAG_GOT_TM31_MUD_SLAP, VioletGymFalknerScript_SpeechAfterTM
+	settrainerflag TRAINER_ROD
+	settrainerflag TRAINER_ABE
+	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
+	setflag FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET
+	message VioletGym_FalknerZephyrBadgeText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM31_MUD_SLAP, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq VioletGymFalknerScript_NoRoomForMudSlap
+	setflag FLAG_GOT_TM31_MUD_SLAP
+	message VioletGym_FalknerTMMudSlapText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+VioletGymActivateRockets_Call::
+	compare VAR_RESULT, 7
+	goto_if_eq VioletGymActivateRockets_RadioTowerRockets_Call
+	compare VAR_RESULT, 6
+	goto_if_eq VioletGymActivateRockets_GoldenrodRockets_Call
 	return
 
-VioletCity_Gym_EventScript_GymGuide_2:
-	msgbox VioletCity_Gym_EventScript_GymGuide_Text_0
-	goto VioletCity_Gym_EventScript_GymGuide_1
+VioletGymFalknerScript_SpeechAfterTM::
+	message VioletGym_FalknerFightDoneText
+	waitmessage
+	waitbuttonpress
+	goto VioletGymFalknerScript_NoRoomForMudSlap
 
 
-VioletCity_Gym_EventScript_Falkner_Text_0:
-	.string "There are POKéMON GYMS in cities\n"
-	.string "and towns ahead.\p"
-	.string "You should test your skills at\n"
-	.string "these GYMS.\p"
-	.string "I'm going to train harder to become\n"
-	.string "the greatest bird master!$"
+VioletGymFalknerScript_NoRoomForMudSlap::
+	closemessage
+	releaseall
+	end
 
-VioletCity_Gym_EventScript_FalknerDefeated_Text_0:
-	.string "{PLAYER} received the ZEPHYRBADGE\n"
-	.string "from FALKNER.$"
 
-VioletCity_Gym_EventScript_GiveMudSlap_Text_0:
-	.string "The ZEPHYRBADGE raises the ATTACK\n"
-	.string "power of POKéMON.\p"
-	.string "It also enables POKéMON to use\n"
-	.string "FLASH, if they have it, anytime.\p"
-	.string "Here--take this too.$"
+VioletGymActivateRockets_RadioTowerRockets_Call::
+	goto Crystal_Std_RadioTowerRocketsScript_Call
 
-VioletCity_Gym_EventScript_GiveMudSlap_Text_1:
-	.string "{PLAYER} received TM31\n"
-	.string "from FALKNER.$"
+VioletGymActivateRockets_GoldenrodRockets_Call::
+	goto Crystal_Std_GoldenrodRocketsScript_Call
 
-VioletCity_Gym_EventScript_GiveMudSlap_Text_2:
-	.string "By using a TM, a POKéMON will\n"
-	.string "instantly learn a new move.\p"
-	.string "Think before you act--a TM can\n"
-	.string "be used only once.\p"
-	.string "TM31 contains MUD-SLAP.\p"
-	.string "It reduces the enemy's accuracy\n"
-	.string "while it causes damage.\p"
-	.string "In other words, it is both\n"
-	.string "defensive and offensive.$"
 
-VioletCity_Gym_EventScript_GymStatue_Text_0:
-	.string "VIOLET CITY POKéMON GYM\n"
-	.string "LEADER: FALKNER\p"
-	.string "WINNING TRAINERS:\n"
-	.string "{PLAYER}$"
+VioletGym_TrainerBirdKeeperRod::
+	trainerbattle_single TRAINER_ROD, VioletGym_BirdKeeperRodSeenText, VioletGym_BirdKeeperRodBeatenText
+	goto VioletGym_TrainerBirdKeeperRod_Script
 
-VioletCity_Gym_EventScript_GymStatue_Text_1:
-	.string "VIOLET CITY POKéMON GYM$"
 
-VioletCity_Gym_EventScript_GymGuide_Text_0:
-	.string "Nice battle! Keep it up, and you'll\n"
-	.string "be the CHAMP in no time at all!$"
 
-VioletCity_Gym_EventScript_GymGuide_Text_1:
-	.string "Hey! I'm no TRAINER, but I can\n"
-	.string "give some advice!\p"
-	.string "Believe me! If you believe, a\n"
-	.string "championship dream can come true.\p"
-	.string "You believe?\n"
-	.string "Then listen.\p"
-	.string "GRASS-type POKéMON are weak\n"
-	.string "against FLYING-type POKéMON.\l"
-	.string "Keep this in mind.$"
+VioletGym_TrainerBirdKeeperRod_Script::
+	message VioletGym_BirdKeeperRodAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-VioletCity_Gym_Text_FalknerPreBattle::
-	.string "I'm FALKNER, the VIOLET CITY\n"
-	.string "POKéMON GYM LEADER!\p"
-	.string "People say you can clip FLYING-\n"
-	.string "type POKéMON's wings with a jolt\l"
-	.string "of electricity…\p"
-	.string "I won't allow such insults to\n"
-	.string "BIRD POKéMON!\p"
-	.string "I'll show you the real power of\n"
-	.string "the magnificent BIRD POKéMON!$"
 
-VioletCity_Gym_Text_FalknerDefeat::
-	.string "…Darn! My dad's cherished bird\n"
-	.string "POKéMON…\p"
-	.string "All right.\n"
-	.string "Take this.\p"
-	.string "It's the official POKéMON LEAGUE\n"
-	.string "ZEPHYRBADGE.$"
+VioletGym_TrainerBirdKeeperAbe::
+	trainerbattle_single TRAINER_ABE, VioletGym_BirdKeeperAbeSeenText, VioletGym_BirdKeeperAbeBeatenText
+	goto VioletGym_TrainerBirdKeeperAbe_Script
+
+
+
+VioletGym_TrainerBirdKeeperAbe_Script::
+	message VioletGym_BirdKeeperAbeAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+VioletGymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_BEAT_FALKNER, VioletGymGuideScript_VioletGymGuideWinScript
+	message VioletGymGuideText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+VioletGymGuideScript_VioletGymGuideWinScript::
+	message VioletGymGuideWinText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+VioletGymStatue::
+	lockall
+	goto_if_set FLAG_BADGE01_GET, VioletGymStatue_Beaten
+	goto Crystal_Std_GymStatue1Script
+
+VioletGym_TrainerName_FALKNER1:
+	.string "FALKNER$"
+
+VioletGymStatue_Beaten::
+	bufferstring 1, VioletGym_TrainerName_FALKNER1
+	goto Crystal_Std_GymStatue2Script

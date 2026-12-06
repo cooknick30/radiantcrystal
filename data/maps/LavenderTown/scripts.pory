@@ -1,0 +1,54 @@
+// Converted from pret/pokecrystal maps/LavenderTown.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts LavenderTown_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: LavenderTownFlypointCallback_Callback
+}
+
+script LavenderTownPokefanMScript {
+    msgbox(LavenderTown_Text_LavenderTownPokefanMText, MSGBOX_NPC)
+}
+
+script LavenderTownTeacherScript {
+    msgbox(LavenderTown_Text_LavenderTownTeacherText, MSGBOX_NPC)
+}
+
+script LavenderTownGrampsScript {
+    msgbox(LavenderTown_Text_LavenderTownGrampsText, MSGBOX_NPC)
+}
+
+script LavenderTownYoungsterScript {
+    msgbox(LavenderTown_Text_LavenderTownYoungsterText, MSGBOX_NPC)
+}
+
+script LavenderTownSign {
+    msgbox(LavenderTown_Text_LavenderTownSignText, MSGBOX_SIGN)
+}
+
+script KantoRadioStationSign {
+    msgbox(LavenderTown_Text_KantoRadioStationSignText, MSGBOX_SIGN)
+}
+
+script VolunteerPokemonHouseSign {
+    msgbox(LavenderTown_Text_VolunteerPokemonHouseSignText, MSGBOX_SIGN)
+}
+
+script SoulHouseSign {
+    msgbox(LavenderTown_Text_SoulHouseSignText, MSGBOX_SIGN)
+}
+
+script LavenderPokecenterSignText {
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
+}
+
+script LavenderMartSignText {
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
+}
+
+raw `
+LavenderTownFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_LAVENDER
+	end
+
+`

@@ -1,0 +1,130 @@
+FastShipCabins_SW_SSW_NW_MapScripts::
+	.byte 0
+
+
+FastShipCabins_SW_SSW_NW_TrainerFirebreatherLyle::
+	trainerbattle_single TRAINER_FIREBREATHER_LYLE, FastShipCabins_SW_SSW_NW_FirebreatherLyleSeenText, FastShipCabins_SW_SSW_NW_FirebreatherLyleBeatenText
+	goto FastShipCabins_SW_SSW_NW_TrainerFirebreatherLyle_Script
+
+
+
+FastShipCabins_SW_SSW_NW_TrainerFirebreatherLyle_Script::
+	message FastShipCabins_SW_SSW_NW_FirebreatherLyleAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SW_SSW_NW_TrainerBugCatcherKen::
+	trainerbattle_single TRAINER_BUG_CATCHER_KEN, FastShipCabins_SW_SSW_NW_BugCatcherKenSeenText, FastShipCabins_SW_SSW_NW_BugCatcherKenBeatenText
+	goto FastShipCabins_SW_SSW_NW_TrainerBugCatcherKen_Script
+
+
+
+FastShipCabins_SW_SSW_NW_TrainerBugCatcherKen_Script::
+	message FastShipCabins_SW_SSW_NW_BugCatcherKenAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SW_SSW_NW_TrainerBeautyCassie::
+	trainerbattle_single TRAINER_BEAUTY_CASSIE, FastShipCabins_SW_SSW_NW_BeautyCassieSeenText, FastShipCabins_SW_SSW_NW_BeautyCassieBeatenText
+	goto FastShipCabins_SW_SSW_NW_TrainerBeautyCassie_Script
+
+
+
+FastShipCabins_SW_SSW_NW_TrainerBeautyCassie_Script::
+	message FastShipCabins_SW_SSW_NW_BeautyCassieAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+FastShipCabins_SW_SSW_NW_TrainerGuitaristClyde::
+	trainerbattle_single TRAINER_GUITARIST_CLYDE, FastShipCabins_SW_SSW_NW_GuitaristClydeSeenText, FastShipCabins_SW_SSW_NW_GuitaristClydeBeatenText
+	goto FastShipCabins_SW_SSW_NW_TrainerGuitaristClyde_Script
+
+
+
+FastShipCabins_SW_SSW_NW_TrainerGuitaristClyde_Script::
+	@ TODO(link): special CheckMobileAdapterStatusSpecial
+	compare VAR_RESULT, FALSE
+	goto_if_ne FastShipCabins_SW_SSW_NW_TrainerGuitaristClyde_mobile
+	message FastShipCabins_SW_SSW_NW_GuitaristClydeAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+FastShipCabins_SW_SSW_NW_TrainerGuitaristClyde_mobile::
+	message FastShipCabins_SW_SSW_NW_GuitaristClydeAfterBattleMobileText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+FastShipCabins_SW_SSW_NW_FastShipBed::
+	lockall
+	message FastShipCabins_SW_SSW_NW_FastShipBedText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	fadescreen FADE_TO_BLACK
+	@ TODO: special StubbedTrainerRankings_Healings
+	special HealPlayerParty
+	playbgm MUS_HEAL, FALSE
+	delay 120
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	message FastShipCabins_SW_SSW_NW_FastShipBedText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	goto_if_set FLAG_FAST_SHIP_HAS_ARRIVED, FastShipCabins_SW_SSW_NW_FastShipBed_AlreadyArrived
+	goto_if_set FLAG_FAST_SHIP_FOUND_GIRL, FastShipCabins_SW_SSW_NW_FastShipBed_CanArrive
+	goto_if_set FLAG_FAST_SHIP_FIRST_TIME, FastShipCabins_SW_SSW_NW_FastShipBed_CanArrive
+	goto FastShipCabins_SW_SSW_NW_FastShipBed_AlreadyArrived
+
+
+
+FastShipCabins_SW_SSW_NW_FastShipBed_AlreadyArrived::
+	releaseall
+	end
+
+FastShipCabins_SW_SSW_NW_FastShipBed_CanArrive::
+	playse SE_DING_DONG
+	delay 60
+	goto_if_set FLAG_FAST_SHIP_DESTINATION_OLIVINE, FastShipCabins_SW_SSW_NW_FastShipBed_ArrivedOlivine
+	message FastShipCabins_SW_SSW_NW_FastShipArrivedVermilionText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_FAST_SHIP_HAS_ARRIVED
+	releaseall
+	end
+
+FastShipCabins_SW_SSW_NW_FastShipBed_ArrivedOlivine::
+	message FastShipCabins_SW_SSW_NW_FastShipArrivedOlivineText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_FAST_SHIP_HAS_ARRIVED
+	releaseall
+	end
+
+
+
+FastShipCabins_SW_SSW_NW_FastShipCabinsNorthwestCabinTrashcan::
+	lockall
+	goto Crystal_Std_TrashCanScript

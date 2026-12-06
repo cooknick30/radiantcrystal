@@ -2,185 +2,179 @@ AzaleaTown_Gym_MapScripts::
 	.byte 0
 
 
-AzaleaTown_Gym_EventScript_Bugsy::
-	trainerbattle_single TRAINER_BUGSY, AzaleaTown_Gym_Text_BugsyPreBattle, AzaleaTown_Gym_Text_BugsyDefeat, AzaleaTown_Gym_EventScript_BugsyDefeated, NO_MUSIC
-	goto_if_unset FLAG_GOT_TM47_FROM_BUGSY, AzaleaTown_Gym_EventScript_Bugsy_2
-AzaleaTown_Gym_EventScript_Bugsy_1:
-	msgbox AzaleaTown_Gym_EventScript_Bugsy_Text_0
-	release
-	return
-
-AzaleaTown_Gym_EventScript_Bugsy_2:
-	goto AzaleaTown_Gym_EventScript_GiveFuryCutter
-	goto AzaleaTown_Gym_EventScript_Bugsy_1
-
-
-AzaleaTown_Gym_EventScript_BugsyDefeated::
-	textcolor MSG_COLOR_SYS
-	message AzaleaTown_Gym_EventScript_BugsyDefeated_Text_0
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	textcolor MSG_COLOR_PREV
-	setflag FLAG_DEFEATED_AZALEA_GYM
-	setflag FLAG_BADGE02_GET
-	setgymtrainers 2
-	goto AzaleaTown_Gym_EventScript_GiveFuryCutter
-	return
-
-
-AzaleaTown_Gym_EventScript_GiveFuryCutter::
-	msgbox AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_0
-	checkitemspace ITEM_TM49_FURY_CUTTER, 1
-	compare VAR_RESULT, 0
-	goto_if_eq AzaleaTown_Gym_EventScript_GiveFuryCutter_2
-	givetmhm_msg AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_1, ITEM_TM49_FURY_CUTTER
-	setflag FLAG_GOT_TM47_FROM_BUGSY
-	msgbox AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_2
-AzaleaTown_Gym_EventScript_GiveFuryCutter_1:
-	release
-	return
-
-AzaleaTown_Gym_EventScript_GiveFuryCutter_2:
-	goto Common_EventScript_ShowBagIsFull
-	goto AzaleaTown_Gym_EventScript_GiveFuryCutter_1
-
-
-AzaleaTown_Gym_EventScript_GymGuide::
+AzaleaGymBugsyScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_AZALEA_GYM, AzaleaTown_Gym_EventScript_GymGuide_2
-	msgbox AzaleaTown_Gym_EventScript_GymGuide_Text_1
-AzaleaTown_Gym_EventScript_GymGuide_1:
-	release
-	return
+	goto_if_set FLAG_BEAT_BUGSY, AzaleaGymBugsyScript_FightDone
+	message AzaleaGym_BugsyText_INeverLose
+	waitmessage
+	waitbuttonpress
+	closemessage
+	trainerbattle_no_intro TRAINER_BUGSY, AzaleaGym_BugsyText_ResearchIncomplete
+	setflag FLAG_BEAT_BUGSY
+	message AzaleaGym_Text_ReceivedHiveBadge
+	waitmessage
+	playfanfare MUS_OBTAIN_BADGE
+	waitfanfare
+	setflag FLAG_BADGE02_GET
+	specialvar VAR_RESULT, Crystal_CountBadges
+	call AzaleaGymActivateRockets_Call
+	goto AzaleaGymBugsyScript_FightDone
 
-AzaleaTown_Gym_EventScript_GymGuide_2:
-	msgbox AzaleaTown_Gym_EventScript_GymGuide_Text_0
-	goto AzaleaTown_Gym_EventScript_GymGuide_1
-
-
-AzaleaTown_Gym_EventScript_GymStatue::
-	lockall
-	goto_if_set FLAG_BADGE02_GET, AzaleaTown_Gym_EventScript_GymStatue_2
-	msgbox AzaleaTown_Gym_EventScript_GymStatue_Text_1
-AzaleaTown_Gym_EventScript_GymStatue_1:
-	releaseall
-	return
-
-AzaleaTown_Gym_EventScript_GymStatue_2:
-	msgbox AzaleaTown_Gym_EventScript_GymStatue_Text_0
-	goto AzaleaTown_Gym_EventScript_GymStatue_1
-
-
-AzaleaTown_Gym_EventScript_Benny::
-	trainerbattle_single TRAINER_BENNY, AzaleaTown_Gym_Text_BennyIntro, AzaleaTown_Gym_Text_BennyDefeat
-	msgbox AzaleaTown_Gym_Text_BennyPostBattle, MSGBOX_AUTOCLOSE
-	return
-
-
-AzaleaTown_Gym_EventScript_Al::
-	trainerbattle_single TRAINER_AL, AzaleaTown_Gym_Text_AlIntro, AzaleaTown_Gym_Text_AlDefeat
-	msgbox AzaleaTown_Gym_Text_AlPostBattle, MSGBOX_AUTOCLOSE
-	return
-
-
-AzaleaTown_Gym_EventScript_Josh::
-	trainerbattle_single TRAINER_JOSH, AzaleaTown_Gym_Text_JoshIntro, AzaleaTown_Gym_Text_JoshDefeat
-	msgbox AzaleaTown_Gym_Text_JoshPostBattle, MSGBOX_AUTOCLOSE
-	return
-
-
-AzaleaTown_Gym_EventScript_Amy::
-	trainerbattle_single TRAINER_AMY_AND_MAY, AzaleaTown_Gym_Text_AmyIntro, AzaleaTown_Gym_Text_AmyAndMayDefeat, AzaleaTown_Gym_EventScript_AmyVictory
-	msgbox AzaleaTown_Gym_Text_AmyPostBattle, MSGBOX_AUTOCLOSE
-	return
-
-
-AzaleaTown_Gym_EventScript_May::
-	trainerbattle_single TRAINER_AMY_AND_MAY_REVERSED, AzaleaTown_Gym_Text_MayIntro, AzaleaTown_Gym_Text_AmyAndMayDefeat, AzaleaTown_Gym_EventScript_MayVictory
-	msgbox AzaleaTown_Gym_Text_MayPostBattle, MSGBOX_AUTOCLOSE
-	return
-
-
-AzaleaTown_Gym_EventScript_AmyVictory::
+AzaleaGymBugsyScript_FightDone::
+	goto_if_set FLAG_GOT_TM49_FURY_CUTTER, AzaleaGymBugsyScript_GotFuryCutter
 	settrainerflag TRAINER_AMY_AND_MAY_REVERSED
+	settrainerflag TRAINER_BENNY
+	settrainerflag TRAINER_AL
+	settrainerflag TRAINER_JOSH
+	message AzaleaGym_BugsyText_HiveBadgeSpeech
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM49_FURY_CUTTER, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq AzaleaGymBugsyScript_NoRoomForFuryCutter
+	setflag FLAG_GOT_TM49_FURY_CUTTER
+	message AzaleaGym_BugsyText_FuryCutterSpeech
+	waitmessage
+	waitbuttonpress
+	closemessage
 	releaseall
 	end
 
 
-AzaleaTown_Gym_EventScript_MayVictory::
-	settrainerflag TRAINER_AMY_AND_MAY
+
+
+AzaleaGymActivateRockets_Call::
+	compare VAR_RESULT, 7
+	goto_if_eq AzaleaGymActivateRockets_RadioTowerRockets_Call
+	compare VAR_RESULT, 6
+	goto_if_eq AzaleaGymActivateRockets_GoldenrodRockets_Call
+	return
+
+AzaleaGymBugsyScript_GotFuryCutter::
+	message AzaleaGym_BugsyText_BugMonsAreDeep
+	waitmessage
+	waitbuttonpress
+	goto AzaleaGymBugsyScript_NoRoomForFuryCutter
+
+
+AzaleaGymBugsyScript_NoRoomForFuryCutter::
+	closemessage
 	releaseall
 	end
 
 
-AzaleaTown_Gym_EventScript_Bugsy_Text_0:
-	.string "BUG POKéMON are deep. There are\n"
-	.string "many mysteries to be explored.\p"
-	.string "Study your favorites thoroughly.$"
+AzaleaGymActivateRockets_RadioTowerRockets_Call::
+	goto Crystal_Std_RadioTowerRocketsScript_Call
 
-AzaleaTown_Gym_EventScript_BugsyDefeated_Text_0:
-	.string "{PLAYER} received the HIVEBADGE\n"
-	.string "from BUGSY.$"
+AzaleaGymActivateRockets_GoldenrodRockets_Call::
+	goto Crystal_Std_GoldenrodRocketsScript_Call
 
-AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_0:
-	.string "Do you know the benefits of the\n"
-	.string "HIVEBADGE?\p"
-	.string "If you have it, POKéMON up to Lv.\n"
-	.string "30 will obey, even traded ones.\p"
-	.string "POKéMON that know CUT will be able\n"
-	.string "to use it outside of battle, too.\p"
-	.string "Here, I also want you to have this.$"
 
-AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_1:
-	.string "{PLAYER} received TM49\n"
-	.string "from BUGSY.$"
+AzaleaGym_TrainerBugCatcherBenny::
+	trainerbattle_single TRAINER_BENNY, AzaleaGym_BugCatcherBennySeenText, AzaleaGym_BugCatcherBennyBeatenText
+	goto AzaleaGym_TrainerBugCatcherBenny_AfterScript
 
-AzaleaTown_Gym_EventScript_GiveFuryCutter_Text_2:
-	.string "TM49 contains FURY CUTTER.\p"
-	.string "If you don't miss, it gets stronger\n"
-	.string "every turn.\p"
-	.string "The longer your battle goes, the\n"
-	.string "better it gets.\p"
-	.string "Isn't that great? I discovered it!$"
 
-AzaleaTown_Gym_EventScript_GymGuide_Text_0:
-	.string "Well done! That was a great clash\n"
-	.string "of talented young TRAINERS.\p"
-	.string "With people like you, the future of\n"
-	.string "POKéMON is bright!$"
 
-AzaleaTown_Gym_EventScript_GymGuide_Text_1:
-	.string "Yo, challenger!\p"
-	.string "BUGSY's young, but his knowledge of\n"
-	.string "BUG POKéMON is for real.\p"
-	.string "It's going to be tough without my\n"
-	.string "advice. Let's see…\p"
-	.string "BUG POKéMON can't stand being too\n"
-	.string "close to fire.\p"
-	.string "FLYING-type moves are super-\n"
-	.string "effective too.$"
+AzaleaGym_TrainerBugCatcherBenny_AfterScript::
+	message AzaleaGym_BugCatcherBennyAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-AzaleaTown_Gym_EventScript_GymStatue_Text_0:
-	.string "AZALEA TOWN POKéMON GYM\n"
-	.string "LEADER: BUGSY\p"
-	.string "WINNING TRAINERS:\n"
-	.string "{PLAYER}$"
 
-AzaleaTown_Gym_EventScript_GymStatue_Text_1:
-	.string "AZALEA TOWN POKéMON GYM$"
+AzaleaGym_TrainerBugCatcherAl::
+	trainerbattle_single TRAINER_AL, AzaleaGym_BugCatcherAlSeenText, AzaleaGym_BugCatcherAlBeatenText
+	goto AzaleaGym_TrainerBugCatcherAl_AfterScript
 
-AzaleaTown_Gym_Text_BugsyPreBattle::
-	.string "I'm BUGSY! I never lose when it\n"
-	.string "comes to BUG POKéMON.\p"
-	.string "My research is going to make me the\n"
-	.string "authority on BUG POKéMON!\p"
-	.string "Let me demonstrate what I've learned\n"
-	.string "from my studies.$"
 
-AzaleaTown_Gym_Text_BugsyDefeat::
-	.string "Whoa, amazing!\n"
-	.string "You're an expert on POKéMON!\l"
-	.string "My research isn't complete yet.\p"
-	.string "Okay, you win.\n"
-	.string "Take this BADGE.$"
+
+AzaleaGym_TrainerBugCatcherAl_AfterScript::
+	message AzaleaGym_BugCatcherAlAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+AzaleaGym_TrainerBugCatcherJosh::
+	trainerbattle_single TRAINER_JOSH, AzaleaGym_BugCatcherJoshSeenText, AzaleaGym_BugCatcherJoshBeatenText
+	goto AzaleaGym_TrainerBugCatcherJosh_AfterScript
+
+
+
+AzaleaGym_TrainerBugCatcherJosh_AfterScript::
+	message AzaleaGym_BugCatcherJoshAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+AzaleaGym_TrainerTwinsAmyandmay1::
+	trainerbattle_single TRAINER_AMY_AND_MAY, AzaleaGym_TwinsAmyandmay1SeenText, AzaleaGym_TwinsAmyandmay1BeatenText
+	goto AzaleaGym_TrainerTwinsAmyandmay1_AfterScript
+
+
+
+AzaleaGym_TrainerTwinsAmyandmay1_AfterScript::
+	message AzaleaGym_TwinsAmyandmay1AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+AzaleaGym_TrainerTwinsAmyandmay2::
+	trainerbattle_single TRAINER_AMY_AND_MAY_REVERSED, AzaleaGym_TwinsAmyandmay2SeenText, AzaleaGym_TwinsAmyandmay2BeatenText
+	goto AzaleaGym_TrainerTwinsAmyandmay2_AfterScript
+
+
+
+AzaleaGym_TrainerTwinsAmyandmay2_AfterScript::
+	message AzaleaGym_TwinsAmyandmay2AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+AzaleaGymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_BEAT_BUGSY, AzaleaGymGuideScript_AzaleaGymGuideWinScript
+	message AzaleaGymGuideText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+AzaleaGymGuideScript_AzaleaGymGuideWinScript::
+	message AzaleaGymGuideWinText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+AzaleaGymStatue::
+	lockall
+	goto_if_set FLAG_BADGE02_GET, AzaleaGymStatue_Beaten
+	goto Crystal_Std_GymStatue1Script
+
+AzaleaGym_TrainerName_BUGSY1:
+	.string "BUGSY$"
+
+AzaleaGymStatue_Beaten::
+	bufferstring 1, AzaleaGym_TrainerName_BUGSY1
+	goto Crystal_Std_GymStatue2Script

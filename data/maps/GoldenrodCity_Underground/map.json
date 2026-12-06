@@ -2,33 +2,33 @@
   "id": "MAP_GOLDENROD_CITY_UNDERGROUND",
   "name": "GoldenrodCity_Underground",
   "layout": "LAYOUT_GOLDENROD_CITY_UNDERGROUND",
-  "music": "MUS_ILEX_FOREST",
+  "music": "MUS_UNION_CAVE",
   "region_map_section": "MAPSEC_GOLDENROD_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_INDOOR",
-  "allow_cycling": false,
-  "allow_escaping": false,
-  "allow_running": true,
-  "show_map_name": false,
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": true,
   "floor_number": 0,
   "phone_service": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
       "x": 5,
-      "y": 36,
+      "y": 31,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "GoldenrodCity_Underground_EventScript_Eric",
+      "script": "GoldenrodUnderground_TrainerSupernerdEric",
       "flag": "0"
     },
     {
@@ -36,44 +36,44 @@
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
       "x": 6,
-      "y": 12,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "GoldenrodCity_Underground_EventScript_Teru",
+      "script": "GoldenrodUnderground_TrainerSupernerdTeru",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_POKEMANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
       "x": 3,
-      "y": 31,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "GoldenrodCity_Underground_EventScript_Isaac",
+      "script": "GoldenrodUnderground_TrainerPokemaniacIssac",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_POKEMANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
-      "x": 1,
-      "y": 8,
+      "x": 2,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "GoldenrodCity_Underground_EventScript_Donald",
+      "script": "GoldenrodUnderground_TrainerPokemaniacDonald",
       "flag": "0"
     },
     {
@@ -81,19 +81,34 @@
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "in_connection": false,
       "x": 7,
-      "y": 29,
+      "y": 25,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_Underground_EventScript_ItemCoinCase",
-      "flag": "FLAG_ITEM_GOLDENROD_CITY_UNDERGROUND_COIN_CASE"
+      "script": "GoldenrodUndergroundCoinCase",
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_COIN_CASE"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "in_connection": false,
+      "x": 7,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GoldenrodUnderground_BargainMerchantScript",
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_GRAMPS"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
       "x": 7,
       "y": 14,
@@ -103,75 +118,81 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_Underground_EventScript_BargainMerchant",
-      "flag": "FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_BARGAIN_MAN"
+      "script": "GoldenrodUnderground_OlderHaircutBrotherScript",
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
       "x": 7,
-      "y": 18,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_Underground_EventScript_OlderHaircutBrother",
-      "flag": "FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_OLDER_HAIRCUT_BROTHER"
-    },
-    {
-      "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
-      "in_connection": false,
-      "x": 7,
-      "y": 19,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_Underground_EventScript_YoungerHaircutBrother",
-      "flag": "FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER"
+      "script": "GoldenrodUnderground_YoungerHaircutBrotherScript",
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_YOUNGER_HAIRCUT_BROTHER"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
       "in_connection": false,
       "x": 7,
-      "y": 25,
+      "y": 21,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_Underground_EventScript_HerbMerchant",
-      "flag": "FLAG_HIDE_GOLDENROD_CITY_UNDERGROUND_HERB_WOMAN"
+      "script": "GoldenrodUnderground_BitterMerchantScript",
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_GRANNY"
     }
   ],
   "warp_events": [
     {
       "x": 3,
-      "y": 4,
+      "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND_NORTH_ENTRANCE",
-      "dest_warp_id": 1
+      "dest_map": "MAP_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+      "dest_warp_id": 6
     },
     {
       "x": 3,
-      "y": 40,
+      "y": 34,
       "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND_SOUTH_ENTRANCE",
-      "dest_warp_id": 1
+      "dest_map": "MAP_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
+      "dest_warp_id": 3
     },
     {
-      "x": 24,
-      "y": 8,
+      "x": 18,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND",
+      "dest_warp_id": 3
+    },
+    {
+      "x": 21,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND",
+      "dest_warp_id": 2
+    },
+    {
+      "x": 22,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY_UNDERGROUND",
+      "dest_warp_id": 2
+    },
+    {
+      "x": 22,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES",
       "dest_warp_id": 0
     }
   ],
@@ -179,43 +200,43 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 24,
-      "y": 8,
-      "elevation": 3,
+      "x": 18,
+      "y": 6,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "GoldenrodCity_Underground_EventScript_Door"
+      "script": "GoldenrodUnderground_BasementDoorScript"
     },
     {
       "type": "sign",
-      "x": 25,
-      "y": 8,
-      "elevation": 3,
+      "x": 19,
+      "y": 6,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "GoldenrodCity_Underground_EventScript_NoEntry"
+      "script": "GoldenrodUndergroundNoEntrySign"
     },
     {
       "type": "hidden_item",
       "x": 6,
-      "y": 16,
+      "y": 13,
       "elevation": 3,
       "item": "ITEM_PARALYZE_HEAL",
-      "flag": "FLAG_HIDDEN_ITEM_GOLDENROD_CITY_UNDERGROUND_PARALYZE_HEAL"
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_HIDDEN_PARLYZ_HEAL"
     },
     {
       "type": "hidden_item",
       "x": 4,
-      "y": 22,
+      "y": 18,
       "elevation": 3,
       "item": "ITEM_SUPER_POTION",
-      "flag": "FLAG_HIDDEN_ITEM_GOLDENROD_CITY_UNDERGROUND_SUPER_POTION"
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_HIDDEN_SUPER_POTION"
     },
     {
       "type": "hidden_item",
-      "x": 23,
-      "y": 11,
+      "x": 17,
+      "y": 8,
       "elevation": 3,
       "item": "ITEM_ANTIDOTE",
-      "flag": "FLAG_HIDDEN_ITEM_GOLDENROD_CITY_UNDERGROUND_ANTIDOTE"
+      "flag": "FLAG_GOLDENROD_UNDERGROUND_HIDDEN_ANTIDOTE"
     }
   ]
 }

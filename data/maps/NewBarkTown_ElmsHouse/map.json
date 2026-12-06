@@ -11,45 +11,56 @@
   "allow_escaping": false,
   "allow_running": false,
   "show_map_name": false,
+  "floor_number": 0,
+  "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
-      "x": 2,
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_TEACHER",
+      "in_connection": false,
+      "x": 1,
       "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
-      "movement_range_x": 1,
+      "movement_range_x": 0,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "type": "original",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_ElmsHouse_EventScript_ElmsWife",
+      "script": "ElmsWife",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
-      "x": 7,
-      "y": 5,
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+      "in_connection": false,
+      "x": 5,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "type": "original",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_ElmsHouse_EventScript_ElmsSon",
+      "script": "ElmsSon",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 4,
+      "x": 2,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_NEW_BARK_TOWN",
-      "dest_warp_id": 2
+      "dest_warp_id": 3
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_NEW_BARK_TOWN",
+      "dest_warp_id": 3
     }
   ],
   "coord_events": [],
@@ -58,42 +69,25 @@
       "type": "sign",
       "x": 0,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "ElmsHousePC"
     },
     {
       "type": "sign",
-      "x": 1,
+      "x": 6,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_ElmsHouse_EventScript_ResearchPaper"
+      "script": "ElmsHouseBookshelf"
     },
     {
       "type": "sign",
-      "x": 2,
+      "x": 7,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_ElmsHouse_EventScript_ResearchPaper"
-    },
-    {
-      "type": "sign",
-      "x": 9,
-      "y": 1,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
-    },
-    {
-      "type": "sign",
-      "x": 10,
-      "y": 1,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "ElmsHouseBookshelf"
     }
-  ],
-  "phone_service": true
+  ]
 }

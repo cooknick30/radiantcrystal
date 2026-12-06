@@ -1,142 +1,148 @@
-mapscripts GoldenrodCity_BillsFamilysHouse_MapScripts {}
+// Converted from pret/pokecrystal maps/BillsFamilysHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script GoldenrodCity_BillsFamilysHouse_EventScript_Bill {
-    lock
-    faceplayer
-    if (flag(FLAG_GOT_EEVEE_FROM_BILL))
-    {
-        msgbox("BILL: My pop, he won't work. All he\n"
-               "does is goof off all day long.\p"
-               "He's getting to be a real headache…")
-    }
-    else
-    {
-        msgbox("BILL: Hi, {PLAYER}!\n"
-               "Do us a favor and take this EEVEE.\p"
-               "It came over when I was adjusting\n"
-               "the Network Machine uplink.\p"
-               "Someone has to take care of it,\n"
-               "but I don't like being outside.\p"
-               "Can I count on you to play with\n"
-               "it, {PLAYER}?", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES)
-        {
-            msgbox("BILL: I knew you'd come through!\n"
-                   "Way to go! You're the real deal!\p"
-                   "Okay, I'm counting on you.\n"
-                   "Take good care of it!")
-            textcolor(MSG_COLOR_SYS)
-            givemon(SPECIES_EEVEE, 20, ITEM_NONE)
-            if (var(VAR_RESULT) == 0)
-            {
-                call(GoldenrodCity_BillsFamilysHouse_EventScript_ReceivedEeveeFanfare)
-                msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
-                if (var(VAR_RESULT) == YES)
-                {
-                    call(Common_EventScript_GetGiftMonPartySlot)
-                    call(Common_EventScript_NameReceivedPartyMon)
-                }
-            }
-            elif (var(VAR_RESULT) == 1)
-            {
-                call(GoldenrodCity_BillsFamilysHouse_EventScript_ReceivedEeveeFanfare)
-                msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
-                if (var(VAR_RESULT) == YES)
-                {
-                    call(Common_EventScript_NameReceivedBoxMon)
-                }
-                call(Common_EventScript_TransferredToPC)
-            }
-            else
-            {
-                goto(GoldenrodCity_BillsFamilysHouse_EventScript_Bill_PartyFull)
-            }
-            textcolor(MSG_COLOR_PREV)
-            setflag(FLAG_GOT_EEVEE_FROM_BILL)
-            msgbox("BILL: PROF. ELM claims EEVEE may\n"
-                   "evolve in new and unknown ways.")
-        }
-        else
-        {
-            msgbox("Oh…\n"
-                   "Now what to do?")
-        }
-    }
-    release
+mapscripts GoldenrodCity_BillsFamilysHouse_MapScripts {
 }
 
-script GoldenrodCity_BillsFamilysHouse_EventScript_Bill_PartyFull {
-    textcolor(MSG_COLOR_PREV)
-    msgbox("Whoa, wait.\n"
-           "You can't carry any more POKéMON.")
-    release
-}
-
-script GoldenrodCity_BillsFamilysHouse_EventScript_ReceivedEeveeFanfare {
-    bufferspeciesname(0, SPECIES_EEVEE)
-	playfanfare(MUS_OBTAIN_ITEM)
-	message("{PLAYER} received the {STR_VAR_1}\n"
-            "from BILL.")
+raw `
+BillsFamilysHouse_BillScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_EEVEE, BillsFamilysHouse_BillScript_GotEevee
+	message BillsFamilysHouse_BillTakeThisEeveeText
 	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq BillsFamilysHouse_BillScript_Refused
+	message BillsFamilysHouse_BillImCountingOnYouText
+	waitmessage
+	waitbuttonpress
+	waitse
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq BillsFamilysHouse_BillScript_NoRoom
+	message BillsFamilysHouse_ReceivedEeveeText
+	waitmessage
+	playfanfare MUS_CAUGHT
 	waitfanfare
-}
+	givemon SPECIES_EEVEE, 20, ITEM_NONE
+	call Crystal_EventScript_GivePokeResult
+	setflag FLAG_GOT_EEVEE
+	message BillsFamilysHouse_BillEeveeMayEvolveText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script GoldenrodCity_BillsFamilysHouse_EventScript_BillsMom {
-    lock
-    faceplayer
-    if (flag(FLAG_MET_BILL_IN_ECRUTEAK))
-    {
-        msgbox("My husband was once known as a\n"
-               "POKéMANIAC. BILL must have taken\l"
-               "after his father.")
-    }
-    else
-    {
-        msgbox("Oh, you collect POKéMON?\n"
-               "My son BILL is an expert collector.\p"
-               "He just got called to the POKéMON\n"
-               "CENTER in ECRUTEAK CITY.\p"
-               "My husband went off to the GAME\n"
-               "CORNER without being called…")
-    }
-    release
-}
+BillsFamilysHouse_BillScript_GotEevee::
+	message BillsFamilysHouse_BillPopWontWorkText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script GoldenrodCity_BillsFamilysHouse_EventScript_BillsSister {
-    lock
-    faceplayer
-    if (!flag(FLAG_PHONE_CARD_BILL))
-    {
-        msgbox("Are you a TRAINER? I've got a\n"
-               "useful phone number for you.\p"
-               "Do you want it?", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES)
-        {
-            waitse
-            setflag(FLAG_PHONE_CARD_BILL)
-            playfanfare(MUS_REGISTER_PHONE)
-            textcolor(MSG_COLOR_SYS)
-            msgbox("{PLAYER} recorded BILL's number.")
-            waitfanfare
-            textcolor(MSG_COLOR_PREV)
-            msgbox(GoldenrodCity_BillsFamilysHouse_Text_BillsSister_AfterPhoneNumber)
-        }
-        else
-        {
-            msgbox("My brother made the PC POKéMON\n"
-                   "storage system.\p"
-                   "I was going to give you BILL's\n"
-                   "number…")
-        }
-    }
-    else
-    {
-        msgbox(GoldenrodCity_BillsFamilysHouse_Text_BillsSister_AfterPhoneNumber)
-    }
-    release
-}
 
-text GoldenrodCity_BillsFamilysHouse_Text_BillsSister_AfterPhoneNumber {
-    "My big brother BILL made the PC\n"
-    "POKéMON storage system."
-}
+BillsFamilysHouse_BillScript_Refused::
+	message BillsFamilysHouse_BillNoEeveeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+BillsFamilysHouse_BillScript_NoRoom::
+	message BillsFamilysHouse_BillPartyFullText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+
+BillsFamilysHouse_BillsMomScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_MET_BILL, BillsFamilysHouse_BillsMomScript_HaventMetBill
+	message BillsFamilysHouse_BillsMomText_BeforeEcruteak
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+BillsFamilysHouse_BillsMomScript_HaventMetBill::
+	message BillsFamilysHouse_BillsMomText_AfterEcruteak
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+BillsFamilysHouse_BillsYoungerSisterScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_PHONE_CARD_BILL, BillsFamilysHouse_BillsYoungerSisterScript_GotBillsNumber
+	message BillsFamilysHouse_BillsYoungerSisterUsefulNumberText
+	waitmessage
+	@ TODO: askforphonenumber PHONE_BILL
+	goto_if_set FLAG_PHONE_CARD_BILL, BillsFamilysHouse_BillsYoungerSisterScript_NoRoom
+	goto_if_unset FLAG_PHONE_CARD_BILL, BillsFamilysHouse_BillsYoungerSisterScript_Refused
+	waitse
+	setflag FLAG_PHONE_CARD_BILL
+	message BillsFamilysHouse_RecordedBillsNumberText
+	waitmessage
+	playfanfare MUS_REGISTER_PHONE
+	waitfanfare
+	waitbuttonpress
+	goto BillsFamilysHouse_BillsYoungerSisterScript_GotBillsNumber
+
+BillsFamilysHouse_BillsYoungerSisterScript_GotBillsNumber::
+	message BillsFamilysHouse_BillsYoungerSisterStorageSystemText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+BillsFamilysHouse_BillsYoungerSisterScript_NoRoom::
+	message BillsFamilysHouse_BillsYoungerSisterPhoneFullText
+	waitmessage
+	waitbuttonpress
+	goto BillsFamilysHouse_BillsYoungerSisterScript_Refused
+
+BillsFamilysHouse_BillsYoungerSisterScript_Refused::
+	message BillsFamilysHouse_BillsYoungerSisterRefusedNumberText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+BillsFamilysHouse_BillsHouseBookshelf2::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+BillsFamilysHouse_BillsHouseBookshelf1::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+BillsFamilysHouse_BillsHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+`

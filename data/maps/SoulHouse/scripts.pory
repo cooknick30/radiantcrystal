@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/SoulHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SoulHouse_MapScripts {
+}
+
+script MrFuji {
+    msgbox(SoulHouse_Text_MrFujiText, MSGBOX_NPC)
+}
+
+script SoulHouseTeacherScript {
+    msgbox(SoulHouse_Text_SoulHouseTeacherText, MSGBOX_NPC)
+}
+
+script SoulHouseLassScript {
+    msgbox(SoulHouse_Text_SoulHouseLassText, MSGBOX_NPC)
+}
+
+script SoulHouseGrannyScript {
+    msgbox(SoulHouse_Text_SoulHouseGrannyText, MSGBOX_NPC)
+}

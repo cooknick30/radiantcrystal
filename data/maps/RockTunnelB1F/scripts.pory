@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/RockTunnelB1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RockTunnelB1F_MapScripts {
+}
+
+script RockTunnelB1FIron {
+    finditem(ITEM_IRON)
+}
+
+script RockTunnelB1FPPUp {
+    finditem(ITEM_PP_UP)
+}
+
+script RockTunnelB1FRevive {
+    finditem(ITEM_REVIVE)
+}

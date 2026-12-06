@@ -1,344 +1,230 @@
-script Route29_EventScript_Tuscany {
-	lock
-	faceplayer
-	if (!flag(FLAG_RECEIVED_SILK_SCARF_FROM_TUSCANY))
-	{
-		gettime
-		if (var(VAR_0x8003) == DAY_TUESDAY)
-		{
-			if (!flag(FLAG_MET_TUSCANY_OF_TUESDAY))
-			{
-				msgbox("TUSCANY: I do believe that this\n"
-                       "is the first time we've met?\p"
-                       "Please allow me to introduce\n"
-                       "myself.\p"
-                       "I am TUSCANY of TUESDAY.\p"
-                       "By way of introduction, please\n"
-                       "accept this gift, a PINK BOW.")
-				setflag(FLAG_MET_TUSCANY_OF_TUESDAY)
-			}
-			else
-			{
-				msgbox("TUSCANY: By way of introduction,\n"
-                       "please accept this gift, a\l"
-                       "PINK BOW.")
-			}
-			giveitem(ITEM_PINK_BOW)
-			if (!var(VAR_RESULT))
-			{
-				goto(Common_EventScript_ShowBagIsFull)
-			}
-			setflag(FLAG_RECEIVED_SILK_SCARF_FROM_TUSCANY)
-			msgbox("TUSCANY: Wouldn't you agree that\n"
-                   "it is most adorable?\p"
-                   "It strengthens NORMAL-type moves.\n"
-                   "I am certain it will be of use.")
-		}
-		else
-		{
-			msgbox("TUSCANY: Today is not TUESDAY.\n"
-                   "That is unfortunate…")
-		}
-	}
-	else
-	{
-		msgbox("TUSCANY: Have you met MONICA,\n"
-               "my older sister?\l"
-               "Or my younger brother, WESLEY?\p"
-               "I am the second of seven children.")
-	}
-	release
+// Converted from pret/pokecrystal maps/Route29.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route29_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: Route29TuscanyCallback_Callback
+}
+
+script Route29YoungsterScript {
+    msgbox(Route29_Text_Route29YoungsterText, MSGBOX_NPC)
+}
+
+script Route29TeacherScript {
+    msgbox(Route29_Text_Route29TeacherText, MSGBOX_NPC)
+}
+
+script Route29FisherScript {
+    msgbox(Route29_Text_Route29FisherText, MSGBOX_NPC)
+}
+
+script Route29Potion {
+    finditem(ITEM_POTION)
+}
+
+script Route29Sign1 {
+    msgbox(Route29_Text_Route29Sign1Text, MSGBOX_SIGN)
+}
+
+script Route29Sign2 {
+    msgbox(Route29_Text_Route29Sign2Text, MSGBOX_SIGN)
 }
 
 raw `
-Route29_MapScripts:: @ 81EBCBA
-	map_script 3, Route29_MapScript1_Type3
-	map_script 2, Route29_MapScript2_Type2
-	.byte 0
+Route29TuscanyCallback_Callback::
+	goto_if_set FLAG_BADGE01_GET, Route29TuscanyCallback_DoesTuscanyAppear_Callback
+	goto Route29TuscanyCallback_TuscanyDisappears_Callback
 
-Route29_MapScript1_Type3: @ 81EBCC5
-	call Route29_MapScript1_CheckForTuscany
+Route29TuscanyCallback_DoesTuscanyAppear_Callback::
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 2
+	goto_if_ne Route29TuscanyCallback_TuscanyDisappears_Callback
+	clearflag FLAG_ROUTE_29_TUSCANY_OF_TUESDAY
 	end
 
-Route29_MapScript1_CheckForTuscany:
-	goto_if_unset FLAG_BADGE01_GET, Route29_EventScript_HideTuscany
-	gettime
-	compare VAR_0x8003, DAY_TUESDAY
-	goto_if_ne Route29_EventScript_HideTuscany
-	clearflag FLAG_HIDE_ROUTE_29_TUSCANY
-	return
-
-Route29_EventScript_HideTuscany:
-	setflag FLAG_HIDE_ROUTE_29_TUSCANY
-	return
-
-Route29_MapScript2_Type2:
-	.2byte 0
-
-Route29_EventScript_Youngster::
-	msgbox Route29_Text_Youngster, MSGBOX_NPC
+Route29TuscanyCallback_TuscanyDisappears_Callback::
+	setflag FLAG_ROUTE_29_TUSCANY_OF_TUESDAY
 	end
 
-Route29_EventScript_LedgeGirl::
-	msgbox Route29_Text_LedgeGirl, MSGBOX_NPC
-	end
-
-Route29_EventScript_FatMan::
-	msgbox Route29_Text_FatMan, MSGBOX_NPC
-	end
-
-Route29_EventScript_WaitingMan::
+Route29_CatchingTutorialDudeScript::
 	lock
 	faceplayer
-	gettime
-	compare VAR_0x8002, TIME_NIGHT
-	goto_if_eq Route29_EventScript_ManWaitingForMorning
-	msgbox Route29_Text_WaitingForNight
-	release
-	end
-
-Route29_EventScript_ManWaitingForMorning::
-	msgbox Route29_Text_WaitingForMorning
-	release
-	end
-
-Route29_EventScript_DirectionSign::
-	msgbox Route29_Text_DirectionSign, MSGBOX_SIGN
-	end
-
-Route29_EventScript_Dude::
-	lock
-	faceplayer
-	specialvar VAR_RESULT, CrystalTutorialCurrentBoxSpace
+	specialvar VAR_RESULT, Crystal_GetBoxSpace
 	compare VAR_RESULT, 0
-	goto_if_eq Route29_EventScript_Dude_NothingToTeach
-	goto_if_set FLAG_LEARNED_TO_CATCH_POKEMON, Route29_EventScript_Dude_NothingToTeach
-	goto_if_unset FLAG_GAVE_MYSTERY_EGG_TO_ELM, Route29_EventScript_Dude_NothingToTeach
-	msgbox Route29_Text_Dude_HowAboutNow, MSGBOX_YESNO
-	compare VAR_RESULT, 0
-	goto_if_eq Route29_EventScript_Dude_CatchingTutorialRejected
+	goto_if_eq Route29_CatchingTutorialDudeScript_BoxFull
+	goto_if_set FLAG_LEARNED_TO_CATCH_POKEMON, Route29_CatchingTutorialDudeScript_BoxFull
+	goto_if_unset FLAG_GAVE_MYSTERY_EGG_TO_ELM, Route29_CatchingTutorialDudeScript_BoxFull
+	message Route29_CatchingTutorialRepeatText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route29_CatchingTutorialDudeScript_Declined
 	closemessage
-	special StartDudeTutorialBattle
-	waitstate
-	lock @ hack
-	msgbox Route29_Text_Dude_CatchingOutro
+	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
+	message Route29_CatchingTutorialDebriefText
+	waitmessage
+	waitbuttonpress
+	closemessage
 	setflag FLAG_LEARNED_TO_CATCH_POKEMON
-	release
+	releaseall
 	end
 
-Route29_EventScript_Dude_CatchingTutorialRejected:
-	msgbox Route29_Text_Dude_CatchingTutRejected
-	release
+Route29_CatchingTutorialDudeScript_BoxFull::
+	message Route29_CatchingTutorialBoxFullText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
 
-Route29_EventScript_Dude_NothingToTeach:
-	msgbox Route29_Text_PokemonInTheGrass
-	release
+
+Route29_CatchingTutorialDudeScript_Declined::
+	message Route29_CatchingTutorialDeclinedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
 
-Route29_EventScript_CatchingTutorial1::
+
+
+
+Route29CooltrainerMScript::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_DAY
+	goto_if_eq Route29CooltrainerMScript_day_morn
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_NIGHT
+	goto_if_eq Route29CooltrainerMScript_nite
+	goto Route29CooltrainerMScript_day_morn
+
+Route29CooltrainerMScript_day_morn::
+	message Route29CooltrainerMText_WaitingForNight
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route29CooltrainerMScript_nite::
+	message Route29CooltrainerMText_WaitingForMorning
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route29_TuscanyScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_PINK_BOW_FROM_TUSCANY, Route29_TuscanyTuesdayScript
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 2
+	goto_if_ne Route29_TuscanyNotTuesdayScript
+	goto_if_set FLAG_MET_TUSCANY_OF_TUESDAY, Route29_TuscanyScript_MetTuscany
+	message Route29_MeetTuscanyText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_MET_TUSCANY_OF_TUESDAY
+	goto Route29_TuscanyScript_MetTuscany
+
+Route29_TuscanyTuesdayScript::
+	message Route29_TuscanyTuesdayText
+	waitmessage
+	waitbuttonpress
+	goto Route29_TuscanyDoneScript
+
+Route29_TuscanyNotTuesdayScript::
+	message Route29_TuscanyNotTuesdayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route29_TuscanyScript_MetTuscany::
+	message Route29_TuscanyGivesGiftText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_PINK_BOW, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route29_TuscanyDoneScript
+	setflag FLAG_GOT_PINK_BOW_FROM_TUSCANY
+	message Route29_TuscanyGaveGiftText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route29_TuscanyDoneScript::
+	closemessage
+	releaseall
+	end
+
+
+
+
+Route29Tutorial1::
 	lockall
-	setvar VAR_TEMP_1, 0
-	turnobject 1, 2
-	playse SE_PIN
-	applymovement 1, Common_Movement_ExclamationMark
+	turnobject 1, DIR_NORTH
+	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
-	applymovement 1, Common_Movement_Delay48
+	applymovement 1, Route29_DudeMovementData1a
 	waitmovement 0
-	applymovement 1, Route29_Movement_DudeToPlayerTop
-	waitmovement 0
-	goto Route29_EventScript_CatchingTutorialMain
-
-Route29_Movement_DudeToPlayerTop:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	step_end
-
-Route29_EventScript_CatchingTutorial2::
-	lockall
-	setvar VAR_TEMP_1, 1
-	turnobject 1, 2
-	playse SE_PIN
-	applymovement 1, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement 1, Common_Movement_Delay48
-	waitmovement 0
-	applymovement 1, Route29_Movement_DudeToPlayerMiddleTop
-	waitmovement 0
-	goto Route29_EventScript_CatchingTutorialMain
-
-Route29_Movement_DudeToPlayerMiddleTop:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	step_end
-
-Route29_EventScript_CatchingTutorial3::
-	lockall
-	setvar VAR_TEMP_1, 2
-	turnobject 1, 2
-	playse SE_PIN
-	applymovement 1, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement 1, Common_Movement_Delay48
-	waitmovement 0
-	applymovement 1, Route29_Movement_DudeToPlayerMiddleBottom
-	waitmovement 0
-	goto Route29_EventScript_CatchingTutorialMain
-
-Route29_Movement_DudeToPlayerMiddleBottom:
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	step_end
-
-Route29_EventScript_CatchingTutorial4::
-	lockall
-	setvar VAR_TEMP_1, 3
-	turnobject 1, 2
-	playse SE_PIN
-	applymovement 1, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement 1, Common_Movement_Delay48
-	waitmovement 0
-	applymovement 1, Route29_Movement_DudeToPlayerBottom
-	waitmovement 0
-	goto Route29_EventScript_CatchingTutorialMain
-
-Route29_Movement_DudeToPlayerBottom:
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	step_end
-
-Route29_EventScript_CatchingTutorialMain:
-	textcolor MSG_COLOR_BLUE
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	setflag FLAG_DUDE_TALKED_TO_YOU
-	setvar VAR_ROUTE29_STATE, 2
-	msgbox Route29_Text_Dude_CatchingIntro, MSGBOX_YESNO
-	compare VAR_RESULT, 0
-	goto_if_eq Route29_EventScript_CatchingTutorialRejected
+	message Route29_CatchingTutorialIntroText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route29_Script_RefusedTutorial1
 	closemessage
-	compare VAR_TEMP_1, 0
-	call_if_eq Route29_EventScript_DudeAndPlayerWalkFromTop
-	compare VAR_TEMP_1, 1
-	call_if_eq Route29_EventScript_DudeAndPlayerWalkFromMiddleTop
-	compare VAR_TEMP_1, 2
-	call_if_eq Route29_EventScript_DudeAndPlayerWalkFromMiddleBottom
-	compare VAR_TEMP_1, 3
-	call_if_eq Route29_EventScript_DudeAndPlayerWalkFromBottom
-	special StartDudeTutorialBattle
-	waitstate
-	turnobject 1, 2
-	msgbox Route29_Text_Dude_CatchingOutro
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
+	applymovement 1, Route29_DudeMovementData1b
+	waitmovement 0
+	special Crystal_StopFollow
+	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
+	turnobject 1, DIR_NORTH
+	message Route29_CatchingTutorialDebriefText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_ROUTE_29, SCENE_ROUTE29_NOOP
 	setflag FLAG_LEARNED_TO_CATCH_POKEMON
 	releaseall
 	end
 
-Route29_EventScript_DudeAndPlayerWalkFromTop:
-	applymovement OBJ_EVENT_ID_PLAYER, Route29_Movement_PlayerFromTop
-	applymovement 1, Route29_Movement_DudeFromTop
-	waitmovement 0
-	return
-
-Route29_Movement_PlayerFromTop:
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
+Route29_DudeMovementData1a:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_right
 	step_end
 
-Route29_EventScript_DudeAndPlayerWalkFromMiddleTop:
-	applymovement OBJ_EVENT_ID_PLAYER, Route29_Movement_PlayerFromMiddleTop
-	applymovement 1, Route29_Movement_DudeFromMiddleTop
-	waitmovement 0
-	return
 
-Route29_Movement_PlayerFromMiddleTop:
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	step_end
-
-Route29_EventScript_DudeAndPlayerWalkFromMiddleBottom:
-	applymovement OBJ_EVENT_ID_PLAYER, Route29_Movement_PlayerFromMiddleBottom
-	applymovement 1, Route29_Movement_DudeFromMiddleBottom
-	waitmovement 0
-	return
-
-Route29_Movement_PlayerFromMiddleBottom:
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	step_end
-
-Route29_EventScript_DudeAndPlayerWalkFromBottom:
-	applymovement OBJ_EVENT_ID_PLAYER, Route29_Movement_PlayerFromBottom
-	applymovement 1, Route29_Movement_DudeFromBottom
-	waitmovement 0
-	return
-
-Route29_Movement_PlayerFromBottom:
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	step_end
-
-Route29_EventScript_CatchingTutorialRejected:
-	msgbox Route29_Text_Dude_CatchingTutRejected
+Route29_Script_RefusedTutorial1::
+	message Route29_CatchingTutorialDeclinedText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	compare VAR_TEMP_1, 0
-	call_if_eq Route29_EventScript_DudeWalkBackFromTop
-	compare VAR_TEMP_1, 1
-	call_if_eq Route29_EventScript_DudeWalkBackFromMiddleTop
-	compare VAR_TEMP_1, 2
-	call_if_eq Route29_EventScript_DudeWalkBackFromMiddleBottom
-	compare VAR_TEMP_1, 3
-	call_if_eq Route29_EventScript_DudeWalkBackFromBottom
+	applymovement 1, Route29_DudeMovementData1b
+	waitmovement 0
+	setvar VAR_SCENE_ROUTE_29, SCENE_ROUTE29_NOOP
 	releaseall
 	end
 
-Route29_EventScript_DudeWalkBackFromTop:
-	applymovement 1, Route29_Movement_DudeFromTop
-	waitmovement 0
-	return
-
-Route29_Movement_DudeFromTop:
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
-
-Route29_EventScript_DudeWalkBackFromMiddleTop:
-	applymovement 1, Route29_Movement_DudeFromMiddleTop
-	waitmovement 0
-	return
-
-Route29_Movement_DudeFromMiddleTop:
+Route29_DudeMovementData1b:
 	walk_left
 	walk_left
 	walk_down
@@ -347,12 +233,58 @@ Route29_Movement_DudeFromMiddleTop:
 	walk_down
 	step_end
 
-Route29_EventScript_DudeWalkBackFromMiddleBottom:
-	applymovement 1, Route29_Movement_DudeFromMiddleBottom
+Route29Tutorial2::
+	lockall
+	turnobject 1, DIR_NORTH
+	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
-	return
+	applymovement 1, Route29_DudeMovementData2a
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	setflag FLAG_DUDE_TALKED_TO_YOU
+	message Route29_CatchingTutorialIntroText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route29_Script_RefusedTutorial2
+	closemessage
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
+	applymovement 1, Route29_DudeMovementData2b
+	waitmovement 0
+	special Crystal_StopFollow
+	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
+	turnobject 1, DIR_NORTH
+	message Route29_CatchingTutorialDebriefText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setvar VAR_SCENE_ROUTE_29, SCENE_ROUTE29_NOOP
+	setflag FLAG_LEARNED_TO_CATCH_POKEMON
+	releaseall
+	end
 
-Route29_Movement_DudeFromMiddleBottom:
+Route29_DudeMovementData2a:
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	step_end
+
+Route29_Script_RefusedTutorial2::
+	message Route29_CatchingTutorialDeclinedText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 1, Route29_DudeMovementData2b
+	waitmovement 0
+	setvar VAR_SCENE_ROUTE_29, SCENE_ROUTE29_NOOP
+	releaseall
+	end
+
+Route29_DudeMovementData2b:
 	walk_left
 	walk_left
 	walk_down
@@ -360,68 +292,4 @@ Route29_Movement_DudeFromMiddleBottom:
 	walk_down
 	step_end
 
-Route29_EventScript_DudeWalkBackFromBottom:
-	applymovement 1, Route29_Movement_DudeFromBottom
-	waitmovement 0
-	return
-
-Route29_Movement_DudeFromBottom:
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	step_end
-
-Route29_Text_Youngster:
-	.string "Yo.\n"
-	.string "How are your POKéMON?\p"
-	.string "If they're weak and not ready for\n"
-	.string "battle, keep out of the grass.$"
-
-Route29_Text_LedgeGirl:
-	.string "See those ledges?\n"
-	.string "It's scary to jump off them.\p"
-	.string "But you can go to NEW BARK without\n"
-	.string "walking through the grass.$"
-
-Route29_Text_FatMan:
-	.string "I wanted to take a break, so I\n"
-	.string "saved to record my progress.$"
-
-Route29_Text_WaitingForNight:
-	.string "I'm waiting for POKéMON that appear\n"
-	.string "only at night.$"
-
-Route29_Text_WaitingForMorning:
-	.string "I'm waiting for POKéMON that appear\n"
-	.string "only in the morning.$"
-
-Route29_Text_PokemonInTheGrass:
-	.string "POKéMON hide in the grass.\n"
-	.string "Who knows when they'll pop out…$"
-
-Route29_Text_Dude_CatchingIntro:
-	.string "I've seen you a couple times.\n"
-	.string "How many POKéMON have you caught?\p"
-	.string "Would you like me to show you how\n"
-	.string "to catch POKéMON?$"
-
-Route29_Text_Dude_CatchingOutro:
-	.string "That's how you do it.\p"
-	.string "If you weaken them first, POKéMON\n"
-	.string "are easier to catch.$"
-
-Route29_Text_Dude_HowAboutNow:
-	.string "Huh? You want me to show you how\n"
-	.string "to catch POKéMON?$"
-
-Route29_Text_Dude_CatchingTutRejected:
-	.string "Oh.\n"
-	.string "Fine, then.\p"
-	.string "Anyway, if you want to catch\n"
-	.string "POKéMON, you have to walk a lot.$"
-
-Route29_Text_DirectionSign:
-	.string "ROUTE 29\n"
-	.string "CHERRYGROVE CITY - NEW BARK TOWN$"
 `

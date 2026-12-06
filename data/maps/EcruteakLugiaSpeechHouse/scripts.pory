@@ -1,0 +1,21 @@
+// Converted from pret/pokecrystal maps/EcruteakLugiaSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts EcruteakLugiaSpeechHouse_MapScripts {
+}
+
+script EcruteakLugiaSpeechHouseGrampsScript {
+    msgbox(EcruteakLugiaSpeechHouse_Text_EcruteakLugiaSpeechHouseGrampsText, MSGBOX_NPC)
+}
+
+script EcruteakLugiaSpeechHouseYoungsterScript {
+    msgbox(EcruteakLugiaSpeechHouse_Text_EcruteakLugiaSpeechHouseYoungsterText, MSGBOX_NPC)
+}
+
+raw `
+EcruteakLugiaSpeechHouse_LugiaSpeechHouseRadio::
+	lockall
+	goto Crystal_Std_Radio2Script
+
+`

@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/TinTower5F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts TinTower5F_MapScripts {
+}
+
+script TinTower5FRareCandy {
+    finditem(ITEM_RARE_CANDY)
+}

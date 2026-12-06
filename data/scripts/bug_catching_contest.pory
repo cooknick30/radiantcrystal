@@ -5,7 +5,7 @@ script EventScript_BugContest_WhiteOut {
 
 script EventScript_RanOutOfParkBalls {
     setvar(VAR_BUG_CATCHING_CONTEST_STATE, 2)
-    setwarp(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 0, -1, -1)
+    setwarp(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4)
 }
 
 script EventScript_CaughtButRanOutOfParkBalls {
@@ -27,7 +27,7 @@ script EventScript_BugCatchingContestTimeExpired {
 script EventScript_WarpOutOfBugCatchingContestHeal {
     special(HealPlayerParty)
     setvar(VAR_BUG_CATCHING_CONTEST_STATE, 2)
-    warpsilent(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 0, -1, -1)
+    warpsilent(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4)
     waitstate
 }
 
@@ -48,9 +48,8 @@ script BugCatchingContest_StartMenuPrompt {
 }
 
 script EventScript_WarpOutOfBugCatchingContest {
-    setvar(VAR_BUG_CATCHING_CONTEST_STATE, 2)
-    warp(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 0, -1, -1)
-    waitstate
+    // The gatehouse is Crystal's (porting/crystal_port): run Crystal's results ceremony.
+    goto(Crystal_EventScript_BugContestWarpToResults)
 }
 
 script BugCatchingContest_EventScript_Officer_EnterContest {

@@ -161,6 +161,12 @@ SUBDIRS  := $(sort $(dir $(OBJS)))
 
 AUTO_GEN_TARGETS :=
 
+# Crystal's dialogue is not stored in this repository. It is read at build time
+# from your own pokecrystal checkout (see porting/crystal_port/build_text.py).
+CRYSTAL_DIR ?= ../pokecrystal
+CRYSTAL_TEXT := data/text/crystal_text.inc
+AUTO_GEN_TARGETS += $(CRYSTAL_TEXT)
+
 $(shell mkdir -p $(SUBDIRS))
 
 all: rom
@@ -229,6 +235,8 @@ include songs.mk
 $(CRY_SUBDIR)/%.bin: $(CRY_SUBDIR)/%.aif ; $(AIF) $< $@ --compress
 sound/%.bin: sound/%.aif ; $(AIF) $< $@
 data/%.inc: data/%.pory; $(SCRIPT) -i $< -o $@
+$(CRYSTAL_TEXT): porting/crystal_port/text_labels.tsv porting/crystal_port/build_text.py
+	python3 porting/crystal_port/build_text.py --crystal "$(CRYSTAL_DIR)" --labels $< --out $@
 
 ifeq ($(DEBUG),1)
 override CFLAGS += -g

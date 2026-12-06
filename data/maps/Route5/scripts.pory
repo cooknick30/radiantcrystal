@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/Route5.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route5_MapScripts {
+}
+
+script Route5PokefanMScript {
+    msgbox(Route5_Text_Route5PokefanMText, MSGBOX_NPC)
+}
+
+script Route5UndergroundPathSign {
+    msgbox(Route5_Text_Route5UndergroundPathSignText, MSGBOX_SIGN)
+}
+
+script HouseForSaleSign {
+    msgbox(Route5_Text_HouseForSaleSignText, MSGBOX_SIGN)
+}

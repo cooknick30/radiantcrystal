@@ -1,616 +1,619 @@
 Route36_NationalParkGatehouse_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD
-	map_script MAP_SCRIPT_ON_TRANSITION, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_TRANSITION, Route36NationalParkGate_EngineTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD:
-	gettime
-	compare VAR_BUG_CATCHING_CONTEST_STATE, 2
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_1
-	compare VAR_BUG_CATCHING_CONTEST_STATE, 1
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_2
-	compare VAR_0x8003, DAY_TUESDAY
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_6
-	compare VAR_0x8003, DAY_THURSDAY
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_6
-	compare VAR_0x8003, DAY_SATURDAY
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_6
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_3:
-	setflag FLAG_TEMP_12
-	setflag FLAG_TEMP_13
-	return
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_1:
-	setflag FLAG_TEMP_12
-	return
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_2:
-	setflag FLAG_TEMP_11
-	setflag FLAG_TEMP_13
-	return
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_6:
-	goto_if_unset FLAG_DAILY_BUG_CATCHING_CONTEST, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_2
-	goto Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_LOAD_3
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	compare VAR_BUG_CATCHING_CONTEST_STATE, 0
-	goto_if_ne Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	special SetAwardsCeremonyBugContestObjectEventGraphics
-	return
-
 Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_BUG_CATCHING_CONTEST_STATE, 1, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0
-	map_script_2 VAR_BUG_CATCHING_CONTEST_STATE, 2, Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_1
+	map_script_2 VAR_BUG_CATCHING_CONTEST_STATE, 2, Crystal_EventScript_BugContestAfterWarp
+	map_script_2 VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_LEAVE_CONTEST_EARLY, Route36NationalParkGateLeaveContestEarlyScene
 	.2byte 0
 
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0:
+
+Route36NationalParkGateLeaveContestEarlyScene::
 	lockall
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_NationalParkGatehouse_Movement_EndContestPlayerMovement
-	waitmovement 0
-	textcolor MSG_COLOR_BLUE
-	specialvar VAR_RESULT, CopyBugCatchingContestRemainingMinutesToVar1
-	compare VAR_RESULT, 0
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_2
-	compare VAR_RESULT, 1
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_3
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_1:
-	compare VAR_RESULT, YES
-	goto_if_eq Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_7
-	msgbox BugCatchingContest_Text_Officer_GetBackOutside
+	goto Route36NationalParkGateLeavingContestEarlyScript
+
+Route36NationalParkGateLeavingContestEarlyScript::
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	specialvar VAR_RESULT, Crystal_GetContestMinutes
+	addvar VAR_RESULT, 1
+	buffernumberstring 0, VAR_RESULT
+	message Route36NationalParkGateOfficer1WantToFinishText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGateLeavingContestEarlyScript_GoBackToContest
+	message Route36NationalParkGateOfficer1WaitHereForAnnouncementText
+	waitmessage
+	waitbuttonpress
 	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_NationalParkGatehouse_Movement_EnterContestFromBelow
+	fadescreen FADE_TO_BLACK
+	call Route36NationalParkGateLeavingContestEarlyScript_CopyContestants_Call
+	removeobject 1
+	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	addobject 12
+	applymovement OBJ_EVENT_ID_PLAYER, Route36NationalParkGatePlayerWaitWithContestantsMovement
 	waitmovement 0
-	warp MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, 2, -1, -1
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	goto Crystal_Std_BugContestResultsScript
+
+
+Route36NationalParkGateLeavingContestEarlyScript_GoBackToContest::
+	message Route36NationalParkGateOfficer1OkGoFinishText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	playse SE_EXIT
+	fadescreen FADE_TO_WHITE
+	waitse
+	warp MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, 255, 33, 18
 	waitstate
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_6:
 	releaseall
-	return
+	end
 
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_2:
-	msgbox BugCatchingContest_Text_Officer_DoYouWantToFinishOneMinute, MSGBOX_YESNO
-	goto Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_1
 
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_3:
-	msgbox BugCatchingContest_Text_Officer_DoYouWantToFinishMinutes, MSGBOX_YESNO
-	goto Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_1
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_7:
-	msgbox Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_Text_0
-	closemessage
-	setvar VAR_BUG_CATCHING_CONTEST_STATE, 3
-	fadescreen 1
-	special SpawnCameraObject
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_NationalParkGatehouse_Movement_MoveToPlayerSpot
-	addobject 1
+Route36NationalParkGateLeavingContestEarlyScript_CopyContestants_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_1A, Route36NationalParkGateLeavingContestEarlyScript_Not1_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_1B
 	addobject 2
-	addobject 3
-	addobject 4
-	addobject 5
-	addobject 6
-	removeobject 7
-	applymovement OBJ_EVENT_ID_CAMERA, Route36_NationalParkGatehouse_Movement_CameraPanRight
-	waitmovement 0
-	special RemoveCameraObject
-	fadescreen 0
-	call Route36_NationalParkGatehouse_EventScript_AwardsCeremony
-	goto Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_6
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not1_Call
 
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_1:
-	lockall
-	special SpawnCameraObject
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_NationalParkGatehouse_Movement_EnterAwardsCeremony
-	applymovement OBJ_EVENT_ID_CAMERA, Route36_NationalParkGatehouse_Movement_CameraPanRight
-	waitmovement 0
-	special RemoveCameraObject
-	call Route36_NationalParkGatehouse_EventScript_AwardsCeremony
-	releaseall
-	return
-
-
-Route36_NationalParkGatehouse_Movement_EndContestPlayerMovement:
-	face_up
-	step_end
-
-Route36_NationalParkGatehouse_Movement_MoveToPlayerSpot:
+Route36NationalParkGatePlayerWaitWithContestantsMovement:
+	walk_fast_down
 	walk_fast_right
 	face_up
 	step_end
 
-Route36_NationalParkGatehouse_Movement_EnterAwardsCeremony:
-	walk_right
-	face_up
-	step_end
 
-Route36_NationalParkGatehouse_Movement_CameraPanRight:
-	walk_right
-	walk_right
-	walk_right
-	step_end
+Route36NationalParkGateLeavingContestEarlyScript_Not1_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_2A, Route36NationalParkGateLeavingContestEarlyScript_Not2_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_2B
+	addobject 3
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not2_Call
 
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony::
-	special DetermineBugCatchingContestStandings
-	textcolor MSG_COLOR_BLUE
-	message Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_0
-	waitmessage
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_1
-	setvar VAR_0x8004, 3
-	special BuildBugContestPlacementString
-	message gStringVar4
-	waitmessage
-	playfanfare MUS_SLOTS_WIN
-	waitfanfare
-	special CopyBugContestPlacementScoreToVar1
-	msgbox Route36_NationalParkGatehouse_Text_TheScoreWas
-	setvar VAR_0x8004, 2
-	special BuildBugContestPlacementString
-	message gStringVar4
-	waitmessage
-	playfanfare MUS_SLOTS_WIN
-	waitfanfare
-	special CopyBugContestPlacementScoreToVar1
-	msgbox Route36_NationalParkGatehouse_Text_TheScoreWas
-	setvar VAR_0x8004, 1
-	special BuildBugContestPlacementString
-	message gStringVar4
-	waitmessage
-	special GetWinningBugContestSpecies
-	compare VAR_0x8005, FALSE
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_AwardsCeremony_2
-	delay 10
-	playse SE_SHINY
-	showmonpic VAR_0x8004, 10, 3, TRUE
-	waitse
-	message Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_2
-	waitmessage
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_1:
-	playfanfare MUS_EVOLVED
-	waitfanfare
-	waitbuttonpress
-	setvar VAR_0x8004, 1
-	special CopyBugContestPlacementScoreToVar1
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_3
-	hidemonpic
-	specialvar VAR_RESULT, GetPlayerBugContestPlace
-	switch VAR_RESULT
-	case 1, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_7
-	case 2, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_8
-	case 3, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_9
-	setvar VAR_BUG_CONTEST_PRIZE, ITEM_ORAN_BERRY
-	bufferitemname 0, VAR_BUG_CONTEST_PRIZE
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_7
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_5:
-	giveitem VAR_BUG_CONTEST_PRIZE
-	compare VAR_RESULT, FALSE
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_AwardsCeremony_12
-	setvar VAR_BUG_CONTEST_PRIZE, ITEM_NONE
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_11:
-	specialvar VAR_RESULT, GetPlayerBugContestPlace
-	switch VAR_RESULT
-	case 1, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_17
-	case 2, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_17
-	case 3, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_17
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_10
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_15:
-	goto_if_set FLAG_LEFT_MONS_WITH_CONTEST_OFFICER, Route36_NationalParkGatehouse_EventScript_AwardsCeremony_20
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_19:
-	special GiveCaughtBugCatchingContestMon
-	bufferspeciesname 0, VAR_0x8004
-	textcolor MSG_COLOR_SYS
+Route36NationalParkGateLeavingContestEarlyScript_Not2_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_3A, Route36NationalParkGateLeavingContestEarlyScript_Not3_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_3B
+	addobject 4
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not3_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not3_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_4A, Route36NationalParkGateLeavingContestEarlyScript_Not4_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_4B
+	addobject 5
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not4_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not4_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_5A, Route36NationalParkGateLeavingContestEarlyScript_Not5_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_5B
+	addobject 6
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not5_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not5_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_6A, Route36NationalParkGateLeavingContestEarlyScript_Not6_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_6B
+	addobject 7
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not6_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not6_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_7A, Route36NationalParkGateLeavingContestEarlyScript_Not7_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_7B
+	addobject 8
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not7_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not7_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_8A, Route36NationalParkGateLeavingContestEarlyScript_Not8_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_8B
+	addobject 9
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not8_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not8_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_9A, Route36NationalParkGateLeavingContestEarlyScript_Not9_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_9B
+	addobject 10
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not9_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not9_Call::
+	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_10A, Route36NationalParkGateLeavingContestEarlyScript_Not10_Call
+	clearflag FLAG_BUG_CATCHING_CONTESTANT_10B
+	addobject 11
+	goto Route36NationalParkGateLeavingContestEarlyScript_Not10_Call
+
+Route36NationalParkGateLeavingContestEarlyScript_Not10_Call::
+	return
+
+Route36NationalParkGateCheckIfContestRunningCallback_Callback::
+	goto_if_set FLAG_ENGINE_BUG_CONTEST_TIMER, Route36NationalParkGateCheckIfContestRunningCallback_BugContestIsRunning_Callback
+	setvar VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_NOOP
+	end
+
+Route36NationalParkGateCheckIfContestRunningCallback_BugContestIsRunning_Callback::
+	setvar VAR_SCENE_ROUTE_36_NATIONAL_PARK_GATE, SCENE_ROUTE36NATIONALPARKGATE_LEAVE_CONTEST_EARLY
+	end
+
+Route36NationalParkGateCheckIfContestAvailableCallback_Callback::
+	goto_if_set FLAG_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE, Route36NationalParkGateCheckIfContestAvailableCallback_Return_Callback
+	specialvar VAR_RESULT, Crystal_GetWeekday
+	compare VAR_RESULT, 2
+	goto_if_eq Route36NationalParkGateCheckIfContestAvailableCallback_SetContestOfficer_Callback
+	compare VAR_RESULT, 4
+	goto_if_eq Route36NationalParkGateCheckIfContestAvailableCallback_SetContestOfficer_Callback
+	compare VAR_RESULT, 6
+	goto_if_eq Route36NationalParkGateCheckIfContestAvailableCallback_SetContestOfficer_Callback
+	goto_if_set FLAG_ENGINE_BUG_CONTEST_TIMER, Route36NationalParkGateCheckIfContestAvailableCallback_SetContestOfficer_Callback
+	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
+	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	end
+
+Route36NationalParkGateCheckIfContestAvailableCallback_Return_Callback::
+	end
+
+Route36NationalParkGateCheckIfContestAvailableCallback_SetContestOfficer_Callback::
+	clearflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
+	setflag FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	goto Route36NationalParkGateCheckIfContestAvailableCallback_Return_Callback
+
+Route36NationalParkGate_MAP_SCRIPT_ON_TRANSITION_Chain::
+	call Route36NationalParkGateCheckIfContestRunningCallback_Callback_Ret
+	goto Route36NationalParkGateCheckIfContestAvailableCallback_Callback
+
+Route36NationalParkGateCheckIfContestRunningCallback_Callback_Ret::
+	call Route36NationalParkGateCheckIfContestRunningCallback_Callback
+	return
+
+Route36NationalParkGate_EngineTransition::
+	call Crystal_EventScript_BugContestGateTransition
+	goto Route36NationalParkGate_MAP_SCRIPT_ON_TRANSITION_Chain
+
+Route36NationalParkGate_Route36OfficerScriptContest::
+	lock
+	specialvar VAR_RESULT, Crystal_GetWeekday
 	compare VAR_RESULT, 0
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_AwardsCeremony_23
+	goto_if_eq Route36NationalParkGate__ContestNotOn
 	compare VAR_RESULT, 1
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_AwardsCeremony_24
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_22:
-	special EndBugCatchingContest
-	clearflag FLAG_IN_BUG_CATCHING_CONTEST
-	setvar VAR_BUG_CATCHING_CONTEST_STATE, 0
-	closemessage
-	fadedefaultbgm
-	special SpawnCameraObject
-	applymovement OBJ_EVENT_ID_CAMERA, Route36_NationalParkGatehouse_Movement_CameraPanLeft
-	waitmovement 0
-	special RemoveCameraObject
-	return
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_2:
-	showmonpic VAR_0x8004, 10, 3
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_1
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_7:
-	setvar VAR_BUG_CONTEST_PRIZE, ITEM_SUN_STONE
-	bufferitemname 0, VAR_BUG_CONTEST_PRIZE
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_4
-	setflag FLAG_TEMP_1
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_5
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_8:
-	setvar VAR_BUG_CONTEST_PRIZE, ITEM_EVERSTONE
-	bufferitemname 0, VAR_BUG_CONTEST_PRIZE
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_5
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_5
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_9:
-	setvar VAR_BUG_CONTEST_PRIZE, ITEM_SITRUS_BERRY
-	bufferitemname 0, VAR_BUG_CONTEST_PRIZE
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_6
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_5
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_12:
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_8
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_11
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_17:
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_9
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_15
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_20:
-	msgbox Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_11
-	call EventScript_ReturnBugCatchingContestMons
+	goto_if_eq Route36NationalParkGate__ContestNotOn
+	compare VAR_RESULT, 3
+	goto_if_eq Route36NationalParkGate__ContestNotOn
+	compare VAR_RESULT, 5
+	goto_if_eq Route36NationalParkGate__ContestNotOn
+	faceplayer
+	goto_if_set FLAG_ENGINE_DAILY_BUG_CONTEST, Route36NationalParkGate_Route36Officer_ContestHasConcluded
+	call Route36NationalParkGate_Route36ParkGate_DayToText_Call
+	message Route36NationalParkGateOfficer1AskToParticipateText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_DecidedNotToJoinContest
+	getpartysize
+	compare VAR_RESULT, 1
+	goto_if_gt Route36NationalParkGate_Route36OfficerScriptContest_LeaveMonsWithOfficer
+	specialvar VAR_RESULT, Crystal_ContestDropOffMons
 	clearflag FLAG_LEFT_MONS_WITH_CONTEST_OFFICER
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_19
+	goto Route36NationalParkGate_Route36OfficerScriptContest_ResumeStartingContest
 
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_23:
-	msgbox Route36_NationalParkGatehouse_Text_NicknameCaughtMon, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_AwardsCeremony_27
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_22
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_24:
-	msgbox Route36_NationalParkGatehouse_Text_NicknameCaughtMon, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_AwardsCeremony_30
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_29:
-	copyvar VAR_TEMP_1, VAR_0x8004
-	call Common_EventScript_TransferredToPC
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_22
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_27:
-	call Common_EventScript_GetGiftMonPartySlot
-	call Common_EventScript_NameReceivedPartyMon
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_22
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_30:
-	call Common_EventScript_NameReceivedBoxMon
-	goto Route36_NationalParkGatehouse_EventScript_AwardsCeremony_29
-
-
-Route36_NationalParkGatehouse_Movement_CameraPanLeft:
-	walk_left
-	walk_left
-	step_end
-
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer::
-	lock
+Route36NationalParkGate__ContestNotOn::
 	faceplayer
-	compare VAR_BUG_CONTEST_PRIZE, ITEM_NONE
-	goto_if_ne Route36_NationalParkGatehouse_EventScript_BugContestOfficer_2
-	goto_if_set FLAG_DAILY_BUG_CATCHING_CONTEST, Route36_NationalParkGatehouse_EventScript_BugContestOfficer_3
-	gettime
-	compare VAR_0x8003, DAY_TUESDAY
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_BugContestOfficer_7
-	compare VAR_0x8003, DAY_THURSDAY
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_BugContestOfficer_7
-	compare VAR_0x8003, DAY_SATURDAY
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_BugContestOfficer_7
-	msgbox Route36_NationalParkGatehouse_Text_Officer_NoContest
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_1:
-	release
-	return
+	message Route36NationalParkGateOfficer1SomeMonOnlySeenInParkText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_2:
-	call BugCatchingContest_EventScript_Officer_GivePrizeItem
-	goto Route36_NationalParkGatehouse_EventScript_BugContestOfficer_1
+Route36NationalParkGate_Route36Officer_ContestHasConcluded::
+	goto_if_set FLAG_CONTEST_OFFICER_HAS_SUN_STONE, Route36NationalParkGate_Route36Officer_ContestHasConcluded_Sunstone
+	goto_if_set FLAG_CONTEST_OFFICER_HAS_EVERSTONE, Route36NationalParkGate_Route36Officer_ContestHasConcluded_Everstone
+	goto_if_set FLAG_CONTEST_OFFICER_HAS_GOLD_BERRY, Route36NationalParkGate_Route36Officer_ContestHasConcluded_GoldBerry
+	goto_if_set FLAG_CONTEST_OFFICER_HAS_BERRY, Route36NationalParkGate_Route36Officer_ContestHasConcluded_Berry
+	message Route36NationalParkGateOfficer1ContestIsOverText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_3:
-	msgbox BugCatchingContest_Text_Officer_ContestIsOver
-	goto Route36_NationalParkGatehouse_EventScript_BugContestOfficer_1
+Route36NationalParkGate_Route36ParkGate_DayToText_Call::
+	goto Crystal_Std_DayToTextScript_Call
 
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_7:
-	call BugCatchingContest_EventScript_Officer_EnterContest
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route36_NationalParkGatehouse_EventScript_BugContestOfficer_14
-	goto Route36_NationalParkGatehouse_EventScript_BugContestOfficer_1
 
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_14:
-	switch VAR_FACING
-	case DIR_NORTH, Route36_NationalParkGatehouse_EventScript_BugContestOfficer_18
-	applymovement 7, Route36_NationalParkGatehouse_Movement_OfficerWatchPlayerEnterFromRight
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_NationalParkGatehouse_Movement_EnterContestFromRight
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_16:
-	waitmovement 0
-	warp MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, 2, -1, -1
+Route36NationalParkGate_Route36OfficerScriptContest_DecidedNotToJoinContest::
+	message Route36NationalParkGateOfficer1TakePartInFutureText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_Route36OfficerScriptContest_LeaveMonsWithOfficer::
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_lt Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons
+	specialvar VAR_RESULT, Crystal_GetBoxSpace
+	compare VAR_RESULT, 0
+	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_BoxFull
+	goto Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons
+
+Route36NationalParkGate_Route36OfficerScriptContest_ResumeStartingContest::
+	setflag FLAG_ENGINE_BUG_CONTEST_TIMER
+	fadedefaultbgm
+	message Route36NationalParkGateOfficer1GiveParkBallsText
+	waitmessage
+	waitbuttonpress
+	waitse
+	message Route36NationalParkGatePlayerReceivedParkBallsText
+	waitmessage
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	message Route36NationalParkGateOfficer1ExplainsRulesText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_ENGINE_BUG_CONTEST_TIMER
+	special Crystal_GiveParkBalls
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	playse SE_EXIT
+	fadescreen FADE_TO_WHITE
+	waitse
+	special Crystal_SelectRandomBugContestContestants
+	warp MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, 255, 33, 18
 	waitstate
-	goto Route36_NationalParkGatehouse_EventScript_BugContestOfficer_1
-
-Route36_NationalParkGatehouse_EventScript_BugContestOfficer_18:
-	applymovement OBJ_EVENT_ID_PLAYER, Route36_NationalParkGatehouse_Movement_EnterContestFromBelow
-	goto Route36_NationalParkGatehouse_EventScript_BugContestOfficer_16
+	releaseall
+	end
 
 
-Route36_NationalParkGatehouse_Movement_EnterContestFromBelow:
-	face_left
-	step_end
+Route36NationalParkGate_Route36Officer_ContestHasConcluded_Sunstone::
+	message Route36NationalParkGateOfficer1HeresThePrizeText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_SUN_STONE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGate_Route36Officer_ContestHasConcluded_BagFull
+	clearflag FLAG_CONTEST_OFFICER_HAS_SUN_STONE
+	closemessage
+	releaseall
+	end
 
-Route36_NationalParkGatehouse_Movement_EnterContestFromRight:
-	walk_down
-	walk_left
-	step_end
+Route36NationalParkGate_Route36Officer_ContestHasConcluded_Everstone::
+	message Route36NationalParkGateOfficer1HeresThePrizeText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_EVERSTONE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGate_Route36Officer_ContestHasConcluded_BagFull
+	clearflag FLAG_CONTEST_OFFICER_HAS_EVERSTONE
+	closemessage
+	releaseall
+	end
 
-Route36_NationalParkGatehouse_Movement_OfficerWatchPlayerEnterFromRight:
-	walk_in_place_fastest_down
-	step_end
+Route36NationalParkGate_Route36Officer_ContestHasConcluded_GoldBerry::
+	message Route36NationalParkGateOfficer1HeresThePrizeText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_GOLD_BERRY, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGate_Route36Officer_ContestHasConcluded_BagFull
+	clearflag FLAG_CONTEST_OFFICER_HAS_GOLD_BERRY
+	closemessage
+	releaseall
+	end
 
-Route36_NationalParkGatehouse_BehindCounterOfficer::
+Route36NationalParkGate_Route36Officer_ContestHasConcluded_Berry::
+	message Route36NationalParkGateOfficer1HeresThePrizeText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_BERRY, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGate_Route36Officer_ContestHasConcluded_BagFull
+	clearflag FLAG_CONTEST_OFFICER_HAS_BERRY
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_Route36OfficerScriptContest_ContinueLeavingMons::
+	specialvar VAR_RESULT, Crystal_CheckFirstMonIsEgg
+	compare VAR_RESULT, 1
+	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_FirstMonIsEgg
+	message Route36NationalParkGateOfficer1AskToUseFirstMonText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route36NationalParkGate_Route36OfficerScriptContest_RefusedToLeaveMons
+	specialvar VAR_RESULT, Crystal_ContestDropOffMons
+	compare VAR_RESULT, FALSE
+	goto_if_ne Route36NationalParkGate_Route36OfficerScriptContest_FirstMonIsFainted
+	setflag FLAG_LEFT_MONS_WITH_CONTEST_OFFICER
+	message Route36NationalParkGateOfficer1WellHoldYourMonText
+	waitmessage
+	waitbuttonpress
+	message Route36NationalParkGatePlayersMonLeftWithHelperText
+	waitmessage
+	playse SE_SELECT
+	waitse
+	waitbuttonpress
+	goto Route36NationalParkGate_Route36OfficerScriptContest_ResumeStartingContest
+
+Route36NationalParkGate_Route36OfficerScriptContest_BoxFull::
+	message Route36NationalParkGateOfficer1MakeRoomText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+Route36NationalParkGate_Route36Officer_ContestHasConcluded_BagFull::
+	message Route36NationalParkGateOfficer1WellHoldPrizeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_Route36OfficerScriptContest_FirstMonIsEgg::
+	message Route36NationalParkGateOfficer1EggAsFirstMonText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route36NationalParkGate_Route36OfficerScriptContest_RefusedToLeaveMons::
+	message Route36NationalParkGateOfficer1ChooseMonAndComeBackText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_Route36OfficerScriptContest_FirstMonIsFainted::
+	message Route36NationalParkGateOfficer1FirstMonCantBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+
+
+
+Route36NationalParkGate_BugCatchingContestant1BScript::
 	lock
 	faceplayer
-	compare VAR_BUG_CONTEST_PRIZE, ITEM_NONE
-	goto_if_ne Route36_NationalParkGatehouse_BehindCounterOfficer_2
-	goto_if_set FLAG_DAILY_BUG_CATCHING_CONTEST, Route36_NationalParkGatehouse_BehindCounterOfficer_3
-	msgbox Route36_NationalParkGatehouse_Text_Officer_NoContest
-Route36_NationalParkGatehouse_BehindCounterOfficer_1:
-	release
-	return
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant1BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant1BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant1BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant1BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant2BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant2BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant2BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant2BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant2BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant3BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant3BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant3BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant3BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant3BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant4BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant4BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant4BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant4BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant4BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant5BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant5BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant5BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant5BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant5BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
 
-Route36_NationalParkGatehouse_BehindCounterOfficer_2:
-	call BugCatchingContest_EventScript_Officer_GivePrizeItem
-	goto Route36_NationalParkGatehouse_BehindCounterOfficer_1
-
-Route36_NationalParkGatehouse_BehindCounterOfficer_3:
-	msgbox BugCatchingContest_Text_Officer_ContestIsOver
-	goto Route36_NationalParkGatehouse_BehindCounterOfficer_1
-
-
-Route36_NationalParkGatehouse_Nick::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Nick_1
-	msgbox Route36_NationalParkGatehouse_Nick_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Nick_1:
-	msgbox Route36_NationalParkGatehouse_Nick_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_William::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_William_1
-	msgbox Route36_NationalParkGatehouse_William_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_William_1:
-	msgbox Route36_NationalParkGatehouse_William_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Samuel::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Samuel_1
-	msgbox Route36_NationalParkGatehouse_Samuel_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Samuel_1:
-	msgbox Route36_NationalParkGatehouse_Samuel_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Barry::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Barry_1
-	msgbox Route36_NationalParkGatehouse_Barry_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Barry_1:
-	msgbox Route36_NationalParkGatehouse_Barry_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Ed::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Ed_1
-	msgbox Route36_NationalParkGatehouse_Ed_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Ed_1:
-	msgbox Route36_NationalParkGatehouse_Ed_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Benny::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Benny_1
-	msgbox Route36_NationalParkGatehouse_Benny_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Benny_1:
-	msgbox Route36_NationalParkGatehouse_Benny_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Josh::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Josh_1
-	msgbox Route36_NationalParkGatehouse_Josh_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Josh_1:
-	msgbox Route36_NationalParkGatehouse_Josh_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Don::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Don_1
-	msgbox Route36_NationalParkGatehouse_Don_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Don_1:
-	msgbox Route36_NationalParkGatehouse_Don_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Kipp::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Kipp_1
-	msgbox Route36_NationalParkGatehouse_Kipp_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Kipp_1:
-	msgbox Route36_NationalParkGatehouse_Kipp_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_Cindy::
-	goto_if_set FLAG_TEMP_1, Route36_NationalParkGatehouse_Cindy_1
-	msgbox Route36_NationalParkGatehouse_Cindy_Text_1, MSGBOX_NPC
-	return
-
-Route36_NationalParkGatehouse_Cindy_1:
-	msgbox Route36_NationalParkGatehouse_Cindy_Text_0, MSGBOX_NPC
-	return
-
-
-Route36_NationalParkGatehouse_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE_0_Text_0:
-	.string "Okay. Please wait here for the\n"
-	.string "announcement of the winners.$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_0:
-	.string "We will now judge the POKéMON\n"
-	.string "you've caught.\p"
-	.string "…{PAUSE 15}…{PAUSE 15}…{PAUSE 15}\n"
-	.string "…{PAUSE 15}…{PAUSE 15}…{PAUSE 15}$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_1:
-	.string "We have chosen the winners!\n"
-	.string "Are you ready for this?$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_2:
-	.string "Amazing! The POKéMON has an unusual\n"
-	.string "and rare coloration!\p"
-	.string "I've never seen such a beautiful\n"
-	.string "BUG POKéMON!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_3:
-	.string "The winning score was a whopping\n"
-	.string "{STR_VAR_1} points!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_4:
-	.string "{PLAYER}, your champion, wins a\n"
-	.string "fabulous {STR_VAR_1}!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_5:
-	.string "{PLAYER}, the runner-up, wins a\n"
-	.string "nifty {STR_VAR_1}!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_6:
-	.string "{PLAYER} wins the third-place prize\n"
-	.string "of a sweet {STR_VAR_1}!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_7:
-	.string "Everyone else gets an {STR_VAR_1}\n"
-	.string "as a consolation prize!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_8:
-	.string "Uh-oh… Your BAG is full.\n"
-	.string "We'll hold onto your prize for now.\p"
-	.string "Please make room in your BAG, then\n"
-	.string "come see me.$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_9:
-	.string "Please join us for the next\n"
-	.string "Bug-Catching Contest!$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_10:
-	.string "We hope you do better next time.$"
-
-Route36_NationalParkGatehouse_EventScript_AwardsCeremony_Text_11:
-	.string "We'll return the POKéMON we kept for\n"
-	.string "you. Here you go!$"
-
-Route36_NationalParkGatehouse_Nick_Text_0:
-	.string "NICK: Well done! I'm going to\n"
-	.string "raise my POKéMON better.$"
-
-Route36_NationalParkGatehouse_Nick_Text_1:
-	.string "NICK: Maybe you get a higher score\n"
-	.string "for POKéMON of an unusual color.$"
-
-Route36_NationalParkGatehouse_William_Text_0:
-	.string "WILLIAM: You're the winner?\n"
-	.string "What did you catch?$"
-
-Route36_NationalParkGatehouse_William_Text_1:
-	.string "WILLIAM: Well, I'm satisfied because\n"
-	.string "I caught a POKéMON that I wanted.$"
-
-Route36_NationalParkGatehouse_Samuel_Text_0:
-	.string "SAMUEL: Next time, I'm going to win.$"
-
-Route36_NationalParkGatehouse_Samuel_Text_1:
-	.string "SAMUEL: Huh, that's odd…\n"
-	.string "I thought I would score higher.$"
-
-Route36_NationalParkGatehouse_Barry_Text_0:
-	.string "BARRY: That POKéMON you caught…\n"
-	.string "It's awesome!$"
-
-Route36_NationalParkGatehouse_Barry_Text_1:
-	.string "BARRY: It's easier to win if you get\n"
-	.string "a high-level BUG POKéMON.\p"
-	.string "But I think they also consider some\n"
-	.string "other points.$"
-
-Route36_NationalParkGatehouse_Ed_Text_0:
-	.string "ED: I envy you.\n"
-	.string "I just couldn't do it this time.$"
-
-Route36_NationalParkGatehouse_Ed_Text_1:
-	.string "ED: Maybe you win with big POKéMON?$"
-
-Route36_NationalParkGatehouse_Benny_Text_0:
-	.string "BENNY: Congrats!\n"
-	.string "You have earned my respect!$"
-
-Route36_NationalParkGatehouse_Benny_Text_1:
-	.string "BENNY: I caught a SCYTHER before,\n"
-	.string "but I didn't win.$"
-
-Route36_NationalParkGatehouse_Josh_Text_0:
-	.string "JOSH: I… I can't believe I\n"
-	.string "lost at BUG-catching…$"
-
-Route36_NationalParkGatehouse_Josh_Text_1:
-	.string "JOSH: I heard that somebody won\n"
-	.string "with a CATERPIE!$"
-
-Route36_NationalParkGatehouse_Don_Text_0:
-	.string "DON: Wow, you beat me.\n"
-	.string "You're pretty good.$"
-
-Route36_NationalParkGatehouse_Don_Text_1:
-	.string "DON: Luck plays a big part in this.\p"
-	.string "You never know what POKéMON will\n"
-	.string "appear.$"
-
-Route36_NationalParkGatehouse_Kipp_Text_0:
-	.string "KIPP: Could you give me some tips?\n"
-	.string "I want to study your style.$"
-
-Route36_NationalParkGatehouse_Kipp_Text_1:
-	.string "KIPP: I study a lot, but that's not\n"
-	.string "good enough to win.$"
-
-Route36_NationalParkGatehouse_Cindy_Text_0:
-	.string "CINDY: You won?\n"
-	.string "That's great!\p"
-	.string "Do you feel like looking for BUG\n"
-	.string "POKéMON with me sometime?$"
-
-Route36_NationalParkGatehouse_Cindy_Text_1:
-	.string "CINDY: I really love BUG POKéMON!$"
-
-Route36_NationalParkGatehouse_Text_TheScoreWas::
-	.string "The score was {STR_VAR_1} points!$"
-
-Route36_NationalParkGatehouse_Text_NicknameCaughtMon::
-	.string "Do you want to give a nickname to\n"
-	.string "the {STR_VAR_1} you caught?$"
-
-Route36_NationalParkGatehouse_Text_Officer_NoContest::
-	.string "Some POKéMON can only be seen in\n"
-	.string "the PARK.$"
+Route36NationalParkGate_BugCatchingContestant6BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant6BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant6BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant6BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant6BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant7BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant7BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant7BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant7BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant7BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant8BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant8BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant8BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant8BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant8BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant9BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant9BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant9BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant9BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant9BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGate_BugCatchingContestant10BScript::
+	lock
+	faceplayer
+	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, Route36NationalParkGate_BugCatchingContestant10BScript_StillCompeting
+	message Route36NationalParkGate_BugCatchingContestant10BText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestant10BScript_StillCompeting::
+	message Route36NationalParkGate_BugCatchingContestant10BStillCompetingText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+Route36NationalParkGateOfficerScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_ENGINE_DAILY_BUG_CONTEST, Route36NationalParkGate_Route36Officer_ContestHasConcluded
+	message Route36NationalParkGateOfficer1SomeMonOnlySeenInParkText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route36NationalParkGate_BugCatchingContestExplanationSign::
+	lockall
+	message Route36NationalParkGate_BugCatchingContestExplanationText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

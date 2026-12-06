@@ -1,0 +1,61 @@
+// Converted from pret/pokecrystal maps/FuchsiaPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FuchsiaPokecenter1F_MapScripts {
+}
+
+script FuchsiaPokecenter1FCooltrainerMScript {
+    msgbox(FuchsiaPokecenter1F_Text_FuchsiaPokecenter1FCooltrainerMText, MSGBOX_NPC)
+}
+
+script FuchsiaPokecenter1FCooltrainerFScript {
+    msgbox(FuchsiaPokecenter1F_Text_FuchsiaPokecenter1FCooltrainerFText, MSGBOX_NPC)
+}
+
+raw `
+FuchsiaPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+FuchsiaPokecenter1FJanineImpersonatorScript::
+	lock
+	faceplayer
+	message FuchsiaPokecenter1FJanineImpersonatorText1
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 4, FuchsiaPokecenter1FJanineImpersonatorSpinMovement
+	waitmovement 0
+	faceplayer
+	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_JANINE: this variable sprite keeps its first look for now
+	message FuchsiaPokecenter1FJanineImpersonatorText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 4, FuchsiaPokecenter1FJanineImpersonatorSpinMovement
+	waitmovement 0
+	faceplayer
+	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: this variable sprite keeps its first look for now
+	releaseall
+	end
+
+
+FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	face_left
+	face_up
+	face_right
+	face_down
+	step_end
+
+
+`

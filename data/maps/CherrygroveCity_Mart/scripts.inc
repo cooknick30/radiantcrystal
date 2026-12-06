@@ -1,32 +1,33 @@
 CherrygroveCity_Mart_MapScripts::
 	.byte 0
 
-CherrygroveCity_Mart_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIHelpYou
-	waitmessage
-	goto_if_set FLAG_ADVENTURE_STARTED, CherrygroveCity_Mart_EventScript_PostDex
-	pokemart CherrygroveCity_Mart_Pokemart_PreDex
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
 
-CherrygroveCity_Mart_Pokemart_PreDex:
+CherrygroveMartYoungsterScript::
+	msgbox CherrygroveMart_Text_CherrygroveMartYoungsterText, MSGBOX_NPC
+	return
+
+
+	.align 2
+CherrygroveMart_MartCherrygrove:
 	.2byte ITEM_POTION
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_NONE
 
-CherrygroveCity_Mart_EventScript_PostDex::
-	pokemart CherrygroveCity_Mart_Pokemart_PostDex
+CherrygroveMartClerkScript::
+	lock
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, CherrygroveMartClerkScript_PokeBallsInStock
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart CherrygroveMart_MartCherrygrove
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
+	closemessage
+	releaseall
 	end
 
 	.align 2
-CherrygroveCity_Mart_Pokemart_PostDex:
+CherrygroveMart_MartCherrygroveDex:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_ANTIDOTE
@@ -34,36 +35,30 @@ CherrygroveCity_Mart_Pokemart_PostDex:
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_NONE
 
-CherrygroveCity_Mart_EventScript_BallGuy::
+CherrygroveMartClerkScript_PokeBallsInStock::
+	message gText_HowMayIHelpYou
+	waitmessage
+	pokemart CherrygroveMart_MartCherrygroveDex
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+CherrygroveMartCooltrainerMScript::
 	lock
 	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, CherrygroveCity_Mart_EventScript_BallGuy_PostDex
-	msgbox CherrygroveCity_Mart_Text_BallGuy_PreDex, MSGBOX_DEFAULT
-	release
+	goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, CherrygroveMartCooltrainerMScript_PokeBallsInStock
+	message CherrygroveMartCooltrainerMText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
 
-CherrygroveCity_Mart_EventScript_BallGuy_PostDex::
-	msgbox CherrygroveCity_Mart_Text_BallGuy_PostDex, MSGBOX_DEFAULT
-	release
+CherrygroveMartCooltrainerMScript_PokeBallsInStock::
+	message CherrygroveMartCooltrainerMText_PokeBallsInStock
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
 	end
-
-CherrygroveCity_Mart_EventScript_Youngster::
-	msgbox CherrygroveCity_Mart_Text_Youngster, MSGBOX_NPC
-	end
-
-CherrygroveCity_Mart_Text_BallGuy_PreDex:
-	.string "They're fresh out of POKé BALLS!\n"
-	.string "When will they get more of them?$"
-
-CherrygroveCity_Mart_Text_BallGuy_PostDex:
-	.string "POKé BALLS are in stock!\n"
-	.string "Now I can catch POKéMON!$"
-
-CherrygroveCity_Mart_Text_Youngster:
-	.string "When I was walking in the grass,\n"
-	.string "a BUG POKéMON popped out and\l"
-	.string "poisoned my POKéMON!\p"
-	.string "I tried to keep going, but then my\n"
-	.string "POKéMON fainted.\p"
-	.string "You should always keep an ANTIDOTE\n"
-	.string "with you, just in case.$"

@@ -1,0 +1,9 @@
+# BurnedTower1F: items left to port by hand
+
+## Map header
+
+- LANDMARK_BURNED_TOWER has no region map section; using MAPSEC_NONE
+
+## Movement
+
+- BurnedTower1FMovement_PlayerStartsToFall: `skyfall_top` has no Emerald movement yet; skipped

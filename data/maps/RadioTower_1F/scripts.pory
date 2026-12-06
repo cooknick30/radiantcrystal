@@ -1,238 +1,275 @@
-const LUCKY_NUMBER_MAN = 5
+// Converted from pret/pokecrystal maps/RadioTower1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
 mapscripts RadioTower_1F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_LANDMARK_RADIO_TOWER)
-    }
 }
 
-script RadioTower_1F_EventScript_Receptionist {
-    lock
-    faceplayer
-    if (flag(FLAG_ROCKETS_IN_RADIO_TOWER))
-    {
-        msgbox("Hello. I'm sorry, but we're not\n"
-               "offering any tours today.")
-    }
-    else
-    {
-        msgbox("Welcome!")
-    }
-    release
+script RadioTower1FLassScript {
+    msgbox(RadioTower1F_Text_RadioTower1FLassText, MSGBOX_NPC)
 }
 
-script RadioTower_1F_EventScript_LuckyNumberMan {
-    lock
-    faceplayer
-    dotimebasedevents
-    msgbox("Hi, are you here for the LUCKY\n"
-           "NUMBER SHOW?\p"
-           "Want me to check the ID numbers\n"
-           "of your POKéMON?\p"
-           "If you get lucky, you win a prize.")
-    special(RetrieveLotteryNumber)
-    if (!var(VAR_0x8007) || flag(FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED))
-    {
-        goto(RadioTower_1F_EventScript_LuckyNumberMan_GameEnded)
-    }
-    copyvar(VAR_0x8008, VAR_RESULT)
-    special(BufferLottoTicketNumber)
-    msgbox("This week's ID number is {STR_VAR_1}.")
-    closemessage
-    applymovement(LUCKY_NUMBER_MAN, RadioTower_1F_Movement_LuckyNumberManToPC)
-    waitmovement(0)
-    msgbox("Let's see if you have a match.")
-    closemessage
-    message("…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…")
-    playfanfare(MUS_RG_DEX_RATING)
-    waitfanfare
-    special(PickLotteryCornerTicket)
-    waitmessage
-    closemessage
-    applymovement(LUCKY_NUMBER_MAN, RadioTower_1F_Movement_LuckyNumberManToPlayer)
-    waitmovement(0)
-    if (!var(VAR_0x8004))
-    {
-        msgbox("Nope, none of your ID numbers match.")
-    }
-    else
-    {
-        if (var(VAR_0x8006) == 0)
-        {
-            msgbox("The ID number of your party's\n"
-                   "{STR_VAR_1} matches the LUCKY NUMBER!")
-        }
-        else
-        {
-            msgbox("The ID number of your PC BOX's\n"
-                   "{STR_VAR_1} matches the LUCKY NUMBER!")
-        }
-        switch (var(VAR_0x8004))
-        {
-            case 1:
-                msgbox("Wow! You have a perfect match of\n"
-                       "all five numbers!\p"
-                       "We have a grand prize winner!\p"
-                       "You have won a MASTER BALL!")
-            case 2:
-                msgbox("Hey! You've matched the last three\n"
-                       "numbers!\p"
-                       "You've won second prize,\n"
-                       "an EXP. SHARE!")
-            case 3:
-                msgbox("Ooh, you've matched the last two\n"
-                       "numbers.\p"
-                       "You've won third prize, a PP UP.")
-        }
-        giveitem(VAR_0x8005)
-        if (!var(VAR_RESULT))
-        {
-            goto(RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize)
-        }
-        setflag(FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED)
-        goto(RadioTower_1F_EventScript_LuckyNumberMan_GameEnded)
-    }
-    release
+script RadioTower1FYoungsterScript {
+    msgbox(RadioTower1F_Text_RadioTower1FYoungsterText, MSGBOX_NPC)
 }
 
-movement RadioTower_1F_Movement_LuckyNumberManToPC {
-    walk_right
-    face_up
+script RadioTower1FDirectory {
+    msgbox(RadioTower1F_Text_RadioTower1FDirectoryText, MSGBOX_SIGN)
 }
 
-movement RadioTower_1F_Movement_LuckyNumberManToPlayer {
-    walk_left
-    face_up
+script RadioTower1FLuckyChannelSign {
+    msgbox(RadioTower1F_Text_RadioTower1FLuckyChannelSignText, MSGBOX_SIGN)
 }
 
+raw `
+RadioTower1FReceptionistScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, RadioTower1FReceptionistScript_Rockets
+	message RadioTower1FReceptionistWelcomeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script RadioTower_1F_EventScript_LuckyNumberMan_NoRoomForPrize {
-    msgbox("You've got no room for your prize.\n"
-           "Make room and come back right away!")
-    release
-}
-
-script RadioTower_1F_EventScript_LuckyNumberMan_GameEnded {
-    msgbox("Please come back next week for\n"
-           "the next LUCKY NUMBER.")
-    release
-}
-
-script RadioTower_1F_EventScript_RadioCardWoman {
-    lock
-    faceplayer
-    if (flag(FLAG_SYS_HAS_RADIO_CARD))
-    {
-        goto(RadioTower_1F_EventScript_RadioCardWoman_EndQuiz)
-    }
-
-    msgbox("We have a special quiz campaign\n"
-            "going on right now.\p"
-            "Answer five questions correctly\n"
-            "to win a RADIO CARD.\p"
-            "Slide it into your POKéGEAR to play\n"
-            "the radio anytime, anywhere.\p"
-            "Would you like to take the quiz?", MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES)
-    {
-        msgbox("Question 1:\p"
-               "Is there a POKéMON that appears\n"
-               "only in the morning?", MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES)
-        {
-            playse(SE_DING_DONG)
-            waitse
-            msgbox("Correct!\n"
-                   "Question 2:\p"
-                   "Is this statement correct?\n"
-                   "“You can't buy a BERRY at a MART.”", MSGBOX_YESNO)
-            if (var(VAR_RESULT) == YES)
-            {
-                playse(SE_DING_DONG)
-                waitse
-                msgbox("Bull's-eye!\n"
-                       "Question 3:\p"
-                       "Does HM01 contain the move FLASH?", MSGBOX_YESNO)
-                if (var(VAR_RESULT) == NO)
-                {
-                    playse(SE_DING_DONG)
-                    waitse
-                    msgbox("So far so good!\n"
-                           "Question 4:\p"
-                           "Is FALKNER the VIOLET GYM LEADER\n"
-                           "who uses BIRD POKéMON?", MSGBOX_YESNO)
-                    if (var(VAR_RESULT) == YES)
-                    {
-                        playse(SE_DING_DONG)
-                        waitse
-                        msgbox("Wow! Right again!\n"
-                               "Here's the final question:\p"
-                               "Do GOLDENROD GAME CORNER's slots\n"
-                               "have CHARMANDER on their reels?", MSGBOX_YESNO)
-                        if (var(VAR_RESULT) == NO)
-                        {
-                            playse(SE_DING_DONG)
-                            waitse
-                            msgbox("Bingo! You got it!\n"
-                                   "Congratulations!\p"
-                                   "Here's your prize, a RADIO CARD!")
-                            textcolor(MSG_COLOR_BLACK)
-                            playfanfare(MUS_OBTAIN_ITEM)
-                            setflag(FLAG_SYS_HAS_RADIO_CARD)
-                            message("{PLAYER} received the RADIO CARD\n"
-                                    "from the receptionist.")
-                            waitfanfare
-                            msgbox("{PLAYER}'s POKéGEAR can now double\n"
-                                   "as a radio!")
-                            textcolor(MSG_COLOR_PREV)
-                            goto(RadioTower_1F_EventScript_RadioCardWoman_EndQuiz)
-                        }
-                    }
-                }
-            }
-        }
-        msgbox("Oh, dear.\n"
-               "Sorry, but you got it wrong.\l"
-               "Please try again!")
-    }
-    else
-    {
-        msgbox("Oh.\n"
-               "I see.\p"
-               "Please come back and see me if\n"
-               "you change your mind.")
-    }
-    release
-}
-
-script RadioTower_1F_EventScript_RadioCardWoman_EndQuiz {
-    msgbox("Please tune in to our radio shows.")
-    release
-}
-
-script RadioTower_1F_EventScript_MaryLoverBoy {
-    msgbox("I love MARY, from POKéMON TALK.\p"
-           "I only know what she sounds like,\n"
-           "though.", MSGBOX_NPC)
-}
-
-script RadioTower_1F_EventScript_BenLoverGirl {
-    msgbox("BEN is a fabulous DJ.\n"
-           "His sweet voice makes me melt!", MSGBOX_NPC)
-}
+RadioTower1FReceptionistScript_Rockets::
+	message RadioTower1FReceptionistNoToursText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-script RadioTower_1F_EventScript_DirectorySign {
-    msgbox("1F RECEPTION\n"
-           "2F SALES\l"
-           "3F PERSONNEL\l"
-           "4F PRODUCTION\l"
-           "5F DIRECTOR'S OFFICE", MSGBOX_SIGN)
-}
 
-script RadioTower_1F_EventScript_LuckyChannelSign {
-    msgbox("LUCKY CHANNEL!\n"
-           "Win with POKéMON ID numbers!\p"
-           "Trade your POKéMON to collect\n"
-           "different ID numbers!", MSGBOX_SIGN)
-}
+RadioTower1F_TrainerGruntM3::
+	trainerbattle_single TRAINER_GRUNT_M_3, RadioTower1F_GruntM3SeenText, RadioTower1F_GruntM3BeatenText
+	goto RadioTower1F_TrainerGruntM3_Script
+
+
+
+RadioTower1F_TrainerGruntM3_Script::
+	message RadioTower1F_GruntM3AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+RadioTower1FLuckyNumberManScript::
+	lock
+	faceplayer
+	message RadioTower1FLuckyNumberManAskToPlayText
+	waitmessage
+	waitbuttonpress
+	@ TODO: special CheckLuckyNumberShowFlag
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FLuckyNumberManScript_skip
+	@ TODO: special ResetLuckyNumberShowFlag
+	goto RadioTower1FLuckyNumberManScript_skip
+
+
+RadioTower1FLuckyNumberManScript_skip::
+	@ TODO: special PrintTodaysLuckyNumber
+	goto_if_set FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_GameOver
+	message RadioTower1FLuckyNumberManThisWeeksIdIsText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 5, RadioTower1FLuckyNumberManGoToPCMovement
+	waitmovement 0
+	message RadioTower1FLuckyNumberManCheckIfMatchText
+	waitmessage
+	waitbuttonpress
+	waitse
+	message RadioTower1FLuckyNumberManDotDotDotText
+	waitmessage
+	playse SE_SELECT
+	waitse
+	waitbuttonpress
+	@ TODO: special CheckForLuckyNumberWinners
+	closemessage
+	applymovement 5, RadioTower1FLuckyNumberManReturnToPlayerMovement
+	waitmovement 0
+	goto_if_set FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_FirstPlace
+	goto_if_unset FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_SecondPlace
+	goto_if_unset FLAG_ENGINE_LUCKY_NUMBER_SHOW, RadioTower1FLuckyNumberManScript_ThirdPlace
+	goto RadioTower1FLuckyNumberManScript_NoPrize
+
+RadioTower1FLuckyNumberManScript_GameOver::
+	message RadioTower1FLuckyNumberManComeAgainText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+RadioTower1FLuckyNumberManGoToPCMovement:
+	walk_right
+	face_up
+	step_end
+
+
+
+RadioTower1FLuckyNumberManReturnToPlayerMovement:
+	walk_left
+	face_up
+	step_end
+
+RadioTower1FLuckyNumberManScript_FirstPlace::
+	message RadioTower1FLuckyNumberManPerfectMatchText
+	waitmessage
+	playse SE_SELECT
+	waitse
+	waitbuttonpress
+	additem ITEM_MASTER_BALL, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FLuckyNumberManScript_BagFull
+	setflag FLAG_ENGINE_LUCKY_NUMBER_SHOW
+	goto RadioTower1FLuckyNumberManScript_GameOver
+
+RadioTower1FLuckyNumberManScript_SecondPlace::
+	message RadioTower1FLuckyNumberManOkayMatchText
+	waitmessage
+	playse SE_SELECT
+	waitse
+	waitbuttonpress
+	additem ITEM_EXP_SHARE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FLuckyNumberManScript_BagFull
+	setflag FLAG_ENGINE_LUCKY_NUMBER_SHOW
+	goto RadioTower1FLuckyNumberManScript_GameOver
+
+RadioTower1FLuckyNumberManScript_ThirdPlace::
+	message RadioTower1FLuckyNumberManWeakMatchText
+	waitmessage
+	playse SE_SELECT
+	waitse
+	waitbuttonpress
+	additem ITEM_PP_UP, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FLuckyNumberManScript_BagFull
+	setflag FLAG_ENGINE_LUCKY_NUMBER_SHOW
+	goto RadioTower1FLuckyNumberManScript_GameOver
+
+RadioTower1FLuckyNumberManScript_NoPrize::
+	message RadioTower1FLuckyNumberManNoneOfYourIDNumbersMatchText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+RadioTower1FLuckyNumberManScript_BagFull::
+	message RadioTower1FLuckyNumberManNoRoomForYourPrizeText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+RadioTower1FRadioCardWomanScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_SYS_HAS_RADIO_CARD, RadioTower1FRadioCardWomanScript_GotCard
+	message RadioTower1FRadioCardWomanOfferQuizText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FRadioCardWomanScript_NoQuiz
+	message RadioTower1FRadioCardWomanQuestion1Text
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FRadioCardWomanScript_WrongAnswer
+	playse SE_DING_DONG
+	waitse
+	message RadioTower1FRadioCardWomanQuestion2Text
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FRadioCardWomanScript_WrongAnswer
+	playse SE_DING_DONG
+	waitse
+	message RadioTower1FRadioCardWomanQuestion3Text
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_ne RadioTower1FRadioCardWomanScript_WrongAnswer
+	playse SE_DING_DONG
+	waitse
+	message RadioTower1FRadioCardWomanQuestion4Text
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq RadioTower1FRadioCardWomanScript_WrongAnswer
+	playse SE_DING_DONG
+	waitse
+	message RadioTower1FRadioCardWomanQuestion5Text
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_ne RadioTower1FRadioCardWomanScript_WrongAnswer
+	playse SE_DING_DONG
+	waitse
+	message RadioTower1FRadioCardWomanYouWinText
+	waitmessage
+	waitbuttonpress
+	bufferstring 1, RadioTower1FRadioCardWomanScript_RadioCardText
+	call RadioTower1FRadioCardWomanScript_ReceiveItem_Call
+	message RadioTower1FPokegearIsARadioText
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_SYS_HAS_RADIO_CARD
+	goto RadioTower1FRadioCardWomanScript_GotCard
+
+RadioTower1FRadioCardWomanScript_GotCard::
+	message RadioTower1FRadioCardWomanTuneInText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+RadioTower1FRadioCardWomanScript_NoQuiz::
+	message RadioTower1FRadioCardWomanNotTakingQuizText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+RadioTower1FRadioCardWomanScript_WrongAnswer::
+	playse SE_FAILURE
+	message RadioTower1FRadioCardWomanWrongAnswerText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+
+
+RadioTower1FRadioCardWomanScript_ReceiveItem_Call::
+	goto Crystal_Std_ReceiveItemScript_Call
+
+
+
+
+
+`

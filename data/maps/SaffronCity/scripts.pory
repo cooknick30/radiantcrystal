@@ -1,0 +1,129 @@
+// Converted from pret/pokecrystal maps/SaffronCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SaffronCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: SaffronCityFlypointCallback_Callback
+}
+
+script SaffronCityCooltrainerMScript {
+    msgbox(SaffronCity_Text_SaffronCityCooltrainerMText, MSGBOX_NPC)
+}
+
+script SaffronCityCooltrainerFScript {
+    msgbox(SaffronCity_Text_SaffronCityCooltrainerFText, MSGBOX_NPC)
+}
+
+script SaffronCityYoungster1Script {
+    msgbox(SaffronCity_Text_SaffronCityYoungster1Text, MSGBOX_NPC)
+}
+
+script SaffronCityYoungster2Script {
+    msgbox(SaffronCity_Text_SaffronCityYoungster2Text, MSGBOX_NPC)
+}
+
+script SaffronCityLass2Script {
+    msgbox(SaffronCity_Text_SaffronCityLass2Text, MSGBOX_NPC)
+}
+
+script SaffronCitySign {
+    msgbox(SaffronCity_Text_SaffronCitySignText, MSGBOX_SIGN)
+}
+
+script SaffronGymSign {
+    msgbox(SaffronCity_Text_SaffronGymSignText, MSGBOX_SIGN)
+}
+
+script FightingDojoSign {
+    msgbox(SaffronCity_Text_FightingDojoSignText, MSGBOX_SIGN)
+}
+
+script SilphCoSign {
+    msgbox(SaffronCity_Text_SilphCoSignText, MSGBOX_SIGN)
+}
+
+script MrPsychicsHouseSign {
+    msgbox(SaffronCity_Text_MrPsychicsHouseSignText, MSGBOX_SIGN)
+}
+
+script SaffronCityMagnetTrainStationSign {
+    msgbox(SaffronCity_Text_SaffronCityMagnetTrainStationSignText, MSGBOX_SIGN)
+}
+
+script SaffronCityPokecenterSign {
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
+}
+
+script SaffronCityMartSign {
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
+}
+
+raw `
+SaffronCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_SAFFRON
+	end
+
+SaffronCityLass1Script::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCityLass1Script_ReturnedMachinePart
+	message SaffronCityLass1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityLass1Script_ReturnedMachinePart::
+	message SaffronCityLass1Text_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+SaffronCityPokefanMScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCityPokefanMScript_ReturnedMachinePart
+	message SaffronCityPokefanMText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityPokefanMScript_ReturnedMachinePart::
+	message SaffronCityPokefanMText_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+SaffronCityFisherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCityFisherScript_ReturnedMachinePart
+	message SaffronCityFisherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SaffronCityFisherScript_ReturnedMachinePart::
+	message SaffronCityFisherText_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+`

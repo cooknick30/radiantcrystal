@@ -1,0 +1,43 @@
+// Converted from pret/pokecrystal maps/DarkCaveBlackthornEntrance.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts DarkCave_B1F_MapScripts {
+}
+
+script DarkCaveBlackthornEntranceRevive {
+    finditem(ITEM_REVIVE)
+}
+
+script DarkCaveBlackthornEntranceTMSnore {
+    finditem(ITEM_TM13_SNORE)
+}
+
+raw `
+DarkCaveBlackthornEntrancePharmacistScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_BLACKGLASSES_IN_DARK_CAVE, DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses
+	message DarkCaveBlackthornEntrancePharmacistText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_BLACK_GLASSES, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq DarkCaveBlackthornEntrancePharmacistScript_PackFull
+	setflag FLAG_GOT_BLACKGLASSES_IN_DARK_CAVE
+	goto DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses
+
+DarkCaveBlackthornEntrancePharmacistScript_GotBlackglasses::
+	message DarkCaveBlackthornEntrancePharmacistText2
+	waitmessage
+	waitbuttonpress
+	goto DarkCaveBlackthornEntrancePharmacistScript_PackFull
+
+
+DarkCaveBlackthornEntrancePharmacistScript_PackFull::
+	closemessage
+	releaseall
+	end
+
+
+`

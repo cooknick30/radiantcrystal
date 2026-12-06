@@ -1,100 +1,231 @@
 RuinsOfAlph_ResearchCenter_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RuinsOfAlphResearchCenterScientistCallback_Callback
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, RuinsOfAlph_ResearchCenter_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
+RuinsOfAlph_ResearchCenter_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
+	map_script_2 VAR_SCENE_RUINS_OF_ALPH_RESEARCH_CENTER, SCENE_RUINSOFALPHRESEARCHCENTER_GET_UNOWN_DEX, RuinsOfAlphResearchCenterGetUnownDexScene
+	.2byte 0
 
-RuinsOfAlph_ResearchCenter_EventScript_Scientist1::
+
+RuinsOfAlphResearchCenterBookshelf::
+	msgbox RuinsOfAlphResearchCenter_Text_RuinsOfAlphResearchCenterAcademicBooksText, MSGBOX_SIGN
+	return
+
+
+RuinsOfAlphResearchCenterGetUnownDexScene::
+	lockall
+	goto RuinsOfAlphResearchCenterGetUnownDexScript
+
+RuinsOfAlphResearchCenterGetUnownDexScript::
+	applymovement 3, RuinsOfAlphResearchCenterApproachesComputerMovement
+	waitmovement 0
+	playse SE_PC_ON
+	delay 120
+	playse SE_SELECT
+	delay 60
+	playse SE_SELECT
+	delay 60
+	playse SE_SHOP
+	delay 60
+	turnobject 3, DIR_SOUTH
+	message RuinsOfAlphResearchCenterModifiedDexText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 3, RuinsOfAlphResearchCenterApproachesPlayerMovement
+	waitmovement 0
+	message RuinsOfAlphResearchCenterDexUpgradedText
+	waitmessage
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	setflag FLAG_ENGINE_UNOWN_DEX
+	message RuinsOfAlphResearchCenterScientist3Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 3, RuinsOfAlphResearchCenterLeavesPlayerMovement
+	waitmovement 0
+	setvar VAR_SCENE_RUINS_OF_ALPH_RESEARCH_CENTER, SCENE_RUINSOFALPHRESEARCHCENTER_NOOP
+	fadedefaultbgm
+	releaseall
+	end
+
+RuinsOfAlphResearchCenterApproachesComputerMovement:
+	walk_up
+	walk_up
+	walk_left
+	face_up
+	step_end
+
+
+RuinsOfAlphResearchCenterApproachesPlayerMovement:
+	walk_down
+	step_end
+
+
+
+RuinsOfAlphResearchCenterLeavesPlayerMovement:
+	walk_up
+	step_end
+
+RuinsOfAlphResearchCenterScientistCallback_Callback::
+	copyvar VAR_RESULT, VAR_SCENE_RUINS_OF_ALPH_RESEARCH_CENTER
+	compare VAR_RESULT, SCENE_RUINSOFALPHRESEARCHCENTER_GET_UNOWN_DEX
+	goto_if_eq RuinsOfAlphResearchCenterScientistCallback_ShowScientist_Callback
+	end
+
+RuinsOfAlphResearchCenterScientistCallback_ShowScientist_Callback::
+	setobjectxyperm 3, 3, 7
+	clearflag FLAG_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
+	end
+
+RuinsOfAlphResearchCenterScientist1Script::
 	lock
 	faceplayer
-	goto_if_set FLAG_MADE_UNOWN_APPEAR_IN_RUINS, RuinsOfAlph_ResearchCenter_EventScript_Scientist1_2
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Scientist1_Text_1
-RuinsOfAlph_ResearchCenter_EventScript_Scientist1_1:
-	release
-	return
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 26
+	goto_if_eq RuinsOfAlphResearchCenterScientist1Script_GotAllUnown
+	goto_if_set FLAG_ENGINE_UNOWN_DEX, RuinsOfAlphResearchCenterScientist1Script_GotUnownDex
+	goto_if_set FLAG_MADE_UNOWN_APPEAR_IN_RUINS, RuinsOfAlphResearchCenterScientist1Script_UnownAppeared
+	message RuinsOfAlphResearchCenterScientist1Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-RuinsOfAlph_ResearchCenter_EventScript_Scientist1_2:
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Scientist1_Text_0
-	goto RuinsOfAlph_ResearchCenter_EventScript_Scientist1_1
+RuinsOfAlphResearchCenterScientist1Script_GotAllUnown::
+	message RuinsOfAlphResearchCenterScientist1Text_GotAllUnown
+	waitmessage
+	waitbuttonpress
+	closemessage
+	clearflag FLAG_RUINS_OF_ALPH_OUTSIDE_TOURIST_YOUNGSTERS
+	releaseall
+	end
+
+RuinsOfAlphResearchCenterScientist1Script_GotUnownDex::
+	message RuinsOfAlphResearchCenterScientist1Text_GotUnownDex
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphResearchCenterScientist1Script_UnownAppeared::
+	message RuinsOfAlphResearchCenterScientist1Text_UnownAppeared
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-RuinsOfAlph_ResearchCenter_EventScript_Scientist2::
+
+
+
+RuinsOfAlphResearchCenterScientist2Script::
 	lock
 	faceplayer
-	goto_if_set FLAG_MADE_UNOWN_APPEAR_IN_RUINS, RuinsOfAlph_ResearchCenter_EventScript_Scientist2_2
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Scientist2_Text_1
-RuinsOfAlph_ResearchCenter_EventScript_Scientist2_1:
-	release
-	return
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 26
+	goto_if_eq RuinsOfAlphResearchCenterScientist2Script_GotAllUnown
+	goto_if_set FLAG_MADE_UNOWN_APPEAR_IN_RUINS, RuinsOfAlphResearchCenterScientist2Script_UnownAppeared
+	message RuinsOfAlphResearchCenterScientist2Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-RuinsOfAlph_ResearchCenter_EventScript_Scientist2_2:
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Scientist2_Text_0
-	goto RuinsOfAlph_ResearchCenter_EventScript_Scientist2_1
+RuinsOfAlphResearchCenterScientist2Script_GotAllUnown::
+	message RuinsOfAlphResearchCenterScientist2Text_GotAllUnown
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphResearchCenterScientist2Script_UnownAppeared::
+	message RuinsOfAlphResearchCenterScientist2Text_UnownAppeared
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-RuinsOfAlph_ResearchCenter_EventScript_Scientist3::
+
+
+RuinsOfAlphResearchCenterScientist3Script::
 	lock
 	faceplayer
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Scientist3_Text_0
-	release
-	return
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 26
+	goto_if_eq RuinsOfAlphResearchCenterScientist3Script_PrinterAvailable
+	message RuinsOfAlphResearchCenterScientist3Text
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphResearchCenterScientist3Script_PrinterAvailable::
+	message RuinsOfAlphResearchCenterScientist3_PrinterAvailable
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-RuinsOfAlph_ResearchCenter_EventScript_Computer::
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Computer_Text_0, MSGBOX_SIGN
-	return
+RuinsOfAlphResearchCenterComputer::
+	lockall
+	goto_if_set FLAG_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST, RuinsOfAlphResearchCenterComputer_SkipChecking
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 26
+	goto_if_eq RuinsOfAlphResearchCenterComputer_GotAllUnown
+	goto RuinsOfAlphResearchCenterComputer_SkipChecking
+
+RuinsOfAlphResearchCenterComputer_SkipChecking::
+	message RuinsOfAlphResearchCenterComputerText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+RuinsOfAlphResearchCenterComputer_GotAllUnown::
+	message RuinsOfAlphResearchCenterComputerText_GotAllUnown
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-RuinsOfAlph_ResearchCenter_EventScript_Bookshelf::
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Bookshelf_Text_0, MSGBOX_SIGN
-	return
 
+RuinsOfAlphResearchCenterPrinter::
+	lockall
+	goto_if_set FLAG_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST, RuinsOfAlphResearchCenterPrinter_SkipChecking
+	@ TODO: readvar VAR_UNOWNCOUNT
+	compare VAR_RESULT, 26
+	goto_if_eq RuinsOfAlphResearchCenterPrinter_PrinterAvailable
+	goto RuinsOfAlphResearchCenterPrinter_SkipChecking
 
-RuinsOfAlph_ResearchCenter_EventScript_Printer::
-	msgbox RuinsOfAlph_ResearchCenter_EventScript_Printer_Text_0, MSGBOX_SIGN
-	return
+RuinsOfAlphResearchCenterPrinter_SkipChecking::
+	message RuinsOfAlphResearchCenterPrinterText_DoesntWork
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-
-RuinsOfAlph_ResearchCenter_EventScript_Scientist1_Text_0:
-	.string "POKéMON appeared in the RUINS?\n"
-	.string "That's incredible news!\l"
-	.string "We'll need to investigate this.$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Scientist1_Text_1:
-	.string "The RUINS are about 1500\n"
-	.string "years old.\p"
-	.string "But it's not known why they were\n"
-	.string "built--or by whom.$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Scientist2_Text_0:
-	.string "The strange POKéMON you saw in\n"
-	.string "the RUINS?\p"
-	.string "They appear to be very much like\n"
-	.string "the drawings on the walls there.\p"
-	.string "Hmm…\p"
-	.string "That must mean there are many\n"
-	.string "kinds of them…$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Scientist2_Text_1:
-	.string "There are odd patterns drawn on\n"
-	.string "the walls of the RUINS.\p"
-	.string "They must be the keys for unraveling\n"
-	.string "the mystery of the RUINS.$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Scientist3_Text_0:
-	.string "The UNOWN you catch will all be\n"
-	.string "recorded in the UNOWN DEX.\p"
-	.string "Check to see how many kinds of\n"
-	.string "them exist.$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Computer_Text_0:
-	.string "RUINS OF ALPH\n"
-	.string "Exploration Year 10$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Bookshelf_Text_0:
-	.string "There are many academic books on\n"
-	.string "the shelves.\p"
-	.string "Ancient Ruins…\n"
-	.string "Mysteries of the Ancients…$"
-
-RuinsOfAlph_ResearchCenter_EventScript_Printer_Text_0:
-	.string "Looks like an old printer.\n"
-	.string "It's dusty from disuse…$"
+RuinsOfAlphResearchCenterPrinter_PrinterAvailable::
+	message RuinsOfAlphResearchCenterUnownPrinterText
+	waitmessage
+	waitbuttonpress
+	@ TODO: special UnownPrinter
+	closemessage
+	releaseall
+	end

@@ -13,59 +13,59 @@
   "show_map_name": false,
   "floor_number": 0,
   "phone_service": false,
-  "battle_scene": "MAP_BATTLE_SCENE_GYM",
-  "connections": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FALKNER",
       "in_connection": false,
-      "x": 6,
-      "y": 3,
-      "elevation": 0,
+      "x": 5,
+      "y": 1,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_Gym_EventScript_Falkner",
+      "script": "VioletGymFalknerScript",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "in_connection": false,
-      "x": 9,
+      "x": 7,
       "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
+      "movement_range_x": 2,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
-      "script": "VioletCity_Gym_EventScript_Rod",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "VioletGym_TrainerBirdKeeperRod",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "in_connection": false,
-      "x": 3,
+      "x": 2,
       "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
+      "movement_range_x": 2,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "4",
-      "script": "VioletCity_Gym_EventScript_Abe",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "VioletGym_TrainerBirdKeeperAbe",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUIDE",
       "in_connection": false,
-      "x": 9,
+      "x": 7,
       "y": 13,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -73,38 +73,43 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_Gym_EventScript_GymGuide",
-      "flag": "FLAG_HIDE_PETALBURG_GYM_GREETER"
+      "script": "VioletGymGuideScript",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 6,
+      "x": 4,
       "y": 15,
-      "elevation": 3,
+      "elevation": 0,
       "dest_map": "MAP_VIOLET_CITY",
-      "dest_warp_id": 2
+      "dest_warp_id": 1
+    },
+    {
+      "x": 5,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_VIOLET_CITY",
+      "dest_warp_id": 1
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 4,
+      "x": 3,
       "y": 13,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "VioletCity_Gym_EventScript_GymStatue"
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VioletGymStatue"
     },
     {
       "type": "sign",
-      "x": 8,
+      "x": 6,
       "y": 13,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "VioletCity_Gym_EventScript_GymStatue"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VioletGymStatue"
     }
   ]
 }

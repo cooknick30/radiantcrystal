@@ -1,0 +1,37 @@
+BlackthornGym2F_MapScripts::
+	.byte 0
+
+
+BlackthornGym2F_TrainerCooltrainermCody::
+	trainerbattle_single TRAINER_COOLTRAINER_M_CODY, BlackthornGym2F_CooltrainermCodySeenText, BlackthornGym2F_CooltrainermCodyBeatenText
+	goto BlackthornGym2F_TrainerCooltrainermCody_Script
+
+
+
+BlackthornGym2F_TrainerCooltrainermCody_Script::
+	message BlackthornGym2F_CooltrainermCodyAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+BlackthornGym2F_TrainerCooltrainerfFran::
+	trainerbattle_single TRAINER_COOLTRAINER_F_FRAN, BlackthornGym2F_CooltrainerfFranSeenText, BlackthornGym2F_CooltrainerfFranBeatenText
+	goto BlackthornGym2F_TrainerCooltrainerfFran_Script
+
+
+
+BlackthornGym2F_TrainerCooltrainerfFran_Script::
+	message BlackthornGym2F_CooltrainerfFranAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+BlackthornGym2F_BlackthornGymBoulder::
+	lock
+	goto Crystal_Std_StrengthBoulderScript

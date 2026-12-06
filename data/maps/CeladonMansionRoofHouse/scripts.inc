@@ -1,0 +1,44 @@
+CeladonMansionRoofHouse_MapScripts::
+	.byte 0
+
+
+CeladonMansionRoofHousePharmacistScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_TM03_CURSE, CeladonMansionRoofHousePharmacistScript_GotCurse
+	message CeladonMansionRoofHousePharmacistIntroText
+	waitmessage
+	waitbuttonpress
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_NIGHT
+	goto_if_eq CeladonMansionRoofHousePharmacistScript_Night
+	message CeladonMansionRoofHousePharmacistNotNightText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CeladonMansionRoofHousePharmacistScript_GotCurse::
+	message CeladonMansionRoofHousePharmacistCurseText
+	waitmessage
+	waitbuttonpress
+	goto CeladonMansionRoofHousePharmacistScript_NoRoom
+
+
+CeladonMansionRoofHousePharmacistScript_Night::
+	message CeladonMansionRoofHousePharmacistStoryText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM03_CURSE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq CeladonMansionRoofHousePharmacistScript_NoRoom
+	setflag FLAG_GOT_TM03_CURSE
+	goto CeladonMansionRoofHousePharmacistScript_GotCurse
+
+
+
+CeladonMansionRoofHousePharmacistScript_NoRoom::
+	closemessage
+	releaseall
+	end

@@ -1,0 +1,47 @@
+OlivineLighthouse5F_MapScripts::
+	.byte 0
+
+
+OlivineLighthouse5FRareCandy::
+	finditem ITEM_RARE_CANDY
+	return
+
+
+OlivineLighthouse5FSuperRepel::
+	finditem ITEM_SUPER_REPEL
+	return
+
+
+OlivineLighthouse5FTMSwagger::
+	finditem ITEM_TM34_SWAGGER
+	return
+
+
+OlivineLighthouse5F_TrainerSailorErnest::
+	trainerbattle_single TRAINER_SAILOR_ERNEST, OlivineLighthouse5F_SailorErnestSeenText, OlivineLighthouse5F_SailorErnestBeatenText
+	goto OlivineLighthouse5F_TrainerSailorErnest_Script
+
+
+
+OlivineLighthouse5F_TrainerSailorErnest_Script::
+	message OlivineLighthouse5F_SailorErnestAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+OlivineLighthouse5F_TrainerBirdKeeperDenis::
+	trainerbattle_single TRAINER_BIRD_KEEPER_DENIS, OlivineLighthouse5F_BirdKeeperDenisSeenText, OlivineLighthouse5F_BirdKeeperDenisBeatenText
+	goto OlivineLighthouse5F_TrainerBirdKeeperDenis_Script
+
+
+
+OlivineLighthouse5F_TrainerBirdKeeperDenis_Script::
+	message OlivineLighthouse5F_BirdKeeperDenisAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

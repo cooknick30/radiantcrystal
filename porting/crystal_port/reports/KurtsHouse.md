@@ -1,0 +1,12 @@
+# KurtsHouse: items left to port by hand
+
+## Scripts
+
+- Kurt1.GiveLevelBall: `verbosegiveitemvar LEVEL_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.GiveLureBall: `verbosegiveitemvar LURE_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.GiveMoonBall: `verbosegiveitemvar MOON_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.GiveFriendBall: `verbosegiveitemvar FRIEND_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.GiveFastBall: `verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.GiveHeavyBall: `verbosegiveitemvar HEAVY_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.GiveLoveBall: `verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
+- Kurt1.AskApricorn: `special SelectApricornForKurt` has no equivalent yet; skipped

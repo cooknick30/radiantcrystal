@@ -1,0 +1,59 @@
+// Converted from pret/pokecrystal maps/PlayersNeighborsHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts NewBarkTown_NeighborsHouse_MapScripts {
+}
+
+script PlayersNeighborsDaughterScript {
+    msgbox(PlayersNeighborsHouse_Text_PlayersNeighborsDaughterText, MSGBOX_NPC)
+}
+
+script PlayersNeighborScript {
+    msgbox(PlayersNeighborsHouse_Text_PlayersNeighborText, MSGBOX_NPC)
+}
+
+raw `
+PlayersNeighborsHouseBookshelfScript::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+PlayersNeighborsHouseRadioScript::
+	lockall
+	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, PlayersNeighborsHouseRadioScript_NormalRadio
+	goto_if_set FLAG_LISTENED_TO_INITIAL_RADIO, PlayersNeighborsHouseRadioScript_AbbreviatedRadio
+	@ TODO: playmusic MUSIC_POKEMON_TALK
+	message PlayersNeighborsHouse_PlayerNeighborRadioText1
+	waitmessage
+	delay 90
+	message PlayersNeighborsHouse_PlayerNeighborRadioText2
+	waitmessage
+	delay 90
+	message PlayersNeighborsHouse_PlayerNeighborRadioText3
+	waitmessage
+	delay 90
+	fadeoutbgm 0
+	message PlayersNeighborsHouse_PlayerNeighborRadioText4
+	waitmessage
+	delay 90
+	closemessage
+	setflag FLAG_LISTENED_TO_INITIAL_RADIO
+	releaseall
+	end
+
+PlayersNeighborsHouseRadioScript_NormalRadio::
+	goto Crystal_Std_Radio1Script
+
+PlayersNeighborsHouseRadioScript_AbbreviatedRadio::
+	message PlayersNeighborsHouse_PlayerNeighborRadioText4
+	waitmessage
+	delay 90
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+`

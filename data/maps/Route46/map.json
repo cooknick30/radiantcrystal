@@ -9,7 +9,7 @@
   "map_type": "MAP_TYPE_ROUTE",
   "allow_cycling": true,
   "allow_escaping": false,
-  "allow_running": true,
+  "allow_running": false,
   "show_map_name": true,
   "floor_number": 0,
   "phone_service": true,
@@ -17,151 +17,139 @@
   "connections": [
     {
       "direction": "down",
-      "offset": -24,
+      "offset": -20,
       "map": "MAP_ROUTE29"
     },
     {
       "direction": "right",
-      "offset": -68,
+      "offset": -72,
       "map": "MAP_ROUTE45"
     }
   ],
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
-      "x": 16,
-      "y": 23,
+      "x": 12,
+      "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "Route46_EventScript_Bailey",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Route46_TrainerHikerBailey",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "in_connection": false,
-      "x": 7,
-      "y": 16,
+      "x": 4,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "Route46_EventScript_Ted",
+      "script": "Route46_TrainerCamperTed",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
       "in_connection": false,
-      "x": 4,
-      "y": 15,
+      "x": 2,
+      "y": 13,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "Route46_EventScript_Erin",
+      "script": "Route46_TrainerPicnickerErin1",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_FRUIT_TREE",
+      "in_connection": false,
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_FRUIT_TREE",
+      "in_connection": false,
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
       "flag": "0"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "in_connection": false,
-      "x": 3,
-      "y": 17,
+      "x": 1,
+      "y": 15,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route46_EventScript_ItemXSpeed",
+      "script": "Route46XSpeed",
       "flag": "FLAG_ROUTE_46_X_SPEED"
     }
   ],
   "warp_events": [
     {
-      "x": 10,
-      "y": 37,
+      "x": 7,
+      "y": 33,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE29_GATEHOUSE",
+      "dest_map": "MAP_ROUTE_29_ROUTE_46_GATE",
       "dest_warp_id": 0
     },
     {
-      "x": 11,
-      "y": 37,
+      "x": 8,
+      "y": 33,
       "elevation": 0,
-      "dest_map": "MAP_ROUTE29_GATEHOUSE",
-      "dest_warp_id": 0
+      "dest_map": "MAP_ROUTE_29_ROUTE_46_GATE",
+      "dest_warp_id": 1
     },
     {
-      "x": 18,
+      "x": 14,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_DARK_CAVE_SOUTH",
-      "dest_warp_id": 1
+      "dest_warp_id": 2
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 43,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_ROUTE46_STATE",
-      "var_value": "0",
-      "script": "0"
-    },
-    {
-      "type": "trigger",
-      "x": 44,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_ROUTE46_STATE",
-      "var_value": "0",
-      "script": "0"
-    },
-    {
-      "type": "trigger",
-      "x": 45,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_ROUTE46_STATE",
-      "var_value": "0",
-      "script": "0"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 11,
-      "y": 31,
+      "x": 9,
+      "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route46_EventScript_RouteSign"
-    },
-    {
-      "type": "fruit_tree",
-      "x": 10,
-      "y": 6,
-      "elevation": 0,
-      "fruit_tree_id": "FRUIT_TREE_ROUTE_46_1"
-    },
-    {
-      "type": "fruit_tree",
-      "x": 11,
-      "y": 7,
-      "elevation": 0,
-      "fruit_tree_id": "FRUIT_TREE_ROUTE_46_2"
+      "script": "Route46Sign"
     }
   ]
 }

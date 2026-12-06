@@ -1,0 +1,24 @@
+// Converted from pret/pokecrystal maps/BlackthornDragonSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BlackthornDragonSpeechHouse_MapScripts {
+}
+
+script BlackthornDragonSpeechHouseGrannyScript {
+    msgbox(BlackthornDragonSpeechHouse_Text_BlackthornDragonSpeechHouseGrannyText, MSGBOX_NPC)
+}
+
+raw `
+BlackthornDragonSpeechHouseDratiniScript::
+	lock
+	message BlackthornDragonSpeechHouseDratiniText
+	waitmessage
+	playmoncry SPECIES_DRATINI, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

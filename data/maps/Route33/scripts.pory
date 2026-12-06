@@ -1,21 +1,29 @@
-mapscripts Route33_MapScripts { }
+// Converted from pret/pokecrystal maps/Route33.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script Route33_EventScript_Girl {
-    msgbox("Pant, pant…\n"
-           "I finally got through that cave.\p"
-           "It was so much bigger than I'd\n"
-           "expected.\p"
-           "I got too tired to explore the whole\n"
-           "thing, so I came outside.", MSGBOX_NPC)
+mapscripts Route33_MapScripts {
 }
 
-script Route33_EventScript_Anthony {
-    trainerbattle_single(TRAINER_ANTHONY_1, Route33_Text_AnthonyIntro, Route33_Text_AnthonyDefeat)
-    setvar(VAR_0x8008, 4)
-    call(CrystalPhoneNpcScript)
-    release
+script Route33LassScript {
+    msgbox(Route33_Text_Route33LassText, MSGBOX_NPC)
 }
 
-script Route33_EventScript_DirectionsSign {
-    msgbox("ROUTE 33", MSGBOX_SIGN)
+script Route33Sign {
+    msgbox(Route33_Text_Route33SignText, MSGBOX_SIGN)
 }
+
+raw `
+Route33_TrainerHikerAnthony::
+	trainerbattle_single TRAINER_ANTHONY_1, Route33_HikerAnthony2SeenText, Route33_HikerAnthony2BeatenText
+	goto Route33_TrainerHikerAnthony_Script
+
+
+
+Route33_TrainerHikerAnthony_Script::
+	setvar VAR_0x8008, 4
+	call CrystalPhoneNpcScript
+	releaseall
+	end
+
+`

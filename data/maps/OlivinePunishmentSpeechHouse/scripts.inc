@@ -1,0 +1,21 @@
+OlivinePunishmentSpeechHouse_MapScripts::
+	.byte 0
+
+
+OlivinePunishmentSpeechHouseDad::
+	msgbox OlivinePunishmentSpeechHouse_Text_OlivinePunishmentSpeechHouseDadText, MSGBOX_NPC
+	return
+
+
+OlivinePunishmentSpeechHouseDaughter::
+	msgbox OlivinePunishmentSpeechHouse_Text_OlivinePunishmentSpeechHouseDaughterText, MSGBOX_NPC
+	return
+
+
+OlivinePunishmentSpeechHouseBookshelf1::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+OlivinePunishmentSpeechHouseBookshelf2::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript

@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/RockTunnel1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RockTunnel1F_MapScripts {
+}
+
+script RockTunnel1FElixer {
+    finditem(ITEM_ELIXIR)
+}
+
+script RockTunnel1FTMSteelWing {
+    finditem(ITEM_TM47_STEEL_WING)
+}

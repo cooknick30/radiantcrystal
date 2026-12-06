@@ -1,0 +1,22 @@
+// Converted from pret/pokecrystal maps/FightingDojo.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FightingDojo_MapScripts {
+}
+
+script FightingDojoBlackBelt {
+    msgbox(FightingDojo_Text_FightingDojoBlackBeltText, MSGBOX_NPC)
+}
+
+script FightingDojoFocusBand {
+    finditem(ITEM_FOCUS_BAND)
+}
+
+script FightingDojoSign1 {
+    msgbox(FightingDojo_Text_FightingDojoSign1Text, MSGBOX_SIGN)
+}
+
+script FightingDojoSign2 {
+    msgbox(FightingDojo_Text_FightingDojoSign2Text, MSGBOX_SIGN)
+}

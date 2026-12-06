@@ -1,0 +1,41 @@
+// Converted from pret/pokecrystal maps/SlowpokeWellB2F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts SlowpokeWellB2F_MapScripts {
+}
+
+script SlowpokeWellB2FTMRainDance {
+    finditem(ITEM_TM18_RAIN_DANCE)
+}
+
+raw `
+SlowpokeWellB2FGymGuideScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_KINGS_ROCK_IN_SLOWPOKE_WELL, SlowpokeWellB2FGymGuideScript_GotKingsRock
+	message SlowpokeWellB2FGymGuideText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_KINGS_ROCK, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq SlowpokeWellB2FGymGuideScript_NoRoom
+	setflag FLAG_GOT_KINGS_ROCK_IN_SLOWPOKE_WELL
+	goto SlowpokeWellB2FGymGuideScript_NoRoom
+
+SlowpokeWellB2FGymGuideScript_GotKingsRock::
+	message SlowpokeWellB2FGymGuideText_GotKingsRock
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+SlowpokeWellB2FGymGuideScript_NoRoom::
+	closemessage
+	releaseall
+	end
+
+
+`

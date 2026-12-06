@@ -1,0 +1,26 @@
+// Converted from pret/pokecrystal maps/RuinsOfAlphOmanyteItemRoom.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts RuinsOfAlph_OmanyteItemRoom_MapScripts {
+}
+
+script RuinsOfAlphOmanyteItemRoomMysteryberry {
+    finditem(ITEM_MYSTERYBERRY)
+}
+
+script RuinsOfAlphOmanyteItemRoomMysticWater {
+    finditem(ITEM_MYSTIC_WATER)
+}
+
+script RuinsOfAlphOmanyteItemRoomStardust {
+    finditem(ITEM_STARDUST)
+}
+
+script RuinsOfAlphOmanyteItemRoomStarPiece {
+    finditem(ITEM_STAR_PIECE)
+}
+
+script RuinsOfAlphOmanyteItemRoomAncientReplica {
+    msgbox(RuinsOfAlphOmanyteItemRoom_Text_RuinsOfAlphOmanyteItemRoomAncientReplicaText, MSGBOX_SIGN)
+}

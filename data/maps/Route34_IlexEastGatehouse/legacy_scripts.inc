@@ -1,0 +1,25 @@
+@ The engine's own scripts for this map before it was reconverted from
+@ pokecrystal. Kept because engine code and shared scripts call them.
+
+Route34_IlexEastGatehouse_LegacyMapScripts::
+	.byte 0
+
+
+Route34_IlexEastGatehouse_EventScript_Officer::
+	msgbox Route34_IlexEastGatehouse_EventScript_Officer_Text_0, MSGBOX_NPC
+	return
+
+
+Route34_IlexEastGatehouse_EventScript_OldWoman::
+	msgbox Route34_IlexEastGatehouse_EventScript_OldWoman_Text_0, MSGBOX_NPC
+	return
+
+
+Route34_IlexEastGatehouse_EventScript_Officer_Text_0:
+	.string "ILEX FOREST is big. Be careful!\n"
+	.string "Don't get lost.$"
+
+Route34_IlexEastGatehouse_EventScript_OldWoman_Text_0:
+	.string "The FOREST is watched over by\n"
+	.string "its protector.\l"
+	.string "Stay out of mischief!$"

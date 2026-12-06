@@ -1,0 +1,73 @@
+// Converted from pret/pokecrystal maps/PewterCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts PewterCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PewterCityFlypointCallback_Callback
+}
+
+script PewterCityCooltrainerFScript {
+    msgbox(PewterCity_Text_PewterCityCooltrainerFText, MSGBOX_NPC)
+}
+
+script PewterCityBugCatcherScript {
+    msgbox(PewterCity_Text_PewterCityBugCatcherText, MSGBOX_NPC)
+}
+
+script PewterCitySign {
+    msgbox(PewterCity_Text_PewterCitySignText, MSGBOX_SIGN)
+}
+
+script PewterGymSign {
+    msgbox(PewterCity_Text_PewterGymSignText, MSGBOX_SIGN)
+}
+
+script PewterMuseumSign {
+    msgbox(PewterCity_Text_PewterMuseumSignText, MSGBOX_SIGN)
+}
+
+script PewterCityMtMoonGiftShopSign {
+    msgbox(PewterCity_Text_PewterCityMtMoonGiftShopSignText, MSGBOX_SIGN)
+}
+
+script PewterCityWelcomeSign {
+    msgbox(PewterCity_Text_PewterCityWelcomeSignText, MSGBOX_SIGN)
+}
+
+script PewterCityPokecenterSign {
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
+}
+
+script PewterCityMartSign {
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
+}
+
+raw `
+PewterCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_PEWTER
+	end
+
+PewterCityGrampsScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_SILVER_WING, PewterCityGrampsScript_GotSilverWing
+	message PewterCityGrampsText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_SILVER_WING, 1
+	setflag FLAG_GOT_SILVER_WING
+	closemessage
+	releaseall
+	end
+
+PewterCityGrampsScript_GotSilverWing::
+	message PewterCityGrampsText_GotSilverWing
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+`

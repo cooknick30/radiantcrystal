@@ -1,0 +1,17 @@
+// Converted from pret/pokecrystal maps/PewterSnoozeSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts PewterSnoozeSpeechHouse_MapScripts {
+}
+
+script PewterSnoozeSpeechHouseGrampsScript {
+    msgbox(PewterSnoozeSpeechHouse_Text_PewterSnoozeSpeechHouseGrampsText, MSGBOX_NPC)
+}
+
+raw `
+PewterSnoozeSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

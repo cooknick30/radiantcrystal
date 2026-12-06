@@ -1,0 +1,25 @@
+// Converted from pret/pokecrystal maps/BlackthornPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts BlackthornPokecenter1F_MapScripts {
+}
+
+script BlackthornPokecenter1FGentlemanScript {
+    msgbox(BlackthornPokecenter1F_Text_BlackthornPokecenter1FGentlemanText, MSGBOX_NPC)
+}
+
+script BlackthornPokecenter1FTwinScript {
+    msgbox(BlackthornPokecenter1F_Text_BlackthornPokecenter1FTwinText, MSGBOX_NPC)
+}
+
+raw `
+BlackthornPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+BlackthornPokecenter1FCooltrainerMScript::
+	lock
+	goto Crystal_Std_HappinessCheckScript
+
+`

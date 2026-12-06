@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/Route23.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route23_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: Route23FlypointCallback_Callback
+}
+
+script IndigoPlateauSign {
+    msgbox(Route23_Text_IndigoPlateauSignText, MSGBOX_SIGN)
+}
+
+raw `
+Route23FlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_INDIGO_PLATEAU
+	end
+
+`

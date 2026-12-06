@@ -1,0 +1,42 @@
+// Converted from pret/pokecrystal maps/ViridianPokecenter1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts ViridianPokecenter1F_MapScripts {
+}
+
+script ViridianPokecenter1FCooltrainerFScript {
+    msgbox(ViridianPokecenter1F_Text_ViridianPokecenter1FCooltrainerFText, MSGBOX_NPC)
+}
+
+script ViridianPokecenter1FBugCatcherScript {
+    msgbox(ViridianPokecenter1F_Text_ViridianPokecenter1FBugCatcherText, MSGBOX_NPC)
+}
+
+raw `
+ViridianPokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
+
+ViridianPokecenter1FCooltrainerMScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_BLUE_IN_CINNABAR, ViridianPokecenter1FCooltrainerMScript_BlueReturned
+	message ViridianPokecenter1FCooltrainerMText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+ViridianPokecenter1FCooltrainerMScript_BlueReturned::
+	message ViridianPokecenter1FCooltrainerMText_BlueReturned
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+`

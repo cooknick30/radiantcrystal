@@ -987,7 +987,8 @@ struct SaveBlock1
     /*0x31DC*/ struct Roamer roamer;
     /*0x31F8*/ struct EnigmaBerry enigmaBerry;
     /*0x322C*/ struct MEventBuffers unk_322C;
-    /*0x3598*/ u8 field_3598[0x180];
+    /*0x3598*/ u8 crystalFlags[0xB0]; // Crystal event flags (unused in Emerald); see constants/crystal_flags.h
+    /*0x3648*/ u16 crystalVars[0x68]; // Crystal scene variables; see constants/crystal_vars.h
     /*0x3718*/ u32 trainerHillTimes[4];
     /*0x3728*/ struct RamScript ramScript;
     /*0x3B14*/ struct RecordMixingGift recordMixingGift;

@@ -1,0 +1,39 @@
+// Converted from pret/pokecrystal maps/Route30BerryHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route30_BerryMansHouse_MapScripts {
+}
+
+raw `
+Route30BerryHousePokefanMScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_BERRY_FROM_ROUTE_30_HOUSE, Route30BerryHousePokefanMScript_GotBerry
+	message Route30BerryHouse_Route30BerrySpeechHouseMonEatBerriesText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_BERRY, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route30BerryHousePokefanMScript_NoRoom
+	setflag FLAG_GOT_BERRY_FROM_ROUTE_30_HOUSE
+	goto Route30BerryHousePokefanMScript_GotBerry
+
+Route30BerryHousePokefanMScript_GotBerry::
+	message Route30BerryHouse_Route30BerrySpeechHouseCheckTreesText
+	waitmessage
+	waitbuttonpress
+	goto Route30BerryHousePokefanMScript_NoRoom
+
+
+Route30BerryHousePokefanMScript_NoRoom::
+	closemessage
+	releaseall
+	end
+
+
+Route30BerryHouseBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+`

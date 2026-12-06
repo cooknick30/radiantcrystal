@@ -1,7 +1,7 @@
 {
   "id": "MAP_VIOLET_CITY_EARLS_ACADEMY",
   "name": "VioletCity_EarlsAcademy",
-  "layout": "LAYOUT_VIOLET_CITY_EARLS_ACADEMY",
+  "layout": "LAYOUT_EARLS_POKEMON_ACADEMY",
   "music": "MUS_VIOLET",
   "region_map_section": "MAPSEC_VIOLET_CITY",
   "requires_flash": false,
@@ -14,28 +14,73 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "in_connection": false,
-      "x": 5,
-      "y": 4,
+      "x": 4,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_EarlsAcademy_Earl",
-      "flag": "FLAG_HIDE_VIOLET_CITY_ACADEMY_EARL"
+      "script": "EarlsPokemonAcademy_AcademyEarl",
+      "flag": "FLAG_EARLS_ACADEMY_EARL"
     },
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "in_connection": false,
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarlsPokemonAcademyYoungster1Script",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
+      "in_connection": false,
       "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarlsPokemonAcademyGameboyKid1Script",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
+      "in_connection": false,
+      "x": 4,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EarlsPokemonAcademyGameboyKid2Script",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "in_connection": false,
+      "x": 4,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -43,107 +88,74 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_EarlsAcademy_EventScript_NoteTakingKid",
+      "script": "EarlsPokemonAcademyYoungster2Script",
       "flag": "0"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_POKEDEX",
       "in_connection": false,
-      "x": 5,
-      "y": 10,
+      "x": 2,
+      "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_EarlsAcademy_EventScript_HeldItemsKid",
-      "flag": "0"
-    },
-    {
-      "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
-      "in_connection": false,
-      "x": 4,
-      "y": 16,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_EarlsAcademy_EventScript_TradingKid1",
-      "flag": "0"
-    },
-    {
-      "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_GAMEBOY_KID",
-      "in_connection": false,
-      "x": 5,
-      "y": 16,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "VioletCity_EarlsAcademy_EventScript_TradingKid2",
+      "script": "EarlsPokemonAcademy_AcademyNotebook",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 19,
+      "x": 3,
+      "y": 15,
       "elevation": 0,
       "dest_map": "MAP_VIOLET_CITY",
-      "dest_warp_id": 1
+      "dest_warp_id": 2
+    },
+    {
+      "x": 4,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_VIOLET_CITY",
+      "dest_warp_id": 2
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 4,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "VioletCity_EarlsAcademy_EventScript_StatusInfoBoard"
-    },
-    {
-      "type": "sign",
-      "x": 5,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "VioletCity_EarlsAcademy_EventScript_StatusInfoBoard"
-    },
-    {
-      "type": "sign",
-      "x": 3,
-      "y": 6,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "VioletCity_EarlsAcademy_EventScript_Notes"
-    },
-    {
-      "type": "sign",
       "x": 0,
-      "y": 2,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "EarlsPokemonAcademy_AcademyBookshelf"
     },
     {
       "type": "sign",
       "x": 1,
-      "y": 2,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
+      "script": "EarlsPokemonAcademy_AcademyBookshelf"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "EarlsPokemonAcademy_AcademyBlackboard"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "EarlsPokemonAcademy_AcademyBlackboard"
     }
   ]
 }

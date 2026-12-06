@@ -1,0 +1,21 @@
+// Converted from pret/pokecrystal maps/VermilionMagnetTrainSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionMagnetTrainSpeechHouse_MapScripts {
+}
+
+script VermilionMagnetTrainSpeechHousePokefanFScript {
+    msgbox(VermilionMagnetTrainSpeechHouse_Text_VermilionMagnetTrainSpeechHousePokefanFText, MSGBOX_NPC)
+}
+
+script VermilionMagnetTrainSpeechHouseYoungsterScript {
+    msgbox(VermilionMagnetTrainSpeechHouse_Text_VermilionMagnetTrainSpeechHouseYoungsterText, MSGBOX_NPC)
+}
+
+raw `
+VermilionMagnetTrainSpeechHouseBookshelf::
+	lockall
+	goto Crystal_Std_PictureBookshelfScript
+
+`

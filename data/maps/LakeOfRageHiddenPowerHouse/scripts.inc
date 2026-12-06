@@ -1,0 +1,39 @@
+LakeOfRageHiddenPowerHouse_MapScripts::
+	.byte 0
+
+
+LakeOfRageHiddenPowerHouse_HiddenPowerGuy::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_TM10_HIDDEN_POWER, LakeOfRageHiddenPowerHouse_HiddenPowerGuy_AlreadyGotItem
+	message LakeOfRageHiddenPowerHouse_HiddenPowerGuyText1
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM10_HIDDEN_POWER, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq LakeOfRageHiddenPowerHouse_HiddenPowerGuy_Done
+	setflag FLAG_GOT_TM10_HIDDEN_POWER
+	message LakeOfRageHiddenPowerHouse_HiddenPowerGuyText2
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+LakeOfRageHiddenPowerHouse_HiddenPowerGuy_AlreadyGotItem::
+	message LakeOfRageHiddenPowerHouse_HiddenPowerGuyText3
+	waitmessage
+	waitbuttonpress
+	goto LakeOfRageHiddenPowerHouse_HiddenPowerGuy_Done
+
+
+LakeOfRageHiddenPowerHouse_HiddenPowerGuy_Done::
+	closemessage
+	releaseall
+	end
+
+
+
+LakeOfRageHiddenPowerHouse_HiddenPowerHouseBookshelf::
+	lockall
+	goto Crystal_Std_DifficultBookshelfScript

@@ -14,90 +14,159 @@
   "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_MOM",
       "in_connection": false,
-      "x": 8,
-      "y": 5,
+      "x": 7,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_PlayersHouse_1F_MomTalk",
-      "flag": "0"
+      "script": "PlayersHouse1F_MomScript",
+      "flag": "FLAG_PLAYERS_HOUSE_MOM_1"
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+      "graphics_id": "OBJ_EVENT_GFX_MOM",
       "in_connection": false,
-      "x": 5,
-      "y": 5,
+      "x": 2,
+      "y": 2,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewBarkTown_PlayersHouse_1F_NeighborTalk",
-      "flag": "FLAG_HIDE_NEW_BARK_TOWN_PLAYERS_HOUSE_1F_NEIGHBOR"
+      "script": "PlayersHouse1F_MomScript",
+      "flag": "FLAG_PLAYERS_HOUSE_MOM_2"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_MOM",
+      "in_connection": false,
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PlayersHouse1F_MomScript",
+      "flag": "FLAG_PLAYERS_HOUSE_MOM_2"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_MOM",
+      "in_connection": false,
+      "x": 0,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PlayersHouse1F_MomScript",
+      "flag": "FLAG_PLAYERS_HOUSE_MOM_2"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "in_connection": false,
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PlayersHouse1F_NeighborScript",
+      "flag": "FLAG_PLAYERS_HOUSE_1F_NEIGHBOR"
     }
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 8,
-      "elevation": 3,
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
       "dest_map": "MAP_NEW_BARK_TOWN",
-      "dest_warp_id": 0
+      "dest_warp_id": 1
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_NEW_BARK_TOWN",
+      "dest_warp_id": 1
     },
     {
       "x": 9,
-      "y": 2,
-      "elevation": 3,
+      "y": 0,
+      "elevation": 0,
       "dest_map": "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F",
       "dest_warp_id": 0
     }
   ],
   "coord_events": [
-
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_SCENE_PLAYERS_HOUSE_1F",
+      "var_value": "SCENE_PLAYERSHOUSE1F_MEET_MOM",
+      "script": "PlayersHouse1F_MeetMomLeftScript"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_SCENE_PLAYERS_HOUSE_1F",
+      "var_value": "SCENE_PLAYERSHOUSE1F_MEET_MOM",
+      "script": "PlayersHouse1F_MeetMomRightScript"
+    }
   ],
   "bg_events": [
     {
       "type": "sign",
       "x": 0,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_PlayersHouse_1F_Sink"
+      "script": "PlayersHouse1FStoveScript"
     },
     {
       "type": "sign",
       "x": 1,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_PlayersHouse_1F_Stove"
+      "script": "PlayersHouse1FSinkScript"
     },
     {
       "type": "sign",
       "x": 2,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_PlayersHouse_1F_Fridge"
+      "script": "PlayersHouse1FFridgeScript"
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 4,
       "y": 1,
-      "elevation": 3,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_PlayersHouse_1F_TV"
+      "script": "PlayersHouse1FTVScript"
     }
   ]
 }

@@ -1,0 +1,101 @@
+// Converted from pret/pokecrystal maps/PokecomCenterAdminOfficeMobile.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts GoldenrodCity_PokecomCenterAdminRoom_MapScripts {
+}
+
+script PokecomCenterAdminOfficeMobileScientist1Script {
+    msgbox(PokecomCenterAdminOfficeMobile_Text_PokecomCenterAdminOfficeMobileScientist1Text, MSGBOX_NPC)
+}
+
+script PokecomCenterAdminOfficeMobileScientist2Script {
+    msgbox(PokecomCenterAdminOfficeMobile_Text_PokecomCenterAdminOfficeMobileScientist2Text, MSGBOX_NPC)
+}
+
+script PokecomCenterAdminOfficeMobileScientist3Script {
+    msgbox(PokecomCenterAdminOfficeMobile_Text_PokecomCenterAdminOfficeMobileScientist3Text, MSGBOX_NPC)
+}
+
+script PokecomCenterAdminOfficeMobileComputer3 {
+    msgbox(PokecomCenterAdminOfficeMobile_Text_PokecomCenterAdminOfficeMobileComputer3Text, MSGBOX_SIGN)
+}
+
+raw `
+PokecomCenterAdminOfficeMobileComputer1::
+	lockall
+	message PokecomCenterAdminOfficeMobileComputer1Text
+	waitmessage
+	waitbuttonpress
+	goto PokecomCenterAdminOfficeMobileComputer1_loop
+
+
+PokecomCenterAdminOfficeMobileComputer1_loop::
+	special DrawWholeMapView
+	@ TODO: loadmenu .Computer1MenuHeader
+	@ TODO: verticalmenu
+	@ TODO: closewindow
+	compare VAR_RESULT, 1
+	goto_if_eq PokecomCenterAdminOfficeMobileComputer1_PokeComClub
+	compare VAR_RESULT, 2
+	goto_if_eq PokecomCenterAdminOfficeMobileComputer1_MobileCenter
+	goto PokecomCenterAdminOfficeMobileComputer1_Quit
+
+PokecomCenterAdminOfficeMobileComputer1_PokeComClub::
+	message PokecomCenterAdminOfficeMobileComputer1Text_PokeComClub
+	waitmessage
+	waitbuttonpress
+	goto PokecomCenterAdminOfficeMobileComputer1_loop
+
+PokecomCenterAdminOfficeMobileComputer1_MobileCenter::
+	message PokecomCenterAdminOfficeMobileComputer1Text_MobileCenter
+	waitmessage
+	waitbuttonpress
+	goto PokecomCenterAdminOfficeMobileComputer1_loop
+
+PokecomCenterAdminOfficeMobileComputer1_Quit::
+	closemessage
+	releaseall
+	end
+
+
+
+PokecomCenterAdminOfficeMobileComputer2::
+	lockall
+	message PokecomCenterAdminOfficeMobileComputer2Text
+	waitmessage
+	waitbuttonpress
+	goto PokecomCenterAdminOfficeMobileComputer2_loop
+
+
+PokecomCenterAdminOfficeMobileComputer2_loop::
+	special DrawWholeMapView
+	@ TODO: loadmenu .Computer2MenuHeader
+	@ TODO: verticalmenu
+	@ TODO: closewindow
+	compare VAR_RESULT, 1
+	goto_if_eq PokecomCenterAdminOfficeMobileComputer2_UsePhone
+	compare VAR_RESULT, 2
+	goto_if_eq PokecomCenterAdminOfficeMobileComputer2_DontUsePhone
+	goto PokecomCenterAdminOfficeMobileComputer2_Quit
+
+PokecomCenterAdminOfficeMobileComputer2_UsePhone::
+	message PokecomCenterAdminOfficeMobileComputer2Text_UsePhone
+	waitmessage
+	waitbuttonpress
+	goto PokecomCenterAdminOfficeMobileComputer2_loop
+
+PokecomCenterAdminOfficeMobileComputer2_DontUsePhone::
+	message PokecomCenterAdminOfficeMobileComputer2Text_DontUsePhone
+	waitmessage
+	waitbuttonpress
+	goto PokecomCenterAdminOfficeMobileComputer2_loop
+
+PokecomCenterAdminOfficeMobileComputer2_Quit::
+	closemessage
+	releaseall
+	end
+
+
+
+`

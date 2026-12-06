@@ -1,0 +1,13 @@
+# Route2: items left to port by hand
+
+## Field moves
+
+- CUT_TREE square at (5,8) is solid until Cut is wired up
+- CUT_TREE square at (15,18) is solid until Cut is wired up
+- CUT_TREE square at (10,40) is solid until Cut is wired up
+- CUT_TREE square at (12,46) is solid until Cut is wired up
+- CUT_TREE square at (12,50) is solid until Cut is wired up
+
+## Fruit trees
+
+- object 8: fruittree FRUITTREE_ROUTE_2 needs a fruit tree entry

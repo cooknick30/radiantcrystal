@@ -1,0 +1,58 @@
+// Converted from pret/pokecrystal maps/FuchsiaCity.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts FuchsiaCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: FuchsiaCityFlypointCallback_Callback
+}
+
+script FuchsiaCityYoungster {
+    msgbox(FuchsiaCity_Text_FuchsiaCityYoungsterText, MSGBOX_NPC)
+}
+
+script FuchsiaCityPokefanM {
+    msgbox(FuchsiaCity_Text_FuchsiaCityPokefanMText, MSGBOX_NPC)
+}
+
+script FuchsiaCityTeacher {
+    msgbox(FuchsiaCity_Text_FuchsiaCityTeacherText, MSGBOX_NPC)
+}
+
+script FuchsiaCitySign {
+    msgbox(FuchsiaCity_Text_FuchsiaCitySignText, MSGBOX_SIGN)
+}
+
+script FuchsiaGymSign {
+    msgbox(FuchsiaCity_Text_FuchsiaGymSignText, MSGBOX_SIGN)
+}
+
+script SafariZoneOfficeSign {
+    msgbox(FuchsiaCity_Text_SafariZoneOfficeSignText, MSGBOX_SIGN)
+}
+
+script WardensHomeSign {
+    msgbox(FuchsiaCity_Text_WardensHomeSignText, MSGBOX_SIGN)
+}
+
+script SafariZoneClosedSign {
+    msgbox(FuchsiaCity_Text_SafariZoneClosedSignText, MSGBOX_SIGN)
+}
+
+script NoLitteringSign {
+    msgbox(FuchsiaCity_Text_NoLitteringSignText, MSGBOX_SIGN)
+}
+
+script FuchsiaCityPokecenterSign {
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
+}
+
+script FuchsiaCityMartSign {
+    msgbox(Crystal_StdText_MartSignText, MSGBOX_SIGN)
+}
+
+raw `
+FuchsiaCityFlypointCallback_Callback::
+	setflag FLAG_ENGINE_FLYPOINT_FUCHSIA
+	end
+
+`

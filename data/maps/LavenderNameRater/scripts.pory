@@ -1,0 +1,18 @@
+// Converted from pret/pokecrystal maps/LavenderNameRater.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts LavenderNameRater_MapScripts {
+}
+
+raw `
+LavenderNameRater::
+	lock
+	faceplayer
+	@ TODO: special NameRater
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+`

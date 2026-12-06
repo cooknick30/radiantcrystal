@@ -1,170 +1,192 @@
-const RIVAL_ID = 7
+// Converted from pret/pokecrystal maps/SproutTower3F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-mapscripts SproutTower_3F_MapScripts { }
-
-script SproutTower_3F_EventScript_Painting {
-    msgbox("It's a powerful painting of a\n"
-           "BELLSPROUT.", MSGBOX_SIGN)
+mapscripts SproutTower_3F_MapScripts {
 }
 
-script SproutTower_3F_EventScript_RivalScene {
-    lockall
-    turnobject(OBJ_EVENT_ID_PLAYER, DIR_NORTH)
-    playse(SE_PIN)
-    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark)
-	waitmovement(0)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_Delay48)
-    fadeoutbgm(0)
-	waitmovement(0)
-	setvar(VAR_0x8004, 2)  # vertical pan
-	setvar(VAR_0x8005, 2)  # horizontal pan
-	setvar(VAR_0x8006, 8)  # num shakes
-	setvar(VAR_0x8007, 4)  # shake delay
-	special(ShakeCamera)
+script SproutTower3FPotion {
+    finditem(ITEM_POTION)
+}
+
+script SproutTower3FEscapeRope {
+    finditem(ITEM_ESCAPE_ROPE)
+}
+
+script SproutTower3FStatue {
+    msgbox(SproutTower3F_Text_SproutTower3FStatueText, MSGBOX_SIGN)
+}
+
+script SproutTower3FPainting {
+    msgbox(SproutTower3F_Text_SproutTower3FPaintingText, MSGBOX_SIGN)
+}
+
+raw `
+SproutTower3F_TrainerSageJin::
+	trainerbattle_single TRAINER_JIN, SproutTower3F_SageJinSeenText, SproutTower3F_SageJinBeatenText
+	goto SproutTower3F_TrainerSageJin_Script
+
+
+
+SproutTower3F_TrainerSageJin_Script::
+	message SproutTower3F_SageJinAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+SproutTower3F_TrainerSageTroy::
+	trainerbattle_single TRAINER_TROY, SproutTower3F_SageTroySeenText, SproutTower3F_SageTroyBeatenText
+	goto SproutTower3F_TrainerSageTroy_Script
+
+
+
+SproutTower3F_TrainerSageTroy_Script::
+	message SproutTower3F_SageTroyAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+SproutTower3F_SageLiScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_HM05_FLASH, SproutTower3F_SageLiScript_GotFlash
+	message SproutTower3F_SageLiSeenText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	trainerbattle_no_intro TRAINER_LI, SproutTower3F_SageLiBeatenText
+	message SproutTower3F_SageLiTakeThisFlashText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_HM05_FLASH, 1
+	setflag FLAG_GOT_HM05_FLASH
+	setflag FLAG_BEAT_SAGE_LI
+	message SproutTower3F_SageLiFlashExplanationText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+SproutTower3F_SageLiScript_GotFlash::
+	message SproutTower3F_SageLiAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+
+
+
+SproutTower3F_TrainerSageNeal::
+	trainerbattle_single TRAINER_NEAL, SproutTower3F_SageNealSeenText, SproutTower3F_SageNealBeatenText
+	goto SproutTower3F_TrainerSageNeal_Script
+
+
+
+SproutTower3F_TrainerSageNeal_Script::
+	message SproutTower3F_SageNealAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+SproutTower3F_ObjectEvent::
+	lock
+	faceplayer
+	message SproutTower3F_ObjectEventText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+SproutTower3FRivalScene::
+	lockall
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
+	waitmovement 0
+	fadeoutbgm 0
+	playse SE_SELECT
+	playse SE_ELEVATOR
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 19
+	setvar VAR_0x8007, 4
+	special ShakeCamera
 	waitstate
-    delay(10)
-	setvar(VAR_0x8004, 2)  # vertical pan
-	setvar(VAR_0x8005, 2)  # horizontal pan
-	setvar(VAR_0x8006, 8)  # num shakes
-	setvar(VAR_0x8007, 4)  # shake delay
-	special(ShakeCamera)
+	delay 30
+	playse SE_SELECT
+	playse SE_ELEVATOR
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 19
+	setvar VAR_0x8007, 4
+	special ShakeCamera
 	waitstate
-    applymovement(OBJ_EVENT_ID_PLAYER, SproutTower_3F_Movement_PlayerToRival)
-    waitmovement(0)
-    applymovement(RIVAL_ID, SproutTower_3F_Movement_RivalToSage)
-    waitmovement(0)
-    textcolor(MSG_COLOR_BLUE)
-    msgbox("ELDER: You are indeed skilled as a\n"
-           "TRAINER.\l"
-           "As promised, here is your HM.\p"
-           "But let me say this: You should\n"
-           "treat your POKéMON better.\p"
-           "The way you battle is far too harsh.\n"
-           "POKéMON are not tools of war…")
-    closemessage
-    playse(SE_PIN)
-    applymovement(RIVAL_ID, SproutTower_3F_Movement_RivalExclamationFaceSouth)
-    waitmovement(0)
-	applymovement(RIVAL_ID, Common_Movement_Delay48)
-    waitmovement(0)
-    playbgm(MUS_ENCOUNTER_RIVAL, 0)
-	applymovement(RIVAL_ID, SproutTower_3F_Movement_RivalToPlayer)
-    waitmovement(0)
-    msgbox("…\n"
-           "…Humph!\p"
-           "He claims to be the ELDER, but\n"
-           "he's weak.\p"
-           "It stands to reason.\p"
-           "I'd never lose to fools who babble\n"
-           "about being nice to POKéMON.\p"
-           "I only care about strong POKéMON\n"
-           "that can win.\p"
-           "I really couldn't care less about\n"
-           "weak POKéMON.")
-    applymovement(RIVAL_ID, Common_Movement_WalkInPlaceFastestUp)
-    waitmovement(0)
-    textcolor(MSG_COLOR_PREV)
-    msgbox("{RIVAL} used the\n"
-           "ESCAPE ROPE.")
-    closemessage
-	applymovement(RIVAL_ID, SproutTower_3F_Movement_RivalSpin)
-	waitmovement(0)
-	playse(SE_WARP_IN)
-	applymovement(RIVAL_ID, SproutTower_3F_Movement_RivalFlyAway)
-	waitmovement(0)
-	removeobject(RIVAL_ID)
+	applymovement OBJ_EVENT_ID_PLAYER, SproutTower3FPlayerApproachesRivalMovement
+	waitmovement 0
+	applymovement 7, SproutTower3FRivalApproachesElderMovement
+	waitmovement 0
+	message SproutTower3F_SproutTowerElderLecturesRivalText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 7, Crystal_Movement_EmoteShock
+	waitmovement 0
+	turnobject 7, DIR_SOUTH
+	delay 30
+	applymovement 7, SproutTower3FRivalLeavesElderMovement
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_RIVAL, FALSE
+	message SproutTower3F_SproutTowerRivalOnlyCareAboutStrongText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	turnobject 7, DIR_NORTH
+	message SproutTower3F_SproutTowerRivalUsedEscapeRopeText
+	waitmessage
+	delay 30
+	closemessage
+	playse SE_WARP_IN
+	fadescreen FADE_TO_BLACK
+	removeobject 7
+	waitse
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_SCENE_SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
 	fadedefaultbgm
-    setvar(VAR_SPROUT_TOWER_STATE, 1)
-    releaseall
-}
+	releaseall
+	end
 
-script SproutTower_3F_EventScript_Elder {
-	trainerbattle_single(TRAINER_LI, SproutTower_3F_Text_Li_Prebattle, SproutTower_3F_Text_Li_Beat, SproutTower_3F_EventScript_Li_PostBattle, NO_MUSIC)
-	msgbox("I hope you learn and grow from\n"
-           "your journey.")
-	release
-}
+SproutTower3FPlayerApproachesRivalMovement:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
 
-text SproutTower_3F_Text_Li_Prebattle {
-    "So good of you to come here!\p"
-    "SPROUT TOWER is a place of training\n"
-    "and learning.\p"
-    "Here, people and POKéMON test\n"
-    "their bonds to build a bright\l"
-    "future together.\p"
-    "I am the final test.\p"
-    "Allow me to check the ties between\n"
-    "your POKéMON and you!"
-}
+SproutTower3FRivalApproachesElderMovement:
+	walk_up
+	step_end
 
-text SproutTower_3F_Text_Li_Beat {
-    "Ah, excellent!"
-}
 
-script SproutTower_3F_EventScript_Li_PostBattle {
-    msgbox("You and your POKéMON should have\n"
-           "no problem using this move.\l"
-           "Take this FLASH HM.")
-    givetmhm_msg("{PLAYER} received HM05\n"
-                 "from the ELDER.", ITEM_HM05)
-    setflag(FLAG_RECEIVED_HM05)
-    msgbox("FLASH illuminates even the darkest\n"
-           "of all places.\p"
-           "But to use it out of battle, you\n"
-           "need the BADGE from VIOLET's GYM.")
-    release
-}
+SproutTower3FRivalLeavesElderMovement:
+	walk_right
+	walk_down
+	step_end
 
-movement SproutTower_3F_Movement_PlayerToRival {
-    walk_up * 4
-}
 
-movement SproutTower_3F_Movement_RivalToSage {
-    walk_up
-}
 
-movement SproutTower_3F_Movement_RivalExclamationFaceSouth {
-    emote_exclamation_mark
-    walk_in_place_fastest_down
-}
-
-movement SproutTower_3F_Movement_RivalToPlayer {
-    walk_down
-    walk_right * 2
-    walk_down
-}
-
-movement SproutTower_3F_Movement_RivalSpin {
-	face_up
-	delay_4
-	face_left
-	delay_4
-	face_down
-	delay_4
-	face_right
-	delay_4
-}
-
-movement SproutTower_3F_Movement_RivalFlyAway {
-	face_up
-	disable_anim
-	slide_up * 6
-}
-
-script SproutTower_3F_EventScript_SageJin {
-    trainerbattle_single(TRAINER_JIN, Trainer_Text_Jin_See, Trainer_Text_Jin_Beat)
-	msgbox(Trainer_Text_Jin_After, MSGBOX_DEFAULT)
-	release
-}
-
-script SproutTower_3F_EventScript_SageTroy {
-    trainerbattle_single(TRAINER_TROY, Trainer_Text_Troy_See, Trainer_Text_Troy_Beat)
-	msgbox(Trainer_Text_Troy_After, MSGBOX_DEFAULT)
-	release
-}
-
-script SproutTower_3F_EventScript_SageNeal {
-    trainerbattle_single(TRAINER_NEAL, Trainer_Text_Neal_See, Trainer_Text_Neal_Beat)
-	msgbox(Trainer_Text_Neal_After, MSGBOX_DEFAULT)
-	release
-}
+`

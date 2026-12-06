@@ -1,77 +1,50 @@
 Route32_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route32_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
 	.byte 0
 
-Route32_PokemonCenter_1F_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	setflag FLAG_LANDMARK_ROUTE_32_POKEMON_CENTER
-	setrespawn HEAL_LOCATION_ROUTE32
+
+Route32Pokecenter1FCooltrainerFScript::
+	msgbox Route32Pokecenter1F_Text_Route32Pokecenter1FCooltrainerFText, MSGBOX_NPC
 	return
 
 
-Route32_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, 1
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	return
+Route32Pokecenter1FNurseScript::
+	lock
+	goto Crystal_Std_PokecenterNurseScript
 
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru::
+Route32Pokecenter1FFishingGuruScript::
 	lock
 	faceplayer
-	goto_if_unset FLAG_RECEIVED_OLD_ROD, Route32_PokemonCenter_1F_EventScript_FishingGuru_2
-	msgbox Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_4
-Route32_PokemonCenter_1F_EventScript_FishingGuru_1:
-	release
-	return
+	goto_if_set FLAG_GOT_OLD_ROD, Route32Pokecenter1FFishingGuruScript_GotOldRod
+	message Route32Pokecenter1FFishingGuruText_Question
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route32Pokecenter1FFishingGuruScript_Refused
+	message Route32Pokecenter1FFishingGuruText_Yes
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_OLD_ROD, 1
+	message Route32Pokecenter1FFishingGuruText_GiveOldRod
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_GOT_OLD_ROD
+	releaseall
+	end
 
-Route32_PokemonCenter_1F_EventScript_FishingGuru_2:
-	msgbox Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_0, MSGBOX_YESNO
-	compare VAR_RESULT, 0
-	goto_if_ne Route32_PokemonCenter_1F_EventScript_FishingGuru_5
-	msgbox Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_3
-	goto Route32_PokemonCenter_1F_EventScript_FishingGuru_1
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru_5:
-	msgbox Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_1
-	giveitem ITEM_OLD_ROD
-	msgbox Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_2
-	setflag FLAG_RECEIVED_OLD_ROD
-	goto Route32_PokemonCenter_1F_EventScript_FishingGuru_1
+Route32Pokecenter1FFishingGuruScript_GotOldRod::
+	message Route32Pokecenter1FFishingGuruText_After
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-Route32_PokemonCenter_1F_EventScript_HoldItemGirl::
-	msgbox Route32_PokemonCenter_1F_EventScript_HoldItemGirl_Text_0, MSGBOX_NPC
-	return
-
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_0:
-	.string "This is a great fishing spot.\n"
-	.string "Oh, you saw people fishing?\p"
-	.string "How about you?\n"
-	.string "Would you like one of my RODS?$"
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_1:
-	.string "Heh, that's good to hear.\n"
-	.string "Now you're an angler too!$"
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_2:
-	.string "Fishing is great!\n"
-	.string "If there's water, be it the sea or\l"
-	.string "a stream, try out your ROD.$"
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_3:
-	.string "Oh.\n"
-	.string "That's rather disappointing…$"
-
-Route32_PokemonCenter_1F_EventScript_FishingGuru_Text_4:
-	.string "Yo, kid.\n"
-	.string "How are they biting?$"
-
-Route32_PokemonCenter_1F_EventScript_HoldItemGirl_Text_0:
-	.string "What item should I make my\n"
-	.string "POKéMON hold?\p"
-	.string "Maybe something that increases the\n"
-	.string "power of its attacks…$"
+Route32Pokecenter1FFishingGuruScript_Refused::
+	message Route32Pokecenter1FFishingGuruText_No
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

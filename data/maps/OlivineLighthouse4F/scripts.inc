@@ -1,0 +1,32 @@
+OlivineLighthouse4F_MapScripts::
+	.byte 0
+
+
+OlivineLighthouse4F_TrainerSailorKent::
+	trainerbattle_single TRAINER_SAILOR_KENT, OlivineLighthouse4F_SailorKentSeenText, OlivineLighthouse4F_SailorKentBeatenText
+	goto OlivineLighthouse4F_TrainerSailorKent_Script
+
+
+
+OlivineLighthouse4F_TrainerSailorKent_Script::
+	message OlivineLighthouse4F_SailorKentAfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+OlivineLighthouse4F_TrainerLassConnie::
+	trainerbattle_single TRAINER_LASS_CONNIE_1, OlivineLighthouse4F_LassConnie1SeenText, OlivineLighthouse4F_LassConnie1BeatenText
+	goto OlivineLighthouse4F_TrainerLassConnie_Script
+
+
+
+OlivineLighthouse4F_TrainerLassConnie_Script::
+	message OlivineLighthouse4F_LassConnie1AfterBattleText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

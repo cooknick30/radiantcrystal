@@ -1,0 +1,10 @@
+// Converted from pret/pokecrystal maps/Route42EcruteakGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route42EcruteakGate_MapScripts {
+}
+
+script Route42EcruteakGateOfficerScript {
+    msgbox(Route42EcruteakGate_Text_Route42EcruteakGateOfficerText, MSGBOX_NPC)
+}

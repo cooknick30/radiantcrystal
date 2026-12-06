@@ -1,0 +1,10 @@
+# IlexForest: items left to port by hand
+
+## Field moves
+
+- CUT_TREE square at (8,25) is solid until Cut is wired up
+
+## Scripts
+
+- IlexForestShrineScript.CelebiEvent: `special CelebiShrineEvent` has no equivalent yet; skipped
+- IlexForestShrineScript.CelebiEvent: `special CheckCaughtCelebi` has no equivalent yet; skipped

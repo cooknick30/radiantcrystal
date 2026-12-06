@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/Route29Route46Gate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts Route29Route46Gate_MapScripts {
+}
+
+script Route29Route46GateOfficerScript {
+    msgbox(Route29Route46Gate_Text_Route29Route46GateOfficerText, MSGBOX_NPC)
+}
+
+script Route29Route46GateYoungsterScript {
+    msgbox(Route29Route46Gate_Text_Route29Route46GateYoungsterText, MSGBOX_NPC)
+}

@@ -2,28 +2,119 @@ GoldenrodCity_MagnetTrainStation_MapScripts::
 	.byte 0
 
 
-GoldenrodCity_MagnetTrainStation_Officer::
+GoldenrodMagnetTrainStationGentlemanScript::
+	msgbox GoldenrodMagnetTrainStation_Text_GoldenrodMagnetTrainStationGentlemanText, MSGBOX_NPC
+	return
+
+
+GoldenrodMagnetTrainStationOfficerScript::
 	lock
 	faceplayer
-	msgbox GoldenrodCity_MagnetTrainStation_Officer_Text_0
-	release
-	return
+	goto_if_set FLAG_RESTORED_POWER_TO_KANTO, GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron
+	message GoldenrodMagnetTrainStationOfficerTheTrainHasntComeInText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron::
+	message GoldenrodMagnetTrainStationOfficerAreYouComingAboardText
+	waitmessage
+	yesnobox 20, 8
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodMagnetTrainStationOfficerScript_DecidedNotToRide
+	checkitem ITEM_PASS, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodMagnetTrainStationOfficerScript_PassNotInBag
+	message GoldenrodMagnetTrainStationOfficerRightThisWayText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 1, GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodMagnetTrainStationPlayerApproachAndEnterTrainMovement
+	waitmovement 0
+	setvar VAR_RESULT, 0
+	@ TODO: special MagnetTrain
+	call Crystal_EventScript_WarpCheck
+	@ TODO: newloadmap MAPSETUP_TRAIN
+	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodMagnetTrainStationOfficerScript_MovementBoardTheTrain
+	waitmovement 0
+	@ TODO: wait 20
+	releaseall
+	end
 
 
-GoldenrodCity_MagnetTrainStation_Gentleman::
-	msgbox GoldenrodCity_MagnetTrainStation_Gentleman_Text_0, MSGBOX_NPC
-	return
+
+GoldenrodMagnetTrainStationOfficerScript_DecidedNotToRide::
+	message GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodMagnetTrainStationOfficerScript_PassNotInBag::
+	message GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-GoldenrodCity_MagnetTrainStation_Officer_Text_0:
-	.string "The train hasn't come in…\p"
-	.string "I know! I'll carry the passengers\n"
-	.string "on my back!\p"
-	.string "…That won't work.$"
+GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement:
+	walk_up
+	walk_up
+	walk_right
+	face_left
+	step_end
 
-GoldenrodCity_MagnetTrainStation_Gentleman_Text_0:
-	.string "I'm the PRESIDENT.\p"
-	.string "My dream was to build a train that\n"
-	.string "is faster than any POKéMON.\p"
-	.string "It really brings JOHTO much closer\n"
-	.string "to KANTO.$"
+GoldenrodMagnetTrainStationPlayerApproachAndEnterTrainMovement:
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+GoldenrodMagnetTrainStationOfficerScript_MovementBoardTheTrain:
+	face_down
+	step_end
+
+
+
+GoldenrodMagnetTrainStation_Script_ArriveFromSaffron::
+	lockall
+	applymovement 1, GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement
+	waitmovement 0
+	applymovement 1, GoldenrodMagnetTrainStationOfficerReturnToBoardingGateMovement
+	waitmovement 0
+	message GoldenrodMagnetTrainStationOfficerArrivedInGoldenrodText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+GoldenrodMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement:
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_up
+	step_end
+
+GoldenrodMagnetTrainStationOfficerReturnToBoardingGateMovement:
+	walk_left
+	walk_down
+	walk_down
+	step_end

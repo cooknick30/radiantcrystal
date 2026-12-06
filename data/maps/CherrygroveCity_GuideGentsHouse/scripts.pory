@@ -1,0 +1,17 @@
+// Converted from pret/pokecrystal maps/GuideGentsHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CherrygroveCity_GuideGentsHouse_MapScripts {
+}
+
+script GuideGentsHouseGuideGent {
+    msgbox(GuideGentsHouse_Text_GuideGentsHouseGuideGentText, MSGBOX_NPC)
+}
+
+raw `
+GuideGentsHouseBookshelf::
+	lockall
+	goto Crystal_Std_MagazineBookshelfScript
+
+`

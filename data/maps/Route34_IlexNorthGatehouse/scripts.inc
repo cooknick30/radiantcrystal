@@ -1,82 +1,103 @@
 Route34_IlexNorthGatehouse_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route34_IlexNorthGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION
+	map_script MAP_SCRIPT_ON_TRANSITION, Route34IlexForestGate_Route34IsForestRestlessCallback_Callback
 	.byte 0
 
-Route34_IlexNorthGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-	goto_if_set FLAG_FOREST_IS_RESTLESS, Route34_IlexNorthGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
 
-Route34_IlexNorthGatehouse_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-	setobjectxyperm 1, 4, 9
-	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_UP
+Route34IlexForestGateLassScript::
+	msgbox Route34IlexForestGate_Text_Route34IlexForestGateLassText, MSGBOX_NPC
 	return
 
 
-Route34_IlexNorthGatehouse_EventScript_TauntWoman::
-	lock
-	faceplayer
-	goto_if_set FLAG_FOREST_IS_RESTLESS, Route34_IlexNorthGatehouse_EventScript_TauntWoman_2
-	goto_if_unset FLAG_RECEIVED_TM12_SWEET_SCENT, Route34_IlexNorthGatehouse_EventScript_TauntWoman_5
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_4:
-	msgbox Route34_IlexNorthGatehouse_EventScript_TauntWoman_Text_2
-	release
-	return
-
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_2:
-	msgbox Route34_IlexNorthGatehouse_EventScript_TauntWoman_Text_0
-	release
+Route34IlexForestGate_Route34IsForestRestlessCallback_Callback::
+	goto_if_unset FLAG_FOREST_IS_RESTLESS, Route34IlexForestGate_Route34IsForestRestlessCallback_Normal_Callback
+	setflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
+	clearflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_IN_WALKWAY
 	end
 
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_5:
-	msgbox Route34_IlexNorthGatehouse_EventScript_TauntWoman_Text_1
-	giveitem ITEM_TM12_SWEET_SCENT
-	compare VAR_RESULT, 0
-	goto_if_eq Route34_IlexNorthGatehouse_EventScript_TauntWoman_7
-	setflag FLAG_RECEIVED_TM12_SWEET_SCENT
-	goto Route34_IlexNorthGatehouse_EventScript_TauntWoman_4
+Route34IlexForestGate_Route34IsForestRestlessCallback_Normal_Callback::
+	setflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_IN_WALKWAY
+	clearflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
+	end
 
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_7:
-	goto Common_EventScript_ShowBagIsFull
-	goto Route34_IlexNorthGatehouse_EventScript_TauntWoman_4
-
-
-Route34_IlexNorthGatehouse_EventScript_Girl::
-	msgbox Route34_IlexNorthGatehouse_EventScript_Girl_Text_0, MSGBOX_NPC
-	return
-
-
-Route34_IlexNorthGatehouse_EventScript_Butterfree::
+Route34IlexForestGateTeacherScript::
 	lock
 	faceplayer
-	waitse
+	goto_if_set FLAG_FOREST_IS_RESTLESS, Route34IlexForestGateTeacherScript_ForestIsRestless
+	goto_if_set FLAG_GOT_TM12_SWEET_SCENT, Route34IlexForestGateTeacherScript_GotSweetScent
+	message Route34IlexForestGateTeacherText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM12_SWEET_SCENT, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route34IlexForestGateTeacherScript_NoRoom
+	setflag FLAG_GOT_TM12_SWEET_SCENT
+	goto Route34IlexForestGateTeacherScript_GotSweetScent
+
+Route34IlexForestGateTeacherScript_ForestIsRestless::
+	message Route34IlexForestGateTeacher_ForestIsRestless
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Route34IlexForestGateTeacherScript_GotSweetScent::
+	message Route34IlexForestGateTeacher_GotSweetScent
+	waitmessage
+	waitbuttonpress
+	goto Route34IlexForestGateTeacherScript_NoRoom
+
+
+Route34IlexForestGateTeacherScript_NoRoom::
+	closemessage
+	releaseall
+	end
+
+
+
+Route34IlexForestGateButterfreeScript::
+	lock
+	message Route34IlexForestGateButterfreeText
+	waitmessage
 	playmoncry SPECIES_BUTTERFREE, 0
-	msgbox Route34_IlexNorthGatehouse_EventScript_Butterfree_Text_0
-	waitmoncry
-	release
-	return
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_Text_0:
-	.string "Something's wrong in ILEX FOREST…\n"
-	.string "You should stay away right now.$"
+Route34IlexForestGateCelebiEvent::
+	lockall
+	goto_if_unset FLAG_FOREST_IS_RESTLESS, Route34IlexForestGateCelebiEvent_skip
+	applymovement 4, Crystal_Movement_EmoteShock
+	waitmovement 0
+	turnobject 4, DIR_WEST
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 4
+	special Crystal_StartFollow
+	applymovement OBJ_EVENT_ID_PLAYER, Route34IlexForestGateTeacherBlocksPlayerMovement
+	waitmovement 0
+	special Crystal_StopFollow
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	message Route34IlexForestGateTeacher_ForestIsRestless
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 4, Route34IlexForestGateTeacherReturnsMovement
+	waitmovement 0
+	goto Route34IlexForestGateCelebiEvent_skip
 
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_Text_1:
-	.string "Oh, honey. You're making a POKéDEX?\p"
-	.string "It must be hard if POKéMON won't\n"
-	.string "appear. Try using this TM.$"
+Route34IlexForestGateCelebiEvent_skip::
+	releaseall
+	end
 
-Route34_IlexNorthGatehouse_EventScript_TauntWoman_Text_2:
-	.string "It's SWEET SCENT.\p"
-	.string "Use it wherever POKéMON appear.\p"
-	.string "POKéMON will be enticed by it.$"
+Route34IlexForestGateTeacherBlocksPlayerMovement:
+	walk_up
+	walk_up
+	step_end
 
-Route34_IlexNorthGatehouse_EventScript_Girl_Text_0:
-	.string "Did you see the shrine honoring\n"
-	.string "the protector?\p"
-	.string "It watches over the FOREST from\n"
-	.string "across time.\p"
-	.string "I think that it must be a GRASS-\n"
-	.string "type POKéMON.$"
-
-Route34_IlexNorthGatehouse_EventScript_Butterfree_Text_0:
-	.string "BUTTERFREE: Freeh!$"
+Route34IlexForestGateTeacherReturnsMovement:
+	walk_down
+	walk_right
+	step_end

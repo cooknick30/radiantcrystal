@@ -1,0 +1,27 @@
+MahoganyRedGyaradosSpeechHouse_MapScripts::
+	.byte 0
+
+
+MahoganyRedGyaradosSpeechHouseBlackBeltScript::
+	msgbox MahoganyRedGyaradosSpeechHouse_Text_MahoganyRedGyaradosSpeechHouseBlackBeltText, MSGBOX_NPC
+	return
+
+
+MahoganyRedGyaradosSpeechHouseTeacherScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_ENGINE_ROCKETS_IN_RADIO_TOWER, MahoganyRedGyaradosSpeechHouseTeacherScript_RocketsInRadioTower
+	message MahoganyRedGyaradosSpeechHouseTeacherText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+MahoganyRedGyaradosSpeechHouseTeacherScript_RocketsInRadioTower::
+	message MahoganyRedGyaradosSpeechHouseTeacherText_RocketsInRadioTower
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end

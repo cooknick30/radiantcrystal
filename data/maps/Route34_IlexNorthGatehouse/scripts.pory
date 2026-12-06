@@ -1,61 +1,108 @@
-const OBJ_SWEET_SCENT_WOMAN = 1
+// Converted from pret/pokecrystal maps/Route34IlexForestGate.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
 mapscripts Route34_IlexNorthGatehouse_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_FOREST_IS_RESTLESS))
-        {
-            setobjectxyperm(OBJ_SWEET_SCENT_WOMAN, 4, 9)
-            setobjectmovementtype(OBJ_SWEET_SCENT_WOMAN, MOVEMENT_TYPE_FACE_UP)
-        }
-    }
+    MAP_SCRIPT_ON_TRANSITION: Route34IlexForestGate_Route34IsForestRestlessCallback_Callback
 }
 
-script Route34_IlexNorthGatehouse_EventScript_TauntWoman {
+script Route34IlexForestGateLassScript {
+    msgbox(Route34IlexForestGate_Text_Route34IlexForestGateLassText, MSGBOX_NPC)
+}
+
+raw `
+Route34IlexForestGate_Route34IsForestRestlessCallback_Callback::
+	goto_if_unset FLAG_FOREST_IS_RESTLESS, Route34IlexForestGate_Route34IsForestRestlessCallback_Normal_Callback
+	setflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
+	clearflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_IN_WALKWAY
+	end
+
+Route34IlexForestGate_Route34IsForestRestlessCallback_Normal_Callback::
+	setflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_IN_WALKWAY
+	clearflag FLAG_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
+	end
+
+Route34IlexForestGateTeacherScript::
 	lock
 	faceplayer
-    if (flag(FLAG_FOREST_IS_RESTLESS))
-    {
-        msgbox("Something's wrong in ILEX FOREST…\n"
-               "You should stay away right now.")
-        release
-        end
-    }
-	if (!flag(FLAG_RECEIVED_TM12_SWEET_SCENT))
-	{
-		msgbox("Oh, honey. You're making a POKéDEX?\p"
-               "It must be hard if POKéMON won't\n"
-               "appear. Try using this TM.")
-		giveitem(ITEM_TM12_SWEET_SCENT)
-		if (!var(VAR_RESULT))
-		{
-			goto(Common_EventScript_ShowBagIsFull)
-		}
-		else
-		{
-			setflag(FLAG_RECEIVED_TM12_SWEET_SCENT)
-		}
-	}
-	msgbox("It's SWEET SCENT.\p"
-           "Use it wherever POKéMON appear.\p"
-           "POKéMON will be enticed by it.")
-	release
-}
+	goto_if_set FLAG_FOREST_IS_RESTLESS, Route34IlexForestGateTeacherScript_ForestIsRestless
+	goto_if_set FLAG_GOT_TM12_SWEET_SCENT, Route34IlexForestGateTeacherScript_GotSweetScent
+	message Route34IlexForestGateTeacherText
+	waitmessage
+	waitbuttonpress
+	giveitem ITEM_TM12_SWEET_SCENT, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route34IlexForestGateTeacherScript_NoRoom
+	setflag FLAG_GOT_TM12_SWEET_SCENT
+	goto Route34IlexForestGateTeacherScript_GotSweetScent
 
-script Route34_IlexNorthGatehouse_EventScript_Girl {
-    msgbox("Did you see the shrine honoring\n"
-           "the protector?\p"
-           "It watches over the FOREST from\n"
-           "across time.\p"
-           "I think that it must be a GRASS-\n"
-           "type POKéMON.", MSGBOX_NPC)
-}
+Route34IlexForestGateTeacherScript_ForestIsRestless::
+	message Route34IlexForestGateTeacher_ForestIsRestless
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
-script Route34_IlexNorthGatehouse_EventScript_Butterfree {
-    lock
-    faceplayer
-    waitse
-    playmoncry(SPECIES_BUTTERFREE, 0)
-    msgbox("BUTTERFREE: Freeh!")
-    waitmoncry
-    release
-}
+Route34IlexForestGateTeacherScript_GotSweetScent::
+	message Route34IlexForestGateTeacher_GotSweetScent
+	waitmessage
+	waitbuttonpress
+	goto Route34IlexForestGateTeacherScript_NoRoom
+
+
+Route34IlexForestGateTeacherScript_NoRoom::
+	closemessage
+	releaseall
+	end
+
+
+
+Route34IlexForestGateButterfreeScript::
+	lock
+	message Route34IlexForestGateButterfreeText
+	waitmessage
+	playmoncry SPECIES_BUTTERFREE, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+Route34IlexForestGateCelebiEvent::
+	lockall
+	goto_if_unset FLAG_FOREST_IS_RESTLESS, Route34IlexForestGateCelebiEvent_skip
+	applymovement 4, Crystal_Movement_EmoteShock
+	waitmovement 0
+	turnobject 4, DIR_WEST
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 4
+	special Crystal_StartFollow
+	applymovement OBJ_EVENT_ID_PLAYER, Route34IlexForestGateTeacherBlocksPlayerMovement
+	waitmovement 0
+	special Crystal_StopFollow
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	message Route34IlexForestGateTeacher_ForestIsRestless
+	waitmessage
+	waitbuttonpress
+	closemessage
+	applymovement 4, Route34IlexForestGateTeacherReturnsMovement
+	waitmovement 0
+	goto Route34IlexForestGateCelebiEvent_skip
+
+Route34IlexForestGateCelebiEvent_skip::
+	releaseall
+	end
+
+Route34IlexForestGateTeacherBlocksPlayerMovement:
+	walk_up
+	walk_up
+	step_end
+
+Route34IlexForestGateTeacherReturnsMovement:
+	walk_down
+	walk_right
+	step_end
+
+`

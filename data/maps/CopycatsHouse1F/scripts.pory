@@ -1,0 +1,45 @@
+// Converted from pret/pokecrystal maps/CopycatsHouse1F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts CopycatsHouse1F_MapScripts {
+}
+
+script CopycatsHouse1FPokefanMScript {
+    msgbox(CopycatsHouse1F_Text_CopycatsHouse1FPokefanMText, MSGBOX_NPC)
+}
+
+raw `
+CopycatsHouse1FPokefanFScript::
+	lock
+	faceplayer
+	goto_if_set FLAG_RETURNED_MACHINE_PART, CopycatsHouse1FPokefanFScript_ReturnedMachinePart
+	message CopycatsHouse1FPokefanFText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+CopycatsHouse1FPokefanFScript_ReturnedMachinePart::
+	message CopycatsHouse1FPokefanFText_ReturnedMachinePart
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+
+CopycatsHouse1FBlisseyScript::
+	lock
+	message CopycatsHouse1FBlisseyText
+	waitmessage
+	playmoncry SPECIES_BLISSEY, 0
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+
+`

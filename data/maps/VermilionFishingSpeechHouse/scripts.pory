@@ -1,0 +1,14 @@
+// Converted from pret/pokecrystal maps/VermilionFishingSpeechHouse.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
+
+mapscripts VermilionFishingSpeechHouse_MapScripts {
+}
+
+script FishingDude {
+    msgbox(VermilionFishingSpeechHouse_Text_FishingDudeText, MSGBOX_NPC)
+}
+
+script FishingDudesHousePhoto {
+    msgbox(VermilionFishingSpeechHouse_Text_FishingDudesHousePhotoText, MSGBOX_SIGN)
+}

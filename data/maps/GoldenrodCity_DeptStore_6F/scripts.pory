@@ -1,88 +1,104 @@
-mapscripts GoldenrodCity_DeptStore_6F_MapScripts {}
+// Converted from pret/pokecrystal maps/GoldenrodDeptStore6F.asm by porting/crystal_port.
+// The raw block is translated command by command; "@ TODO" lines keep the
+// Crystal commands that have no equivalent yet.
 
-script GoldenrodCity_DeptStore_6F_EventScript_VendingMachine {
-    lockall
-    message(GoldenrodCity_DeptStore_6F_Text_AVendingMachine)
-    waitmessage
-    showmoneybox(0, 0, FALSE)
-    goto(GoldenrodCity_DeptStore_6F_EventScript_ChooseDrink)
+mapscripts GoldenrodCity_DeptStore_6F_MapScripts {
 }
 
-text GoldenrodCity_DeptStore_6F_Text_AVendingMachine {
-    "A vending machine!\n"
-    "Here's the menu."
+script GoldenrodDeptStore6FLassScript {
+    msgbox(GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FLassText, MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_6F_EventScript_ChooseDrink {
-    multichoice(16, 0, MULTI_VENDING_MACHINE, 0)
-    switch(var(VAR_RESULT))
-    {
-        case 0:
-	        setvar(VAR_TEMP_0, ITEM_FRESH_WATER)
-            setvar(VAR_TEMP_1, 200)
-        case 1:
-	        setvar(VAR_TEMP_0, ITEM_SODA_POP)
-            setvar(VAR_TEMP_1, 300)
-        case 2:
-	        setvar(VAR_TEMP_0, ITEM_LEMONADE)
-            setvar(VAR_TEMP_1, 350)
-        default:
-            goto(GoldenrodCity_DeptStore_6F_EventScript_ExitVendingMachine)
-    }
-
-    checkmoney(VAR_TEMP_1, TRUE)
-    if (var(VAR_RESULT) == FALSE)
-    {
-        msgbox("Oops, not enough money.")
-    }
-    else
-    {
-        checkitemspace(VAR_TEMP_0, 1)
-        if (var(VAR_RESULT) == FALSE)
-        {
-            msgbox("There's no more room for stuff.")
-        }
-        else
-        {
-            removemoney(VAR_TEMP_1, TRUE)
-            updatemoneybox(0, 0)
-            bufferitemname(0, VAR_TEMP_0)
-            playse(SE_VEND)
-            msgbox("Clang!\n"
-                   "A can of {STR_VAR_1} popped out!")
-            additem(VAR_TEMP_0)
-            bufferitemname(1, VAR_TEMP_0)
-            bufferstdstring(2, STDSTRING_ITEMS)
-            msgbox(gText_PutItemInPocket)
-            message(GoldenrodCity_DeptStore_6F_Text_AVendingMachine)
-            waitmessage
-            goto(GoldenrodCity_DeptStore_6F_EventScript_ChooseDrink)
-        }
-    }
-
-    hidemoneybox
-    releaseall
+script GoldenrodDeptStore6FSuperNerdScript {
+    msgbox(GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FSuperNerdText, MSGBOX_NPC)
 }
 
-script GoldenrodCity_DeptStore_6F_EventScript_ExitVendingMachine {
-    hidemoneybox
-    releaseall
+script GoldenrodDeptStore6FDirectory {
+    msgbox(GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FDirectoryText, MSGBOX_SIGN)
 }
 
-script GoldenrodCity_DeptStore_6F_EventScript_Boy {
-    msgbox("If you're tired, try the vending\n"
-           "machine's drinks.\p"
-           "Your POKéMON will love them too.", MSGBOX_NPC)
-}
+raw `
+GoldenrodDeptStore6FElevatorButton::
+	lockall
+	goto Crystal_Std_ElevatorButtonScript
 
-script GoldenrodCity_DeptStore_6F_EventScript_Girl {
-    msgbox("Do you listen to LUCKY CHANNEL?\p"
-           "If you want to win, trade POKéMON\n"
-           "with as many people as possible to\l"
-           "get different ID numbers.", MSGBOX_NPC)
-}
+GoldenrodDeptStore6F_GoldenrodVendingMachine::
+	lockall
+	message GoldenrodDeptStore6F_GoldenrodVendingText
+	waitmessage
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
 
-script GoldenrodCity_DeptStore_6F_EventScript_FloorNumber {
-    msgbox("Take a Break from Shopping!\p"
-           "6F TRANQUIL SQUARE", MSGBOX_SIGN)
-}
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_Start::
+	showmoneybox 0, 0, 0
+	@ TODO: loadmenu .MenuHeader
+	@ TODO: verticalmenu
+	@ TODO: closewindow
+	compare VAR_RESULT, 1
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_FreshWater
+	compare VAR_RESULT, 2
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_SodaPop
+	compare VAR_RESULT, 3
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_Lemonade
+	closemessage
+	hidemoneybox
+	releaseall
+	end
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_FreshWater::
+	checkmoney 200, 0
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughMoney
+	additem ITEM_FRESH_WATER, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughSpace
+	removemoney 200, 0
+	bufferitemname 0, ITEM_FRESH_WATER
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_VendItem
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_SodaPop::
+	checkmoney 300, 0
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughMoney
+	additem ITEM_SODA_POP, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughSpace
+	removemoney 300, 0
+	bufferitemname 0, ITEM_SODA_POP
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_VendItem
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_Lemonade::
+	checkmoney 350, 0
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughMoney
+	additem ITEM_LEMONADE, 1
+	compare VAR_RESULT, FALSE
+	goto_if_eq GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughSpace
+	removemoney 350, 0
+	bufferitemname 0, ITEM_LEMONADE
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_VendItem
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughMoney::
+	message GoldenrodDeptStore6F_GoldenrodVendingNoMoneyText
+	waitmessage
+	waitbuttonpress
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_NotEnoughSpace::
+	message GoldenrodDeptStore6F_GoldenrodVendingNoSpaceText
+	waitmessage
+	waitbuttonpress
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
+
+GoldenrodDeptStore6F_GoldenrodVendingMachine_VendItem::
+	delay 20
+	playse SE_DOOR
+	message GoldenrodDeptStore6F_GoldenrodClangText
+	waitmessage
+	waitbuttonpress
+	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
+
+
+
+
+`

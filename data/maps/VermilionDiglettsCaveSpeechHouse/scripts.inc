@@ -1,0 +1,8 @@
+VermilionDiglettsCaveSpeechHouse_MapScripts::
+	.byte 0
+
+
+VermilionDiglettsCaveSpeechHouseGentlemanScript::
+	msgbox VermilionDiglettsCaveSpeechHouse_Text_VermilionDiglettsCaveSpeechHouseGentlemanText, MSGBOX_NPC
+	return
+

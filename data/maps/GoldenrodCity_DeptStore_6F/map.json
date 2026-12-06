@@ -10,109 +10,115 @@
   "allow_cycling": false,
   "allow_escaping": false,
   "allow_running": false,
-  "show_map_name": true,
-  "floor_number": 6,
+  "show_map_name": false,
+  "floor_number": 0,
   "phone_service": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
       "in_connection": false,
-      "x": 5,
-      "y": 10,
+      "x": 10,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GoldenrodDeptStore6FLassScript",
+      "flag": "0"
+    },
+    {
+      "type": "original",
+      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
+      "in_connection": false,
+      "x": 8,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_6F_EventScript_Boy",
-      "flag": "0"
-    },
-    {
-      "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
-      "in_connection": false,
-      "x": 9,
-      "y": 12,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_DeptStore_6F_EventScript_Girl",
+      "script": "GoldenrodDeptStore6FSuperNerdScript",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 9,
-      "y": 2,
+      "x": 15,
+      "y": 0,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_5F",
       "dest_warp_id": 1
     },
     {
-      "x": 3,
-      "y": 2,
-      "elevation": 0,
-      "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP",
-      "dest_warp_id": 0
-    },
-    {
-      "x": 6,
-      "y": 1,
+      "x": 2,
+      "y": 0,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_ELEVATOR",
       "dest_warp_id": 0
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP",
+      "dest_warp_id": 0
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "GoldenrodDeptStore6FDirectory"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 0,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "GoldenrodDeptStore6FElevatorButton"
+    },
     {
       "type": "sign",
       "x": 8,
       "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "GoldenrodCity_DeptStore_6F_EventScript_FloorNumber"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
     },
     {
       "type": "sign",
-      "x": 5,
+      "x": 9,
       "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_ElevatorButton"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
     },
     {
       "type": "sign",
-      "x": 5,
-      "y": 9,
+      "x": 10,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "GoldenrodCity_DeptStore_6F_EventScript_VendingMachine"
+      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 9,
+      "x": 11,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "GoldenrodCity_DeptStore_6F_EventScript_VendingMachine"
-    },
-    {
-      "type": "sign",
-      "x": 7,
-      "y": 9,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "GoldenrodCity_DeptStore_6F_EventScript_VendingMachine"
+      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
     }
   ]
 }

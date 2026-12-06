@@ -43,7 +43,7 @@ def _forest(cell):
 
 
 VARIANTS = {
-    0x29D: (_forest, J.TREE_ART),
+    0x29D: (J.edged(_forest, {0x29D}), J.TREE_ART),
     0x295: J.VARIANTS[0x282],
 }
 

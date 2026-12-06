@@ -60,6 +60,6 @@ def _tree(cell):
 
 for _q in TREES:
     RULES[_q] = G(0x005)
-VARIANTS = {q: (_tree, J.TREE_ART) for q in TREES}
+VARIANTS = {q: (J.edged(_tree, TREES), J.TREE_ART) for q in TREES}
 VARIANTS[0x287] = J.VARIANTS[0x282]
 

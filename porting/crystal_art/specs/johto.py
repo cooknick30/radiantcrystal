@@ -79,8 +79,9 @@ RULES.update({
 PATH, GRASS = DIRT, G(0x001)
 LIP = (0, 9, 16, 16)                                    # the lip of FireRed's ledge 0x87
 LIP_DOWN = piece(G(0x087), LIP, at=(0, 9))
-LIP_LEFT = piece(G(0x087), LIP, at=(0, 0), rotate=-90)  # face on the left
-LIP_RIGHT = piece(G(0x087), LIP, at=(9, 0), rotate=90)
+# thin vertical ledges: the rock faces of FireRed's cliff sides (0x85 / 0x84)
+LIP_LEFT = piece(G(0x085), (0, 0, 8, 16), at=(0, 0))    # face on the left
+LIP_RIGHT = piece(G(0x084), (8, 0, 16, 16), at=(8, 0))
 RULES.update({
     0x2ED: over(PATH, LIP_DOWN),
     0x2E3: over(PATH, LIP_LEFT), 0x2E7: over(GRASS, LIP_LEFT),
@@ -123,7 +124,23 @@ TREE_ART = {
     'upperL': G(0x01C), 'upperR': G(0x01D),
     'lowerL': G(0x014), 'lowerR': G(0x015),
     'bottomL': G(0x024), 'bottomR': G(0x025),
+    # forest edges: the side away from the forest shows grass, not a cut tree
+    'upperLE': G(0x01E), 'upperRE': G(0x01F),
+    'lowerLE': G(0x016), 'lowerRE': G(0x017),
 }
+
+
+def edged(chooser, trees):
+    """Wrap a tree chooser: a forest piece with no tree beside it on its
+    outer side takes FireRed's edge piece."""
+    def f(cell):
+        n = chooser(cell)
+        if n and n[:5] in ('upper', 'lower'):
+            dx = -1 if n.endswith('L') else 1
+            if not cell.outside(dx, 0) and cell.at(dx, 0) not in trees:
+                n += 'E'
+        return n
+    return f
 
 
 def _grass(cell):
@@ -133,8 +150,8 @@ def _grass(cell):
 GRASS_ART = {'g00': G(0x008), 'g10': G(0x009), 'g01': G(0x010), 'g11': G(0x011)}
 
 VARIANTS = {
-    0x286: (_tree, TREE_ART),
-    0x287: (_tree, TREE_ART),
+    0x286: (edged(_tree, TREES), TREE_ART),
+    0x287: (edged(_tree, TREES), TREE_ART),
     0x282: (_grass, GRASS_ART),
 }
 

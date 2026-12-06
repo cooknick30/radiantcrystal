@@ -4,11 +4,6 @@
 
 - object 1 (NewBarkTownTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
 
-## Text
-
-- Text_TellMomIfLeaving: unresolved constant <PLAY_G>
-- Text_WaitPlayer: unresolved constant <PLAY_G>
-
 ## Scripts
 
 - NewBarkTownRivalScript: `follow PLAYER, NEWBARKTOWN_RIVAL`: the follower stays put (no follow in this engine yet)

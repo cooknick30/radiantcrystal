@@ -11,13 +11,6 @@
 - object 9 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 - object 10 (ObjectEvent): SPRITE_VOLTORB has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
-## Text
-
-- RocketBaseLanceMonMasterText: unresolved constant <PLAY_G>
-- LanceHealsText2: unresolved constant <PLAY_G>
-- RocketBaseLancePowerOffText: unresolved constant <PLAY_G>
-- RockerBaseLanceElectrodeFaintText: unresolved constant <PLAY_G>
-
 ## Scripts
 
 - LanceHealsCommon: `special StubbedTrainerRankings_Healings` has no equivalent yet; skipped

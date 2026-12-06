@@ -25,11 +25,6 @@
 - object 8 (TrainerCooltrainerfLois): SPRITE_COOLTRAINER_F has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_5
 - object 9 (RedGyarados): SPRITE_GYARADOS has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1
 
-## Text
-
-- LakeOfRageLanceIntroText: unresolved constant <PLAY_G>
-- LakeOfRageLanceRadioSignalText: unresolved constant <PLAY_G>
-
 ## Movement
 
 - LakeOfRageLanceTeleportIntoSkyMovement: `teleport_from` has no Emerald movement yet; skipped

@@ -1,9 +1,5 @@
 # TeamRocketBaseB3F: items left to port by hand
 
-## Text
-
-- LanceGetPasswordText: unresolved constant <PLAY_G>
-
 ## Sprites
 
 - object 1 (LanceGetPasswordScript): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

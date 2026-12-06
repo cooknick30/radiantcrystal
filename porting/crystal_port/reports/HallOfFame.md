@@ -7,10 +7,6 @@
 - HallOfFameEnterScript: `specialphonecall SPECIALCALL_SSTICKET` has no equivalent yet; skipped
 - HallOfFameEnterScript.SkipPhoneCall: `halloffame` has no equivalent yet; skipped
 
-## Text
-
-- HallOfFame_LanceText: unresolved constant <PLAY_G>
-
 ## Sprites
 
 - object 1 (ObjectEvent): SPRITE_LANCE has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

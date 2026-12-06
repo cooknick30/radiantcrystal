@@ -15,7 +15,3 @@
 - object 4 (SSAquaGranddaughterBefore): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL
 - object 6 (TrainerTwinsMegandpeg1): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL
 - object 7 (TrainerTwinsMegandpeg2): SPRITE_TWIN has no GBA sprite; stand-in OBJ_EVENT_GFX_LITTLE_GIRL
-
-## Text
-
-- SSAquaEntertainedGranddaughterText: unresolved constant <PLAY_G>

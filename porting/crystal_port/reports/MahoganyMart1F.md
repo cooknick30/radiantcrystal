@@ -13,11 +13,6 @@
 
 - MahoganyMart1FLanceUncoversStaircaseScript: `follow MAHOGANYMART1F_LANCE, PLAYER`: the follower stays put (no follow in this engine yet)
 
-## Text
-
-- MahoganyMart1FLanceRadioText: unresolved constant <PLAY_G>
-- MahoganyMart1FLanceSplitUpText: unresolved constant <PLAY_G>
-
 ## Sprites
 
 - object 1 (MahoganyMart1FPharmacistScript): SPRITE_PHARMACIST has no GBA sprite; stand-in OBJ_EVENT_GFX_MAN_1

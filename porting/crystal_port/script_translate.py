@@ -442,10 +442,10 @@ class Translator:
             if m:
                 cmd, s = m.groups()
                 s = re.sub(r'\{d:(\w+)\}', lambda mm: str(self.src.cvalues.get(mm.group(1), self.num(mm.group(1)))), s)
+                s = convert_chars(s)
                 m_c = re.search(r'<?\w*[A-Z]_[A-Z]\w*>?', s.replace('{STR_VAR_', ''))
                 if m_c:
                     self.report('Text', f'{full}: unresolved constant {m_c.group(0)}')
-                s = convert_chars(s)
                 parts.append({'text': '', 'line': '\\n', 'next': '\\n', 'cont': '\\l', 'para': '\\p',
                               'page': '\\p'}[cmd] + s)
                 continue
@@ -959,6 +959,10 @@ class Translator:
             return [], False
         if cmd == 'loadvar' and a and a[0] == 'VAR_BATTLETYPE':
             return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
+        if cmd == 'giveegg':
+            # Crystal checks the party size itself before giveegg; the engine's giveegg
+            # sets VAR_RESULT like givemon does.
+            return [f'\tgiveegg {species(a[0])}'], False
         if cmd == 'givepoke':
             it = self.item_name(a[2]) if len(a) > 2 and a[2] not in ('0', 'NO_ITEM') else None
             st['cond'] = ('var',)
@@ -1032,7 +1036,7 @@ class Translator:
                 return [f'\tclearflag {f}'], False
             st['cond'] = ('flag', f)
             return [], False
-        if cmd in ('checkpoke', 'giveegg', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
+        if cmd in ('checkpoke', 'pokepic', 'checkpokemail', 'givepokemail', 'catchtutorial', 'askforphonenumber', 'checkcellnum', 'delcellnum',
                    'loadmem', 'writemem', 'readmem', 'loadvar', 'callasm', 'specialphonecall',
                    'checkphonecall', 'trainertext', 'trainerflagaction', 'talkaftercancel', 'scripttalkafter',
                    'gettrainerclassname', 'halloffame', 'credits', 'newloadmap', 'warpsound', 'givecoins',

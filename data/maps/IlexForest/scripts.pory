@@ -845,6 +845,7 @@ IlexForestShrineScript_CelebiEvent::
 	@ TODO: special CelebiShrineEvent
 	setwildbattle SPECIES_CELEBI, 30, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	delay 40
 	@ TODO: special CheckCaughtCelebi
 	compare VAR_RESULT, FALSE

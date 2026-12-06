@@ -981,6 +981,9 @@ class Translator:
                 idx, script = hook
                 return [f'\tsetvar VAR_0x8008, {idx}', f'\tcall {script}'] + self.end_lines(ctx), True
         if cmd == 'loadvar' and a and a[0] == 'VAR_BATTLETYPE':
+            if a[1] == 'BATTLETYPE_FORCESHINY':
+                st['shiny'] = True
+                return [], False
             return [f'\t@ {ins}: Emerald scripted wild battles cannot be run from'], False
         if cmd == 'giveegg':
             # Crystal checks the party size itself before giveegg; the engine's giveegg
@@ -994,7 +997,11 @@ class Translator:
                     '\tcall Crystal_EventScript_GivePokeResult'], False
         if cmd == 'startbattle' and st.get('wild'):
             mon, lvl = st.pop('wild')
-            return [f'\tsetwildbattle {species(mon)}, {lvl}, ITEM_NONE', '\tdowildbattle'], False
+            out = [f'\tsetwildbattle {species(mon)}, {lvl}, ITEM_NONE']
+            if st.pop('shiny', False):
+                out.append('\tspecial Crystal_MakeScriptedWildMonShiny')
+            # Crystal leaves WIN/LOSE/DRAW in the script result for `ifequal LOSE`.
+            return out + ['\tdowildbattle', '\tspecial Crystal_GetBattleResult'], False
         if cmd == 'startbattle' and st['trainer'] and st['trainer'].replace(' ', '') in self.trainer_ids:
             tid = self.trainer_ids[st['trainer'].replace(' ', '')]
             win = self.text_ref(st['winloss'], full) if st['winloss'] and st['winloss'] != '0' else None

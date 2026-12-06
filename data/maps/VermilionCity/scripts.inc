@@ -100,6 +100,7 @@ VermilionCity_VermilionSnorlax_Awake::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_SNORLAX, 50, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	removeobject 5
 	setflag FLAG_FOUGHT_SNORLAX
 	releaseall

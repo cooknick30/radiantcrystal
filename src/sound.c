@@ -145,7 +145,13 @@ void StopMapMusic(void)
 
 void FadeOutMapMusic(u8 speed)
 {
-    if (IsNotWaitingForBGMStop())
+    // A paused (temporarily faded) BGM never finishes a fade, so stop it outright.
+    if (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE)
+    {
+        m4aMPlayStop(&gMPlayInfo_BGM);
+        gMPlayInfo_BGM.status = MUSICPLAYER_STATUS_PAUSE; // clear the track bits so IsBGMStopped() is TRUE
+    }
+    else if (IsNotWaitingForBGMStop())
         FadeOutBGM(speed);
     sCurrentMapMusic = 0;
     sNextMapMusic = 0;

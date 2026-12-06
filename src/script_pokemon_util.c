@@ -170,6 +170,21 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
     }
 }
 
+// Crystal's BATTLETYPE_FORCESHINY (the Lake of Rage red Gyarados): reroll the
+// scripted wild mon from setwildbattle with a shiny personality.
+void Crystal_MakeScriptedWildMonShiny(void)
+{
+    u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES);
+    u8 level = GetMonData(&gEnemyParty[0], MON_DATA_LEVEL);
+    u16 item = GetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM);
+
+    // PERSONALITY_SHINY picks shiny Crystal DVs (shininess comes from DVs here).
+    CreateMon(&gEnemyParty[0], species, level, 32, PERSONALITY_SHINY, 0, OT_ID_PLAYER_ID, 0);
+    if (item)
+        SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &item);
+}
+
+
 void ScriptSetMonMoveSlot(u8 monIndex, u16 move, u8 slot)
 {
     if (monIndex > PARTY_SIZE)

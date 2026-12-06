@@ -30,6 +30,7 @@ WhirlIslandLugiaChamber_Lugia::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_LUGIA, 60, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	removeobject 1
 	releaseall
 	end

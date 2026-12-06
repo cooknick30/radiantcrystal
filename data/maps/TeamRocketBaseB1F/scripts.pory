@@ -487,6 +487,7 @@ TeamRocketBaseB1F_KoffingExplodingTrap_Call::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_KOFFING, 21, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	return
 
 TeamRocketBaseB1F_ExplodingTrap2::
@@ -505,6 +506,7 @@ TeamRocketBaseB1F_VoltorbExplodingTrap_Call::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_VOLTORB, 23, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	return
 
 TeamRocketBaseB1F_ExplodingTrap3::
@@ -523,6 +525,7 @@ TeamRocketBaseB1F_GeodudeExplodingTrap_Call::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_GEODUDE, 21, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	return
 
 TeamRocketBaseB1F_ExplodingTrap4::

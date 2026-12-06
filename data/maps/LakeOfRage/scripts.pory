@@ -194,9 +194,10 @@ LakeOfRage_RedGyarados::
 	delay 30
 	playmoncry SPECIES_GYARADOS, 0
 	closemessage
-	@ loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_GYARADOS, 30, ITEM_NONE
+	special Crystal_MakeScriptedWildMonShiny
 	dowildbattle
+	special Crystal_GetBattleResult
 	compare VAR_RESULT, 1
 	goto_if_eq LakeOfRage_RedGyarados_NotBeaten
 	removeobject 9

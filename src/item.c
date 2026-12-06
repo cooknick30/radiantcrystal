@@ -1024,12 +1024,12 @@ u8 ItemId_GetPocket(u16 itemId)
 
 bool8 ItemId_IsHM(u16 itemId)
 {
-    return itemId >= ITEM_HM01 && itemId <= ITEM_HM08;
+    return itemId >= ITEM_HM01 && itemId < ITEM_HM01 + NUM_HIDDEN_MACHINES;
 }
 
 u16 ItemId_GetTMHMDisplayId(u16 itemId)
 {
-    return itemId == ITEM_TM04_ROLLOUT ? ITEM_TM04 : itemId;
+    return itemId;
 }
 
 u8 ItemId_GetType(u16 itemId)

@@ -13,11 +13,16 @@
 #define CRYSTAL_HEADBUTT_SCORE_BAD 0
 #define CRYSTAL_HEADBUTT_SCORE_GOOD 1
 #define CRYSTAL_HEADBUTT_SCORE_RARE 2
+// Same values as Crystal's TREEMON_SET_* constants.
 #define CRYSTAL_HEADBUTT_SET_NONE 0
+#define CRYSTAL_HEADBUTT_SET_CANYON 1
 #define CRYSTAL_HEADBUTT_SET_TOWN 2
 #define CRYSTAL_HEADBUTT_SET_ROUTE 3
 #define CRYSTAL_HEADBUTT_SET_KANTO 4
-#define CRYSTAL_HEADBUTT_SET_FOREST 5
+#define CRYSTAL_HEADBUTT_SET_LAKE 5
+#define CRYSTAL_HEADBUTT_SET_FOREST 6
+#define CRYSTAL_HEADBUTT_SET_ROCK 7
+#define CRYSTAL_HEADBUTT_SET_COUNT 8
 #define CRYSTAL_HEADBUTT_SLEEP_TURNS 7
 
 struct CrystalHeadbuttMon
@@ -39,10 +44,10 @@ struct CrystalHeadbuttTreeMapping
     u8 originalX, originalY; // Zero-based source map coordinates, before +4.
 };
 
-extern const struct CrystalHeadbuttMon gCrystalHeadbuttMons[3][2][6];
-extern const struct CrystalHeadbuttMon gCrystalForestHeadbuttMons[2][6];
+// Generated from pokecrystal: include/crystal_treemon_data.h.
+extern const struct CrystalHeadbuttMon gCrystalTreeMonSets[CRYSTAL_HEADBUTT_SET_COUNT][2][6];
+extern const struct CrystalHeadbuttRoute gCrystalTreeMonMaps[]; // ends with group 0xFF
 extern const u16 gCrystalHeadbuttAsleepSpecies[3][12];
-extern const struct CrystalHeadbuttRoute gCrystalHeadbuttRoutes[5];
 extern const struct CrystalHeadbuttTreeMapping gCrystalHeadbuttTreeMappings[];
 extern const u16 gCrystalHeadbuttTreeMappingCount;
 
@@ -90,10 +95,10 @@ static inline bool8 CrystalHeadbuttSelect(u8 set, bool8 rare, u8 roll, struct Cr
 {
     u8 slot;
     const struct CrystalHeadbuttMon *table;
-    if (set < CRYSTAL_HEADBUTT_SET_TOWN || set > CRYSTAL_HEADBUTT_SET_FOREST || roll >= 100 || mon == 0)
+    // SelectTreeMon. Rock Smash uses this with set ROCK and rare FALSE.
+    if (set == CRYSTAL_HEADBUTT_SET_NONE || set >= CRYSTAL_HEADBUTT_SET_COUNT || roll >= 100 || mon == 0)
         return 0;
-    table = set == CRYSTAL_HEADBUTT_SET_FOREST ? gCrystalForestHeadbuttMons[rare != 0]
-        : gCrystalHeadbuttMons[set - CRYSTAL_HEADBUTT_SET_TOWN][rare != 0];
+    table = gCrystalTreeMonSets[set][rare != 0];
     for (slot = 0; slot < 6; slot++)
     {
         if (roll < table[slot].weight)
@@ -128,15 +133,23 @@ static inline u8 CrystalHeadbuttSleepStatus(u16 species, u8 timeOfDay)
 
 static inline u8 CrystalHeadbuttMapSet(u8 group, u8 number)
 {
-    u8 i;
-    if (group == MAP_GROUP(ILEX_FOREST) && number == MAP_NUM(ILEX_FOREST))
-        return CRYSTAL_HEADBUTT_SET_FOREST;
-    if (group == MAP_GROUP(ROUTE34) && number == MAP_NUM(ROUTE34))
-        return CRYSTAL_HEADBUTT_SET_ROUTE;
-    for (i = 0; i < 5; i++)
-        if (gCrystalHeadbuttRoutes[i].group == group && gCrystalHeadbuttRoutes[i].number == number)
-            return gCrystalHeadbuttRoutes[i].set;
+    // GetTreeMonSet on TreeMonMaps. Maps listed with TREEMON_SET_NONE stay NONE.
+    u16 i;
+    for (i = 0; gCrystalTreeMonMaps[i].group != 0xFF; i++)
+        if (gCrystalTreeMonMaps[i].group == group && gCrystalTreeMonMaps[i].number == number)
+            return gCrystalTreeMonMaps[i].set;
     return CRYSTAL_HEADBUTT_SET_NONE;
+}
+
+// Legacy CrystalDust maps have hand-reviewed tree relocations. Maps converted
+// 1:1 from Crystal have none, and score trees at their real coordinates.
+static inline bool8 CrystalHeadbuttMapHasRelocations(u8 group, u8 number)
+{
+    u16 i;
+    for (i = 0; i < gCrystalHeadbuttTreeMappingCount; i++)
+        if (gCrystalHeadbuttTreeMappings[i].group == group && gCrystalHeadbuttTreeMappings[i].number == number)
+            return 1;
+    return 0;
 }
 
 static inline bool8 CrystalHeadbuttMapCoordinate(u8 group, u8 number, s16 gbaX, s16 gbaY, u8 *originalInternalX, u8 *originalInternalY)

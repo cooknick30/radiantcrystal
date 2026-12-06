@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "bg.h"
 #include "bug_catching_contest.h"
+#include "strings.h"
 #include "day_night.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -77,7 +78,6 @@ extern const u8 gTrainerClassNames[][13];
 #define NUM_BUG_CONTEST_NPCS 5
 
 // The maximum score for a mon is only 400, so shiny mons trump normal mons.
-#define SHINY_SCORE_INCREASE 500
 #define BUG_CONTEST_DURATION_SECONDS 1200
 
 enum
@@ -88,6 +88,13 @@ enum
     BUG_CONTEST_NPC_TRAIT_RARE,
 };
 
+// One of the three results a Crystal contestant can turn in.
+struct CrystalBugContestResult
+{
+    u16 species;
+    u16 score;
+};
+
 struct BugCatchingContestNPCTemplate
 {
     u8 graphicsId;
@@ -95,6 +102,8 @@ struct BugCatchingContestNPCTemplate
     const u8 *name;
     const u8 *script;
     const u8 *awardsScript;
+    u8 crystalIndex; // position in Crystal's BugContestantPointers (Don = 0)
+    struct CrystalBugContestResult results[3]; // data/events/bug_contest_winners.asm
 };
 
 struct BugCatchingContestNPC
@@ -132,12 +141,6 @@ static void GenerateBugCatchingContestNPCMons();
 static void InitBugContestNPCs(void);
 static void GenerateBugCatchingContestNPCMon(struct BugCatchingContestNPC *npc);
 static int CalculateBugCatchingContestMonScore(struct Pokemon *mon);
-static int GetMaxBugCatchingContestLevelForSpecies(u16 species);
-static const struct WildPokemon *GetBugCatchingContestWildMons(void);
-static int CalculateLevelScore(int level, int maxLevel);
-static int CalculateIVScore(int hpIV, int attackIV, int defenseIV, int speedIV, int spAttackIV, int spDefenseIV);
-static int CalculateHPScore(int curHP, int maxHP);
-static int CalculateRarityScore(u16 species);
 static void SetAwardsCeremonyBugContestObjectEventScripts(void);
 static void MainCallback_BugCatchingContestSwapScreen(void);
 static void InitBugCatchingContestSwapScreen(void);
@@ -237,21 +240,6 @@ static const u8 sTextKeptNewlyCaughtMon[] = _("Kept the newly-caught {STR_VAR_1}
 static const u8 sTextKeptPreviousCaughtMon[] = _("Kept the stocked {STR_VAR_1} and\nreleased the newly-caught {STR_VAR_2}.");
 static const u8 sTextAlreadyCaught[] = _("You already caught a\n{STR_VAR_1}. Switch POKéMON?");
 
-static const u16 sCommonBugContestMons[] = {
-    SPECIES_CATERPIE,
-    SPECIES_METAPOD,
-    SPECIES_WEEDLE,
-    SPECIES_KAKUNA,
-    SPECIES_WURMPLE,
-    SPECIES_SILCOON,
-    SPECIES_CASCOON,
-};
-
-static const u16 sRareBugContestMons[] = {
-    SPECIES_SCYTHER,
-    SPECIES_PINSIR,
-};
-
 static const u8 sName_Nick[] = _("NICK");
 static const u8 sName_William[] = _("WILLIAM");
 static const u8 sName_Samuel[] = _("SAMUEL");
@@ -270,6 +258,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Nick,
         .script = NationalPark_BugCatchingContest_Nick,
         .awardsScript = Route36_NationalParkGatehouse_Nick,
+        .crystalIndex = 2,
+        .results = {{SPECIES_SCYTHER, 357}, {SPECIES_BUTTERFREE, 349}, {SPECIES_PINSIR, 368}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_MAN_1,
@@ -277,6 +267,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_William,
         .script = NationalPark_BugCatchingContest_William,
         .awardsScript = Route36_NationalParkGatehouse_William,
+        .crystalIndex = 3,
+        .results = {{SPECIES_PINSIR, 332}, {SPECIES_BUTTERFREE, 324}, {SPECIES_VENONAT, 321}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_YOUNGSTER,
@@ -284,6 +276,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Samuel,
         .script = NationalPark_BugCatchingContest_Samuel,
         .awardsScript = Route36_NationalParkGatehouse_Samuel,
+        .crystalIndex = 8,
+        .results = {{SPECIES_WEEDLE, 270}, {SPECIES_PINSIR, 282}, {SPECIES_CATERPIE, 251}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_CAMPER,
@@ -291,6 +285,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Barry,
         .script = NationalPark_BugCatchingContest_Barry,
         .awardsScript = Route36_NationalParkGatehouse_Barry,
+        .crystalIndex = 5,
+        .results = {{SPECIES_PINSIR, 366}, {SPECIES_VENONAT, 329}, {SPECIES_KAKUNA, 314}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_BUG_CATCHER,
@@ -298,6 +294,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Ed,
         .script = NationalPark_BugCatchingContest_Ed,
         .awardsScript = Route36_NationalParkGatehouse_Ed,
+        .crystalIndex = 1,
+        .results = {{SPECIES_BUTTERFREE, 286}, {SPECIES_BUTTERFREE, 251}, {SPECIES_CATERPIE, 237}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_BUG_CATCHER,
@@ -305,6 +303,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Benny,
         .script = NationalPark_BugCatchingContest_Benny,
         .awardsScript = Route36_NationalParkGatehouse_Benny,
+        .crystalIndex = 4,
+        .results = {{SPECIES_BUTTERFREE, 318}, {SPECIES_WEEDLE, 295}, {SPECIES_CATERPIE, 285}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_BUG_CATCHER,
@@ -312,6 +312,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Josh,
         .script = NationalPark_BugCatchingContest_Josh,
         .awardsScript = Route36_NationalParkGatehouse_Josh,
+        .crystalIndex = 7,
+        .results = {{SPECIES_SCYTHER, 326}, {SPECIES_BUTTERFREE, 292}, {SPECIES_METAPOD, 282}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_BUG_CATCHER,
@@ -319,6 +321,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Don,
         .script = NationalPark_BugCatchingContest_Don,
         .awardsScript = Route36_NationalParkGatehouse_Don,
+        .crystalIndex = 0,
+        .results = {{SPECIES_KAKUNA, 300}, {SPECIES_METAPOD, 285}, {SPECIES_CATERPIE, 226}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_SCHOOL_KID_M,
@@ -326,6 +330,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Kipp,
         .script = NationalPark_BugCatchingContest_Kipp,
         .awardsScript = Route36_NationalParkGatehouse_Kipp,
+        .crystalIndex = 9,
+        .results = {{SPECIES_VENONAT, 267}, {SPECIES_PARAS, 254}, {SPECIES_KAKUNA, 259}},
     },
     {
         .graphicsId = OBJ_EVENT_GFX_PICNICKER,
@@ -333,6 +339,8 @@ static const struct BugCatchingContestNPCTemplate sBugContestNPCTemplates[] = {
         .name = sName_Cindy,
         .script = NationalPark_BugCatchingContest_Cindy,
         .awardsScript = Route36_NationalParkGatehouse_Cindy,
+        .crystalIndex = 6,
+        .results = {{SPECIES_BUTTERFREE, 341}, {SPECIES_METAPOD, 301}, {SPECIES_CATERPIE, 264}},
     },
 };
 
@@ -472,62 +480,44 @@ static int GetContestantScore(u32 id)
         return gPlayerBugCatchingContestScore;
 }
 
-void DetermineBugCatchingContestStandings(void)
+// BugContest_JudgeContestants: AI contestants are judged in Crystal's
+// contestant order, then the player. A newcomer beats an equal score, so the
+// player wins every tie.
+static void InsertContestantStanding(u8 *standings, int *count, u8 id)
 {
     int i, j;
-    int playerId;
-    bool8 haveShiny = FALSE;
+    int score = GetContestantScore(id);
+
+    for (i = 0; i < *count; i++)
+    {
+        if (score >= GetContestantScore(standings[i]))
+            break;
+    }
+    for (j = *count; j > i; j--)
+        standings[j] = standings[j - 1];
+    standings[i] = id;
+    (*count)++;
+}
+
+void DetermineBugCatchingContestStandings(void)
+{
+    int i, order, count = 0;
 
     if (gBugCatchingContestStatus == BUG_CATCHING_CONTEST_STATUS_CAUGHT)
-    {
         gPlayerBugCatchingContestScore = CalculateBugCatchingContestMonScore(&gCaughtBugCatchingContestMon);
-        if (IsMonShiny(&gCaughtBugCatchingContestMon))
-        {
-            gPlayerBugCatchingContestScore += SHINY_SCORE_INCREASE;
-            haveShiny = TRUE;
-        }
-    }
     else
-    {
         gPlayerBugCatchingContestScore = 0;
-    }
 
     GenerateBugCatchingContestNPCMons();
-    if (!haveShiny)
+    for (order = 0; order < (int)ARRAY_COUNT(sBugContestNPCTemplates); order++)
     {
-        for (i = 0; i < ARRAY_COUNT(gBugCatchingContestNPCs); i++)
+        for (i = 0; i < NUM_BUG_CONTEST_NPCS; i++)
         {
-            if (gBugCatchingContestNPCs[i].caughtShiny)
-            {
-                gBugCatchingContestNPCs[i].score += SHINY_SCORE_INCREASE;
-                haveShiny = TRUE;
-                break;
-            }
+            if (sBugContestNPCTemplates[gBugCatchingContestNPCs[i].templateId].crystalIndex == order)
+                InsertContestantStanding(gBugCatchingContestStandings, &count, i);
         }
     }
-
-    for (i = 0; i < ARRAY_COUNT(gBugCatchingContestStandings); i++)
-    {
-        gBugCatchingContestStandings[i] = i;
-    }
-
-    // Sort the standings based on the contestants' scores from largest to smallest.
-    playerId = NUM_BUG_CONTEST_NPCS;
-    for (i = 0; i < ARRAY_COUNT(gBugCatchingContestStandings) - 1; i++)
-    {
-        for (j = i + 1; j < ARRAY_COUNT(gBugCatchingContestStandings); j++)
-        {
-            int scoreA = GetContestantScore(gBugCatchingContestStandings[i]);
-            int scoreB = GetContestantScore(gBugCatchingContestStandings[j]);
-            // Favor the player when score is tied with any NPC.
-            if (scoreA < scoreB || (scoreA == scoreB && gBugCatchingContestStandings[j] == playerId))
-            {
-                int temp = gBugCatchingContestStandings[i];
-                gBugCatchingContestStandings[i] = gBugCatchingContestStandings[j];
-                gBugCatchingContestStandings[j] = temp;
-            }
-        }
-    }
+    InsertContestantStanding(gBugCatchingContestStandings, &count, NUM_BUG_CONTEST_NPCS);
 
     SetAwardsCeremonyBugContestObjectEventScripts();
 }
@@ -703,212 +693,62 @@ static void InitBugContestNPCs(void)
 
 static void GenerateBugCatchingContestNPCMons(void)
 {
-    int i;
-    for (i = 0; i < NUM_BUG_CONTEST_NPCS; i++)
-        GenerateBugCatchingContestNPCMon(&gBugCatchingContestNPCs[i]);
+    int i, order;
+    for (order = 0; order < (int)ARRAY_COUNT(sBugContestNPCTemplates); order++)
+    {
+        for (i = 0; i < NUM_BUG_CONTEST_NPCS; i++)
+        {
+            if (sBugContestNPCTemplates[gBugCatchingContestNPCs[i].templateId].crystalIndex == order)
+                GenerateBugCatchingContestNPCMon(&gBugCatchingContestNPCs[i]);
+        }
+    }
 }
 
+// ComputeAIContestantScores: each contestant turns in one of their three
+// fixed results at random, with 0-7 points added.
 static void GenerateBugCatchingContestNPCMon(struct BugCatchingContestNPC *npc)
 {
-    int i, j;
-    int maxHP, hp;
-    int min, max;
-    int trait;
-    int numRareMons;
-    int shinyOdds;
-    struct Pokemon mon;
-    u8 rareMonIndexes[12] = {0};
-    const struct WildPokemon *wildMon;
-    const struct WildPokemon *wildMons = GetBugCatchingContestWildMons();
+    const struct CrystalBugContestResult *result;
+    u8 pick;
 
-    // Choose wild mon from the encounter tables.
-    switch (npc->trait)
+    do
     {
-    case BUG_CONTEST_NPC_TRAIT_RARE:
-        // Mark the rare mons
-        numRareMons = 0;
-        for (i = 0; i < 12; i++)
-        {
-            for (j = 0; j < ARRAY_COUNT(sRareBugContestMons); j++)
-            {
-                if (wildMons[i].species == sRareBugContestMons[j])
-                {
-                    rareMonIndexes[numRareMons] = i;
-                    numRareMons++;
-                    break;
-                }
-            }
-        }
+        pick = Random() & 3;
+    } while (pick == 3);
+    result = &sBugContestNPCTemplates[npc->templateId].results[pick];
+    npc->caughtSpecies = result->species;
+    npc->caughtLevel = 0;
+    npc->caughtShiny = FALSE;
+    npc->score = result->score + (Random() & 7);
+}
 
-        // 75% chance of guaranteeing a rare mon.
-        if (Random() % 4 != 0)
-            wildMon = &wildMons[rareMonIndexes[Random() % numRareMons]];
-        else
-            wildMon = &wildMons[ChooseWildMonIndex_Land()];
-        break;
-    default:
-        wildMon = &wildMons[ChooseWildMonIndex_Land()];
-        break;
-    }
-
-    npc->caughtSpecies = wildMon->species;
-    npc->caughtLevel = ChooseWildMonLevelWithAbility(wildMon, FALSE);
-    if (npc->trait == BUG_CONTEST_NPC_TRAIT_SHINY)
-        shinyOdds = 4; // 4/8192 odds
-    else
-        shinyOdds = 1; // 1/8192 odds
-
-    npc->caughtShiny = (Random() % 8192) < shinyOdds;
-
-    // Generate the mon to  calculate the score.
-    CreateMon(&mon, npc->caughtSpecies, npc->caughtLevel, 0, 1, 0, 0, 0);
-
-    // Generate IVs
-    if (npc->trait == BUG_CONTEST_NPC_TRAIT_STRONG)
-    {
-        // Strong NPCs get IVs >= 16
-        u16 value = Random();
-        u32 iv = (value & 0x000F) + 16;
-        SetMonData(&mon, MON_DATA_HP_IV, &iv);
-        iv = ((value & 0x00F0) >> 4) + 16;
-        SetMonData(&mon, MON_DATA_ATK_IV, &iv);
-        iv = ((value & 0x0F00) >> 8) + 16;
-        SetMonData(&mon, MON_DATA_DEF_IV, &iv);
-        value = Random();
-        iv = (value & 0x000F) + 16;
-        SetMonData(&mon, MON_DATA_SPEED_IV, &iv);
-        iv = ((value & 0x00F0) >> 4) + 16;
-        SetMonData(&mon, MON_DATA_SPATK_IV, &iv);
-        iv = ((value & 0x0F00) >> 8) + 16;
-        SetMonData(&mon, MON_DATA_SPDEF_IV, &iv);
-    }
-    else
-    {
-        // Normal NPCs get uniformly random IVs.
-        u16 value = Random();
-        u32 iv = value & 0x1F;
-        SetMonData(&mon, MON_DATA_HP_IV, &iv);
-        iv = (value & 0x3E0) >> 5;
-        SetMonData(&mon, MON_DATA_ATK_IV, &iv);
-        iv = (value & 0x7C00) >> 10;
-        SetMonData(&mon, MON_DATA_DEF_IV, &iv);
-        value = Random();
-        iv = value & 0x1F;
-        SetMonData(&mon, MON_DATA_SPEED_IV, &iv);
-        iv = (value & 0x3E0) >> 5;
-        SetMonData(&mon, MON_DATA_SPATK_IV, &iv);
-        iv = (value & 0x7C00) >> 10;
-        SetMonData(&mon, MON_DATA_SPDEF_IV, &iv);
-    }
-
-    CalculateMonStats(&mon);
-
-    // Randomly select the mon's current HP.
-    maxHP = GetMonData(&mon, MON_DATA_MAX_HP);
-    hp = (Random() % maxHP) + 1;
-    SetMonData(&mon, MON_DATA_HP, &hp);
-
-    npc->score = CalculateBugCatchingContestMonScore(&mon);
+// ContestScore. Crystal adds the low byte of each stat; its DVs are the GBA
+// IVs halved, and each DV's bit 1 counts (Def 16, Atk 8, Special 4, Speed 1).
+static u8 ContestDvBit1(struct Pokemon *mon, s32 field)
+{
+    return (GetMonData(mon, field) >> 2) & 1;
 }
 
 static int CalculateBugCatchingContestMonScore(struct Pokemon *mon)
 {
-    int maxLevel;
-    int levelScore, ivScore, hpScore, rarityScore;
-    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    int score = 0;
 
-    maxLevel = GetMaxBugCatchingContestLevelForSpecies(species);
-    levelScore = CalculateLevelScore(GetMonData(mon, MON_DATA_LEVEL), maxLevel);
-    ivScore = CalculateIVScore(
-        GetMonData(mon, MON_DATA_HP_IV),
-        GetMonData(mon, MON_DATA_ATK_IV),
-        GetMonData(mon, MON_DATA_DEF_IV),
-        GetMonData(mon, MON_DATA_SPEED_IV),
-        GetMonData(mon, MON_DATA_SPATK_IV),
-        GetMonData(mon, MON_DATA_SPDEF_IV));
-    hpScore = CalculateHPScore(GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP));
-    rarityScore = CalculateRarityScore(species);
-
-    return levelScore + ivScore + hpScore + rarityScore;
-}
-
-static int GetMaxBugCatchingContestLevelForSpecies(u16 species)
-{
-    int i;
-    int maxLevel = -1;
-    const struct WildPokemon *wildMons = GetBugCatchingContestWildMons();
-    if (!wildMons)
-        return -1;
-
-    for (i = 0; i < 12; i++)
-    {
-        if ((wildMons[i].species == species) &&
-            (wildMons[i].maxLevel > maxLevel))
-            maxLevel = wildMons[i].maxLevel;
-    }
-
-    return maxLevel;
-}
-
-static const struct WildPokemon *GetBugCatchingContestWildMons(void)
-{
-    int i;
-    u8 timeOfDay = GetCurrentTimeOfDay();
-
-    for (i = 0; ; i++)
-    {
-        const struct WildPokemonHeader *wildHeader = &gWildMonHeaders[i];
-        if (wildHeader->mapGroup == 0xFF)
-            break;
-
-        if (wildHeader->mapGroup == MAP_GROUP(BUG_CATCHING_CONTEST)
-         && wildHeader->mapNum == MAP_NUM(BUG_CATCHING_CONTEST))
-            return wildHeader->landMonsInfo->wildPokemon[timeOfDay];
-    }
-
-    return NULL;
-}
-
-static int CalculateLevelScore(int level, int maxLevel)
-{
-    if (maxLevel <= 0)
-        return 100;
-
-    // The level relative to the maximum possible level, as a percentage.
-    // e.g. If level == 17, and maxLevel == 20, this return 85.
-    return (level * 100) / maxLevel;
-}
-
-static int CalculateIVScore(int hpIV, int attackIV, int defenseIV, int speedIV, int spAttackIV, int spDefenseIV)
-{
-    // The sum of the IVs relative to the maximum possible sum, as a percentage.
-    int maxPossibleIVs = 6 * 31;
-    int ivSum = hpIV + attackIV + defenseIV + speedIV + spAttackIV + spDefenseIV;
-    return (ivSum * 100) / maxPossibleIVs;
-}
-
-static int CalculateHPScore(int curHP, int maxHP)
-{
-    // The current HP relative to maximum HP, as a percentage.
-    return (curHP * 100) / maxHP;
-}
-
-static int CalculateRarityScore(u16 species)
-{
-    int i;
-    for (i = 0; i < ARRAY_COUNT(sCommonBugContestMons); i++)
-    {
-        if (species == sCommonBugContestMons[i])
-            return 60;
-    }
-
-    for (i = 0; i < ARRAY_COUNT(sRareBugContestMons); i++)
-    {
-        if (species == sRareBugContestMons[i])
-            return 100;
-    }
-
-    return 80;
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return 0;
+    score += (GetMonData(mon, MON_DATA_MAX_HP) & 0xFF) * 4;
+    score += GetMonData(mon, MON_DATA_ATK) & 0xFF;
+    score += GetMonData(mon, MON_DATA_DEF) & 0xFF;
+    score += GetMonData(mon, MON_DATA_SPEED) & 0xFF;
+    score += GetMonData(mon, MON_DATA_SPATK) & 0xFF;
+    score += GetMonData(mon, MON_DATA_SPDEF) & 0xFF;
+    score += ContestDvBit1(mon, MON_DATA_DEF_IV) * 16
+           + ContestDvBit1(mon, MON_DATA_ATK_IV) * 8
+           + ContestDvBit1(mon, MON_DATA_SPATK_IV) * 4
+           + ContestDvBit1(mon, MON_DATA_SPEED_IV);
+    score += (GetMonData(mon, MON_DATA_HP) & 0xFF) >> 3;
+    if (GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_NONE)
+        score += 1;
+    return score;
 }
 
 void PlaceBugCatchingContestObjectEvents(void)
@@ -967,9 +807,9 @@ static void SetAwardsCeremonyBugContestObjectEventScripts(void)
 
 static const u8 *GetContestantNamePrefix(int contestantId)
 {
-    static const u8 sNewBarkTownsText[] = _("NEW BARK TOWN's");
+    static const u8 sEmptyText[] = _("");
     if (contestantId == NUM_BUG_CONTEST_NPCS)
-        return sNewBarkTownsText;
+        return sEmptyText;
     else
         return gTrainerClassNames[sBugContestNPCTemplates[gBugCatchingContestNPCs[contestantId].templateId].trainerClass];
 }
@@ -980,21 +820,6 @@ static const u8 *GetContestantName(int contestantId)
         return gSaveBlock2Ptr->playerName;
     else
         return sBugContestNPCTemplates[gBugCatchingContestNPCs[contestantId].templateId].name;
-}
-
-static u8 GetContestantCaughtLevel(int contestantId)
-{
-    if (contestantId == NUM_BUG_CONTEST_NPCS)
-    {
-        if (gBugCatchingContestStatus == BUG_CATCHING_CONTEST_STATUS_CAUGHT)
-            return GetMonData(&gCaughtBugCatchingContestMon, MON_DATA_LEVEL);
-        else
-            return 0;
-    }
-    else
-    {
-        return gBugCatchingContestNPCs[contestantId].caughtLevel;
-    }
 }
 
 static u16 GetContestantCaughtSpecies(int contestantId)
@@ -1027,54 +852,35 @@ static bool8 GetContestantCaughtShiny(int contestantId)
     }
 }
 
+// engine/events/bug_contest/judging.asm text (_ContestJudging_*Text).
+static void BuildBugContestPlacementStringFor(int contestantId, const u8 *format)
+{
+    const u8 *prefix = GetContestantNamePrefix(contestantId);
+
+    StringCopy(gStringVar1, prefix);
+    if (*prefix != EOS)
+        StringAppend(gStringVar1, gText_Space);
+    StringAppend(gStringVar1, GetContestantName(contestantId));
+    GetSpeciesName(gStringVar2, GetContestantCaughtSpecies(contestantId));
+    StringExpandPlaceholders(gStringVar4, format);
+}
+
 static void BuildBugContestPlacementString_FirstPlace(void)
 {
-    static const u8 sFirstPlaceString_Part1[] = _("Your winner for today's Bug-Catching\nContest is…\p{STR_VAR_1} {STR_VAR_2} who caught\n");
-    static const u8 sFirstPlaceString_Part2[] = _("a LV. {STR_VAR_1} {STR_VAR_2}!");
-    static const u8 sFirstPlaceString_Shiny[] = _("\pAnd…");
-    u8 *str;
-    int contestantId = gBugCatchingContestStandings[0];
-
-    StringCopy(gStringVar1, GetContestantNamePrefix(contestantId));
-    StringCopy(gStringVar2, GetContestantName(contestantId));
-    str = StringExpandPlaceholders(gStringVar4, sFirstPlaceString_Part1);
-    ConvertIntToDecimalStringN(gStringVar1, GetContestantCaughtLevel(contestantId), 0, 3);
-    GetSpeciesName(gStringVar2, GetContestantCaughtSpecies(contestantId));
-    str = StringExpandPlaceholders(str, sFirstPlaceString_Part2);
-    if (GetContestantCaughtShiny(contestantId))
-    {
-        StringCopy(str, sFirstPlaceString_Shiny);
-    }
+    static const u8 sFirstPlace[] = _("This Bug-Catching\nContest winner is{PAUSE 30}…\p{STR_VAR_1},\pwho caught a\n{STR_VAR_2}!");
+    BuildBugContestPlacementStringFor(gBugCatchingContestStandings[0], sFirstPlace);
 }
 
 static void BuildBugContestPlacementString_SecondPlace(void)
 {
-    static const u8 sSecondPlaceString_Part1[] = _("The runner-up was…\n{STR_VAR_1} {STR_VAR_2} who caught\l");
-    static const u8 sSecondPlaceString_Part2[] = _("a LV. {STR_VAR_1} {STR_VAR_2}!");
-    u8 *str;
-    int contestantId = gBugCatchingContestStandings[1];
-
-    StringCopy(gStringVar1, GetContestantNamePrefix(contestantId));
-    StringCopy(gStringVar2, GetContestantName(contestantId));
-    str = StringExpandPlaceholders(gStringVar4, sSecondPlaceString_Part1);
-    ConvertIntToDecimalStringN(gStringVar1, GetContestantCaughtLevel(contestantId), 0, 3);
-    GetSpeciesName(gStringVar2, GetContestantCaughtSpecies(contestantId));
-    str = StringExpandPlaceholders(str, sSecondPlaceString_Part2);
+    static const u8 sSecondPlace[] = _("Placing second was\n{STR_VAR_1},\pwho caught a\n{STR_VAR_2}!");
+    BuildBugContestPlacementStringFor(gBugCatchingContestStandings[1], sSecondPlace);
 }
 
 static void BuildBugContestPlacementString_ThirdPlace(void)
 {
-    static const u8 sThirdPlaceString_Part1[] = _("Placing third was…\n{STR_VAR_1} {STR_VAR_2} who caught\l");
-    static const u8 sThirdPlaceString_Part2[] = _("a LV. {STR_VAR_1} {STR_VAR_2}!");
-    u8 *str;
-    int contestantId = gBugCatchingContestStandings[2];
-
-    StringCopy(gStringVar1, GetContestantNamePrefix(contestantId));
-    StringCopy(gStringVar2, GetContestantName(contestantId));
-    str = StringExpandPlaceholders(gStringVar4, sThirdPlaceString_Part1);
-    ConvertIntToDecimalStringN(gStringVar1, GetContestantCaughtLevel(contestantId), 0, 3);
-    GetSpeciesName(gStringVar2, GetContestantCaughtSpecies(contestantId));
-    str = StringExpandPlaceholders(str, sThirdPlaceString_Part2);
+    static const u8 sThirdPlace[] = _("Placing third was\n{STR_VAR_1},\pwho caught a\n{STR_VAR_2}!");
+    BuildBugContestPlacementStringFor(gBugCatchingContestStandings[2], sThirdPlace);
 }
 
 void BuildBugContestPlacementString(void)

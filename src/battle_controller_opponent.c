@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_ai_script_commands.h"
+#include "crystal_ai.h"
 #include "crystal_whitney_ai.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -1556,7 +1557,8 @@ static void OpponentHandleChooseMove(void)
         if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_SAFARI | BATTLE_TYPE_ROAMER))
         {
 
-            if (!CrystalWhitneyChooseMove(gActiveBattler, &chosenMoveId))
+            if (!CrystalWhitneyChooseMove(gActiveBattler, &chosenMoveId)
+             && !CrystalAI_ChooseMove(gActiveBattler, &chosenMoveId))
             {
                 BattleAI_SetupAIData(0xF);
                 chosenMoveId = BattleAI_ChooseMoveOrAction();

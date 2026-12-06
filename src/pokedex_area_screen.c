@@ -79,6 +79,7 @@ static EWRAM_DATA struct PokeDexAreaScreen *sPokedexAreaScreen = NULL;
 static void FindMapsWithMon(u16);
 static void BuildAreaGlowTilemap(void);
 static void SetAreaHasMon(u16, u16);
+static void SetCrystalNestHasMon(u16, u16);
 static void SetSpecialMapHasMon(u16, u16);
 static u16 GetRegionMapSectionId(u8, u8);
 static bool8 MapHasMon(const struct WildPokemonHeader *, u16);
@@ -370,8 +371,13 @@ static void FindMapsWithMon(u16 species)
             }
         }
 
+        // Crystal maps: nests from the original grass and surf tables.
+        CrystalForEachNest(species, SetCrystalNestHasMon);
+
         for (i = 0; gWildMonHeaders[i].mapGroup != 0xFF; i++)
         {
+            if (CrystalMapHasEncounterData(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum))
+                continue;
             if (MapHasMon(&gWildMonHeaders[i], species))
             {
                 switch (gWildMonHeaders[i].mapGroup)
@@ -401,6 +407,23 @@ static void FindMapsWithMon(u16 species)
             sPokedexAreaScreen->numOverworldAreas = 0;
         }
     }
+}
+
+// Crystal marks every nest on the town map at its location, caves included,
+// so each Crystal nest lights up its region map section once.
+static void SetCrystalNestHasMon(u16 mapGroup, u16 mapNum)
+{
+    u16 i;
+    u16 mapsec = CorrectSpecialMapSecId(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+
+    if (mapsec >= MAPSEC_NONE)
+        return;
+    for (i = 0; i < sPokedexAreaScreen->numOverworldAreas; i++)
+    {
+        if (sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId == mapsec)
+            return;
+    }
+    SetAreaHasMon(mapGroup, mapNum);
 }
 
 static void SetAreaHasMon(u16 mapGroup, u16 mapNum)

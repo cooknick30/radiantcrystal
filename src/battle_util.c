@@ -3397,6 +3397,21 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                 BattleScriptExecute(BattleScript_WhiteHerbEnd2);
             }
             break;
+        case HOLD_EFFECT_BERSERK_GENE:
+            // Crystal: on send-out, sharply raise Attack and confuse the holder, then the gene is used up.
+            if (gBattleMons[battlerId].hp)
+            {
+                gEffectBattler = battlerId;
+                SET_STATCHANGER(STAT_ATK, 2, FALSE);
+                gBattleScripting.animArg1 = 0xE + STAT_ATK;
+                gBattleScripting.animArg2 = 0;
+                gBattleScripting.battler = battlerId;
+                gPotentialItemEffectBattler = battlerId;
+                gActiveBattler = gBattlerAttacker = battlerId;
+                BattleScriptExecute(BattleScript_BerserkGeneEnd2);
+                effect = ITEM_STATS_CHANGE;
+            }
+            break;
         }
         break;
     case 1:

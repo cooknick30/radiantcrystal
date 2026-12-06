@@ -39,7 +39,7 @@ HallOfFameEnterScript::
 	setvar VAR_SCENE_SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
 	special HealPlayerParty
 	goto_if_set FLAG_GOT_SS_TICKET_FROM_ELM, HallOfFameEnterScript_SkipPhoneCall
-	@ TODO: specialphonecall SPECIALCALL_SSTICKET
+	setflag FLAG_FORCED_CALL_ELM_SS_TICKET
 	goto HallOfFameEnterScript_SkipPhoneCall
 
 HallOfFame_WalkUpWithLance:

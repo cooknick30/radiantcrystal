@@ -651,3 +651,7 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_SnorlaxAwake
 	def_special Crystal_RedCredits
 	def_special Crystal_GetFirstPokemonHappiness
+	def_special Crystal_ToggleDecorationsVisibility
+	def_special Crystal_DescribeDecoration
+	def_special Crystal_DecorationsChanged
+	def_special Crystal_ReloadMapAtPlayerPosition

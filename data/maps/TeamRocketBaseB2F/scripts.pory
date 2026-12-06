@@ -571,8 +571,9 @@ TeamRocketBaseB2F_RocketBasePlayerCantGoRightMovement:
 
 TeamRocketBaseB2FLockedDoor::
 	lockall
-	@ TODO: conditional_event EVENT_OPENED_DOOR_TO_ROCKET_HIDEOUT_TRANSMITTER, .Script
-	goto TeamRocketBaseB2FLockedDoor_Script
+	goto_if_set FLAG_OPENED_DOOR_TO_ROCKET_HIDEOUT_TRANSMITTER, TeamRocketBaseB2FLockedDoor_Script
+	releaseall
+	end
 
 TeamRocketBaseB2FLockedDoor_Script::
 	goto_if_set FLAG_LEARNED_HAIL_GIOVANNI, TeamRocketBaseB2FLockedDoor_KnowsPassword

@@ -61,6 +61,7 @@ const u32 gObjectEventPic_CrystalDiglett[] = INCBIN_U32("graphics/object_events/
 const u32 gObjectEventPic_CrystalAmpharos[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/ampharos.4bpp");
 const u32 gObjectEventPic_CrystalMurkrow[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/murkrow.4bpp");
 const u32 gObjectEventPic_CrystalFruitTree[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/fruit_tree.4bpp");
+const u32 gObjectEventPic_CrystalConsole[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/console.4bpp");
 
 const struct SpriteFrameImage gObjectEventPicTable_CrystalCooltrainerM[] = {
     overworld_frame(gObjectEventPic_CrystalCooltrainerM, 2, 4, 0),
@@ -718,6 +719,10 @@ const struct SpriteFrameImage gObjectEventPicTable_CrystalFruitTree[] = {
     overworld_frame(gObjectEventPic_CrystalFruitTree, 2, 2, 0),
 };
 
+const struct SpriteFrameImage gObjectEventPicTable_CrystalConsole[] = {
+    overworld_frame(gObjectEventPic_CrystalConsole, 2, 2, 0),
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalCooltrainerM = {0xFFFF, OBJ_EVENT_PAL_TAG_0, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 2, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, gObjectEventSpriteOamTables_16x32, gObjectEventImageAnimTable_Standard, gObjectEventPicTable_CrystalCooltrainerM, gDummySpriteAffineAnimTable};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalCooltrainerF = {0xFFFF, OBJ_EVENT_PAL_TAG_0, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 2, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, gObjectEventSpriteOamTables_16x32, gObjectEventImageAnimTable_Standard, gObjectEventPicTable_CrystalCooltrainerF, gDummySpriteAffineAnimTable};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBeauty = {0xFFFF, OBJ_EVENT_PAL_TAG_0, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 2, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, gObjectEventSpriteOamTables_16x32, gObjectEventImageAnimTable_Standard, gObjectEventPicTable_CrystalBeauty, gDummySpriteAffineAnimTable};
@@ -779,3 +784,4 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalDiglett = {
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalAmpharos = {0xFFFF, OBJ_EVENT_PAL_TAG_0, OBJ_EVENT_PAL_TAG_NONE, 128, 16, 16, 2, SHADOW_SIZE_S, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x16, gObjectEventSpriteOamTables_16x16, gObjectEventImageAnimTable_Standard, gObjectEventPicTable_CrystalAmpharos, gDummySpriteAffineAnimTable};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMurkrow = {0xFFFF, OBJ_EVENT_PAL_TAG_0, OBJ_EVENT_PAL_TAG_NONE, 128, 16, 16, 2, SHADOW_SIZE_S, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x16, gObjectEventSpriteOamTables_16x16, gObjectEventImageAnimTable_Standard, gObjectEventPicTable_CrystalMurkrow, gDummySpriteAffineAnimTable};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalFruitTree = {0xFFFF, OBJ_EVENT_PAL_TAG_2, OBJ_EVENT_PAL_TAG_NONE, 128, 16, 16, 4, SHADOW_SIZE_S, TRUE, FALSE, TRACKS_NONE, &gObjectEventBaseOam_16x16, gObjectEventSpriteOamTables_16x16, gObjectEventImageAnimTable_Inanimate, gObjectEventPicTable_CrystalFruitTree, gDummySpriteAffineAnimTable};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalConsole = {0xFFFF, OBJ_EVENT_PAL_TAG_1, OBJ_EVENT_PAL_TAG_NONE, 128, 16, 16, 3, SHADOW_SIZE_S, TRUE, FALSE, TRACKS_NONE, &gObjectEventBaseOam_16x16, gObjectEventSpriteOamTables_16x16, gObjectEventImageAnimTable_Inanimate, gObjectEventPicTable_CrystalConsole, gDummySpriteAffineAnimTable};

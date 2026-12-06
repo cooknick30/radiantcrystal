@@ -1,0 +1,409 @@
+// Crystal's room decorations (engine/overworld/decorations.asm): the PC's DECORATION menu,
+// the player's-room objects (console, two ornaments, big doll) and their descriptions.
+// The bed, carpet, plant and poster tiles are set by the map's generated scripts.
+#include "global.h"
+#include "crystal_decorations.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "field_screen_effect.h"
+#include "item_menu.h"
+#include "list_menu.h"
+#include "menu.h"
+#include "overworld.h"
+#include "player_pc.h"
+#include "script.h"
+#include "sound.h"
+#include "string_util.h"
+#include "task.h"
+#include "window.h"
+#include "constants/crystal_flags.h"
+#include "constants/event_objects.h"
+#include "constants/songs.h"
+
+enum { SLOT_BED, SLOT_CARPET, SLOT_PLANT, SLOT_POSTER, SLOT_CONSOLE, SLOT_ORNAMENT, SLOT_BIG_DOLL, NUM_CATEGORIES };
+
+struct CrystalDeco
+{
+    const u8 *name;
+    u16 flag;      // owned when set
+    u8 category;
+    u16 gfx;       // overworld graphic for objects; 0 = no sprite yet (stays hidden)
+};
+
+#define DECO(id, n, f, cat, g) [id] = {(const u8[])_(n), f, cat, g}
+
+// Indexed by Crystal decoration id; ids without an entry are category headers.
+static const struct CrystalDeco sDecos[] =
+{
+    DECO(2,  "FEATHERY BED", FLAG_DECO_BED_1, SLOT_BED, 0),
+    DECO(3,  "PINK BED", FLAG_DECO_BED_2, SLOT_BED, 0),
+    DECO(4,  "POLKADOT BED", FLAG_DECO_BED_3, SLOT_BED, 0),
+    DECO(5,  "PIKACHU BED", FLAG_DECO_BED_4, SLOT_BED, 0),
+    DECO(7,  "RED CARPET", FLAG_DECO_CARPET_1, SLOT_CARPET, 0),
+    DECO(8,  "BLUE CARPET", FLAG_DECO_CARPET_2, SLOT_CARPET, 0),
+    DECO(9,  "YELLOW CARPET", FLAG_DECO_CARPET_3, SLOT_CARPET, 0),
+    DECO(10, "GREEN CARPET", FLAG_DECO_CARPET_4, SLOT_CARPET, 0),
+    DECO(12, "MAGNAPLANT", FLAG_DECO_PLANT_1, SLOT_PLANT, 0),
+    DECO(13, "TROPICPLANT", FLAG_DECO_PLANT_2, SLOT_PLANT, 0),
+    DECO(14, "JUMBOPLANT", FLAG_DECO_PLANT_3, SLOT_PLANT, 0),
+    DECO(16, "TOWN MAP", FLAG_DECO_POSTER_1, SLOT_POSTER, 0),
+    DECO(17, "PIKACHU POSTER", FLAG_DECO_POSTER_2, SLOT_POSTER, 0),
+    DECO(18, "CLEFAIRY POSTER", FLAG_DECO_POSTER_3, SLOT_POSTER, 0),
+    DECO(19, "JIGGLYPUFF POSTER", FLAG_DECO_POSTER_4, SLOT_POSTER, 0),
+    DECO(21, "FAMICOM", FLAG_DECO_FAMICOM, SLOT_CONSOLE, OBJ_EVENT_GFX_CONSOLE),
+    DECO(22, "SUPER NES", FLAG_DECO_SNES, SLOT_CONSOLE, OBJ_EVENT_GFX_CONSOLE),
+    DECO(23, "NINTENDO 64", FLAG_DECO_N64, SLOT_CONSOLE, OBJ_EVENT_GFX_CONSOLE),
+    DECO(24, "VIRTUAL BOY", FLAG_DECO_VIRTUAL_BOY, SLOT_CONSOLE, OBJ_EVENT_GFX_CONSOLE),
+    DECO(26, "BIG SNORLAX DOLL", FLAG_DECO_BIG_SNORLAX_DOLL, SLOT_BIG_DOLL, OBJ_EVENT_GFX_BIG_SNORLAX_DOLL),
+    DECO(27, "BIG ONIX DOLL", FLAG_DECO_BIG_ONIX_DOLL, SLOT_BIG_DOLL, 0),
+    DECO(28, "BIG LAPRAS DOLL", FLAG_DECO_BIG_LAPRAS_DOLL, SLOT_BIG_DOLL, OBJ_EVENT_GFX_BIG_LAPRAS_DOLL),
+    DECO(30, "PIKACHU DOLL", FLAG_DECO_PIKACHU_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_PIKACHU_DOLL),
+    DECO(31, "SURF PIKACHU DOLL", FLAG_DECO_SURFING_PIKACHU_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_PIKACHU_DOLL),
+    DECO(32, "CLEFAIRY DOLL", FLAG_DECO_CLEFAIRY_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_CLEFAIRY_DOLL),
+    DECO(33, "JIGGLYPUFF DOLL", FLAG_DECO_JIGGLYPUFF_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_JIGGLYPUFF_DOLL),
+    DECO(34, "BULBASAUR DOLL", FLAG_DECO_BULBASAUR_DOLL, SLOT_ORNAMENT, 0),
+    DECO(35, "CHARMANDER DOLL", FLAG_DECO_CHARMANDER_DOLL, SLOT_ORNAMENT, 0),
+    DECO(36, "SQUIRTLE DOLL", FLAG_DECO_SQUIRTLE_DOLL, SLOT_ORNAMENT, 0),
+    DECO(37, "POLIWAG DOLL", FLAG_DECO_POLIWAG_DOLL, SLOT_ORNAMENT, 0),
+    DECO(38, "DIGLETT DOLL", FLAG_DECO_DIGLETT_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_DIGLETT),
+    DECO(39, "STARYU DOLL", FLAG_DECO_STARYU_DOLL, SLOT_ORNAMENT, 0),
+    DECO(40, "MAGIKARP DOLL", FLAG_DECO_MAGIKARP_DOLL, SLOT_ORNAMENT, 0),
+    DECO(41, "ODDISH DOLL", FLAG_DECO_ODDISH_DOLL, SLOT_ORNAMENT, 0),
+    DECO(42, "GENGAR DOLL", FLAG_DECO_GENGAR_DOLL, SLOT_ORNAMENT, 0),
+    DECO(43, "SHELLDER DOLL", FLAG_DECO_SHELLDER_DOLL, SLOT_ORNAMENT, 0),
+    DECO(44, "GRIMER DOLL", FLAG_DECO_GRIMER_DOLL, SLOT_ORNAMENT, 0),
+    DECO(45, "VOLTORB DOLL", FLAG_DECO_VOLTORB_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_VOLTORB),
+    DECO(46, "WEEDLE DOLL", FLAG_DECO_WEEDLE_DOLL, SLOT_ORNAMENT, 0),
+    DECO(47, "UNOWN DOLL", FLAG_DECO_UNOWN_DOLL, SLOT_ORNAMENT, 0),
+    DECO(48, "GEODUDE DOLL", FLAG_DECO_GEODUDE_DOLL, SLOT_ORNAMENT, 0),
+    DECO(49, "MACHOP DOLL", FLAG_DECO_MACHOP_DOLL, SLOT_ORNAMENT, OBJ_EVENT_GFX_MACHOP),
+    DECO(50, "TENTACOOL DOLL", FLAG_DECO_TENTACOOL_DOLL, SLOT_ORNAMENT, 0),
+    DECO(51, "GOLD TROPHY", FLAG_DECO_GOLD_TROPHY, SLOT_ORNAMENT, 0),
+    DECO(52, "SILVER TROPHY", FLAG_DECO_SILVER_TROPHY, SLOT_ORNAMENT, 0),
+};
+
+static const u16 sSlotVars[] =
+{
+    [SLOT_BED] = VAR_CRYSTAL_DECO_BED,
+    [SLOT_CARPET] = VAR_CRYSTAL_DECO_CARPET,
+    [SLOT_PLANT] = VAR_CRYSTAL_DECO_PLANT,
+    [SLOT_POSTER] = VAR_CRYSTAL_DECO_POSTER,
+    [SLOT_CONSOLE] = VAR_CRYSTAL_DECO_CONSOLE,
+    [SLOT_ORNAMENT] = VAR_CRYSTAL_DECO_LEFT_ORNAMENT,
+    [SLOT_BIG_DOLL] = VAR_CRYSTAL_DECO_BIG_DOLL,
+};
+
+static const u8 sText_Bed[] = _("BED");
+static const u8 sText_Carpet[] = _("CARPET");
+static const u8 sText_Plant[] = _("PLANT");
+static const u8 sText_Poster[] = _("POSTER");
+static const u8 sText_Console[] = _("GAME CONSOLE");
+static const u8 sText_Ornament[] = _("ORNAMENT");
+static const u8 sText_BigDoll[] = _("BIG DOLL");
+static const u8 sText_Exit[] = _("EXIT");
+static const u8 sText_PutAway[] = _("PUT IT AWAY");
+static const u8 sText_Cancel[] = _("CANCEL");
+static const u8 sText_LeftSide[] = _("LEFT SIDE");
+static const u8 sText_RightSide[] = _("RIGHT SIDE");
+static const u8 sText_SetUp[] = _("Set up the {STR_VAR_1}.$");
+static const u8 sText_PutAwayDone[] = _("Put away the {STR_VAR_1}.$");
+static const u8 sText_NothingToChoose[] = _("There's nothing to choose.$");
+static const u8 sText_AlreadySetUp[] = _("That's already set up.$");
+static const u8 sText_WhichSide[] = _("Which side do you want to put it on?$");
+static const u8 sText_NothingPlaced[] = _("Nothing's set up there.$");
+
+static const u8 *const sCategoryNames[] =
+{
+    sText_Bed, sText_Carpet, sText_Plant, sText_Poster, sText_Console, sText_Ornament, sText_BigDoll,
+};
+
+static EWRAM_DATA bool8 sChanged = FALSE;
+static EWRAM_DATA struct ListMenuItem sItems[ARRAY_COUNT(sDecos) + 2] = {0};
+static EWRAM_DATA u8 sCategory = 0;
+static EWRAM_DATA u8 sChosen = 0;
+
+static const struct WindowTemplate sListWindow =
+{
+    .bg = 0, .tilemapLeft = 1, .tilemapTop = 1, .width = 14, .height = 12, .paletteNum = 15, .baseBlock = 0x10,
+};
+
+#define tListTaskId data[0]
+#define tWindowId   data[1]
+
+static void Task_ShowCategories(u8 taskId);
+static void Task_HandleCategoryInput(u8 taskId);
+static void Task_HandleItemInput(u8 taskId);
+static void Task_HandleSideInput(u8 taskId);
+
+static bool8 IsDeco(u8 id)
+{
+    return id < ARRAY_COUNT(sDecos) && sDecos[id].name != NULL;
+}
+
+static const u8 *DecoName(u8 id)
+{
+    return IsDeco(id) ? sDecos[id].name : sText_Cancel;
+}
+
+static void OpenList(u8 taskId, u16 count, TaskFunc input)
+{
+    s16 *data = gTasks[taskId].data;
+    struct ListMenuTemplate t = {0};
+
+    tWindowId = AddWindow(&sListWindow);
+    SetStandardWindowBorderStyle(tWindowId, FALSE);
+    t.items = sItems;
+    t.totalItems = count;
+    t.maxShowed = count < 6 ? count : 6;
+    t.windowId = tWindowId;
+    t.item_X = 8;
+    t.upText_Y = 1;
+    t.cursorPal = 2;
+    t.fillValue = 1;
+    t.cursorShadowPal = 3;
+    t.fontId = 2;
+    t.cursorKind = 0;
+    tListTaskId = ListMenuInit(&t, 0, 0);
+    ScheduleBgCopyTilemapToVram(0);
+    gTasks[taskId].func = input;
+}
+
+static void CloseList(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    DestroyListMenuTask(tListTaskId, NULL, NULL);
+    ClearStdWindowAndFrameToTransparent(tWindowId, TRUE);
+    RemoveWindow(tWindowId);
+}
+
+void Crystal_DoDecorationMenu(u8 taskId)
+{
+    Task_ShowCategories(taskId);
+}
+
+static void Task_ShowCategories(u8 taskId)
+{
+    u8 i;
+    for (i = 0; i < NUM_CATEGORIES; i++)
+    {
+        sItems[i].name = sCategoryNames[i];
+        sItems[i].id = i;
+    }
+    sItems[i].name = sText_Exit;
+    sItems[i].id = LIST_CANCEL;
+    OpenList(taskId, NUM_CATEGORIES + 1, Task_HandleCategoryInput);
+}
+
+static void ShowResult(u8 taskId, const u8 *text)
+{
+    DisplayItemMessageOnField(taskId, text, Task_ShowCategories);
+}
+
+static void Task_HandleCategoryInput(u8 taskId)
+{
+    s32 id = ListMenu_ProcessInput(gTasks[taskId].tListTaskId);
+    u8 i, count = 0;
+
+    if (id == LIST_NOTHING_CHOSEN)
+        return;
+    PlaySE(SE_SELECT);
+    CloseList(taskId);
+    if (id == LIST_CANCEL)
+    {
+        ReshowPlayerPC(taskId);
+        return;
+    }
+    sCategory = id;
+    for (i = 0; i < ARRAY_COUNT(sDecos); i++)
+    {
+        if (IsDeco(i) && sDecos[i].category == sCategory && FlagGet(sDecos[i].flag))
+        {
+            sItems[count].name = sDecos[i].name;
+            sItems[count].id = i;
+            count++;
+        }
+    }
+    if (count == 0)
+    {
+        ShowResult(taskId, sText_NothingToChoose);
+        return;
+    }
+    sItems[count].name = sText_PutAway;
+    sItems[count].id = 0;
+    count++;
+    sItems[count].name = sText_Cancel;
+    sItems[count].id = LIST_CANCEL;
+    count++;
+    OpenList(taskId, count, Task_HandleItemInput);
+}
+
+static void PlaceDeco(u8 taskId, u16 var)
+{
+    u8 id = sChosen;
+    u16 other = 0;
+
+    if (sCategory == SLOT_ORNAMENT)
+        other = var == VAR_CRYSTAL_DECO_LEFT_ORNAMENT ? VAR_CRYSTAL_DECO_RIGHT_ORNAMENT : VAR_CRYSTAL_DECO_LEFT_ORNAMENT;
+    if (VarGet(var) == id)
+    {
+        ShowResult(taskId, sText_AlreadySetUp);
+        return;
+    }
+    if (other && VarGet(other) == id)
+        VarSet(other, 0); // the same doll can't sit on both sides
+    VarSet(var, id);
+    sChanged = TRUE;
+    StringCopy(gStringVar1, DecoName(id));
+    StringExpandPlaceholders(gStringVar4, sText_SetUp);
+    ShowResult(taskId, gStringVar4);
+}
+
+static void Task_HandleItemInput(u8 taskId)
+{
+    s32 id = ListMenu_ProcessInput(gTasks[taskId].tListTaskId);
+
+    if (id == LIST_NOTHING_CHOSEN)
+        return;
+    PlaySE(SE_SELECT);
+    CloseList(taskId);
+    if (id == LIST_CANCEL)
+    {
+        Task_ShowCategories(taskId);
+        return;
+    }
+    sChosen = id;
+    if (sCategory == SLOT_ORNAMENT)
+    {
+        sItems[0].name = sText_LeftSide;
+        sItems[0].id = 0;
+        sItems[1].name = sText_RightSide;
+        sItems[1].id = 1;
+        sItems[2].name = sText_Cancel;
+        sItems[2].id = LIST_CANCEL;
+        OpenList(taskId, 3, Task_HandleSideInput);
+        return;
+    }
+    if (sChosen == 0)
+    {
+        u16 var = sSlotVars[sCategory];
+        if (VarGet(var) == 0)
+        {
+            ShowResult(taskId, sText_NothingPlaced);
+            return;
+        }
+        StringCopy(gStringVar1, DecoName(VarGet(var)));
+        VarSet(var, 0);
+        sChanged = TRUE;
+        StringExpandPlaceholders(gStringVar4, sText_PutAwayDone);
+        ShowResult(taskId, gStringVar4);
+        return;
+    }
+    PlaceDeco(taskId, sSlotVars[sCategory]);
+}
+
+static void Task_HandleSideInput(u8 taskId)
+{
+    s32 id = ListMenu_ProcessInput(gTasks[taskId].tListTaskId);
+    u16 var;
+
+    if (id == LIST_NOTHING_CHOSEN)
+        return;
+    PlaySE(SE_SELECT);
+    CloseList(taskId);
+    if (id == LIST_CANCEL)
+    {
+        Task_ShowCategories(taskId);
+        return;
+    }
+    var = id == 0 ? VAR_CRYSTAL_DECO_LEFT_ORNAMENT : VAR_CRYSTAL_DECO_RIGHT_ORNAMENT;
+    if (sChosen == 0)
+    {
+        if (VarGet(var) == 0)
+        {
+            ShowResult(taskId, sText_NothingPlaced);
+            return;
+        }
+        StringCopy(gStringVar1, DecoName(VarGet(var)));
+        VarSet(var, 0);
+        sChanged = TRUE;
+        StringExpandPlaceholders(gStringVar4, sText_PutAwayDone);
+        ShowResult(taskId, gStringVar4);
+        return;
+    }
+    PlaceDeco(taskId, var);
+}
+
+// specialvar VAR_RESULT, Crystal_DecorationsChanged: TRUE once after the menu changed the room.
+bool8 Crystal_DecorationsChanged(void)
+{
+    bool8 changed = sChanged;
+    sChanged = FALSE;
+    return changed;
+}
+
+// Crystal's `warp NONE, 0, 0` after decorating: reload the room where the player stands.
+void Crystal_ReloadMapAtPlayerPosition(void)
+{
+    s16 x, y;
+    PlayerGetDestCoords(&x, &y);
+    SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, -1, x - 7, y - 7);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
+}
+
+static void SetObject(u16 slotVar, u16 gfxVar, u16 hideFlag)
+{
+    u8 id = VarGet(slotVar);
+    if (IsDeco(id) && sDecos[id].gfx != 0)
+    {
+        VarSet(gfxVar, sDecos[id].gfx);
+        FlagClear(hideFlag);
+    }
+    else
+    {
+        FlagSet(hideFlag);
+    }
+}
+
+// ToggleDecorationsVisibility (MAPCALLBACK_NEWMAP of the player's room).
+void Crystal_ToggleDecorationsVisibility(void)
+{
+    if (!FlagGet(FLAG_CRYSTAL_DECO_INITIALIZED))
+    {
+        // InitDecorations: the room starts with the feathery bed and the Town Map.
+        FlagSet(FLAG_CRYSTAL_DECO_INITIALIZED);
+        if (VarGet(VAR_CRYSTAL_DECO_BED) == 0)
+            VarSet(VAR_CRYSTAL_DECO_BED, CRYSTAL_DECO_FEATHERY_BED);
+        if (VarGet(VAR_CRYSTAL_DECO_POSTER) == 0)
+            VarSet(VAR_CRYSTAL_DECO_POSTER, CRYSTAL_DECO_TOWN_MAP);
+    }
+    SetObject(VAR_CRYSTAL_DECO_CONSOLE, VAR_OBJ_GFX_ID_6, FLAG_PLAYERS_HOUSE_2F_CONSOLE);
+    SetObject(VAR_CRYSTAL_DECO_LEFT_ORNAMENT, VAR_OBJ_GFX_ID_7, FLAG_PLAYERS_HOUSE_2F_DOLL_1);
+    SetObject(VAR_CRYSTAL_DECO_RIGHT_ORNAMENT, VAR_OBJ_GFX_ID_8, FLAG_PLAYERS_HOUSE_2F_DOLL_2);
+    SetObject(VAR_CRYSTAL_DECO_BIG_DOLL, VAR_OBJ_GFX_ID_9, FLAG_PLAYERS_HOUSE_2F_BIG_DOLL);
+    if (VarGet(VAR_CRYSTAL_DECO_POSTER))
+        FlagSet(FLAG_PLAYERS_ROOM_POSTER);
+    else
+        FlagClear(FLAG_PLAYERS_ROOM_POSTER);
+}
+
+// describedecoration: VAR_0x8004 = Crystal DECODESC_* (0 poster, 1 left doll, 2 right doll,
+// 3 big doll, 4 console). Buffers the decoration's name; FALSE when nothing is there.
+bool8 Crystal_DescribeDecoration(void)
+{
+    static const u16 sDescVars[] =
+    {
+        VAR_CRYSTAL_DECO_POSTER, VAR_CRYSTAL_DECO_LEFT_ORNAMENT, VAR_CRYSTAL_DECO_RIGHT_ORNAMENT,
+        VAR_CRYSTAL_DECO_BIG_DOLL, VAR_CRYSTAL_DECO_CONSOLE,
+    };
+    u8 id;
+
+    if (gSpecialVar_0x8004 >= ARRAY_COUNT(sDescVars))
+        return FALSE;
+    id = VarGet(sDescVars[gSpecialVar_0x8004]);
+    if (!IsDeco(id))
+        return FALSE;
+    StringCopy(gStringVar1, sDecos[id].name);
+    return TRUE;
+}

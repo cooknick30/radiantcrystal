@@ -276,6 +276,7 @@ SECTIONS {
         src/credits.o(.text);
         src/crystal_credits.o(.text);
         src/crystal_unown_dex.o(.text);
+        src/crystal_decorations.o(.text);
         src/lottery_corner.o(.text);
         src/diploma.o(.text);
         src/berry_tag_screen.o(.text);
@@ -664,6 +665,7 @@ SECTIONS {
         src/credits.o(.rodata);
         src/crystal_credits.o(.rodata);
         src/crystal_unown_dex.o(.rodata);
+        src/crystal_decorations.o(.rodata);
         src/lottery_corner.o(.rodata);
         src/diploma.o(.rodata);
         src/strings.o(.rodata);

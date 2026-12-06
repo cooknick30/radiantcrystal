@@ -340,6 +340,9 @@ SPECIALS = {
     'UnlockMysteryGift': ['setflag FLAG_SYS_MYSTERY_GIFT_ENABLE'],
     # the bedroom PC: item storage, mailbox, decorations (Emerald's BedroomPC)
     'PlayersHousePC': ['call Crystal_EventScript_PlayersHousePC'],
+    # the player's room decorations (src/crystal_decorations.c)
+    'ToggleDecorationsVisibility': ['special Crystal_ToggleDecorationsVisibility'],
+    'ToggleMaptileDecorations': ['call Crystal_EventScript_ToggleMaptileDecorations'],
     # Only the Battle Tower's "save and end the session" resets the game in Crystal.
     'Reset': ['special Crystal_BattleTowerSaveAndReset'],
     # Kurt: the engine's Apricorn menu (src/apricorn_menu.c); VAR_RESULT = the Apricorn given, or 0
@@ -409,7 +412,10 @@ EXTERNAL_TEXT = True
 # Crystal variable sprites that change during the story -> Emerald's spare variable-graphics slots
 # (B, C and D are not used by any other script).
 VAR_SPRITES = {'SPRITE_AZALEA_ROCKET': 'VAR_OBJ_GFX_ID_B', 'SPRITE_OLIVINE_RIVAL': 'VAR_OBJ_GFX_ID_C',
-               'SPRITE_WEIRD_TREE': 'VAR_OBJ_GFX_ID_D'}
+               'SPRITE_WEIRD_TREE': 'VAR_OBJ_GFX_ID_D',
+               # the player's room decorations (Crystal_ToggleDecorationsVisibility)
+               'SPRITE_CONSOLE': 'VAR_OBJ_GFX_ID_6', 'SPRITE_DOLL_1': 'VAR_OBJ_GFX_ID_7',
+               'SPRITE_DOLL_2': 'VAR_OBJ_GFX_ID_8', 'SPRITE_BIG_DOLL': 'VAR_OBJ_GFX_ID_9'}
 SPRITE_GFX = None  # set by convert_maps.py: SPRITE_x -> OBJ_EVENT_GFX_y
 TEXT_REGISTRY = OrderedDict()
 TEXT_REGISTRY.update((k, ('tr', v, '')) for k, v in SUPPORT_TEXTS.items())
@@ -476,7 +482,8 @@ VAR_ALIASES = {
 }
 
 TERMINATORS = {'end', 'endall', 'endcallback', 'sjump', 'farsjump', 'jumptext', 'farjumptext',
-               'jumptextfaceplayer', 'jumpstd', 'return', 'sdefer_end', 'jumpopenedtext', 'warpcheck_end'}
+               'jumptextfaceplayer', 'jumpstd', 'return', 'sdefer_end', 'jumpopenedtext', 'warpcheck_end',
+               'describedecoration', 'conditional_event'}
 
 
 class Ctx:
@@ -1267,6 +1274,8 @@ class Translator:
         if cmd == 'pause':
             return [f'\tdelay {int(self.num(a[0])) * 2}'], False
         if cmd == 'special':
+            if a[0] == 'ToggleMaptileDecorations' and self.block_metatiles:
+                return self.maptile_decorations(full, ctx), False
             if a[0] == 'FadeOutToWhite' and st.pop('bt_battle', False):
                 # The battle already returned to the reloaded map; Crystal's
                 # FadeOutToWhite + reloadmap pair would leave a white screen.
@@ -1386,6 +1395,9 @@ class Translator:
             return self.trainer(a, full, ctx, st), True
 
         # ---- warps and the map
+        if cmd == 'warp' and a[0] == 'NONE':
+            # Crystal reloads the current map where the player stands (after decorating).
+            return ['\tspecial Crystal_ReloadMapAtPlayerPosition', '\twaitstate'], True
         if cmd in ('warp', 'warpfacing'):
             facing = None
             if cmd == 'warpfacing':
@@ -1409,6 +1421,15 @@ class Translator:
             return lines, False
         if cmd == 'changeblock':
             return self.changeblock(a, ins, full), False
+        if cmd == 'describedecoration':
+            slot = {'DECODESC_POSTER': 0, 'DECODESC_LEFT_DOLL': 1, 'DECODESC_RIGHT_DOLL': 2,
+                    'DECODESC_BIG_DOLL': 3, 'DECODESC_CONSOLE': 4}[a[0]]
+            return ([f'\tsetvar VAR_0x8004, {slot}', '\tcall Crystal_EventScript_DescribeDecoration']
+                    + self.end_lines(ctx)), True
+        if cmd == 'conditional_event':
+            # A BGEVENT_IFSET sign: it only reacts while the event is set.
+            d = self.jump(a[1], full, ctx, st)
+            return [f'\tgoto_if_set {self.flag_name(a[0])}, {d}'] + self.end_lines(ctx), True
         if cmd in ('reloadmappart', 'refreshmap'):
             return ['\tspecial DrawWholeMapView'], False
         if cmd == 'earthquake':
@@ -1503,6 +1524,30 @@ class Translator:
         self.out[name] = lines
         self.marts[const] = name
         return name
+
+    # ToggleMaptileDecorations: Crystal decoration id -> block, per room slot (decorations.asm).
+    DECO_TILES = (('VAR_CRYSTAL_DECO_BED', (0, 4), {2: 0x1b, 3: 0x1c, 4: 0x1d, 5: 0x1e}),
+                  ('VAR_CRYSTAL_DECO_PLANT', (7, 4), {12: 0x20, 13: 0x21, 14: 0x22}),
+                  ('VAR_CRYSTAL_DECO_POSTER', (6, 0), {16: 0x1f, 17: 0x23, 18: 0x24, 19: 0x25}))
+    DECO_CARPETS = {7: 0x08, 8: 0x0b, 9: 0x0e, 10: 0x11}
+
+    def maptile_decorations(self, full, ctx):
+        base = self.script_name(full, ctx) + '_Deco'
+        lines, n = [], 0
+        def place(var, deco, blocks):
+            nonlocal n
+            n += 1
+            lines.extend([f'\tcompare {var}, {deco}', f'\tgoto_if_ne {base}{n}'])
+            for (x, y), b in blocks:
+                lines.extend(self.changeblock([str(x), str(y), str(b)], '', full))
+            lines.append(f'{base}{n}:')
+        for var, xy, tiles in self.DECO_TILES:
+            for deco, b in tiles.items():
+                place(var, deco, [(xy, b)])
+        for deco, b in self.DECO_CARPETS.items():
+            place('VAR_CRYSTAL_DECO_CARPET', deco,
+                  [((0, 0), b), ((0, 2), b + 1), ((2, 2), b + 2), ((4, 2), b + 1)])
+        return lines
 
     def changeblock(self, a, ins, full):
         if not self.block_metatiles:

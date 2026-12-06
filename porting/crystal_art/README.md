@@ -1,0 +1,32 @@
+# GBA art for the converted Crystal tilesets
+
+`porting/crystal_port/convert_maps.py` gives every Crystal block quadrant its
+own metatile. This folder decides what those metatiles look like, so maps keep
+Crystal's exact layouts while drawing FireRed/Emerald-quality art.
+
+- `specs/<crystal tileset>.py`: `RULES` maps a metatile id (as in
+  `crystal_<tileset>_*` secondaries) to art: `G(n)` a General metatile,
+  `A(sheet, col, row)` a cell of `art/<sheet>`, `F(sheet, id)` a FireRed
+  secondary metatile, `over`/`flat`/`roof`/`recolor`/`piece` to combine them.
+  Quadrants without a rule keep Crystal's own tiles.
+- `VARIANTS` add extra metatiles chosen from the map around each square:
+  FireRed's 32px forests from Crystal's tree blocks, 2x2 grass, and whole
+  Marts/Centers (`template_variants`). `variants.txt` in each tileset records
+  them so rebuilds can re-point old maps.
+- `INHERIT = 'johto'` reuses another tileset's art for quadrants drawn with
+  identical Crystal tiles.
+- `art/` sheets are cut from pret/pokefirered by `make_johto_art.py`.
+- `gba.py` packs the art: 8x8 tiles that exist in General are referenced there
+  (keeping animated water/flowers), the rest is packed into the six secondary
+  palettes.
+
+After editing a spec or sheet:
+
+```sh
+python3 porting/crystal_art/make_johto_art.py ../pokefirered   # only if art/ changes
+python3 porting/crystal_art/rebuild.py --crystal ../pokecrystal  # tilesets + map.bin variants
+rm -f build/*/data/maps.o && make                             # map.bin edits aren't tracked by make
+```
+
+Covered so far: Johto, Johto modern (Goldenrod/Azalea), Kanto outdoors, cave
+and dark cave. Interiors and the remaining dungeons still use Crystal's tiles.

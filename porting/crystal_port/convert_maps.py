@@ -30,6 +30,9 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from crystal import Crystal  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'crystal_art'))
+import art as crystal_art  # noqa: E402
+import gba  # noqa: E402
 import script_translate as st  # noqa: E402
 
 NUM_TILES_IN_PRIMARY = 640
@@ -70,7 +73,7 @@ COLLISION = {
     'LONG_GRASS': ('MB_LONG_GRASS', False, 3),
     'WATER': WATER, 'WATER_21': WATER,
     'BUOY': ('MB_NORMAL', True, 1),
-    'WHIRLPOOL': ('MB_NORMAL', True, 1),  # needs Whirlpool support
+    'WHIRLPOOL': ('MB_WHIRLPOOL', True, 1),  # cleared with the Whirlpool field move
     'WATERFALL': ('MB_WATERFALL', False, 1),
     'WATERFALL_UP': ('MB_WATERFALL', False, 1),
     'ICE': ('MB_ICE', False, 3),
@@ -327,6 +330,19 @@ class Report:
         open(path, 'w').write('\n'.join(out))
 
 
+def variant_grid(ts, grid):
+    """Swap in the art's context variants (see porting/crystal_art/art.py).
+
+    grid holds map.bin entries; collision and elevation bits are kept, and
+    entries that already hold a variant are first turned back into their base."""
+    first = NUM_METATILES_IN_PRIMARY + ts['nbase']
+    # ids beyond the Crystal quadrants were variants of the tileset as last built
+    to_base = ts.get('old_variants', {})
+    ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
+    new = crystal_art.apply_variants(ts['base'], ids, first)
+    return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
+
+
 # ---------------------------------------------------------------------------
 class TilesetBuilder:
     """One Emerald secondary tileset per (Crystal tileset, roof, palette set)."""
@@ -335,6 +351,7 @@ class TilesetBuilder:
         self.c = crystal
         self.repo = repo
         self.built = {}
+        self.stats = {}
 
     def key(self, info):
         roof = self.c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
@@ -378,26 +395,22 @@ class TilesetBuilder:
                 return roof_tiles[tid - 0x0A]
             return self.c.tile_pixels(ts, tid)
 
-        # Tiles: 0 is blank (transparent), then one GBA tile per Crystal tile id used.
-        tiles = [[[0] * 8 for _ in range(8)]]
-        tile_slot = {}
-
-        def gba_tile(tid):
-            if tid in tile_slot:
-                return tile_slot[tid]
-            p = tile_pal(tid)
-            px = pixels(tid)
-            if px is None:
-                px = [[0] * 8 for _ in range(8)]
-            base = 1 + (p % 3) * 4
-            tiles.append([[base + v for v in row] for row in px])
-            tile_slot[tid] = (len(tiles) - 1, FIRST_PAL_SLOT + p // 3)
-            return tile_slot[tid]
+        def quad_image(tids):
+            """Crystal's own art for a quadrant: 16x16 RGBA in the map's day palettes."""
+            im = Image.new('RGBA', (16, 16))
+            p = im.load()
+            for i, tid in enumerate(tids):
+                px = pixels(tid) or [[0] * 8 for _ in range(8)]
+                pal = gbc_pals[self.c.PAL_NAMES[tile_pal(tid)]]
+                for y in range(8):
+                    for x in range(8):
+                        p[(i % 2) * 8 + x, (i // 2) * 8 + y] = to8(pal[px[y][x]]) + (255,)
+            return im
 
         meta = ts['metatiles']
         coll = ts['collision']
         quad_ids = {}
-        metatiles = []
+        keys = []
         attrs = []
         block_quads = []
         for b in range(len(meta) // 16):
@@ -409,64 +422,48 @@ class TilesetBuilder:
                 c = cl[qi]
                 key = (tids, c)
                 if key not in quad_ids:
-                    entries = []
-                    for tid in tids:
-                        slot, pal = gba_tile(tid)
-                        entries.append((NUM_TILES_IN_PRIMARY + slot) | (pal << 12))
-                    entries += [NUM_TILES_IN_PRIMARY] * 4  # empty top layer
-                    metatiles.append(entries)
+                    keys.append(key)
                     behavior, _, _ = collision(c)
                     attrs.append(behavior)
-                    quad_ids[key] = len(metatiles) - 1
+                    quad_ids[key] = len(keys) - 1
                 quads.append((quad_ids[key], c))
             block_quads.append(quads)
 
-        if len(metatiles) > MAX_SECONDARY or len(tiles) > MAX_SECONDARY:
-            raise SystemExit(f'{name}: {len(metatiles)} metatiles / {len(tiles)} tiles exceed {MAX_SECONDARY}')
+        if len(keys) > MAX_SECONDARY:
+            raise SystemExit(f'{name}: {len(keys)} metatiles exceed {MAX_SECONDARY}')
 
-        out = self.repo.p('data/tilesets/secondary', name)
-        os.makedirs(os.path.join(out, 'palettes'), exist_ok=True)
-
-        # tiles.png: 16 tiles per row, indexed color
-        rows = (len(tiles) + 15) // 16
-        img = Image.new('P', (128, rows * 8), 0)
-        px = img.load()
-        for i, t in enumerate(tiles):
-            tx, ty = (i % 16) * 8, (i // 16) * 8
-            for y in range(8):
-                for x in range(8):
-                    px[tx + x, ty + y] = t[y][x]
-        # Preview palette: the first packed slot is enough for gbagfx, which only reads indices.
-        flat = []
-        for i in range(16):
-            flat += [i * 16, i * 16, i * 16]
-        img.putpalette(flat)
-        img.save(os.path.join(out, 'tiles.png'))
-
-        # palettes 07..12: three Crystal palettes packed per GBA palette
-        names = self.c.PAL_NAMES
-        for slot in range(6):
-            colors = [(0, 0, 0)] * 16
-            for k in range(3):
-                gi = slot * 3 + k
-                if gi < len(names):
-                    pal = gbc_pals[names[gi]]
-                    if k == 0:
-                        colors[0] = to8(pal[0])
-                    for s in range(4):
-                        colors[1 + k * 4 + s] = to8(pal[s])
-            write_jasc(os.path.join(out, 'palettes', '%02d.pal' % (FIRST_PAL_SLOT + slot)), colors)
-
-        with open(os.path.join(out, 'metatiles.bin'), 'wb') as f:
-            for e in metatiles:
-                f.write(struct.pack('<8H', *e))
+        # Art: GBA art from porting/crystal_art where a quadrant has some,
+        # Crystal's own tiles everywhere else.
+        ctx = crystal_art.Context(self.c, self.repo.root, ts['name'], roof, gbc_pals, info)
+        art = [ctx.art(i, key[0]) or (quad_image(key[0]), None) for i, key in enumerate(keys)]
+        for idx, _vname, rule in crystal_art.variant_table(ts['name'], len(keys)):
+            art.append(ctx.render(rule))
+            attrs.append(attrs[idx - NUM_METATILES_IN_PRIMARY])
+        if len(art) > MAX_SECONDARY:
+            raise SystemExit(f'{name}: {len(art)} metatiles with variants exceed {MAX_SECONDARY}')
         behaviors = self._behavior_values()
-        with open(os.path.join(out, 'metatile_attributes.bin'), 'wb') as f:
-            for b in attrs:
-                f.write(struct.pack('<H', behaviors[b]))  # layer type NORMAL (0)
+        out = self.repo.p('data/tilesets/secondary', name)
+        # variants.txt: which Crystal quadrant each extra metatile stands for, so
+        # maps written with an older art spec can be re-pointed after a rebuild
+        vfile = os.path.join(out, 'variants.txt')
+        old_variants = {}
+        if os.path.exists(vfile):
+            for line in open(vfile):
+                if line.strip() and not line.startswith('#'):
+                    a, b = line.split()[:2]
+                    old_variants[int(a, 16)] = int(b, 16)
+        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
+        with open(vfile, 'w') as f:
+            f.write('# variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)\n')
+            for k, (idx, vname, _) in enumerate(crystal_art.variant_table(ts['name'], len(keys))):
+                f.write('%X %X %s\n' % (NUM_METATILES_IN_PRIMARY + len(keys) + k, idx, vname))
+        self.stats[name] = dict(stats, metatiles=len(keys), gba_art=ctx.covered)
+        metatiles = keys
+        tiles = range(stats['tiles'])
 
         self._register(name, camel)
         return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
+                    base=ts['name'], nbase=len(keys), old_variants=old_variants,
                     metatiles=len(metatiles), tiles=len(tiles))
 
     def _behavior_values(self):
@@ -652,9 +649,11 @@ class MapConverter:
                 for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
                     grid[by * 2 + dy][bx * 2 + dx] = entry(b, qi)
                     cname = ts['block_quads'][b][qi][1]
-                    if cname in ('CUT_TREE', 'WHIRLPOOL'):
+                    if cname == 'CUT_TREE':
                         rep.add('Field moves', f'{cname} square at ({bx * 2 + dx},{by * 2 + dy}) is solid until '
-                                f'{"Cut" if cname == "CUT_TREE" else "Whirlpool"} is wired up')
+                                'Cut is wired up')
+
+        grid = variant_grid(ts, grid)
 
         layout_dir = r.p('data/layouts', dest)
         os.makedirs(layout_dir, exist_ok=True)

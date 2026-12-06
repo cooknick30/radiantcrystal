@@ -21,5 +21,18 @@
 #define MAP_BATTLE_SCENE_GLACIA       6
 #define MAP_BATTLE_SCENE_DRAKE        7
 #define MAP_BATTLE_SCENE_FRONTIER     8
+// Radiant Crystal: FireRed-style area backgrounds for the Johto/Kanto maps.
+#define MAP_BATTLE_SCENE_INDOOR_1     9  // towers and ruins (Sprout, Burned, Tin Tower, Ruins of Alph)
+#define MAP_BATTLE_SCENE_INDOOR_2     10 // Team Rocket hideouts, Radio Tower, warehouses
+#define MAP_BATTLE_SCENE_WILL         11
+#define MAP_BATTLE_SCENE_KOGA         12
+#define MAP_BATTLE_SCENE_BRUNO        13
+#define MAP_BATTLE_SCENE_KAREN        14
+#define MAP_BATTLE_SCENE_LANCE        15
+#define MAP_BATTLE_SCENE_SKY          16 // Tin Tower roof (Ho-Oh)
+#define MAP_BATTLE_SCENE_SNOW         17 // Mt. Silver summit (Red)
+#define MAP_BATTLE_SCENE_ICE          18 // Ice Path
+#define MAP_BATTLE_SCENE_FOREST       19 // forests: grass instead of cave off the tall grass
+#define MAP_BATTLE_SCENE_BUILDING     20 // "underground" maps that are really buildings
 
 #endif  // GUARD_CONSTANTS_MAP_TYPES_H

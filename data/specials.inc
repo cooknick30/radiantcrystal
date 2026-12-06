@@ -622,3 +622,5 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_NPCTradeText
 	def_special Crystal_NPCTradeCheckMon
 	def_special Crystal_ShowDiploma
+	def_special Crystal_RedCredits
+	def_special Crystal_GetFirstPokemonHappiness

@@ -9,6 +9,7 @@
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
+#include "overworld.h"
 #include "palette.h"
 #include "random.h"
 #include "sound.h"
@@ -65,6 +66,7 @@ struct CrystalCredits
 };
 
 static EWRAM_DATA struct CrystalCredits *sCredits = NULL;
+static EWRAM_DATA bool8 sCreditsAfterRed = FALSE;
 
 static void Task_CrystalCredits(u8 taskId);
 
@@ -266,6 +268,14 @@ static void Task_CrystalCredits(u8 taskId)
         if (!gPaletteFade.active)
         {
             FreeAllWindowBuffers();
+            if (sCreditsAfterRed)
+            {
+                // Crystal: after Red's credits the game goes on at Mt. Silver
+                sCreditsAfterRed = FALSE;
+                FREE_AND_SET_NULL(sCredits);
+                SetMainCallback2(CB2_ReturnToFieldAfterRedCredits);
+                return;
+            }
             DoSoftReset();
         }
         return;
@@ -321,4 +331,13 @@ static void Task_CrystalCredits(u8 taskId)
             break;
         }
     }
+}
+
+// Crystal's `credits` script command (RedCredits, after beating Red in Silver
+// Cave): the same credits as after the Hall of Fame, played without a save; then
+// the player stands outside the Mt. Silver Pokemon Center (SpawnAfterRed).
+void Crystal_RedCredits(void)
+{
+    sCreditsAfterRed = TRUE;
+    SetMainCallback2(CB2_StartCrystalCredits);
 }

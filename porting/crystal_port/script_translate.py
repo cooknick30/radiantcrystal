@@ -292,7 +292,7 @@ SPECIALS = {
     'InitRoamMons': ['special InitRoamer'],
     'PlaySlowCry': ['waitmoncry'],
     'TryQuickSave': ['setvar VAR_RESULT, TRUE'],
-    'LoadUsedSpritesGFX': [],
+    'LoadUsedSpritesGFX': ['special Crystal_LoadUsedSpritesGFX'],
     # The GBA clock runs from the cartridge RTC, so there is no day or DST to set by hand.
     'SetDayOfWeek': [],
     'InitialSetDSTFlag': ['message Crystal_Text_DSTOn', 'waitmessage'],
@@ -415,7 +415,11 @@ VAR_SPRITES = {'SPRITE_AZALEA_ROCKET': 'VAR_OBJ_GFX_ID_B', 'SPRITE_OLIVINE_RIVAL
                'SPRITE_WEIRD_TREE': 'VAR_OBJ_GFX_ID_D',
                # the player's room decorations (Crystal_ToggleDecorationsVisibility)
                'SPRITE_CONSOLE': 'VAR_OBJ_GFX_ID_6', 'SPRITE_DOLL_1': 'VAR_OBJ_GFX_ID_7',
-               'SPRITE_DOLL_2': 'VAR_OBJ_GFX_ID_8', 'SPRITE_BIG_DOLL': 'VAR_OBJ_GFX_ID_9'}
+               'SPRITE_DOLL_2': 'VAR_OBJ_GFX_ID_8', 'SPRITE_BIG_DOLL': 'VAR_OBJ_GFX_ID_9',
+               # Fuchsia Gym's disguised trainers (2, 4, 5 and A are only used by Hoenn's
+               # contest hall and Battle Frontier, which the Crystal port does not reach)
+               'SPRITE_FUCHSIA_GYM_1': 'VAR_OBJ_GFX_ID_2', 'SPRITE_FUCHSIA_GYM_2': 'VAR_OBJ_GFX_ID_4',
+               'SPRITE_FUCHSIA_GYM_3': 'VAR_OBJ_GFX_ID_5', 'SPRITE_FUCHSIA_GYM_4': 'VAR_OBJ_GFX_ID_A'}
 SPRITE_GFX = None  # set by convert_maps.py: SPRITE_x -> OBJ_EVENT_GFX_y
 TEXT_REGISTRY = OrderedDict()
 TEXT_REGISTRY.update((k, ('tr', v, '')) for k, v in SUPPORT_TEXTS.items())

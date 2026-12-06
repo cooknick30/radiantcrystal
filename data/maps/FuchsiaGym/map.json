@@ -33,7 +33,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_JANINE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
       "in_connection": false,
       "x": 5,
       "y": 7,
@@ -48,7 +48,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_JANINE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_4",
       "in_connection": false,
       "x": 5,
       "y": 11,
@@ -63,7 +63,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_JANINE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_5",
       "in_connection": false,
       "x": 9,
       "y": 4,
@@ -78,7 +78,7 @@
     },
     {
       "type": "original",
-      "graphics_id": "OBJ_EVENT_GFX_JANINE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_A",
       "in_connection": false,
       "x": 4,
       "y": 2,

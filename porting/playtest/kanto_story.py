@@ -187,7 +187,17 @@ def erika(e):
 
 @step
 def janine(e):
+    gfx = lambda n: const('OBJ_EVENT_GFX_' + n)
+    looks = lambda: {o[0]: o[3] for o in objects(e)}
+    warp(e, 'MAP_FUCHSIA_GYM', 4, 16)
+    VARS = ['VAR_OBJ_GFX_ID_2', 'VAR_OBJ_GFX_ID_4', 'VAR_OBJ_GFX_ID_5', 'VAR_OBJ_GFX_ID_A']
+    check([var(e, v) for v in VARS] == [gfx('JANINE')] * 4 and looks()[3] == gfx('JANINE'),
+          'every trainer is disguised as Janine')
     gym(e, 'MAP_FUCHSIA_GYM', 4, 16, 1, 'FLAG_ENGINE_SOULBADGE', 'ITEM_TM06', trainers=(3, 2))
+    # Beating Janine unmasks everyone (variablesprite + LoadUsedSpritesGFX)
+    check([var(e, v) for v in VARS] == [gfx('LASS')] * 3 + [gfx('YOUNGSTER')]
+          and all(g == gfx('LASS') for i, g in looks().items() if i in (2, 3, 4)),
+          'disguised trainers unmasked on screen')
 
 
 @step

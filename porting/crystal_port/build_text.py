@@ -70,7 +70,12 @@ def main():
                 t = c.text_block(map_cache[x], y)
             elif kind == 'std':
                 t = c.text_block(std, y)
-        except (OSError, KeyError) as e:
+            elif kind == 'menu':
+                hb = src.blocks[x]
+                data = re.match(r'dw\s+(\S+)', hb[2]).group(1)
+                md = src.blocks[src.resolve(data, x, '')]
+                t = st.convert_chars(re.match(r'db\s+"(.*)@"', md[2 + int(y)]).group(1))
+        except (OSError, KeyError, AttributeError, IndexError) as e:
             print(f'build_text.py: {name}: {e}', file=sys.stderr)
         if t is None:
             missing += 1

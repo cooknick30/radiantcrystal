@@ -79,6 +79,7 @@ static u8 sub_808B164(struct ObjectEvent *, s16, s16, u8, u8);
 static bool8 CanStopSurfing(s16, s16, u8);
 static bool8 ShouldJumpLedge(s16, s16, u8);
 static bool8 TryPushBoulder(s16, s16, u8);
+void Crystal_CheckStoneTable(struct ObjectEvent *boulder);
 static void CheckAcroBikeCollision(s16, s16, u8, u8 *);
 
 static void DoPlayerAvatarTransition(void);
@@ -1536,6 +1537,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *playerObject
         gPlayerAvatar.preventStep = FALSE;
         ScriptContext2_Disable();
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
+        Crystal_CheckStoneTable(strengthObject);
     }
     return FALSE;
 }

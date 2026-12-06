@@ -166,4 +166,6 @@
 #define STDSTRING_BATTLE_PIKE      28
 #define STDSTRING_BATTLE_PYRAMID   29
 
+#include "constants/crystal_menus.h"
+
 #endif //GUARD_SCRIPT_MENU_CONSTANTS_H

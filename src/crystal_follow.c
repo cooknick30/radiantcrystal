@@ -11,6 +11,8 @@
 #include "overworld.h"
 #include "battle.h"
 #include "constants/battle.h"
+#include "constants/map_scripts.h"
+#include "script.h"
 #include "constants/event_objects.h"
 
 u8 GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2);
@@ -142,5 +144,31 @@ void Crystal_GetBattleResult(void)
     default:
         gSpecialVar_Result = 0;
         break;
+    }
+}
+
+// Crystal's stonetable: when a pushed boulder stops on one of the listed warps,
+// run that entry's script (Ice Path / Blackthorn Gym boulders falling through holes).
+// Table entries: u8 warpId, u8 localId, u8 pad[2], u32 script; ends with 0xFF.
+void Crystal_CheckStoneTable(struct ObjectEvent *boulder)
+{
+    const u8 *t = MapHeaderGetScriptTable(MAP_SCRIPT_CRYSTAL_STONETABLE);
+    const struct MapEvents *events = gMapHeader.events;
+    s16 x = boulder->currentCoords.x - 7;
+    s16 y = boulder->currentCoords.y - 7;
+
+    if (t == NULL)
+        return;
+    for (; t[0] != 0xFF; t += 8)
+    {
+        const struct WarpEvent *w;
+        if (t[0] >= events->warpCount || t[1] != boulder->localId)
+            continue;
+        w = &events->warps[t[0]];
+        if (w->x == x && w->y == y)
+        {
+            ScriptContext1_SetupScript((const u8 *)(t[4] | (t[5] << 8) | (t[6] << 16) | (t[7] << 24)));
+            return;
+        }
     }
 }

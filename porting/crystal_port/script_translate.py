@@ -284,6 +284,10 @@ VAR_SPRITES = {'SPRITE_AZALEA_ROCKET': 'VAR_OBJ_GFX_ID_B', 'SPRITE_OLIVINE_RIVAL
                'SPRITE_WEIRD_TREE': 'VAR_OBJ_GFX_ID_D'}
 SPRITE_GFX = None  # set by convert_maps.py: SPRITE_x -> OBJ_EVENT_GFX_y
 TEXT_REGISTRY = OrderedDict()
+# Crystal static menus (loadmenu + verticalmenu): name -> (menu header label, item count).
+# convert_maps.py writes them into the engine's multichoice table; build_text.py writes the
+# item strings at build time.
+MENUS = OrderedDict()
 
 
 def text_asm(name, t):
@@ -487,6 +491,36 @@ class Translator:
             else:
                 return None
         return ''.join(parts)
+
+    def static_menu(self, header):
+        """A Crystal MenuHeader with a plain list of strings, as a multichoice list.
+        Returns (MULTI_ constant, left, top, default index, B disabled) or None."""
+        hb = self.src.blocks.get(header)
+        if not hb or len(hb) < 3:
+            return None
+        coords = re.match(r'menu_coords\s+(\d+),\s*(\d+)', hb[1])
+        data = re.match(r'dw\s+(\S+)', hb[2])
+        if not coords or not data:
+            return None
+        md = self.src.blocks.get(self.src.resolve(data.group(1), header, self.rel))
+        if not md or len(md) < 2:
+            return None
+        cnt = re.match(r'db\s+(\d+)', md[1])
+        items = [re.match(r'db\s+"(.*)@"\s*$', x) for x in md[2:]]
+        if not cnt or len(items) < int(cnt.group(1)) or not all(items[:int(cnt.group(1))]):
+            return None
+        n = int(cnt.group(1))
+        if any('{' in m.group(1) for m in items[:n]):
+            return None  # number fields (prices) need porting by hand
+        base = re.sub(r'\W', '_', header.replace('.', '_')).upper()
+        name = f'MULTI_CRYSTAL_{base}'
+        MENUS[name] = (header, n)
+        for i in range(n):
+            TEXT_REGISTRY[f'gCrystalMenu_{base}_{i}'] = ('menu', header, str(i))
+        default = re.match(r'db\s+(\d+)', hb[3]) if len(hb) > 3 else None
+        x, y = int(coords.group(1)), int(coords.group(2))
+        # Crystal's screen is 20x18 tiles, Emerald's 30x20.
+        return name, min(x * 3 // 2, 29), y, max(int(default.group(1)) - 1, 0) if default else 0, 'DISABLE_B' in md[0]
 
     def emit_text(self, full, _ctx):
         name = self.label(full)
@@ -980,6 +1014,21 @@ class Translator:
                 # number / rematch / gift exchange for this trainer.
                 idx, script = hook
                 return [f'\tsetvar VAR_0x8008, {idx}', f'\tcall {script}'] + self.end_lines(ctx), True
+        if cmd == 'loadmenu' and a:
+            header = self.src.resolve(a[0], full, self.rel)
+            menu = self.static_menu(header)
+            if menu:
+                st['menu'] = menu
+                return [], False
+        if cmd == 'verticalmenu' and st.get('menu'):
+            name, left, top, default, no_b = st.pop('menu')
+            st['menu_done'] = True
+            st['cond'] = ('var',)
+            # Emerald's multichoice is 0-based; Crystal's verticalmenu result is 1-based.
+            return [f'\tmultichoicedefault {left}, {top}, {name}, {default}, {"TRUE" if no_b else "FALSE"}',
+                    '\taddvar VAR_RESULT, 1'], False
+        if cmd == 'closewindow' and st.pop('menu_done', False):
+            return [], False  # the multichoice window closes itself
         if cmd == 'loadvar' and a and a[0] == 'VAR_BATTLETYPE':
             if a[1] == 'BATTLETYPE_FORCESHINY':
                 st['shiny'] = True

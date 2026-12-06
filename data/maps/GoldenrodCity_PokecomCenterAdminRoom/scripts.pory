@@ -32,9 +32,8 @@ PokecomCenterAdminOfficeMobileComputer1::
 
 PokecomCenterAdminOfficeMobileComputer1_loop::
 	special DrawWholeMapView
-	@ TODO: loadmenu .Computer1MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 0, 0, MULTI_CRYSTAL_POKECOMCENTERADMINOFFICEMOBILECOMPUTER1_COMPUTER1MENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq PokecomCenterAdminOfficeMobileComputer1_PokeComClub
 	compare VAR_RESULT, 2
@@ -70,9 +69,8 @@ PokecomCenterAdminOfficeMobileComputer2::
 
 PokecomCenterAdminOfficeMobileComputer2_loop::
 	special DrawWholeMapView
-	@ TODO: loadmenu .Computer2MenuHeader
-	@ TODO: verticalmenu
-	@ TODO: closewindow
+	multichoicedefault 0, 0, MULTI_CRYSTAL_POKECOMCENTERADMINOFFICEMOBILECOMPUTER2_COMPUTER2MENUHEADER, 0, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq PokecomCenterAdminOfficeMobileComputer2_UsePhone
 	compare VAR_RESULT, 2

@@ -791,6 +791,8 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+#include "crystal_menus.h"
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_MOM_BANK]                   = MULTICHOICE(MultichoiceList_MomBank),
@@ -908,6 +910,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
     [MULTI_GOLDENROD_MOVE_TUTOR]       = MULTICHOICE(MultichoiceList_GoldenrodMoveTutor),
+#include "crystal_menu_entries.h"
 };
 
 const u8 *const gStdStrings[] =

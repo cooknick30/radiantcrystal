@@ -1,6 +1,4 @@
 #include "global.h"
-#include "constants/crystal_flags.h"
-#include "crystal_unown_dex.h"
 #include "battle_main.h"
 #include "bg.h"
 #include "bug_catching_contest.h"
@@ -210,7 +208,6 @@ static void Task_OpenInfoScreenAfterMonMovement(u8);
 static void Task_WaitForExitInfoScreen(u8);
 static void Task_WaitForExitSearch(u8);
 static void Task_ClosePokedex(u8);
-static void Task_OpenCrystalUnownDex(u8);
 static void Task_OpenSearchResults(u8);
 static void Task_HandleSearchResultsInput(u8);
 static void Task_WaitForSearchResultsScroll(u8);
@@ -1714,14 +1711,6 @@ static void Task_HandlePokedexInput(u8 taskId)
             gTasks[taskId].func = Task_ClosePokedex;
             PlaySE(SE_PC_OFF);
         }
-        else if (JOY_NEW(L_BUTTON) && FlagGet(FLAG_ENGINE_UNOWN_DEX)
-              && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_LR)
-        {
-            // Crystal's Unown mode
-            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 0x10, RGB_BLACK);
-            gTasks[taskId].func = Task_OpenCrystalUnownDex;
-            PlaySE(SE_PC_LOGIN);
-        }
         else
         {
             //Handle D-pad
@@ -1848,22 +1837,6 @@ static void Task_WaitForExitSearch(u8 taskId)
             sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
             gTasks[taskId].func = Task_OpenPokedexMainPage;
         }
-    }
-}
-
-static void Task_OpenCrystalUnownDex(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        gSaveBlock2Ptr->pokedex.mode = sPokedexView->dexMode;
-        if (!IsNationalPokedexEnabled())
-            gSaveBlock2Ptr->pokedex.mode = DEX_MODE_JOHTO;
-        gSaveBlock2Ptr->pokedex.order = sPokedexView->dexOrder;
-        ClearMonSprites();
-        FreeWindowAndBgBuffers();
-        DestroyTask(taskId);
-        Free(sPokedexView);
-        SetMainCallback2(CB2_OpenCrystalUnownDex);
     }
 }
 

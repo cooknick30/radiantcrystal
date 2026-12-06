@@ -1,0 +1,64 @@
+name: Build patch
+
+# Builds the ROM and RadiantCrystal.bps on every push to main and every pull
+# request, and keeps the patch as a downloadable artifact of the run (artifacts
+# of a private repo are only visible to its collaborators). No ROM is stored
+# anywhere: the Emerald base ROM is rebuilt from pret/pokeemerald each run.
+# Pinned versions live in porting/release/pins.env.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: patch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev
+
+      # Compiler, patcher and pokecrystal source only. The rebuilt Emerald ROM
+      # is deliberately not cached.
+      - name: Cache pinned dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            .deps/agbcc
+            .deps/Flips
+            .deps/pokecrystal
+          key: deps-${{ runner.os }}-${{ hashFiles('porting/release/pins.env') }}
+
+      - name: Build ROM and patch
+        run: porting/release/build_patch.sh
+
+      - name: Summary
+        run: |
+          source porting/release/pins.env
+          {
+            echo "### RadiantCrystal.bps"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Commit | \`${GITHUB_SHA::7}\` |"
+            echo "| Apply to | Pokémon Emerald (U), SHA-1 \`$BASE_ROM_SHA1\`, CRC32 \`$BASE_ROM_CRC32\` |"
+            echo "| Patched ROM SHA-1 | \`$(sha1sum CrystalDust_legacy.gba | cut -d' ' -f1)\` |"
+            echo "| Patch SHA-1 | \`$(sha1sum RadiantCrystal.bps | cut -d' ' -f1)\` |"
+            echo "| Patch size | $(stat -c %s RadiantCrystal.bps) bytes |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RadiantCrystal-${{ github.sha }}
+          path: RadiantCrystal.bps
+          if-no-files-found: error

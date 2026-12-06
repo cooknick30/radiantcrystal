@@ -649,3 +649,5 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_CheckCoinsAndCoinCase
 	def_special Crystal_PlaySlotMachine
 	def_special Crystal_SnorlaxAwake
+	def_special Crystal_RedCredits
+	def_special Crystal_GetFirstPokemonHappiness

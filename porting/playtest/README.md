@@ -46,6 +46,13 @@ Output goes to `porting/playtest/out/` (or `PLAYTEST_OUT`).
   Pass, the Magnet Train and the Saffron/Celadon/Fuchsia/Pewter gyms, checking
   each step; every step saves `out/story_<step>.ss` for the next.
 - `mapinfo.py Map...`: a converted map's warps, objects, coord events and signs.
+- `endgame.py [scene ...]`: plays the end of Crystal's Kanto post-game with a
+  Lv.100 party: Blue's teleport on Cinnabar, Blaine, Blue in Viridian Gym,
+  Oak's Mt. Silver permission at 7 and 8 Kanto badges, the Victory Road Gate,
+  the walk from Route 26 through Route 28 and Silver Cave to Red, Red's battle,
+  the credits, the return to Mt. Silver and a save + Continue. Its `walk_to`
+  finds paths on the live map (ledges, elevation, one-way edges) and plays
+  through any scene or battle on the way.
 - `nav.py in.ss out.ss KEYS...`: step through menus by hand (`A`, `DOWN`,
   `w60` waits 60 frames, `shot` saves a screenshot, `script:file` runs a script).
 

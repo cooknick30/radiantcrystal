@@ -2,7 +2,7 @@
   "id": "MAP_SILVER_CAVE_ITEM_ROOMS",
   "name": "SilverCaveItemRooms",
   "layout": "LAYOUT_SILVER_CAVE_ITEM_ROOMS",
-  "music": "MUS_UNION_CAVE",
+  "music": "MUS_LIGHTHOUSE",
   "region_map_section": "MAPSEC_SILVER_CAVE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

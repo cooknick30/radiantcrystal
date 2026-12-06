@@ -140,6 +140,7 @@ void SetMainCallback1(void (*cb)(void));
 void SetUnusedCallback(void *a0);
 void CB2_NewGame(void);
 void CB2_WhiteOut(void);
+void CB2_ReturnToFieldAfterRedCredits(void);
 void CB2_LoadMap(void);
 void CB2_ReturnToFieldContestHall(void);
 void CB2_ReturnToFieldCableClub(void);

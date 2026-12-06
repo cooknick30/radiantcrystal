@@ -38,6 +38,12 @@ u16 Crystal_CountBadges(void)
         if (FlagGet(i))
             n++;
     }
+    // Crystal's VAR_BADGES counts the Kanto badges too (Oak opens Mt. Silver at 16)
+    for (i = FLAG_ENGINE_BOULDERBADGE; i <= FLAG_ENGINE_EARTHBADGE; i++)
+    {
+        if (FlagGet(i))
+            n++;
+    }
     return n;
 }
 
@@ -187,6 +193,21 @@ static bool8 CheckOwnMonAnywhere(u16 species)
         }
     }
     return FALSE;
+}
+
+// special GetFirstPokemonHappiness: the happiness of the first party Pokémon
+// that is not an Egg; its species name goes to STR_VAR_1 (wStringBuffer3).
+u16 Crystal_GetFirstPokemonHappiness(void)
+{
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE - 1; i++)
+    {
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            break;
+    }
+    StringCopy(gStringVar1, gSpeciesNames[GetMonData(&gPlayerParty[i], MON_DATA_SPECIES)]);
+    return GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
 }
 
 // special MonCheck: is the species in VAR_RESULT the player's own?

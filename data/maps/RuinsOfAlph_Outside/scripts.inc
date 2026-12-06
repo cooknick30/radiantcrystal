@@ -75,6 +75,7 @@ RuinsOfAlphOutsideScientistSceneContinue::
 	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlphOutsidePlayerEnterLabMovement
 	waitmovement 0
 	setvar VAR_SCENE_RUINS_OF_ALPH_RESEARCH_CENTER, SCENE_RUINSOFALPHRESEARCHCENTER_GET_UNOWN_DEX
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

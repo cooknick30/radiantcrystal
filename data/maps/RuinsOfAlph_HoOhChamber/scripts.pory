@@ -123,6 +123,7 @@ RuinsOfAlphHoOhChamberPuzzle_PuzzleComplete::
 	playse SE_M_TELEPORT
 	waitse
 	delay 40
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

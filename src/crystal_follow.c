@@ -6,6 +6,9 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "task.h"
+#include "field_player_avatar.h"
+#include "field_screen_effect.h"
+#include "overworld.h"
 #include "constants/event_objects.h"
 
 u8 GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2);
@@ -93,5 +96,31 @@ static void Task_CrystalFollow(u8 taskId)
     {
         u8 dir = GetDirectionToFace(fx, fy, tx, ty);
         ObjectEventSetHeldMovement(follower, tCount > 0 ? GetWalkFastMovementAction(dir) : GetWalkNormalMovementAction(dir));
+    }
+}
+
+// Crystal's `warpcheck`: take the warp event under the player, if there is one.
+// VAR_RESULT is TRUE when a warp was started (the script should waitstate).
+void Crystal_WarpCheck(void)
+{
+    s16 x, y;
+    u8 i;
+    const struct MapEvents *events = gMapHeader.events;
+
+    gSpecialVar_Result = FALSE;
+    PlayerGetDestCoords(&x, &y);
+    x -= 7;
+    y -= 7;
+    for (i = 0; i < events->warpCount; i++)
+    {
+        const struct WarpEvent *w = &events->warps[i];
+        if (w->x == x && w->y == y)
+        {
+            SetWarpDestination(w->mapGroup, w->mapNum, w->warpId, -1, -1);
+            DoWarp();
+            ResetInitialPlayerAvatarState();
+            gSpecialVar_Result = TRUE;
+            return;
+        }
     }
 }

@@ -140,3 +140,12 @@ Crystal_EventScript_BugContestGateTransition::
 	call Crystal_Std_BugContestResults_CopyContestantsToResults_Call
 Crystal_EventScript_BugContestGateTransition_Done:
 	return
+
+@ Crystal's warpcheck: take the warp under the player (src/crystal_follow.c).
+Crystal_EventScript_WarpCheck::
+	special Crystal_WarpCheck
+	compare VAR_RESULT, TRUE
+	goto_if_ne Crystal_EventScript_WarpCheck_None
+	waitstate
+Crystal_EventScript_WarpCheck_None:
+	return

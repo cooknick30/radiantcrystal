@@ -39,6 +39,7 @@ BattleTowerElevatorRideElevatorScript::
 	removeobject 1
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerElevator_MovementData_BattleTowerElevatorExitElevator
 	waitmovement 0
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

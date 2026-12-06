@@ -37,6 +37,7 @@ GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron::
 	waitmovement 0
 	setvar VAR_RESULT, 0
 	@ TODO: special MagnetTrain
+	call Crystal_EventScript_WarpCheck
 	@ TODO: newloadmap MAPSETUP_TRAIN
 	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodMagnetTrainStationOfficerScript_MovementBoardTheTrain
 	waitmovement 0

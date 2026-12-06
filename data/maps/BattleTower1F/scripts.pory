@@ -84,6 +84,7 @@ BattleTower1F_Script_WalkToBattleTowerElevator::
 	special Crystal_StopFollow
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTower1F_MovementData_BattleTowerHallwayPlayerEntersBattleRoom
 	waitmovement 0
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

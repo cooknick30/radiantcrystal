@@ -337,6 +337,7 @@ Pokecenter2F_LinkReceptionistScript_Trade_NoMobile::
 	waitbuttonpress
 	closemessage
 	call Pokecenter2F_CheckGender_Call
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 
@@ -346,6 +347,7 @@ Pokecenter2F_LinkReceptionistScript_Trade_Mobile::
 	compare VAR_RESULT, FALSE
 	goto_if_ne Pokecenter2F_LinkReceptionistScript_Trade_Mobile_Abort
 	call Pokecenter2F_BattleTradeMobile_WalkIn_Call
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 
@@ -588,6 +590,7 @@ Pokecenter2F_LinkReceptionistScript_Battle_NoMobile::
 	waitbuttonpress
 	closemessage
 	call Pokecenter2F_CheckGender_Call
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 
@@ -600,6 +603,7 @@ Pokecenter2F_LinkReceptionistScript_Battle_Mobile::
 	compare VAR_RESULT, FALSE
 	goto_if_ne Pokecenter2F_LinkReceptionistScript_Battle_Mobile_Abort
 	call Pokecenter2F_BattleTradeMobile_WalkIn_Call
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 
@@ -808,6 +812,7 @@ Pokecenter2F_LinkReceptionistScript_TimeCapsule_OK::
 	waitbuttonpress
 	closemessage
 	call Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_Call
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

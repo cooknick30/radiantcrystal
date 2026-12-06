@@ -78,6 +78,7 @@ BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom::
 	special Crystal_StopFollow
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerHallway_MovementData_BattleTowerHallwayPlayerEntersBattleRoom
 	waitmovement 0
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

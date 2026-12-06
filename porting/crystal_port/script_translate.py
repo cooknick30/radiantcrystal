@@ -676,8 +676,10 @@ class Translator:
         """Return (lines, terminated)."""
         T = []
         obj = self.obj
+        if cmd == 'warpcheck':
+            return ['\tcall Crystal_EventScript_WarpCheck'], False
         if cmd in ('opentext', 'endifjustbattled', 'itemnotify', 'dontrestartmapmusic', 'reanchormap',
-                   'refreshscreen', 'warpcheck', 'closepokepic', 'loademote', 'encountermusic',
+                   'refreshscreen', 'closepokepic', 'loademote', 'encountermusic',
                    'checkjustbattled', 'wait_for_link', 'writeunusedbyte', 'variablesprite'):
             if cmd == 'encountermusic':
                 return [f'\t@ {ins}: the trainer music plays with the battle'], False

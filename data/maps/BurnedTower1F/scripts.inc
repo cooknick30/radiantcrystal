@@ -168,6 +168,7 @@ BurnedTower1F_BurnedTowerRivalBattleScript_returnfrombattle::
 	closemessage
 	setflag FLAG_HOLE_IN_BURNED_TOWER
 	delay 30
+	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 

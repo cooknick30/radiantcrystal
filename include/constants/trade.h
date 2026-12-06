@@ -12,6 +12,12 @@
 #define INGAME_TRADE_MEOWTH 2
 // Not really trades but use the same system
 #define INGAME_TRADE_GIFT_SPEAROW 3
+// Crystal's other NPC trades (Crystal's NPC_TRADE_MIKE and _KYLE are MACHOP and ONIX)
+#define INGAME_TRADE_VOLTORB 4
+#define INGAME_TRADE_DODRIO 5
+#define INGAME_TRADE_XATU 6
+#define INGAME_TRADE_AERODACTYL 7
+#define INGAME_TRADE_MAGNETON 8
 
 // Flag IDs for sending link data
 #define INITIATE_TRADE  1

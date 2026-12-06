@@ -4413,6 +4413,12 @@ static void sub_807E6AC(struct Sprite *sprite)
     }
 }
 
+// The Pokémon an in-game trade gives (used by Crystal's NPC trades).
+u16 GetInGameTradeOfferedSpecies(u8 whichInGameTrade)
+{
+    return sIngameTrades[whichInGameTrade].species;
+}
+
 u16 GetInGameTradeSpeciesInfo(void)
 {
     const struct InGameTrade *inGameTrade = &sIngameTrades[gSpecialVar_0x8004];

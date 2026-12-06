@@ -63,7 +63,15 @@ def main():
             if not have:
                 pass
             elif kind == 'tr':
-                t = tr.text_string(x)
+                # y, if given, maps more of Crystal's string buffers for this text,
+                # e.g. "wStringBuffer1=STR_VAR_1,wStringBuffer2=STR_VAR_2"
+                ram = dict(st.TEXT_RAM)
+                st.TEXT_RAM.update({k: '{' + v + '}' for k, v in (p.split('=') for p in y.split(',') if p)})
+                try:
+                    t = tr.text_string(x)
+                finally:
+                    st.TEXT_RAM.clear()
+                    st.TEXT_RAM.update(ram)
             elif kind == 'map':
                 if x not in map_cache:
                     map_cache[x] = c.labels(x)
@@ -74,12 +82,15 @@ def main():
                 hb = src.blocks[x]
                 data = re.match(r'dw\s+(\S+)', hb[2]).group(1)
                 md = src.blocks[src.resolve(data, x, '')]
-                t = st.convert_chars(re.match(r'db\s+"(.*)@"', md[2 + int(y)]).group(1))
+                t = re.match(r'db\s+"(.*)@"', md[2 + int(y)]).group(1)
+                t = st.convert_chars(re.sub(r'\{d:(\w+)\}', lambda m: tr.num(m.group(1)), t))
+            elif kind == 'str':  # a plain menu string such as an elevator floor name
+                t = x
         except (OSError, KeyError, AttributeError, IndexError) as e:
             print(f'build_text.py: {name}: {e}', file=sys.stderr)
         if t is None:
             missing += 1
-            t = placeholder(y or x or name)
+            t = placeholder(x if kind == 'tr' else (y or x or name))
         out += st.text_asm(name, t) + ['']
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
     new = '\n'.join(out) + '\n'

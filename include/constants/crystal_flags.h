@@ -1331,6 +1331,15 @@
 #define FLAG_ENGINE_DUNSPARCE_SWARM                                  (CRYSTAL_FLAGS_START + 0x51F)
 #define FLAG_ENGINE_YANMA_SWARM                                      (CRYSTAL_FLAGS_START + 0x520)
 
-#define CRYSTAL_FLAGS_USED 1313
+// Crystal NPC trades done (wTradeFlags)
+#define FLAG_NPC_TRADE_MIKE                                          (CRYSTAL_FLAGS_START + 0x521)
+#define FLAG_NPC_TRADE_KYLE                                          (CRYSTAL_FLAGS_START + 0x522)
+#define FLAG_NPC_TRADE_TIM                                           (CRYSTAL_FLAGS_START + 0x523)
+#define FLAG_NPC_TRADE_EMY                                           (CRYSTAL_FLAGS_START + 0x524)
+#define FLAG_NPC_TRADE_CHRIS                                         (CRYSTAL_FLAGS_START + 0x525)
+#define FLAG_NPC_TRADE_KIM                                           (CRYSTAL_FLAGS_START + 0x526)
+#define FLAG_NPC_TRADE_FOREST                                        (CRYSTAL_FLAGS_START + 0x527)
+
+#define CRYSTAL_FLAGS_USED 1320
 
 #endif // GUARD_CONSTANTS_CRYSTAL_FLAGS_H

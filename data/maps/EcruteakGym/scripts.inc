@@ -20,10 +20,12 @@ EcruteakGymClosed::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow PLAYER, ECRUTEAKGYM_GRAMPS (no follow in this engine yet)
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 7
+	special Crystal_StartFollow
 	applymovement OBJ_EVENT_ID_PLAYER, EcruteakGymPlayerSlowStepDownMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	fadescreen FADE_TO_WHITE
 	playse SE_DOOR
 	waitse

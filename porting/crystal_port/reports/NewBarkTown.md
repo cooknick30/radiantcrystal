@@ -4,12 +4,6 @@
 
 - object 1 (NewBarkTownTeacherScript): SPRITE_TEACHER has no GBA sprite; stand-in OBJ_EVENT_GFX_WOMAN_2
 
-## Scripts
-
-- NewBarkTownRivalScript: `follow PLAYER, NEWBARKTOWN_RIVAL`: the follower stays put (no follow in this engine yet)
-- NewBarkTown_TeacherStopsYouScene1: `follow NEWBARKTOWN_TEACHER, PLAYER`: the follower stays put (no follow in this engine yet)
-- NewBarkTown_TeacherStopsYouScene2: `follow NEWBARKTOWN_TEACHER, PLAYER`: the follower stays put (no follow in this engine yet)
-
 ## Sound
 
 - SFX_TACKLE has no Emerald sound yet; using SE_SELECT

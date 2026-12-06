@@ -595,6 +595,8 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_CheckFirstMonIsEgg
 	def_special Crystal_ContestDropOffMons
 	def_special Crystal_GiveParkBalls
+	def_special Crystal_StartFollow
+	def_special Crystal_StopFollow
 	def_special Crystal_SelectRandomBugContestContestants
 	def_special Crystal_GetContestMinutes
 	def_special Crystal_GetBoxSpace

@@ -84,10 +84,12 @@ NewBarkTownRivalScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow PLAYER, NEWBARKTOWN_RIVAL (no follow in this engine yet)
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 3
+	special Crystal_StartFollow
 	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_RivalPushesYouAwayMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	delay 10
 	turnobject 3, DIR_SOUTH
 	delay 10
@@ -132,10 +134,12 @@ NewBarkTown_TeacherStopsYouScene1::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow NEWBARKTOWN_TEACHER, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, NewBarkTown_TeacherBringsYouBackMovement1
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	message NewBarkTown_Text_ItsDangerousToGoAlone
 	waitmessage
 	waitbuttonpress
@@ -178,10 +182,12 @@ NewBarkTown_TeacherStopsYouScene2::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow NEWBARKTOWN_TEACHER, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, NewBarkTown_TeacherBringsYouBackMovement2
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	message NewBarkTown_Text_ItsDangerousToGoAlone
 	waitmessage
 	waitbuttonpress

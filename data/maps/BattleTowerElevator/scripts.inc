@@ -12,7 +12,9 @@ BattleTowerElevatorEnterScene::
 	goto BattleTowerElevatorRideElevatorScript
 
 BattleTowerElevatorRideElevatorScript::
-	@ TODO: follow BATTLETOWERELEVATOR_RECEPTIONIST, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, BattleTowerElevator_MovementData_BattleTowerElevatorReceptionistWalksIn
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerElevator_MovementData_BattleTowerElevatorPlayerWalksIn
@@ -27,10 +29,12 @@ BattleTowerElevatorRideElevatorScript::
 	special ShakeCamera
 	waitstate
 	waitse
-	@ TODO: follow BATTLETOWERELEVATOR_RECEPTIONIST, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, BattleTowerElevator_MovementData_BattleTowerElevatorExitElevator
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	@ TODO: warpsound
 	removeobject 1
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerElevator_MovementData_BattleTowerElevatorExitElevator

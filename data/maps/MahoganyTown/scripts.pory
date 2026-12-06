@@ -133,10 +133,12 @@ MahoganyTownTryARageCandyBarScript::
 	waitmovement 0
 	applymovement 1, MahoganyTownRageCandyBarMerchantBlocksYouMovement
 	waitmovement 0
-	@ TODO: follow PLAYER, MAHOGANYTOWN_POKEFAN_M (no follow in this engine yet)
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 1
+	special Crystal_StartFollow
 	applymovement OBJ_EVENT_ID_PLAYER, MahoganyTownPlayerStepLeftMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	call MahoganyTown_RageCandyBarMerchantScript_Call
 	applymovement 1, MahoganyTownRageCandyBarMerchantReturnsMovement

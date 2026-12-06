@@ -12,7 +12,9 @@ BattleTowerHallwayEnterScene::
 	goto BattleTowerHallwayChooseBattleRoomScript
 
 BattleTowerHallwayChooseBattleRoomScript::
-	@ TODO: follow BATTLETOWERHALLWAY_RECEPTIONIST, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	@ TODO: callasm .asm_load_battle_room
 	goto BattleTowerHallwayChooseBattleRoomScript_WalkToChosenBattleRoom
 
@@ -73,7 +75,7 @@ BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerHallway_MovementData_BattleTowerHallwayPlayerEntersBattleRoom
 	waitmovement 0
 	releaseall

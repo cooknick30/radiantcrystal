@@ -13,7 +13,6 @@
 - BattleTower1FCheckStateScene: `special BattleTowerAction` has no equivalent yet; skipped
 - BattleTower1FCheckStateScene: `special BattleTowerAction` has no equivalent yet; skipped
 - Script_ResumeBattleTowerChallenge: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_WalkToBattleTowerElevator: `follow BATTLETOWER1F_RECEPTIONIST, PLAYER`: the follower stays put (no follow in this engine yet)
 - Script_WalkToBattleTowerElevator: `special BattleTowerAction` has no equivalent yet; skipped
 - Script_WalkToBattleTowerElevator: `warpsound` has no equivalent yet; skipped
 - BattleTower1FReceptionistScript: `special BattleTowerAction` has no equivalent yet; skipped

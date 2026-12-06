@@ -72,14 +72,16 @@ BattleTower1F_Script_WalkToBattleTowerElevator::
 	setvar VAR_SCENE_BATTLE_TOWER_BATTLE_ROOM, SCENE_BATTLETOWERBATTLEROOM_ENTER
 	setvar VAR_SCENE_BATTLE_TOWER_ELEVATOR, SCENE_BATTLETOWERELEVATOR_ENTER
 	setvar VAR_SCENE_BATTLE_TOWER_HALLWAY, SCENE_BATTLETOWERHALLWAY_ENTER
-	@ TODO: follow BATTLETOWER1F_RECEPTIONIST, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, BattleTower1F_MovementData_BattleTower1FWalkToElevator
 	waitmovement 0
 	setvar VAR_RESULT, 10
 	@ TODO: special BattleTowerAction
 	@ TODO: warpsound
 	removeobject 1
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTower1F_MovementData_BattleTowerHallwayPlayerEntersBattleRoom
 	waitmovement 0
 	releaseall

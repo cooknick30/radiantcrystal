@@ -116,10 +116,12 @@ WiseTriosRoom_CannotEnterTinTowerScript::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	applymovement 3, Crystal_Movement_EmoteShock
 	waitmovement 0
-	@ TODO: follow PLAYER, WISETRIOSROOM_SAGE3 (no follow in this engine yet)
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 3
+	special Crystal_StartFollow
 	applymovement OBJ_EVENT_ID_PLAYER, WiseTriosRoomSageBlocksPlayerMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	message WiseTriosRoomSage3BlocksExitText
 	waitmessage

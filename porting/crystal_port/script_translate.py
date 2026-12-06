@@ -899,10 +899,16 @@ class Translator:
             frames = int(self.num(a[2])) * 2 if len(a) > 2 else 0
             lines = [f'\tapplymovement {o}, {mv}', '\twaitmovement 0']
             return lines + ([f'\tdelay {frames}'] if frames > 48 else []), False
-        if cmd in ('follow', 'stopfollow'):
-            if cmd == 'follow':
-                self.report('Scripts', f'{full.split("@")[0]}: `{ins}`: the follower stays put (no follow in this engine yet)')
-            return [f'\t@ TODO: {ins} (no follow in this engine yet)'], False
+        if cmd == 'stopfollow':
+            return ['\tspecial Crystal_StopFollow'], False
+        if cmd == 'follow':
+            # src/crystal_follow.c: the follower steps onto each tile the leader leaves.
+            lines = []
+            for var, o in (('VAR_0x8004', self.obj(a[0])), ('VAR_0x8005', self.obj(a[1]))):
+                if o is None:
+                    return self.todo_line(ins, full, 'unknown object'), False
+                lines.append(f'\tcopyvar {var}, {o}' if o.startswith('VAR_') else f'\tsetvar {var}, {o}')
+            return lines + ['\tspecial Crystal_StartFollow'], False
         if cmd == 'faceobject':
             return self.todo_line(ins, full), False
 

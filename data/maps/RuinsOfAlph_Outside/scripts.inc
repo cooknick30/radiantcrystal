@@ -65,11 +65,13 @@ RuinsOfAlphOutsideScientistSceneContinue::
 	waitbuttonpress
 	closemessage
 	playbgm MUS_FOLLOW_ME, FALSE
-	@ TODO: follow RUINSOFALPHOUTSIDE_SCIENTIST, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 2, RuinsOfAlphOutsideScientistWalkToLabMovement
 	waitmovement 0
 	removeobject 2
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	applymovement OBJ_EVENT_ID_PLAYER, RuinsOfAlphOutsidePlayerEnterLabMovement
 	waitmovement 0
 	setvar VAR_SCENE_RUINS_OF_ALPH_RESEARCH_CENTER, SCENE_RUINSOFALPHRESEARCHCENTER_GET_UNOWN_DEX

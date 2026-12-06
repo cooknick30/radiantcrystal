@@ -96,6 +96,7 @@ SECTIONS {
         src/crystal_script_specials.o(.text);
         src/crystal_bug_contest_bridge.o(.text);
         src/crystal_phone_rematch.o(.text);
+        src/crystal_follow.o(.text);
         src/trig.o(.text);
         src/random.o(.text);
         src/util.o(.text);

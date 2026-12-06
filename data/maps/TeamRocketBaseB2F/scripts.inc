@@ -388,10 +388,12 @@ TeamRocketBaseB2F_RocketBaseBossFScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow TEAMROCKETBASEB2F_LANCE, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 3, TeamRocketBaseB2F_RocketBaseLanceApproachesMachineMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	applymovement 3, TeamRocketBaseB2F_RocketBaseLancePacesMovement
 	waitmovement 0
 	message TeamRocketBaseB2F_RockerBaseLanceElectrodeFaintText

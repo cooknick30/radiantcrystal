@@ -102,10 +102,12 @@ LancesRoomLanceScript::
 	addobject 3
 	applymovement 3, LancesRoomMovementData_OakWalksIn
 	waitmovement 0
-	@ TODO: follow LANCESROOM_MARY, LANCESROOM_OAK (no follow in this engine yet)
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 3
+	special Crystal_StartFollow
 	applymovement 2, LancesRoomMovementData_MaryYieldsToOak
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject 3, DIR_NORTH
 	turnobject 1, DIR_WEST
 	message LancesRoomOakCongratulationsText
@@ -126,12 +128,14 @@ LancesRoomLanceScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow LANCESROOM_LANCE, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	turnobject 2, DIR_NORTH
 	turnobject 3, DIR_NORTH
 	applymovement 1, LancesRoomMovementData_LanceLeadsPlayerToHallOfFame
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	playse SE_EXIT
 	removeobject 1
 	applymovement OBJ_EVENT_ID_PLAYER, LancesRoomMovementData_PlayerExits

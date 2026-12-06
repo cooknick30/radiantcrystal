@@ -76,10 +76,12 @@ Route34IlexForestGateCelebiEvent::
 	waitmovement 0
 	turnobject 4, DIR_WEST
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
-	@ TODO: follow PLAYER, ROUTE34ILEXFORESTGATE_TEACHER2 (no follow in this engine yet)
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 4
+	special Crystal_StartFollow
 	applymovement OBJ_EVENT_ID_PLAYER, Route34IlexForestGateTeacherBlocksPlayerMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	message Route34IlexForestGateTeacher_ForestIsRestless
 	waitmessage

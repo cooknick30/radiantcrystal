@@ -7,9 +7,6 @@
 ## Scripts
 
 - two MAPCALLBACK_OBJECTS callbacks; check the order of MountMoonSquareDisappearMoonStoneCallback_Callback and MountMoonSquareDisappearRockCallback_Callback
-- ClefairyDance: `follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2`: the follower stays put (no follow in this engine yet)
-- ClefairyDance: `follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2`: the follower stays put (no follow in this engine yet)
-- ClefairyDance: `follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2`: the follower stays put (no follow in this engine yet)
 
 ## Sprites
 

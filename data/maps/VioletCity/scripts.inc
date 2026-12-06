@@ -102,13 +102,15 @@ VioletCityEarlScript_FollowEarl::
 	waitbuttonpress
 	closemessage
 	playbgm MUS_FOLLOW_ME, FALSE
-	@ TODO: follow VIOLETCITY_EARL, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, VioletCityFollowEarl_MovementData
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	applymovement 1, VioletCitySpinningEarl_MovementData
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	fadedefaultbgm
 	message VioletCity_Text_HereTeacherIAm
 	waitmessage

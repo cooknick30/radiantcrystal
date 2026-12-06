@@ -64,7 +64,9 @@ MountMoonSquare_ClefairyDance::
 	playmoncry SPECIES_CLEFAIRY, 0
 	waitmoncry
 	delay 60
-	@ TODO: follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2 (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	special Crystal_StartFollow
 	playmoncry SPECIES_CLEFAIRY, 0
 	applymovement 1, MountMoonSquare_ClefairyDanceStep1
 	waitmovement 0
@@ -80,13 +82,15 @@ MountMoonSquare_ClefairyDance::
 	playmoncry SPECIES_CLEFAIRY, 0
 	applymovement 1, MountMoonSquare_ClefairyDanceStep5
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	applymovement 2, MountMoonSquare_ClefairyDanceStep6
 	waitmovement 0
-	@ TODO: follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2 (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	special Crystal_StartFollow
 	applymovement 1, MountMoonSquare_ClefairyDanceStep7
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject 1, DIR_SOUTH
 	delay 20
 	applymovement 1, Crystal_Movement_EmoteShock
@@ -94,12 +98,14 @@ MountMoonSquare_ClefairyDance::
 	turnobject 1, DIR_SOUTH
 	playmoncry SPECIES_CLEFAIRY, 0
 	delay 30
-	@ TODO: follow MOUNTMOONSQUARE_FAIRY1, MOUNTMOONSQUARE_FAIRY2 (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	special Crystal_StartFollow
 	applymovement 1, MountMoonSquare_ClefairyFleeMovement
 	waitmovement 0
 	removeobject 1
 	removeobject 2
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	clearflag FLAG_MOUNT_MOON_SQUARE_HIDDEN_MOON_STONE
 	setflag FLAG_ENGINE_MT_MOON_SQUARE_CLEFAIRY
 	releaseall

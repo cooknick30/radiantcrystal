@@ -34,14 +34,16 @@ MahoganyMart1FLanceUncoversStaircaseScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow MAHOGANYMART1F_LANCE, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 3, MahoganyMart1FLanceApproachPharmacistMovement
 	waitmovement 0
 	applymovement 1, MahoganyMart1FPharmacistShovedAsideMovement
 	waitmovement 0
 	applymovement 3, MahoganyMart1FLanceApproachHiddenStairsMovement
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	message MahoganyMart1FLanceStairsText
 	waitmessage
 	waitbuttonpress

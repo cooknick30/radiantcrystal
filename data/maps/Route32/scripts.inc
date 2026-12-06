@@ -324,10 +324,12 @@ Route32CooltrainerMStopsYouScene::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: follow PLAYER, ROUTE32_COOLTRAINER_M (no follow in this engine yet)
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 8
+	special Crystal_StartFollow
 	applymovement OBJ_EVENT_ID_PLAYER, Route32_Movement_Route32CooltrainerMPushesYouBackToViolet
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	call Route32CooltrainerMContinueScene_Call
 	applymovement 8, Route32_Movement_Route32CooltrainerMReset1

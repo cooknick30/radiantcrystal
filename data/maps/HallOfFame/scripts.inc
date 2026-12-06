@@ -12,10 +12,12 @@ HallOfFameEnterScene::
 	goto HallOfFameEnterScript
 
 HallOfFameEnterScript::
-	@ TODO: follow HALLOFFAME_LANCE, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, HallOfFame_WalkUpWithLance
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	message HallOfFame_LanceText
 	waitmessage

@@ -188,10 +188,12 @@ Route29Tutorial1::
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route29_Script_RefusedTutorial1
 	closemessage
-	@ TODO: follow ROUTE29_COOLTRAINER_M1, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, Route29_DudeMovementData1b
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
 	turnobject 1, DIR_NORTH
 	message Route29_CatchingTutorialDebriefText
@@ -248,10 +250,12 @@ Route29Tutorial2::
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route29_Script_RefusedTutorial2
 	closemessage
-	@ TODO: follow ROUTE29_COOLTRAINER_M1, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, Route29_DudeMovementData2b
 	waitmovement 0
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
 	turnobject 1, DIR_NORTH
 	message Route29_CatchingTutorialDebriefText

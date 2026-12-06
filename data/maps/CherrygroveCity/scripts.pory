@@ -52,7 +52,9 @@ CherrygroveCityGuideGent_Yes::
 	waitbuttonpress
 	closemessage
 	playbgm MUS_FOLLOW_ME, FALSE
-	@ TODO: follow CHERRYGROVECITY_GRAMPS, PLAYER (no follow in this engine yet)
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, OBJ_EVENT_ID_PLAYER
+	special Crystal_StartFollow
 	applymovement 1, CherrygroveCity_GuideGentMovement1
 	waitmovement 0
 	message CherrygroveCity_GuideGentPokecenterText
@@ -99,7 +101,7 @@ CherrygroveCityGuideGent_Yes::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: stopfollow (no follow in this engine yet)
+	special Crystal_StopFollow
 	fadedefaultbgm
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	applymovement 1, CherrygroveCity_GuideGentMovement6

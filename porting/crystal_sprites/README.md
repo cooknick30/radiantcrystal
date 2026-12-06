@@ -9,7 +9,10 @@ Crystal characters that had no GBA overworld sprite. Those 397 objects now use
   Sabrina, Blaine, Blue, Lance, Bruno, Daisy, Red's Mom, Suicune, Entei, Raikou,
   Voltorb, Clefairy, Machop, Lapras, Meowth, Nidoran F/M, Nidorino, Psyduck,
   Poliwrath, Fearow, Spearow, Doduo, Chansey, Snorlax and the Pokédex.
-  FRLG's NPC palettes are identical to Emerald's, so no colours change.
+  The port's four NPC palettes (`palettes/00-03.pal`) are FRLG's npc_blue/pink/
+  green/white, so FRLG sprites keep their exact colours. Raikou, Entei and
+  Poliwrath were never shown in FRLG and carry an odd palette there (a green
+  Raikou), so `import_sprites.py` gives them a better one (`frlg:Raikou@0`).
 - **Drawn for the port in GBA style (`art/`):** Morty, Jasmine, Chuck, Pryce,
   Clair, Will, Karen, Janine, Kimono Girl, Teacher, Miltank, red Gyarados,
   Rhydon, Zubat, Dratini, Dragonite, Abra, Bayleef, Diglett, Ampharos, Murkrow
@@ -36,8 +39,18 @@ unused dolls, the truck...). The old names stay as aliases in
   and removes the resolved lines from the reports. `convert_maps.py` picks the
   same sprites itself for future conversions.
 
+## Emerald sprites and the FRLG palettes
+
+Sprites taken straight from pokeemerald (Lass, Pokéfan F, Link receptionist,
+Pikachu, Clefairy doll...) are indexed for Emerald's npc_1-4 palettes, which put
+colours at other indices, so in game they showed wrong colours (pink Pikachu,
+grey-haired Pokéfan F). `fix_emerald_palettes.py` re-indexes those PNGs onto the
+closest FRLG palette, moving whole shade ramps, and retags their graphics info.
+It has already been applied; rerunning it changes nothing.
+
 ## Still stand-ins
 
-Six variable sprites set by scripts at runtime: the player's room decorations
-(console, two dolls, big doll) and the two Day-Care Pokémon on Route 34. They
-need the `OBJ_EVENT_GFX_VAR_*` mechanism wired into those scripts.
+The four player's room decorations (console, two dolls, big doll) still use
+`MAN_1`, but they are hidden by their flags until Crystal's decoration system is
+ported, so they never show. The Route 34 Day-Care Pokémon now use
+`OBJ_EVENT_GFX_VAR_E/F`.

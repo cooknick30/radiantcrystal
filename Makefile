@@ -166,6 +166,8 @@ AUTO_GEN_TARGETS :=
 CRYSTAL_DIR ?= ../pokecrystal
 CRYSTAL_TEXT := data/text/crystal_text.inc
 AUTO_GEN_TARGETS += $(CRYSTAL_TEXT)
+CRYSTAL_CREDITS := src/data/crystal_credits.h
+AUTO_GEN_TARGETS += $(CRYSTAL_CREDITS)
 
 $(shell mkdir -p $(SUBDIRS))
 
@@ -237,6 +239,9 @@ sound/%.bin: sound/%.aif ; $(AIF) $< $@
 data/%.inc: data/%.pory; $(SCRIPT) -i $< -o $@
 $(CRYSTAL_TEXT): porting/crystal_port/text_labels.tsv porting/crystal_port/build_text.py
 	python3 porting/crystal_port/build_text.py --crystal "$(CRYSTAL_DIR)" --labels $< --out $@
+
+$(CRYSTAL_CREDITS): porting/crystal_port/build_credits.py porting/crystal_port/script_translate.py
+	python3 porting/crystal_port/build_credits.py --crystal "$(CRYSTAL_DIR)" --out $@
 
 ifeq ($(DEBUG),1)
 override CFLAGS += -g

@@ -39,3 +39,8 @@ src/data/items.h
 src/data/wild_encounters.h
 data/text/crystal_text.inc
 src/data/crystal_credits.h
+
+# Release patch build
+*.bps
+/baserom.gba
+/.deps/

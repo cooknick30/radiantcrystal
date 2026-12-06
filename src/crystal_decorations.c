@@ -5,6 +5,7 @@
 #include "crystal_decorations.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "fieldmap.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "item_menu.h"
@@ -386,6 +387,18 @@ void Crystal_ToggleDecorationsVisibility(void)
         FlagSet(FLAG_PLAYERS_ROOM_POSTER);
     else
         FlagClear(FLAG_PLAYERS_ROOM_POSTER);
+}
+
+// ON_LOAD of the player's room. The big doll's object sits on the bottom-left of
+// the 2x2 tiles it covers (0,1)-(1,2); make the other two solid so the player
+// can't walk into it. A sign on (1,2) lets it be examined from either tile below.
+void Crystal_BlockBigDollTiles(void)
+{
+    if (!FlagGet(FLAG_PLAYERS_HOUSE_2F_BIG_DOLL))
+    {
+        MapGridSetMetatileImpassabilityAt(1 + 7, 1 + 7, TRUE);
+        MapGridSetMetatileImpassabilityAt(1 + 7, 2 + 7, TRUE);
+    }
 }
 
 // describedecoration: VAR_0x8004 = Crystal DECODESC_* (0 poster, 1 left doll, 2 right doll,

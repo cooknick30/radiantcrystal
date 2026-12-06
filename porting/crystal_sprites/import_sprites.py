@@ -94,7 +94,7 @@ SPRITES = [
     ('POLIWAG_DOLL', 'PoliwagDoll', 'art:poliwag_doll.png@1', 'DUSKULL_DOLL'),
     ('STARYU_DOLL', 'StaryuDoll', 'art:staryu_doll.png@3', 'WYNAUT_DOLL'),
     ('MAGIKARP_DOLL', 'MagikarpDoll', 'art:magikarp_doll.png@3', 'KECLEON_DOLL'),
-    ('ODDISH_DOLL', 'OddishDoll', 'art:oddish_doll.png@2', 'AZURILL_DOLL'),
+    ('ODDISH_DOLL', 'OddishDoll', 'art:oddish_doll.png@19', 'AZURILL_DOLL'),
     ('GENGAR_DOLL', 'GengarDoll', 'art:gengar_doll.png@0', 'SKITTY_DOLL'),
     ('SHELLDER_DOLL', 'ShellderDoll', 'art:shellder_doll.png@0', 'SWABLU_DOLL'),
     ('GRIMER_DOLL', 'GrimerDoll', 'art:grimer_doll.png@2', 'GULPIN_DOLL'),
@@ -189,9 +189,14 @@ def write_header(entries):
         sz = '%dx%d' % (e['w'], e['h'])
         shadow = {'16x16': 'SHADOW_SIZE_S', '16x32': 'SHADOW_SIZE_M'}.get(sz, 'SHADOW_SIZE_L')
         anim = 'gObjectEventImageAnimTable_Inanimate' if e['inanimate'] else 'gObjectEventImageAnimTable_Standard'
+        # Palette 19 is the decoration palette (NPC green with a blue ramp), loaded
+        # into the special-object slot 10; 0-3 are the FRLG NPC palettes in slots 2-5.
+        slot = 10 if e['pal'] == 19 else e['pal'] + 2
+        # Big dolls cover the 2x2 tiles right of and below their object, as in Crystal.
+        tables = 'BigDoll' if e['const'].startswith('BIG_') and e['const'].endswith('_DOLL') else sz
         L.append('const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Crystal%s = {0xFFFF, OBJ_EVENT_PAL_TAG_%d, OBJ_EVENT_PAL_TAG_NONE, %d, %d, %d, %d, %s, %s, FALSE, %s, &gObjectEventBaseOam_%s, gObjectEventSpriteOamTables_%s, %s, gObjectEventPicTable_Crystal%s, gDummySpriteAffineAnimTable};'
-                 % (e['name'], e['pal'], e['w'] * e['h'] // 2, e['w'], e['h'], e['pal'] + 2, shadow,
-                    'TRUE' if e['inanimate'] else 'FALSE', 'TRACKS_NONE' if e['inanimate'] else 'TRACKS_FOOT', sz, sz, anim, e['name']))
+                 % (e['name'], e['pal'], e['w'] * e['h'] // 2, e['w'], e['h'], slot, shadow,
+                    'TRUE' if e['inanimate'] else 'FALSE', 'TRACKS_NONE' if e['inanimate'] else 'TRACKS_FOOT', sz, tables, anim, e['name']))
     open('src/data/object_events/crystal_object_events.h', 'w').write('\n'.join(L) + '\n')
 
 def patch_constants(entries):

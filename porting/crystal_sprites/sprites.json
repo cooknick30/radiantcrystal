@@ -742,7 +742,7 @@
     "slot": "AZURILL_DOLL",
     "w": 16,
     "h": 16,
-    "pal": 2,
+    "pal": 19,
     "n": 1,
     "path": "graphics/object_events/pics/crystal/16x16/oddish_doll.png",
     "inanimate": true

@@ -33,7 +33,9 @@ Pokémon Centers, Marts, houses, tatami houses (art/tatami.png), the player's ho
 labs, gates, Johto gyms, the Elite Four and Lance, towers (dojo art), Game
 Corners, Magnet Train stations, Radio Towers, Mr. Pokémon's facility tileset, Ilex
 Forest, Ice Path, Ruins of Alph, the Lighthouse and Fast Ship, the underground and
-Saffron Gym, and Cerulean Gym and the ports.
+Saffron Gym, Cerulean Gym and the ports, Celadon Mansion (roof included), the
+Battle Tower (Emerald Battle Frontier art), the Hall of Fame and the Unown word rooms.
+The Pokécom Center admin room layout has no map using it and is left as it is.
 `em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.

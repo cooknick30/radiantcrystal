@@ -1,1 +1,10 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2CA 281 hall
+2CB 285 hall
+2CC 286 hall
+2CD 289 left
+2CE 289 right
+2CF 28A right
+2D0 290 right
+2D1 295 right
+2D2 2C1 right

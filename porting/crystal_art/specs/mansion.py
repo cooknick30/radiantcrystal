@@ -1,0 +1,55 @@
+"""Celadon Mansion (pokecrystal gfx/tilesets/mansion.png): FireRed Celadon
+Condominiums art (gTileset_Building + CeladonCondominiums), roof included."""
+from art import FR, room_variants
+
+M = FR('frlg_condominiums.png')
+RULES, VARIANTS = {}, {}
+
+BASE = {
+    0x282: 0x281, 0x283: 0x281,                              # room and hallway carpet
+    0x284: 0x291, 0x286: 0x291, 0x287: 0x2F9,                # walls, window
+    0x28B: 0x28C, 0x289: 0x294, 0x288: 0x294, 0x28A: 0x29C,  # partition
+    0x285: 0x017, 0x29C: 0x006,                              # stairs up, down
+    0x29D: 0x2E4,                                            # door
+    0x28C: 0x2E9,                                            # exit mat
+    0x28D: 0x2ED, 0x28F: 0x2F5,                              # bookshelf
+    0x28E: 0x293, 0x290: 0x2B5,                              # phone, cabinet
+    0x295: 0x2D1,                                            # plant
+    0x291: 0x2CD, 0x292: 0x2CF, 0x293: 0x2DD, 0x294: 0x2DF,  # table
+    0x296: 0x296, 0x297: 0x297, 0x298: 0x29E, 0x299: 0x29F,  # computer desks
+    0x29A: 0x099, 0x29B: 0x2B5,                              # boxes
+    0x281: 0x328,                                            # sky around the roof
+    0x29F: 0x306, 0x2A4: 0x306, 0x2B6: 0x322, 0x29E: 0x321,  # roof
+    0x2A5: 0x337, 0x2A6: 0x33F, 0x2A0: 0x33C, 0x2A1: 0x33E,
+}
+
+room_variants(RULES, VARIANTS, BASE, 'roof', '''
+2A8 2AA 2AE 2A7 2A7 2A8 2AA 2AB
+2A9 2AC 2AF 29F 29F 2A9 2AC 2AD
+29E 29F 29F 29F 2A4 2A5 29F 2B6
+29E 291 2B5 292 2A4 2A5 29F 2B6
+29E 2B0 2B2 2B3 2A4 2A5 29F 2B6
+29E 2B1 29D 2B4 2A4 2A5 29F 2B6
+29E 29F 29F 29F 2A4 2A5 29F 2B6
+2A0 2A1 2A1 2A1 2A1 2A6 29F 2B6
+29E 29F 29F 29F 29F 29F 29F 2B6
+2A0 2A1 2A1 2A1 2A1 2A1 2A1 2B7
+''', '''
+319 30C 30D 320 320 320 30C 30D
+321 314 315 307 307 307 314 315
+321 306 306 306 306 337 306 322
+321 31D 31E 31F 306 337 306 322
+321 330 331 333 306 337 306 322
+321 338 339 33B 306 337 306 322
+321 306 306 306 306 337 306 322
+33C 33E 33D 33E 33D 33F 306 322
+321 30F 30F 30F 30F 30F 306 322
+329 320 320 320 320 320 320 32A
+''', M)
+
+# shelves come in pairs
+def _pair(cell):
+    return 'right' if cell.at(-1, 0) in (0x28D, 0x28F) else None
+
+VARIANTS[0x28D] = (_pair, {'right': M(0x2EE)})
+VARIANTS[0x28F] = (_pair, {'right': M(0x2F6)})

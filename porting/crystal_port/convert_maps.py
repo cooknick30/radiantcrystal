@@ -963,6 +963,8 @@ class ScriptWriter:
                     continue
                 name = self.tr.entry(args[0], 'scene')
                 self.frame_table.append((args[1] if len(args) > 1 else str(idx), name))
+            elif cmd == 'callback' and args[0] == 'MAPCALLBACK_CMDQUEUE' and self._stone_table(src, args[1]):
+                continue
             elif cmd == 'callback':
                 kind = self.CALLBACKS.get(args[0])
                 if not kind:
@@ -978,6 +980,40 @@ class ScriptWriter:
                     self.rep.add('Scripts', f'two {args[0]} callbacks; check the order of {prev} and {name}')
                     name = chain
                 self.mapscripts[kind] = name
+
+    def _stone_table(self, src, cb):
+        """Crystal's CMDQUEUE_STONETABLE (boulders pushed onto a warp, e.g. Ice Path holes)
+        becomes a MAP_SCRIPT_CRYSTAL_STONETABLE table that the boulder-push code checks."""
+        rel = f'maps/{self.map}.asm'
+        full = src.resolve(cb, cb, rel)
+        queue = None
+        for ins in src.blocks.get(full, []):
+            c, a = st.parse(ins)
+            if c == 'writecmdqueue':
+                queue = src.resolve(a[0], full, rel)
+        table = None
+        for ins in src.blocks.get(queue, []) if queue else []:
+            c, a = st.parse(ins)
+            if c == 'cmdqueue' and a[0] == 'CMDQUEUE_STONETABLE':
+                table = src.resolve(a[1], queue, rel)
+        if not table or table not in src.blocks:
+            return False
+        name = f'{self.map}_StoneTable'
+        lines = [f'{name}:']
+        for ins in src.blocks[table]:
+            c, a = st.parse(ins)
+            if c != 'stonetable':
+                continue
+            obj = self.tr.obj(a[1])
+            script = self.tr.entry(src.resolve(a[2], table, rel), 'scene')
+            if obj is None or not script:
+                self.rep.add('Scripts', f'stonetable {ins} could not be converted')
+                continue
+            lines += [f'\t.byte {int(a[0]) - 1}, {obj}, 0, 0', f'\t.4byte {script}']
+        lines.append('\t.byte 0xFF')
+        self.tr.out[name] = lines
+        self.mapscripts['MAP_SCRIPT_CRYSTAL_STONETABLE'] = name
+        return True
 
     def add_transition(self, engine_label):
         """Also run an engine ON_TRANSITION script (see BRIDGES)."""

@@ -51,3 +51,18 @@ RULES.update({
     0x2C6: _S(0x2A0), 0x2C7: _S(0x2A1), 0x2CA: _S(0x2A1), 0x2CB: _S(0x2A4),
     0x2C8: _S(0x2A0), 0x2C9: A('johto_house.png', 2, 2), 0x2CC: _S(0x2A1), 0x2CD: _S(0x2A4),
 })
+
+# Goldenrod Gym: FireRed's gym front (art/frlg_gym.png), door on the left
+from art import room_variants, gym_front  # noqa: E402
+
+room_variants(RULES, VARIANTS, {}, 'gym', '''
+2AA 2AB 2AB 2AB 2AB 2AE
+2AC 2AD 2AD 2AD 2AD 2AF
+2B3 2B4 2B5 2A9 2B6 2B7
+2A3 2A4 2A7 2A4 2A4 2A6
+''', '''
+00 1052 03 04 05 06
+20 1252 23 24 25 26
+30 1352 33 34 35 36
+40 1452 43 44 45 46
+''', gym_front)

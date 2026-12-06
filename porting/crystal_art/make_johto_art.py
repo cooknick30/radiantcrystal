@@ -203,6 +203,11 @@ def frlg_secondaries(fr):
             if v and os.path.exists(os.path.join(fr, 'data/tilesets/secondary', k, 'tiles.png'))}
 
 
+def gym(fr):
+    """FireRed's Pewter Gym front (7x5 metatiles), for Kanto's gym blocks."""
+    return render_frlg(fr, 'PewterCity_Layout').crop((12 * 16, 12 * 16, 19 * 16, 17 * 16))
+
+
 def tatami():
     """Two 16x16 tatami squares in FireRed's house palette (FireRed has no
     tatami): weave across with a cloth edge on the sides, and the same turned."""
@@ -229,6 +234,7 @@ def main():
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
     tatami().save(os.path.join(HERE, 'art', 'tatami.png'))
+    gym(fr).save(os.path.join(HERE, 'art', 'frlg_gym.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
     frlg_sheet(os.path.join(os.path.dirname(os.path.abspath(fr)), 'pokeemerald'), None, 'building', 512, 6).save(
         os.path.join(HERE, 'art', 'em_building.png'))

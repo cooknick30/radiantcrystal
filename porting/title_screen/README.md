@@ -12,7 +12,7 @@ preview PNGs, which `src/title_screen.c` includes.
 
 - `art_backdrop.py`: near-black night with a cold glow and an aurora mist (BG3, 4 palettes).
 - `art_boxart.py`: cuts Suicune and its ring out of `source/crystal_boxart.png` (the official
-  box art), removes the blue background, scales it to 132 px and converts it to three
+  box art), removes the blue background, scales it to 112 px, adds a dark outline and converts it to five
   15-colour BG palettes (BG2).
 - `art_logo.py`: the RADIANT CRYSTAL subtitle, from Inter Black letter outlines with crystal
   shading. The logo layer (BG0) has a brighter copy on BG1 that only shows inside the moving

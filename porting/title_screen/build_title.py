@@ -20,12 +20,12 @@ OUT = os.path.join(ROOT, 'graphics', 'title_screen', 'radiant')
 
 BG_BANDS = [(0, 6), (6, 12), (12, 16), (16, 20)]
 PAL_SUICUNE, PAL_LOGO, PAL_SUB = 4, 5, 7
-LOGO_ROWS = 9
+LOGO_ROWS = 10
 PK_X, PK_Y = 4, 0          # wordmark inside the logo layer
-SUB_Y = 56
-PORTRAIT_X, PORTRAIT_Y = 104, 24
-SUICUNE_PALS = (4, 9, 10)          # multiple of 4 / 8 handled below
-LOGO_X, LOGO_Y = 0, 4
+SUB_Y = 64
+PORTRAIT_X, PORTRAIT_Y = 128, 40
+SUICUNE_PALS = (4, 9, 10, 11, 12)
+LOGO_X, LOGO_Y = 0, 6
 
 
 def pal16(cols):
@@ -54,8 +54,10 @@ def pokemon_wordmark():
     rgb = np.array(im.convert('RGB'))
     keep = idx != 0
     keep[:, 172:] = False
-    keep[51:, 36:] = False      # banner text under the wordmark
-    keep[54:, :] = False
+    keep[59:, :] = False        # the CrystalDust banner starts below the wordmark
+    keep[51, 42:120] = False    # ...and its top edge reaches up between the letters
+    keep[52:, 42:140] = False
+    keep[53:, 158:] = False     # the TM mark
     ys, xs = np.nonzero(keep)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     out = np.zeros((y1 - y0, x1 - x0, 4), dtype=np.uint8)
@@ -130,8 +132,9 @@ def main():
     bgpal += pal16(art_logo.PAL)
     shine = bright(art_logo.PAL)
     bgpal += pal16(shine)
-    bgpal += pal16(fpals[1]) + pal16(fpals[2])   # slots 9, 10
-    assert len(bgpal) == 16 * 11
+    for p in fpals[1:]:                          # slots 9-12
+        bgpal += pal16(p)
+    assert len(bgpal) == 16 * 13
     lg = canvas
     prev_logo = np.zeros(canvas.shape + (4,), dtype=np.uint8)
     for ty in range(LOGO_ROWS):

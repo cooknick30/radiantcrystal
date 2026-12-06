@@ -336,8 +336,8 @@ def variant_grid(ts, grid):
     grid holds map.bin entries; collision and elevation bits are kept, and
     entries that already hold a variant are first turned back into their base."""
     first = NUM_METATILES_IN_PRIMARY + ts['nbase']
-    table = crystal_art.variant_table(ts['base'], ts['nbase'])
-    to_base = {first + k: idx for k, (idx, _, _) in enumerate(table)}
+    # ids beyond the Crystal quadrants were variants of the tileset as last built
+    to_base = ts.get('old_variants', {})
     ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
     new = crystal_art.apply_variants(ts['base'], ids, first)
     return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
@@ -443,14 +443,27 @@ class TilesetBuilder:
             raise SystemExit(f'{name}: {len(art)} metatiles with variants exceed {MAX_SECONDARY}')
         behaviors = self._behavior_values()
         out = self.repo.p('data/tilesets/secondary', name)
+        # variants.txt: which Crystal quadrant each extra metatile stands for, so
+        # maps written with an older art spec can be re-pointed after a rebuild
+        vfile = os.path.join(out, 'variants.txt')
+        old_variants = {}
+        if os.path.exists(vfile):
+            for line in open(vfile):
+                if line.strip() and not line.startswith('#'):
+                    a, b = line.split()[:2]
+                    old_variants[int(a, 16)] = int(b, 16)
         stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
+        with open(vfile, 'w') as f:
+            f.write('# variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)\n')
+            for k, (idx, vname, _) in enumerate(crystal_art.variant_table(ts['name'], len(keys))):
+                f.write('%X %X %s\n' % (NUM_METATILES_IN_PRIMARY + len(keys) + k, idx, vname))
         self.stats[name] = dict(stats, metatiles=len(keys), gba_art=ctx.covered)
         metatiles = keys
         tiles = range(stats['tiles'])
 
         self._register(name, camel)
         return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
-                    base=ts['name'], nbase=len(keys),
+                    base=ts['name'], nbase=len(keys), old_variants=old_variants,
                     metatiles=len(metatiles), tiles=len(tiles))
 
     def _behavior_values(self):

@@ -377,3 +377,54 @@ def apply_variants(base, grid, first_id):
             if name is not None and (grid[y][x], name) in ids:
                 out[y][x] = ids[(grid[y][x], name)]
     return out
+
+
+def template_variants(variants, template, kinds, sheet_name):
+    """Whole-building art for a fixed Crystal block pattern.
+
+    template: rows of quadrant indices, None where the building's sign goes.
+    kinds: {name: (sign index, first column in sheet_name)}. Wherever the map
+    has exactly this pattern with one of the signs, each square gets the
+    matching 16x16 cell of the building's picture in sheet_name.
+    """
+    h, w = len(template), len(template[0])
+    members = {q for row in template for q in row if q is not None} | {k[0] for k in kinds.values()}
+
+    def choose(cell):
+        # try every placement of the template that puts this square on a matching cell
+        here = cell.at(0, 0)
+        for ty in range(h):
+            for tx in range(w):
+                want = template[ty][tx]
+                if want is not None and want != here:
+                    continue
+                x0, y0 = cell.x - tx, cell.y - ty
+                if x0 < 0 or y0 < 0 or x0 + w > cell.W or y0 + h > cell.H:
+                    continue
+                kind = None
+                ok = True
+                for yy in range(h):
+                    for xx in range(w):
+                        q = cell.grid[y0 + yy][x0 + xx]
+                        t = template[yy][xx]
+                        if t is None:
+                            kind = next((k for k, v in kinds.items() if v[0] == q), None)
+                            ok = ok and kind is not None
+                        elif q != t:
+                            ok = False
+                    if not ok:
+                        break
+                if ok and kind:
+                    return '%s%d%d' % (kind, tx, ty)
+        return None
+
+    for ty, row in enumerate(template):
+        for tx, q in enumerate(row):
+            for kind, (sign, col0) in kinds.items():
+                quad = q if q is not None else sign
+                entry = variants.setdefault(quad, (choose, {}))
+                if entry[0] is not choose:
+                    entry = (choose, entry[1])
+                    variants[quad] = entry
+                entry[1]['%s%d%d' % (kind, tx, ty)] = A(sheet_name, col0 + tx, ty)
+    return members

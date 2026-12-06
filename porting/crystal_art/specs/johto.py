@@ -4,7 +4,7 @@ Indices are metatile ids in the crystal_johto_* secondary tilesets
 (render them with porting/crystal_art/sheet.py). G(n) is a General
 primary-tileset metatile (FireRed art).
 """
-from art import G, A, over, flat, roof, region, hflip, toponly, piece
+from art import G, A, over, flat, roof, region, hflip, toponly, piece, template_variants
 
 H = 'johto_house.png'   # FireRed's Pallet Town house, re-cut (make_johto_art.py)
 
@@ -161,59 +161,9 @@ RULES.update({
 # Crystal draws both with the town's house roof and brick walls; a 4x4 building
 # with a MART or POKe sign becomes FireRed's Mart or Center instead
 # (art/johto_mart_center.png, door in the second column like Crystal's).
-ROOF_Q = {0x2AE, 0x2AF, 0x2B2, 0x2B0, 0x2B1, 0x2B3, 0x2A3, 0x2A4, 0x2A9}
-BRICK_Q = {0x2A7, 0x29C, 0x29D, 0x2A0, 0x2A1, 0x2A2, 0x29A, 0x29B, 0x29E, 0x29F}
 MART_SIGN, PC_SIGN = 0x2AD, 0x2B4
-BUILDING_Q = ROOF_Q | BRICK_Q | {0x2A8, MART_SIGN, PC_SIGN}
-
-
-def _building(cell):
-    """('mart'|'pc', col, row) if this square is part of a 4x4 Mart/Center."""
-    seen, todo = set(), [(cell.x, cell.y)]
-    while todo:
-        x, y = todo.pop()
-        if (x, y) in seen or not (0 <= x < cell.W and 0 <= y < cell.H):
-            continue
-        if cell.grid[y][x] not in BUILDING_Q:
-            continue
-        seen.add((x, y))
-        if len(seen) > 24:
-            return None
-        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-    xs = [p[0] for p in seen]
-    ys = [p[1] for p in seen]
-    x0, y0 = min(xs), min(ys)
-    if max(xs) - x0 != 3 or max(ys) - y0 != 3 or len(seen) != 16:
-        return None
-    ids = {cell.grid[y][x] for x, y in seen}
-    kind = 'mart' if MART_SIGN in ids else 'pc' if PC_SIGN in ids else None
-    if kind is None:
-        return None
-    return '%s%d%d' % (kind, cell.x - x0, cell.y - y0)
-
-
-MC = 'johto_mart_center.png'
-TEMPLATE = [[0x2AE, 0x2AF, 0x2AF, 0x2B2],
-            [0x2B0, 0x2B1, 0x2B1, 0x2B3],
-            [0x2A7, 0x29C, 0x29C, 0x29D],
-            [0x2A0, 0x2A8, None, 0x2A2]]   # None: the sign
-for _r, _row in enumerate(TEMPLATE):
-    for _c, _q in enumerate(_row):
-        for _kind, _off, _sign in (('mart', 0, MART_SIGN), ('pc', 4, PC_SIGN)):
-            q = _q if _q is not None else _sign
-            VARIANTS.setdefault(q, (_building, {}))[1]['%s%d%d' % (_kind, _c, _r)] = A(MC, _off + _c, _r)
-
-
-_plain_building = _building
-
-
-def _building(cell):  # noqa: F811 - only names this quadrant has art for
-    name = _plain_building(cell)
-    if name is None:
-        return None
-    return name if name in VARIANTS[cell.at(0, 0)][1] else None
-
-
-for _q in VARIANTS:
-    if _q in BUILDING_Q:
-        VARIANTS[_q] = (_building, VARIANTS[_q][1])
+MART_PC = {'mart': (MART_SIGN, 0), 'pc': (PC_SIGN, 4)}
+template_variants(VARIANTS, [[0x2AE, 0x2AF, 0x2AF, 0x2B2],
+                             [0x2B0, 0x2B1, 0x2B1, 0x2B3],
+                             [0x2A7, 0x29C, 0x29C, 0x29D],
+                             [0x2A0, 0x2A8, None, 0x2A2]], MART_PC, 'johto_mart_center.png')

@@ -10,24 +10,11 @@ mapscripts Route35_NationalParkGatehouse_MapScripts {
 }
 
 script Route35NationalParkGateYoungsterScript {
-    msgbox("When is the next\n"
-           "Bug-Catching Con-\l"
-           "test going to be?", MSGBOX_NPC)
+    msgbox(Route35NationalParkGate_Text_Route35NationalParkGateYoungsterText, MSGBOX_NPC)
 }
 
 script BugCatchingContestExplanationSign {
-    msgbox("The Bug-Catching\n"
-           "Contest is held on\p"
-           "Tuesday, Thursday\n"
-           "and Saturday.\p"
-           "Not only do you\n"
-           "earn a prize just\p"
-           "for participating,\n"
-           "you also get to\p"
-           "keep the bug\n"
-           "POKéMON you may\p"
-           "have at the end of\n"
-           "the contest.", MSGBOX_SIGN)
+    msgbox(Route35NationalParkGate_Text_BugCatchingContestExplanationText, MSGBOX_SIGN)
 }
 
 raw `
@@ -58,11 +45,6 @@ Route35NationalParkGatePlayerApproachOfficer1Movement:
 	face_left
 	step_end
 
-Route35NationalParkGateOfficer1WantToFinishText:
-	.string "You still have {STR_VAR_1}\n"
-	.string "minute(s) left.\p"
-	.string "Do you want to\n"
-	.string "finish now?$"
 
 Route35NationalParkGateLeavingContestEarlyScript_GoBackToContest::
 	message Route35NationalParkGateOfficer1OkGoFinishText
@@ -78,16 +60,7 @@ Route35NationalParkGateLeavingContestEarlyScript_GoBackToContest::
 	releaseall
 	end
 
-Route35NationalParkGateOfficer1WaitAtNorthGateText:
-	.string "OK. Please wait at\n"
-	.string "the North Gate for\p"
-	.string "the announcement\n"
-	.string "of the winners.$"
 
-Route35NationalParkGateOfficer1OkGoFinishText:
-	.string "OK. Please get\n"
-	.string "back outside and\l"
-	.string "finish up.$"
 
 Route35NationalParkGate_EnterContest_Call::
 	specialvar VAR_RESULT, Crystal_GetPlayerFacing
@@ -195,19 +168,6 @@ Route35NationalParkGate_ContestIsOver::
 Route35NationalParkGate_GetDayOfWeek_Call::
 	goto Crystal_Std_DayToTextScript_Call
 
-Route35NationalParkGateOfficer1AskToParticipateText:
-	.string "Today's {STR_VAR_1}.\n"
-	.string "That means the\p"
-	.string "Bug-Catching Con-\n"
-	.string "test is on today.\p"
-	.string "The rules are sim-\n"
-	.string "ple.\p"
-	.string "Using one of your\n"
-	.string "POKéMON, catch a\p"
-	.string "bug POKéMON to be\n"
-	.string "judged.\p"
-	.string "Would you like to\n"
-	.string "give it a try?$"
 
 Route35NationalParkGate_DeclinedToParticipate::
 	message Route35NationalParkGateOfficer1TakePartInFutureText
@@ -251,22 +211,8 @@ Route35NationalParkGate_OkayToProceed::
 	releaseall
 	end
 
-Route35NationalParkGateOfficer1WeHoldContestsText:
-	.string "We hold Contests\n"
-	.string "regularly in the\p"
-	.string "PARK. You should\n"
-	.string "give it a shot.$"
 
-Route35NationalParkGateOfficer1ContestIsOverText:
-	.string "Today's Contest is\n"
-	.string "over. We hope you\p"
-	.string "will participate\n"
-	.string "in the future.$"
 
-Route35NationalParkGateOfficer1TakePartInFutureText:
-	.string "OK. We hope you'll\n"
-	.string "take part in the\l"
-	.string "future.$"
 
 Route35NationalParkGate_LessThanFullParty::
 	specialvar VAR_RESULT, Crystal_CheckFirstMonIsEgg
@@ -299,32 +245,8 @@ Route35NationalParkGate_NoRoomInBox::
 	releaseall
 	end
 
-Route35NationalParkGateOfficer1GiveParkBallsText:
-	.string "Here are the PARK\n"
-	.string "BALLS for the\l"
-	.string "Contest.$"
 
-Route35NationalParkGatePlayerReceivedParkBallsText:
-	.string "{PLAYER} received\n"
-	.string "20 PARK BALLS.$"
 
-Route35NationalParkGateOfficer1ExplainsRulesText:
-	.string "The person who\n"
-	.string "gets the strong-\l"
-	.string "est bug POKéMON\l"
-	.string "is the winner.\p"
-	.string "You have 20\n"
-	.string "minutes.\p"
-	.string "If you run out of\n"
-	.string "PARK BALLS, you're\l"
-	.string "done.\p"
-	.string "You can keep the\n"
-	.string "last POKéMON you\l"
-	.string "catch as your own.\p"
-	.string "Go out and catch\n"
-	.string "the strongest bug\p"
-	.string "POKéMON you can\n"
-	.string "find!$"
 
 Route35NationalParkGate_FirstMonIsEgg::
 	message Route35NationalParkGateOfficer1EggAsFirstMonText
@@ -334,16 +256,6 @@ Route35NationalParkGate_FirstMonIsEgg::
 	releaseall
 	end
 
-Route35NationalParkGateOfficer1AskToUseFirstMonText:
-	.string "Uh-oh…\p"
-	.string "You have more than\n"
-	.string "one POKéMON.\p"
-	.string "You'll have to use\n"
-	.string "{STR_VAR_1}, the\p"
-	.string "first POKéMON in\n"
-	.string "your party.\p"
-	.string "Is that OK with\n"
-	.string "you?$"
 
 Route35NationalParkGate_DeclinedToLeaveMonsBehind::
 	message Route35NationalParkGateOfficer1ChooseMonAndComeBackText
@@ -361,54 +273,11 @@ Route35NationalParkGate_FirstMonIsFainted::
 	releaseall
 	end
 
-Route35NationalParkGateOfficer1WellHoldYourMonText:
-	.string "Fine, we'll hold\n"
-	.string "your other POKéMON\l"
-	.string "while you compete.$"
 
-Route35NationalParkGatePlayersMonLeftWithHelperText:
-	.string "{PLAYER}'s POKéMON\n"
-	.string "were left with the\l"
-	.string "CONTEST HELPER.$"
 
-Route35NationalParkGateOfficer1MakeRoomText:
-	.string "Uh-oh…\n"
-	.string "Both your party\p"
-	.string "and your PC BOX\n"
-	.string "are full.\p"
-	.string "You have no room\n"
-	.string "to put the bug\l"
-	.string "POKéMON you catch.\p"
-	.string "Please make room\n"
-	.string "in your party or\p"
-	.string "your PC BOX, then\n"
-	.string "come see me.$"
 
-Route35NationalParkGateOfficer1EggAsFirstMonText:
-	.string "Uh-oh…\n"
-	.string "You have an EGG as\p"
-	.string "the first POKéMON\n"
-	.string "in your party.\p"
-	.string "Please switch it\n"
-	.string "with the POKéMON\p"
-	.string "you want to use,\n"
-	.string "then come see me.$"
 
-Route35NationalParkGateOfficer1ChooseMonAndComeBackText:
-	.string "Please choose the\n"
-	.string "POKéMON to be used\p"
-	.string "in the Contest,\n"
-	.string "then come see me.$"
 
-Route35NationalParkGateOfficer1FirstMonCantBattleText:
-	.string "Uh-oh…\n"
-	.string "The first POKéMON\p"
-	.string "in your party\n"
-	.string "can't battle.\p"
-	.string "Please switch it\n"
-	.string "with the POKéMON\p"
-	.string "you want to use,\n"
-	.string "then come see me.$"
 
 Route35NationalParkGateOfficerScript::
 	lock

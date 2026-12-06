@@ -6,9 +6,7 @@ mapscripts PewterSnoozeSpeechHouse_MapScripts {
 }
 
 script PewterSnoozeSpeechHouseGrampsScript {
-    msgbox("I like snoozing\n"
-           "with the radio on…\l"
-           "…Zzzz…", MSGBOX_NPC)
+    msgbox(PewterSnoozeSpeechHouse_Text_PewterSnoozeSpeechHouseGrampsText, MSGBOX_NPC)
 }
 
 raw `

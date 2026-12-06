@@ -4,62 +4,62 @@ AzaleaTown_MapScripts::
 
 
 AzaleaTownRocket1Script::
-	msgbox AzaleaTownRocket1Script_Text_0, MSGBOX_NPC
+	msgbox AzaleaTown_Text_AzaleaTownRocket1Text, MSGBOX_NPC
 	return
 
 
 AzaleaTownTeacherScript::
-	msgbox AzaleaTownTeacherScript_Text_0, MSGBOX_NPC
+	msgbox AzaleaTown_Text_AzaleaTownTeacherText, MSGBOX_NPC
 	return
 
 
 AzaleaTownYoungsterScript::
-	msgbox AzaleaTownYoungsterScript_Text_0, MSGBOX_NPC
+	msgbox AzaleaTown_Text_AzaleaTownYoungsterText, MSGBOX_NPC
 	return
 
 
 AzaleaTownRocket2Script::
-	msgbox AzaleaTownRocket2Script_Text_0, MSGBOX_NPC
+	msgbox AzaleaTown_Text_AzaleaTownRocket2Text, MSGBOX_NPC
 	return
 
 
 AzaleaTownSign::
-	msgbox AzaleaTownSign_Text_0, MSGBOX_SIGN
+	msgbox AzaleaTown_Text_AzaleaTownSignText, MSGBOX_SIGN
 	return
 
 
 KurtsHouseSign::
-	msgbox KurtsHouseSign_Text_0, MSGBOX_SIGN
+	msgbox AzaleaTown_Text_KurtsHouseSignText, MSGBOX_SIGN
 	return
 
 
 AzaleaGymSign::
-	msgbox AzaleaGymSign_Text_0, MSGBOX_SIGN
+	msgbox AzaleaTown_Text_AzaleaGymSignText, MSGBOX_SIGN
 	return
 
 
 SlowpokeWellSign::
-	msgbox SlowpokeWellSign_Text_0, MSGBOX_SIGN
+	msgbox AzaleaTown_Text_SlowpokeWellSignText, MSGBOX_SIGN
 	return
 
 
 CharcoalKilnSign::
-	msgbox CharcoalKilnSign_Text_0, MSGBOX_SIGN
+	msgbox AzaleaTown_Text_CharcoalKilnSignText, MSGBOX_SIGN
 	return
 
 
 AzaleaTownPokecenterSign::
-	msgbox AzaleaTownPokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
 
 AzaleaTownMartSign::
-	msgbox AzaleaTownMartSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_MartSignText, MSGBOX_SIGN
 	return
 
 
 AzaleaTownIlextForestSign::
-	msgbox AzaleaTownIlextForestSign_Text_0, MSGBOX_SIGN
+	msgbox AzaleaTown_Text_AzaleaTownIlexForestSignText, MSGBOX_SIGN
 	return
 
 
@@ -86,21 +86,7 @@ AzaleaTownGrampsScript_ClearedWell::
 	releaseall
 	end
 
-AzaleaTownGrampsTextBefore:
-	.string "The SLOWPOKE have\n"
-	.string "disappeared from\l"
-	.string "town…\p"
-	.string "I heard their\n"
-	.string "TAILS are being\l"
-	.string "sold somewhere.$"
 
-AzaleaTownGrampsTextAfter:
-	.string "The SLOWPOKE have\n"
-	.string "returned.\p"
-	.string "Knowing them, they\n"
-	.string "could've just been\p"
-	.string "goofing off some-\n"
-	.string "where.$"
 
 AzaleaTownSlowpokeScript::
 	lock
@@ -115,12 +101,7 @@ AzaleaTownSlowpokeScript::
 	releaseall
 	end
 
-AzaleaTownSlowpokeText1:
-	.string "SLOWPOKE: …\p"
-	.string "…… …… ……$"
 
-AzaleaTownSlowpokeText2:
-	.string "…… ……Yawn?$"
 
 AzaleaTown_ObjectEvent::
 	lock
@@ -132,8 +113,6 @@ AzaleaTown_ObjectEvent::
 	releaseall
 	end
 
-AzaleaTown_ObjectEventText:
-	.string "Object event$"
 
 AzaleaTownKurtScript::
 	lock
@@ -146,10 +125,6 @@ AzaleaTownKurtScript::
 	releaseall
 	end
 
-AzaleaTownKurtText3:
-	.string "Could you go see\n"
-	.string "why ILEX FOREST is\l"
-	.string "so restless?$"
 
 AzaleaTownRivalBattleScene1::
 	lockall
@@ -191,18 +166,6 @@ AzaleaTownRivalBattleScript::
 	trainerbattle_wintext TRAINER_RIVAL_AZALEA_CYNDAQUIL, 0, AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	goto AzaleaTownRivalBattleScript_AfterBattle
 
-AzaleaTownRivalBeforeText:
-	.string "…Tell me some-\n"
-	.string "thing.\p"
-	.string "Is it true that\n"
-	.string "TEAM ROCKET has\l"
-	.string "returned?\p"
-	.string "What? You beat\n"
-	.string "them? Hah! Quit\l"
-	.string "lying.\p"
-	.string "You're not joking?\n"
-	.string "Then let's see how\l"
-	.string "good you are.$"
 
 AzaleaTownRivalBattleScript_Totodile::
 	setvar VAR_LAST_TALKED, 10
@@ -214,17 +177,7 @@ AzaleaTownRivalBattleScript_Chikorita::
 	trainerbattle_wintext TRAINER_RIVAL_AZALEA_CHIKORITA, 0, AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	goto AzaleaTownRivalBattleScript_AfterBattle
 
-AzaleaTownRivalWinText:
-	.string "… Humph! Useless\n"
-	.string "POKéMON!\p"
-	.string "Listen, you. You\n"
-	.string "only won because\p"
-	.string "my POKéMON were\n"
-	.string "weak.$"
 
-AzaleaTownRivalLossText:
-	.string "…Humph! I knew\n"
-	.string "you were lying.$"
 
 AzaleaTownRivalBattleScript_AfterBattle::
 	playbgm MUS_RIVAL_EXIT, FALSE
@@ -243,26 +196,6 @@ AzaleaTownRivalBattleScript_AfterBattle::
 	releaseall
 	end
 
-AzaleaTownRivalAfterText:
-	.string "I hate the weak.\p"
-	.string "POKéMON, trainers.\n"
-	.string "It doesn't matter\l"
-	.string "who or what.\p"
-	.string "I'm going to be\n"
-	.string "strong and wipe\l"
-	.string "out the weak.\p"
-	.string "That goes for TEAM\n"
-	.string "ROCKET too.\p"
-	.string "They act big and\n"
-	.string "tough in a group.\p"
-	.string "But get them\n"
-	.string "alone, and they're\l"
-	.string "weak.\p"
-	.string "I hate them all.\p"
-	.string "You stay out of my\n"
-	.string "way. A weakling\p"
-	.string "like you is only a\n"
-	.string "distraction.$"
 
 AzaleaTownRivalBattleExitMovement:
 	walk_left
@@ -308,8 +241,7 @@ AzaleaTownCelebiScene::
 	message AzaleaTownKurtText3
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_GS_BALL, 1
 	turnobject 12, DIR_WEST
 	setflag FLAG_ENGINE_FOREST_IS_RESTLESS
 	clearflag FLAG_ILEX_FOREST_LASS
@@ -325,91 +257,3 @@ AzaleaTownPlayerLeavesKurtsHouseMovement:
 	walk_up
 	face_left
 	step_end
-
-AzaleaTownKurtText1:
-	.string "ILEX FOREST is\n"
-	.string "restless!\p"
-	.string "What is going on?$"
-
-AzaleaTownKurtText2:
-	.string "{PLAYER}, here's\n"
-	.string "your GS BALL back!$"
-
-AzaleaTownRocket1Script_Text_0:
-	.string "It's unsafe to go\n"
-	.string "in there, so I'm\l"
-	.string "standing guard.\p"
-	.string "Aren't I a good\n"
-	.string "Samaritan?$"
-
-AzaleaTownTeacherScript_Text_0:
-	.string "Did you come to\n"
-	.string "get KURT to make\l"
-	.string "some BALLS?\p"
-	.string "A lot of people do\n"
-	.string "just that.$"
-
-AzaleaTownYoungsterScript_Text_0:
-	.string "Cut through AZALEA\n"
-	.string "and you'll be in\l"
-	.string "ILEX FOREST.\p"
-	.string "But these skinny\n"
-	.string "trees make it\p"
-	.string "impossible to get\n"
-	.string "through.\p"
-	.string "The CHARCOAL MAN's\n"
-	.string "POKéMON can CUT\l"
-	.string "down trees.$"
-
-AzaleaTownRocket2Script_Text_0:
-	.string "Do you know about\n"
-	.string "SLOWPOKETAIL? I\l"
-	.string "heard it's tasty!\p"
-	.string "Aren't you glad I\n"
-	.string "told you that?$"
-
-AzaleaTownSign_Text_0:
-	.string "AZALEA TOWN\n"
-	.string "Where People and\p"
-	.string "POKéMON Live in\n"
-	.string "Happy Harmony$"
-
-KurtsHouseSign_Text_0:
-	.string "KURT'S HOUSE$"
-
-AzaleaGymSign_Text_0:
-	.string "AZALEA TOWN\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: BUGSY\p"
-	.string "The Walking\n"
-	.string "Bug POKéMON\l"
-	.string "Encyclopedia$"
-
-SlowpokeWellSign_Text_0:
-	.string "SLOWPOKE WELL\p"
-	.string "Also known as the\n"
-	.string "RAINMAKER WELL.\p"
-	.string "Locals believe\n"
-	.string "that a SLOWPOKE's\l"
-	.string "yawn summons rain.\p"
-	.string "Records show that\n"
-	.string "a SLOWPOKE's yawn\p"
-	.string "ended a drought\n"
-	.string "400 years ago.$"
-
-CharcoalKilnSign_Text_0:
-	.string "CHARCOAL KILN$"
-
-AzaleaTownPokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
-
-AzaleaTownMartSign_Text_0:
-	.string "For All Your\n"
-	.string "POKéMON Needs\p"
-	.string "POKéMON MART$"
-
-AzaleaTownIlextForestSign_Text_0:
-	.string "ILEX FOREST\p"
-	.string "Enter through the\n"
-	.string "gate.$"

@@ -2,4 +2,4 @@
 
 ## Scripts
 
-- VermilionPortLeaveShipScript: `blackoutmod VERMILION_CITY` needs the heal location table; skipped
+- VermilionPortLeaveShipScript: `blackoutmod VERMILION_CITY` (no HEAL_LOCATION_VERMILION_CITY yet)

@@ -8,35 +8,19 @@ mapscripts BattleTowerOutside_MapScripts {
 }
 
 script BattleTowerOutsideYoungsterScript {
-    msgbox("Wow, the BATTLE\n"
-           "TOWER is huge!\p"
-           "There must be many\n"
-           "kinds of POKéMON\l"
-           "in there!", MSGBOX_NPC)
+    msgbox(BattleTowerOutside_Text_BattleTowerOutsideYoungsterText, MSGBOX_NPC)
 }
 
 script BattleTowerOutsideBeautyScript {
-    msgbox("You can use only\n"
-           "three POKéMON.\p"
-           "It's so hard to\n"
-           "decide which three\p"
-           "should go into\n"
-           "battle…", MSGBOX_NPC)
+    msgbox(BattleTowerOutside_Text_BattleTowerOutsideBeautyText, MSGBOX_NPC)
 }
 
 script BattleTowerOutsideSailorScript {
-    msgbox("Hehehe, I snuck\n"
-           "out from work.\p"
-           "I can't bail out\n"
-           "until I've won!\p"
-           "I have to win it\n"
-           "all. That I must!", MSGBOX_NPC)
+    msgbox(BattleTowerOutside_Text_BattleTowerOutsideSailorText, MSGBOX_NPC)
 }
 
 script BattleTowerOutsideSign {
-    msgbox("BATTLE TOWER\p"
-           "Take the Ultimate\n"
-           "Trainer Challenge!", MSGBOX_SIGN)
+    msgbox(BattleTowerOutside_Text_BattleTowerOutsideSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -57,7 +41,5 @@ BattleTowerOutside_ObjectEvent::
 	releaseall
 	end
 
-BattleTowerOutside_ObjectEventText:
-	.string "Object event$"
 
 `

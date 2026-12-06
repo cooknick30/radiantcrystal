@@ -6,14 +6,7 @@ mapscripts SilverCavePokecenter1F_MapScripts {
 }
 
 script SilverCavePokecenter1FGrannyScript {
-    msgbox("Trainers who seek\n"
-           "power climb MT.\p"
-           "SILVER despite its\n"
-           "many dangers…\p"
-           "With their trusted\n"
-           "POKéMON, they must\p"
-           "feel they can go\n"
-           "anywhere…", MSGBOX_NPC)
+    msgbox(SilverCavePokecenter1F_Text_SilverCavePokecenter1FGrannyText, MSGBOX_NPC)
 }
 
 raw `

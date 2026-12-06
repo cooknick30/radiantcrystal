@@ -67,21 +67,9 @@ PlayersHouse2F_PlayersHouseRadioScript_AbbreviatedRadio::
 	releaseall
 	end
 
-PlayersHouse2F_PlayersRadioText1:
-	.string "PROF.OAK'S POKéMON\n"
-	.string "TALK! Please tune\l"
-	.string "in next time!$"
 
-PlayersHouse2F_PlayersRadioText2:
-	.string "POKéMON CHANNEL!$"
 
-PlayersHouse2F_PlayersRadioText3:
-	.string "This is DJ MARY,\n"
-	.string "your co-host!$"
 
-PlayersHouse2F_PlayersRadioText4:
-	.string "POKéMON!\n"
-	.string "POKéMON CHANNEL…$"
 
 PlayersHouse2F_PlayersHouseDoll1Script::
 	lock

@@ -6,24 +6,11 @@ mapscripts EcruteakLugiaSpeechHouse_MapScripts {
 }
 
 script EcruteakLugiaSpeechHouseGrampsScript {
-    msgbox("This happened when\n"
-           "I was young.\p"
-           "The sky suddenly\n"
-           "turned black. A\p"
-           "giant flying POKé-\n"
-           "MON was blocking\l"
-           "out the sun.\p"
-           "I wonder what that\n"
-           "POKéMON was? \p"
-           "It was like a bird\n"
-           "and a dragon.", MSGBOX_NPC)
+    msgbox(EcruteakLugiaSpeechHouse_Text_EcruteakLugiaSpeechHouseGrampsText, MSGBOX_NPC)
 }
 
 script EcruteakLugiaSpeechHouseYoungsterScript {
-    msgbox("Is there really a\n"
-           "POKéMON that big?\p"
-           "If it exists, it\n"
-           "must be powerful.", MSGBOX_NPC)
+    msgbox(EcruteakLugiaSpeechHouse_Text_EcruteakLugiaSpeechHouseYoungsterText, MSGBOX_NPC)
 }
 
 raw `

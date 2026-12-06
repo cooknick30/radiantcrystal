@@ -7,37 +7,27 @@ mapscripts PalletTown_MapScripts {
 }
 
 script PalletTownTeacherScript {
-    msgbox("I'm raising POKé-\n"
-           "MON too.\p"
-           "They serve as my\n"
-           "private guards.", MSGBOX_NPC)
+    msgbox(PalletTown_Text_PalletTownTeacherText, MSGBOX_NPC)
 }
 
 script PalletTownFisherScript {
-    msgbox("Technology is\n"
-           "incredible!\p"
-           "You can now trade\n"
-           "POKéMON across\l"
-           "time like e-mail.", MSGBOX_NPC)
+    msgbox(PalletTown_Text_PalletTownFisherText, MSGBOX_NPC)
 }
 
 script PalletTownSign {
-    msgbox("PALLET TOWN\p"
-           "A Tranquil Setting\n"
-           "of Peace & Purity", MSGBOX_SIGN)
+    msgbox(PalletTown_Text_PalletTownSignText, MSGBOX_SIGN)
 }
 
 script RedsHouseSign {
-    msgbox("RED'S HOUSE", MSGBOX_SIGN)
+    msgbox(PalletTown_Text_RedsHouseSignText, MSGBOX_SIGN)
 }
 
 script OaksLabSign {
-    msgbox("OAK POKéMON\n"
-           "RESEARCH LAB", MSGBOX_SIGN)
+    msgbox(PalletTown_Text_OaksLabSignText, MSGBOX_SIGN)
 }
 
 script BluesHouseSign {
-    msgbox("BLUE'S HOUSE", MSGBOX_SIGN)
+    msgbox(PalletTown_Text_BluesHouseSignText, MSGBOX_SIGN)
 }
 
 raw `

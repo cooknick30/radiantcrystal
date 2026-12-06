@@ -15,4 +15,4 @@
 
 ## Scripts
 
-- FastShip1FEnterShipScript: `blackoutmod FAST_SHIP_CABINS_SW_SSW_NW` needs the heal location table; skipped
+- FastShip1FEnterShipScript: `blackoutmod FAST_SHIP_CABINS_SW_SSW_NW` (no HEAL_LOCATION_FAST_SHIP_CABINS_SW_SSW_NW yet)

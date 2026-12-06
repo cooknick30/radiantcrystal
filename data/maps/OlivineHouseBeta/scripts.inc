@@ -3,7 +3,7 @@ OlivineHouseBeta_MapScripts::
 
 
 OlivineHouseBetaTeacherScript::
-	msgbox OlivineHouseBetaTeacherScript_Text_0, MSGBOX_NPC
+	msgbox OlivineHouseBeta_Text_OlivineHouseBetaTeacherText, MSGBOX_NPC
 	return
 
 
@@ -17,8 +17,6 @@ OlivineHouseBetaRhydonScript::
 	releaseall
 	end
 
-OlivineHouseBetaRhydonText:
-	.string "RHYDON: Gugooh!$"
 
 OlivineHouseBetaBookshelf1::
 	lockall
@@ -27,10 +25,3 @@ OlivineHouseBetaBookshelf1::
 OlivineHouseBetaBookshelf2::
 	lockall
 	goto Crystal_Std_MagazineBookshelfScript
-
-OlivineHouseBetaTeacherScript_Text_0:
-	.string "When my POKéMON\n"
-	.string "got sick, the\p"
-	.string "PHARMACIST in\n"
-	.string "ECRUTEAK made some\l"
-	.string "medicine for me.$"

@@ -5,4 +5,4 @@
 
 ## Text
 
-- BrockBoulderBadgeText: unresolved constant in "BROCK: <PLAY_G>,"
+- BrockBoulderBadgeText: unresolved constant <PLAY_G>

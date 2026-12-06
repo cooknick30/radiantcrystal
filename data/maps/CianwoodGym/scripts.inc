@@ -51,8 +51,7 @@ CianwoodGymChuckScript_FightDone::
 	message CianwoodGym_ChuckExplainBadgeText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem TM_DYNAMICPUNCH
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_TM01_DYNAMICPUNCH, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq CianwoodGymChuckScript_BagFull
 	setflag FLAG_GOT_TM01_DYNAMICPUNCH
@@ -63,21 +62,7 @@ CianwoodGymChuckScript_FightDone::
 	releaseall
 	end
 
-CianwoodGym_ChuckIntroText1:
-	.string "WAHAHAH!\p"
-	.string "So you've come\n"
-	.string "this far!\p"
-	.string "Let me tell you,\n"
-	.string "I'm tough!\p"
-	.string "My POKéMON will\n"
-	.string "crush stones and\l"
-	.string "shatter bones!\p"
-	.string "Watch this!$"
 
-CianwoodGym_ChuckIntroText2:
-	.string "CHUCK: Urggh!\n"
-	.string "…\p"
-	.string "Oooarrgh!$"
 
 CianwoodGymMovement_ChuckChucksBoulder:
 	@ set_sliding: no walking animation in Crystal; Emerald walks normally
@@ -87,26 +72,8 @@ CianwoodGymMovement_ChuckChucksBoulder:
 	@ remove_sliding: no walking animation in Crystal; Emerald walks normally
 	step_end
 
-CianwoodGym_ChuckIntroText3:
-	.string "There! Scared now,\n"
-	.string "are you?\p"
-	.string "What?\n"
-	.string "It has nothing to\p"
-	.string "do with POKéMON?\n"
-	.string "That's true!\p"
-	.string "Come on. We shall\n"
-	.string "do battle!$"
 
-CianwoodGym_ChuckLossText:
-	.string "Wha? Huh?\n"
-	.string "I lost?\p"
-	.string "How about that!\n"
-	.string "You're worthy of\l"
-	.string "STORMBADGE!$"
 
-CianwoodGym_GetStormBadgeText:
-	.string "{PLAYER} received\n"
-	.string "STORMBADGE.$"
 
 CianwoodGymActivateRockets_Call::
 	compare VAR_RESULT, 7
@@ -121,30 +88,12 @@ CianwoodGymChuckScript_AlreadyGotTM::
 	waitbuttonpress
 	goto CianwoodGymChuckScript_BagFull
 
-CianwoodGym_ChuckExplainBadgeText:
-	.string "STORMBADGE makes\n"
-	.string "all POKéMON up to\p"
-	.string "L70 obey, even\n"
-	.string "traded ones.\p"
-	.string "It also lets your\n"
-	.string "POKéMON use FLY\p"
-	.string "when you're not in\n"
-	.string "a battle.\p"
-	.string "Here, take this\n"
-	.string "too!$"
 
 CianwoodGymChuckScript_BagFull::
 	closemessage
 	releaseall
 	end
 
-CianwoodGym_ChuckExplainTMText:
-	.string "That is DYNAMIC-\n"
-	.string "PUNCH.\p"
-	.string "It doesn't always\n"
-	.string "hit, but when it\p"
-	.string "does, it causes\n"
-	.string "confusion!$"
 
 CianwoodGymActivateRockets_RadioTowerRockets_Call::
 	goto Crystal_Std_RadioTowerRocketsScript_Call
@@ -152,28 +101,12 @@ CianwoodGymActivateRockets_RadioTowerRockets_Call::
 CianwoodGymActivateRockets_GoldenrodRockets_Call::
 	goto Crystal_Std_GoldenrodRocketsScript_Call
 
-CianwoodGym_ChuckAfterText:
-	.string "WAHAHAH! I enjoyed\n"
-	.string "battling you!\p"
-	.string "But a loss is a\n"
-	.string "loss!\p"
-	.string "From now on, I'm\n"
-	.string "going to train 24\l"
-	.string "hours a day!$"
 
 CianwoodGym_TrainerBlackbeltYoshi::
 	trainerbattle_single TRAINER_BLACKBELT_YOSHI, CianwoodGym_BlackbeltYoshiSeenText, CianwoodGym_BlackbeltYoshiBeatenText
 	goto CianwoodGym_TrainerBlackbeltYoshi_Script
 
-CianwoodGym_BlackbeltYoshiSeenText:
-	.string "My POKéMON and I\n"
-	.string "are bound togeth-\l"
-	.string "er by friendship.\p"
-	.string "Our bond will\n"
-	.string "never be broken!$"
 
-CianwoodGym_BlackbeltYoshiBeatenText:
-	.string "This isn't real!$"
 
 CianwoodGym_TrainerBlackbeltYoshi_Script::
 	message CianwoodGym_BlackbeltYoshiAfterText
@@ -183,21 +116,12 @@ CianwoodGym_TrainerBlackbeltYoshi_Script::
 	releaseall
 	end
 
-CianwoodGym_BlackbeltYoshiAfterText:
-	.string "You seem to have a\n"
-	.string "strong bond with\l"
-	.string "your POKéMON too!$"
 
 CianwoodGym_TrainerBlackbeltLao::
 	trainerbattle_single TRAINER_BLACKBELT_LAO, CianwoodGym_BlackbeltLaoSeenText, CianwoodGym_BlackbeltLaoBeatenText
 	goto CianwoodGym_TrainerBlackbeltLao_Script
 
-CianwoodGym_BlackbeltLaoSeenText:
-	.string "We martial artists\n"
-	.string "fear nothing!$"
 
-CianwoodGym_BlackbeltLaoBeatenText:
-	.string "That's shocking!$"
 
 CianwoodGym_TrainerBlackbeltLao_Script::
 	message CianwoodGym_BlackbeltLaoAfterText
@@ -207,22 +131,12 @@ CianwoodGym_TrainerBlackbeltLao_Script::
 	releaseall
 	end
 
-CianwoodGym_BlackbeltLaoAfterText:
-	.string "Fighting POKéMON\n"
-	.string "are afraid of psy-\l"
-	.string "chics…$"
 
 CianwoodGym_TrainerBlackbeltNob::
 	trainerbattle_single TRAINER_BLACKBELT_NOB, CianwoodGym_BlackbeltNobSeenText, CianwoodGym_BlackbeltNobBeatenText
 	goto CianwoodGym_TrainerBlackbeltNob_Script
 
-CianwoodGym_BlackbeltNobSeenText:
-	.string "Words are useless.\n"
-	.string "Let your fists do\l"
-	.string "the talking!$"
 
-CianwoodGym_BlackbeltNobBeatenText:
-	.string "…$"
 
 CianwoodGym_TrainerBlackbeltNob_Script::
 	message CianwoodGym_BlackbeltNobAfterText
@@ -232,21 +146,12 @@ CianwoodGym_TrainerBlackbeltNob_Script::
 	releaseall
 	end
 
-CianwoodGym_BlackbeltNobAfterText:
-	.string "I lost! \n"
-	.string "I'm speechless!$"
 
 CianwoodGym_TrainerBlackbeltLung::
 	trainerbattle_single TRAINER_BLACKBELT_LUNG, CianwoodGym_BlackbeltLungSeenText, CianwoodGym_BlackbeltLungBeatenText
 	goto CianwoodGym_TrainerBlackbeltLung_Script
 
-CianwoodGym_BlackbeltLungSeenText:
-	.string "My raging fists\n"
-	.string "will shatter your\l"
-	.string "POKéMON!$"
 
-CianwoodGym_BlackbeltLungBeatenText:
-	.string "I got shattered!$"
 
 CianwoodGym_TrainerBlackbeltLung_Script::
 	message CianwoodGym_BlackbeltLungAfterText
@@ -256,10 +161,6 @@ CianwoodGym_TrainerBlackbeltLung_Script::
 	releaseall
 	end
 
-CianwoodGym_BlackbeltLungAfterText:
-	.string "My POKéMON lost…\n"
-	.string "My… my pride is\l"
-	.string "shattered…$"
 
 CianwoodGymBoulder::
 	lock

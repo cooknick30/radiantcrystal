@@ -11,27 +11,15 @@ script Route34Nugget {
 }
 
 script Route34Sign {
-    msgbox("ROUTE 34\p"
-           "GOLDENROD CITY -\n"
-           "AZALEA TOWN\p"
-           "ILEX FOREST\n"
-           "SOMEWHERE BETWEEN", MSGBOX_SIGN)
+    msgbox(Route34_Text_Route34SignText, MSGBOX_SIGN)
 }
 
 script Route34TrainerTips {
-    msgbox("TRAINER TIPS\p"
-           "BERRY trees grow\n"
-           "new BERRIES\l"
-           "every day.\p"
-           "Make a note of\n"
-           "which trees bear\l"
-           "which BERRIES.", MSGBOX_SIGN)
+    msgbox(Route34_Text_Route34TrainerTipsText, MSGBOX_SIGN)
 }
 
 script DayCareSign {
-    msgbox("DAY-CARE\p"
-           "LET US RAISE YOUR\n"
-           "POKéMON FOR YOU!", MSGBOX_SIGN)
+    msgbox(Route34_Text_DayCareSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -72,15 +60,7 @@ Route34_TrainerCamperTodd1::
 	trainerbattle_single TRAINER_TODD, Route34_CamperTodd1SeenText, Route34_CamperTodd1BeatenText
 	goto Route34_TrainerCamperTodd1_Script
 
-Route34_CamperTodd1SeenText:
-	.string "I'm confident in\n"
-	.string "my ability to\l"
-	.string "raise POKéMON.\p"
-	.string "Want to see?$"
 
-Route34_CamperTodd1BeatenText:
-	.string "Did I screw up my\n"
-	.string "training?$"
 
 Route34_TrainerCamperTodd1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_CAMPER_TODD
@@ -126,11 +106,6 @@ Route34_TrainerCamperTodd1_AskAgain::
 	call Route34_TrainerCamperTodd1_AskNumber2_Call
 	goto Route34_TrainerCamperTodd1_FinishAsk
 
-Route34_CamperTodd1AfterText:
-	.string "Maybe I should\n"
-	.string "take one to a DAY-\p"
-	.string "CARE. Or maybe use\n"
-	.string "some items…$"
 
 Route34_TrainerCamperTodd1_AskNumber_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -174,11 +149,6 @@ Route34_TrainerCamperTodd1_LoadFight0::
 	releaseall
 	end
 
-Route34_CamperToddSaleText:
-	.string "Shopping under the\n"
-	.string "sky!\p"
-	.string "It feels so nice\n"
-	.string "up on a rooftop.$"
 
 Route34_TrainerCamperTodd1_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2MScript_Call
@@ -223,13 +193,7 @@ Route34_TrainerYoungsterSamuel::
 	trainerbattle_single TRAINER_SAMUEL, Route34_YoungsterSamuelSeenText, Route34_YoungsterSamuelBeatenText
 	goto Route34_TrainerYoungsterSamuel_Script
 
-Route34_YoungsterSamuelSeenText:
-	.string "This is where I do\n"
-	.string "my training!$"
 
-Route34_YoungsterSamuelBeatenText:
-	.string "Beaten by a\n"
-	.string "passing stranger!$"
 
 Route34_TrainerYoungsterSamuel_Script::
 	message Route34_YoungsterSamuelAfterText
@@ -239,24 +203,12 @@ Route34_TrainerYoungsterSamuel_Script::
 	releaseall
 	end
 
-Route34_YoungsterSamuelAfterText:
-	.string "I'm going to train\n"
-	.string "even harder.\p"
-	.string "After all, I'm\n"
-	.string "trying to become\l"
-	.string "a GYM LEADER.$"
 
 Route34_TrainerYoungsterIan::
 	trainerbattle_single TRAINER_IAN, Route34_YoungsterIanSeenText, Route34_YoungsterIanBeatenText
 	goto Route34_TrainerYoungsterIan_Script
 
-Route34_YoungsterIanSeenText:
-	.string "I'm the best in my\n"
-	.string "class at POKéMON.$"
 
-Route34_YoungsterIanBeatenText:
-	.string "No! There are bet-\n"
-	.string "ter trainers…$"
 
 Route34_TrainerYoungsterIan_Script::
 	message Route34_YoungsterIanAfterText
@@ -266,23 +218,12 @@ Route34_TrainerYoungsterIan_Script::
 	releaseall
 	end
 
-Route34_YoungsterIanAfterText:
-	.string "I'm trying hard so\n"
-	.string "I can be the star\l"
-	.string "in my class.$"
 
 Route34_TrainerPicnickerGina1::
 	trainerbattle_single TRAINER_GINA, Route34_PicnickerGina1SeenText, Route34_PicnickerGina1BeatenText
 	goto Route34_TrainerPicnickerGina1_Script
 
-Route34_PicnickerGina1SeenText:
-	.string "Are you a trainer?\p"
-	.string "Let's have a\n"
-	.string "practice battle.$"
 
-Route34_PicnickerGina1BeatenText:
-	.string "Oh, no! I just\n"
-	.string "can't win…$"
 
 Route34_TrainerPicnickerGina1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_PICNICKER_GINA
@@ -329,10 +270,6 @@ Route34_TrainerPicnickerGina1_AskAgain::
 	call Route34_TrainerPicnickerGina1_AskNumber2_Call
 	goto Route34_TrainerPicnickerGina1_FinishAsk
 
-Route34_PicnickerGina1AfterText:
-	.string "You're too strong\n"
-	.string "to be a practice\l"
-	.string "partner.$"
 
 Route34_TrainerPicnickerGina1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -458,40 +395,15 @@ Route34_OfficerKeithScript_AfterScript::
 	releaseall
 	end
 
-Route34_OfficerKeithSeenText:
-	.string "Who goes there?\n"
-	.string "What are you up\l"
-	.string "to?$"
 
-Route34_OfficerKeithWinText:
-	.string "You're a tough\n"
-	.string "little kid.$"
 
-Route34_OfficerKeithDaytimeText:
-	.string "I'm on patrol for\n"
-	.string "suspicious indi-\l"
-	.string "viduals.$"
 
-Route34_OfficerKeithAfterText:
-	.string "Yep, I see nothing\n"
-	.string "wrong today. You\p"
-	.string "be good and stay\n"
-	.string "out of trouble.$"
 
 Route34_TrainerPokefanmBrandon::
 	trainerbattle_single TRAINER_BRANDON, Route34_PokefanmBrandonSeenText, Route34_PokefanmBrandonBeatenText
 	goto Route34_TrainerPokefanmBrandon_Script
 
-Route34_PokefanmBrandonSeenText:
-	.string "I just got my\n"
-	.string "POKéMON back from\l"
-	.string "DAY-CARE.\p"
-	.string "Let's see how much\n"
-	.string "stronger it got!$"
 
-Route34_PokefanmBrandonBeatenText:
-	.string "Why does it end\n"
-	.string "this way?$"
 
 Route34_TrainerPokefanmBrandon_Script::
 	message Route34_PokefanmBrandonAfterText
@@ -501,12 +413,6 @@ Route34_TrainerPokefanmBrandon_Script::
 	releaseall
 	end
 
-Route34_PokefanmBrandonAfterText:
-	.string "My POKéMON knew\n"
-	.string "moves I didn't\l"
-	.string "know it had.\p"
-	.string "That confounded me\n"
-	.string "to no end!$"
 
 Route34_DayCareManScript_Outside::
 	lock
@@ -570,13 +476,7 @@ Route34_TrainerCooltrainerfIrene::
 	trainerbattle_single TRAINER_IRENE, Route34_CooltrainerfIreneSeenText, Route34_CooltrainerfIreneBeatenText
 	goto Route34_TrainerCooltrainerfIrene_Script
 
-Route34_CooltrainerfIreneSeenText:
-	.string "IRENE: Kyaaah!\n"
-	.string "Someone found us!$"
 
-Route34_CooltrainerfIreneBeatenText:
-	.string "IRENE: Ohhh!\n"
-	.string "Too strong!$"
 
 Route34_TrainerCooltrainerfIrene_Script::
 	goto_if_set FLAG_GOT_SOFT_SAND_FROM_KATE, Route34_TrainerCooltrainerfIrene_GotSoftSand
@@ -595,29 +495,13 @@ Route34_TrainerCooltrainerfIrene_GotSoftSand::
 	releaseall
 	end
 
-Route34_CooltrainerfIreneAfterText1:
-	.string "IRENE: My sister\n"
-	.string "KATE will get you\l"
-	.string "for this!$"
 
-Route34_CooltrainerfIreneAfterText2:
-	.string "IRENE: Isn't this\n"
-	.string "beach great?\p"
-	.string "It's our secret\n"
-	.string "little getaway!$"
 
 Route34_TrainerCooltrainerfJenn::
 	trainerbattle_single TRAINER_JENN, Route34_CooltrainerfJennSeenText, Route34_CooltrainerfJennBeatenText
 	goto Route34_TrainerCooltrainerfJenn_Script
 
-Route34_CooltrainerfJennSeenText:
-	.string "JENN: You can't\n"
-	.string "beat IRENE and go\l"
-	.string "unpunished!$"
 
-Route34_CooltrainerfJennBeatenText:
-	.string "JENN: So sorry,\n"
-	.string "IRENE! Sis!$"
 
 Route34_TrainerCooltrainerfJenn_Script::
 	goto_if_set FLAG_GOT_SOFT_SAND_FROM_KATE, Route34_TrainerCooltrainerfJenn_GotSoftSand
@@ -636,28 +520,13 @@ Route34_TrainerCooltrainerfJenn_GotSoftSand::
 	releaseall
 	end
 
-Route34_CooltrainerfJennAfterText1:
-	.string "JENN: Don't get\n"
-	.string "cocky! My sister\l"
-	.string "KATE is tough!$"
 
-Route34_CooltrainerfJennAfterText2:
-	.string "JENN: Sunlight\n"
-	.string "makes your body\l"
-	.string "stronger.$"
 
 Route34_TrainerCooltrainerfKate::
 	trainerbattle_single TRAINER_KATE, Route34_CooltrainerfKateSeenText, Route34_CooltrainerfKateBeatenText
 	goto Route34_TrainerCooltrainerfKate_Script
 
-Route34_CooltrainerfKateSeenText:
-	.string "KATE: You sure\n"
-	.string "were mean to my\l"
-	.string "little sisters!$"
 
-Route34_CooltrainerfKateBeatenText:
-	.string "KATE: No! I can't\n"
-	.string "believe I lost.$"
 
 Route34_TrainerCooltrainerfKate_Script::
 	goto_if_set FLAG_GOT_SOFT_SAND_FROM_KATE, Route34_TrainerCooltrainerfKate_GotSoftSand
@@ -676,24 +545,11 @@ Route34_TrainerCooltrainerfKate_GotSoftSand::
 	waitbuttonpress
 	goto Route34_TrainerCooltrainerfKate_BagFull
 
-Route34_CooltrainerfKateOfferSoftSandText:
-	.string "KATE: You're too\n"
-	.string "strong. I didn't\l"
-	.string "stand a chance.\p"
-	.string "Here. You deserve\n"
-	.string "this.$"
 
 Route34_TrainerCooltrainerfKate_BagFull::
 	closemessage
 	releaseall
 	end
 
-Route34_CooltrainerfKateAfterText:
-	.string "KATE: I'm sorry we\n"
-	.string "jumped you.\p"
-	.string "We never expected\n"
-	.string "anyone to find us\p"
-	.string "here. You sure\n"
-	.string "startled us.$"
 
 `

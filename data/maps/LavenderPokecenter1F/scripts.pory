@@ -6,20 +6,11 @@ mapscripts LavenderPokecenter1F_MapScripts {
 }
 
 script LavenderPokecenter1FGentlemanScript {
-    msgbox("To the north of\n"
-           "LAVENDER is ROCK\p"
-           "TUNNEL. Go through\n"
-           "it to get to the\l"
-           "POWER PLANT.", MSGBOX_NPC)
+    msgbox(LavenderPokecenter1F_Text_LavenderPokecenter1FGentlemanText, MSGBOX_NPC)
 }
 
 script LavenderPokecenter1FTeacherScript {
-    msgbox("There's a radio\n"
-           "program that plays\l"
-           "POKé FLUTE music.\p"
-           "Oh? Ah, your radio\n"
-           "needs an EXPN CARD\l"
-           "to tune into it.", MSGBOX_NPC)
+    msgbox(LavenderPokecenter1F_Text_LavenderPokecenter1FTeacherText, MSGBOX_NPC)
 }
 
 raw `
@@ -46,23 +37,6 @@ LavenderPokecenter1FYoungsterScript_ReturnedMachinePart::
 	releaseall
 	end
 
-LavenderPokecenter1FYoungsterText:
-	.string "If the POWER PLANT\n"
-	.string "isn't running, the\p"
-	.string "MAGNET TRAIN won't\n"
-	.string "run either…\p"
-	.string "It also means the\n"
-	.string "RADIO STATION\l"
-	.string "can't broadcast…$"
 
-LavenderPokecenter1FYoungsterText_ReturnedMachinePart:
-	.string "The DIRECTOR of\n"
-	.string "the RADIO STATION\l"
-	.string "sure was happy.\p"
-	.string "He said they're\n"
-	.string "back on the air\p"
-	.string "because the POWER\n"
-	.string "PLANT is running\l"
-	.string "smoothly again.$"
 
 `

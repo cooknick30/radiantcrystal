@@ -3,12 +3,12 @@ PewterPokecenter1F_MapScripts::
 
 
 PewterPokecenter1FTeacherScript::
-	msgbox PewterPokecenter1FTeacherScript_Text_0, MSGBOX_NPC
+	msgbox PewterPokecenter1F_Text_PewterPokecenter1FTeacherText, MSGBOX_NPC
 	return
 
 
 PewterPokecenter1FBugCatcherScript::
-	msgbox PewterPokecenter1FBugCatcherScript_Text_0, MSGBOX_NPC
+	msgbox PewterPokecenter1F_Text_PewterPokecenter1FBugCatcherText, MSGBOX_NPC
 	return
 
 
@@ -26,9 +26,6 @@ PewterPokecenter1F_PewterJigglypuff::
 	releaseall
 	end
 
-PewterPokecenter1F_PewterJigglypuffText:
-	.string "JIGGLYPUFF: Puu\n"
-	.string "pupuu.$"
 
 PewterPokecenter1F_Chris::
 	lock
@@ -38,21 +35,3 @@ PewterPokecenter1F_Chris::
 	closemessage
 	releaseall
 	end
-
-PewterPokecenter1FTeacherScript_Text_0:
-	.string "…Yeah, and the\n"
-	.string "GYM in CINNABAR's\p"
-	.string "gone. I was really\n"
-	.string "amazed.\p"
-	.string "…Yes? I'm on the\n"
-	.string "phone. Go away!$"
-
-PewterPokecenter1FBugCatcherScript_Text_0:
-	.string "Most POKéMON get\n"
-	.string "drowsy if they\p"
-	.string "hear a JIGGLYPUFF\n"
-	.string "singing.\p"
-	.string "There are several\n"
-	.string "moves that can be\p"
-	.string "used only while a\n"
-	.string "POKéMON is asleep.$"

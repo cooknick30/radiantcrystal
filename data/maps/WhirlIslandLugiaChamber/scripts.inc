@@ -5,8 +5,7 @@ WhirlIslandLugiaChamber_MapScripts::
 
 WhirlIslandLugiaChamberLugiaCallback_Callback::
 	goto_if_set FLAG_FOUGHT_LUGIA, WhirlIslandLugiaChamberLugiaCallback_NoAppear_Callback
-	@ TODO: checkitem SILVER_WING
-	setvar VAR_RESULT, FALSE
+	checkitem ITEM_SILVER_WING, 1
 	compare VAR_RESULT, FALSE
 	goto_if_ne WhirlIslandLugiaChamberLugiaCallback_Appear_Callback
 	goto WhirlIslandLugiaChamberLugiaCallback_NoAppear_Callback
@@ -34,6 +33,3 @@ WhirlIslandLugiaChamber_Lugia::
 	removeobject 1
 	releaseall
 	end
-
-WhirlIslandLugiaChamber_LugiaText:
-	.string "Gyaaas!$"

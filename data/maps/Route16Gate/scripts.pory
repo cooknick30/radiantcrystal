@@ -6,15 +6,7 @@ mapscripts Route16Gate_MapScripts {
 }
 
 script Route16GateOfficerScript {
-    msgbox("CYCLING ROAD\n"
-           "starts here.\p"
-           "It's all downhill,\n"
-           "so it's totally\l"
-           "exhilarating.\p"
-           "It's a great sort\n"
-           "of feeling that\p"
-           "you can't get from\n"
-           "a ship or train.", MSGBOX_NPC)
+    msgbox(Route16Gate_Text_Route16GateOfficerText, MSGBOX_NPC)
 }
 
 raw `
@@ -39,12 +31,6 @@ Route16GateBicycleCheck_NoBicycle::
 	releaseall
 	end
 
-Route16GateCannotPassText:
-	.string "Hey! Whoa! Stop!\p"
-	.string "You can't go out\n"
-	.string "on the CYCLING\p"
-	.string "ROAD without a\n"
-	.string "BICYCLE.$"
 
 Route16GateCannotPassMovement:
 	walk_right

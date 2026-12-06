@@ -19,7 +19,7 @@ TeamRocketBaseB1FGuardSpec::
 
 
 TeamRocketBaseB1FSecurityCamera::
-	msgbox TeamRocketBaseB1FSecurityCamera_Text_0, MSGBOX_SIGN
+	msgbox TeamRocketBaseB1F_Text_TeamRocketBaseB1FSecurityCameraText, MSGBOX_SIGN
 	return
 
 
@@ -37,23 +37,12 @@ TeamRocketBaseB1F_ObjectEvent::
 	releaseall
 	end
 
-TeamRocketBaseB1F_ObjectEventText:
-	.string "Object event$"
 
 TeamRocketBaseB1F_TrainerGruntM16::
 	trainerbattle_single TRAINER_GRUNT_M_16, TeamRocketBaseB1F_GruntM16SeenText, TeamRocketBaseB1F_GruntM16BeatenText
 	goto TeamRocketBaseB1F_TrainerGruntM16_Script
 
-TeamRocketBaseB1F_GruntM16SeenText:
-	.string "Heheh. Feeling\n"
-	.string "lucky, punk?\p"
-	.string "Go ahead, take\n"
-	.string "another step.\p"
-	.string "We've got traps\n"
-	.string "set in the floor!$"
 
-TeamRocketBaseB1F_GruntM16BeatenText:
-	.string "Kaboom!$"
 
 TeamRocketBaseB1F_TrainerGruntM16_Script::
 	message TeamRocketBaseB1F_GruntM16AfterBattleText
@@ -63,27 +52,12 @@ TeamRocketBaseB1F_TrainerGruntM16_Script::
 	releaseall
 	end
 
-TeamRocketBaseB1F_GruntM16AfterBattleText:
-	.string "I don't even know\n"
-	.string "where the traps\l"
-	.string "are planted.\p"
-	.string "You'll just have\n"
-	.string "to collect your\l"
-	.string "courage and walk.$"
 
 TeamRocketBaseB1F_TrainerScientistJed::
 	trainerbattle_single TRAINER_SCIENTIST_JED, TeamRocketBaseB1F_ScientistJedSeenText, TeamRocketBaseB1F_ScientistJedBeatenText
 	goto TeamRocketBaseB1F_TrainerScientistJed_Script
 
-TeamRocketBaseB1F_ScientistJedSeenText:
-	.string "This was once a\n"
-	.string "ninja hideout.\p"
-	.string "There are traps to\n"
-	.string "confound intruders\l"
-	.string "like you.$"
 
-TeamRocketBaseB1F_ScientistJedBeatenText:
-	.string "I get it…$"
 
 TeamRocketBaseB1F_TrainerScientistJed_Script::
 	message TeamRocketBaseB1F_ScientistJedAfterBattleText
@@ -93,17 +67,6 @@ TeamRocketBaseB1F_TrainerScientistJed_Script::
 	releaseall
 	end
 
-TeamRocketBaseB1F_ScientistJedAfterBattleText:
-	.string "All right. I'll\n"
-	.string "divulge a secret\l"
-	.string "about our hideout.\p"
-	.string "That thing on the\n"
-	.string "floor up ahead is\l"
-	.string "a warp panel.\p"
-	.string "If you step on it,\n"
-	.string "you'll be warped\p"
-	.string "back to the en-\n"
-	.string "trance.$"
 
 TeamRocketBaseB1F_SecurityCamera1a::
 	lockall
@@ -183,24 +146,9 @@ TeamRocketBaseB1F_TrainerCameraGrunt2_Call::
 	removeobject 1
 	return
 
-TeamRocketBaseB1F_CameraGrunt1SeenText:
-	.string "Hey!\n"
-	.string "Intruder alert!$"
 
-TeamRocketBaseB1F_CameraGrunt1BeatenText:
-	.string "Dang… I failed…$"
 
-TeamRocketBaseB1F_CameraGrunt2SeenText:
-	.string "It's my turn!\n"
-	.string "There's no escape!$"
 
-TeamRocketBaseB1F_CameraGrunt2BeatenText:
-	.string "Surveillance cams\n"
-	.string "are in the POKéMON\l"
-	.string "statues.\p"
-	.string "We'll keep appear-\n"
-	.string "ing until you trip\l"
-	.string "a secret switch.$"
 
 TeamRocketBaseB1F_SecurityCamera1b::
 	lockall
@@ -754,20 +702,8 @@ TeamRocketBaseB1FSecretSwitch_SecretSwitchOff::
 	releaseall
 	end
 
-TeamRocketBaseB1FSecretSwitchText:
-	.string "A secret switch!\n"
-	.string "Better press it.$"
 
-TeamRocketBaseB1FSwitchOffText:
-	.string "The switch is\n"
-	.string "turned off.$"
 
 TeamRocketBaseB1FBookshelf::
 	lockall
 	goto Crystal_Std_TeamRocketOathScript
-
-TeamRocketBaseB1FSecurityCamera_Text_0:
-	.string "It's a PERSIAN\n"
-	.string "statue…\p"
-	.string "Its eyes are oddly\n"
-	.string "shiny.$"

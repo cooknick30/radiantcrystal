@@ -23,6 +23,8 @@ u8 CrystalPhoneGetFishingSwarm(void);
 void CrystalPhoneActivateFishingSwarm(u8 selector);
 bool8 CrystalPhoneDunsparceSwarmActive(u8 group, u8 map);
 void CrystalPhoneActivateDunsparceSwarm(void);
+bool8 CrystalPhoneYanmaSwarmActive(void);
+void CrystalPhoneActivateYanmaSwarm(void);
 void CrystalPhoneStartCanonicalScript(const struct PhoneContact *contact, bool8 incoming);
 void CrystalPhoneNextMessage(const struct PhoneContact *contact, bool8 incoming);
 const u8 *CrystalPhoneCurrentMessage(void);
@@ -32,5 +34,18 @@ void CrystalPhoneNpcRegister(void);
 void CrystalPhoneNpcItemResult(void);
 void CrystalPhoneStartRematch(void);
 void CrystalPhoneFinishRematch(void);
+bool8 CrystalPhoneYanmaSwarmActive(void);
+void CrystalPhoneActivateYanmaSwarm(void);
+bool8 CrystalPhoneIsRematchContact(u16 contact);
+bool8 CrystalPhoneRematchContactOnCurrentMap(u16 contact);
+u16 CrystalPhoneRematchDisplayTrainer(u16 contact);
+bool8 CrystalPhoneRematchStartCall(const struct PhoneContact *contact, bool8 incoming);
+void CrystalPhoneRematchNextMessage(void);
+const u8 *CrystalPhoneRematchCurrentMessage(void);
+void CrystalPhoneRematchNpcPrepare(void);
+void CrystalPhoneRematchNpcRegister(void);
+void CrystalPhoneRematchNpcAccepted(void);
+void CrystalPhoneRematchStartBattle(void);
+void CrystalPhoneRematchFinishBattle(void);
 
 #endif

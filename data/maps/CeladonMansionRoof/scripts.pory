@@ -6,17 +6,9 @@ mapscripts CeladonMansionRoof_MapScripts {
 }
 
 script CeladonMansionRoofFisherScript {
-    msgbox("High places--I do\n"
-           "love them so!\p"
-           "I'd say the only\n"
-           "thing that loves\p"
-           "heights as much as\n"
-           "me is smoke!", MSGBOX_NPC)
+    msgbox(CeladonMansionRoof_Text_CeladonMansionRoofFisherText, MSGBOX_NPC)
 }
 
 script CeladonMansionRoofGraffiti {
-    msgbox("There's graffiti\n"
-           "on the wall…\p"
-           "{PLAYER} added a\n"
-           "moustache!", MSGBOX_SIGN)
+    msgbox(CeladonMansionRoof_Text_CeladonMansionRoofGraffitiText, MSGBOX_SIGN)
 }

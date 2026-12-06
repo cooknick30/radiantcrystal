@@ -6,17 +6,11 @@ mapscripts FuchsiaMart_MapScripts {
 }
 
 script FuchsiaMartFisherScript {
-    msgbox("I was hoping to\n"
-           "buy some SAFARI\p"
-           "ZONE souvenirs,\n"
-           "but it's closed…", MSGBOX_NPC)
+    msgbox(FuchsiaMart_Text_FuchsiaMartFisherText, MSGBOX_NPC)
 }
 
 script FuchsiaMartCooltrainerFScript {
-    msgbox("The SAFARI ZONE\n"
-           "WARDEN's grand-\l"
-           "daughter lives in\l"
-           "town.", MSGBOX_NPC)
+    msgbox(FuchsiaMart_Text_FuchsiaMartCooltrainerFText, MSGBOX_NPC)
 }
 
 raw `

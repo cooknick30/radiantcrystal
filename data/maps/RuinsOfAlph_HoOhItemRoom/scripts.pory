@@ -22,7 +22,5 @@ script RuinsOfAlphHoOhItemRoomCharcoal {
 }
 
 script RuinsOfAlphHoOhItemRoomAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphHoOhItemRoom_Text_RuinsOfAlphHoOhItemRoomAncientReplicaText, MSGBOX_SIGN)
 }

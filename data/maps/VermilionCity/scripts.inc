@@ -4,52 +4,52 @@ VermilionCity_MapScripts::
 
 
 VermilionCityTeacherScript::
-	msgbox VermilionCityTeacherScript_Text_0, MSGBOX_NPC
+	msgbox VermilionCity_Text_VermilionCityTeacherText, MSGBOX_NPC
 	return
 
 
 VermilionMachopOwner::
-	msgbox VermilionMachopOwner_Text_0, MSGBOX_NPC
+	msgbox VermilionCity_Text_VermilionMachopOwnerText, MSGBOX_NPC
 	return
 
 
 VermilionCitySuperNerdScript::
-	msgbox VermilionCitySuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox VermilionCity_Text_VermilionCitySuperNerdText, MSGBOX_NPC
 	return
 
 
 VermilionCitySign::
-	msgbox VermilionCitySign_Text_0, MSGBOX_SIGN
+	msgbox VermilionCity_Text_VermilionCitySignText, MSGBOX_SIGN
 	return
 
 
 VermilionGymSign::
-	msgbox VermilionGymSign_Text_0, MSGBOX_SIGN
+	msgbox VermilionCity_Text_VermilionGymSignText, MSGBOX_SIGN
 	return
 
 
 PokemonFanClubSign::
-	msgbox PokemonFanClubSign_Text_0, MSGBOX_SIGN
+	msgbox VermilionCity_Text_PokemonFanClubSignText, MSGBOX_SIGN
 	return
 
 
 VermilionCityDiglettsCaveSign::
-	msgbox VermilionCityDiglettsCaveSign_Text_0, MSGBOX_SIGN
+	msgbox VermilionCity_Text_VermilionCityDiglettsCaveSignText, MSGBOX_SIGN
 	return
 
 
 VermilionCityPortSign::
-	msgbox VermilionCityPortSign_Text_0, MSGBOX_SIGN
+	msgbox VermilionCity_Text_VermilionCityPortSignText, MSGBOX_SIGN
 	return
 
 
 VermilionCityPokecenterSign::
-	msgbox VermilionCityPokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
 
 VermilionCityMartSign::
-	msgbox VermilionCityMartSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_MartSignText, MSGBOX_SIGN
 	return
 
 
@@ -77,14 +77,7 @@ VermilionCity_VermilionMachop::
 	releaseall
 	end
 
-VermilionCity_VermilionMachopText1:
-	.string "MACHOP: Guooh\n"
-	.string "gogogoh!$"
 
-VermilionCity_VermilionMachopText2:
-	.string "A MACHOP is growl-\n"
-	.string "ing while stomping\l"
-	.string "the ground flat.$"
 
 VermilionCity_VermilionSnorlax::
 	lock
@@ -112,16 +105,7 @@ VermilionCity_VermilionSnorlax_Awake::
 	releaseall
 	end
 
-VermilionCitySnorlaxSleepingText:
-	.string "SNORLAX is snoring\n"
-	.string "peacefully…$"
 
-VermilionCityRadioNearSnorlaxText:
-	.string "The POKéGEAR was\n"
-	.string "placed near the\l"
-	.string "sleeping SNORLAX…\p"
-	.string "…\p"
-	.string "SNORLAX woke up!$"
 
 VermilionCity_VermilionGymBadgeGuy::
 	lock
@@ -173,104 +157,9 @@ VermilionCity_VermilionGymBadgeGuy_SomeBadges::
 	releaseall
 	end
 
-VermilionCityBadgeGuyTrainerText:
-	.string "Skilled trainers\n"
-	.string "gather in KANTO.\p"
-	.string "GYM LEADERS are\n"
-	.string "especially strong.\p"
-	.string "They won't be easy\n"
-	.string "to defeat.$"
 
-VermilionCityBadgeGuyBattleEdgeText:
-	.string "Having a variety\n"
-	.string "of POKéMON types\p"
-	.string "should give you an\n"
-	.string "edge in battle.\p"
-	.string "I'm sure the KANTO\n"
-	.string "GYM BADGES will\l"
-	.string "help you.$"
 
 VermilionCity_VermilionGymBadgeGuy_Done::
 	closemessage
 	releaseall
 	end
-
-VermilionCityBadgeGuyAllBadgesText:
-	.string "Congratulations!\p"
-	.string "You got all the\n"
-	.string "KANTO GYM BADGES.\p"
-	.string "I've got a reward\n"
-	.string "for your efforts.$"
-
-VermilionCityBadgeGuyMostBadgesText:
-	.string "I guess you'll be\n"
-	.string "finished with your\p"
-	.string "conquest of KANTO\n"
-	.string "GYMS soon.\p"
-	.string "Let me know if\n"
-	.string "you get all eight\l"
-	.string "BADGES.$"
-
-VermilionCityBadgeGuySomeBadgesText:
-	.string "You've started to\n"
-	.string "collect KANTO GYM\l"
-	.string "BADGES?\p"
-	.string "Don't you agree\n"
-	.string "that the trainers\l"
-	.string "here are tough?$"
-
-VermilionCityTeacherScript_Text_0:
-	.string "VERMILION PORT is\n"
-	.string "KANTO's seaside\l"
-	.string "gateway.\p"
-	.string "Luxury liners from\n"
-	.string "around the world\l"
-	.string "dock here.$"
-
-VermilionMachopOwner_Text_0:
-	.string "My POKéMON is\n"
-	.string "preparing the land\l"
-	.string "for construction.\p"
-	.string "But I have no\n"
-	.string "money to start the\l"
-	.string "project…$"
-
-VermilionCitySuperNerdScript_Text_0:
-	.string "There are eight\n"
-	.string "GYMS in KANTO.\p"
-	.string "That big building\n"
-	.string "is VERMILION's\l"
-	.string "POKéMON GYM.$"
-
-VermilionCitySign_Text_0:
-	.string "VERMILION CITY\p"
-	.string "The Port of\n"
-	.string "Exquisite Sunsets$"
-
-VermilionGymSign_Text_0:
-	.string "VERMILION CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: LT.SURGE\p"
-	.string "The Lightning\n"
-	.string "American$"
-
-PokemonFanClubSign_Text_0:
-	.string "POKéMON FAN CLUB\p"
-	.string "All POKéMON Fans\n"
-	.string "Welcome!$"
-
-VermilionCityDiglettsCaveSign_Text_0:
-	.string "DIGLETT'S CAVE$"
-
-VermilionCityPortSign_Text_0:
-	.string "VERMILION PORT\n"
-	.string "ENTRANCE$"
-
-VermilionCityPokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
-
-VermilionCityMartSign_Text_0:
-	.string "For All Your\n"
-	.string "POKéMON Needs\p"
-	.string "POKéMON MART$"

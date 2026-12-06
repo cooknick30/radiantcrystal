@@ -14,8 +14,8 @@
 
 ## Text
 
-- LanceBattleIntroText: unresolved constant in "<PLAY_G>!"
-- LanceBattleAfterText: unresolved constant in "<PLAY_G>."
-- LancesRoomOakCongratulationsText: unresolved constant in "<PLAY_G>!"
-- LancesRoomOakCongratulationsText: unresolved constant in "<PLAY_G>!"
-- LancesRoomNoisyText: unresolved constant in "<PLAY_G>, could you"
+- LanceBattleIntroText: unresolved constant <PLAY_G>
+- LanceBattleAfterText: unresolved constant <PLAY_G>
+- LancesRoomOakCongratulationsText: unresolved constant <PLAY_G>
+- LancesRoomOakCongratulationsText: unresolved constant <PLAY_G>
+- LancesRoomNoisyText: unresolved constant <PLAY_G>

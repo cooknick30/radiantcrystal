@@ -300,14 +300,6 @@ Pokecenter2F_Script_TradeCenterClosed::
 	releaseall
 	end
 
-Pokecenter2F_Text_TradeReceptionistIntro:
-	.string "Welcome to CABLE\n"
-	.string "TRADE CENTER.\p"
-	.string "You may trade your\n"
-	.string "POKéMON here with\l"
-	.string "a friend.\p"
-	.string "Would you like to\n"
-	.string "trade?$"
 
 Pokecenter2F_LinkReceptionistScript_Trade_Cancel::
 	closemessage
@@ -348,11 +340,6 @@ Pokecenter2F_LinkReceptionistScript_Trade_NoMobile::
 	releaseall
 	end
 
-Pokecenter2F_Text_TradeReceptionistMobile:
-	.string "Would you like to\n"
-	.string "trade over a GAME\p"
-	.string "LINK cable or by\n"
-	.string "mobile phone?$"
 
 Pokecenter2F_LinkReceptionistScript_Trade_Mobile::
 	call Pokecenter2F_LinkReceptionistScript_Trade_Mobile_TrySave_Call
@@ -362,13 +349,7 @@ Pokecenter2F_LinkReceptionistScript_Trade_Mobile::
 	releaseall
 	end
 
-Pokecenter2F_Text_TradeRoomClosed:
-	.string "I'm sorry--the\n"
-	.string "TRADE MACHINE is\l"
-	.string "being adjusted.$"
 
-Pokecenter2F_Text_PleaseWait:
-	.string "Please wait.$"
 
 Pokecenter2F_LinkReceptionistScript_Trade_FriendNotReady::
 	@ TODO(link): special WaitForOtherPlayerToExit
@@ -378,10 +359,6 @@ Pokecenter2F_LinkReceptionistScript_Trade_FriendNotReady::
 	releaseall
 	end
 
-Pokecenter2F_Text_MustSaveGame:
-	.string "Before opening the\n"
-	.string "link, you must\l"
-	.string "save your game.$"
 
 Pokecenter2F_LinkReceptionistScript_Trade_DidNotSave::
 	message Pokecenter2F_Text_PleaseComeAgain
@@ -410,8 +387,6 @@ Pokecenter2F_LinkReceptionistScript_Trade_IncompatibleRooms::
 	releaseall
 	end
 
-Pokecenter2F_Text_PleaseComeIn:
-	.string "Please come in.$"
 
 Pokecenter2F_CheckGender_Call::
 	checkplayergender
@@ -451,32 +426,14 @@ Pokecenter2F_BattleTradeMobile_WalkIn_Call::
 	waitmovement 0
 	return
 
-Pokecenter2F_YourFriendIsNotReadyText:
-	.string "Your friend is not\n"
-	.string "ready.$"
 
-Pokecenter2F_Text_PleaseComeAgain:
-	.string "Please come again.$"
 
 Pokecenter2F_LinkReceptionistScript_Trade_AbortLink::
 	@ TODO(link): special WaitForOtherPlayerToExit
 	goto Pokecenter2F_LinkReceptionistScript_Trade_Cancel
 
-Pokecenter2F_Text_LinkTimedOut:
-	.string "The link has been\n"
-	.string "closed because of\l"
-	.string "inactivity.\p"
-	.string "Please contact\n"
-	.string "your friend and\l"
-	.string "come again.$"
 
-Pokecenter2F_Text_CantLinkToThePast:
-	.string "You can't link to\n"
-	.string "the past here.$"
 
-Pokecenter2F_Text_IncompatibleRooms:
-	.string "Incompatible rooms\n"
-	.string "were chosen.$"
 
 Pokecenter2F_CheckGender_Female_Call::
 	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight_2
@@ -554,20 +511,12 @@ Pokecenter2FMovementData_PlayerTakesTwoStepsUp:
 	walk_up
 	step_end
 
-Pokecenter2F_Text_OhPleaseWait:
-	.string "Oh, please wait.$"
 
 Pokecenter2FMovementData_ReceptionistLooksRight:
 	face_right
 	step_end
 
-Pokecenter2F_Text_ChangeTheLook:
-	.string "We need to change\n"
-	.string "the look here…$"
 
-Pokecenter2F_Text_LikeTheLook:
-	.string "How does this\n"
-	.string "style look to you?$"
 
 Pokecenter2FMovementData_PlayerTakesOneStepUp:
 	walk_up
@@ -602,13 +551,6 @@ Pokecenter2F_Script_BattleRoomClosed::
 	releaseall
 	end
 
-Pokecenter2F_Text_BattleReceptionistIntro:
-	.string "Welcome to CABLE\n"
-	.string "CLUB COLOSSEUM.\p"
-	.string "You may battle a\n"
-	.string "friend here.\p"
-	.string "Would you like to\n"
-	.string "battle?$"
 
 Pokecenter2F_LinkReceptionistScript_Battle_Cancel::
 	closemessage
@@ -649,11 +591,6 @@ Pokecenter2F_LinkReceptionistScript_Battle_NoMobile::
 	releaseall
 	end
 
-Pokecenter2F_Text_BattleReceptionistMobile:
-	.string "Would you like to\n"
-	.string "battle over a GAME\p"
-	.string "LINK cable or by\n"
-	.string "mobile phone?$"
 
 Pokecenter2F_LinkReceptionistScript_Battle_Mobile::
 	call Pokecenter2F_LinkReceptionistScript_Battle_SelectThreeMons_Call
@@ -666,10 +603,6 @@ Pokecenter2F_LinkReceptionistScript_Battle_Mobile::
 	releaseall
 	end
 
-Pokecenter2F_Text_BattleRoomClosed:
-	.string "I'm sorry--the\n"
-	.string "BATTLE MACHINE is\l"
-	.string "being adjusted.$"
 
 Pokecenter2F_LinkReceptionistScript_Battle_FriendNotReady::
 	@ TODO(link): special WaitForOtherPlayerToExit
@@ -765,19 +698,6 @@ Pokecenter2F_LinkReceptionistScript_Battle_Mobile_DidNotSave_Call::
 	setvar VAR_RESULT, 1
 	return
 
-Pokecenter2F_Text_BrokeStadiumRules:
-	.string "Excuse me!\p"
-	.string "For STADIUM rules,\n"
-	.string "please bring six\p"
-	.string "different POKéMON,\n"
-	.string "excluding EGGS.\p"
-	.string "The six POKéMON\n"
-	.string "must be different.\p"
-	.string "Also, they must\n"
-	.string "not be holding\l"
-	.string "identical items.\p"
-	.string "Please come back\n"
-	.string "when you're ready.$"
 
 Pokecenter2F_LinkReceptionistScript_TimeCapsule::
 	lock
@@ -835,14 +755,6 @@ Pokecenter2F_Script_TimeCapsuleClosed::
 	releaseall
 	end
 
-Pokecenter2F_Text_TimeCapsuleReceptionistIntro:
-	.string "Welcome to CABLE\n"
-	.string "CLUB TIME CAPSULE.\p"
-	.string "You can travel to\n"
-	.string "the past and trade\l"
-	.string "your POKéMON.\p"
-	.string "Would you like to\n"
-	.string "trade across time?$"
 
 Pokecenter2F_LinkReceptionistScript_TimeCapsule_Cancel::
 	@ TODO(link): special WaitForOtherPlayerToExit
@@ -899,19 +811,9 @@ Pokecenter2F_LinkReceptionistScript_TimeCapsule_OK::
 	releaseall
 	end
 
-Pokecenter2F_Text_TimeCapsuleClosed:
-	.string "I'm sorry--the\n"
-	.string "TIME CAPSULE is\l"
-	.string "being adjusted.$"
 
-Pokecenter2F_Text_RejectNewMon:
-	.string "(Text RejectNewMon: text not ported yet)$"
 
-Pokecenter2F_Text_RejectMonWithNewMove:
-	.string "(Text RejectMonWithNewMove: text not ported yet)$"
 
-Pokecenter2F_Text_RejectMonWithMail:
-	.string "(Text RejectMonWithMail: text not ported yet)$"
 
 Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_Call::
 	checkplayergender
@@ -1084,11 +986,6 @@ Pokecenter2FOfficerScript_AlreadyGotGift::
 	releaseall
 	end
 
-Pokecenter2F_Text_MysteryGiftDeliveryGuy_Intro:
-	.string "Hello! You're\n"
-	.string "{PLAYER}, right?\p"
-	.string "I have some-\n"
-	.string "thing for you.$"
 
 Pokecenter2FOfficerScript_RefusedGift::
 	message Pokecenter2F_Text_MysteryGiftDeliveryGuy_SaidNo
@@ -1098,8 +995,6 @@ Pokecenter2FOfficerScript_RefusedGift::
 	releaseall
 	end
 
-Pokecenter2F_Text_MysteryGiftDeliveryGuy_HereYouGo:
-	.string "Here you go!$"
 
 Pokecenter2FOfficerScript_BagIsFull::
 	message Pokecenter2F_Text_MysteryGiftDeliveryGuy_NoRoom
@@ -1109,21 +1004,8 @@ Pokecenter2FOfficerScript_BagIsFull::
 	releaseall
 	end
 
-Pokecenter2F_Text_MysteryGiftDeliveryGuy_Outro:
-	.string "We hope to serve\n"
-	.string "you again.$"
 
-Pokecenter2F_Text_MysteryGiftDeliveryGuy_SaidNo:
-	.string "No? That's very\n"
-	.string "strange…$"
 
-Pokecenter2F_Text_MysteryGiftDeliveryGuy_NoRoom:
-	.string "Oh, you have no\n"
-	.string "space for this.\p"
-	.string "Stop in at any\n"
-	.string "POKéMON CENTER\p"
-	.string "across the country\n"
-	.string "to pick it up.$"
 
 Pokecenter2FLinkRecordSign::
 	lockall

@@ -12,7 +12,7 @@
 
 ## Text
 
-- NeighborMornIntroText: unresolved constant in "<PLAY_G>!"
-- NeighborDayIntroText: unresolved constant in "Hello, <PLAY_G>!"
-- NeighborNiteIntroText: unresolved constant in "<PLAY_G>!"
-- NeighborText: unresolved constant in "<PLAY_G>, have you"
+- NeighborMornIntroText: unresolved constant <PLAY_G>
+- NeighborDayIntroText: unresolved constant <PLAY_G>
+- NeighborNiteIntroText: unresolved constant <PLAY_G>
+- NeighborText: unresolved constant <PLAY_G>

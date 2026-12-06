@@ -274,6 +274,36 @@ SPECIALS = {
     'ContestReturnMons': ['special Crystal_ContestReturnMons'],
     'CheckPartyFullAfterContest': ['specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest'],
 }
+# Text labels whose Crystal text is generated at build time (build_text.py), not stored
+# in the repository: name -> (kind, a, b). 'tr': Translator text block a;
+# 'map': text label b of Crystal map a; 'std': text label b of Crystal's std scripts.
+EXTERNAL_TEXT = True
+TEXT_REGISTRY = OrderedDict()
+
+
+def text_asm(name, t):
+    """An Emerald text label for string t."""
+    parts = [p for p in re.split(r'(?<=\\n|\\l|\\p)', t) if p != ''] or ['']
+    parts[-1] += '$'
+    return [f'{name}::'] + [f'\t.string "{p}"' for p in parts]
+
+
+# Crystal special phone calls the engine already has as forced calls.
+FORCED_CALLS = {'SPECIALCALL_ROBBED': 'FLAG_FORCED_CALL_ELM_STOLEN_MON',
+                'SPECIALCALL_ASSISTANT': 'FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET',
+                'SPECIALCALL_BIKESHOP': 'FLAG_FORCED_CALL_BIKE_SHOP'}
+_HEAL = None
+
+
+def heal_locations():
+    """HEAL_LOCATION_* constants of the engine (run from the repository root)."""
+    global _HEAL
+    if _HEAL is None:
+        path = 'include/constants/heal_locations.h'
+        _HEAL = set(re.findall(r'#define\s+(HEAL_LOCATION_\w+)', open(path).read())) if os.path.exists(path) else set()
+    return _HEAL
+
+
 # Crystal phone contacts that this engine has a phone card flag for.
 PHONE_CARDS = {'PHONE_MOM': 'FLAG_PHONE_CARD_MOM', 'PHONE_ELM': 'FLAG_PHONE_CARD_ELM',
                'PHONE_BILL': 'FLAG_PHONE_CARD_BILL'}
@@ -412,8 +442,9 @@ class Translator:
             if m:
                 cmd, s = m.groups()
                 s = re.sub(r'\{d:(\w+)\}', lambda mm: str(self.src.cvalues.get(mm.group(1), self.num(mm.group(1)))), s)
-                if re.search(r'[A-Z]_[A-Z]', s.replace('{STR_VAR_', '')):
-                    self.report('Text', f'{full}: unresolved constant in "{s}"')
+                m_c = re.search(r'<?\w*[A-Z]_[A-Z]\w*>?', s.replace('{STR_VAR_', ''))
+                if m_c:
+                    self.report('Text', f'{full}: unresolved constant {m_c.group(0)}')
                 s = convert_chars(s)
                 parts.append({'text': '', 'line': '\\n', 'next': '\\n', 'cont': '\\l', 'para': '\\p',
                               'page': '\\p'}[cmd] + s)
@@ -453,11 +484,19 @@ class Translator:
         return ''.join(parts)
 
     def emit_text(self, full, _ctx):
+        name = self.label(full)
+        if EXTERNAL_TEXT:
+            # Crystal's text is not copied into the repository: build_text.py writes it
+            # into data/text/crystal_text.inc from the local pokecrystal checkout.
+            if self.text_string(full) is None:
+                self.report('Text', f'{full}: text uses commands that need porting by hand; shows a placeholder')
+            TEXT_REGISTRY[name] = ('tr', full, '')
+            self.out[name] = []
+            return
         t = self.text_string(full)
         if t is None:
             self.report('Text', f'{full}: text uses commands that need porting by hand; shows a placeholder')
             t = "(" + re.sub(r"[^A-Za-z0-9 ]", " ", full.split("@")[0]) + ": text not ported yet)"
-        name = self.label(full)
         parts = [p for p in re.split(r'(?<=\\n|\\l|\\p)', t) if p != ''] or ['']
         parts[-1] += '$'
         self.out[name] = [f'{name}:'] + [f'\t.string "{p}"' for p in parts]
@@ -970,8 +1009,6 @@ class Translator:
             return ['\tsetvar VAR_0x8004, 1', '\tsetvar VAR_0x8005, 1',
                     f'\tsetvar VAR_0x8006, {max(1, int(self.num(a[0])) // 4)}',
                     '\tsetvar VAR_0x8007, 4', '\tspecial ShakeCamera', '\twaitstate'], False
-        if cmd == 'blackoutmod':
-            return self.todo_line(ins, full, 'needs the heal location table; skipped'), False
         if cmd in ('readmem', 'writemem', 'loadmem') and a and a[0] in WRAM_VARS:
             v = wram_var(a[0])
             if cmd == 'readmem':
@@ -980,6 +1017,13 @@ class Translator:
             if cmd == 'writemem':
                 return [f'\tcopyvar {v}, VAR_RESULT'], False
             return [f'\tsetvar {v}, {self.num(a[1])}'], False
+        if cmd == 'specialphonecall' and a and a[0] in FORCED_CALLS:
+            return [f'\tsetflag {FORCED_CALLS[a[0]]}'], False
+        if cmd == 'blackoutmod' and a:
+            heal = f'HEAL_LOCATION_{a[0]}'
+            if heal in heal_locations():
+                return [f'\tsetrespawn {heal}'], False
+            return self.todo_line(ins, full, f'(no {heal} yet)'), False
         if cmd in ('addcellnum', 'delcellnum', 'checkcellnum') and a and a[0] in PHONE_CARDS:
             f = PHONE_CARDS[a[0]]
             if cmd == 'addcellnum':

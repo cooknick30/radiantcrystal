@@ -15,13 +15,6 @@
 
 ## Text
 
-- MahoganyMart1FLanceRadioText: unresolved constant in "<PLAY_G>?"
-- MahoganyMart1FLanceSplitUpText: unresolved constant in "LANCE: <PLAY_G>, we"
+- MahoganyMart1FLanceRadioText: unresolved constant <PLAY_G>
+- MahoganyMart1FLanceSplitUpText: unresolved constant <PLAY_G>
 
-## Sprites
-
-
-## Items
-
-- MartMahogany1: SLOWPOKETAIL is not in the engine yet; left out of the mart
-- MartMahogany2: RAGECANDYBAR is not in the engine yet; left out of the mart

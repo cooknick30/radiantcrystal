@@ -6,31 +6,19 @@ mapscripts SproutTower_1F_MapScripts {
 }
 
 script SproutTower1FSage1Script {
-    msgbox("Only if you reach\n"
-           "the top will you\l"
-           "obtain an HM.", MSGBOX_NPC)
+    msgbox(SproutTower1F_Text_SproutTower1FSage1Text, MSGBOX_NPC)
 }
 
 script SproutTower1FSage2Script {
-    msgbox("SPROUT TOWER was\n"
-           "built long ago\p"
-           "as a place for\n"
-           "POKéMON training.", MSGBOX_NPC)
+    msgbox(SproutTower1F_Text_SproutTower1FSage2Text, MSGBOX_NPC)
 }
 
 script SproutTower1FGrannyScript {
-    msgbox("A BELLSPROUT over\n"
-           "100 feet tall…\p"
-           "People say that it\n"
-           "became the center\l"
-           "pillar here.", MSGBOX_NPC)
+    msgbox(SproutTower1F_Text_SproutTower1FGrannyText, MSGBOX_NPC)
 }
 
 script SproutTower1FTeacherScript {
-    msgbox("See the pillar\n"
-           "shaking?\p"
-           "People are train-\n"
-           "ing upstairs.", MSGBOX_NPC)
+    msgbox(SproutTower1F_Text_SproutTower1FTeacherText, MSGBOX_NPC)
 }
 
 script SproutTower1FParlyzHeal {
@@ -38,9 +26,7 @@ script SproutTower1FParlyzHeal {
 }
 
 script SproutTower1FStatue {
-    msgbox("A POKéMON statue…\p"
-           "It looks very\n"
-           "distinguished.", MSGBOX_SIGN)
+    msgbox(SproutTower1F_Text_SproutTower1FStatueText, MSGBOX_SIGN)
 }
 
 raw `
@@ -48,15 +34,7 @@ SproutTower1F_TrainerSageChow::
 	trainerbattle_single TRAINER_CHOW, SproutTower1F_SageChowSeenText, SproutTower1F_SageChowBeatenText
 	goto SproutTower1F_TrainerSageChow_Script
 
-SproutTower1F_SageChowSeenText:
-	.string "We stand guard in\n"
-	.string "this tower.\p"
-	.string "Here, we express\n"
-	.string "our gratitude to\l"
-	.string "honor all POKéMON.$"
 
-SproutTower1F_SageChowBeatenText:
-	.string "Th-Thank you!$"
 
 SproutTower1F_TrainerSageChow_Script::
 	message SproutTower1F_SageChowAfterBattleText
@@ -66,11 +44,5 @@ SproutTower1F_TrainerSageChow_Script::
 	releaseall
 	end
 
-SproutTower1F_SageChowAfterBattleText:
-	.string "All living beings\n"
-	.string "coexist through\l"
-	.string "cooperation.\p"
-	.string "We must always be\n"
-	.string "thankful for this.$"
 
 `

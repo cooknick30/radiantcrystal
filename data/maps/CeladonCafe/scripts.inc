@@ -3,7 +3,7 @@ CeladonCafe_MapScripts::
 
 
 EatathonContestPoster::
-	msgbox EatathonContestPoster_Text_0, MSGBOX_SIGN
+	msgbox CeladonCafe_Text_EatathonContestPosterText, MSGBOX_SIGN
 	return
 
 
@@ -17,12 +17,6 @@ CeladonCafeChef::
 	releaseall
 	end
 
-CeladonCafe_ChefText_Eatathon:
-	.string "Hi!\p"
-	.string "We're holding an\n"
-	.string "eatathon contest.\p"
-	.string "We can't serve you\n"
-	.string "right now. Sorry.$"
 
 CeladonCafeFisher1::
 	lock
@@ -39,13 +33,7 @@ CeladonCafeFisher1::
 	releaseall
 	end
 
-CeladonCafe_Fisher1Text_Snarfle:
-	.string "…Snarfle, chew…$"
 
-CeladonCafe_Fisher1Text_Concentration:
-	.string "Don't talk to me!\p"
-	.string "You'll break my\n"
-	.string "concentration!$"
 
 CeladonCafeFisher2::
 	lock
@@ -62,14 +50,7 @@ CeladonCafeFisher2::
 	releaseall
 	end
 
-CeladonCafe_Fisher2Text_GulpChew:
-	.string "…Gulp… Chew…$"
 
-CeladonCafe_Fisher2Text_Quantity:
-	.string "I take quantity\n"
-	.string "over quality!\p"
-	.string "I'm happy when I'm\n"
-	.string "full!$"
 
 CeladonCafeFisher3::
 	lock
@@ -86,14 +67,7 @@ CeladonCafeFisher3::
 	releaseall
 	end
 
-CeladonCafe_Fisher3Text_MunchMunch:
-	.string "Munch, munch…$"
 
-CeladonCafe_Fisher3Text_GoldenrodIsBest:
-	.string "The food is good\n"
-	.string "here, but GOLDEN-\l"
-	.string "ROD has the best\l"
-	.string "food anywhere.$"
 
 CeladonCafeTeacher::
 	lock
@@ -127,21 +101,9 @@ CeladonCafeTeacher_HasCoinCase::
 	releaseall
 	end
 
-CeladonCafe_TeacherText_CrunchCrunch:
-	.string "Crunch… Crunch…$"
 
-CeladonCafe_TeacherText_NoCoinCase:
-	.string "Nobody here will\n"
-	.string "give you a COIN\p"
-	.string "CASE. You should\n"
-	.string "look in JOHTO.$"
 
-CeladonCafe_TeacherText_KeepEating:
-	.string "Crunch… Crunch…\p"
-	.string "I can keep eating!$"
 
-CeladonCafe_TeacherText_MoreChef:
-	.string "More, CHEF!$"
 
 CeladonCafeTrashcan::
 	lockall
@@ -173,19 +135,3 @@ CeladonCafeTrashcan_PackFull::
 	closemessage
 	releaseall
 	end
-
-CeladonCafe_FoundLeftoversText:
-	.string "{PLAYER} found\n"
-	.string "{STR_VAR_1}!$"
-
-CeladonCafe_NoRoomForLeftoversText:
-	.string "But {PLAYER} can't\n"
-	.string "hold another item…$"
-
-EatathonContestPoster_Text_0:
-	.string "Eatathon Contest!\n"
-	.string "No time limit!\p"
-	.string "A battle without\n"
-	.string "end! The biggest\p"
-	.string "muncher gets it\n"
-	.string "all for free!$"

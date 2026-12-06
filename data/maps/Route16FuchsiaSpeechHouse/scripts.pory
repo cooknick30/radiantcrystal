@@ -6,10 +6,7 @@ mapscripts Route16FuchsiaSpeechHouse_MapScripts {
 }
 
 script Route16FuchsiaSpeechHouseSuperNerdScript {
-    msgbox("If you cruise down\n"
-           "CYCLING ROAD, you\p"
-           "will end up in\n"
-           "FUCHSIA CITY.", MSGBOX_NPC)
+    msgbox(Route16FuchsiaSpeechHouse_Text_Route16FuchsiaSpeechHouseSuperNerdText, MSGBOX_NPC)
 }
 
 raw `

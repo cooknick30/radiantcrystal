@@ -8,83 +8,39 @@ mapscripts GoldenrodCity_DeptStore_Rooftop_MapScripts {
 }
 
 script GoldenrodDeptStoreRoofPokefanFScript {
-    msgbox("Whew, I'm tired.\p"
-           "I sometimes come\n"
-           "up to the rooftop\p"
-           "to take a break\n"
-           "from shopping.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofPokefanFText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStoreRoofTwinScript {
-    msgbox("They have bargain\n"
-           "sales here every\l"
-           "so often.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofTwinText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStoreRoofPokefanMScript {
-    msgbox("There's something\n"
-           "I really want, but\p"
-           "I don't have the\n"
-           "necessary cash…\p"
-           "Maybe I'll sell\n"
-           "off the BERRIES\l"
-           "I've collected…", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofPokefanMText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStoreRoofTeacherScript {
-    msgbox("Oh, everything is\n"
-           "so cheap!\p"
-           "I bought so much,\n"
-           "my PACK's crammed!", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofTeacherText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStoreRoofBugCatcherScript {
-    msgbox("My POKéMON always\n"
-           "get paralyzed or\p"
-           "poisoned when the\n"
-           "chips are down…\p"
-           "So I came to buy\n"
-           "some FULL HEAL.\p"
-           "I wonder if\n"
-           "there's any left?", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStoreRoof_Text_GoldenrodDeptStoreRoofBugCatcherText, MSGBOX_NPC)
 }
 
 script Binoculars1 {
-    msgbox("These binoculars\n"
-           "let me see far\p"
-           "away. Maybe I can\n"
-           "see my own house.\p"
-           "Is it the one with\n"
-           "the green roof?", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStoreRoof_Text_Binoculars1Text, MSGBOX_SIGN)
 }
 
 script Binoculars2 {
-    msgbox("Hey! Some trainers\n"
-           "are battling on\l"
-           "the road!\p"
-           "A POKéMON fired a\n"
-           "flurry of leaves!\p"
-           "That makes me feel\n"
-           "like battling\l"
-           "right now!", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStoreRoof_Text_Binoculars2Text, MSGBOX_SIGN)
 }
 
 script Binoculars3 {
-    msgbox("A FISHER caught a\n"
-           "lot of MAGIKARP…\p"
-           "They're SPLASHing\n"
-           "at the same time!\p"
-           "Look at the water\n"
-           "going everywhere!", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStoreRoof_Text_Binoculars3Text, MSGBOX_SIGN)
 }
 
 script PokeDollVendingMachine {
-    msgbox("A vending machine\n"
-           "for POKéMON dolls?\p"
-           "Insert money, then\n"
-           "turn the crank…\p"
-           "But it's almost\n"
-           "empty…", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStoreRoof_Text_PokeDollVendingMachineText, MSGBOX_SIGN)
 }
 
 raw `
@@ -132,14 +88,6 @@ GoldenrodDeptStoreRoofFisherScript::
 	releaseall
 	end
 
-GoldenrodDeptStoreRoofFisherText:
-	.string "Pardon? Who says\n"
-	.string "an adult can't get\l"
-	.string "into this?\p"
-	.string "I'm going to be\n"
-	.string "back every day to\p"
-	.string "collect all the\n"
-	.string "dolls!$"
 
 GoldenrodDeptStoreRoofSuperNerdScript::
 	lock
@@ -156,11 +104,6 @@ GoldenrodDeptStoreRoofSuperNerdScript::
 	releaseall
 	end
 
-GoldenrodDeptStoreRoofSuperNerdOhWowText:
-	.string "Oh, wow!$"
 
-GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText:
-	.string "Will you quit\n"
-	.string "bothering me?$"
 
 `

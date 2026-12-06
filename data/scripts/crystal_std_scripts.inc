@@ -1766,68 +1766,18 @@ Crystal_Std_HappinessCheckScript_Call::
 	closemessage
 	return
 
-Crystal_Std_DifficultBookshelfText:
-	.string "It's full of\n"
-	.string "difficult books.$"
 
-Crystal_Std_PictureBookshelfText:
-	.string "A whole collection\n"
-	.string "of POKéMON picture\l"
-	.string "books!$"
 
-Crystal_Std_MagazineBookshelfText:
-	.string "POKéMON magazines…\n"
-	.string "POKéMON PAL,\p"
-	.string "POKéMON HANDBOOK,\n"
-	.string "POKéMON GRAPH…$"
 
-Crystal_Std_TeamRocketOathText:
-	.string "TEAM ROCKET OATH\p"
-	.string "Steal POKéMON for\n"
-	.string "profit!\p"
-	.string "Exploit POKéMON\n"
-	.string "for profit!\p"
-	.string "All POKéMON exist\n"
-	.string "for the glory of\l"
-	.string "TEAM ROCKET!$"
 
-Crystal_Std_IncenseBurnerText:
-	.string "What is this?\p"
-	.string "Oh, it's an\n"
-	.string "incense burner!$"
 
-Crystal_Std_MerchandiseShelfText:
-	.string "Lots of POKéMON\n"
-	.string "merchandise!$"
 
-Crystal_Std_LookTownMapText:
-	.string "It's the TOWN MAP.$"
 
-Crystal_Std_WindowText:
-	.string "My reflection!\n"
-	.string "Lookin' good!$"
 
-Crystal_Std_TVText:
-	.string "It's a TV.$"
 
-Crystal_Std_HomepageText:
-	.string "POKéMON JOURNAL\n"
-	.string "HOME PAGE…\p"
-	.string "It hasn't been\n"
-	.string "updated…$"
 
-Crystal_Std_TrashCanText:
-	.string "There's nothing in\n"
-	.string "here…$"
 
-Crystal_Std_PokecenterSignText:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
 
-Crystal_Std_MartSignText:
-	.string "For All Your\n"
-	.string "POKéMON Needs\p"
-	.string "POKéMON MART$"
 
 Crystal_Std_DayToTextScript_Monday::
 	bufferstring 0, Crystal_Std_DayToTextScript_MondayText
@@ -1859,8 +1809,6 @@ Crystal_Std_DayToTextScript_Saturday::
 	releaseall
 	end
 
-Crystal_Std_DayToTextScript_SundayText:
-	.string "SUNDAY$"
 
 Crystal_Std_DayToTextScript_Monday_Call::
 	bufferstring 0, Crystal_Std_DayToTextScript_MondayText
@@ -1897,16 +1845,6 @@ Crystal_Std_Movement_ContestResults_WalkAfterWarp:
 	face_up
 	step_end
 
-Crystal_Std_ContestResults_ReadyToJudgeText:
-	.string "We will now judge\n"
-	.string "the POKéMON you've\l"
-	.string "caught.\p"
-	.string "……\n"
-	.string "……\p"
-	.string "We have chosen the\n"
-	.string "winners!\p"
-	.string "Are you ready for\n"
-	.string "this?$"
 
 Crystal_Std_BugContestResults_FirstPlace::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
@@ -1939,10 +1877,6 @@ Crystal_Std_BugContestResults_ThirdPlace::
 	goto_if_eq Crystal_Std_BugContestResults_NoRoomForGoldBerry
 	goto Crystal_Std_BugContestResults_ReturnAfterWinnersPrize
 
-Crystal_Std_ContestResults_ConsolationPrizeText:
-	.string "Everyone else gets\n"
-	.string "a BERRY as a con-\l"
-	.string "solation prize!$"
 
 Crystal_Std_BugContestResults_NoRoomForBerry::
 	message Crystal_Std_BugContestPrizeNoRoomText
@@ -2441,9 +2375,6 @@ Crystal_Std_AskNumber2MScript_Parry_Call::
 	waitmessage
 	return
 
-Crystal_Std_RegisteredNumber1Text:
-	.string "{PLAYER} registered\n"
-	.string "{STR_VAR_1}'s number.$"
 
 Crystal_Std_NumberAcceptedMScript_Jack::
 	message Crystal_Std_JackNumberAcceptedText
@@ -4084,9 +4015,6 @@ Crystal_Std_AskNumber2FScript_Erin_Call::
 	waitmessage
 	return
 
-Crystal_Std_RegisteredNumber2Text:
-	.string "{PLAYER} registered\n"
-	.string "{STR_VAR_1}'s number.$"
 
 Crystal_Std_NumberAcceptedFScript_Beverly::
 	message Crystal_Std_BeverlyNumberAcceptedText
@@ -4693,34 +4621,15 @@ Crystal_Std_RematchGiftFScript_Erin_Call::
 	waitbuttonpress
 	return
 
-Crystal_Std_GymStatue_CityGymText:
-	.string "{STR_VAR_1}\n"
-	.string "POKéMON GYM$"
 
-Crystal_Std_GymStatue_WinningTrainersText:
-	.string "LEADER: {STR_VAR_2}\p"
-	.string "WINNING TRAINERS:\n"
-	.string "{PLAYER}$"
 
-Crystal_Std_ReceivedItemText:
-	.string "{PLAYER} received\n"
-	.string "{STR_VAR_2}.$"
 
-Crystal_Std_CoinVendor_WelcomeText:
-	.string "Welcome to the\n"
-	.string "GAME CORNER.$"
 
 Crystal_Std_CoinVendor_IntroScript::
 	message Crystal_Std_CoinVendor_IntroText
 	waitmessage
 	goto Crystal_Std_CoinVendor_IntroScript_loop
 
-Crystal_Std_CoinVendor_NoCoinCaseText:
-	.string "Do you need game\n"
-	.string "coins?\p"
-	.string "Oh, you don't have\n"
-	.string "a COIN CASE for\l"
-	.string "your coins.$"
 
 Crystal_Std_CoinVendor_IntroScript_Call::
 	message Crystal_Std_CoinVendor_IntroText
@@ -4743,10 +4652,6 @@ Crystal_Std_HappinessCheckScript_KindaHappy::
 	releaseall
 	end
 
-Crystal_Std_HappinessText3:
-	.string "Wow! You and your\n"
-	.string "POKéMON are really\l"
-	.string "close!$"
 
 Crystal_Std_HappinessCheckScript_Unhappy_Call::
 	message Crystal_Std_HappinessText1
@@ -4762,33 +4667,17 @@ Crystal_Std_HappinessCheckScript_KindaHappy_Call::
 	closemessage
 	return
 
-Crystal_Std_DayToTextScript_MondayText:
-	.string "MONDAY$"
 
-Crystal_Std_DayToTextScript_TuesdayText:
-	.string "TUESDAY$"
 
-Crystal_Std_DayToTextScript_WednesdayText:
-	.string "WEDNESDAY$"
 
-Crystal_Std_DayToTextScript_ThursdayText:
-	.string "THURSDAY$"
 
-Crystal_Std_DayToTextScript_FridayText:
-	.string "FRIDAY$"
 
-Crystal_Std_DayToTextScript_SaturdayText:
-	.string "SATURDAY$"
 
 Crystal_Std_BugContestResults_CopyContestantsToResults_skip1_Call::
 	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_2A, Crystal_Std_BugContestResults_CopyContestantsToResults_skip2_Call
 	clearflag FLAG_BUG_CATCHING_CONTESTANT_2B
 	goto Crystal_Std_BugContestResults_CopyContestantsToResults_skip2_Call
 
-Crystal_Std_ContestResults_PlayerWonAPrizeText:
-	.string "{PLAYER}, the No.{STR_VAR_1}\n"
-	.string "finisher, wins\l"
-	.string "{STR_VAR_2}!$"
 
 Crystal_Std_BugContestResults_NoRoomForSunStone::
 	message Crystal_Std_BugContestPrizeNoRoomText
@@ -4817,17 +4706,7 @@ Crystal_Std_BugContestResults_NoRoomForGoldBerry::
 	setflag FLAG_CONTEST_OFFICER_HAS_GOLD_BERRY
 	goto Crystal_Std_BugContestResults_ReturnAfterWinnersPrize
 
-Crystal_Std_BugContestPrizeNoRoomText:
-	.string "Oh? Your PACK is\n"
-	.string "full.\p"
-	.string "We'll keep this\n"
-	.string "for you today, so\p"
-	.string "come back when you\n"
-	.string "make room for it.$"
 
-Crystal_Std_ContestResults_DidNotWinText:
-	.string "We hope you do\n"
-	.string "better next time.$"
 
 Crystal_Std_BugContestResults_FinishUp::
 	goto_if_unset FLAG_LEFT_MONS_WITH_CONTEST_OFFICER, Crystal_Std_BugContestResults_DidNotLeaveMons
@@ -4872,1343 +4751,202 @@ Crystal_Std_BugContestResults_FinishUp_Call::
 	special Crystal_ContestReturnMons
 	goto Crystal_Std_BugContestResults_DidNotLeaveMons_Call
 
-Crystal_Std_JackAskNumber1Text:
-	.string "Your knowledge is\n"
-	.string "impressive!\p"
-	.string "I like that!\p"
-	.string "Want to trade\n"
-	.string "battle tips?\p"
-	.string "I'll phone if I\n"
-	.string "get good info.\p"
-	.string "Would you tell me\n"
-	.string "your number?$"
-
-Crystal_Std_HueyAskNumber1Text:
-	.string "Cool! That's the\n"
-	.string "first time I've\l"
-	.string "lost in a while!\p"
-	.string "Hey, give me your\n"
-	.string "phone number.\p"
-	.string "You'd be fun to\n"
-	.string "battle, so I'll\p"
-	.string "call you when I\n"
-	.string "get stronger!$"
-
-Crystal_Std_GavenAskNumber1Text:
-	.string "Wow, you're tough.\n"
-	.string "I haven't battled\p"
-	.string "that seriously in\n"
-	.string "a long time.\p"
-	.string "Could I get your\n"
-	.string "phone number?\p"
-	.string "I'd like to battle\n"
-	.string "again when I heal\p"
-	.string "{STR_VAR_2} and the\n"
-	.string "rest of my team.$"
-
-Crystal_Std_JoseAskNumber1Text:
-	.string "If my {STR_VAR_2}\n"
-	.string "sees anything\p"
-	.string "pretty, it goes\n"
-	.string "and gets it.\p"
-	.string "Do you like pretty\n"
-	.string "things?\p"
-	.string "I could share if\n"
-	.string "it gets some more.\p"
-	.string "What's your phone\n"
-	.string "number? I'll call.\p"
-	.string "Don't expect a\n"
-	.string "whole lot, OK?$"
-
-Crystal_Std_JoeyAskNumber1Text:
-	.string "Listen, can I get\n"
-	.string "your phone number?\p"
-	.string "I'll ring you for\n"
-	.string "some battles.\p"
-	.string "I'm a rookie too, \n"
-	.string "so I think it'd be\l"
-	.string "a good motivator.$"
-
-Crystal_Std_WadeAskNumber1Text:
-	.string "You're awesome!\n"
-	.string "I like you!\p"
-	.string "I look for POKéMON\n"
-	.string "here every day.\p"
-	.string "When I'm in the\n"
-	.string "grass, I find all\l"
-	.string "kinds of BERRIES.\p"
-	.string "If you'd like,\n"
-	.string "I'll share some.\p"
-	.string "Could I get your\n"
-	.string "phone number?$"
-
-Crystal_Std_RalphAskNumber1Text:
-	.string "Don't young people\n"
-	.string "fish anymore?\p"
-	.string "I've seen rare\n"
-	.string "POKéMON while I've\l"
-	.string "been fishing…\p"
-	.string "You young people\n"
-	.string "like that, right?\p"
-	.string "Want to trade\n"
-	.string "phone numbers?\p"
-	.string "I'll let you know\n"
-	.string "if I see anything.$"
-
-Crystal_Std_AnthonyAskNumber1Text:
-	.string "By the way, I'm a\n"
-	.string "HIKER, so I often\p"
-	.string "go to mountains\n"
-	.string "and caves.\p"
-	.string "I occasionally see\n"
-	.string "rare POKéMON.\p"
-	.string "I could call you\n"
-	.string "the next time I\l"
-	.string "see one.\p"
-	.string "Feel like swapping\n"
-	.string "phone numbers?$"
-
-Crystal_Std_ToddAskNumber1Text:
-	.string "From here, I can\n"
-	.string "see GOLDENROD's\p"
-	.string "DEPT.STORE. They\n"
-	.string "have bargain sales\p"
-	.string "up on the rooftop\n"
-	.string "every so often.\p"
-	.string "Could I get your\n"
-	.string "phone number?\p"
-	.string "I'll call you when\n"
-	.string "they have a sale.$"
-
-Crystal_Std_IrwinAskNumber1Text:
-	.string "You're the best\n"
-	.string "I've ever battled!\p"
-	.string "Huh? You're the\n"
-	.string "one who saved all\l"
-	.string "the SLOWPOKE?\p"
-	.string "Well, no wonder I\n"
-	.string "couldn't beat you!\p"
-	.string "Would it be OK to\n"
-	.string "get your number?\p"
-	.string "I don't want to\n"
-	.string "miss anything you\l"
-	.string "do from now on!$"
-
-Crystal_Std_ArnieAskNumber1Text:
-	.string "Do you get the\n"
-	.string "feeling that there\p"
-	.string "are more rare\n"
-	.string "POKéMON around?\p"
-	.string "I'm positive there\n"
-	.string "are, so I look all\l"
-	.string "the time.\p"
-	.string "If I find one, I\n"
-	.string "want to share the\p"
-	.string "good news with\n"
-	.string "everyone I know.\p"
-	.string "I know! Give me\n"
-	.string "your phone number.$"
-
-Crystal_Std_AlanAskNumber1Text:
-	.string "Reading textbooks\n"
-	.string "is worthwhile\l"
-	.string "every so often.\p"
-	.string "When I'm reading\n"
-	.string "and walking, I\l"
-	.string "have to look down.\p"
-	.string "So I notice items\n"
-	.string "on the ground.\p"
-	.string "Next time I find\n"
-	.string "something, I'll\l"
-	.string "give it to you.\p"
-	.string "May I have your\n"
-	.string "phone number?$"
-
-Crystal_Std_ChadAskNumber1Text:
-	.string "Huh? Is that thing\n"
-	.string "a POKéDEX? Have\l"
-	.string "you met PROF.OAK?\p"
-	.string "Huh? You have? \n"
-	.string "That's way cool!\p"
-	.string "I have a dream of\n"
-	.string "becoming a POKéMON\p"
-	.string "researcher like\n"
-	.string "PROF.OAK.\p"
-	.string "May I please have\n"
-	.string "your phone number?\p"
-	.string "We should chat\n"
-	.string "about PROF.OAK.\p"
-	.string "I'm sure it will\n"
-	.string "be loads of fun!$"
-
-Crystal_Std_DerekAskNumber1Text:
-	.string "Oh, wow! PIKACHU!\n"
-	.string "It's so soft and\l"
-	.string "furry! How cute!\p"
-	.string "Let's be friends!\n"
-	.string "PIKACHU-lovers are\l"
-	.string "never bad people!\p"
-	.string "Let's chat about\n"
-	.string "PIKACHU!\p"
-	.string "Can I get your\n"
-	.string "phone number?$"
-
-Crystal_Std_TullyAskNumber1Text:
-	.string "Hey, you're trying\n"
-	.string "to be the ultimate\p"
-	.string "trainer too? Then\n"
-	.string "we're comrades!\p"
-	.string "If I find any more\n"
-	.string "items by the\p"
-	.string "water, I'll give\n"
-	.string "you some.\p"
-	.string "Just give me your\n"
-	.string "phone number.$"
-
-Crystal_Std_BrentAskNumber1Text:
-	.string "By the way, you're\n"
-	.string "a POKéMANIAC…\p"
-	.string "I can tell.\n"
-	.string "Yes, you are.\p"
-	.string "But your knowledge\n"
-	.string "is shallow still!\p"
-	.string "Do you know BILL?\n"
-	.string "He's an incredible\p"
-	.string "POKéMANIAC.\n"
-	.string "I revere him.\p"
-	.string "I'll teach you all\n"
-	.string "I know about BILL,\p"
-	.string "so leave me your\n"
-	.string "phone number.$"
-
-Crystal_Std_VanceAskNumber1Text:
-	.string "You know, you are\n"
-	.string "really strong.\p"
-	.string "But I don't want\n"
-	.string "to just slink off…\p"
-	.string "I know! Could I\n"
-	.string "get your number?\p"
-	.string "Let's meet up for\n"
-	.string "more battles!$"
-
-Crystal_Std_WiltonAskNumber1Text:
-	.string "Eh, our battle was\n"
-	.string "fun, I'd say…\p"
-	.string "When I'm fishing,\n"
-	.string "I sometimes snag\p"
-	.string "items that people\n"
-	.string "have dropped.\p"
-	.string "Do you want them?\n"
-	.string "What's the number?$"
-
-Crystal_Std_KenjiAskNumber1Text:
-	.string "Our battle was\n"
-	.string "remarkable!\p"
-	.string "I wish for some-\n"
-	.string "thing to remember\l"
-	.string "you by!\p"
-	.string "Perhaps your phone\n"
-	.string "number will do?\p"
-	.string "My training makes\n"
-	.string "it impossible to\l"
-	.string "chat much, but…$"
-
-Crystal_Std_ParryAskNumber1Text:
-	.string "Sheesh, the way\n"
-	.string "you attacked! That\p"
-	.string "was something! We\n"
-	.string "should meet again!\p"
-	.string "How about giving\n"
-	.string "me your number?$"
-
-Crystal_Std_JackAskNumber2Text:
-	.string "Want to trade\n"
-	.string "battle tips?\p"
-	.string "I'll phone if I\n"
-	.string "get good info.\p"
-	.string "Would you tell me\n"
-	.string "your number?$"
-
-Crystal_Std_HueyAskNumber2Text:
-	.string "Hey, give me your\n"
-	.string "phone number.\p"
-	.string "You'd be fun to\n"
-	.string "battle, so I'll\p"
-	.string "call you when I\n"
-	.string "get stronger!$"
-
-Crystal_Std_GavenAskNumber2Text:
-	.string "Could I get your\n"
-	.string "phone number?\p"
-	.string "I'd like to battle\n"
-	.string "again when I heal\p"
-	.string "{STR_VAR_2} and the\n"
-	.string "rest of my team.$"
-
-Crystal_Std_JoseAskNumber2Text:
-	.string "Do you like pretty\n"
-	.string "things?\p"
-	.string "I could share if\n"
-	.string "FARFETCH'D goes\l"
-	.string "and gets more.\p"
-	.string "What's your phone\n"
-	.string "number? I'll call.$"
-
-Crystal_Std_JoeyAskNumber2Text:
-	.string "Can I get your\n"
-	.string "phone number?\p"
-	.string "I don't want to\n"
-	.string "lose against you!\p"
-	.string "We have to battle\n"
-	.string "again, OK?$"
-
-Crystal_Std_WadeAskNumber2Text:
-	.string "When I'm in the\n"
-	.string "grass, I find all\l"
-	.string "kinds of BERRIES.\p"
-	.string "If you'd like,\n"
-	.string "I'll share some.\p"
-	.string "Could I get your\n"
-	.string "phone number?$"
-
-Crystal_Std_RalphAskNumber2Text:
-	.string "Hm? So you do want\n"
-	.string "me to phone if I\l"
-	.string "see rare POKéMON?$"
-
-Crystal_Std_AnthonyAskNumber2Text:
-	.string "I could call you\n"
-	.string "when I see some\l"
-	.string "rare POKéMON.\p"
-	.string "Feel like swapping\n"
-	.string "phone numbers?$"
-
-Crystal_Std_ToddAskNumber2Text:
-	.string "If you give me\n"
-	.string "your number, I'll\p"
-	.string "call you when they\n"
-	.string "have a sale.$"
-
-Crystal_Std_IrwinAskNumber2Text:
-	.string "You will tell me\n"
-	.string "your phone number?$"
-
-Crystal_Std_ArnieAskNumber2Text:
-	.string "I want to let\n"
-	.string "people know if I\l"
-	.string "see rare POKéMON.\p"
-	.string "Please give me\n"
-	.string "your phone number!$"
-
-Crystal_Std_AlanAskNumber2Text:
-	.string "If I find some-\n"
-	.string "thing, it's yours.\p"
-	.string "So may I have your\n"
-	.string "phone number?$"
-
-Crystal_Std_ChadAskNumber2Text:
-	.string "May I please have\n"
-	.string "your phone number?\p"
-	.string "We should chat\n"
-	.string "about PROF.OAK.\p"
-	.string "I'm sure it will\n"
-	.string "be loads of fun!$"
-
-Crystal_Std_DerekAskNumber2Text:
-	.string "Let's chat about\n"
-	.string "PIKACHU!\p"
-	.string "Can I get your\n"
-	.string "phone number?$"
-
-Crystal_Std_TullyAskNumber2Text:
-	.string "If I find any more\n"
-	.string "items by the\p"
-	.string "water, I'll give\n"
-	.string "you some.\p"
-	.string "Just give me your\n"
-	.string "phone number.$"
-
-Crystal_Std_BrentAskNumber2Text:
-	.string "I'll teach you all\n"
-	.string "I know about BILL,\p"
-	.string "so leave me your\n"
-	.string "phone number.$"
-
-Crystal_Std_VanceAskNumber2Text:
-	.string "I want to battle\n"
-	.string "tough trainers as\l"
-	.string "often as I can!\p"
-	.string "Could I get your\n"
-	.string "number?\p"
-	.string "Let's meet up for\n"
-	.string "more battles!$"
-
-Crystal_Std_WiltonAskNumber2Text:
-	.string "If I snag an item\n"
-	.string "while I'm fishing,\p"
-	.string "it's yours. What's\n"
-	.string "your number?$"
-
-Crystal_Std_KenjiAskNumber2Text:
-	.string "My training makes\n"
-	.string "chatting tough,\p"
-	.string "but will you take\n"
-	.string "down my number?$"
-
-Crystal_Std_ParryAskNumber2Text:
-	.string "So you want to\n"
-	.string "register my phone\p"
-	.string "number for a re-\n"
-	.string "match, huh?$"
-
-Crystal_Std_JackNumberAcceptedText:
-	.string "I'll call you if I\n"
-	.string "hear anything!$"
-
-Crystal_Std_HueyNumberAcceptedText:
-	.string "Hey, let's battle\n"
-	.string "again!$"
-
-Crystal_Std_GavenNumberAcceptedText:
-	.string "How should I beat\n"
-	.string "you? I'm tormented\p"
-	.string "by those thoughts\n"
-	.string "all the time…$"
-
-Crystal_Std_JoseNumberAcceptedText:
-	.string "I'll call you as\n"
-	.string "soon as I get\l"
-	.string "something pretty.$"
-
-Crystal_Std_JoeyNumberAcceptedText:
-	.string "I'll ring you\n"
-	.string "whenever I get the\l"
-	.string "urge to battle!$"
-
-Crystal_Std_WadeNumberAcceptedText:
-	.string "You'll hear from\n"
-	.string "me as soon as I\p"
-	.string "find anything that\n"
-	.string "you might like.$"
-
-Crystal_Std_RalphNumberAcceptedText:
-	.string "Yep, phone if I\n"
-	.string "see rare POKéMON.\p"
-	.string "Don't worry, I\n"
-	.string "won't forget!$"
-
-Crystal_Std_AnthonyNumberAcceptedText:
-	.string "Be patient. I'll\n"
-	.string "find some rare\l"
-	.string "POKéMON for you!$"
-
-Crystal_Std_ToddNumberAcceptedText:
-	.string "I check GOLDENROD\n"
-	.string "DEPT.STORE every\p"
-	.string "day, so I know\n"
-	.string "when there's a\l"
-	.string "sale.$"
-
-Crystal_Std_IrwinNumberAcceptedText:
-	.string "Wow! Gee, thanks!\n"
-	.string "Now I can call you\p"
-	.string "anytime, whether\n"
-	.string "anything's up or\p"
-	.string "not. You know,\n"
-	.string "just to chat!$"
-
-Crystal_Std_ArnieNumberAcceptedText:
-	.string "If I spot any\n"
-	.string "awesome POKéMON,\p"
-	.string "I'll be sure to\n"
-	.string "give you a call!$"
-
-Crystal_Std_AlanNumberAcceptedText:
-	.string "I'll call you as\n"
-	.string "soon as I find\p"
-	.string "something. You can\n"
-	.string "count on it!$"
-
-Crystal_Std_ChadNumberAcceptedText:
-	.string "You must listen to\n"
-	.string "PROF.OAK'S POKéMON\l"
-	.string "TALK, right?$"
-
-Crystal_Std_DerekNumberAcceptedText:
-	.string "PIKACHU is the\n"
-	.string "one! If anything\p"
-	.string "comes up, I'll\n"
-	.string "give you a jingle.$"
-
-Crystal_Std_TullyNumberAcceptedText:
-	.string "You'll be hearing\n"
-	.string "from me if I find\l"
-	.string "something good.$"
-
-Crystal_Std_BrentNumberAcceptedText:
-	.string "BILL--he's more\n"
-	.string "than amazing!\p"
-	.string "To be a POKéMANIAC\n"
-	.string "like him someday…\p"
-	.string "That's my dream.$"
-
-Crystal_Std_VanceNumberAcceptedText:
-	.string "Don't forget to\n"
-	.string "come see me when I\l"
-	.string "challenge you!$"
-
-Crystal_Std_WiltonNumberAcceptedText:
-	.string "If I snag anything\n"
-	.string "good, I'll be sure\l"
-	.string "to let you know.$"
-
-Crystal_Std_KenjiNumberAcceptedText:
-	.string "I must train\n"
-	.string "harder to become\l"
-	.string "the mightiest!$"
-
-Crystal_Std_ParryNumberAcceptedText:
-	.string "I'll call you\n"
-	.string "whenever I feel\l"
-	.string "like battling!$"
-
-Crystal_Std_JackNumberDeclinedText:
-	.string "Oh, OK. Too bad…\p"
-	.string "Well, if you ever\n"
-	.string "want my number,\l"
-	.string "come see me, OK?$"
-
-Crystal_Std_HueyNumberDeclinedText:
-	.string "Looks like you're\n"
-	.string "a wimp…$"
-
-Crystal_Std_GavenNumberDeclinedText:
-	.string "OK… I understand…\n"
-	.string "But if you change\p"
-	.string "your mind, give me\n"
-	.string "a shout anytime.$"
-
-Crystal_Std_JoseNumberDeclinedText:
-	.string "You sure? Well,\n"
-	.string "tell me if you\l"
-	.string "change your mind.$"
-
-Crystal_Std_JoeyNumberDeclinedText:
-	.string "Oh, all right…\p"
-	.string "But I won't lose\n"
-	.string "to you again!$"
-
-Crystal_Std_WadeNumberDeclinedText:
-	.string "Oh well. Don't be\n"
-	.string "shy if you want to\l"
-	.string "get my number.$"
-
-Crystal_Std_RalphNumberDeclinedText:
-	.string "Oh…\n"
-	.string "My own kids won't\p"
-	.string "even give me their\n"
-	.string "phone numbers…\p"
-	.string "Is that how young\n"
-	.string "people are today?$"
-
-Crystal_Std_AnthonyNumberDeclinedText:
-	.string "You're cold. I may\n"
-	.string "as well head to\l"
-	.string "the mountains…$"
-
-Crystal_Std_ToddNumberDeclinedText:
-	.string "Anyway…\p"
-	.string "If you're short on\n"
-	.string "money, take down\l"
-	.string "my number.\p"
-	.string "I'll call you when\n"
-	.string "there's a sale.$"
-
-Crystal_Std_IrwinNumberDeclinedText:
-	.string "Oh, but…\n"
-	.string "I'm not dangerous!\p"
-	.string "I just want to\n"
-	.string "call and chat\p"
-	.string "about everything\n"
-	.string "and nothing!$"
-
-Crystal_Std_ArnieNumberDeclinedText:
-	.string "Aww! I want to\n"
-	.string "tell someone about\l"
-	.string "my discoveries!$"
-
-Crystal_Std_AlanNumberDeclinedText:
-	.string "Oh… I thought it\n"
-	.string "would be a good\p"
-	.string "break to call you\n"
-	.string "when I'm studying…$"
-
-Crystal_Std_ChadNumberDeclinedText:
-	.string "Oh… I wish I had a\n"
-	.string "chance to meet\l"
-	.string "PROF.OAK…$"
-
-Crystal_Std_DerekNumberDeclinedText:
-	.string "You…\p"
-	.string "I bet you don't\n"
-	.string "even like PIKACHU…$"
-
-Crystal_Std_TullyNumberDeclinedText:
-	.string "Is that so? Then\n"
-	.string "I'll just have to\l"
-	.string "use them myself.$"
-
-Crystal_Std_BrentNumberDeclinedText:
-	.string "You're going to\n"
-	.string "regret it…\p"
-	.string "And I won't care…$"
-
-Crystal_Std_VanceNumberDeclinedText:
-	.string "A bird-user friend\n"
-	.string "isn't a bad thing\l"
-	.string "to have, I think…\p"
-	.string "Won't you\n"
-	.string "reconsider?$"
-
-Crystal_Std_WiltonNumberDeclinedText:
-	.string "All right… Come\n"
-	.string "back if you have a\l"
-	.string "change of heart.$"
-
-Crystal_Std_KenjiNumberDeclinedText:
-	.string "If you decide you\n"
-	.string "want my number,\l"
-	.string "come see me.$"
-
-Crystal_Std_ParryNumberDeclinedText:
-	.string "No? That's fine.\p"
-	.string "A definite no is\n"
-	.string "easy to take!\p"
-	.string "I'll be right here\n"
-	.string "when you're ready\l"
-	.string "for a rematch.$"
-
-Crystal_Std_JackPhoneFullText:
-	.string "Oh?\n"
-	.string "Your phone's full.\p"
-	.string "It can't register\n"
-	.string "my number.$"
-
-Crystal_Std_HueyPhoneFullText:
-	.string "Hey! Your phone's\n"
-	.string "already full!$"
-
-Crystal_Std_GavenPhoneFullText:
-	.string "Your phone's\n"
-	.string "memory is full.\p"
-	.string "You can't register\n"
-	.string "my number.$"
-
-Crystal_Std_JosePhoneFullText:
-	.string "Huh? Your phone\n"
-	.string "list is full.$"
-
-Crystal_Std_JoeyPhoneFullText:
-	.string "Huh, what? Your\n"
-	.string "phone's full.$"
-
-Crystal_Std_WadePhoneFullText:
-	.string "Your phone list\n"
-	.string "has no room for my\l"
-	.string "number.$"
-
-Crystal_Std_RalphPhoneFullText:
-	.string "Your phone's\n"
-	.string "memory is full.\p"
-	.string "It seems that\n"
-	.string "young people all\l"
-	.string "have POKéGEAR.$"
-
-Crystal_Std_AnthonyPhoneFullText:
-	.string "Your phone's full.\p"
-	.string "It can't register\n"
-	.string "my phone number.$"
-
-Crystal_Std_ToddPhoneFullText:
-	.string "Your phone doesn't\n"
-	.string "have enough memory\l"
-	.string "for more numbers.$"
-
-Crystal_Std_IrwinPhoneFullText:
-	.string "Your phone list is\n"
-	.string "already full…\p"
-	.string "You must be really\n"
-	.string "popular…$"
-
-Crystal_Std_ArniePhoneFullText:
-	.string "There's no space\n"
-	.string "for my number.\p"
-	.string "If you make room,\n"
-	.string "register me!$"
-
-Crystal_Std_AlanPhoneFullText:
-	.string "There's no room\n"
-	.string "for my number.$"
-
-Crystal_Std_ChadPhoneFullText:
-	.string "Your phone list is\n"
-	.string "completely full!$"
-
-Crystal_Std_DerekPhoneFullText:
-	.string "Wait a sec! Your\n"
-	.string "phone list's full!$"
-
-Crystal_Std_TullyPhoneFullText:
-	.string "Your phone list is\n"
-	.string "all filled up.\p"
-	.string "Come back if you\n"
-	.string "make room for me.$"
-
-Crystal_Std_BrentPhoneFullText:
-	.string "Huh? Your phone\n"
-	.string "list's full.\p"
-	.string "A POKéMANIAC has\n"
-	.string "to be more tidy!$"
-
-Crystal_Std_VancePhoneFullText:
-	.string "Your phone's out\n"
-	.string "of memory. Delete\l"
-	.string "a number for me!$"
-
-Crystal_Std_WiltonPhoneFullText:
-	.string "You can't register\n"
-	.string "another number.$"
-
-Crystal_Std_KenjiPhoneFullText:
-	.string "Your phone appears\n"
-	.string "to be full.\p"
-	.string "Come back later!$"
-
-Crystal_Std_ParryPhoneFullText:
-	.string "Oh? There's no\n"
-	.string "room to register\l"
-	.string "my phone number.$"
-
-Crystal_Std_JackRematchText:
-	.string "Hi, I was waiting\n"
-	.string "for you to show!\p"
-	.string "Let's get started\n"
-	.string "right away!$"
-
-Crystal_Std_HueyRematchText:
-	.string "Hey! I'm tired of\n"
-	.string "waiting for you!$"
-
-Crystal_Std_GavenRematchText:
-	.string "Hi! I've been\n"
-	.string "waiting for you!\p"
-	.string "This time, I'm\n"
-	.string "going to win!$"
-
-Crystal_Std_JoseRematchText:
-	.string "Tweet! Tweeeet!\p"
-	.string "Kept me waiting!\n"
-	.string "Go, FARFETCH'D!$"
-
-Crystal_Std_JoeyRematchText:
-	.string "I've been waiting!\n"
-	.string "Let's battle now!$"
-
-Crystal_Std_WadeRematchText:
-	.string "I was waiting for\n"
-	.string "you. Let's battle!$"
-
-Crystal_Std_RalphRematchText:
-	.string "Hey, kid!\p"
-	.string "No losing for me\n"
-	.string "this day!$"
-
-Crystal_Std_AnthonyRematchText:
-	.string "All righty, then!\p"
-	.string "My POKéMON and I\n"
-	.string "are raring to go!$"
-
-Crystal_Std_ToddRematchText:
-	.string "I waited for you!\n"
-	.string "I even cut back my\p"
-	.string "shopping to raise\n"
-	.string "my POKéMON better!$"
-
-Crystal_Std_ArnieRematchText:
-	.string "It's my turn to\n"
-	.string "win now!\p"
-	.string "I've turned over a\n"
-	.string "new leaf!$"
-
-Crystal_Std_AlanRematchText:
-	.string "I waited around\n"
-	.string "for you!\p"
-	.string "I'm thoroughly\n"
-	.string "prepared today!$"
-
-Crystal_Std_ChadRematchText:
-	.string "I've been waiting!\n"
-	.string "Let's battle now!$"
-
-Crystal_Std_TullyRematchText:
-	.string "I've been doing\n"
-	.string "more than just\p"
-	.string "fishing since we\n"
-	.string "last met.\p"
-	.string "You're in for a\n"
-	.string "big surprise!$"
-
-Crystal_Std_BrentRematchText:
-	.string "I've been waiting.\p"
-	.string "Look, check out my\n"
-	.string "POKéMON!$"
-
-Crystal_Std_VanceRematchText:
-	.string "Am I happy to see\n"
-	.string "you! I won't lose!$"
-
-Crystal_Std_WiltonRematchText:
-	.string "Argh! You startled\n"
-	.string "POLIWAG into\l"
-	.string "fleeing again!$"
-
-Crystal_Std_ParryRematchText:
-	.string "Hey, here comes\n"
-	.string "the kid! Let's go!\p"
-	.string "Ready for my usual\n"
-	.string "no-brainer, all-\l"
-	.string "out offense?$"
-
-Crystal_Std_JoseGiftText:
-	.string "Kept me waiting!\n"
-	.string "Look, this is it!\p"
-	.string "See? Isn't it some\n"
-	.string "kind of pretty?$"
-
-Crystal_Std_WadeGiftText:
-	.string "Good to see you!\n"
-	.string "See? This is what\p"
-	.string "I found.\n"
-	.string "It's for you!$"
-
-Crystal_Std_AlanGiftText:
-	.string "This, this! This\n"
-	.string "is yours! Ta-da!$"
-
-Crystal_Std_DerekGiftText:
-	.string "I've been looking\n"
-	.string "for you! Here, see\l"
-	.string "this? This is it!\p"
-	.string "I'm certain your\n"
-	.string "PIKACHU will love\l"
-	.string "my gift too!$"
-
-Crystal_Std_TullyGiftText:
-	.string "Hey, there you\n"
-	.string "are!\p"
-	.string "Here's a gift, as\n"
-	.string "promised!$"
-
-Crystal_Std_WiltonGiftText:
-	.string "So here you are.\p"
-	.string "See this?\n"
-	.string "I snagged it just\p"
-	.string "a little while\n"
-	.string "ago. It's yours.$"
-
-Crystal_Std_KenjiGiftText:
-	.string "I wish to thank\n"
-	.string "you, {PLAYER}!\p"
-	.string "I've been training\n"
-	.string "all alone…\p"
-	.string "I was happy that\n"
-	.string "you cared to call…\p"
-	.string "I want you to have\n"
-	.string "this!$"
-
-Crystal_Std_HueyPackFullText:
-	.string "Oh… Your PACK's\n"
-	.string "full. I'll give it\l"
-	.string "to you later.$"
-
-Crystal_Std_JosePackFullText:
-	.string "Huh? You don't\n"
-	.string "have anywhere to\p"
-	.string "put this. Better\n"
-	.string "come back for it.$"
-
-Crystal_Std_JoeyPackFullText:
-	.string "Hey, wait! Your\n"
-	.string "PACK is stuffed!\p"
-	.string "Well, we'll leave\n"
-	.string "it till next time.$"
-
-Crystal_Std_WadePackFullText:
-	.string "Oops, your PACK's\n"
-	.string "full. Too bad.\p"
-	.string "You should come\n"
-	.string "back for it later.$"
-
-Crystal_Std_AlanPackFullText:
-	.string "Whoops!\p"
-	.string "You can't carry\n"
-	.string "any more items!\p"
-	.string "I'll hold it until\n"
-	.string "next time.$"
-
-Crystal_Std_DerekPackFullText:
-	.string "Uh-oh, too bad.\n"
-	.string "You don't have any\p"
-	.string "room. Be sure to\n"
-	.string "get it later.$"
-
-Crystal_Std_TullyPackFullText:
-	.string "Your PACK's full?\p"
-	.string "Come back later--\n"
-	.string "that'll do it.$"
-
-Crystal_Std_VancePackFullText:
-	.string "Oh, too bad. You\n"
-	.string "don't have room.\p"
-	.string "I'll give it to\n"
-	.string "you next time!$"
-
-Crystal_Std_WiltonPackFullText:
-	.string "Your PACK's full?\p"
-	.string "I'll give it to\n"
-	.string "you later.$"
-
-Crystal_Std_KenjiPackFullText:
-	.string "Your strength will\n"
-	.string "not let you carry\p"
-	.string "another thing!\n"
-	.string "I will hold this\p"
-	.string "till you lighten\n"
-	.string "your PACK!$"
-
-Crystal_Std_ParryPackFullText:
-	.string "Your PACK looks\n"
-	.string "stuffed full!\p"
-	.string "You can't have\n"
-	.string "this now.$"
-
-Crystal_Std_HueyRematchGiftText:
-	.string "Man! You're as\n"
-	.string "tough as ever!\p"
-	.string "I've battled you\n"
-	.string "over and over, but\p"
-	.string "{PLAYER}, I haven't\n"
-	.string "won once.\p"
-	.string "I bought tons of\n"
-	.string "items to toughen\p"
-	.string "up my POKéMON, but\n"
-	.string "to no avail…\p"
-	.string "Items alone aren't\n"
-	.string "the answer.\p"
-	.string "That must be what\n"
-	.string "it is…\p"
-	.string "Here, take this,\n"
-	.string "{PLAYER}.\p"
-	.string "I won't be needing\n"
-	.string "it anymore…$"
-
-Crystal_Std_JoeyRematchGiftText:
-	.string "And yet another\n"
-	.string "loss…\p"
-	.string "No doubt about\n"
-	.string "it--you're tough.\p"
-	.string "Being beaten this\n"
-	.string "often actually\l"
-	.string "feels good now!\p"
-	.string "Here, take this. \n"
-	.string "Use it to get even\p"
-	.string "tougher. That will\n"
-	.string "toughen me up too!$"
-
-Crystal_Std_VanceRematchGiftText:
-	.string "You are really,\n"
-	.string "really strong!\p"
-	.string "Thanks for taking\n"
-	.string "me on so often--I\p"
-	.string "learned a whole\n"
-	.string "lot from you.\p"
-	.string "I know! This will\n"
-	.string "do as my thanks!$"
-
-Crystal_Std_ParryRematchGiftText:
-	.string "Well, you're\n"
-	.string "special all right.\p"
-	.string "If only I'd begun\n"
-	.string "POKéMON when I was\l"
-	.string "a tad younger…\p"
-	.string "I want you to work\n"
-	.string "and succeed for\p"
-	.string "the both of us.\n"
-	.string "So take this, OK?$"
-
-Crystal_Std_BeverlyAskNumber1Text:
-	.string "Your MARILL is so\n"
-	.string "cute and adorable!\p"
-	.string "You love POKéMON\n"
-	.string "just like I do!\p"
-	.string "Want to trade\n"
-	.string "phone numbers?\p"
-	.string "Let's chat! It'll\n"
-	.string "be so much fun!$"
-
-Crystal_Std_BethAskNumber1Text:
-	.string "It's been a while\n"
-	.string "since I lost…\p"
-	.string "You're very good\n"
-	.string "at battling.\p"
-	.string "We should battle\n"
-	.string "again sometime.\p"
-	.string "By challenging a\n"
-	.string "tough trainer like\p"
-	.string "you, I think I can\n"
-	.string "get better too.\p"
-	.string "So how about it?\p"
-	.string "Would you give me\n"
-	.string "your phone number?$"
-
-Crystal_Std_ReenaAskNumber1Text:
-	.string "Not bad…\n"
-	.string "It's something to\p"
-	.string "beat me, even by\n"
-	.string "an unlikely fluke…\p"
-	.string "I like you! Give\n"
-	.string "me your number!\p"
-	.string "You can be my\n"
-	.string "practice partner!$"
-
-Crystal_Std_LizAskNumber1Text:
-	.string "Oh? You're on a\n"
-	.string "big journey to see\l"
-	.string "the sights? Neat!\p"
-	.string "Let's be friends!\n"
-	.string "Can I have your\l"
-	.string "phone number?\p"
-	.string "I want to hear\n"
-	.string "about everything\l"
-	.string "you've seen!$"
-
-Crystal_Std_GinaAskNumber1Text:
-	.string "Whenever I see a\n"
-	.string "strong trainer, I\p"
-	.string "want to be their\n"
-	.string "cheerleader.\p"
-	.string "When I'm on my\n"
-	.string "walk, I sometimes\l"
-	.string "pick up items.\p"
-	.string "If I get anything,\n"
-	.string "you can have it!\p"
-	.string "Want to give me\n"
-	.string "your number?\p"
-	.string "I'll call as soon\n"
-	.string "as I get anything.$"
-
-Crystal_Std_DanaAskNumber1Text:
-	.string "You're really good\n"
-	.string "at POKéMON!\p"
-	.string "Boys give me items\n"
-	.string "after battles, but\p"
-	.string "sometimes they\n"
-	.string "give me too much.\p"
-	.string "Next time, I can\n"
-	.string "share some if you\p"
-	.string "want. Let me get\n"
-	.string "your phone number.$"
-
-Crystal_Std_TiffanyAskNumber1Text:
-	.string "Hi! You like\n"
-	.string "CLEFAIRY too?\p"
-	.string "They're so very\n"
-	.string "cute, aren't they?\p"
-	.string "I think we can be\n"
-	.string "good friends!\p"
-	.string "I want to know\n"
-	.string "your phone number!\p"
-	.string "Let's talk about\n"
-	.string "CLEFAIRY!$"
-
-Crystal_Std_ErinAskNumber1Text:
-	.string "It really made me\n"
-	.string "angry to lose.\p"
-	.string "I'll have to train\n"
-	.string "much harder…\p"
-	.string "Here's my number.\n"
-	.string "I'm ERIN--don't\p"
-	.string "forget! Want to\n"
-	.string "battle me again?$"
-
-Crystal_Std_BeverlyAskNumber2Text:
-	.string "Your MARILL is so\n"
-	.string "cute and adorable!\p"
-	.string "We should chat, it\n"
-	.string "will be fun.\p"
-	.string "Can I have your\n"
-	.string "phone number?$"
-
-Crystal_Std_BethAskNumber2Text:
-	.string "By challenging a\n"
-	.string "tough trainer like\p"
-	.string "you, I think I can\n"
-	.string "get better too.\p"
-	.string "So how about it?\p"
-	.string "Would you give me\n"
-	.string "your phone number?$"
-
-Crystal_Std_ReenaAskNumber2Text:
-	.string "Give me your phone\n"
-	.string "number!\p"
-	.string "You are going to\n"
-	.string "be my practice\l"
-	.string "partner!$"
-
-Crystal_Std_LizAskNumber2Text:
-	.string "Let's be friends!\n"
-	.string "Can I have your\l"
-	.string "phone number?\p"
-	.string "I want to hear\n"
-	.string "about everything\l"
-	.string "you've seen!$"
-
-Crystal_Std_GinaAskNumber2Text:
-	.string "If I find an item,\n"
-	.string "you can have it!\p"
-	.string "Want to give me\n"
-	.string "your number?$"
-
-Crystal_Std_DanaAskNumber2Text:
-	.string "I'll share my\n"
-	.string "gifts with you.\p"
-	.string "Let me get your\n"
-	.string "phone number.$"
-
-Crystal_Std_TiffanyAskNumber2Text:
-	.string "I want to know\n"
-	.string "your phone number!\p"
-	.string "Let's talk about\n"
-	.string "CLEFAIRY!$"
-
-Crystal_Std_ErinAskNumber2Text:
-	.string "I want to battle\n"
-	.string "with you again.\p"
-	.string "Do you want to\n"
-	.string "exchange numbers?$"
-
-Crystal_Std_BeverlyNumberAcceptedText:
-	.string "To be honest, I\n"
-	.string "want a MARILL.\p"
-	.string "But I make do with\n"
-	.string "my cute SNUBBULL.$"
-
-Crystal_Std_BethNumberAcceptedText:
-	.string "Let's battle again\n"
-	.string "sometime!$"
-
-Crystal_Std_ReenaNumberAcceptedText:
-	.string "Don't be too proud\n"
-	.string "about beating me!\p"
-	.string "It was a fluke!$"
-
-Crystal_Std_LizNumberAcceptedText:
-	.string "I'll telephone you\n"
-	.string "if I hear anything\l"
-	.string "interesting.$"
-
-Crystal_Std_GinaNumberAcceptedText:
-	.string "I'll call as soon\n"
-	.string "as I get anything!$"
-
-Crystal_Std_DanaNumberAcceptedText:
-	.string "Next time a boy\n"
-	.string "gives me something\p"
-	.string "after a battle,\n"
-	.string "I'll share some!\p"
-	.string "Does that make me\n"
-	.string "bad?$"
-
-Crystal_Std_TiffanyNumberAcceptedText:
-	.string "Isn't my CLEFAIRY\n"
-	.string "super-adorable?$"
-
-Crystal_Std_ErinNumberAcceptedText:
-	.string "I'll remember to\n"
-	.string "call when I want\l"
-	.string "to battle again!$"
-
-Crystal_Std_BeverlyNumberDeclinedText:
-	.string "Oh… That's\n"
-	.string "disappointing…\p"
-	.string "Goodbye, MARILL…$"
-
-Crystal_Std_BethNumberDeclinedText:
-	.string "That's too bad…\p"
-	.string "Let me know if you\n"
-	.string "change your mind.$"
-
-Crystal_Std_ReenaNumberDeclinedText:
-	.string "I don't believe\n"
-	.string "it! You're going\l"
-	.string "to regret this!$"
-
-Crystal_Std_LizNumberDeclinedText:
-	.string "Aww… You won't be\n"
-	.string "my friend?$"
-
-Crystal_Std_GinaNumberDeclinedText:
-	.string "Is that so? Well,\n"
-	.string "I'll still be\l"
-	.string "rooting for you!$"
-
-Crystal_Std_DanaNumberDeclinedText:
-	.string "Aww, you don't\n"
-	.string "want anything?\p"
-	.string "But it's all for\n"
-	.string "free…$"
-
-Crystal_Std_TiffanyNumberDeclinedText:
-	.string "Aww… Oh well.\n"
-	.string "Look for me if you\p"
-	.string "want to talk about\n"
-	.string "CLEFAIRY.$"
-
-Crystal_Std_ErinNumberDeclinedText:
-	.string "Oh… I'm sad…\n"
-	.string "If you do want to\p"
-	.string "battle, come see\n"
-	.string "ERIN--that's me!$"
-
-Crystal_Std_BeverlyPhoneFullText:
-	.string "Oh? Your phone's\n"
-	.string "memory is full.$"
-
-Crystal_Std_BethPhoneFullText:
-	.string "Oh no. Your phone\n"
-	.string "is out of memory.$"
-
-Crystal_Std_ReenaPhoneFullText:
-	.string "What? Your phone\n"
-	.string "list has no room!$"
-
-Crystal_Std_LizPhoneFullText:
-	.string "Wait! Your phone\n"
-	.string "list is filled up!$"
-
-Crystal_Std_GinaPhoneFullText:
-	.string "But your phone is\n"
-	.string "all filled up!$"
-
-Crystal_Std_DanaPhoneFullText:
-	.string "But your phone's\n"
-	.string "out of memory!$"
-
-Crystal_Std_TiffanyPhoneFullText:
-	.string "Oh? Your phone\n"
-	.string "registry is full.$"
-
-Crystal_Std_ErinPhoneFullText:
-	.string "Oh no. Your phone\n"
-	.string "is all filled up.$"
-
-Crystal_Std_BethRematchText:
-	.string "You sure kept me\n"
-	.string "waiting! Let's go!$"
-
-Crystal_Std_ReenaRematchText:
-	.string "What took you?\n"
-	.string "Start right away!$"
-
-Crystal_Std_LizRematchText:
-	.string "You're late! Let's\n"
-	.string "get started now!$"
-
-Crystal_Std_GinaRematchText:
-	.string "I've been waiting!\p"
-	.string "I've gotten a bit\n"
-	.string "better at this!$"
-
-Crystal_Std_DanaRematchText:
-	.string "You're really\n"
-	.string "late!\p"
-	.string "I'm eager to get\n"
-	.string "going!$"
-
-Crystal_Std_TiffanyRematchText:
-	.string "There you are!\p"
-	.string "CLEFAIRY, I want\n"
-	.string "you to try hard!$"
-
-Crystal_Std_ErinRematchText:
-	.string "Yay! I waited!\n"
-	.string "Let's start now!$"
-
-Crystal_Std_BeverlyGiftText:
-	.string "Oh? {PLAYER}? \n"
-	.string "I waited here for\p"
-	.string "you. I brought you\n"
-	.string "a little gift.$"
-
-Crystal_Std_GinaGiftText:
-	.string "So you're finally\n"
-	.string "here!\p"
-	.string "I think this will\n"
-	.string "make you happy.$"
-
-Crystal_Std_DanaGiftText:
-	.string "Hi! Are you here\n"
-	.string "for your gift?\p"
-	.string "This should really\n"
-	.string "make your day!$"
-
-Crystal_Std_TiffanyGiftText:
-	.string "You took a long\n"
-	.string "time. See this?\p"
-	.string "Isn't it cute?\n"
-	.string "It's a PINK BOW.$"
-
-Crystal_Std_BeverlyPackFullText:
-	.string "Oh?\n"
-	.string "You have no room.\p"
-	.string "Please come back\n"
-	.string "for it later.$"
-
-Crystal_Std_GinaPackFullText:
-	.string "Your PACK looks\n"
-	.string "completely full.\p"
-	.string "I'll have to hold\n"
-	.string "on to this.$"
-
-Crystal_Std_DanaPackFullText:
-	.string "Where are you\n"
-	.string "going to put this?\p"
-	.string "I'll keep it, so\n"
-	.string "come get it later!$"
-
-Crystal_Std_TiffanyPackFullText:
-	.string "Uh-oh. Your PACK\n"
-	.string "is crammed full.$"
-
-Crystal_Std_ErinPackFullText:
-	.string "That's too bad!\n"
-	.string "You have no room…\p"
-	.string "I'll give it to\n"
-	.string "you another time.$"
-
-Crystal_Std_ErinRematchGiftText:
-	.string "Aww… I lost again!\p"
-	.string "I wonder how many\n"
-	.string "times that is…\p"
-	.string "Thanks for coming!\n"
-	.string "Here's a present!$"
-
-Crystal_Std_CoinVendor_IntroText:
-	.string "Do you need some\n"
-	.string "game coins?\p"
-	.string "It costs ¥1000 for\n"
-	.string "50 coins. Do you\l"
-	.string "want some?$"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Crystal_Std_CoinVendor_IntroScript_loop::
 	@ TODO: special DisplayMoneyAndCoinBalance
@@ -6232,26 +4970,13 @@ Crystal_Std_CoinVendor_IntroScript_loop_Call::
 	goto_if_eq Crystal_Std_CoinVendor_IntroScript_Buy500_Call
 	goto Crystal_Std_CoinVendor_IntroScript_Cancel_Call
 
-Crystal_Std_HappinessText1:
-	.string "You haven't tamed\n"
-	.string "your POKéMON.\p"
-	.string "If you aren't\n"
-	.string "nice, it'll pout.$"
 
-Crystal_Std_HappinessText2:
-	.string "POKéMON get more\n"
-	.string "friendly if you\p"
-	.string "spend time with\n"
-	.string "them.$"
 
 Crystal_Std_BugContestResults_CopyContestantsToResults_skip2_Call::
 	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_3A, Crystal_Std_BugContestResults_CopyContestantsToResults_skip3_Call
 	clearflag FLAG_BUG_CATCHING_CONTESTANT_3B
 	goto Crystal_Std_BugContestResults_CopyContestantsToResults_skip3_Call
 
-Crystal_Std_ContestResults_JoinUsNextTimeText:
-	.string "Please join us for\n"
-	.string "the next Contest!$"
 
 Crystal_Std_BugContestResults_DidNotLeaveMons::
 	specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest
@@ -6264,11 +4989,6 @@ Crystal_Std_BugContestResults_DidNotLeaveMons::
 	waitbuttonpress
 	goto Crystal_Std_BugContestResults_CleanUp
 
-Crystal_Std_ContestResults_ReturnPartyText:
-	.string "We'll return the\n"
-	.string "POKéMON we kept\p"
-	.string "for you.\n"
-	.string "Here you go!$"
 
 Crystal_Std_BugContestResults_DidNotLeaveMons_Call::
 	specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest
@@ -6394,11 +5114,6 @@ Crystal_Std_BugContestResults_CleanUp::
 	releaseall
 	end
 
-Crystal_Std_ContestResults_PartyFullText:
-	.string "Your party's full,\n"
-	.string "so the POKéMON was\p"
-	.string "sent to your BOX\n"
-	.string "in BILL's PC.$"
 
 Crystal_Std_BugContestResults_CleanUp_Call::
 	closemessage
@@ -6444,17 +5159,8 @@ Crystal_Std_CoinVendor_IntroScript_NotEnoughMoney::
 	releaseall
 	end
 
-Crystal_Std_CoinVendor_Buy50CoinsText:
-	.string "Thank you!\n"
-	.string "Here are 50 coins.$"
 
-Crystal_Std_CoinVendor_Buy500CoinsText:
-	.string "Thank you! Here\n"
-	.string "are 500 coins.$"
 
-Crystal_Std_CoinVendor_CancelText:
-	.string "No coins for you?\n"
-	.string "Come again!$"
 
 Crystal_Std_CoinVendor_IntroScript_CoinCaseFull_Call::
 	message Crystal_Std_CoinVendor_CoinCaseFullText
@@ -6475,13 +5181,7 @@ Crystal_Std_BugContestResults_CopyContestantsToResults_skip4_Call::
 	clearflag FLAG_BUG_CATCHING_CONTESTANT_5B
 	goto Crystal_Std_BugContestResults_CopyContestantsToResults_skip5_Call
 
-Crystal_Std_CoinVendor_CoinCaseFullText:
-	.string "Whoops! Your COIN\n"
-	.string "CASE is full.$"
 
-Crystal_Std_CoinVendor_NotEnoughMoneyText:
-	.string "You don't have\n"
-	.string "enough money.$"
 
 Crystal_Std_BugContestResults_CopyContestantsToResults_skip5_Call::
 	goto_if_set FLAG_BUG_CATCHING_CONTESTANT_6A, Crystal_Std_BugContestResults_CopyContestantsToResults_skip6_Call

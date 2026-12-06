@@ -683,6 +683,7 @@ gStdScripts_End:: @ 81DC2CC
 	.include "data/scripts/crystal_init_events.inc"
 	.include "data/scripts/crystal_std_scripts.inc"
 	.include "data/scripts/crystal_script_support.inc"
+	.include "data/text/crystal_text.inc"
 
 ClearPokepicAndTextboxForEarlyScriptExit::
 	special PrintNullStringAndClearPokemonPicWindow
@@ -1132,6 +1133,7 @@ EventScript_ElevatorButton::
 	.include "data/scripts/repel.inc"
 	.include "data/scripts/safari_zone.inc"
 	.include "data/scripts/bug_catching_contest.inc"
+	.include "data/scripts/crystal_move_tutor.inc"
 	.include "data/scripts/roulette.inc"
 	.include "data/text/pokedex_rating.inc"
 	.include "data/text/lottery_corner.inc"

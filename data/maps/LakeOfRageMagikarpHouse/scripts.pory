@@ -70,33 +70,7 @@ LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ExplainedHistory::
 	releaseall
 	end
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_LakeOfRageHistory:
-	.string "LAKE OF RAGE is\n"
-	.string "actually a crater\p"
-	.string "made by rampaging\n"
-	.string "GYARADOS.\p"
-	.string "The crater filled\n"
-	.string "up with rainwater\p"
-	.string "and the LAKE was\n"
-	.string "formed.\p"
-	.string "That's the story\n"
-	.string "passed on from my\p"
-	.string "Grandpa's great-\n"
-	.string "great-grandpa.\p"
-	.string "It used to be that\n"
-	.string "you could catch\p"
-	.string "lively MAGIKARP\n"
-	.string "there, but…\p"
-	.string "I don't understand\n"
-	.string "what's happening.$"
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_Memento:
-	.string "Wow! This one is\n"
-	.string "outstanding!\p"
-	.string "I tip my hat to\n"
-	.string "you!\p"
-	.string "Take this as a\n"
-	.string "memento!$"
 
 LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NoRoom::
 	closemessage
@@ -104,17 +78,7 @@ LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NoRoom::
 	releaseall
 	end
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_Bonus:
-	.string "The record is the\n"
-	.string "important thing.\p"
-	.string "Think of that as\n"
-	.string "a bonus!$"
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_YouHaveAMagikarp:
-	.string "Ah, you have a\n"
-	.string "MAGIKARP! Let's\p"
-	.string "see how big that\n"
-	.string "baby is.$"
 
 LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NotMagikarp::
 	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_NotMagikarp
@@ -140,42 +104,10 @@ LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_TooShort::
 	releaseall
 	end
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_WorldsLargestMagikarp:
-	.string "LAKE OF RAGE is\n"
-	.string "back to normal.\p"
-	.string "The MAGIKARP have\n"
-	.string "returned.\p"
-	.string "I may yet realize\n"
-	.string "my dream of see-\l"
-	.string "ing the world's\l"
-	.string "largest MAGIKARP.\p"
-	.string "Do you have a ROD?\n"
-	.string "Please help me if\l"
-	.string "you do.$"
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_MenInBlack:
-	.string "The LAKE hasn't\n"
-	.string "been normal since\p"
-	.string "those men wearing\n"
-	.string "black arrived.$"
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_NotMagikarp:
-	.string "What? That's not a\n"
-	.string "MAGIKARP!$"
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_Refused:
-	.string "Oh… So you didn't\n"
-	.string "get one good\p"
-	.string "enough to show me?\n"
-	.string "Maybe next time.$"
 
-LakeOfRageMagikarpHouse_MagikarpLengthRaterText_TooShort:
-	.string "Wow! This one is\n"
-	.string "outstanding!\p"
-	.string "…I wish I could\n"
-	.string "say that, but I've\p"
-	.string "seen a bigger one\n"
-	.string "before.$"
 
 LakeOfRageMagikarpHouse_MagikarpHouseBookshelf::
 	lockall

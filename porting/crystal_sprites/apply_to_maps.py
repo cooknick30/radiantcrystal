@@ -43,6 +43,8 @@ for rep in sorted(os.listdir('porting/crystal_port/reports')):
         i, script, sprite, old = int(m.group(1)), m.group(2), m.group(3), m.group(4)
         gfx = cm.OBJECT_SPRITES.get((label, script)) or cm.OBJECT_SPRITES.get((label, i)) or cm.SPRITES.get(sprite)
         o = objs[i - 1] if i - 1 < len(objs) else None
+        if gfx and o is not None and o.get('graphics_id') == 'OBJ_EVENT_GFX_' + gfx:
+            return ''  # already applied
         if not gfx or o is None or o.get('graphics_id') != old:
             left += 1
             return m.group(0)

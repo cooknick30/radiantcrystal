@@ -6,17 +6,11 @@ mapscripts CinnabarPokecenter1F_MapScripts {
 }
 
 script CinnabarPokecenter1FCooltrainerFScript {
-    msgbox("CINNABAR GYM's\n"
-           "BLAINE apparently\p"
-           "lives alone in the\n"
-           "SEAFOAM ISLANDS\l"
-           "cave…", MSGBOX_NPC)
+    msgbox(CinnabarPokecenter1F_Text_CinnabarPokecenter1FCooltrainerFText, MSGBOX_NPC)
 }
 
 script CinnabarPokecenter1FFisherScript {
-    msgbox("It's been a year\n"
-           "since the volcano\l"
-           "erupted.", MSGBOX_NPC)
+    msgbox(CinnabarPokecenter1F_Text_CinnabarPokecenter1FFisherText, MSGBOX_NPC)
 }
 
 raw `

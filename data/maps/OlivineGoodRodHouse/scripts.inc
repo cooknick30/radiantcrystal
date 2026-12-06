@@ -31,17 +31,6 @@ OlivineGoodRodHouse_GoodRodGuru_AlreadyGotItem::
 	releaseall
 	end
 
-OlivineGoodRodHouse_OfferGoodRodText:
-	.string "OLIVINE is on the\n"
-	.string "sea!\p"
-	.string "And if it's on the\n"
-	.string "sea, there are\l"
-	.string "bound to be fish!\p"
-	.string "I've fished here\n"
-	.string "for 30 years.\p"
-	.string "Would you like to\n"
-	.string "face the sea and\l"
-	.string "fish?$"
 
 OlivineGoodRodHouse_GoodRodGuru_DontWantIt::
 	message OlivineGoodRodHouse_DontWantGoodRodText
@@ -50,23 +39,3 @@ OlivineGoodRodHouse_GoodRodGuru_DontWantIt::
 	closemessage
 	releaseall
 	end
-
-OlivineGoodRodHouse_GiveGoodRodText:
-	.string "Ah, hahah!\n"
-	.string "We have ourselves\l"
-	.string "a new angler!$"
-
-OlivineGoodRodHouse_GaveGoodRodText:
-	.string "Fish aren't found\n"
-	.string "in the sea alone.\p"
-	.string "They go wherever\n"
-	.string "there is water.$"
-
-OlivineGoodRodHouse_HaveGoodRodText:
-	.string "How are things?\n"
-	.string "Land the big one?$"
-
-OlivineGoodRodHouse_DontWantGoodRodText:
-	.string "Whaaat? You don't\n"
-	.string "like to fish!?\l"
-	.string "Incomprehensible!$"

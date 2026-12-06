@@ -6,15 +6,9 @@ mapscripts Route34_IlexEastGatehouse_MapScripts {
 }
 
 script IlexForestAzaleaGateOfficerScript {
-    msgbox("ILEX FOREST is\n"
-           "big. Be careful!\l"
-           "Don't get lost.", MSGBOX_NPC)
+    msgbox(IlexForestAzaleaGate_Text_IlexForestAzaleaGateOfficerText, MSGBOX_NPC)
 }
 
 script IlexForestAzaleaGateGrannyScript {
-    msgbox("The FOREST is\n"
-           "watched over by\l"
-           "its protector.\p"
-           "Stay out of\n"
-           "mischief!", MSGBOX_NPC)
+    msgbox(IlexForestAzaleaGate_Text_IlexForestAzaleaGateGrannyText, MSGBOX_NPC)
 }

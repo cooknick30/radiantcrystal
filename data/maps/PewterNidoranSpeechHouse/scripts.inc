@@ -3,7 +3,7 @@ PewterNidoranSpeechHouse_MapScripts::
 
 
 PewterNidoranSpeechHouseSuperNerdScript::
-	msgbox PewterNidoranSpeechHouseSuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox PewterNidoranSpeechHouse_Text_PewterNidoranSpeechHouseSuperNerdText, MSGBOX_NPC
 	return
 
 
@@ -16,9 +16,3 @@ PewterNidoranSpeechHouse_PewterNidoran::
 	closemessage
 	releaseall
 	end
-
-PewterNidoranSpeechHouse_PewterNidoranText:
-	.string "NIDORAN: Gau gau!$"
-
-PewterNidoranSpeechHouseSuperNerdScript_Text_0:
-	.string "NIDORAN, shake!$"

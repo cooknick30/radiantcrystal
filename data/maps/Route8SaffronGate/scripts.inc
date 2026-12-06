@@ -3,12 +3,6 @@ Route8SaffronGate_MapScripts::
 
 
 Route8SaffronGateOfficerScript::
-	msgbox Route8SaffronGateOfficerScript_Text_0, MSGBOX_NPC
+	msgbox Route8SaffronGate_Text_Route8SaffronGateOfficerText, MSGBOX_NPC
 	return
 
-
-Route8SaffronGateOfficerScript_Text_0:
-	.string "Have you been to\n"
-	.string "LAVENDER TOWN?\p"
-	.string "There's a tall\n"
-	.string "RADIO TOWER there.$"

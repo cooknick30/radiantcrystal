@@ -126,12 +126,12 @@
   "coord_events": [],
   "bg_events": [
     {
-      "type": "sign",
+      "type": "hidden_item",
       "x": 3,
       "y": 8,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeruleanGymHiddenMachinePart"
+      "elevation": 3,
+      "item": "ITEM_MACHINE_PART",
+      "flag": "FLAG_FOUND_MACHINE_PART_IN_CERULEAN_GYM"
     },
     {
       "type": "sign",

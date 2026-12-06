@@ -6,23 +6,11 @@ mapscripts PewterPokecenter1F_MapScripts {
 }
 
 script PewterPokecenter1FTeacherScript {
-    msgbox("…Yeah, and the\n"
-           "GYM in CINNABAR's\p"
-           "gone. I was really\n"
-           "amazed.\p"
-           "…Yes? I'm on the\n"
-           "phone. Go away!", MSGBOX_NPC)
+    msgbox(PewterPokecenter1F_Text_PewterPokecenter1FTeacherText, MSGBOX_NPC)
 }
 
 script PewterPokecenter1FBugCatcherScript {
-    msgbox("Most POKéMON get\n"
-           "drowsy if they\p"
-           "hear a JIGGLYPUFF\n"
-           "singing.\p"
-           "There are several\n"
-           "moves that can be\p"
-           "used only while a\n"
-           "POKéMON is asleep.", MSGBOX_NPC)
+    msgbox(PewterPokecenter1F_Text_PewterPokecenter1FBugCatcherText, MSGBOX_NPC)
 }
 
 raw `
@@ -40,9 +28,6 @@ PewterPokecenter1F_PewterJigglypuff::
 	releaseall
 	end
 
-PewterPokecenter1F_PewterJigglypuffText:
-	.string "JIGGLYPUFF: Puu\n"
-	.string "pupuu.$"
 
 PewterPokecenter1F_Chris::
 	lock

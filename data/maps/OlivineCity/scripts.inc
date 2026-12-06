@@ -4,47 +4,47 @@ OlivineCity_MapScripts::
 
 
 OlivineCitySailor1Script::
-	msgbox OlivineCitySailor1Script_Text_0, MSGBOX_NPC
+	msgbox OlivineCity_Text_OlivineCitySailor1Text, MSGBOX_NPC
 	return
 
 
 OlivineCitySailor2Script::
-	msgbox OlivineCitySailor2Script_Text_0, MSGBOX_NPC
+	msgbox OlivineCity_Text_OlivineCitySailor2Text, MSGBOX_NPC
 	return
 
 
 OlivineCitySign::
-	msgbox OlivineCitySign_Text_0, MSGBOX_SIGN
+	msgbox OlivineCity_Text_OlivineCitySignText, MSGBOX_SIGN
 	return
 
 
 OlivineCityPortSign::
-	msgbox OlivineCityPortSign_Text_0, MSGBOX_SIGN
+	msgbox OlivineCity_Text_OlivineCityPortSignText, MSGBOX_SIGN
 	return
 
 
 OlivineGymSign::
-	msgbox OlivineGymSign_Text_0, MSGBOX_SIGN
+	msgbox OlivineCity_Text_OlivineGymSignText, MSGBOX_SIGN
 	return
 
 
 OlivineLighthouseSign::
-	msgbox OlivineLighthouseSign_Text_0, MSGBOX_SIGN
+	msgbox OlivineCity_Text_OlivineLighthouseSignText, MSGBOX_SIGN
 	return
 
 
 OlivineCityBattleTowerSign::
-	msgbox OlivineCityBattleTowerSign_Text_0, MSGBOX_SIGN
+	msgbox OlivineCity_Text_OlivineCityBattleTowerSignText, MSGBOX_SIGN
 	return
 
 
 OlivineCityPokecenterSign::
-	msgbox OlivineCityPokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
 
 OlivineCityMartSign::
-	msgbox OlivineCityMartSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_MartSignText, MSGBOX_SIGN
 	return
 
 
@@ -73,17 +73,7 @@ OlivineCityStandingYoungsterScript_FiftyFifty::
 	releaseall
 	end
 
-OlivineCityStandingYoungsterPokegearText:
-	.string "That thing you\n"
-	.string "have--it's a POKé-\l"
-	.string "GEAR, right? Wow,\l"
-	.string "that's cool.$"
 
-OlivineCityStandingYoungsterPokedexText:
-	.string "Wow, you have a\n"
-	.string "POKéDEX!\p"
-	.string "That is just so\n"
-	.string "awesome.$"
 
 OlivineCity_ObjectEvent::
 	lock
@@ -95,8 +85,6 @@ OlivineCity_ObjectEvent::
 	releaseall
 	end
 
-OlivineCity_ObjectEventText:
-	.string "Object event$"
 
 OlivineCityRivalSceneTop::
 	lockall
@@ -134,33 +122,6 @@ OlivineCityRivalApproachesTopMovement:
 	walk_right
 	step_end
 
-OlivineCityRivalText:
-	.string "…\p"
-	.string "You again?\p"
-	.string "There's no need to\n"
-	.string "panic. I don't\p"
-	.string "bother with wimps\n"
-	.string "like you.\p"
-	.string "Speaking of weak-\n"
-	.string "lings, the city's\p"
-	.string "GYM LEADER isn't\n"
-	.string "here.\p"
-	.string "Supposedly taking\n"
-	.string "care of a sick\p"
-	.string "POKéMON at the\n"
-	.string "LIGHTHOUSE.\p"
-	.string "Humph! Boo-hoo!\n"
-	.string "Just let sick\l"
-	.string "POKéMON go!\p"
-	.string "A POKéMON that\n"
-	.string "can't battle is\l"
-	.string "worthless!\p"
-	.string "Why don't you go\n"
-	.string "train at the\l"
-	.string "LIGHTHOUSE?\p"
-	.string "Who knows. It may\n"
-	.string "make you a bit\l"
-	.string "less weak!$"
 
 OlivineCityPlayerStepsAsideTopMovement:
 	walk_down
@@ -237,58 +198,3 @@ OlivineCityRivalLeavesBottomMovement:
 	walk_up
 	walk_up
 	step_end
-
-OlivineCitySailor1Script_Text_0:
-	.string "Dark roads are\n"
-	.string "dangerous at\l"
-	.string "night.\p"
-	.string "But in the pitch-\n"
-	.string "black of night,\p"
-	.string "the sea is even\n"
-	.string "more treacherous!\p"
-	.string "Without the beacon\n"
-	.string "of the LIGHTHOUSE\p"
-	.string "to guide it, no\n"
-	.string "ship can sail.$"
-
-OlivineCitySailor2Script_Text_0:
-	.string "The sea is sweet!\p"
-	.string "Sunsets on the sea\n"
-	.string "are marvelous!\p"
-	.string "Sing with me! \n"
-	.string "Yo-ho! Blow the\l"
-	.string "man down!…$"
-
-OlivineCitySign_Text_0:
-	.string "OLIVINE CITY\p"
-	.string "The Port Closest\n"
-	.string "to Foreign Lands$"
-
-OlivineCityPortSign_Text_0:
-	.string "OLIVINE PORT\n"
-	.string "FAST SHIP PIER$"
-
-OlivineGymSign_Text_0:
-	.string "OLIVINE CITY\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: JASMINE\p"
-	.string "The Steel-Clad\n"
-	.string "Defense Girl$"
-
-OlivineLighthouseSign_Text_0:
-	.string "OLIVINE LIGHTHOUSE\n"
-	.string "Also known as the\l"
-	.string "GLITTER LIGHTHOUSE$"
-
-OlivineCityBattleTowerSign_Text_0:
-	.string "BATTLE TOWER AHEAD\n"
-	.string "Opening Now!$"
-
-OlivineCityPokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
-
-OlivineCityMartSign_Text_0:
-	.string "For All Your\n"
-	.string "POKéMON Needs\p"
-	.string "POKéMON MART$"

@@ -6,23 +6,11 @@ mapscripts AzaleaTown_Mart_MapScripts {
 }
 
 script AzaleaMartCooltrainerMScript {
-    msgbox("There's no GREAT\n"
-           "BALL here. POKé\p"
-           "BALLS will have\n"
-           "to do.\p"
-           "I wish KURT would\n"
-           "make me some of\l"
-           "his custom BALLS.", MSGBOX_NPC)
+    msgbox(AzaleaMart_Text_AzaleaMartCooltrainerMText, MSGBOX_NPC)
 }
 
 script AzaleaMartBugCatcherScript {
-    msgbox("A GREAT BALL is\n"
-           "better for catch-\l"
-           "ing POKéMON than a\l"
-           "POKé BALL.\p"
-           "But KURT's might\n"
-           "be better some-\l"
-           "times.", MSGBOX_NPC)
+    msgbox(AzaleaMart_Text_AzaleaMartBugCatcherText, MSGBOX_NPC)
 }
 
 raw `

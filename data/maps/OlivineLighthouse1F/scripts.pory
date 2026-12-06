@@ -6,19 +6,9 @@ mapscripts OlivineLighthouse1F_MapScripts {
 }
 
 script OlivineLighthouse1FSailorScript {
-    msgbox("People train at\n"
-           "this LIGHTHOUSE.\p"
-           "It's not easy to\n"
-           "climb because of\l"
-           "all the trainers.", MSGBOX_NPC)
+    msgbox(OlivineLighthouse1F_Text_OlivineLighthouse1FSailorText, MSGBOX_NPC)
 }
 
 script OlivineLighthouse1FPokefanFScript {
-    msgbox("In the past, POKé-\n"
-           "MON used to light\p"
-           "the sea around\n"
-           "OLIVINE at night.\p"
-           "The LIGHTHOUSE was\n"
-           "made in honor of\l"
-           "those POKéMON.", MSGBOX_NPC)
+    msgbox(OlivineLighthouse1F_Text_OlivineLighthouse1FPokefanFText, MSGBOX_NPC)
 }

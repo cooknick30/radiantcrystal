@@ -6,7 +6,7 @@ mapscripts PewterNidoranSpeechHouse_MapScripts {
 }
 
 script PewterNidoranSpeechHouseSuperNerdScript {
-    msgbox("NIDORAN, shake!", MSGBOX_NPC)
+    msgbox(PewterNidoranSpeechHouse_Text_PewterNidoranSpeechHouseSuperNerdText, MSGBOX_NPC)
 }
 
 raw `
@@ -20,7 +20,5 @@ PewterNidoranSpeechHouse_PewterNidoran::
 	releaseall
 	end
 
-PewterNidoranSpeechHouse_PewterNidoranText:
-	.string "NIDORAN: Gau gau!$"
 
 `

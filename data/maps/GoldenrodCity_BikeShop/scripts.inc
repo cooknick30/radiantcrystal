@@ -3,7 +3,7 @@ GoldenrodCity_BikeShop_MapScripts::
 
 
 GoldenrodBikeShopBicycle::
-	msgbox GoldenrodBikeShopBicycle_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodBikeShop_Text_GoldenrodBikeShopBicycleText, MSGBOX_SIGN
 	return
 
 
@@ -37,14 +37,6 @@ GoldenrodBikeShopClerkScript_GotBicycle::
 	releaseall
 	end
 
-GoldenrodBikeShopClerkIntroText:
-	.string "…sigh… I moved\n"
-	.string "here, but I can't\p"
-	.string "sell my BICYCLES.\n"
-	.string "Why is that?\p"
-	.string "Could you ride a\n"
-	.string "BICYCLE and adver-\l"
-	.string "tise for me?$"
 
 GoldenrodBikeShopClerkScript_Refused::
 	message GoldenrodBikeShopClerkRefusedText
@@ -53,29 +45,3 @@ GoldenrodBikeShopClerkScript_Refused::
 	closemessage
 	releaseall
 	end
-
-GoldenrodBikeShopClerkAgreedText:
-	.string "Really? Great!\p"
-	.string "Give me your name\n"
-	.string "and phone number,\p"
-	.string "and I'll loan you\n"
-	.string "a BICYCLE.$"
-
-GoldenrodBikeShop_BorrowedABicycleText:
-	.string "{PLAYER} borrowed a\n"
-	.string "BICYCLE.$"
-
-GoldenrodBikeShopClerkFirstRateBikesText:
-	.string "My BICYCLES are\n"
-	.string "first-rate! You\p"
-	.string "can ride them\n"
-	.string "anywhere.$"
-
-GoldenrodBikeShopClerkRefusedText:
-	.string "…sigh… Oh, for\n"
-	.string "the kindness of\l"
-	.string "people…$"
-
-GoldenrodBikeShopBicycle_Text_0:
-	.string "It's a shiny new\n"
-	.string "BICYCLE!$"

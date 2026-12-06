@@ -55,37 +55,6 @@ HallOfFame_WalkUpWithLance:
 	face_left
 	step_end
 
-HallOfFame_LanceText:
-	.string "LANCE: It's been a\n"
-	.string "long time since I\l"
-	.string "last came here.\p"
-	.string "This is where we\n"
-	.string "honor the LEAGUE\p"
-	.string "CHAMPIONS for all\n"
-	.string "eternity.\p"
-	.string "Their courageous\n"
-	.string "POKéMON are also\l"
-	.string "inducted.\p"
-	.string "Here today, we\n"
-	.string "witnessed the rise\p"
-	.string "of a new LEAGUE\n"
-	.string "CHAMPION--a\p"
-	.string "trainer who feels\n"
-	.string "compassion for,\p"
-	.string "and trust toward,\n"
-	.string "all POKéMON.\p"
-	.string "A trainer who\n"
-	.string "succeeded through\p"
-	.string "perseverance and\n"
-	.string "determination.\p"
-	.string "The new LEAGUE\n"
-	.string "CHAMPION who has\p"
-	.string "all the makings\n"
-	.string "of greatness!\p"
-	.string "{PLAYER}, allow me\n"
-	.string "to register you\p"
-	.string "and your partners\n"
-	.string "as CHAMPIONS!$"
 
 HallOfFame_SlowlyApproachMachine:
 	walk_slow_up
@@ -106,7 +75,5 @@ HallOfFame_ObjectEvent::
 	releaseall
 	end
 
-HallOfFame_ObjectEventText:
-	.string "Object event$"
 
 `

@@ -23,14 +23,7 @@ Route39BarnTwin1Script_FeedingMooMoo::
 	releaseall
 	end
 
-Route39BarnTwinMoomooIsSickText:
-	.string "MOOMOO is sick…\p"
-	.string "She needs lots of\n"
-	.string "BERRIES.$"
 
-Route39BarnTwinWereFeedingMoomooText:
-	.string "We're feeding\n"
-	.string "MOOMOO!$"
 
 Route39BarnTwin2Script::
 	lock
@@ -78,11 +71,7 @@ Route39Barn_MoomooScript_HappyCow::
 	releaseall
 	end
 
-Route39Barn_MoomooWeakMooText:
-	.string "MILTANK: …Moo…$"
 
-Route39BarnItsCryIsWeakText:
-	.string "Its cry is weak…$"
 
 Route39Barn_MoomooScript_GiveBerry::
 	waitbuttonpress
@@ -111,12 +100,7 @@ Route39Barn_MoomooScript_GiveBerry::
 	releaseall
 	end
 
-Route39Barn_MoomooHappyMooText:
-	.string "MILTANK: Mooo!$"
 
-Route39BarnAskGiveBerryText:
-	.string "Give a BERRY to\n"
-	.string "MILTANK?$"
 
 Route39Barn_MoomooScript_Refused::
 	message Route39BarnRefusedBerryText
@@ -170,28 +154,3 @@ Route39Barn_MoomooScript_SevenBerries::
 	setflag FLAG_HEALED_MOOMOO
 	releaseall
 	end
-
-Route39BarnGaveBerryText:
-	.string "{PLAYER} gave a\n"
-	.string "BERRY to MILTANK.$"
-
-Route39BarnRefusedBerryText:
-	.string "{PLAYER} wouldn't\n"
-	.string "give a BERRY.\p"
-	.string "MILTANK looks sad.$"
-
-Route39BarnNoBerriesText:
-	.string "{PLAYER} has no\n"
-	.string "BERRIES…$"
-
-Route39BarnLittleHealthierText:
-	.string "MILTANK became a\n"
-	.string "little healthier!$"
-
-Route39BarnQuiteHealthyText:
-	.string "MILTANK became\n"
-	.string "quite healthy!$"
-
-Route39BarnTotallyHealthyText:
-	.string "MILTANK became\n"
-	.string "totally healthy!$"

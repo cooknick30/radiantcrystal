@@ -3,17 +3,17 @@ GoldenrodCity_DeptStore_3F_MapScripts::
 
 
 GoldenrodDeptStore3FSuperNerdScript::
-	msgbox GoldenrodDeptStore3FSuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore3F_Text_GoldenrodDeptStore3FSuperNerdText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore3FRockerScript::
-	msgbox GoldenrodDeptStore3FRockerScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore3F_Text_GoldenrodDeptStore3FRockerText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore3FDirectory::
-	msgbox GoldenrodDeptStore3FDirectory_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStore3F_Text_GoldenrodDeptStore3FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -42,24 +42,3 @@ GoldenrodDeptStore3FClerkScript::
 GoldenrodDeptStore3FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript
-
-GoldenrodDeptStore3FSuperNerdScript_Text_0:
-	.string "I, I, I'm really\n"
-	.string "impatient!\p"
-	.string "I use X SPEED in\n"
-	.string "battle to speed up\l"
-	.string "my POKéMON.$"
-
-GoldenrodDeptStore3FRockerScript_Text_0:
-	.string "Hey! When you bat-\n"
-	.string "tle, do you use X\l"
-	.string "SPECIAL?\p"
-	.string "It's awesome. It\n"
-	.string "really jacks up\l"
-	.string "SPECIAL ATTACK!$"
-
-GoldenrodDeptStore3FDirectory_Text_0:
-	.string "For Victory\n"
-	.string "Seekers\p"
-	.string "3F BATTLE\n"
-	.string "   COLLECTION$"

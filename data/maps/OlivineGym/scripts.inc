@@ -37,37 +37,8 @@ OlivineGymJasmineScript_FightDone::
 	releaseall
 	end
 
-OlivineGym_Jasmine_SteelTypeIntro:
-	.string "…Thank you for\n"
-	.string "your help at the\l"
-	.string "LIGHTHOUSE…\p"
-	.string "But this is dif-\n"
-	.string "ferent. Please\p"
-	.string "allow me to intro-\n"
-	.string "duce myself.\p"
-	.string "I am JASMINE, a\n"
-	.string "GYM LEADER. I use\l"
-	.string "the steel-type.\p"
-	.string "…Do you know about\n"
-	.string "the steel-type?\p"
-	.string "It's a type that\n"
-	.string "was only recently\l"
-	.string "discovered.\p"
-	.string "…Um… May I begin?$"
 
-OlivineGym_Jasmine_BetterTrainer:
-	.string "…You are a better\n"
-	.string "trainer than me,\p"
-	.string "in both skill and\n"
-	.string "kindness.\p"
-	.string "In accordance with\n"
-	.string "LEAGUE rules, I\p"
-	.string "confer upon you\n"
-	.string "this BADGE.$"
 
-OlivineGym_Text_ReceivedMineralBadge:
-	.string "{PLAYER} received\n"
-	.string "MINERALBADGE.$"
 
 OlivineGymActivateRockets_Call::
 	compare VAR_RESULT, 7
@@ -82,22 +53,12 @@ OlivineGymJasmineScript_GotIronTail::
 	waitbuttonpress
 	goto OlivineGymJasmineScript_NoRoomForIronTail
 
-OlivineGym_Jasmine_BadgeSpeech:
-	.string "MINERALBADGE\n"
-	.string "raises POKéMON's\l"
-	.string "DEFENSE.\p"
-	.string "…Um… Please take\n"
-	.string "this too…$"
 
 OlivineGymJasmineScript_NoRoomForIronTail::
 	closemessage
 	releaseall
 	end
 
-OlivineGym_Jasmine_IronTailSpeech:
-	.string "…You could use\n"
-	.string "that TM to teach\l"
-	.string "IRON TAIL.$"
 
 OlivineGymActivateRockets_RadioTowerRockets_Call::
 	goto Crystal_Std_RadioTowerRocketsScript_Call
@@ -105,10 +66,6 @@ OlivineGymActivateRockets_RadioTowerRockets_Call::
 OlivineGymActivateRockets_GoldenrodRockets_Call::
 	goto Crystal_Std_GoldenrodRocketsScript_Call
 
-OlivineGym_Jasmine_GoodLuck:
-	.string "Um… I don't know\n"
-	.string "how to say this,\l"
-	.string "but good luck…$"
 
 OlivineGymGuideScript::
 	lock
@@ -138,30 +95,8 @@ OlivineGymGuideScript_OlivineGymGuidePreScript::
 	releaseall
 	end
 
-OlivineGymGuideText:
-	.string "JASMINE uses the\n"
-	.string "newly discovered\l"
-	.string "steel-type.\p"
-	.string "I don't know very\n"
-	.string "much about it.$"
 
-OlivineGymGuideWinText:
-	.string "That was awesome.\p"
-	.string "The steel-type,\n"
-	.string "huh?\p"
-	.string "That was a close\n"
-	.string "encounter of an\l"
-	.string "unknown kind!$"
 
-OlivineGymGuidePreText:
-	.string "JASMINE, the GYM\n"
-	.string "LEADER, is at the\l"
-	.string "LIGHTHOUSE.\p"
-	.string "She's been tending\n"
-	.string "to a sick POKéMON.\p"
-	.string "A strong trainer\n"
-	.string "has to be compas-\l"
-	.string "sionate.$"
 
 OlivineGymStatue::
 	lockall

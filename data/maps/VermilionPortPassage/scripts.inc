@@ -3,12 +3,6 @@ VermilionPortPassage_MapScripts::
 
 
 VermilionPortPassageTeacherScript::
-	msgbox VermilionPortPassageTeacherScript_Text_0, MSGBOX_NPC
+	msgbox VermilionPortPassage_Text_VermilionPortPassageTeacherText, MSGBOX_NPC
 	return
 
-
-VermilionPortPassageTeacherScript_Text_0:
-	.string "The FAST SHIP\n"
-	.string "sails on Wednes-\l"
-	.string "days and Sundays\l"
-	.string "every week.$"

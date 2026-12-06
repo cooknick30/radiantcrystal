@@ -10,7 +10,7 @@
 
 ## Text
 
-- OakWelcomeKantoText: unresolved constant in "OAK: Ah, <PLAY_G>!"
-- OakOpenMtSilverText: unresolved constant in "<PLAY_G>. I'll make"
-- OakOpenMtSilverText: unresolved constant in "case, <PLAY_G>."
-- OakYesKantoBadgesText: unresolved constant in "<PLAY_G>!"
+- OakWelcomeKantoText: unresolved constant <PLAY_G>
+- OakOpenMtSilverText: unresolved constant <PLAY_G>
+- OakOpenMtSilverText: unresolved constant <PLAY_G>
+- OakYesKantoBadgesText: unresolved constant <PLAY_G>

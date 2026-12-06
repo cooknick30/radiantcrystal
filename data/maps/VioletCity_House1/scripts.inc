@@ -3,12 +3,12 @@ VioletCity_House1_MapScripts::
 
 
 VioletNicknameSpeechHouseTeacherScript::
-	msgbox VioletNicknameSpeechHouseTeacherScript_Text_0, MSGBOX_NPC
+	msgbox VioletNicknameSpeechHouse_Text_VioletNicknameSpeechHouseTeacherText, MSGBOX_NPC
 	return
 
 
 VioletNicknameSpeechHouseLassScript::
-	msgbox VioletNicknameSpeechHouseLassScript_Text_0, MSGBOX_NPC
+	msgbox VioletNicknameSpeechHouse_Text_VioletNicknameSpeechHouseLassText, MSGBOX_NPC
 	return
 
 
@@ -22,18 +22,3 @@ VioletNicknameSpeechHouseBirdScript::
 	closemessage
 	releaseall
 	end
-
-VioletNicknameSpeechHouseBirdText:
-	.string "STRAWBERRY: Pijji!$"
-
-VioletNicknameSpeechHouseTeacherScript_Text_0:
-	.string "She uses the names\n"
-	.string "of her favorite\l"
-	.string "things to eat.\p"
-	.string "For the nicknames\n"
-	.string "she gives to her\l"
-	.string "POKéMON, I mean.$"
-
-VioletNicknameSpeechHouseLassScript_Text_0:
-	.string "I call my PIDGEY\n"
-	.string "STRAWBERRY!$"

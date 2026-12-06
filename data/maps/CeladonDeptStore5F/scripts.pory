@@ -6,30 +6,19 @@ mapscripts CeladonDeptStore5F_MapScripts {
 }
 
 script CeladonDeptStore5FGentlemanScript {
-    msgbox("I want to buy some\n"
-           "items that raise\p"
-           "POKéMON stats, but\n"
-           "I don't have\l"
-           "enough money…", MSGBOX_NPC)
+    msgbox(CeladonDeptStore5F_Text_CeladonDeptStore5FGentlemanText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore5FSailorScript {
-    msgbox("I want PP UP, so I\n"
-           "can raise the PP\p"
-           "of moves. But you\n"
-           "can't buy it…", MSGBOX_NPC)
+    msgbox(CeladonDeptStore5F_Text_CeladonDeptStore5FSailorText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore5FTeacherScript {
-    msgbox("Using items on\n"
-           "them makes POKé-\l"
-           "MON happy.\p"
-           "They hate certain\n"
-           "items, though…", MSGBOX_NPC)
+    msgbox(CeladonDeptStore5F_Text_CeladonDeptStore5FTeacherText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore5FDirectory {
-    msgbox("5F: DRUG STORE", MSGBOX_SIGN)
+    msgbox(CeladonDeptStore5F_Text_CeladonDeptStore5FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `

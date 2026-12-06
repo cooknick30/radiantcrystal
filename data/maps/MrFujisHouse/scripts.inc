@@ -3,12 +3,12 @@ MrFujisHouse_MapScripts::
 
 
 MrFujisHouseSuperNerdScript::
-	msgbox MrFujisHouseSuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox MrFujisHouse_Text_MrFujisHouseSuperNerdText, MSGBOX_NPC
 	return
 
 
 MrFujisHouseLassScript::
-	msgbox MrFujisHouseLassScript_Text_0, MSGBOX_NPC
+	msgbox MrFujisHouse_Text_MrFujisHouseLassText, MSGBOX_NPC
 	return
 
 
@@ -22,8 +22,6 @@ MrFujisHouse_MrFujisPsyduck::
 	releaseall
 	end
 
-MrFujisHouse_MrFujisPsyduckText:
-	.string "PSYDUCK: Gu-guwa?$"
 
 MrFujisHouse_MrFujisNidorino::
 	lock
@@ -35,8 +33,6 @@ MrFujisHouse_MrFujisNidorino::
 	releaseall
 	end
 
-MrFujisHouse_MrFujisNidorinoText:
-	.string "NIDORINO: Gyun!$"
 
 MrFujisHouse_MrFujisPidgey::
 	lock
@@ -48,25 +44,7 @@ MrFujisHouse_MrFujisPidgey::
 	releaseall
 	end
 
-MrFujisHouse_MrFujisPidgeyText:
-	.string "PIDGEY: Pijji!$"
 
 MrFujisHouseBookshelf::
 	lockall
 	goto Crystal_Std_DifficultBookshelfScript
-
-MrFujisHouseSuperNerdScript_Text_0:
-	.string "MR.FUJI does live\n"
-	.string "here, but he's not\p"
-	.string "home now.\p"
-	.string "He should be at\n"
-	.string "the SOUL HOUSE.$"
-
-MrFujisHouseLassScript_Text_0:
-	.string "Some cold-hearted\n"
-	.string "people stop caring\l"
-	.string "for their POKéMON.\p"
-	.string "Grandpa takes in\n"
-	.string "the poor homeless\p"
-	.string "POKéMON and takes\n"
-	.string "care of them.$"

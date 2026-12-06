@@ -6,8 +6,5 @@ mapscripts DiglettsCave_MapScripts {
 }
 
 script DiglettsCavePokefanMScript {
-    msgbox("A bunch of DIGLETT\n"
-           "popped out of the\p"
-           "ground! That was\n"
-           "shocking.", MSGBOX_NPC)
+    msgbox(DiglettsCave_Text_DiglettsCavePokefanMText, MSGBOX_NPC)
 }

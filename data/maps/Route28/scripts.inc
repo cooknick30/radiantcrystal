@@ -3,9 +3,6 @@ Route28_MapScripts::
 
 
 Route28Sign::
-	msgbox Route28Sign_Text_0, MSGBOX_SIGN
+	msgbox Route28_Text_Route28SignText, MSGBOX_SIGN
 	return
 
-
-Route28Sign_Text_0:
-	.string "ROUTE 28$"

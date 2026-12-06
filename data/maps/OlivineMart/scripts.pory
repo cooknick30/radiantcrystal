@@ -6,22 +6,11 @@ mapscripts OlivineMart_MapScripts {
 }
 
 script OlivineMartCooltrainerFScript {
-    msgbox("Do your POKéMON\n"
-           "already know the\p"
-           "move for carrying\n"
-           "people on water?", MSGBOX_NPC)
+    msgbox(OlivineMart_Text_OlivineMartCooltrainerFText, MSGBOX_NPC)
 }
 
 script OlivineMartLassScript {
-    msgbox("My BUTTERFREE came\n"
-           "from my boyfriend\l"
-           "overseas.\p"
-           "It carried some\n"
-           "MAIL from him.\p"
-           "Want to know what\n"
-           "it says?\p"
-           "Let's see… Nope!\n"
-           "It's a secret!", MSGBOX_NPC)
+    msgbox(OlivineMart_Text_OlivineMartLassText, MSGBOX_NPC)
 }
 
 raw `
@@ -35,6 +24,7 @@ OlivineMart_MartOlivine:
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_ICE_HEAL
 	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_SURF_MAIL
 	.2byte ITEM_NONE
 
 OlivineMartClerkScript::

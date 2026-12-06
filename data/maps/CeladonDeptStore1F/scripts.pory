@@ -6,41 +6,19 @@ mapscripts CeladonDeptStore1F_MapScripts {
 }
 
 script CeladonDeptStore1FReceptionistScript {
-    msgbox("Hello! Welcome to\n"
-           "CELADON DEPT.\l"
-           "STORE!\p"
-           "The directory is\n"
-           "on the wall.", MSGBOX_NPC)
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FReceptionistText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore1FGentlemanScript {
-    msgbox("This DEPT.STORE is\n"
-           "part of the same\p"
-           "chain as the one\n"
-           "in GOLDENROD CITY.\p"
-           "They were both\n"
-           "renovated at the\l"
-           "same time.", MSGBOX_NPC)
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FGentlemanText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore1FTeacherScript {
-    msgbox("This is my first\n"
-           "time here.\p"
-           "It's so big…\p"
-           "I'm afraid I'll\n"
-           "get lost.", MSGBOX_NPC)
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FTeacherText, MSGBOX_NPC)
 }
 
 script CeladonDeptStore1FDirectory {
-    msgbox("1F: SERVICE\n"
-           "    COUNTER\p"
-           "2F: TRAINER'S\n"
-           "    MARKET\p"
-           "3F: TM SHOP\p"
-           "4F: WISEMAN GIFTS\p"
-           "5F: DRUG STORE\p"
-           "6F: ROOFTOP\n"
-           "    SQUARE", MSGBOX_SIGN)
+    msgbox(CeladonDeptStore1F_Text_CeladonDeptStore1FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `

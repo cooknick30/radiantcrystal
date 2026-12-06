@@ -9,12 +9,12 @@ RuinsOfAlph_HoOhChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 RuinsOfAlphHoOhChamberAncientReplica::
-	msgbox RuinsOfAlphHoOhChamberAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphHoOhChamber_Text_RuinsOfAlphHoOhChamberAncientReplicaText, MSGBOX_SIGN
 	return
 
 
 RuinsOfAlphHoOhChamberDescriptionSign::
-	msgbox RuinsOfAlphHoOhChamberDescriptionSign_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphHoOhChamber_Text_RuinsOfAlphHoOhChamberDescriptionText, MSGBOX_SIGN
 	return
 
 
@@ -140,9 +140,6 @@ RuinsOfAlphHoOhChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphHoOhChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphHoOhChamberWallPatternRight::
 	lockall
@@ -162,22 +159,3 @@ RuinsOfAlphHoOhChamberWallPatternRight_WallOpen::
 	closemessage
 	releaseall
 	end
-
-RuinsOfAlphHoOhChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
-
-RuinsOfAlphHoOhChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
-
-RuinsOfAlphHoOhChamberAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"
-
-RuinsOfAlphHoOhChamberDescriptionSign_Text_0:
-	.string "A POKéMON that\n"
-	.string "flew gracefully on\p"
-	.string "rainbow-colored\n"
-	.string "wings.$"

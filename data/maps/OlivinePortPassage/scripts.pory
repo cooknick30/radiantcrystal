@@ -6,8 +6,5 @@ mapscripts OlivinePortPassage_MapScripts {
 }
 
 script OlivinePortPassagePokefanMScript {
-    msgbox("FAST SHIP S.S.AQUA\n"
-           "sails to KANTO on\p"
-           "Mondays and Fri-\n"
-           "days.", MSGBOX_NPC)
+    msgbox(OlivinePortPassage_Text_OlivinePortPassagePokefanMText, MSGBOX_NPC)
 }

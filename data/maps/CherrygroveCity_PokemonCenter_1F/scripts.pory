@@ -6,16 +6,11 @@ mapscripts CherrygroveCity_PokemonCenter_1F_MapScripts {
 }
 
 script CherrygrovePokecenter1FFisherScript {
-    msgbox("It's great. I can\n"
-           "store any number\p"
-           "of POKéMON, and\n"
-           "it's all free.", MSGBOX_NPC)
+    msgbox(CherrygrovePokecenter1F_Text_CherrygrovePokecenter1FFisherText, MSGBOX_NPC)
 }
 
 script CherrygrovePokecenter1FGentlemanScript {
-    msgbox("That PC is free\n"
-           "for any trainer\l"
-           "to use.", MSGBOX_NPC)
+    msgbox(CherrygrovePokecenter1F_Text_CherrygrovePokecenter1FGentlemanText, MSGBOX_NPC)
 }
 
 raw `
@@ -42,18 +37,6 @@ CherrygrovePokecenter1FTeacherScript_CommCenterOpen::
 	releaseall
 	end
 
-CherrygrovePokecenter1FTeacherText:
-	.string "The COMMUNICATION\n"
-	.string "CENTER upstairs\l"
-	.string "was just built.\p"
-	.string "But they're still\n"
-	.string "finishing it up.$"
 
-CherrygrovePokecenter1FTeacherText_CommCenterOpen:
-	.string "The COMMUNICATION\n"
-	.string "CENTER upstairs\l"
-	.string "was just built.\p"
-	.string "I traded POKéMON\n"
-	.string "there already!$"
 
 `

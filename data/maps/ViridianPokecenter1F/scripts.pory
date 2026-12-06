@@ -6,17 +6,11 @@ mapscripts ViridianPokecenter1F_MapScripts {
 }
 
 script ViridianPokecenter1FCooltrainerFScript {
-    msgbox("I heard that the\n"
-           "GYM in CINNABAR is\l"
-           "gone.\p"
-           "I wonder what be-\n"
-           "came of BLAINE,\l"
-           "the GYM LEADER.", MSGBOX_NPC)
+    msgbox(ViridianPokecenter1F_Text_ViridianPokecenter1FCooltrainerFText, MSGBOX_NPC)
 }
 
 script ViridianPokecenter1FBugCatcherScript {
-    msgbox("My dream is to be-\n"
-           "come a GYM LEADER.", MSGBOX_NPC)
+    msgbox(ViridianPokecenter1F_Text_ViridianPokecenter1FBugCatcherText, MSGBOX_NPC)
 }
 
 raw `
@@ -43,19 +37,6 @@ ViridianPokecenter1FCooltrainerMScript_BlueReturned::
 	releaseall
 	end
 
-ViridianPokecenter1FCooltrainerMText:
-	.string "Where in the world\n"
-	.string "is VIRIDIAN's GYM\p"
-	.string "LEADER? I wanted\n"
-	.string "to challenge him.$"
 
-ViridianPokecenter1FCooltrainerMText_BlueReturned:
-	.string "There are no GYM\n"
-	.string "TRAINERS at the\l"
-	.string "VIRIDIAN GYM.\p"
-	.string "The LEADER claims\n"
-	.string "his policy is to\p"
-	.string "win without having\n"
-	.string "any underlings.$"
 
 `

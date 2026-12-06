@@ -6,15 +6,7 @@ mapscripts CherrygroveCity_Mart_MapScripts {
 }
 
 script CherrygroveMartYoungsterScript {
-    msgbox("When I was walking\n"
-           "in the grass, a\p"
-           "bug POKéMON poi-\n"
-           "soned my POKéMON!\p"
-           "I just kept going,\n"
-           "but then my\l"
-           "POKéMON fainted.\p"
-           "You should keep an\n"
-           "ANTIDOTE with you.", MSGBOX_NPC)
+    msgbox(CherrygroveMart_Text_CherrygroveMartYoungsterText, MSGBOX_NPC)
 }
 
 raw `
@@ -74,15 +66,6 @@ CherrygroveMartCooltrainerMScript_PokeBallsInStock::
 	releaseall
 	end
 
-CherrygroveMartCooltrainerMText:
-	.string "They're fresh out\n"
-	.string "of POKé BALLS!\p"
-	.string "When will they get\n"
-	.string "more of them?$"
 
-CherrygroveMartCooltrainerMText_PokeBallsInStock:
-	.string "POKé BALLS are in\n"
-	.string "stock! Now I can\l"
-	.string "catch POKéMON!$"
 
 `

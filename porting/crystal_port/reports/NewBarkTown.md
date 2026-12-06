@@ -5,8 +5,8 @@
 
 ## Text
 
-- Text_TellMomIfLeaving: unresolved constant in "Hi, <PLAY_G>!"
-- Text_WaitPlayer: unresolved constant in "Wait, <PLAY_G>!"
+- Text_TellMomIfLeaving: unresolved constant <PLAY_G>
+- Text_WaitPlayer: unresolved constant <PLAY_G>
 
 ## Scripts
 

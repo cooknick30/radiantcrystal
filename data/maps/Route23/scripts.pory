@@ -7,10 +7,7 @@ mapscripts Route23_MapScripts {
 }
 
 script IndigoPlateauSign {
-    msgbox("INDIGO PLATEAU\p"
-           "The Ultimate Goal\n"
-           "for Trainers!\p"
-           "POKéMON LEAGUE HQ", MSGBOX_SIGN)
+    msgbox(Route23_Text_IndigoPlateauSignText, MSGBOX_SIGN)
 }
 
 raw `

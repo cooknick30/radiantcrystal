@@ -37,8 +37,6 @@ VictoryRoad_ObjectEvent::
 	releaseall
 	end
 
-VictoryRoad_ObjectEventText:
-	.string "Object event$"
 
 VictoryRoadRivalLeft::
 	lockall
@@ -99,23 +97,6 @@ VictoryRoadRivalBattleExitMovement1:
 	walk_right
 	step_end
 
-VictoryRoadRivalBeforeText:
-	.string "Hold it.\p"
-	.string "…Are you going to\n"
-	.string "take the POKéMON\l"
-	.string "LEAGUE challenge?\p"
-	.string "…Don't make me\n"
-	.string "laugh.\p"
-	.string "You're so much\n"
-	.string "weaker than I am.\p"
-	.string "I'm not like I was\n"
-	.string "before.\p"
-	.string "I now have the\n"
-	.string "best and strongest\p"
-	.string "POKéMON with me.\n"
-	.string "I'm invincible!\p"
-	.string "{PLAYER}!\n"
-	.string "I challenge you!$"
 
 VictoryRoadRivalNext_GotTotodile_Call::
 	setvar VAR_LAST_TALKED, 1
@@ -127,24 +108,7 @@ VictoryRoadRivalNext_GotChikorita_Call::
 	trainerbattle_wintext TRAINER_RIVAL1_5_CYNDAQUIL, 0, VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
 	goto VictoryRoadRivalNext_AfterBattle_Call
 
-VictoryRoadRivalDefeatText:
-	.string "…I couldn't win…\p"
-	.string "I gave it every-\n"
-	.string "thing I had…\p"
-	.string "What you possess,\n"
-	.string "and what I lack…\p"
-	.string "I'm beginning to\n"
-	.string "understand what\p"
-	.string "that dragon master\n"
-	.string "said to me…$"
 
-VictoryRoadRivalVictoryText:
-	.string "…Humph!\p"
-	.string "When it comes down\n"
-	.string "to it, nothing can\l"
-	.string "beat power.\p"
-	.string "I don't need any-\n"
-	.string "thing else.$"
 
 VictoryRoadRivalNext_AfterBattle_Call::
 	playbgm MUS_RIVAL_EXIT, FALSE
@@ -154,21 +118,6 @@ VictoryRoadRivalNext_AfterBattle_Call::
 	closemessage
 	return
 
-VictoryRoadRivalAfterText:
-	.string "…I haven't given up\n"
-	.string "on becoming the\l"
-	.string "greatest trainer…\p"
-	.string "I'm going to find\n"
-	.string "out why I can't\p"
-	.string "win and become\n"
-	.string "stronger…\p"
-	.string "When I do, I will\n"
-	.string "challenge you.\p"
-	.string "And I'll beat you\n"
-	.string "down with all my\l"
-	.string "power.\p"
-	.string "…Humph! You keep\n"
-	.string "at it until then.$"
 
 VictoryRoadRivalRight::
 	lockall

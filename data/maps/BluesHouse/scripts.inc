@@ -51,15 +51,6 @@ BluesHouse_DaisyScript_ThreePM::
 	releaseall
 	end
 
-BluesHouse_DaisyHelloText:
-	.string "DAISY: Hi! My kid\n"
-	.string "brother is the GYM\p"
-	.string "LEADER in VIRIDIAN\n"
-	.string "CITY.\p"
-	.string "But he goes out\n"
-	.string "of town so often,\p"
-	.string "it causes problems\n"
-	.string "for the trainers.$"
 
 BluesHouse_DaisyScript_AlreadyGroomedMon::
 	message BluesHouse_DaisyAlreadyGroomedText
@@ -69,16 +60,6 @@ BluesHouse_DaisyScript_AlreadyGroomedMon::
 	releaseall
 	end
 
-BluesHouse_DaisyOfferGroomingText:
-	.string "DAISY: Hi! Good\n"
-	.string "timing. I'm about\l"
-	.string "to have some tea.\p"
-	.string "Would you like to\n"
-	.string "join me?\p"
-	.string "Oh, your POKéMON\n"
-	.string "are a bit dirty.\p"
-	.string "Would you like me\n"
-	.string "to groom one?$"
 
 BluesHouse_DaisyScript_Refused::
 	message BluesHouse_DaisyRefusedText
@@ -88,9 +69,6 @@ BluesHouse_DaisyScript_Refused::
 	releaseall
 	end
 
-BluesHouse_DaisyWhichMonText:
-	.string "DAISY: Which one\n"
-	.string "should I groom?$"
 
 BluesHouse_DaisyScript_CantGroomEgg::
 	message BluesHouse_DaisyCantGroomEggText
@@ -99,37 +77,3 @@ BluesHouse_DaisyScript_CantGroomEgg::
 	closemessage
 	releaseall
 	end
-
-BluesHouse_DaisyAlrightText:
-	.string "DAISY: OK, I'll\n"
-	.string "get it looking\l"
-	.string "nice in no time.$"
-
-BluesHouse_GroomedMonLooksContentText:
-	.string "{STR_VAR_1} looks\n"
-	.string "content.$"
-
-BluesHouse_DaisyAllDoneText:
-	.string "DAISY: There you\n"
-	.string "go! All done.\p"
-	.string "See? Doesn't it\n"
-	.string "look nice?\p"
-	.string "It's such a cute\n"
-	.string "POKéMON.$"
-
-BluesHouse_DaisyAlreadyGroomedText:
-	.string "DAISY: I always\n"
-	.string "have tea around\p"
-	.string "this time. Come\n"
-	.string "join me.$"
-
-BluesHouse_DaisyRefusedText:
-	.string "DAISY: You don't\n"
-	.string "want to have one\p"
-	.string "groomed? OK, we'll\n"
-	.string "just have tea.$"
-
-BluesHouse_DaisyCantGroomEggText:
-	.string "DAISY: Oh, sorry.\n"
-	.string "I honestly can't\l"
-	.string "groom an EGG.$"

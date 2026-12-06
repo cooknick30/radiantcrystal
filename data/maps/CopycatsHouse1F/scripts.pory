@@ -6,12 +6,7 @@ mapscripts CopycatsHouse1F_MapScripts {
 }
 
 script CopycatsHouse1FPokefanMScript {
-    msgbox("My daughter likes\n"
-           "to mimic people.\p"
-           "Her mimicry has\n"
-           "earned her the\p"
-           "nickname COPYCAT\n"
-           "around here.", MSGBOX_NPC)
+    msgbox(CopycatsHouse1F_Text_CopycatsHouse1FPokefanMText, MSGBOX_NPC)
 }
 
 raw `
@@ -34,20 +29,7 @@ CopycatsHouse1FPokefanFScript_ReturnedMachinePart::
 	releaseall
 	end
 
-CopycatsHouse1FPokefanFText:
-	.string "My daughter is so\n"
-	.string "self-centered…\p"
-	.string "She only has a few\n"
-	.string "friends.$"
 
-CopycatsHouse1FPokefanFText_ReturnedMachinePart:
-	.string "She recently lost\n"
-	.string "the POKé DOLL that\p"
-	.string "a boy gave her\n"
-	.string "three years ago.\p"
-	.string "Ever since then,\n"
-	.string "she's gotten even\l"
-	.string "better at mimicry…$"
 
 CopycatsHouse1FBlisseyScript::
 	lock
@@ -59,7 +41,5 @@ CopycatsHouse1FBlisseyScript::
 	releaseall
 	end
 
-CopycatsHouse1FBlisseyText:
-	.string "BLISSEY: Bliisii!$"
 
 `

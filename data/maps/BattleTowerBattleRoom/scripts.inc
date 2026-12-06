@@ -115,14 +115,7 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomPlayerTurnsToFaceRecepti
 	face_down
 	step_end
 
-BattleTowerBattleRoom_Text_YourMonWillBeHealedToFullHealth:
-	.string "Your POKéMON will\n"
-	.string "be healed to full\l"
-	.string "health.$"
 
-BattleTowerBattleRoom_Text_NextUpOpponentNo:
-	.string "Next up, opponent\n"
-	.string "no.{STR_VAR_1}. Ready?$"
 
 BattleTowerBattleRoom_Script_DontBattleNextOpponent::
 	message BattleTowerBattleRoom_Text_SaveAndEndTheSession
@@ -150,18 +143,12 @@ BattleTowerBattleRoom_Script_ContinueAndBattleNextOpponent::
 	waitmovement 0
 	goto BattleTowerBattleRoom_Script_BattleRoomLoop
 
-BattleTowerBattleRoom_Text_ThanksForVisiting:
-	.string "Thanks for\n"
-	.string "visiting!$"
 
 BattleTowerBattleRoom_Script_BeatenAllTrainers2::
 	message BattleTowerBattleRoom_Text_CongratulationsYouveBeatenAllTheTrainers
 	waitmessage
 	goto BattleTowerBattleRoom_Script_GivePlayerHisPrize
 
-BattleTowerBattleRoom_Text_SaveAndEndTheSession:
-	.string "SAVE and end the\n"
-	.string "session?$"
 
 BattleTowerBattleRoom_Script_DontSaveAndEndTheSession::
 	message BattleTowerBattleRoom_Text_CancelYourBattleRoomChallenge
@@ -191,12 +178,6 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomReceptionistWalksAway:
 	face_right
 	step_end
 
-BattleTowerBattleRoom_Text_CongratulationsYouveBeatenAllTheTrainers:
-	.string "Congratulations!\p"
-	.string "You've beaten all\n"
-	.string "the trainers!\p"
-	.string "For that, you get\n"
-	.string "this great prize!\p$"
 
 BattleTowerBattleRoom_Script_GivePlayerHisPrize::
 	setvar VAR_RESULT, 28
@@ -216,9 +197,6 @@ BattleTowerBattleRoom_Script_GivePlayerHisPrize::
 	releaseall
 	end
 
-BattleTowerBattleRoom_Text_CancelYourBattleRoomChallenge:
-	.string "Cancel your BATTLE\n"
-	.string "ROOM challenge?$"
 
 BattleTowerBattleRoom_Script_BattleTowerHopeToServeYouAgain::
 	message BattleTowerBattleRoom_Text_WeHopeToServeYouAgain
@@ -236,19 +214,8 @@ BattleTowerBattleRoom_Script_YourPackIsStuffedFull::
 	releaseall
 	end
 
-BattleTowerBattleRoom_Text_PlayerGotFive:
-	.string "{PLAYER} got five\n"
-	.string "{STR_VAR_2}!\p$"
 
-BattleTowerBattleRoom_Text_WeHopeToServeYouAgain:
-	.string "We hope to serve\n"
-	.string "you again.$"
 
-BattleTowerBattleRoom_Text_YourPackIsStuffedFull:
-	.string "Oops, your PACK is\n"
-	.string "stuffed full.\p"
-	.string "Please make room\n"
-	.string "and come back.$"
 
 BattleTowerBattleRoom_ObjectEvent::
 	lock
@@ -259,6 +226,3 @@ BattleTowerBattleRoom_ObjectEvent::
 	closemessage
 	releaseall
 	end
-
-BattleTowerBattleRoom_ObjectEventText:
-	.string "Object event$"

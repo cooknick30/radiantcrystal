@@ -6,16 +6,11 @@ mapscripts VermilionMart_MapScripts {
 }
 
 script VermilionMartSuperNerdScript {
-    msgbox("TEAM ROCKET is no\n"
-           "longer in KANTO.\p"
-           "That alone makes\n"
-           "me happy.", MSGBOX_NPC)
+    msgbox(VermilionMart_Text_VermilionMartSuperNerdText, MSGBOX_NPC)
 }
 
 script VermilionMartBeautyScript {
-    msgbox("I'm thinking about\n"
-           "going shopping in\l"
-           "SAFFRON.", MSGBOX_NPC)
+    msgbox(VermilionMart_Text_VermilionMartBeautyText, MSGBOX_NPC)
 }
 
 raw `
@@ -28,6 +23,7 @@ VermilionMart_MartVermilion:
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_LITEBLUEMAIL
 	.2byte ITEM_NONE
 
 VermilionMartClerkScript::

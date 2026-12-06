@@ -6,13 +6,9 @@ mapscripts BillsOlderSistersHouse_MapScripts {
 }
 
 script BillsOlderSisterScript {
-    msgbox("My grandpa is at \n"
-           "my brother BILL's\l"
-           "on CERULEAN CAPE.", MSGBOX_NPC)
+    msgbox(BillsOlderSistersHouse_Text_BillsOlderSisterText, MSGBOX_NPC)
 }
 
 script BillsOlderSistersHouseYoungsterScript {
-    msgbox("I saw these weird,\n"
-           "slow POKéMON on\l"
-           "CYCLING ROAD.", MSGBOX_NPC)
+    msgbox(BillsOlderSistersHouse_Text_BillsOlderSistersHouseYoungsterText, MSGBOX_NPC)
 }

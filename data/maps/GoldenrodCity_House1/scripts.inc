@@ -3,12 +3,12 @@ GoldenrodCity_House1_MapScripts::
 
 
 GoldenrodHappinessRaterPokefanMScript::
-	msgbox GoldenrodHappinessRaterPokefanMScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodHappinessRater_Text_GoldenrodHappinessRaterPokefanMText, MSGBOX_NPC
 	return
 
 
 GoldenrodHappinessRaterTwinScript::
-	msgbox GoldenrodHappinessRaterTwinScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodHappinessRater_Text_GoldenrodHappinessRaterTwinText, MSGBOX_NPC
 	return
 
 
@@ -31,13 +31,6 @@ GoldenrodHappinessRaterTeacherScript::
 	goto_if_gt GoldenrodHappinessRaterTeacherScript_NotUsedToYou
 	goto GoldenrodHappinessRaterTeacherScript_LooksMean
 
-GoldenrodHappinessRaterTeacherText:
-	.string "If you treat your\n"
-	.string "POKéMON nicely,\p"
-	.string "they will love you\n"
-	.string "in return.\p"
-	.string "Oh? Let me see\n"
-	.string "your {STR_VAR_1}…$"
 
 GoldenrodHappinessRaterTeacherScript_LovesYouALot::
 	message GoldenrodHappinessRater_GoldenrodHappinessRatingText_LovesYouALot
@@ -87,33 +80,11 @@ GoldenrodHappinessRaterTeacherScript_LooksMean::
 	releaseall
 	end
 
-GoldenrodHappinessRater_GoldenrodHappinessRatingText_LovesYouALot:
-	.string "It looks really\n"
-	.string "happy! It must\l"
-	.string "love you a lot.$"
 
-GoldenrodHappinessRater_GoldenrodHappinessRatingText_ReallyTrustsYou:
-	.string "I get the feeling\n"
-	.string "that it really\l"
-	.string "trusts you.$"
 
-GoldenrodHappinessRater_GoldenrodHappinessRatingText_SortOfHappy:
-	.string "It's friendly to-\n"
-	.string "ward you. It looks\l"
-	.string "sort of happy.$"
 
-GoldenrodHappinessRater_GoldenrodHappinessRatingText_QuiteCute:
-	.string "It's quite cute.$"
 
-GoldenrodHappinessRater_GoldenrodHappinessRatingText_NotUsedToYou:
-	.string "You should treat\n"
-	.string "it better. It's\l"
-	.string "not used to you.$"
 
-GoldenrodHappinessRater_GoldenrodHappinessRatingText_LooksMean:
-	.string "It doesn't seem to\n"
-	.string "like you at all.\l"
-	.string "It looks mean.$"
 
 GoldenrodHappinessRater_HappinessRatersHouseBookshelf::
 	lockall
@@ -122,17 +93,3 @@ GoldenrodHappinessRater_HappinessRatersHouseBookshelf::
 GoldenrodHappinessRater_HappinessRatersHouseRadio::
 	lockall
 	goto Crystal_Std_Radio2Script
-
-GoldenrodHappinessRaterPokefanMScript_Text_0:
-	.string "I keep losing in\n"
-	.string "battles, and my\p"
-	.string "POKéMON end up\n"
-	.string "fainting…\p"
-	.string "Maybe that's why\n"
-	.string "my POKéMON don't\l"
-	.string "like me much…$"
-
-GoldenrodHappinessRaterTwinScript_Text_0:
-	.string "When I use an item\n"
-	.string "on my POKéMON, it\l"
-	.string "acts really glad!$"

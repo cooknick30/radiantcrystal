@@ -3,12 +3,12 @@ Route38_MapScripts::
 
 
 Route38Sign::
-	msgbox Route38Sign_Text_0, MSGBOX_SIGN
+	msgbox Route38_Text_Route38SignText, MSGBOX_SIGN
 	return
 
 
 Route38TrainerTips::
-	msgbox Route38TrainerTips_Text_0, MSGBOX_SIGN
+	msgbox Route38_Text_Route38TrainerTipsText, MSGBOX_SIGN
 	return
 
 
@@ -16,14 +16,7 @@ Route38_TrainerSchoolboyChad1::
 	trainerbattle_single TRAINER_SCHOOLBOY_CHAD_1, Route38_SchoolboyChad1SeenText, Route38_SchoolboyChad1BeatenText
 	goto Route38_TrainerSchoolboyChad1_Script
 
-Route38_SchoolboyChad1SeenText:
-	.string "Let me try some-\n"
-	.string "thing I learned\l"
-	.string "today.$"
 
-Route38_SchoolboyChad1BeatenText:
-	.string "I didn't study\n"
-	.string "enough, I guess.$"
 
 Route38_TrainerSchoolboyChad1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_SCHOOLBOY_CHAD
@@ -60,14 +53,6 @@ Route38_TrainerSchoolboyChad1_SecondTimeAsking::
 	call Route38_TrainerSchoolboyChad1_AskPhoneNumber2_Call
 	goto Route38_TrainerSchoolboyChad1_AskToRegisterNumber
 
-Route38_SchoolboyChadSoManyTestsText:
-	.string "I have to take so\n"
-	.string "many tests, I\p"
-	.string "don't have much\n"
-	.string "time for POKéMON.\p"
-	.string "So when I do get\n"
-	.string "to play, I really\l"
-	.string "concentrate.$"
 
 Route38_TrainerSchoolboyChad1_AskPhoneNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -154,16 +139,7 @@ Route38_TrainerLassDana1::
 	trainerbattle_single TRAINER_LASS_DANA_1, Route38_LassDana1SeenText, Route38_LassDana1BeatenText
 	goto Route38_TrainerLassDana1_Script
 
-Route38_LassDana1SeenText:
-	.string "You seem to be\n"
-	.string "good at POKéMON.\p"
-	.string "If you are, how\n"
-	.string "about giving me\l"
-	.string "some advice?$"
 
-Route38_LassDana1BeatenText:
-	.string "I see. So you can\n"
-	.string "battle that way.$"
 
 Route38_TrainerLassDana1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_LASS_DANA
@@ -196,7 +172,7 @@ Route38_TrainerLassDana1_DanaRematch::
 
 Route38_TrainerLassDana1_TryGiveThunderstone::
 	call Route38_TrainerLassDana1_Gift_Call
-	giveitem ITEM_THUNDER_STONE, 1
+	giveitem ITEM_THUNDERSTONE, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route38_TrainerLassDana1_NoRoomForThunderstone
 	clearflag FLAG_ENGINE_DANA_HAS_THUNDERSTONE
@@ -210,12 +186,6 @@ Route38_TrainerLassDana1_SecondTimeAsking::
 	call Route38_TrainerLassDana1_AskNumber2F_Call
 	goto Route38_TrainerLassDana1_AskForPhoneNumber
 
-Route38_LassDanaMoomooMilkText:
-	.string "I know something\n"
-	.string "good!\p"
-	.string "MOOMOO FARM's milk\n"
-	.string "is famous for its\l"
-	.string "flavor.$"
 
 Route38_TrainerLassDana1_AskNumber1F_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -311,14 +281,7 @@ Route38_TrainerBirdKeeperToby::
 	trainerbattle_single TRAINER_BIRD_KEEPER_TOBY, Route38_BirdKeeperTobySeenText, Route38_BirdKeeperTobyBeatenText
 	goto Route38_TrainerBirdKeeperToby_Script
 
-Route38_BirdKeeperTobySeenText:
-	.string "Fly high into the\n"
-	.string "sky, my beloved\l"
-	.string "bird POKéMON!$"
 
-Route38_BirdKeeperTobyBeatenText:
-	.string "I feel like just\n"
-	.string "flying away now.$"
 
 Route38_TrainerBirdKeeperToby_Script::
 	message Route38_BirdKeeperTobyAfterBattleText
@@ -328,25 +291,12 @@ Route38_TrainerBirdKeeperToby_Script::
 	releaseall
 	end
 
-Route38_BirdKeeperTobyAfterBattleText:
-	.string "I plan to train in\n"
-	.string "CIANWOOD CITY to\p"
-	.string "teach my POKéMON\n"
-	.string "how to FLY.$"
 
 Route38_TrainerBeautyValerie::
 	trainerbattle_single TRAINER_BEAUTY_VALERIE, Route38_BeautyValerieSeenText, Route38_BeautyValerieBeatenText
 	goto Route38_TrainerBeautyValerie_Script
 
-Route38_BeautyValerieSeenText:
-	.string "Hi! Aren't you a\n"
-	.string "cute trainer!\p"
-	.string "May I see your\n"
-	.string "POKéMON?$"
 
-Route38_BeautyValerieBeatenText:
-	.string "I'm glad I got to\n"
-	.string "see your POKéMON!$"
 
 Route38_TrainerBeautyValerie_Script::
 	message Route38_BeautyValerieAfterBattleText
@@ -356,24 +306,12 @@ Route38_TrainerBeautyValerie_Script::
 	releaseall
 	end
 
-Route38_BeautyValerieAfterBattleText:
-	.string "When I see POKé-\n"
-	.string "MON, it seems to\l"
-	.string "soothe my nerves.$"
 
 Route38_TrainerSailorHarry::
 	trainerbattle_single TRAINER_SAILOR_HARRY, Route38_SailorHarrySeenText, Route38_SailorHarryBeatenText
 	goto Route38_TrainerSailorHarry_Script
 
-Route38_SailorHarrySeenText:
-	.string "I've been over-\n"
-	.string "seas, so I know\p"
-	.string "about all sorts of\n"
-	.string "POKéMON!$"
 
-Route38_SailorHarryBeatenText:
-	.string "Your skill is\n"
-	.string "world class!$"
 
 Route38_TrainerSailorHarry_Script::
 	message Route38_SailorHarryAfterBattleText
@@ -383,24 +321,12 @@ Route38_TrainerSailorHarry_Script::
 	releaseall
 	end
 
-Route38_SailorHarryAfterBattleText:
-	.string "All kinds of peo-\n"
-	.string "ple around the\p"
-	.string "world live happily\n"
-	.string "with POKéMON.$"
 
 Route38_TrainerBeautyOlivia::
 	trainerbattle_single TRAINER_BEAUTY_OLIVIA, Route38_BeautyOliviaSeenText, Route38_BeautyOliviaBeatenText
 	goto Route38_TrainerBeautyOlivia_Script
 
-Route38_BeautyOliviaSeenText:
-	.string "Don't you think my\n"
-	.string "POKéMON and I are\l"
-	.string "beautiful?$"
 
-Route38_BeautyOliviaBeatenText:
-	.string "We drink MOOMOO\n"
-	.string "MILK every day.$"
 
 Route38_TrainerBeautyOlivia_Script::
 	message Route38_BeautyOliviaAfterBattleText
@@ -409,28 +335,3 @@ Route38_TrainerBeautyOlivia_Script::
 	closemessage
 	releaseall
 	end
-
-Route38_BeautyOliviaAfterBattleText:
-	.string "MOOMOO MILK is\n"
-	.string "good for beauty\p"
-	.string "and health, but\n"
-	.string "inconveniently,\p"
-	.string "they only sell a\n"
-	.string "bottle at a time.$"
-
-Route38Sign_Text_0:
-	.string "ROUTE 38\p"
-	.string "OLIVINE CITY -\n"
-	.string "ECRUTEAK CITY$"
-
-Route38TrainerTips_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "If a POKéMON is\n"
-	.string "trying to evolve,\l"
-	.string "you can stop it.\p"
-	.string "Press the B But-\n"
-	.string "ton during evolu-\l"
-	.string "tion.\p"
-	.string "That startles the\n"
-	.string "POKéMON and stops\l"
-	.string "its evolution.$"

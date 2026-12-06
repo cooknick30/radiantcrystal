@@ -10,7 +10,7 @@ script Route35TMRollout {
 }
 
 script Route35Sign {
-    msgbox("ROUTE 35", MSGBOX_SIGN)
+    msgbox(Route35_Text_Route35SignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -18,14 +18,7 @@ Route35_TrainerCamperIvan::
 	trainerbattle_single TRAINER_IVAN, Route35_CamperIvanSeenText, Route35_CamperIvanBeatenText
 	goto Route35_TrainerCamperIvan_Script
 
-Route35_CamperIvanSeenText:
-	.string "I've been getting\n"
-	.string "POKéMON data off\p"
-	.string "my radio. I think\n"
-	.string "I'm good.$"
 
-Route35_CamperIvanBeatenText:
-	.string "I give!$"
 
 Route35_TrainerCamperIvan_Script::
 	message Route35_CamperIvanAfterBattleText
@@ -35,23 +28,12 @@ Route35_TrainerCamperIvan_Script::
 	releaseall
 	end
 
-Route35_CamperIvanAfterBattleText:
-	.string "Music on the radio\n"
-	.string "changes the moods\l"
-	.string "of wild POKéMON.$"
 
 Route35_TrainerCamperElliot::
 	trainerbattle_single TRAINER_ELLIOT, Route35_CamperElliotSeenText, Route35_CamperElliotBeatenText
 	goto Route35_TrainerCamperElliot_Script
 
-Route35_CamperElliotSeenText:
-	.string "I'm gonna show my\n"
-	.string "girlfriend I'm hot\l"
-	.string "stuff!$"
 
-Route35_CamperElliotBeatenText:
-	.string "I wish you would\n"
-	.string "have lost for me…$"
 
 Route35_TrainerCamperElliot_Script::
 	message Route35_CamperElliotAfterBattleText
@@ -61,23 +43,12 @@ Route35_TrainerCamperElliot_Script::
 	releaseall
 	end
 
-Route35_CamperElliotAfterBattleText:
-	.string "I was humiliated\n"
-	.string "in front of my\l"
-	.string "girlfriend…$"
 
 Route35_TrainerPicnickerBrooke::
 	trainerbattle_single TRAINER_BROOKE, Route35_PicnickerBrookeSeenText, Route35_PicnickerBrookeBeatenText
 	goto Route35_TrainerPicnickerBrooke_Script
 
-Route35_PicnickerBrookeSeenText:
-	.string "My boyfriend's\n"
-	.string "weak, so I can't\l"
-	.string "rely on him.$"
 
-Route35_PicnickerBrookeBeatenText:
-	.string "Oh, my! You're so\n"
-	.string "strong!$"
 
 Route35_TrainerPicnickerBrooke_Script::
 	message Route35_PicnickerBrookeAfterBattleText
@@ -87,22 +58,12 @@ Route35_TrainerPicnickerBrooke_Script::
 	releaseall
 	end
 
-Route35_PicnickerBrookeAfterBattleText:
-	.string "I can count on my\n"
-	.string "POKéMON more than\l"
-	.string "my boyfriend.$"
 
 Route35_TrainerPicnickerKim::
 	trainerbattle_single TRAINER_KIM, Route35_PicnickerKimSeenText, Route35_PicnickerKimBeatenText
 	goto Route35_TrainerPicnickerKim_Script
 
-Route35_PicnickerKimSeenText:
-	.string "Are you going to\n"
-	.string "the GYM? Me too!$"
 
-Route35_PicnickerKimBeatenText:
-	.string "Oh. I couldn't\n"
-	.string "win…$"
 
 Route35_TrainerPicnickerKim_Script::
 	message Route35_PicnickerKimAfterBattleText
@@ -112,22 +73,12 @@ Route35_TrainerPicnickerKim_Script::
 	releaseall
 	end
 
-Route35_PicnickerKimAfterBattleText:
-	.string "The GYM BADGES are\n"
-	.string "pretty. I collect\l"
-	.string "them.$"
 
 Route35_TrainerBirdKeeperBryan::
 	trainerbattle_single TRAINER_BRYAN, Route35_BirdKeeperBryanSeenText, Route35_BirdKeeperBryanBeatenText
 	goto Route35_TrainerBirdKeeperBryan_Script
 
-Route35_BirdKeeperBryanSeenText:
-	.string "What kinds of\n"
-	.string "BALLS do you use?$"
 
-Route35_BirdKeeperBryanBeatenText:
-	.string "Yikes! Not fast\n"
-	.string "enough!$"
 
 Route35_TrainerBirdKeeperBryan_Script::
 	message Route35_BirdKeeperBryanAfterBattleText
@@ -137,29 +88,12 @@ Route35_TrainerBirdKeeperBryan_Script::
 	releaseall
 	end
 
-Route35_BirdKeeperBryanAfterBattleText:
-	.string "Some POKéMON flee\n"
-	.string "right away.\p"
-	.string "Try catching them\n"
-	.string "with KURT's FAST\l"
-	.string "BALL.\p"
-	.string "Whenever I find a\n"
-	.string "WHT APRICORN, I\l"
-	.string "take it to KURT.\p"
-	.string "He turns it into a\n"
-	.string "custom BALL.$"
 
 Route35_TrainerFirebreatherWalt::
 	trainerbattle_single TRAINER_WALT, Route35_FirebreatherWaltSeenText, Route35_FirebreatherWaltBeatenText
 	goto Route35_TrainerFirebreatherWalt_Script
 
-Route35_FirebreatherWaltSeenText:
-	.string "I'm practicing my\n"
-	.string "fire breathing.$"
 
-Route35_FirebreatherWaltBeatenText:
-	.string "Ow! I scorched the\n"
-	.string "tip of my nose!$"
 
 Route35_TrainerFirebreatherWalt_Script::
 	message Route35_FirebreatherWaltAfterBattleText
@@ -169,23 +103,12 @@ Route35_TrainerFirebreatherWalt_Script::
 	releaseall
 	end
 
-Route35_FirebreatherWaltAfterBattleText:
-	.string "The POKéMON March\n"
-	.string "on the radio lures\l"
-	.string "wild POKéMON.$"
 
 Route35_TrainerBugCatcherArnie::
 	trainerbattle_single TRAINER_ARNIE, Route35_BugCatcherArnieSeenText, Route35_BugCatcherArnieBeatenText
 	goto Route35_TrainerBugCatcherArnie_Script
 
-Route35_BugCatcherArnieSeenText:
-	.string "I'll go anywhere\n"
-	.string "if bug POKéMON\l"
-	.string "appear there.$"
 
-Route35_BugCatcherArnieBeatenText:
-	.string "Huh? I shouldn't\n"
-	.string "have lost that…$"
 
 Route35_TrainerBugCatcherArnie_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_BUG_CATCHER_ARNIE
@@ -231,11 +154,6 @@ Route35_TrainerBugCatcherArnie_AskedAlready::
 	call Route35AskNumber2M_Call
 	goto Route35_TrainerBugCatcherArnie_AskForNumber
 
-Route35_BugCatcherArnieAfterBattleText:
-	.string "My VENONAT won me\n"
-	.string "the Bug-Catching\p"
-	.string "Contest at the\n"
-	.string "NATIONAL PARK.$"
 
 Route35AskNumber1M_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -279,11 +197,6 @@ Route35_TrainerBugCatcherArnie_LoadFight0::
 	releaseall
 	end
 
-Route35_BugCatcherArnieYanmaText:
-	.string "Wow… Look at all\n"
-	.string "those YANMA!\p"
-	.string "I'm so blown away,\n"
-	.string "I can't move.$"
 
 Route35AskNumber2M_Call::
 	goto Crystal_Std_AskNumber2MScript_Call
@@ -328,13 +241,7 @@ Route35_TrainerJugglerIrwin::
 	trainerbattle_single TRAINER_IRWIN, Route35_JugglerIrwin1SeenText, Route35_JugglerIrwin1BeatenText
 	goto Route35_TrainerJugglerIrwin_Script
 
-Route35_JugglerIrwin1SeenText:
-	.string "Behold my graceful\n"
-	.string "BALL dexterity!$"
 
-Route35_JugglerIrwin1BeatenText:
-	.string "Whew! That was a\n"
-	.string "jolt!$"
 
 Route35_TrainerJugglerIrwin_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_JUGGLER_IRWIN
@@ -353,12 +260,6 @@ Route35_TrainerJugglerIrwin_AskedAlready::
 	call Route35AskNumber2M_Call
 	goto Route35_TrainerJugglerIrwin_AskForNumber
 
-Route35_JugglerIrwinAfterBattleText:
-	.string "I was going to\n"
-	.string "dazzle you with my\l"
-	.string "prize POKéMON.\p"
-	.string "But your prowess\n"
-	.string "electrified me!$"
 
 Route35_TrainerName_IRWIN1:
 	.string "IRWIN$"
@@ -407,24 +308,8 @@ Route35_TrainerOfficerDirk_AfterBattle::
 	releaseall
 	end
 
-Route35_OfficerDirkSeenText:
-	.string "Danger lurks in\n"
-	.string "the night!$"
 
-Route35_OfficerDirkBeatenText:
-	.string "Whoops!$"
 
-Route35_OfficerDirkPrettyToughText:
-	.string "Your POKéMON look\n"
-	.string "pretty tough.\p"
-	.string "You could go any-\n"
-	.string "where safely.$"
 
-Route35_OfficerDirkAfterBattleText:
-	.string "You know, night-\n"
-	.string "time is fun in its\l"
-	.string "own ways.\p"
-	.string "But don't overdo\n"
-	.string "it, OK?$"
 
 `

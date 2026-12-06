@@ -93,38 +93,3 @@ WillsRoom_WillScript_AfterBattle::
 	closemessage
 	releaseall
 	end
-
-WillsRoom_WillScript_WillBeforeText:
-	.string "Welcome to POKéMON\n"
-	.string "LEAGUE, {PLAYER}.\p"
-	.string "Allow me to intro-\n"
-	.string "duce myself. I am\l"
-	.string "WILL.\p"
-	.string "I have trained all\n"
-	.string "around the world,\p"
-	.string "making my psychic\n"
-	.string "POKéMON powerful.\p"
-	.string "And, at last, I've\n"
-	.string "been accepted into\l"
-	.string "the ELITE FOUR.\p"
-	.string "I can only keep\n"
-	.string "getting better!\p"
-	.string "Losing is not an\n"
-	.string "option!$"
-
-WillsRoom_WillScript_WillBeatenText:
-	.string "I… I can't…\n"
-	.string "believe it…$"
-
-WillsRoom_WillScript_WillDefeatText:
-	.string "Even though I was\n"
-	.string "defeated, I won't\l"
-	.string "change my course.\p"
-	.string "I will continue\n"
-	.string "battling until I\p"
-	.string "stand above all\n"
-	.string "trainers!\p"
-	.string "Now, {PLAYER}, move\n"
-	.string "on and experience\p"
-	.string "the true ferocity\n"
-	.string "of the ELITE FOUR.$"

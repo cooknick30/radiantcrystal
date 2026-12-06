@@ -6,28 +6,15 @@ mapscripts GoldenrodCity_DeptStore_6F_MapScripts {
 }
 
 script GoldenrodDeptStore6FLassScript {
-    msgbox("Do you listen to\n"
-           "LUCKY CHANNEL?\p"
-           "If you want to\n"
-           "win, trade POKéMON\p"
-           "with as many peo-\n"
-           "ple as possible to\p"
-           "get different ID\n"
-           "numbers.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FLassText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore6FSuperNerdScript {
-    msgbox("If you're tired,\n"
-           "try the vending\l"
-           "machine's drinks.\p"
-           "Your POKéMON will\n"
-           "love them too.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FSuperNerdText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore6FDirectory {
-    msgbox("Take a Break from\n"
-           "Shopping!\p"
-           "6F TRANQUIL SQUARE", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStore6F_Text_GoldenrodDeptStore6FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `
@@ -41,9 +28,6 @@ GoldenrodDeptStore6F_GoldenrodVendingMachine::
 	waitmessage
 	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
 
-GoldenrodDeptStore6F_GoldenrodVendingText:
-	.string "A vending machine!\n"
-	.string "Here's the menu.$"
 
 GoldenrodDeptStore6F_GoldenrodVendingMachine_Start::
 	showmoneybox 0, 0, 0
@@ -114,17 +98,7 @@ GoldenrodDeptStore6F_GoldenrodVendingMachine_VendItem::
 	waitbuttonpress
 	goto GoldenrodDeptStore6F_GoldenrodVendingMachine_Start
 
-GoldenrodDeptStore6F_GoldenrodVendingNoMoneyText:
-	.string "Oops, not enough\n"
-	.string "money.$"
 
-GoldenrodDeptStore6F_GoldenrodVendingNoSpaceText:
-	.string "There's no more\n"
-	.string "room for stuff.$"
 
-GoldenrodDeptStore6F_GoldenrodClangText:
-	.string "Clang! A can of\n"
-	.string "{STR_VAR_1}\l"
-	.string "popped out!$"
 
 `

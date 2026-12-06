@@ -37,3 +37,4 @@ data/text/trainers.inc
 alphas/
 src/data/items.h
 src/data/wild_encounters.h
+data/text/crystal_text.inc

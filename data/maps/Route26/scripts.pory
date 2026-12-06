@@ -10,9 +10,7 @@ script Route26MaxElixer {
 }
 
 script Route26Sign {
-    msgbox("ROUTE 26\p"
-           "POKéMON LEAGUE\n"
-           "RECEPTION GATE", MSGBOX_SIGN)
+    msgbox(Route26_Text_Route26SignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -20,14 +18,7 @@ Route26_TrainerCooltrainermJake::
 	trainerbattle_single TRAINER_COOLTRAINER_M_JAKE, Route26_CooltrainermJakeSeenText, Route26_CooltrainermJakeBeatenText
 	goto Route26_TrainerCooltrainermJake_Script
 
-Route26_CooltrainermJakeSeenText:
-	.string "I'm making my\n"
-	.string "final preparations\p"
-	.string "for the POKéMON\n"
-	.string "LEAGUE.$"
 
-Route26_CooltrainermJakeBeatenText:
-	.string "I blew it!$"
 
 Route26_TrainerCooltrainermJake_Script::
 	message Route26_CooltrainermJakeAfterBattleText
@@ -37,29 +28,12 @@ Route26_TrainerCooltrainermJake_Script::
 	releaseall
 	end
 
-Route26_CooltrainermJakeAfterBattleText:
-	.string "It's going to be\n"
-	.string "tough to win at\l"
-	.string "the LEAGUE.\p"
-	.string "I need to do some\n"
-	.string "more training.\p"
-	.string "I hear that the\n"
-	.string "LEAGUE's ELITE\p"
-	.string "FOUR are tougher\n"
-	.string "than GYM LEADERS.$"
 
 Route26_TrainerCooltrainermGaven3::
 	trainerbattle_single TRAINER_COOLTRAINER_M_GAVEN_3, Route26_CooltrainermGaven3SeenText, Route26_CooltrainermGaven3BeatenText
 	goto Route26_TrainerCooltrainermGaven3_Script
 
-Route26_CooltrainermGaven3SeenText:
-	.string "By experiencing\n"
-	.string "tough battles, you\l"
-	.string "gain power.$"
 
-Route26_CooltrainermGaven3BeatenText:
-	.string "Gaah! Life is even\n"
-	.string "tougher!$"
 
 Route26_TrainerCooltrainermGaven3_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_COOLTRAINERM_GAVEN
@@ -92,15 +66,6 @@ Route26_TrainerCooltrainermGaven3_AskedAlready::
 	call Route26_TrainerCooltrainermGaven3_AskNumber2_Call
 	goto Route26_TrainerCooltrainermGaven3_AskForNumber
 
-Route26_CooltrainermGavenAfterText:
-	.string "To get to POKéMON\n"
-	.string "LEAGUE, you have\p"
-	.string "to get through\n"
-	.string "VICTORY ROAD.\p"
-	.string "But VICTORY ROAD\n"
-	.string "is tough.\p"
-	.string "Practically nobody\n"
-	.string "goes there!$"
 
 Route26_TrainerCooltrainermGaven3_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -165,17 +130,7 @@ Route26_TrainerCooltrainerfJoyce::
 	trainerbattle_single TRAINER_COOLTRAINER_F_JOYCE, Route26_CooltrainerfJoyceSeenText, Route26_CooltrainerfJoyceBeatenText
 	goto Route26_TrainerCooltrainerfJoyce_Script
 
-Route26_CooltrainerfJoyceSeenText:
-	.string "Since you've come\n"
-	.string "this far, you must\l"
-	.string "be good.\p"
-	.string "I'm going to give\n"
-	.string "this battle every-\l"
-	.string "thing I've got!$"
 
-Route26_CooltrainerfJoyceBeatenText:
-	.string "No! I don't\n"
-	.string "believe this!$"
 
 Route26_TrainerCooltrainerfJoyce_Script::
 	message Route26_CooltrainerfJoyceAfterBattleText
@@ -185,32 +140,12 @@ Route26_TrainerCooltrainerfJoyce_Script::
 	releaseall
 	end
 
-Route26_CooltrainerfJoyceAfterBattleText:
-	.string "I've defeated\n"
-	.string "eight GYM LEADERS,\p"
-	.string "so I was feeling\n"
-	.string "confident.\p"
-	.string "I'll have to try\n"
-	.string "harder next time.$"
 
 Route26_TrainerCooltrainerfBeth1::
 	trainerbattle_single TRAINER_COOLTRAINER_F_BETH_1, Route26_CooltrainerfBeth1SeenText, Route26_CooltrainerfBeth1BeatenText
 	goto Route26_TrainerCooltrainerfBeth1_Script
 
-Route26_CooltrainerfBeth1SeenText:
-	.string "I lost to a train-\n"
-	.string "er named {RIVAL}.\p"
-	.string "He was really\n"
-	.string "strong, but…\p"
-	.string "It was as if he\n"
-	.string "absolutely had to\l"
-	.string "win at any cost.\p"
-	.string "I felt sorry for\n"
-	.string "his POKéMON.$"
 
-Route26_CooltrainerfBeth1BeatenText:
-	.string "POKéMON aren't\n"
-	.string "tools of war.$"
 
 Route26_TrainerCooltrainerfBeth1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_COOLTRAINERF_BETH
@@ -243,10 +178,6 @@ Route26_TrainerCooltrainerfBeth1_AskedAlready::
 	call Route26_TrainerCooltrainerfBeth1_AskNumber2_Call
 	goto Route26_TrainerCooltrainerfBeth1_AskForNumber
 
-Route26_CooltrainerfBethAfterText:
-	.string "POKéMON are in-\n"
-	.string "valuable, lifelong\l"
-	.string "partners.$"
 
 Route26_TrainerCooltrainerfBeth1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -311,17 +242,7 @@ Route26_TrainerPsychicRichard::
 	trainerbattle_single TRAINER_PSYCHIC_RICHARD, Route26_PsychicRichardSeenText, Route26_PsychicRichardBeatenText
 	goto Route26_TrainerPsychicRichard_Script
 
-Route26_PsychicRichardSeenText:
-	.string "Wow, look at all\n"
-	.string "those BADGES!\l"
-	.string "I'm impressed.\p"
-	.string "But you're not\n"
-	.string "satisfied by just\p"
-	.string "collecting them,\n"
-	.string "right?$"
 
-Route26_PsychicRichardBeatenText:
-	.string "Good battle!$"
 
 Route26_TrainerPsychicRichard_Script::
 	message Route26_PsychicRichardAfterBattleText
@@ -331,27 +252,12 @@ Route26_TrainerPsychicRichard_Script::
 	releaseall
 	end
 
-Route26_PsychicRichardAfterBattleText:
-	.string "People and POKéMON\n"
-	.string "grow from their\l"
-	.string "experiences.\p"
-	.string "Don't get lazy and\n"
-	.string "complacent.$"
 
 Route26_TrainerFisherScott::
 	trainerbattle_single TRAINER_FISHER_SCOTT, Route26_FisherScottSeenText, Route26_FisherScottBeatenText
 	goto Route26_TrainerFisherScott_Script
 
-Route26_FisherScottSeenText:
-	.string "I'm feeling great\n"
-	.string "today!\p"
-	.string "I feel like I\n"
-	.string "could boot even\l"
-	.string "the LEAGUE CHAMP!$"
 
-Route26_FisherScottBeatenText:
-	.string "No! Not in this\n"
-	.string "battle!$"
 
 Route26_TrainerFisherScott_Script::
 	message Route26_FisherScottAfterBattleText
@@ -361,10 +267,5 @@ Route26_TrainerFisherScott_Script::
 	releaseall
 	end
 
-Route26_FisherScottAfterBattleText:
-	.string "Just like in fish-\n"
-	.string "ing, it's all over\p"
-	.string "in POKéMON if you\n"
-	.string "give up.$"
 
 `

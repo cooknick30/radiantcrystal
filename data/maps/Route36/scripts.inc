@@ -4,22 +4,22 @@ Route36_MapScripts::
 
 
 Route36TrainerTips2::
-	msgbox Route36TrainerTips2_Text_0, MSGBOX_SIGN
+	msgbox Route36_Text_Route36TrainerTips2Text, MSGBOX_SIGN
 	return
 
 
 RuinsOfAlphNorthSign::
-	msgbox RuinsOfAlphNorthSign_Text_0, MSGBOX_SIGN
+	msgbox Route36_Text_RuinsOfAlphNorthSignText, MSGBOX_SIGN
 	return
 
 
 Route36Sign::
-	msgbox Route36Sign_Text_0, MSGBOX_SIGN
+	msgbox Route36_Text_Route36SignText, MSGBOX_SIGN
 	return
 
 
 Route36TrainerTips1::
-	msgbox Route36TrainerTips1_Text_0, MSGBOX_SIGN
+	msgbox Route36_Text_Route36TrainerTips1Text, MSGBOX_SIGN
 	return
 
 
@@ -38,12 +38,7 @@ Route36_TrainerPsychicMark::
 	trainerbattle_single TRAINER_MARK, Route36_PsychicMarkSeenText, Route36_PsychicMarkBeatenText
 	goto Route36_TrainerPsychicMark_Script
 
-Route36_PsychicMarkSeenText:
-	.string "I'm going to read\n"
-	.string "your thoughts!$"
 
-Route36_PsychicMarkBeatenText:
-	.string "I misread you!$"
 
 Route36_TrainerPsychicMark_Script::
 	message Route36_PsychicMarkAfterBattleText
@@ -53,24 +48,12 @@ Route36_TrainerPsychicMark_Script::
 	releaseall
 	end
 
-Route36_PsychicMarkAfterBattleText:
-	.string "I'd be strong if\n"
-	.string "only I could tell\p"
-	.string "what my opponent\n"
-	.string "was thinking.$"
 
 Route36_TrainerSchoolboyAlan1::
 	trainerbattle_single TRAINER_ALAN, Route36_SchoolboyAlan1SeenText, Route36_SchoolboyAlan1BeatenText
 	goto Route36_TrainerSchoolboyAlan1_Script
 
-Route36_SchoolboyAlan1SeenText:
-	.string "Thanks to my stud-\n"
-	.string "ies, I'm ready for\l"
-	.string "any POKéMON!$"
 
-Route36_SchoolboyAlan1BeatenText:
-	.string "Oops! Computation\n"
-	.string "error?$"
 
 Route36_TrainerSchoolboyAlan1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_SCHOOLBOY_ALAN
@@ -117,12 +100,6 @@ Route36_TrainerSchoolboyAlan1_AskAgainForPhoneNumber::
 	call Route36_TrainerSchoolboyAlan1_AskNumber2_Call
 	goto Route36_TrainerSchoolboyAlan1_ContinueAskForPhoneNumber
 
-Route36_SchoolboyAlanBooksText:
-	.string "Darn. I study five\n"
-	.string "hours a day too.\p"
-	.string "There's more to\n"
-	.string "learning than just\l"
-	.string "reading books.$"
 
 Route36_TrainerSchoolboyAlan1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -239,9 +216,6 @@ Route36_SudowoodoShakeMovement:
 	@ TODO: tree_shake
 	step_end
 
-Route36_UseSquirtbottleText:
-	.string "It's a weird tree.\n"
-	.string "Use SQUIRTBOTTLE?$"
 
 Route36_DidntUseSquirtbottleScript::
 	closemessage
@@ -271,16 +245,7 @@ Route36_WateredWeirdTreeScript::
 	releaseall
 	end
 
-Route36_UsedSquirtbottleText:
-	.string "{PLAYER} used the\n"
-	.string "SQUIRTBOTTLE.$"
 
-Route36_SudowoodoAttackedText:
-	.string "The weird tree\n"
-	.string "doesn't like the\l"
-	.string "SQUIRTBOTTLE!\p"
-	.string "The weird tree\n"
-	.string "attacked!$"
 
 Route36_DidntCatchSudowoodo::
 	applymovement 3, Route36_WeirdTreeMovement_Flee
@@ -314,21 +279,7 @@ Route36LassScript_ClearedSudowoodo::
 	releaseall
 	end
 
-Route36LassText:
-	.string "An odd tree is\n"
-	.string "blocking the way\l"
-	.string "to GOLDENROD CITY.\p"
-	.string "It's preventing\n"
-	.string "me from shopping.\p"
-	.string "Something should\n"
-	.string "be done about it.$"
 
-Route36LassText_ClearedSudowoodo:
-	.string "That odd tree dis-\n"
-	.string "appeared without a\l"
-	.string "trace.\p"
-	.string "Oh! That tree was\n"
-	.string "really a POKéMON?$"
 
 Route36RockSmashGuyScript::
 	lock
@@ -358,37 +309,13 @@ Route36RockSmashGuyScript_ClearedSudowoodo::
 	setflag FLAG_GOT_TM08_ROCK_SMASH
 	goto Route36RockSmashGuyScript_AlreadyGotRockSmash
 
-Route36_RockSmashGuyText1:
-	.string "Wa-hey!\p"
-	.string "I was going to\n"
-	.string "snap that tree\p"
-	.string "with my straight-\n"
-	.string "arm punch.\p"
-	.string "But I couldn't!\n"
-	.string "I'm a failure!$"
 
-Route36_RockSmashGuyText3:
-	.string "That happens to be\n"
-	.string "ROCK SMASH.\p"
-	.string "You can shatter\n"
-	.string "rocks with just a\p"
-	.string "single well-aimed\n"
-	.string "smack.\p"
-	.string "If any rocks are\n"
-	.string "in your way, just\l"
-	.string "smash 'em up!$"
 
 Route36RockSmashGuyScript_NoRoomForTM::
 	closemessage
 	releaseall
 	end
 
-Route36_RockSmashGuyText2:
-	.string "Did you clear that\n"
-	.string "wretched tree?\p"
-	.string "I'm impressed!\n"
-	.string "I want you to\l"
-	.string "have this.$"
 
 Route36_ArthurScript::
 	lock
@@ -433,39 +360,15 @@ Route36_ArthurScript_MetArthur::
 	releaseall
 	end
 
-Route36_MeetArthurText:
-	.string "ARTHUR: Who are\n"
-	.string "you?\p"
-	.string "I'm ARTHUR of\n"
-	.string "Thursday.$"
 
-Route36_ArthurThursdayText:
-	.string "ARTHUR: I'm ARTHUR\n"
-	.string "of Thursday. I'm\p"
-	.string "the second son out\n"
-	.string "of seven children.$"
 
 Route36_ArthurScript_BagFull::
 	closemessage
 	releaseall
 	end
 
-Route36_ArthurNotThursdayText:
-	.string "ARTHUR: Today's\n"
-	.string "not Thursday. How\l"
-	.string "disappointing.$"
 
-Route36_ArthurGivesGiftText:
-	.string "Here. You can have\n"
-	.string "this.$"
 
-Route36_ArthurGaveGiftText:
-	.string "ARTHUR: A POKéMON\n"
-	.string "that uses rock-\p"
-	.string "type moves should\n"
-	.string "hold on to that.\p"
-	.string "It pumps up rock-\n"
-	.string "type attacks.$"
 
 Route36FloriaScript::
 	lock
@@ -494,23 +397,6 @@ Route36FloriaScript_SecondTimeTalking::
 	releaseall
 	end
 
-Route36_FloriaText1:
-	.string "I'm the FLOWER\n"
-	.string "SHOP's FLORIA!\p"
-	.string "Listen, listen!\p"
-	.string "When I sprinkled\n"
-	.string "water on that\p"
-	.string "wiggly tree, it\n"
-	.string "jumped right up!\p"
-	.string "It just has to be\n"
-	.string "a POKéMON.\p"
-	.string "I bet it would be\n"
-	.string "shocked out of its\p"
-	.string "disguise if you\n"
-	.string "soaked it!\p"
-	.string "I know! I'll tell\n"
-	.string "my sis and borrow\l"
-	.string "her water bottle!$"
 
 Route36FloriaScript_Up::
 	applymovement 8, Route36_FloriaMovement2
@@ -531,15 +417,6 @@ Route36_FloriaMovement1:
 	walk_left
 	step_end
 
-Route36_FloriaText2:
-	.string "When I told my sis\n"
-	.string "about the jiggly\p"
-	.string "tree, she said\n"
-	.string "it's dangerous.\p"
-	.string "If I beat WHITNEY,\n"
-	.string "I wonder if she'll\p"
-	.string "lend me her water\n"
-	.string "bottle…$"
 
 Route36_FloriaMovement2:
 	walk_left
@@ -563,8 +440,6 @@ Route36_ObjectEvent::
 	releaseall
 	end
 
-Route36_ObjectEventText:
-	.string "Object event$"
 
 Route36SuicuneScript::
 	lockall
@@ -594,32 +469,3 @@ Route36SuicuneMovement:
 	jump_2_right
 	@ remove_sliding: no walking animation in Crystal; Emerald walks normally
 	step_end
-
-Route36TrainerTips2_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "Use DIG to return\n"
-	.string "to the entrance of\l"
-	.string "any place.\p"
-	.string "It is convenient\n"
-	.string "for exploring\p"
-	.string "caves and other\n"
-	.string "landmarks.$"
-
-RuinsOfAlphNorthSign_Text_0:
-	.string "RUINS OF ALPH\n"
-	.string "NORTH ENTRANCE$"
-
-Route36Sign_Text_0:
-	.string "ROUTE 36$"
-
-Route36TrainerTips1_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "POKéMON stats\n"
-	.string "vary--even within\l"
-	.string "the same species.\p"
-	.string "Their stats may be\n"
-	.string "similar at first.\p"
-	.string "However, differ-\n"
-	.string "ences will become\p"
-	.string "pronounced as the\n"
-	.string "POKéMON grow.$"

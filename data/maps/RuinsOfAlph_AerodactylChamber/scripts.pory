@@ -10,16 +10,11 @@ mapscripts RuinsOfAlph_AerodactylChamber_MapScripts {
 }
 
 script RuinsOfAlphAerodactylChamberAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphAerodactylChamber_Text_RuinsOfAlphAerodactylChamberAncientReplicaText, MSGBOX_SIGN)
 }
 
 script RuinsOfAlphAerodactylChamberDescriptionSign {
-    msgbox("This flying POKé-\n"
-           "MON attacked its\p"
-           "prey with saw-like\n"
-           "fangs.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphAerodactylChamber_Text_RuinsOfAlphAerodactylChamberDescriptionText, MSGBOX_SIGN)
 }
 
 raw `
@@ -144,9 +139,6 @@ RuinsOfAlphAerodactylChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphAerodactylChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphAerodactylChamberWallPatternRight::
 	lockall
@@ -167,12 +159,6 @@ RuinsOfAlphAerodactylChamberWallPatternRight_WallOpen::
 	releaseall
 	end
 
-RuinsOfAlphAerodactylChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
-RuinsOfAlphAerodactylChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
 
 `

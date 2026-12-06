@@ -4,7 +4,7 @@ Route16_MapScripts::
 
 
 CyclingRoadSign::
-	msgbox CyclingRoadSign_Text_0, MSGBOX_SIGN
+	msgbox Route16_Text_CyclingRoadSignText, MSGBOX_SIGN
 	return
 
 
@@ -21,8 +21,3 @@ Route16AlwaysOnBikeCallback_Callback::
 Route16AlwaysOnBikeCallback_CanWalk_Callback::
 	clearflag FLAG_ENGINE_ALWAYS_ON_BIKE
 	end
-
-CyclingRoadSign_Text_0:
-	.string "CYCLING ROAD\p"
-	.string "DOWNHILL COASTING\n"
-	.string "ALL THE WAY!$"

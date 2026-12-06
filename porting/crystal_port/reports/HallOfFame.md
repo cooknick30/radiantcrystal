@@ -9,5 +9,5 @@
 
 ## Text
 
-- HallOfFame_LanceText: unresolved constant in "<PLAY_G>, allow me"
+- HallOfFame_LanceText: unresolved constant <PLAY_G>
 

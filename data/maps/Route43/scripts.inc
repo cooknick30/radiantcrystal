@@ -9,17 +9,17 @@ Route43MaxEther::
 
 
 Route43Sign1::
-	msgbox Route43Sign1_Text_0, MSGBOX_SIGN
+	msgbox Route43_Text_Route43Sign1Text, MSGBOX_SIGN
 	return
 
 
 Route43Sign2::
-	msgbox Route43Sign1_Text_0, MSGBOX_SIGN
+	msgbox Route43_Text_Route43Sign2Text, MSGBOX_SIGN
 	return
 
 
 Route43TrainerTips::
-	msgbox Route43TrainerTips_Text_0, MSGBOX_SIGN
+	msgbox Route43_Text_Route43TrainerTipsText, MSGBOX_SIGN
 	return
 
 
@@ -36,16 +36,7 @@ Route43_TrainerPokemaniacBen::
 	trainerbattle_single TRAINER_POKEMANIAC_BEN, Route43_PokemaniacBenSeenText, Route43_PokemaniacBenBeatenText
 	goto Route43_TrainerPokemaniacBen_Script
 
-Route43_PokemaniacBenSeenText:
-	.string "I love POKéMON!\p"
-	.string "That's why I\n"
-	.string "started--and why\p"
-	.string "I'll keep on col-\n"
-	.string "lecting POKéMON!$"
 
-Route43_PokemaniacBenBeatenText:
-	.string "How could you do\n"
-	.string "this to me?$"
 
 Route43_TrainerPokemaniacBen_Script::
 	message Route43_PokemaniacBenAfterBattleText
@@ -55,24 +46,12 @@ Route43_TrainerPokemaniacBen_Script::
 	releaseall
 	end
 
-Route43_PokemaniacBenAfterBattleText:
-	.string "What else do I\n"
-	.string "like besides\l"
-	.string "POKéMON?\p"
-	.string "MARY on the radio.\n"
-	.string "I bet she's cute!$"
 
 Route43_TrainerPokemaniacBrent::
 	trainerbattle_single TRAINER_POKEMANIAC_BRENT_1, Route43_PokemaniacBrentSeenText, Route43_PokemaniacBrentBeatenText
 	goto Route43_TrainerPokemaniacBrent_Script
 
-Route43_PokemaniacBrentSeenText:
-	.string "Hey! Do you have\n"
-	.string "any rare POKéMON?$"
 
-Route43_PokemaniacBrentBeatenText:
-	.string "Oh, my poor POKé-\n"
-	.string "MON! Darlings!$"
 
 Route43_TrainerPokemaniacBrent_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_POKEMANIAC_BRENT
@@ -107,10 +86,6 @@ Route43_TrainerPokemaniacBrent_AskedAlready::
 	call Route43_TrainerPokemaniacBrent_AskNumber2_Call
 	goto Route43_TrainerPokemaniacBrent_AskForNumber
 
-Route43_PokemaniacBrentAfterBattleText:
-	.string "I'd be happy just\n"
-	.string "to own a single\l"
-	.string "rare POKéMON.$"
 
 Route43_TrainerPokemaniacBrent_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -186,18 +161,7 @@ Route43_TrainerPokemaniacRon::
 	trainerbattle_single TRAINER_POKEMANIAC_RON, Route43_PokemaniacRonSeenText, Route43_PokemaniacRonBeatenText
 	goto Route43_TrainerPokemaniacRon_Script
 
-Route43_PokemaniacRonSeenText:
-	.string "Would you get\n"
-	.string "this?\p"
-	.string "Some {RIVAL} guy\n"
-	.string "made fun of my\l"
-	.string "POKéMON!\p"
-	.string "Darn it! My POKé-\n"
-	.string "MON's great!$"
 
-Route43_PokemaniacRonBeatenText:
-	.string "My NIDOKING did\n"
-	.string "pretty right on!$"
 
 Route43_TrainerPokemaniacRon_Script::
 	message Route43_PokemaniacRonAfterBattleText
@@ -207,29 +171,12 @@ Route43_TrainerPokemaniacRon_Script::
 	releaseall
 	end
 
-Route43_PokemaniacRonAfterBattleText:
-	.string "It's okay for\n"
-	.string "people to like\p"
-	.string "different types\n"
-	.string "of POKéMON.\p"
-	.string "POKéMON isn't just\n"
-	.string "about having the\l"
-	.string "most powerful one.$"
 
 Route43_TrainerFisherMarvin::
 	trainerbattle_single TRAINER_FISHER_MARVIN, Route43_FisherMarvinSeenText, Route43_FisherMarvinBeatenText
 	goto Route43_TrainerFisherMarvin_Script
 
-Route43_FisherMarvinSeenText:
-	.string "I'm in a slump.\p"
-	.string "Maybe it's the\n"
-	.string "gear I'm using.\p"
-	.string "Let's battle for a\n"
-	.string "change of pace!$"
 
-Route43_FisherMarvinBeatenText:
-	.string "I lost, but I feel\n"
-	.string "better anyway.$"
 
 Route43_TrainerFisherMarvin_Script::
 	message Route43_FisherMarvinAfterBattleText
@@ -239,27 +186,12 @@ Route43_TrainerFisherMarvin_Script::
 	releaseall
 	end
 
-Route43_FisherMarvinAfterBattleText:
-	.string "KURT's LURE BALL\n"
-	.string "is the best for\p"
-	.string "catching hooked\n"
-	.string "POKéMON.\p"
-	.string "It's much more\n"
-	.string "effective than a\l"
-	.string "ULTRA BALL.$"
 
 Route43_TrainerPicnickerTiffany::
 	trainerbattle_single TRAINER_PICNICKER_TIFFANY_3, Route43_PicnickerTiffanySeenText, Route43_PicnickerTiffanyBeatenText
 	goto Route43_TrainerPicnickerTiffany_Script
 
-Route43_PicnickerTiffanySeenText:
-	.string "Are you going to\n"
-	.string "LAKE OF RAGE too?\p"
-	.string "Let's play for a \n"
-	.string "little while!$"
 
-Route43_PicnickerTiffanyBeatenText:
-	.string "I played too much!$"
 
 Route43_TrainerPicnickerTiffany_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_PICNICKER_TIFFANY
@@ -314,10 +246,6 @@ Route43_TrainerPicnickerTiffany_AskedAlready::
 	call Route43_TrainerPicnickerTiffany_AskNumber2_Call
 	goto Route43_TrainerPicnickerTiffany_AskForNumber
 
-Route43_PicnickerTiffanyWantsPicnicText:
-	.string "I'm having a pic-\n"
-	.string "nic with POKéMON.\p"
-	.string "Won't you join us?$"
 
 Route43_TrainerPicnickerTiffany_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -363,10 +291,6 @@ Route43_TrainerPicnickerTiffany_Gift_Call::
 Route43_TrainerPicnickerTiffany_NoRoom::
 	goto Route43_TrainerPicnickerTiffany_PackFull
 
-Route43_PicnickerTiffanyClefairyText:
-	.string "Isn't my CLEFAIRY\n"
-	.string "just the most\l"
-	.string "adorable thing?$"
 
 Route43_TrainerPicnickerTiffany_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2FScript_Call
@@ -407,14 +331,7 @@ Route43_TrainerCamperSpencer::
 	trainerbattle_single TRAINER_CAMPER_SPENCER, Route43_CamperSpencerSeenText, Route43_CamperSpencerBeatenText
 	goto Route43_TrainerCamperSpencer_Script
 
-Route43_CamperSpencerSeenText:
-	.string "I can do so much\n"
-	.string "with my POKéMON--\l"
-	.string "it's super-fun!$"
 
-Route43_CamperSpencerBeatenText:
-	.string "Losing isn't fun\n"
-	.string "at all…$"
 
 Route43_TrainerCamperSpencer_Script::
 	message Route43_CamperSpencerAfterBattleText
@@ -423,29 +340,3 @@ Route43_TrainerCamperSpencer_Script::
 	closemessage
 	releaseall
 	end
-
-Route43_CamperSpencerAfterBattleText:
-	.string "What is going on\n"
-	.string "at LAKE OF RAGE?\p"
-	.string "We were planning\n"
-	.string "to camp there.$"
-
-Route43Sign1_Text_0:
-	.string "ROUTE 43\p"
-	.string "LAKE OF RAGE -\n"
-	.string "MAHOGANY TOWN$"
-
-Route43TrainerTips_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "All POKéMON have\n"
-	.string "pros and cons\p"
-	.string "depending on their\n"
-	.string "types.\p"
-	.string "If their types\n"
-	.string "differ, a higher-\p"
-	.string "level POKéMON may\n"
-	.string "lose in battle.\p"
-	.string "Learn which types\n"
-	.string "are strong and\p"
-	.string "weak against your\n"
-	.string "POKéMON's type.$"

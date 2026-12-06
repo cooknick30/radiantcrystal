@@ -3,17 +3,17 @@ Route39_MapScripts::
 
 
 Route39TrainerTips::
-	msgbox Route39TrainerTips_Text_0, MSGBOX_SIGN
+	msgbox Route39_Text_Route39TrainerTipsText, MSGBOX_SIGN
 	return
 
 
 MoomooFarmSign::
-	msgbox MoomooFarmSign_Text_0, MSGBOX_SIGN
+	msgbox Route39_Text_MoomooFarmSignText, MSGBOX_SIGN
 	return
 
 
 Route39Sign::
-	msgbox Route39Sign_Text_0, MSGBOX_SIGN
+	msgbox Route39_Text_Route39SignText, MSGBOX_SIGN
 	return
 
 
@@ -21,14 +21,7 @@ Route39_TrainerSailorEugene::
 	trainerbattle_single TRAINER_SAILOR_EUGENE, Route39_SailorEugeneSeenText, Route39_SailorEugeneBeatenText
 	goto Route39_TrainerSailorEugene_Script
 
-Route39_SailorEugeneSeenText:
-	.string "I just got back to\n"
-	.string "OLIVINE.\p"
-	.string "So how about a\n"
-	.string "POKéMON battle?$"
 
-Route39_SailorEugeneBeatenText:
-	.string "Awaaargh!$"
 
 Route39_TrainerSailorEugene_Script::
 	message Route39_SailorEugeneAfterBattleText
@@ -38,26 +31,12 @@ Route39_TrainerSailorEugene_Script::
 	releaseall
 	end
 
-Route39_SailorEugeneAfterBattleText:
-	.string "My POKéMON were\n"
-	.string "caught and raised\l"
-	.string "overseas.\p"
-	.string "They're my compan-\n"
-	.string "ions on those long\l"
-	.string "voyages.$"
 
 Route39_TrainerPokefanmDerek::
 	trainerbattle_single TRAINER_POKEFAN_M_DEREK_1, Route39_PokefanmDerekSeenText, Route39_PokefanmDerekBeatenText
 	goto Route39_TrainerPokefanmDerek_Script
 
-Route39_PokefanmDerekSeenText:
-	.string "This is a good\n"
-	.string "time to brag about\l"
-	.string "my PIKACHU!$"
 
-Route39_PokefanmDerekBeatenText:
-	.string "I had no time to\n"
-	.string "show off PIKACHU…$"
 
 Route39_TrainerPokefanmDerek_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_POKEFANM_DEREK
@@ -97,13 +76,6 @@ Route39_TrainerPokefanmDerek_AskedAlready::
 	call Route39_TrainerPokefanmDerek_AskNumber2_Call
 	goto Route39_TrainerPokefanmDerek_AskForNumber
 
-Route39_PokefanMDerekText_NotBragging:
-	.string "I'm not listening\n"
-	.string "to your bragging!\p"
-	.string "We POKé FANS have\n"
-	.string "a policy of not\p"
-	.string "listening to other\n"
-	.string "people brag!$"
 
 Route39_TrainerPokefanmDerek_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -127,9 +99,6 @@ Route39_TrainerPokefanmDerek_Gift_Call::
 Route39_TrainerPokefanmDerek_NoRoom::
 	goto Route39_TrainerPokefanmDerek_PackFull
 
-Route39_PokefanMDerekPikachuIsItText:
-	.string "PIKACHU is it!\n"
-	.string "Don't you agree?$"
 
 Route39_TrainerPokefanmDerek_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2MScript_Call
@@ -150,16 +119,7 @@ Route39_TrainerPokefanfRuth::
 	trainerbattle_single TRAINER_POKEFAN_F_RUTH, Route39_PokefanfRuthSeenText, Route39_PokefanfRuthBeatenText
 	goto Route39_TrainerPokefanfRuth_Script
 
-Route39_PokefanfRuthSeenText:
-	.string "Such darling\n"
-	.string "POKéMON.\p"
-	.string "Let's show our\n"
-	.string "POKéMON together\l"
-	.string "at the same time.$"
 
-Route39_PokefanfRuthBeatenText:
-	.string "I don't mind\n"
-	.string "losing.$"
 
 Route39_TrainerPokefanfRuth_Script::
 	message Route39_PokefanfRuthAfterBattleText
@@ -169,11 +129,6 @@ Route39_TrainerPokefanfRuth_Script::
 	releaseall
 	end
 
-Route39_PokefanfRuthAfterBattleText:
-	.string "Do you know about\n"
-	.string "baby POKéMON?\p"
-	.string "I bet they're just\n"
-	.string "adorable!$"
 
 Route39Miltank::
 	lock
@@ -185,21 +140,12 @@ Route39Miltank::
 	releaseall
 	end
 
-Route39MiltankText:
-	.string "MILTANK: Mooo!$"
 
 Route39_TrainerPsychicNorman::
 	trainerbattle_single TRAINER_PSYCHIC_NORMAN, Route39_PsychicNormanSeenText, Route39_PsychicNormanBeatenText
 	goto Route39_TrainerPsychicNorman_Script
 
-Route39_PsychicNormanSeenText:
-	.string "Let me see what\n"
-	.string "your POKéMON are\l"
-	.string "capable of.$"
 
-Route39_PsychicNormanBeatenText:
-	.string "Ooh, your POKéMON\n"
-	.string "have potential.$"
 
 Route39_TrainerPsychicNorman_Script::
 	message Route39_PsychicNormanAfterBattleText
@@ -209,14 +155,6 @@ Route39_TrainerPsychicNorman_Script::
 	releaseall
 	end
 
-Route39_PsychicNormanAfterBattleText:
-	.string "You know how POKé-\n"
-	.string "MON have different\l"
-	.string "abilities?\p"
-	.string "People are like\n"
-	.string "that too. Every-\l"
-	.string "one has different\l"
-	.string "potential.$"
 
 Route39_TrainerPokefanfJaime::
 	lock
@@ -250,50 +188,3 @@ Route39_TrainerPokefanfJaime_Beaten::
 	closemessage
 	releaseall
 	end
-
-Route39_PokefanfJaimeSeenText:
-	.string "You came at just\n"
-	.string "the right time.\p"
-	.string "Let's battle.$"
-
-Route39_PokefanfJaimeBeatenText:
-	.string "Oh, how disap-\n"
-	.string "pointing…$"
-
-Route39_PokefanfJaimeHopeItGetsDarkText:
-	.string "Ufufufu… I hope it\n"
-	.string "gets dark soon.$"
-
-Route39_PokefanfJaimeAfterBattleText:
-	.string "I met my MEOWTH at\n"
-	.string "night, right here\l"
-	.string "on ROUTE 39.\p"
-	.string "I'm not sure why,\n"
-	.string "but it seems to\p"
-	.string "like it when I\n"
-	.string "train here.\p"
-	.string "It seems to become\n"
-	.string "friendlier by\p"
-	.string "training here than\n"
-	.string "anywhere else.$"
-
-Route39TrainerTips_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "Use HEADBUTT on\n"
-	.string "trees to shake\l"
-	.string "POKéMON out.\p"
-	.string "Different kinds of\n"
-	.string "POKéMON drop out\l"
-	.string "of trees.\p"
-	.string "Use HEADBUTT on\n"
-	.string "any tree you see!$"
-
-MoomooFarmSign_Text_0:
-	.string "MOOMOO FARM\p"
-	.string "Enjoy Our Fresh\n"
-	.string "and Tasty Milk$"
-
-Route39Sign_Text_0:
-	.string "ROUTE 39\p"
-	.string "OLIVINE CITY -\n"
-	.string "ECRUTEAK CITY$"

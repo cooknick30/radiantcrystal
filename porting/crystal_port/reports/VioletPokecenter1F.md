@@ -2,9 +2,9 @@
 
 ## Text
 
-- VioletPokecenterElmsAideFavorText: unresolved constant in "<PLAY_G>, long"
-- VioletPokecenterElmsAideAskEggText: unresolved constant in "<PLAY_G>, will you"
-- VioletPokecenterElmsAideGiveEggText: unresolved constant in "<PLAY_G>, you're"
+- VioletPokecenterElmsAideFavorText: unresolved constant <PLAY_G>
+- VioletPokecenterElmsAideAskEggText: unresolved constant <PLAY_G>
+- VioletPokecenterElmsAideGiveEggText: unresolved constant <PLAY_G>
 
 ## Scripts
 

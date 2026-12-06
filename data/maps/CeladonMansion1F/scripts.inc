@@ -3,12 +3,12 @@ CeladonMansion1F_MapScripts::
 
 
 CeladonMansionManager::
-	msgbox CeladonMansionManager_Text_0, MSGBOX_NPC
+	msgbox CeladonMansion1F_Text_CeladonMansionManagerText, MSGBOX_NPC
 	return
 
 
 CeladonMansionManagersSuiteSign::
-	msgbox CeladonMansionManagersSuiteSign_Text_0, MSGBOX_SIGN
+	msgbox CeladonMansion1F_Text_CeladonMansionManagersSuiteSignText, MSGBOX_SIGN
 	return
 
 
@@ -22,8 +22,6 @@ CeladonMansion1FMeowth::
 	releaseall
 	end
 
-CeladonMansion1FMeowthText:
-	.string "MEOWTH: Meow!$"
 
 CeladonMansion1FClefairy::
 	lock
@@ -35,9 +33,6 @@ CeladonMansion1FClefairy::
 	releaseall
 	end
 
-CeladonMansion1FClefairyText:
-	.string "CLEFAIRY: Clef\n"
-	.string "cleff!$"
 
 CeladonMansion1FNidoranF::
 	lock
@@ -49,22 +44,7 @@ CeladonMansion1FNidoranF::
 	releaseall
 	end
 
-CeladonMansion1FNidoranFText:
-	.string "NIDORAN: Kya\n"
-	.string "kyaoo!$"
 
 CeladonMansion1FBookshelf::
 	lockall
 	goto Crystal_Std_PictureBookshelfScript
-
-CeladonMansionManager_Text_0:
-	.string "My dear POKéMON\n"
-	.string "keep me company,\p"
-	.string "so I don't ever\n"
-	.string "feel lonely.\p"
-	.string "MEOWTH even brings\n"
-	.string "money home.$"
-
-CeladonMansionManagersSuiteSign_Text_0:
-	.string "CELADON MANSION\n"
-	.string "MANAGER'S SUITE$"

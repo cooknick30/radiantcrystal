@@ -3,22 +3,22 @@ CeladonDeptStore5F_MapScripts::
 
 
 CeladonDeptStore5FGentlemanScript::
-	msgbox CeladonDeptStore5FGentlemanScript_Text_0, MSGBOX_NPC
+	msgbox CeladonDeptStore5F_Text_CeladonDeptStore5FGentlemanText, MSGBOX_NPC
 	return
 
 
 CeladonDeptStore5FSailorScript::
-	msgbox CeladonDeptStore5FSailorScript_Text_0, MSGBOX_NPC
+	msgbox CeladonDeptStore5F_Text_CeladonDeptStore5FSailorText, MSGBOX_NPC
 	return
 
 
 CeladonDeptStore5FTeacherScript::
-	msgbox CeladonDeptStore5FTeacherScript_Text_0, MSGBOX_NPC
+	msgbox CeladonDeptStore5F_Text_CeladonDeptStore5FTeacherText, MSGBOX_NPC
 	return
 
 
 CeladonDeptStore5FDirectory::
-	msgbox CeladonDeptStore5FDirectory_Text_0, MSGBOX_SIGN
+	msgbox CeladonDeptStore5F_Text_CeladonDeptStore5FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -67,26 +67,3 @@ CeladonDeptStore5FClerk2Script::
 CeladonDeptStore5FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript
-
-CeladonDeptStore5FGentlemanScript_Text_0:
-	.string "I want to buy some\n"
-	.string "items that raise\p"
-	.string "POKéMON stats, but\n"
-	.string "I don't have\l"
-	.string "enough money…$"
-
-CeladonDeptStore5FSailorScript_Text_0:
-	.string "I want PP UP, so I\n"
-	.string "can raise the PP\p"
-	.string "of moves. But you\n"
-	.string "can't buy it…$"
-
-CeladonDeptStore5FTeacherScript_Text_0:
-	.string "Using items on\n"
-	.string "them makes POKé-\l"
-	.string "MON happy.\p"
-	.string "They hate certain\n"
-	.string "items, though…$"
-
-CeladonDeptStore5FDirectory_Text_0:
-	.string "5F: DRUG STORE$"

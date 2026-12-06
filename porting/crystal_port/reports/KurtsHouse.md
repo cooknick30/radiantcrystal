@@ -9,7 +9,5 @@
 - Kurt1.GiveFastBall: `verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
 - Kurt1.GiveHeavyBall: `verbosegiveitemvar HEAVY_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
 - Kurt1.GiveLoveBall: `verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS` (unknown command) skipped
-- Kurt1.CanGiveGSBallToKurt: `checkitem GS_BALL` item GS_BALL is not in the engine yet; treated as not there
-- Kurt1.CanGiveGSBallToKurt: `takeitem GS_BALL` item GS_BALL is not in the engine yet; treated as not there
 - Kurt1.AskApricorn: `special SelectApricornForKurt` has no equivalent yet; skipped
 

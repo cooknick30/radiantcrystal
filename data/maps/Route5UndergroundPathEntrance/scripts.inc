@@ -3,12 +3,6 @@ Route5UndergroundPathEntrance_MapScripts::
 
 
 Route5UndergroundPathEntranceTeacherScript::
-	msgbox Route5UndergroundPathEntranceTeacherScript_Text_0, MSGBOX_NPC
+	msgbox Route5UndergroundPathEntrance_Text_Route5UndergroundPathEntranceTeacherText, MSGBOX_NPC
 	return
 
-
-Route5UndergroundPathEntranceTeacherScript_Text_0:
-	.string "Many cities in\n"
-	.string "JOHTO have long\p"
-	.string "histories. I'd\n"
-	.string "love to visit!$"

@@ -28,10 +28,10 @@
 
 ## Text
 
-- RadioTower2FBuenaJoinTheShowText: unresolved constant in "…<PLAY_G>, OK!"
-- RadioTower2FBuenaJoinTheShowText: unresolved constant in "Come on, <PLAY_G>."
-- RadioTower2FBuenaEveryoneSayPasswordText: unresolved constant in "<PLAY_G>!"
-- RadioTower2FBuenaThanksForComingText: unresolved constant in "<PLAY_G>."
-- RadioTower2FBuenaOfferNumberAgainText: unresolved constant in "BUENA: <PLAY_G>,"
-- RadioTower2FBuenaOfferPhoneNumberText: unresolved constant in "often, <PLAY_G>."
-- RadioTower2FBuenaYourPhoneIsFullText: unresolved constant in "BUENA: <PLAY_G>,"
+- RadioTower2FBuenaJoinTheShowText: unresolved constant <PLAY_G>
+- RadioTower2FBuenaJoinTheShowText: unresolved constant <PLAY_G>
+- RadioTower2FBuenaEveryoneSayPasswordText: unresolved constant <PLAY_G>
+- RadioTower2FBuenaThanksForComingText: unresolved constant <PLAY_G>
+- RadioTower2FBuenaOfferNumberAgainText: unresolved constant <PLAY_G>
+- RadioTower2FBuenaOfferPhoneNumberText: unresolved constant <PLAY_G>
+- RadioTower2FBuenaYourPhoneIsFullText: unresolved constant <PLAY_G>

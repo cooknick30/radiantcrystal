@@ -6,36 +6,19 @@ mapscripts GoldenrodCity_DeptStore_2F_MapScripts {
 }
 
 script GoldenrodDeptStore2FYoungsterScript {
-    msgbox("POKéGEAR can store\n"
-           "up to ten phone\l"
-           "numbers.\p"
-           "It's hard to de-\n"
-           "cide which numbers\l"
-           "to keep.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FYoungsterText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore2FCooltrainerFScript {
-    msgbox("I got my ABRA at\n"
-           "the GAME CORNER.\p"
-           "Now it's my best\n"
-           "partner.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FCooltrainerFText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore2FGentlemanScript {
-    msgbox("This DEPT.STORE\n"
-           "makes me realize\p"
-           "that GOLDENROD is\n"
-           "a big city.\p"
-           "The selection here\n"
-           "is unmatched any-\l"
-           "where else.", MSGBOX_NPC)
+    msgbox(GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FGentlemanText, MSGBOX_NPC)
 }
 
 script GoldenrodDeptStore2FDirectory {
-    msgbox("Your Travel\n"
-           "Companion\p"
-           "2F TRAINER'S\n"
-           "   MARKET", MSGBOX_SIGN)
+    msgbox(GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FDirectoryText, MSGBOX_SIGN)
 }
 
 raw `

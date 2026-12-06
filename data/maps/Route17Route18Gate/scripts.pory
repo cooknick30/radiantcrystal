@@ -6,8 +6,7 @@ mapscripts Route17Route18Gate_MapScripts {
 }
 
 script Route17Route18GateOfficerScript {
-    msgbox("CYCLING ROAD\n"
-           "Uphill Starts Here", MSGBOX_NPC)
+    msgbox(Route17Route18Gate_Text_Route17Route18GateOfficerText, MSGBOX_NPC)
 }
 
 raw `
@@ -32,13 +31,6 @@ Route17Route18GateBicycleCheck_NoBicycle::
 	releaseall
 	end
 
-Route17Route18GateCannotPassText:
-	.string "Hang on! Don't you\n"
-	.string "have a BICYCLE?\p"
-	.string "The CYCLING ROAD\n"
-	.string "is beyond here.\p"
-	.string "You have to have a\n"
-	.string "BICYCLE to go on.$"
 
 Route17Route18GateCannotPassMovement:
 	walk_right

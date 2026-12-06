@@ -21,24 +21,8 @@ Route2NuggetHouseFisherScript_GotNugget::
 	waitbuttonpress
 	goto Route2NuggetHouseFisherScript_NoRoom
 
-Route2NuggetHouseFisherText:
-	.string "Hi! Wow, I'm glad\n"
-	.string "to see you.\p"
-	.string "You're the first\n"
-	.string "visitor I've had\l"
-	.string "in a long time.\p"
-	.string "I'm super-happy!\n"
-	.string "Let me give you a\l"
-	.string "little present.$"
 
 Route2NuggetHouseFisherScript_NoRoom::
 	closemessage
 	releaseall
 	end
-
-Route2NuggetHouseFisherText_GotNugget:
-	.string "That's a NUGGET.\p"
-	.string "I can't give you\n"
-	.string "any nuggets of\p"
-	.string "wisdom, so that'll\n"
-	.string "have to do!$"

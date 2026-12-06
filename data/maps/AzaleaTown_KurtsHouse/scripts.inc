@@ -4,12 +4,12 @@ AzaleaTown_KurtsHouse_MapScripts::
 
 
 KurtsHouseOakPhoto::
-	msgbox KurtsHouseOakPhoto_Text_0, MSGBOX_SIGN
+	msgbox KurtsHouse_Text_KurtsHouseOakPhotoText, MSGBOX_SIGN
 	return
 
 
 KurtsHouseCelebiStatue::
-	msgbox KurtsHouseCelebiStatue_Text_0, MSGBOX_SIGN
+	msgbox KurtsHouse_Text_KurtsHouseCelebiStatueText, MSGBOX_SIGN
 	return
 
 
@@ -80,34 +80,6 @@ KurtsHouse_Kurt1_ClearedSlowpokeWell::
 	setflag FLAG_KURT_GAVE_YOU_LURE_BALL
 	goto KurtsHouse_Kurt1_GotLureBall
 
-KurtsHouseKurtMakingBallsMustWaitText:
-	.string "Hm? Who are you?\p"
-	.string "{PLAYER}, eh? You\n"
-	.string "want me to make\l"
-	.string "some BALLS?\p"
-	.string "Sorry, but that'll\n"
-	.string "have to wait.\p"
-	.string "Do you know TEAM\n"
-	.string "ROCKET? Ah, don't\p"
-	.string "worry. I'll tell\n"
-	.string "you anyhow.\p"
-	.string "TEAM ROCKET's an\n"
-	.string "evil gang that\p"
-	.string "uses POKéMON for\n"
-	.string "their dirty work.\p"
-	.string "They're supposed\n"
-	.string "to have disbanded\l"
-	.string "three years ago.\p"
-	.string "Anyway, they're at\n"
-	.string "the WELL, cutting\p"
-	.string "off SLOWPOKETAILS\n"
-	.string "for sale!\p"
-	.string "So I'm going to\n"
-	.string "go give them a\l"
-	.string "lesson in pain!\p"
-	.string "Hang on, SLOWPOKE!\n"
-	.string "Old KURT is on his\l"
-	.string "way!$"
 
 KurtsHouse_Kurt1_RunAround::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
@@ -209,8 +181,7 @@ KurtsHouse_Kurt1_GiveLoveBall::
 
 KurtsHouse_Kurt1_CanGiveGSBallToKurt::
 	goto_if_set FLAG_GAVE_GS_BALL_TO_KURT, KurtsHouse_Kurt1_GaveGSBallToKurt
-	@ TODO: checkitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	checkitem ITEM_GS_BALL, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq KurtsHouse_Kurt1_NoGSBall
 	message KurtsHouseKurtWhatIsThatText
@@ -218,8 +189,7 @@ KurtsHouse_Kurt1_CanGiveGSBallToKurt::
 	waitbuttonpress
 	closemessage
 	setflag FLAG_GAVE_GS_BALL_TO_KURT
-	@ TODO: takeitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	removeitem ITEM_GS_BALL, 1
 	setflag FLAG_ENGINE_KURT_MAKING_BALLS
 	releaseall
 	end
@@ -232,18 +202,6 @@ KurtsHouse_Kurt1_NoGSBall::
 	waitbuttonpress
 	goto KurtsHouse_Kurt1_CheckApricorns
 
-KurtsHouseKurtHonoredToMakeBallsText:
-	.string "KURT: Hi, {PLAYER}!\p"
-	.string "You handled your-\n"
-	.string "self like a real\l"
-	.string "hero at the WELL.\p"
-	.string "I like your style!\p"
-	.string "I would be honored\n"
-	.string "to make BALLS for\p"
-	.string "a trainer like\n"
-	.string "you.\p"
-	.string "This is all I have\n"
-	.string "now, but take it.$"
 
 KurtsHouse_Kurt1_NoRoomForBall::
 	closemessage
@@ -259,11 +217,6 @@ KurtsHouseKurtGoAroundPlayerThenExitHouseMovement:
 	walk_fast_down
 	step_end
 
-KurtsHouseKurtItWillTakeADayText:
-	.string "KURT: It'll take a\n"
-	.string "day to make you a\p"
-	.string "BALL. Come back\n"
-	.string "for it later.$"
 
 KurtsHouse_KurtMakingBallsScript::
 	goto_if_unset FLAG_BUGGING_KURT_TOO_MUCH, KurtsHouse_Script_FirstTimeBuggingKurt
@@ -275,10 +228,6 @@ KurtsHouse_KurtMakingBallsScript::
 	releaseall
 	end
 
-KurtsHouseKurtJustFinishedYourBallText:
-	.string "KURT: Ah, {PLAYER}!\n"
-	.string "I just finished\l"
-	.string "your BALL. Here!$"
 
 KurtsHouse_Kurt1__ThatTurnedOutGreat::
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2
@@ -296,16 +245,6 @@ KurtsHouse_Kurt1_GaveGSBallToKurt::
 	releaseall
 	end
 
-KurtsHouseKurtWhatIsThatText:
-	.string "Wh-what is that?\p"
-	.string "I've never seen\n"
-	.string "one before.\p"
-	.string "It looks a lot\n"
-	.string "like a POKé BALL,\p"
-	.string "but it appears to\n"
-	.string "be something else.\p"
-	.string "Let me check it\n"
-	.string "for you.$"
 
 KurtsHouse_Kurt1_CheckApricorns::
 	checkitem ITEM_RED_APRICORN, 1
@@ -335,14 +274,6 @@ KurtsHouse_Kurt1_CheckApricorns::
 	releaseall
 	end
 
-KurtsHouseKurtBallsFromApricornsText:
-	.string "KURT: I make BALLS\n"
-	.string "from APRICORNS.\p"
-	.string "Collect them from\n"
-	.string "trees and bring\l"
-	.string "'em to me.\p"
-	.string "I'll make BALLS\n"
-	.string "out of them.$"
 
 KurtsHouse_Script_FirstTimeBuggingKurt::
 	message KurtsHouseKurtGranddaughterHelpingWorkFasterText
@@ -354,9 +285,6 @@ KurtsHouse_Script_FirstTimeBuggingKurt::
 	releaseall
 	end
 
-KurtsHouseKurtDontBotherMeText:
-	.string "KURT: I'm working!\n"
-	.string "Don't bother me!$"
 
 KurtsHouse_Kurt1_ThatTurnedOutGreat::
 	message KurtsHouseKurtTurnedOutGreatText
@@ -386,13 +314,7 @@ KurtsHouse_Kurt1_NotMakingBalls::
 	waitmovement 0
 	goto KurtsHouse_Kurt1_KurtHasLeftTheBuilding
 
-KurtsHouseKurtImCheckingItNowText:
-	.string "I'm checking it\n"
-	.string "now.$"
 
-KurtsHouseKurtAhHaISeeText:
-	.string "Ah-ha! I see!\n"
-	.string "So…$"
 
 KurtsHouse_Kurt1_AskApricorn::
 	message KurtsHouseKurtAskYouHaveAnApricornText
@@ -425,25 +347,8 @@ KurtsHouse_Kurt1_IMakeBallsFromApricorns::
 	releaseall
 	end
 
-KurtsHouseKurtGranddaughterHelpingWorkFasterText:
-	.string "KURT: Now that my\n"
-	.string "granddaughter is\p"
-	.string "helping me, I can\n"
-	.string "work much faster.$"
 
-KurtsHouseKurtTurnedOutGreatText:
-	.string "KURT: That turned\n"
-	.string "out great.\p"
-	.string "Try catching\n"
-	.string "POKéMON with it.$"
 
-KurtsHouseKurtThisBallStartedToShakeText:
-	.string "{PLAYER}!\p"
-	.string "This BALL started\n"
-	.string "to shake while I\l"
-	.string "was checking it.\p"
-	.string "There must be\n"
-	.string "something to this!$"
 
 KurtsHouse_Kurt1_GSBallRunAround::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
@@ -462,11 +367,6 @@ KurtsHouse_Kurt1_KurtHasLeftTheBuilding::
 	releaseall
 	end
 
-KurtsHouseKurtAskYouHaveAnApricornText:
-	.string "KURT: You have an\n"
-	.string "APRICORN for me?\p"
-	.string "Fine! I'll turn it\n"
-	.string "into a BALL.$"
 
 KurtsHouse_Kurt1_Cancel::
 	message KurtsHouseKurtThatsALetdownText
@@ -505,9 +405,6 @@ KurtsHouse_Kurt1_GaveKurtApricorns::
 	setflag FLAG_ENGINE_KURT_MAKING_BALLS
 	goto KurtsHouse_Kurt1_WaitForApricorns
 
-KurtsHouseKurtThatsALetdownText:
-	.string "KURT: Oh…\n"
-	.string "That's a letdown.$"
 
 KurtsHouse_KurtsGranddaughter1::
 	lock
@@ -567,11 +464,6 @@ KurtsHouse_KurtsGranddaughter1_SlowpokeBack::
 	releaseall
 	end
 
-KurtsHouse_KurtsGranddaughterSlowpokeGoneText:
-	.string "The SLOWPOKE are\n"
-	.string "gone… Were they\p"
-	.string "taken away by bad\n"
-	.string "people?$"
 
 KurtsHouse_KurtsGranddaughter2Subscript_GSBall::
 	message KurtsHouse_KurtsGranddaughterGSBallText
@@ -582,40 +474,11 @@ KurtsHouse_KurtsGranddaughter2Subscript_GSBall::
 	releaseall
 	end
 
-KurtsHouse_KurtsGranddaughterHelpText:
-	.string "I get to help\n"
-	.string "Grandpa now!\p"
-	.string "We'll make good\n"
-	.string "BALLS for you, so\l"
-	.string "please wait!$"
 
-KurtsHouse_KurtsGranddaughterFunText:
-	.string "It's fun to make\n"
-	.string "BALLS!$"
 
-KurtsHouse_KurtsGranddaughterLonelyText:
-	.string "Grandpa's gone…\n"
-	.string "I'm so lonely…$"
 
-KurtsHouse_KurtsGranddaughterDadText:
-	.string "Dad works at SILPH\n"
-	.string "where he studies\l"
-	.string "POKé BALLS.\p"
-	.string "I have to stay\n"
-	.string "home with Grandpa\l"
-	.string "and SLOWPOKE.$"
 
-KurtsHouse_KurtsGranddaughterSlowpokeBackText:
-	.string "The SLOWPOKE my\n"
-	.string "dad gave me came\p"
-	.string "back! Its TAIL is\n"
-	.string "growing back too!$"
 
-KurtsHouse_KurtsGranddaughterGSBallText:
-	.string "Grandpa's checking\n"
-	.string "a BALL right now.\p"
-	.string "So I'm waiting\n"
-	.string "till he's done.$"
 
 KurtsHouseSlowpoke::
 	lock
@@ -628,9 +491,6 @@ KurtsHouseSlowpoke::
 	releaseall
 	end
 
-KurtsHouseSlowpokeText:
-	.string "SLOWPOKE: …\n"
-	.string "Yawn?$"
 
 KurtsHouse_Kurt2::
 	lock
@@ -662,12 +522,3 @@ KurtsHouseRadio::
 KurtsHouseBookshelf::
 	lockall
 	goto Crystal_Std_DifficultBookshelfScript
-
-KurtsHouseOakPhoto_Text_0:
-	.string "…A young PROF.\n"
-	.string "OAK?$"
-
-KurtsHouseCelebiStatue_Text_0:
-	.string "It's a statue of\n"
-	.string "the forest's pro-\l"
-	.string "tector.$"

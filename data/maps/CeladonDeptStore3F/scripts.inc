@@ -3,17 +3,17 @@ CeladonDeptStore3F_MapScripts::
 
 
 CeladonDeptStore3FYoungsterScript::
-	msgbox CeladonDeptStore3FYoungsterScript_Text_0, MSGBOX_NPC
+	msgbox CeladonDeptStore3F_Text_CeladonDeptStore3FYoungsterText, MSGBOX_NPC
 	return
 
 
 CeladonDeptStore3FSuperNerdScript::
-	msgbox CeladonDeptStore3FSuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox CeladonDeptStore3F_Text_CeladonDeptStore3FSuperNerdText, MSGBOX_NPC
 	return
 
 
 CeladonDeptStore3FDirectory::
-	msgbox CeladonDeptStore3FDirectory_Text_0, MSGBOX_SIGN
+	msgbox CeladonDeptStore3F_Text_CeladonDeptStore3FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -48,11 +48,6 @@ CeladonDeptStore3FGameboyKid1Script::
 	releaseall
 	end
 
-CeladonDeptStore3FGameboyKid1Text:
-	.string "Uh-oh! I traded my\n"
-	.string "POKéMON without\p"
-	.string "removing the UP-\n"
-	.string "GRADE from it.$"
 
 CeladonDeptStore3FGameboyKid2Script::
 	lock
@@ -65,33 +60,7 @@ CeladonDeptStore3FGameboyKid2Script::
 	releaseall
 	end
 
-CeladonDeptStore3FGameboyKid2Text:
-	.string "Yeah! I'm finally\n"
-	.string "getting a PORYGON!\p"
-	.string "I'm no good at the\n"
-	.string "slots, so I could\p"
-	.string "never get enough\n"
-	.string "coins…\p"
-	.string "…Huh?\p"
-	.string "The traded PORYGON\n"
-	.string "turned into a dif-\l"
-	.string "ferent POKéMON!$"
 
 CeladonDeptStore3FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript
-
-CeladonDeptStore3FYoungsterScript_Text_0:
-	.string "I can't decide\n"
-	.string "which POKéMON I\p"
-	.string "should use this TM\n"
-	.string "on…$"
-
-CeladonDeptStore3FSuperNerdScript_Text_0:
-	.string "The TM SHOP sells\n"
-	.string "some rare moves.$"
-
-CeladonDeptStore3FDirectory_Text_0:
-	.string "3F: TM SHOP\p"
-	.string "Make Your POKéMON\n"
-	.string "Stronger!$"

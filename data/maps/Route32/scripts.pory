@@ -15,24 +15,19 @@ script Route32Repel {
 }
 
 script Route32Sign {
-    msgbox("ROUTE 32\p"
-           "VIOLET CITY -\n"
-           "AZALEA TOWN", MSGBOX_SIGN)
+    msgbox(Route32_Text_Route32SignText, MSGBOX_SIGN)
 }
 
 script Route32RuinsSign {
-    msgbox("RUINS OF ALPH\n"
-           "EAST ENTRANCE", MSGBOX_SIGN)
+    msgbox(Route32_Text_Route32RuinsSignText, MSGBOX_SIGN)
 }
 
 script Route32UnionCaveSign {
-    msgbox("UNION CAVE\n"
-           "AHEAD", MSGBOX_SIGN)
+    msgbox(Route32_Text_Route32UnionCaveSignText, MSGBOX_SIGN)
 }
 
 script Route32PokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -51,13 +46,7 @@ Route32_TrainerFisherJustin::
 	trainerbattle_single TRAINER_JUSTIN, Route32_FisherJustinSeenText, Route32_FisherJustinBeatenText
 	goto Route32_TrainerFisherJustin_Script
 
-Route32_FisherJustinSeenText:
-	.string "Whoa!\p"
-	.string "You made me lose\n"
-	.string "that fish!$"
 
-Route32_FisherJustinBeatenText:
-	.string "Sploosh!$"
 
 Route32_TrainerFisherJustin_Script::
 	message Route32_FisherJustinAfterText
@@ -67,26 +56,12 @@ Route32_TrainerFisherJustin_Script::
 	releaseall
 	end
 
-Route32_FisherJustinAfterText:
-	.string "Calm, collected…\n"
-	.string "The essence of\p"
-	.string "fishing and POKé-\n"
-	.string "MON is the same.$"
 
 Route32_TrainerFisherRalph1::
 	trainerbattle_single TRAINER_RALPH_1, Route32_FisherRalph1SeenText, Route32_FisherRalph1BeatenText
 	goto Route32_TrainerFisherRalph1_Script
 
-Route32_FisherRalph1SeenText:
-	.string "I'm really good at\n"
-	.string "both fishing and\l"
-	.string "POKéMON.\p"
-	.string "I'm not about to\n"
-	.string "lose to any kid!$"
 
-Route32_FisherRalph1BeatenText:
-	.string "Tch! I tried to\n"
-	.string "rush things…$"
 
 Route32_TrainerFisherRalph1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_FISHER_RALPH
@@ -132,11 +107,6 @@ Route32_TrainerFisherRalph1_AskAgain::
 	call Route32_TrainerFisherRalph1_AskNumber2_Call
 	goto Route32_TrainerFisherRalph1_AskForNumber
 
-Route32_FisherRalphAfterText:
-	.string "Fishing is a life-\n"
-	.string "long passion.\p"
-	.string "POKéMON are life-\n"
-	.string "long friends!$"
 
 Route32_TrainerFisherRalph1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -180,13 +150,6 @@ Route32_TrainerFisherRalph1_LoadFight0::
 	releaseall
 	end
 
-Route32_FisherRalphSwarmText:
-	.string "One, two, three…\n"
-	.string "Muahahaha, what a\p"
-	.string "great haul!\n"
-	.string "I'm done! Go ahead\p"
-	.string "and catch as many\n"
-	.string "as you can, kid!$"
 
 Route32_TrainerFisherRalph1_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2MScript_Call
@@ -231,12 +194,7 @@ Route32_TrainerFisherHenry::
 	trainerbattle_single TRAINER_HENRY, Route32_FisherHenrySeenText, Route32_FisherHenryBeatenText
 	goto Route32_TrainerFisherHenry_Script
 
-Route32_FisherHenrySeenText:
-	.string "My POKéMON?\n"
-	.string "Freshly caught!$"
 
-Route32_FisherHenryBeatenText:
-	.string "SPLASH?$"
 
 Route32_TrainerFisherHenry_Script::
 	message Route32_FisherHenryAfterText
@@ -246,24 +204,12 @@ Route32_TrainerFisherHenry_Script::
 	releaseall
 	end
 
-Route32_FisherHenryAfterText:
-	.string "Freshly caught\n"
-	.string "POKéMON are no\p"
-	.string "match for properly\n"
-	.string "raised ones.$"
 
 Route32_TrainerYoungsterAlbert::
 	trainerbattle_single TRAINER_ALBERT, Route32_YoungsterAlbertSeenText, Route32_YoungsterAlbertBeatenText
 	goto Route32_TrainerYoungsterAlbert_Script
 
-Route32_YoungsterAlbertSeenText:
-	.string "I haven't seen you\n"
-	.string "around before.\p"
-	.string "So you think you\n"
-	.string "are pretty tough?$"
 
-Route32_YoungsterAlbertBeatenText:
-	.string "You're strong!$"
 
 Route32_TrainerYoungsterAlbert_Script::
 	message Route32_YoungsterAlbertAfterText
@@ -273,28 +219,12 @@ Route32_TrainerYoungsterAlbert_Script::
 	releaseall
 	end
 
-Route32_YoungsterAlbertAfterText:
-	.string "I'm going to try\n"
-	.string "to be the best\l"
-	.string "with my favorites.\p"
-	.string "I'm not using the\n"
-	.string "same tough POKéMON\l"
-	.string "as everyone else.$"
 
 Route32_TrainerYoungsterGordon::
 	trainerbattle_single TRAINER_GORDON, Route32_YoungsterGordonSeenText, Route32_YoungsterGordonBeatenText
 	goto Route32_TrainerYoungsterGordon_Script
 
-Route32_YoungsterGordonSeenText:
-	.string "I found some good\n"
-	.string "POKéMON in the\l"
-	.string "grass!\p"
-	.string "I think they'll do\n"
-	.string "it for me!$"
 
-Route32_YoungsterGordonBeatenText:
-	.string "Darn. I thought I\n"
-	.string "could win.$"
 
 Route32_TrainerYoungsterGordon_Script::
 	message Route32_YoungsterGordonAfterText
@@ -304,21 +234,12 @@ Route32_TrainerYoungsterGordon_Script::
 	releaseall
 	end
 
-Route32_YoungsterGordonAfterText:
-	.string "The grass is full\n"
-	.string "of clingy things.$"
 
 Route32_TrainerCamperRoland::
 	trainerbattle_single TRAINER_ROLAND, Route32_CamperRolandSeenText, Route32_CamperRolandBeatenText
 	goto Route32_TrainerCamperRoland_Script
 
-Route32_CamperRolandSeenText:
-	.string "That glance…\n"
-	.string "It's intriguing.$"
 
-Route32_CamperRolandBeatenText:
-	.string "Hmmm. This is\n"
-	.string "disappointing.$"
 
 Route32_TrainerCamperRoland_Script::
 	message Route32_CamperRolandAfterText
@@ -328,26 +249,12 @@ Route32_TrainerCamperRoland_Script::
 	releaseall
 	end
 
-Route32_CamperRolandAfterText:
-	.string "If you don't want\n"
-	.string "to battle, just\l"
-	.string "avoid eye contact.$"
 
 Route32_TrainerPicnickerLiz1::
 	trainerbattle_single TRAINER_LIZ_1, Route32_PicnickerLiz1SeenText, Route32_PicnickerLiz1BeatenText
 	goto Route32_TrainerPicnickerLiz1_Script
 
-Route32_PicnickerLiz1SeenText:
-	.string "Uh-huh. Yeah, and\n"
-	.string "you know…\p"
-	.string "Pardon? Battle?\n"
-	.string "I'm on the phone.\p"
-	.string "Oh, all right. But\n"
-	.string "make it fast.$"
 
-Route32_PicnickerLiz1BeatenText:
-	.string "Oh! I've got to\n"
-	.string "relieve my anger!$"
 
 Route32_TrainerPicnickerLiz1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_PICNICKER_LIZ
@@ -384,9 +291,6 @@ Route32_TrainerPicnickerLiz1_AskAgain::
 	call Route32_TrainerPicnickerLiz1_AskNumber2_Call
 	goto Route32_TrainerPicnickerLiz1_AskForNumber
 
-Route32_PicnickerLiz1AfterText:
-	.string "I was having a\n"
-	.string "nice chat too.$"
 
 Route32_TrainerPicnickerLiz1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -509,67 +413,20 @@ Route32CooltrainerMContinueScene_GiveMiracleSeed::
 	setflag FLAG_GOT_MIRACLE_SEED_IN_ROUTE_32
 	goto Route32CooltrainerMContinueScene_GotMiracleSeed
 
-Route32CooltrainerMText_AideIsWaiting:
-	.string "{PLAYER}, right?\n"
-	.string "Some guy wearing\p"
-	.string "glasses was look-\n"
-	.string "ing for you.\p"
-	.string "See for yourself.\n"
-	.string "He's waiting for\p"
-	.string "you at the POKéMON\n"
-	.string "CENTER.$"
 
-Route32CooltrainerMText_ExperiencesShouldBeUseful:
-	.string "Your experiences\n"
-	.string "in VIOLET CITY\p"
-	.string "should be useful\n"
-	.string "for your journey.$"
 
 Route32CooltrainerMContinueScene_BagFull::
 	closemessage
 	releaseall
 	end
 
-Route32CooltrainerMText_VioletGym:
-	.string "Have you gone to\n"
-	.string "the POKéMON GYM?\p"
-	.string "You can test your\n"
-	.string "POKéMON and your-\l"
-	.string "self there.\p"
-	.string "It's a rite of\n"
-	.string "passage for all\l"
-	.string "trainers!$"
 
-Route32CooltrainerMText_HaveThisSeed:
-	.string "You have some good\n"
-	.string "POKéMON there.\p"
-	.string "It must be from\n"
-	.string "the training you\p"
-	.string "gave them around\n"
-	.string "VIOLET CITY.\p"
-	.string "The training at\n"
-	.string "the GYM must have\p"
-	.string "been especially\n"
-	.string "helpful.\p"
-	.string "As a souvenir of\n"
-	.string "VIOLET CITY, take\l"
-	.string "this.\p"
-	.string "It increases the\n"
-	.string "power of grass-\l"
-	.string "type moves.$"
 
 Route32_TrainerBirdKeeperPeter::
 	trainerbattle_single TRAINER_PETER, Route32_BirdKeeperPeterSeenText, Route32_BirdKeeperPeterBeatenText
 	goto Route32_TrainerBirdKeeperPeter_Script
 
-Route32_BirdKeeperPeterSeenText:
-	.string "That BADGE! It's\n"
-	.string "from VIOLET CITY!\p"
-	.string "You beat FALKNER?$"
 
-Route32_BirdKeeperPeterBeatenText:
-	.string "I know what my\n"
-	.string "weaknesses are.$"
 
 Route32_TrainerBirdKeeperPeter_Script::
 	message Route32_BirdKeeperPeterAfterText
@@ -579,10 +436,6 @@ Route32_TrainerBirdKeeperPeter_Script::
 	releaseall
 	end
 
-Route32_BirdKeeperPeterAfterText:
-	.string "I should train\n"
-	.string "again at the GYM\l"
-	.string "in VIOLET CITY.$"
 
 Route32_SlowpokeTailSalesmanScript::
 	lock
@@ -603,14 +456,6 @@ Route32__OfferToSellSlowpokeTail::
 	releaseall
 	end
 
-Route32_Text_MillionDollarSlowpokeTail:
-	.string "How would you like\n"
-	.string "to have this\p"
-	.string "tasty, nutritious\n"
-	.string "SLOWPOKETAIL?\p"
-	.string "For you right now,\n"
-	.string "just ¥1,000,000!\p"
-	.string "You'll want this!$"
 
 Route32__OfferToSellSlowpokeTail_refused::
 	message Route32_Text_RefusedToBuySlowpokeTail
@@ -620,14 +465,7 @@ Route32__OfferToSellSlowpokeTail_refused::
 	releaseall
 	end
 
-Route32_Text_ThoughtKidsWereLoaded:
-	.string "Tch! I thought\n"
-	.string "kids these days\l"
-	.string "were loaded…$"
 
-Route32_Text_RefusedToBuySlowpokeTail:
-	.string "You don't want it?\n"
-	.string "Then scram. Shoo!$"
 
 Route32RoarTMGuyScript::
 	lock
@@ -648,24 +486,12 @@ Route32RoarTMGuyScript_AlreadyHaveRoar::
 	waitbuttonpress
 	goto Route32RoarTMGuyScript_Finish
 
-Route32_Text_RoarIntro:
-	.string "WROOOOAR!\n"
-	.string "PEOPLE RUN WHEN I\p"
-	.string "ROAR! BUT YOU\n"
-	.string "CAME LOOKING!\p"
-	.string "THAT PLEASES ME!\n"
-	.string "NOW TAKE THIS!$"
 
 Route32RoarTMGuyScript_Finish::
 	closemessage
 	releaseall
 	end
 
-Route32_Text_RoarOutro:
-	.string "WROOOAR!\n"
-	.string "IT'S ROAR!\p"
-	.string "EVEN POKéMON RUN\n"
-	.string "FROM A GOOD ROAR!$"
 
 Route32_FriedaScript::
 	lock
@@ -710,45 +536,15 @@ Route32_FriedaScript_MetFrieda::
 	releaseall
 	end
 
-Route32_MeetFriedaText:
-	.string "FRIEDA: Yahoo!\n"
-	.string "It's Friday!\p"
-	.string "I'm FRIEDA of\n"
-	.string "Friday!\p"
-	.string "Nice to meet you!$"
 
-Route32_FriedaFridayText:
-	.string "FRIEDA: Hiya! What\n"
-	.string "day do you like?\p"
-	.string "I love Friday. No\n"
-	.string "doubt about it!\p"
-	.string "Don't you think\n"
-	.string "it's great too?$"
 
 Route32_FriedaScript_Done::
 	closemessage
 	releaseall
 	end
 
-Route32_FriedaNotFridayText:
-	.string "FRIEDA: Isn't it\n"
-	.string "Friday today?\p"
-	.string "It's so boring\n"
-	.string "when it's not!$"
 
-Route32_FriedaGivesGiftText:
-	.string "Here's a POISON\n"
-	.string "BARB for you!$"
 
-Route32_FriedaGaveGiftText:
-	.string "FRIEDA: Give it to\n"
-	.string "a POKéMON that has\l"
-	.string "poison-type moves.\p"
-	.string "Oh!\p"
-	.string "It's wicked!\p"
-	.string "You'll be shocked\n"
-	.string "how good it makes\l"
-	.string "poison moves!$"
 
 Route32CooltrainerMStopsYouScene::
 	lockall
@@ -771,9 +567,6 @@ Route32CooltrainerMStopsYouScene::
 	releaseall
 	end
 
-Route32CooltrainerMText_WhatsTheHurry:
-	.string "Wait up!\n"
-	.string "What's the hurry?$"
 
 Route32_Movement_Route32CooltrainerMPushesYouBackToViolet:
 	walk_up

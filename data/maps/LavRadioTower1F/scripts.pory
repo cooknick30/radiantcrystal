@@ -6,48 +6,23 @@ mapscripts LavRadioTower1F_MapScripts {
 }
 
 script LavRadioTower1FReceptionistScript {
-    msgbox("Welcome!\n"
-           "Feel free to look\p"
-           "around anywhere on\n"
-           "this floor.", MSGBOX_NPC)
+    msgbox(LavRadioTower1F_Text_LavRadioTower1FReceptionistText, MSGBOX_NPC)
 }
 
 script LavRadioTower1FOfficerScript {
-    msgbox("Sorry, but you can\n"
-           "only tour the\l"
-           "ground floor.\p"
-           "Ever since JOHTO's\n"
-           "RADIO TOWER was\p"
-           "taken over by a\n"
-           "criminal gang, we\p"
-           "have had to step\n"
-           "up our security.", MSGBOX_NPC)
+    msgbox(LavRadioTower1F_Text_LavRadioTower1FOfficerText, MSGBOX_NPC)
 }
 
 script LavRadioTower1FSuperNerd1Script {
-    msgbox("Many people are\n"
-           "hard at work here\p"
-           "in the RADIO\n"
-           "TOWER.\p"
-           "They must be doing\n"
-           "their best to put\l"
-           "on good shows.", MSGBOX_NPC)
+    msgbox(LavRadioTower1F_Text_LavRadioTower1FSuperNerd1Text, MSGBOX_NPC)
 }
 
 script LavRadioTower1FDirectory {
-    msgbox("1F RECEPTION\n"
-           "2F SALES\p"
-           "3F PERSONNEL\n"
-           "4F PRODUCTION\p"
-           "5F DIRECTOR'S\n"
-           "   OFFICE", MSGBOX_SIGN)
+    msgbox(LavRadioTower1F_Text_LavRadioTower1FDirectoryText, MSGBOX_SIGN)
 }
 
 script LavRadioTower1FPokeFluteSign {
-    msgbox("Perk Up POKéMON\n"
-           "with Mellow Sounds\p"
-           "of the POKé FLUTE\n"
-           "on CHANNEL 20", MSGBOX_SIGN)
+    msgbox(LavRadioTower1F_Text_LavRadioTower1FPokeFluteSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -80,39 +55,9 @@ LavRadioTower1FGentlemanScript_ReturnedMachinePart::
 	setflag FLAG_ENGINE_EXPN_CARD
 	goto LavRadioTower1FGentlemanScript_GotExpnCard
 
-LavRadioTower1FGentlemanText:
-	.string "Oh, no, no, no!\p"
-	.string "We've been off the\n"
-	.string "air ever since the\p"
-	.string "POWER PLANT shut\n"
-	.string "down.\p"
-	.string "All my efforts to\n"
-	.string "start this station\p"
-	.string "would be wasted if\n"
-	.string "I can't broadcast.\p"
-	.string "I'll be ruined!$"
 
-LavRadioTower1FGentlemanText_GotExpnCard:
-	.string "With that thing,\n"
-	.string "you can tune into\p"
-	.string "the radio programs\n"
-	.string "here in KANTO.\p"
-	.string "Gahahahaha!$"
 
-LavRadioTower1FGentlemanText_ReturnedMachinePart:
-	.string "Ah! So you're the\n"
-	.string "{PLAYER} who solved\p"
-	.string "the POWER PLANT's\n"
-	.string "problem?\p"
-	.string "Thanks to you, I\n"
-	.string "never lost my job.\p"
-	.string "I tell you, you're\n"
-	.string "a real lifesaver!\p"
-	.string "Please take this\n"
-	.string "as my thanks.$"
 
-LavRadioTower1FGentlemanScript_expncardname:
-	.string "EXPN CARD$"
 
 LavRadioTower1FGentlemanScript_receiveitem_Call::
 	goto Crystal_Std_ReceiveItemScript_Call
@@ -136,29 +81,6 @@ LavRadioTower1FSuperNerd2Script_GotExpnCard::
 	releaseall
 	end
 
-LavRadioTower1FSuperNerd2Text:
-	.string "Hey there!\p"
-	.string "I am the super\n"
-	.string "MUSIC DIRECTOR!\p"
-	.string "Huh? Your POKéGEAR\n"
-	.string "can't tune into my\p"
-	.string "music programs.\n"
-	.string "How unfortunate!\p"
-	.string "If you get an EXPN\n"
-	.string "CARD upgrade, you\p"
-	.string "can tune in. You'd\n"
-	.string "better get one!$"
 
-LavRadioTower1FSuperNerd2Text_GotExpnCard:
-	.string "Hey there!\p"
-	.string "I am the super\n"
-	.string "MUSIC DIRECTOR!\p"
-	.string "I'm responsible\n"
-	.string "for the gorgeous\p"
-	.string "melodies that go\n"
-	.string "out over the air.\p"
-	.string "Don't be square.\n"
-	.string "Grab your music\l"
-	.string "off the air!$"
 
 `

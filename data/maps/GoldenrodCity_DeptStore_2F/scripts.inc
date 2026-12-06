@@ -3,22 +3,22 @@ GoldenrodCity_DeptStore_2F_MapScripts::
 
 
 GoldenrodDeptStore2FYoungsterScript::
-	msgbox GoldenrodDeptStore2FYoungsterScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FYoungsterText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore2FCooltrainerFScript::
-	msgbox GoldenrodDeptStore2FCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FCooltrainerFText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore2FGentlemanScript::
-	msgbox GoldenrodDeptStore2FGentlemanScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FGentlemanText, MSGBOX_NPC
 	return
 
 
 GoldenrodDeptStore2FDirectory::
-	msgbox GoldenrodDeptStore2FDirectory_Text_0, MSGBOX_SIGN
+	msgbox GoldenrodDeptStore2F_Text_GoldenrodDeptStore2FDirectoryText, MSGBOX_SIGN
 	return
 
 
@@ -70,32 +70,3 @@ GoldenrodDeptStore2FClerk2Script::
 GoldenrodDeptStore2FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript
-
-GoldenrodDeptStore2FYoungsterScript_Text_0:
-	.string "POKéGEAR can store\n"
-	.string "up to ten phone\l"
-	.string "numbers.\p"
-	.string "It's hard to de-\n"
-	.string "cide which numbers\l"
-	.string "to keep.$"
-
-GoldenrodDeptStore2FCooltrainerFScript_Text_0:
-	.string "I got my ABRA at\n"
-	.string "the GAME CORNER.\p"
-	.string "Now it's my best\n"
-	.string "partner.$"
-
-GoldenrodDeptStore2FGentlemanScript_Text_0:
-	.string "This DEPT.STORE\n"
-	.string "makes me realize\p"
-	.string "that GOLDENROD is\n"
-	.string "a big city.\p"
-	.string "The selection here\n"
-	.string "is unmatched any-\l"
-	.string "where else.$"
-
-GoldenrodDeptStore2FDirectory_Text_0:
-	.string "Your Travel\n"
-	.string "Companion\p"
-	.string "2F TRAINER'S\n"
-	.string "   MARKET$"

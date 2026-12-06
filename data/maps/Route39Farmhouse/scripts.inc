@@ -43,18 +43,6 @@ Route39Farmhouse_FarmerMScript_SellMilk::
 	releaseall
 	end
 
-Route39Farmhouse_FarmerMText_SickCow:
-	.string "My MILTANK ain't\n"
-	.string "givin' me milk\l"
-	.string "n'more.\p"
-	.string "This here FARM's\n"
-	.string "got famous milk.\p"
-	.string "Most everyone\n"
-	.string "wants a drink.\p"
-	.string "It'll give me lots\n"
-	.string "o' milk if'n I\p"
-	.string "feed it lots o'\n"
-	.string "BERRIES, I reckon.$"
 
 Route39Farmhouse_FarmerMScript_Milking::
 	message Route39Farmhouse_FarmerMText_Milking
@@ -64,15 +52,6 @@ Route39Farmhouse_FarmerMScript_Milking::
 	releaseall
 	end
 
-Route39Farmhouse_FarmerMText_BuyMilk:
-	.string "How'd you like my\n"
-	.string "MOOMOO MILK?\p"
-	.string "It's my pride and\n"
-	.string "joy, there.\p"
-	.string "Give it to POKéMON\n"
-	.string "to restore HP!\p"
-	.string "I'll give it to ya\n"
-	.string "fer just ¥500.$"
 
 Route39Farmhouse_FarmerMScript_NoSale::
 	message Route39Farmhouse_FarmerMText_NoSale
@@ -98,25 +77,10 @@ Route39Farmhouse_FarmerMScript_NoRoom::
 	releaseall
 	end
 
-Route39Farmhouse_FarmerMText_GotMilk:
-	.string "Here ya go!\n"
-	.string "Drink up'n enjoy!$"
 
-Route39Farmhouse_FarmerMText_Milking:
-	.string "I best go do my\n"
-	.string "milkin'.$"
 
-Route39Farmhouse_FarmerMText_NoSale:
-	.string "You don't want it?\n"
-	.string "Come again, hear?$"
 
-Route39Farmhouse_FarmerMText_NoMoney:
-	.string "Sorry, there.\n"
-	.string "No cash, no sale!$"
 
-Route39Farmhouse_FarmerMText_NoRoom:
-	.string "I reckon yer\n"
-	.string "PACK's full.$"
 
 Route39Farmhouse_PokefanF_SnoreFarmer::
 	lock
@@ -140,44 +104,19 @@ Route39Farmhouse_FarmerFScript_GiveSnore::
 	message Route39Farmhouse_FarmerFText_HealedMiltank
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem TM_SNORE
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_TM13_SNORE, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route39Farmhouse_FarmerFScript_NoRoomForSnore
 	setflag FLAG_GOT_TM13_SNORE_FROM_MOOMOO_FARM
 	goto Route39Farmhouse_FarmerFScript_GotSnore
 
-Route39Farmhouse_FarmerFText_InTrouble:
-	.string "Our milk even goes\n"
-	.string "out to KANTO.\p"
-	.string "So if our own\n"
-	.string "MILTANK won't give\p"
-	.string "us any milk, we're\n"
-	.string "in trouble.$"
 
-Route39Farmhouse_FarmerFText_SnoreSpeech:
-	.string "That there's\n"
-	.string "SNORE.\p"
-	.string "It's a rare move\n"
-	.string "that only works\p"
-	.string "while the POKéMON\n"
-	.string "is asleep.\p"
-	.string "You best think how\n"
-	.string "you ought to use\l"
-	.string "it, hon.$"
 
 Route39Farmhouse_FarmerFScript_NoRoomForSnore::
 	closemessage
 	releaseall
 	end
 
-Route39Farmhouse_FarmerFText_HealedMiltank:
-	.string "You fixed our\n"
-	.string "MILTANK, hon. Now\p"
-	.string "it gives MOOMOO\n"
-	.string "MILK again.\p"
-	.string "Here's somethin'\n"
-	.string "fer your trouble.$"
 
 Route39Farmhouse_FarmhouseBookshelf::
 	lockall

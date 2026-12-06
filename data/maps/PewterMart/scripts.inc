@@ -3,12 +3,12 @@ PewterMart_MapScripts::
 
 
 PewterMartYoungsterScript::
-	msgbox PewterMartYoungsterScript_Text_0, MSGBOX_NPC
+	msgbox PewterMart_Text_PewterMartYoungsterText, MSGBOX_NPC
 	return
 
 
 PewterMartSuperNerdScript::
-	msgbox PewterMartSuperNerdScript_Text_0, MSGBOX_NPC
+	msgbox PewterMart_Text_PewterMartSuperNerdText, MSGBOX_NPC
 	return
 
 
@@ -32,20 +32,3 @@ PewterMartClerkScript::
 	closemessage
 	releaseall
 	end
-
-PewterMartYoungsterScript_Text_0:
-	.string "Hi! Check out my\n"
-	.string "GYARADOS!\p"
-	.string "I raised it from a\n"
-	.string "MAGIKARP. I can't\p"
-	.string "believe how strong\n"
-	.string "it has become.$"
-
-PewterMartSuperNerdScript_Text_0:
-	.string "There once was a\n"
-	.string "weird old man who\l"
-	.string "sold MAGIKARP.\p"
-	.string "He was saying the\n"
-	.string "MAGIKARP from the\p"
-	.string "LAKE OF RAGE were\n"
-	.string "excellent.$"

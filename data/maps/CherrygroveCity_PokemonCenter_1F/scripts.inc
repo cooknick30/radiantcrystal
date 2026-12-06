@@ -3,12 +3,12 @@ CherrygroveCity_PokemonCenter_1F_MapScripts::
 
 
 CherrygrovePokecenter1FFisherScript::
-	msgbox CherrygrovePokecenter1FFisherScript_Text_0, MSGBOX_NPC
+	msgbox CherrygrovePokecenter1F_Text_CherrygrovePokecenter1FFisherText, MSGBOX_NPC
 	return
 
 
 CherrygrovePokecenter1FGentlemanScript::
-	msgbox CherrygrovePokecenter1FGentlemanScript_Text_0, MSGBOX_NPC
+	msgbox CherrygrovePokecenter1F_Text_CherrygrovePokecenter1FGentlemanText, MSGBOX_NPC
 	return
 
 
@@ -34,28 +34,3 @@ CherrygrovePokecenter1FTeacherScript_CommCenterOpen::
 	closemessage
 	releaseall
 	end
-
-CherrygrovePokecenter1FTeacherText:
-	.string "The COMMUNICATION\n"
-	.string "CENTER upstairs\l"
-	.string "was just built.\p"
-	.string "But they're still\n"
-	.string "finishing it up.$"
-
-CherrygrovePokecenter1FTeacherText_CommCenterOpen:
-	.string "The COMMUNICATION\n"
-	.string "CENTER upstairs\l"
-	.string "was just built.\p"
-	.string "I traded POKéMON\n"
-	.string "there already!$"
-
-CherrygrovePokecenter1FFisherScript_Text_0:
-	.string "It's great. I can\n"
-	.string "store any number\p"
-	.string "of POKéMON, and\n"
-	.string "it's all free.$"
-
-CherrygrovePokecenter1FGentlemanScript_Text_0:
-	.string "That PC is free\n"
-	.string "for any trainer\l"
-	.string "to use.$"

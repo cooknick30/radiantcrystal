@@ -6,17 +6,11 @@ mapscripts CeruleanPoliceStation_MapScripts {
 }
 
 script CeruleanPoliceStationFishingGuruScript {
-    msgbox("I heard that some\n"
-           "shady character is\l"
-           "skulking about.\p"
-           "I won't stand for\n"
-           "it if he turns out\l"
-           "to be a thief.", MSGBOX_NPC)
+    msgbox(CeruleanPoliceStation_Text_CeruleanPoliceStationFishingGuruText, MSGBOX_NPC)
 }
 
 script CeruleanPoliceStationPokefanFScript {
-    msgbox("We were held up by\n"
-           "robbers before.", MSGBOX_NPC)
+    msgbox(CeruleanPoliceStation_Text_CeruleanPoliceStationPokefanFText, MSGBOX_NPC)
 }
 
 raw `
@@ -30,7 +24,5 @@ CeruleanPoliceStation_CeruleanDiglett::
 	releaseall
 	end
 
-CeruleanPoliceStation_CeruleanDiglettText:
-	.string "DIGLETT: Dug dug.$"
 
 `

@@ -23,27 +23,12 @@ Route28SteelWingHouse_Celebrity_AlreadyGotItem::
 	releaseall
 	end
 
-Route28SteelWingHouse_CelebrityText1:
-	.string "Oh, dear.\n"
-	.string "You've found me.\p"
-	.string "Please don't tell\n"
-	.string "anyone about me.\p"
-	.string "I'll give you this\n"
-	.string "for keeping my\l"
-	.string "secret. Please?$"
 
 Route28SteelWingHouse_Celebrity_Done::
 	closemessage
 	releaseall
 	end
 
-Route28SteelWingHouse_CelebrityText2:
-	.string "It's tough being a\n"
-	.string "top celebrity.\p"
-	.string "Everywhere I go,\n"
-	.string "people chase me.\p"
-	.string "I just want to be\n"
-	.string "left alone…$"
 
 Route28SteelWingHouse_CelebritysFearow::
 	lock
@@ -55,8 +40,6 @@ Route28SteelWingHouse_CelebritysFearow::
 	releaseall
 	end
 
-Route28SteelWingHouse_CelebritysFearowText:
-	.string "FEAROW: Feero!$"
 
 Route28SteelWingHouse_CelebrityHouseBookshelf::
 	lockall

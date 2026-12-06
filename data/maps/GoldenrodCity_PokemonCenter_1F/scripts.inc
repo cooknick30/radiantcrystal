@@ -3,12 +3,12 @@ GoldenrodCity_PokemonCenter_1F_MapScripts::
 
 
 GoldenrodPokecenter1FGameboyKidScript::
-	msgbox GoldenrodPokecenter1FGameboyKidScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodPokecenter1F_Text_GoldenrodPokecenter1FGameboyKidText, MSGBOX_NPC
 	return
 
 
 GoldenrodPokecenter1FLassScript::
-	msgbox GoldenrodPokecenter1FLassScript_Text_0, MSGBOX_NPC
+	msgbox GoldenrodPokecenter1F_Text_GoldenrodPokecenter1FLassText, MSGBOX_NPC
 	return
 
 
@@ -26,8 +26,6 @@ GoldenrodPokecenter1F_ObjectEvent::
 	releaseall
 	end
 
-GoldenrodPokecenter1F_ObjectEventText:
-	.string "Object event$"
 
 GoldenrodPokecenter1FPokefanF::
 	lock
@@ -59,20 +57,7 @@ GoldenrodPokecenter1FPokefanF::
 	releaseall
 	end
 
-GoldenrodPokecenter1FPokefanFDoYouHaveEonMailText:
-	.string "Oh my, your pack\n"
-	.string "looks so heavy!\p"
-	.string "Oh! Do you happen\n"
-	.string "to have something\l"
-	.string "named EON MAIL?\p"
-	.string "My daughter is\n"
-	.string "after one.\p"
-	.string "You can part with\n"
-	.string "one, can't you?$"
 
-GoldenrodPokecenter1FAskGiveAwayAnEonMailText:
-	.string "Give away an EON\n"
-	.string "MAIL?$"
 
 GoldenrodPokecenter1FPokefanF_NoEonMail::
 	message GoldenrodPokecenter1FPokefanFTooBadText
@@ -82,15 +67,7 @@ GoldenrodPokecenter1FPokefanF_NoEonMail::
 	releaseall
 	end
 
-GoldenrodPokecenter1FPlayerGaveAwayTheEonMailText:
-	.string "{PLAYER} gave away\n"
-	.string "the EON MAIL.$"
 
-GoldenrodPokecenter1FPokefanFThisIsForYouText:
-	.string "Oh, that's great!\n"
-	.string "Thank you, honey!\p"
-	.string "Here, this is for\n"
-	.string "you in return!$"
 
 GoldenrodPokecenter1FPokefanF_NoRoom::
 	additem ITEM_EON_MAIL, 1
@@ -101,17 +78,8 @@ GoldenrodPokecenter1FPokefanF_NoRoom::
 	releaseall
 	end
 
-GoldenrodPokecenter1FPokefanFDaughterWillBeDelightedText:
-	.string "My daughter will\n"
-	.string "be delighted!$"
 
-GoldenrodPokecenter1FPokefanFTooBadText:
-	.string "Oh? You don't have\n"
-	.string "one? Too bad.$"
 
-GoldenrodPokecenter1FPokefanFAnotherTimeThenText:
-	.string "Oh… Well, another\n"
-	.string "time, then.$"
 
 GoldenrodPokecenter1F_GSBallSceneLeft::
 	lockall
@@ -135,8 +103,7 @@ GoldenrodPokecenter1F_GSBallSceneLeft_gsball::
 	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_GS_BALL, 1
 	setflag FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
 	setflag FLAG_CAN_GIVE_GS_BALL_TO_KURT
 	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText
@@ -162,17 +129,7 @@ GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtLeftD
 	face_down
 	step_end
 
-GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText:
-	.string "{PLAYER}, isn't it?\p"
-	.string "Congratulations!\p"
-	.string "As a special deal,\n"
-	.string "a GS BALL has been\l"
-	.string "sent just for you!\p"
-	.string "Please accept it!$"
 
-GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText:
-	.string "Please do come\n"
-	.string "again!$"
 
 GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftDoorwayTileMovement:
 	walk_left
@@ -203,8 +160,7 @@ GoldenrodPokecenter1F_GSBallSceneRight_gsball::
 	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem GS_BALL
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_GS_BALL, 1
 	setflag FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
 	setflag FLAG_CAN_GIVE_GS_BALL_TO_KURT
 	message GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText
@@ -238,24 +194,3 @@ GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromRight
 	walk_left
 	walk_down
 	step_end
-
-GoldenrodPokecenter1FGameboyKidScript_Text_0:
-	.string "The COLOSSEUM\n"
-	.string "upstairs is for\l"
-	.string "link battles.\p"
-	.string "Battle records are\n"
-	.string "posted on the\p"
-	.string "wall, so I can't\n"
-	.string "afford to lose.$"
-
-GoldenrodPokecenter1FLassScript_Text_0:
-	.string "A higher level\n"
-	.string "POKéMON doesn't\l"
-	.string "always win.\p"
-	.string "After all, it may\n"
-	.string "have a type dis-\l"
-	.string "advantage.\p"
-	.string "I don't think\n"
-	.string "there is a single\p"
-	.string "POKéMON that is\n"
-	.string "the toughest.$"

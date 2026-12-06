@@ -3,12 +3,12 @@ ViridianPokecenter1F_MapScripts::
 
 
 ViridianPokecenter1FCooltrainerFScript::
-	msgbox ViridianPokecenter1FCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox ViridianPokecenter1F_Text_ViridianPokecenter1FCooltrainerFText, MSGBOX_NPC
 	return
 
 
 ViridianPokecenter1FBugCatcherScript::
-	msgbox ViridianPokecenter1FBugCatcherScript_Text_0, MSGBOX_NPC
+	msgbox ViridianPokecenter1F_Text_ViridianPokecenter1FBugCatcherText, MSGBOX_NPC
 	return
 
 
@@ -34,30 +34,3 @@ ViridianPokecenter1FCooltrainerMScript_BlueReturned::
 	closemessage
 	releaseall
 	end
-
-ViridianPokecenter1FCooltrainerMText:
-	.string "Where in the world\n"
-	.string "is VIRIDIAN's GYM\p"
-	.string "LEADER? I wanted\n"
-	.string "to challenge him.$"
-
-ViridianPokecenter1FCooltrainerMText_BlueReturned:
-	.string "There are no GYM\n"
-	.string "TRAINERS at the\l"
-	.string "VIRIDIAN GYM.\p"
-	.string "The LEADER claims\n"
-	.string "his policy is to\p"
-	.string "win without having\n"
-	.string "any underlings.$"
-
-ViridianPokecenter1FCooltrainerFScript_Text_0:
-	.string "I heard that the\n"
-	.string "GYM in CINNABAR is\l"
-	.string "gone.\p"
-	.string "I wonder what be-\n"
-	.string "came of BLAINE,\l"
-	.string "the GYM LEADER.$"
-
-ViridianPokecenter1FBugCatcherScript_Text_0:
-	.string "My dream is to be-\n"
-	.string "come a GYM LEADER.$"

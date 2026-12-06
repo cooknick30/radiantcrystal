@@ -3,21 +3,11 @@ Route31_Gatehouse_MapScripts::
 
 
 Route31VioletGateOfficerScript::
-	msgbox Route31VioletGateOfficerScript_Text_0, MSGBOX_NPC
+	msgbox Route31VioletGate_Text_Route31VioletGateOfficerText, MSGBOX_NPC
 	return
 
 
 Route31VioletGateCooltrainerFScript::
-	msgbox Route31VioletGateCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox Route31VioletGate_Text_Route31VioletGateCooltrainerFText, MSGBOX_NPC
 	return
 
-
-Route31VioletGateOfficerScript_Text_0:
-	.string "Hi there!\n"
-	.string "Did you visit\l"
-	.string "SPROUT TOWER?$"
-
-Route31VioletGateCooltrainerFScript_Text_0:
-	.string "I came too far\n"
-	.string "out. I'd better\l"
-	.string "phone home!$"

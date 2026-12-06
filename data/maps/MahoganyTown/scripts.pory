@@ -7,46 +7,27 @@ mapscripts MahoganyTown_MapScripts {
 }
 
 script MahoganyTownFisherScript {
-    msgbox("Since you came\n"
-           "this far, take the\p"
-           "time to do some\n"
-           "sightseeing.\p"
-           "You should head\n"
-           "north and check\p"
-           "out LAKE OF RAGE\n"
-           "right now.", MSGBOX_NPC)
+    msgbox(MahoganyTown_Text_MahoganyTownFisherText, MSGBOX_NPC)
 }
 
 script MahoganyTownLassScript {
-    msgbox("Visit Grandma's\n"
-           "shop. She sells\p"
-           "stuff that nobody\n"
-           "else has.", MSGBOX_NPC)
+    msgbox(MahoganyTown_Text_MahoganyTownLassText, MSGBOX_NPC)
 }
 
 script MahoganyTownSign {
-    msgbox("MAHOGANY TOWN\p"
-           "Welcome to the\n"
-           "Home of the Ninja", MSGBOX_SIGN)
+    msgbox(MahoganyTown_Text_MahoganyTownSignText, MSGBOX_SIGN)
 }
 
 script MahoganyTownRagecandybarSign {
-    msgbox("While visiting\n"
-           "MAHOGANY TOWN, try\l"
-           "a RAGECANDYBAR!", MSGBOX_SIGN)
+    msgbox(MahoganyTown_Text_MahoganyTownRagecandybarSignText, MSGBOX_SIGN)
 }
 
 script MahoganyGymSign {
-    msgbox("MAHOGANY TOWN\n"
-           "POKéMON GYM\l"
-           "LEADER: PRYCE\p"
-           "The Teacher of\n"
-           "Winter's Harshness", MSGBOX_SIGN)
+    msgbox(MahoganyTown_Text_MahoganyGymSignText, MSGBOX_SIGN)
 }
 
 script MahoganyTownPokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -83,8 +64,7 @@ MahoganyTown_RageCandyBarMerchantScript_SellRageCandyBars_Call::
 	checkmoney 300, 0
 	compare VAR_RESULT, FALSE
 	goto_if_eq MahoganyTown_RageCandyBarMerchantScript_NotEnoughMoney_Call
-	@ TODO: giveitem RAGECANDYBAR
-	setvar VAR_RESULT, FALSE
+	additem ITEM_RAGECANDYBAR, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq MahoganyTown_RageCandyBarMerchantScript_NoRoom_Call
 	waitse
@@ -99,24 +79,7 @@ MahoganyTown_RageCandyBarMerchantScript_SellRageCandyBars_Call::
 	hidemoneybox
 	return
 
-MahoganyTown_RageCandyBarMerchantSoldOutText:
-	.string "RAGECANDYBAR's\n"
-	.string "sold out.\p"
-	.string "I'm packing up.\n"
-	.string "Don't bother me,\l"
-	.string "kiddo.$"
 
-MahoganyTown_RageCandyBarMerchantTryOneText:
-	.string "Hiya, kid!\p"
-	.string "I see you're new\n"
-	.string "in MAHOGANY TOWN.\p"
-	.string "Since you're new,\n"
-	.string "you should try a\p"
-	.string "yummy RAGECANDY-\n"
-	.string "BAR!\p"
-	.string "Right now, it can\n"
-	.string "be yours for just\l"
-	.string "¥300! Want one?$"
 
 MahoganyTown_RageCandyBarMerchantScript_Refused_Call::
 	message MahoganyTown_RageCandyBarMerchantRefusedText
@@ -139,19 +102,9 @@ MahoganyTown_RageCandyBarMerchantScript_NoRoom_Call::
 	closemessage
 	return
 
-MahoganyTown_RageCandyBarMerchantSavorItText:
-	.string "Good! Savor it!$"
 
-MahoganyTown_RageCandyBarMerchantRefusedText:
-	.string "Oh, fine then…$"
 
-MahoganyTown_RageCandyBarMerchantNotEnoughMoneyText:
-	.string "You don't have\n"
-	.string "enough money.$"
 
-MahoganyTown_RageCandyBarMerchantNoRoomText:
-	.string "You don't have\n"
-	.string "room for this.$"
 
 MahoganyTownGrampsScript::
 	lock
@@ -172,18 +125,7 @@ MahoganyTownGrampsScript_ClearedRocketHideout::
 	releaseall
 	end
 
-MahoganyTownGrampsText:
-	.string "Are you off to see\n"
-	.string "the GYARADOS ram-\l"
-	.string "page at the LAKE?$"
 
-MahoganyTownGrampsText_ClearedRocketHideout:
-	.string "MAGIKARP have\n"
-	.string "returned to LAKE\l"
-	.string "OF RAGE.\p"
-	.string "That should be\n"
-	.string "good news for the\l"
-	.string "anglers there.$"
 
 MahoganyTownTryARageCandyBarScript::
 	lockall

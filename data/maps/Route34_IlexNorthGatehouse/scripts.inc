@@ -4,7 +4,7 @@ Route34_IlexNorthGatehouse_MapScripts::
 
 
 Route34IlexForestGateLassScript::
-	msgbox Route34IlexForestGateLassScript_Text_0, MSGBOX_NPC
+	msgbox Route34IlexForestGate_Text_Route34IlexForestGateLassText, MSGBOX_NPC
 	return
 
 
@@ -47,31 +47,13 @@ Route34IlexForestGateTeacherScript_GotSweetScent::
 	waitbuttonpress
 	goto Route34IlexForestGateTeacherScript_NoRoom
 
-Route34IlexForestGateTeacherText:
-	.string "Oh, honey. You're\n"
-	.string "making a POKéDEX?\p"
-	.string "It must be hard if\n"
-	.string "POKéMON won't\p"
-	.string "appear. Try using\n"
-	.string "this TM.$"
 
 Route34IlexForestGateTeacherScript_NoRoom::
 	closemessage
 	releaseall
 	end
 
-Route34IlexForestGateTeacher_ForestIsRestless:
-	.string "Something's wrong\n"
-	.string "in ILEX FOREST…\p"
-	.string "You should stay\n"
-	.string "away right now.$"
 
-Route34IlexForestGateTeacher_GotSweetScent:
-	.string "It's SWEET SCENT.\p"
-	.string "Use it wherever\n"
-	.string "POKéMON appear.\p"
-	.string "POKéMON will be\n"
-	.string "enticed by it.$"
 
 Route34IlexForestGateButterfreeScript::
 	lock
@@ -83,8 +65,6 @@ Route34IlexForestGateButterfreeScript::
 	releaseall
 	end
 
-Route34IlexForestGateButterfreeText:
-	.string "BUTTERFREE: Freeh!$"
 
 Route34IlexForestGateCelebiEvent::
 	lockall
@@ -119,14 +99,3 @@ Route34IlexForestGateTeacherReturnsMovement:
 	walk_down
 	walk_right
 	step_end
-
-Route34IlexForestGateLassScript_Text_0:
-	.string "Did you see the\n"
-	.string "shrine honoring\l"
-	.string "the protector?\p"
-	.string "It watches over\n"
-	.string "the FOREST from\l"
-	.string "across time.\p"
-	.string "I think that it\n"
-	.string "must be a grass-\l"
-	.string "type POKéMON.$"

@@ -6,5 +6,5 @@ mapscripts Route28_MapScripts {
 }
 
 script Route28Sign {
-    msgbox("ROUTE 28", MSGBOX_SIGN)
+    msgbox(Route28_Text_Route28SignText, MSGBOX_SIGN)
 }

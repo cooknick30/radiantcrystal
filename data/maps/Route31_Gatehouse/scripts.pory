@@ -6,13 +6,9 @@ mapscripts Route31_Gatehouse_MapScripts {
 }
 
 script Route31VioletGateOfficerScript {
-    msgbox("Hi there!\n"
-           "Did you visit\l"
-           "SPROUT TOWER?", MSGBOX_NPC)
+    msgbox(Route31VioletGate_Text_Route31VioletGateOfficerText, MSGBOX_NPC)
 }
 
 script Route31VioletGateCooltrainerFScript {
-    msgbox("I came too far\n"
-           "out. I'd better\l"
-           "phone home!", MSGBOX_NPC)
+    msgbox(Route31VioletGate_Text_Route31VioletGateCooltrainerFText, MSGBOX_NPC)
 }

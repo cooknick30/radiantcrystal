@@ -6,17 +6,11 @@ mapscripts CeladonMansion1F_MapScripts {
 }
 
 script CeladonMansionManager {
-    msgbox("My dear POKéMON\n"
-           "keep me company,\p"
-           "so I don't ever\n"
-           "feel lonely.\p"
-           "MEOWTH even brings\n"
-           "money home.", MSGBOX_NPC)
+    msgbox(CeladonMansion1F_Text_CeladonMansionManagerText, MSGBOX_NPC)
 }
 
 script CeladonMansionManagersSuiteSign {
-    msgbox("CELADON MANSION\n"
-           "MANAGER'S SUITE", MSGBOX_SIGN)
+    msgbox(CeladonMansion1F_Text_CeladonMansionManagersSuiteSignText, MSGBOX_SIGN)
 }
 
 raw `
@@ -30,8 +24,6 @@ CeladonMansion1FMeowth::
 	releaseall
 	end
 
-CeladonMansion1FMeowthText:
-	.string "MEOWTH: Meow!$"
 
 CeladonMansion1FClefairy::
 	lock
@@ -43,9 +35,6 @@ CeladonMansion1FClefairy::
 	releaseall
 	end
 
-CeladonMansion1FClefairyText:
-	.string "CLEFAIRY: Clef\n"
-	.string "cleff!$"
 
 CeladonMansion1FNidoranF::
 	lock
@@ -57,9 +46,6 @@ CeladonMansion1FNidoranF::
 	releaseall
 	end
 
-CeladonMansion1FNidoranFText:
-	.string "NIDORAN: Kya\n"
-	.string "kyaoo!$"
 
 CeladonMansion1FBookshelf::
 	lockall

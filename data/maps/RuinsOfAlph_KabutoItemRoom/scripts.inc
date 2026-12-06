@@ -18,16 +18,11 @@ RuinsOfAlphKabutoItemRoomHealPowder::
 
 
 RuinsOfAlphKabutoItemRoomEnergypowder::
-	finditem ITEM_ENERGY_POWDER
+	finditem ITEM_ENERGYPOWDER
 	return
 
 
 RuinsOfAlphKabutoItemRoomAncientReplica::
-	msgbox RuinsOfAlphKabutoItemRoomAncientReplica_Text_0, MSGBOX_SIGN
+	msgbox RuinsOfAlphKabutoItemRoom_Text_RuinsOfAlphKabutoItemRoomAncientReplicaText, MSGBOX_SIGN
 	return
 
-
-RuinsOfAlphKabutoItemRoomAncientReplica_Text_0:
-	.string "It's a replica of\n"
-	.string "an ancient POKé-\l"
-	.string "MON.$"

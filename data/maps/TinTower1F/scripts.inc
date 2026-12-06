@@ -10,22 +10,22 @@ TinTower1F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 TinTower1FEusine::
-	msgbox TinTower1FEusine_Text_0, MSGBOX_NPC
+	msgbox TinTower1F_Text_TinTower1FEusineHoOhText, MSGBOX_NPC
 	return
 
 
 TinTower1FSage1Script::
-	msgbox TinTower1FSage1Script_Text_0, MSGBOX_NPC
+	msgbox TinTower1F_Text_TinTower1FSage1Text, MSGBOX_NPC
 	return
 
 
 TinTower1FSage2Script::
-	msgbox TinTower1FSage2Script_Text_0, MSGBOX_NPC
+	msgbox TinTower1F_Text_TinTower1FSage2Text, MSGBOX_NPC
 	return
 
 
 TinTower1FSage3Script::
-	msgbox TinTower1FSage3Script_Text_0, MSGBOX_NPC
+	msgbox TinTower1F_Text_TinTower1FSage3Text, MSGBOX_NPC
 	return
 
 
@@ -214,31 +214,6 @@ TinTower1FSage3EntersMovement:
 	walk_up
 	step_end
 
-TinTower1FEusineSuicuneText:
-	.string "EUSINE: Awesome!\n"
-	.string "Too awesome, even!\p"
-	.string "I've never seen a\n"
-	.string "battle that great.\p"
-	.string "That was truly\n"
-	.string "inspiring to see.\p"
-	.string "SUICUNE was tough,\n"
-	.string "but you were even\p"
-	.string "more incredible,\n"
-	.string "{PLAYER}.\p"
-	.string "I heard SUICUNE's\n"
-	.string "mystic power\p"
-	.string "summons a rainbow-\n"
-	.string "colored POKéMON.\p"
-	.string "Maybe, just maybe,\n"
-	.string "what went on today\p"
-	.string "will cause that\n"
-	.string "POKéMON to appear.\p"
-	.string "I'm going to study\n"
-	.string "the legends more.\p"
-	.string "Thanks for showing\n"
-	.string "me that fantastic\l"
-	.string "battle.\p"
-	.string "Later, {PLAYER}!$"
 
 TinTower1FEusineLeavesMovement:
 	walk_down
@@ -321,8 +296,6 @@ TinTower1F_ObjectEvent::
 	releaseall
 	end
 
-TinTower1F_ObjectEventText:
-	.string "Object event$"
 
 TinTower1FSage4Script::
 	lock
@@ -344,23 +317,7 @@ TinTower1FSage4Script_FoughtHoOh::
 	releaseall
 	end
 
-TinTower1FSage4Text1:
-	.string "HO-OH appears to\n"
-	.string "have descended\p"
-	.string "upon this, the TIN\n"
-	.string "TOWER!$"
 
-TinTower1FSage4Text2:
-	.string "The legendary\n"
-	.string "POKéMON are said\p"
-	.string "to embody three\n"
-	.string "powers…\p"
-	.string "The lightning that\n"
-	.string "struck the TOWER.\p"
-	.string "The fire that\n"
-	.string "burned the TOWER.\p"
-	.string "And the rain that\n"
-	.string "put out the fire…$"
 
 TinTower1FSage5Script::
 	lock
@@ -370,8 +327,7 @@ TinTower1FSage5Script::
 	message TinTower1FSage5Text1
 	waitmessage
 	waitbuttonpress
-	@ TODO: verbosegiveitem RAINBOW_WING
-	setvar VAR_RESULT, FALSE
+	giveitem ITEM_RAINBOW_WING, 1
 	closemessage
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1
@@ -406,27 +362,8 @@ TinTower1FSage5Script_GotRainbowWing::
 	releaseall
 	end
 
-TinTower1FSage5Text1:
-	.string "This will protect\n"
-	.string "you. Take it.$"
 
-TinTower1FSage5Text3:
-	.string "When the legendary\n"
-	.string "POKéMON appeared…\p"
-	.string "They struck terror\n"
-	.string "in those who saw\l"
-	.string "their rise.\p"
-	.string "And…\p"
-	.string "Some even took to\n"
-	.string "futile attacks.\p"
-	.string "The legendary\n"
-	.string "POKéMON, knowing\p"
-	.string "their own power,\n"
-	.string "fled, ignoring the\l"
-	.string "frightened people.$"
 
-TinTower1FSage5Text2:
-	.string "Now, go.$"
 
 TinTower1FSage6Script::
 	lock
@@ -447,86 +384,3 @@ TinTower1FSage6Script_FoughtHoOh::
 	closemessage
 	releaseall
 	end
-
-TinTower1FSage6Text1:
-	.string "I believe you are\n"
-	.string "being tested.\p"
-	.string "Free your mind\n"
-	.string "from uncertainty,\l"
-	.string "and advance.$"
-
-TinTower1FSage6Text2:
-	.string "Of the legendary\n"
-	.string "POKéMON, SUICUNE\p"
-	.string "is said to be the\n"
-	.string "closest to HO-OH.\p"
-	.string "I hear there may\n"
-	.string "also be a link to\p"
-	.string "POKéMON known as\n"
-	.string "UNOWN.\p"
-	.string "The POKéMON UNOWN\n"
-	.string "must be sharing a\p"
-	.string "cooperative bond\n"
-	.string "with SUICUNE.$"
-
-TinTower1FEusine_Text_0:
-	.string "I knew it.\p"
-	.string "I knew you'd get\n"
-	.string "to see the POKéMON\p"
-	.string "of rainbow colors,\n"
-	.string "{PLAYER}.\p"
-	.string "It happened just\n"
-	.string "as I envisioned.\p"
-	.string "My research isn't\n"
-	.string "bad, I might say.\p"
-	.string "I'm going to keep\n"
-	.string "studying POKéMON\p"
-	.string "to become a famous\n"
-	.string "POKéMANIAC!$"
-
-TinTower1FSage1Script_Text_0:
-	.string "According to\n"
-	.string "legend…\p"
-	.string "When the souls of\n"
-	.string "POKéMON and humans\p"
-	.string "commune, from the\n"
-	.string "heavens descends a\p"
-	.string "POKéMON of rainbow\n"
-	.string "colors…\p"
-	.string "Could it mean the\n"
-	.string "legendary POKéMON\p"
-	.string "are testing us\n"
-	.string "humans?$"
-
-TinTower1FSage2Script_Text_0:
-	.string "When the BRASS\n"
-	.string "TOWER burned down,\p"
-	.string "three nameless\n"
-	.string "POKéMON were said\p"
-	.string "to have perished.\n"
-	.string "It was tragic.\p"
-	.string "However…\p"
-	.string "A rainbow-colored\n"
-	.string "POKéMON…\p"
-	.string "In other words…\p"
-	.string "HO-OH descended\n"
-	.string "from the sky and\p"
-	.string "gave new life to\n"
-	.string "the three POKéMON.\p"
-	.string "They are…\p"
-	.string "SUICUNE, ENTEI and\n"
-	.string "RAIKOU.\p"
-	.string "That is what they\n"
-	.string "say.$"
-
-TinTower1FSage3Script_Text_0:
-	.string "The two TOWERS are\n"
-	.string "said to have been\p"
-	.string "built to foster\n"
-	.string "friendship and\p"
-	.string "hope between POKé-\n"
-	.string "MON and people.\p"
-	.string "That was 700 years\n"
-	.string "ago, but the ideal\p"
-	.string "still remains\n"
-	.string "important today.$"

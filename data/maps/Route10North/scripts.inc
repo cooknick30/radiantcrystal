@@ -3,18 +3,11 @@ Route10North_MapScripts::
 
 
 PowerPlantSign::
-	msgbox PowerPlantSign_Text_0, MSGBOX_SIGN
+	msgbox Route10North_Text_PowerPlantSignText, MSGBOX_SIGN
 	return
 
 
 Route10PokecenterSign::
-	msgbox Route10PokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
-
-PowerPlantSign_Text_0:
-	.string "KANTO POWER PLANT$"
-
-Route10PokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"

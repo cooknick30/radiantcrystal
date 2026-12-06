@@ -6,8 +6,5 @@ mapscripts Route15FuchsiaGate_MapScripts {
 }
 
 script Route15FuchsiaGateOfficerScript {
-    msgbox("You're working on\n"
-           "a POKéDEX? That's\p"
-           "really something.\n"
-           "Don't give up!", MSGBOX_NPC)
+    msgbox(Route15FuchsiaGate_Text_Route15FuchsiaGateOfficerText, MSGBOX_NPC)
 }

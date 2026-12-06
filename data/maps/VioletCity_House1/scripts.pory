@@ -6,17 +6,11 @@ mapscripts VioletCity_House1_MapScripts {
 }
 
 script VioletNicknameSpeechHouseTeacherScript {
-    msgbox("She uses the names\n"
-           "of her favorite\l"
-           "things to eat.\p"
-           "For the nicknames\n"
-           "she gives to her\l"
-           "POKéMON, I mean.", MSGBOX_NPC)
+    msgbox(VioletNicknameSpeechHouse_Text_VioletNicknameSpeechHouseTeacherText, MSGBOX_NPC)
 }
 
 script VioletNicknameSpeechHouseLassScript {
-    msgbox("I call my PIDGEY\n"
-           "STRAWBERRY!", MSGBOX_NPC)
+    msgbox(VioletNicknameSpeechHouse_Text_VioletNicknameSpeechHouseLassText, MSGBOX_NPC)
 }
 
 raw `
@@ -31,7 +25,5 @@ VioletNicknameSpeechHouseBirdScript::
 	releaseall
 	end
 
-VioletNicknameSpeechHouseBirdText:
-	.string "STRAWBERRY: Pijji!$"
 
 `

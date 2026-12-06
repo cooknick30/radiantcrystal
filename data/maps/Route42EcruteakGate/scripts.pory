@@ -6,8 +6,5 @@ mapscripts Route42EcruteakGate_MapScripts {
 }
 
 script Route42EcruteakGateOfficerScript {
-    msgbox("MT.MORTAR is like\n"
-           "a maze inside.\p"
-           "Be careful. Don't\n"
-           "get lost in there.", MSGBOX_NPC)
+    msgbox(Route42EcruteakGate_Text_Route42EcruteakGateOfficerText, MSGBOX_NPC)
 }

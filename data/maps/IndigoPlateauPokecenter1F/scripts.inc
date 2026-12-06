@@ -4,7 +4,7 @@ IndigoPlateauPokecenter1F_MapScripts::
 
 
 IndigoPlateauPokecenter1FCooltrainerMScript::
-	msgbox IndigoPlateauPokecenter1FCooltrainerMScript_Text_0, MSGBOX_NPC
+	msgbox IndigoPlateauPokecenter1F_Text_IndigoPlateauPokecenter1FCooltrainerMText, MSGBOX_NPC
 	return
 
 
@@ -68,8 +68,6 @@ IndigoPlateauPokecenter1F_ObjectEvent::
 	releaseall
 	end
 
-IndigoPlateauPokecenter1F_ObjectEventText:
-	.string "Object event$"
 
 IndigoPlateauPokecenter1F_TeleportGuyScript::
 	lock
@@ -91,19 +89,6 @@ IndigoPlateauPokecenter1F_TeleportGuyScript::
 	releaseall
 	end
 
-IndigoPlateauPokecenter1F_TeleportGuyText1:
-	.string "Ah! You're chal-\n"
-	.string "lenging the ELITE\p"
-	.string "FOUR? Are you sure\n"
-	.string "you're ready?\p"
-	.string "If you need to\n"
-	.string "train some more,\p"
-	.string "my ABRA can help\n"
-	.string "you.\p"
-	.string "It can TELEPORT\n"
-	.string "you home.\p"
-	.string "Would you like to\n"
-	.string "go home now?$"
 
 IndigoPlateauPokecenter1F_TeleportGuyScript_No::
 	message IndigoPlateauPokecenter1F_TeleportGuyNoText
@@ -113,14 +98,7 @@ IndigoPlateauPokecenter1F_TeleportGuyScript_No::
 	releaseall
 	end
 
-IndigoPlateauPokecenter1F_TeleportGuyYesText:
-	.string "OK, OK. Picture\n"
-	.string "your house in your\l"
-	.string "mind…$"
 
-IndigoPlateauPokecenter1F_TeleportGuyNoText:
-	.string "OK, OK. The best\n"
-	.string "of luck to you!$"
 
 IndigoPlateauPokecenter1F_AbraScript::
 	lock
@@ -132,8 +110,6 @@ IndigoPlateauPokecenter1F_AbraScript::
 	releaseall
 	end
 
-IndigoPlateauPokecenter1F_AbraText:
-	.string "ABRA: Aabra…$"
 
 IndigoPlateauPokecenter1F_PlateauRivalBattle1::
 	lockall
@@ -191,20 +167,6 @@ IndigoPlateauPokecenter1F_PlateauRivalBattleCommon::
 	trainerbattle_wintext TRAINER_RIVAL2_2_TOTODILE, 0, IndigoPlateauPokecenter1F_PlateauRivalWinText, IndigoPlateauPokecenter1F_PlateauRivalLoseText
 	goto IndigoPlateauPokecenter1F_PlateauRivalPostBattle
 
-IndigoPlateauPokecenter1F_PlateauRivalText1:
-	.string "Hold it.\p"
-	.string "You're going to\n"
-	.string "take the POKéMON\p"
-	.string "LEAGUE challenge\n"
-	.string "now?\p"
-	.string "That's not going\n"
-	.string "to happen.\p"
-	.string "My super-well-\n"
-	.string "trained POKéMON\p"
-	.string "are going to pound\n"
-	.string "you.\p"
-	.string "{PLAYER}!\n"
-	.string "I challenge you!$"
 
 IndigoPlateauPokecenter1F_PlateauRivalBattleCommon_Totodile::
 	setvar VAR_LAST_TALKED, 4
@@ -216,16 +178,7 @@ IndigoPlateauPokecenter1F_PlateauRivalBattleCommon_Chikorita::
 	trainerbattle_wintext TRAINER_RIVAL2_2_CYNDAQUIL, 0, IndigoPlateauPokecenter1F_PlateauRivalWinText, IndigoPlateauPokecenter1F_PlateauRivalLoseText
 	goto IndigoPlateauPokecenter1F_PlateauRivalPostBattle
 
-IndigoPlateauPokecenter1F_PlateauRivalWinText:
-	.string "…\p"
-	.string "OK--I lost…$"
 
-IndigoPlateauPokecenter1F_PlateauRivalLoseText:
-	.string "…\p"
-	.string "Whew…\n"
-	.string "With my partners,\p"
-	.string "I'm going to be\n"
-	.string "the CHAMPION!$"
 
 IndigoPlateauPokecenter1F_PlateauRivalPostBattle::
 	playbgm MUS_RIVAL_EXIT, FALSE
@@ -242,14 +195,6 @@ IndigoPlateauPokecenter1F_PlateauRivalPostBattle::
 	setflag FLAG_ENGINE_INDIGO_PLATEAU_RIVAL_FIGHT
 	goto IndigoPlateauPokecenter1F_PlateauRivalScriptDone
 
-IndigoPlateauPokecenter1F_PlateauRivalText2:
-	.string "…Darn… I still\n"
-	.string "can't win…\p"
-	.string "I… I have to think\n"
-	.string "more about my\l"
-	.string "POKéMON…\p"
-	.string "Humph! Try not to\n"
-	.string "lose!$"
 
 IndigoPlateauPokecenter1F_PlateauRivalLeavesMovement:
 	walk_down
@@ -295,13 +240,3 @@ IndigoPlateauPokecenter1F_PlateauRivalMovement2:
 	walk_up
 	face_right
 	step_end
-
-IndigoPlateauPokecenter1FCooltrainerMScript_Text_0:
-	.string "At the POKéMON\n"
-	.string "LEAGUE, you'll get\p"
-	.string "tested by the\n"
-	.string "ELITE FOUR.\p"
-	.string "You have to beat\n"
-	.string "them all. If you\p"
-	.string "lose, you have to\n"
-	.string "start all over!$"

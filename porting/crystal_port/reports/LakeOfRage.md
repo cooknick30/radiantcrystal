@@ -15,8 +15,6 @@
 ## Scripts
 
 - two MAPCALLBACK_OBJECTS callbacks; check the order of LakeOfRageFlypointCallback_Callback and LakeOfRageWesleyCallback_Callback
-- WesleyScript.MetWesley: `verbosegiveitem BLACKBELT_I` item BLACKBELT_I is not in the engine yet; treated as not there
-- LakeOfRageTMDetect: `itemball TM_DETECT` has no equivalent yet; skipped
 - MagikarpHouseSignScript.MagikarpLengthRecord: `special MagikarpHouseSign` has no equivalent yet; skipped
 
 ## Sprites
@@ -24,8 +22,8 @@
 
 ## Text
 
-- LakeOfRageLanceIntroText: unresolved constant in "<PLAY_G>."
-- LakeOfRageLanceRadioSignalText: unresolved constant in "for you, <PLAY_G>."
+- LakeOfRageLanceIntroText: unresolved constant <PLAY_G>
+- LakeOfRageLanceRadioSignalText: unresolved constant <PLAY_G>
 
 ## Movement
 

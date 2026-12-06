@@ -3,27 +3,27 @@ NationalPark_MapScripts::
 
 
 NationalParkLassScript::
-	msgbox NationalParkLassScript_Text_0, MSGBOX_NPC
+	msgbox NationalPark_Text_NationalParkLassText, MSGBOX_NPC
 	return
 
 
 NationalParkPokefanFScript::
-	msgbox NationalParkPokefanFScript_Text_0, MSGBOX_NPC
+	msgbox NationalPark_Text_NationalParkPokefanFText, MSGBOX_NPC
 	return
 
 
 NationalParkYoungster1Script::
-	msgbox NationalParkYoungster1Script_Text_0, MSGBOX_NPC
+	msgbox NationalPark_Text_NationalParkYoungster1Text, MSGBOX_NPC
 	return
 
 
 NationalParkYoungster2Script::
-	msgbox NationalParkYoungster2Script_Text_0, MSGBOX_NPC
+	msgbox NationalPark_Text_NationalParkYoungster2Text, MSGBOX_NPC
 	return
 
 
 NationalParkTeacher2Script::
-	msgbox NationalParkTeacher2Script_Text_0, MSGBOX_NPC
+	msgbox NationalPark_Text_NationalParkTeacher2Text, MSGBOX_NPC
 	return
 
 
@@ -38,17 +38,17 @@ NationalParkTMDig::
 
 
 NationalParkRelaxationSquareSign::
-	msgbox NationalParkRelaxationSquareSign_Text_0, MSGBOX_SIGN
+	msgbox NationalPark_Text_NationalParkRelaxationSquareText, MSGBOX_SIGN
 	return
 
 
 NationalParkBattleNoticeSign::
-	msgbox NationalParkBattleNoticeSign_Text_0, MSGBOX_SIGN
+	msgbox NationalPark_Text_NationalParkBattleNoticeText, MSGBOX_SIGN
 	return
 
 
 NationalParkTrainerTipsSign::
-	msgbox NationalParkTrainerTipsSign_Text_0, MSGBOX_SIGN
+	msgbox NationalPark_Text_NationalParkTrainerTipsText, MSGBOX_SIGN
 	return
 
 
@@ -71,31 +71,12 @@ NationalParkTeacher1Script_GotQuickClaw::
 	waitbuttonpress
 	goto NationalParkTeacher1Script_NoRoom
 
-NationalParkTeacher1Text:
-	.string "Pay attention,\n"
-	.string "please!\p"
-	.string "…Oops, I have to\n"
-	.string "quit thinking like\p"
-	.string "a teacher all the\n"
-	.string "time.\p"
-	.string "You must be a\n"
-	.string "POKéMON trainer.\p"
-	.string "Since you're work-\n"
-	.string "ing so hard, I\p"
-	.string "want you to have\n"
-	.string "this.$"
 
 NationalParkTeacher1Script_NoRoom::
 	closemessage
 	releaseall
 	end
 
-NationalParkTeacher1Text_GotQuickClaw:
-	.string "Let a POKéMON hold\n"
-	.string "that QUICK CLAW.\p"
-	.string "Sometimes it will\n"
-	.string "strike first\l"
-	.string "during battle.$"
 
 NationalParkPersian::
 	lock
@@ -108,24 +89,12 @@ NationalParkPersian::
 	releaseall
 	end
 
-NationalParkPersianText:
-	.string "PERSIAN: Fufushaa!$"
 
 NationalPark_TrainerSchoolboyJack1::
 	trainerbattle_single TRAINER_JACK, NationalPark_SchoolboyJack1SeenText, NationalPark_SchoolboyJack1BeatenText
 	goto NationalPark_TrainerSchoolboyJack1_Script
 
-NationalPark_SchoolboyJack1SeenText:
-	.string "The world of\n"
-	.string "POKéMON is deep.\p"
-	.string "There are still\n"
-	.string "lots of things we\l"
-	.string "don't know.\p"
-	.string "But I know more\n"
-	.string "than you do!$"
 
-NationalPark_SchoolboyJack1BeatenText:
-	.string "Wha-wha-what?$"
 
 NationalPark_TrainerSchoolboyJack1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_SCHOOLBOY_JACK
@@ -162,14 +131,6 @@ NationalPark_TrainerSchoolboyJack1_AskAgain::
 	call NationalPark_TrainerSchoolboyJack1_AskNumber2_Call
 	goto NationalPark_TrainerSchoolboyJack1_RequestNumber
 
-NationalPark_SchoolboyJackTradeMonText:
-	.string "There is a lot\n"
-	.string "to learn.\p"
-	.string "For example…\p"
-	.string "There are 50 kinds\n"
-	.string "of TMs.\p"
-	.string "Traded POKéMON\n"
-	.string "level up faster.$"
 
 NationalPark_TrainerSchoolboyJack1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1MScript_Call
@@ -256,16 +217,7 @@ NationalPark_TrainerPokefanfBeverly1::
 	trainerbattle_single TRAINER_BEVERLY, NationalPark_PokefanfBeverly1SeenText, NationalPark_PokefanfBeverly1BeatenText
 	goto NationalPark_TrainerPokefanfBeverly1_Script
 
-NationalPark_PokefanfBeverly1SeenText:
-	.string "My POKéMON are\n"
-	.string "simply darling.\p"
-	.string "Let me tell you\n"
-	.string "how proud my\l"
-	.string "darlings make me.$"
 
-NationalPark_PokefanfBeverly1BeatenText:
-	.string "I can beat you in\n"
-	.string "pride, but…$"
 
 NationalPark_TrainerPokefanfBeverly1_Script::
 	@ TODO: loadvar VAR_CALLERID, PHONE_POKEFAN_BEVERLY
@@ -305,10 +257,6 @@ NationalPark_TrainerPokefanfBeverly1_AskAgain::
 	call NationalPark_TrainerPokefanfBeverly1_AskNumber2_Call
 	goto NationalPark_TrainerPokefanfBeverly1_RequestNumber
 
-NationalPark_PokefanBeverlyCuteMonText:
-	.string "I must say, your\n"
-	.string "POKéMON are quite\l"
-	.string "cute, too.$"
 
 NationalPark_TrainerPokefanfBeverly1_AskNumber1_Call::
 	goto Crystal_Std_AskNumber1FScript_Call
@@ -332,13 +280,6 @@ NationalPark_TrainerPokefanfBeverly1_Gift_Call::
 NationalPark_TrainerPokefanfBeverly1_NoRoom::
 	goto NationalPark_TrainerPokefanfBeverly1_PackFull
 
-NationalPark_PokefanFBeverlyMarillFriendText:
-	.string "My friend keeps a\n"
-	.string "MARILL!\p"
-	.string "I find them very\n"
-	.string "endearing.\p"
-	.string "Oh, I wish for a\n"
-	.string "MARILL of my own…$"
 
 NationalPark_TrainerPokefanfBeverly1_AskNumber2_Call::
 	goto Crystal_Std_AskNumber2FScript_Call
@@ -359,15 +300,7 @@ NationalPark_TrainerPokefanmWilliam::
 	trainerbattle_single TRAINER_WILLIAM, NationalPark_PokefanmWilliamSeenText, NationalPark_PokefanmWilliamBeatenText
 	goto NationalPark_TrainerPokefanmWilliam_Script
 
-NationalPark_PokefanmWilliamSeenText:
-	.string "We adore our POKé-\n"
-	.string "MON, even if they\l"
-	.string "dislike us.\p"
-	.string "That's what being\n"
-	.string "a FAN is about.$"
 
-NationalPark_PokefanmWilliamBeatenText:
-	.string "M-my POKéMON!$"
 
 NationalPark_TrainerPokefanmWilliam_Script::
 	message NationalPark_PokefanmWilliamAfterBattleText
@@ -377,23 +310,12 @@ NationalPark_TrainerPokefanmWilliam_Script::
 	releaseall
 	end
 
-NationalPark_PokefanmWilliamAfterBattleText:
-	.string "I lost the battle,\n"
-	.string "but my POKéMON win\p"
-	.string "the prize for\n"
-	.string "being most lovely.$"
 
 NationalPark_TrainerLassKrise::
 	trainerbattle_single TRAINER_KRISE, NationalPark_LassKriseSeenText, NationalPark_LassKriseBeatenText
 	goto NationalPark_TrainerLassKrise_Script
 
-NationalPark_LassKriseSeenText:
-	.string "Hello? Why are you\n"
-	.string "staring at me?\p"
-	.string "Oh, a battle?$"
 
-NationalPark_LassKriseBeatenText:
-	.string "…Hmmm…$"
 
 NationalPark_TrainerLassKrise_Script::
 	message NationalPark_LassKriseAfterBattleText
@@ -403,10 +325,6 @@ NationalPark_TrainerLassKrise_Script::
 	releaseall
 	end
 
-NationalPark_LassKriseAfterBattleText:
-	.string "I thought you were\n"
-	.string "staring at me\l"
-	.string "because I'm cute!$"
 
 NationalParkGameboyKidScript::
 	lock
@@ -418,60 +336,3 @@ NationalParkGameboyKidScript::
 	turnobject 13, DIR_SOUTH
 	releaseall
 	end
-
-NationalParkGameboyKidText:
-	.string "I'm printing out\n"
-	.string "my POKéDEX.\p"
-	.string "You can also print\n"
-	.string "out stuff like\p"
-	.string "MAIL and your PC\n"
-	.string "BOXES.$"
-
-NationalParkLassScript_Text_0:
-	.string "Look! Check out my\n"
-	.string "bag!\p"
-	.string "I printed out my\n"
-	.string "favorites from my\p"
-	.string "POKéDEX and stuck\n"
-	.string "them on my bag.$"
-
-NationalParkPokefanFScript_Text_0:
-	.string "This is MAIL I got\n"
-	.string "from my daughter.\l"
-	.string "It cheers me up.$"
-
-NationalParkYoungster1Script_Text_0:
-	.string "I'm playing with\n"
-	.string "stickers I printed\l"
-	.string "from my POKéDEX.$"
-
-NationalParkYoungster2Script_Text_0:
-	.string "I get the other\n"
-	.string "guy's POKéDEX\l"
-	.string "sticker if I win.$"
-
-NationalParkTeacher2Script_Text_0:
-	.string "I take walks in\n"
-	.string "the PARK, but I\p"
-	.string "never go into the\n"
-	.string "grass.\p"
-	.string "Trainers always\n"
-	.string "want to battle…$"
-
-NationalParkRelaxationSquareSign_Text_0:
-	.string "RELAXATION SQUARE\n"
-	.string "NATIONAL PARK$"
-
-NationalParkBattleNoticeSign_Text_0:
-	.string "What is this\n"
-	.string "notice?\p"
-	.string "Please battle only\n"
-	.string "in the grass.\p"
-	.string "NATIONAL PARK\n"
-	.string "WARDEN'S OFFICE$"
-
-NationalParkTrainerTipsSign_Text_0:
-	.string "TRAINER TIPS\p"
-	.string "Print out MAIL by\n"
-	.string "opening it then\l"
-	.string "pressing START.$"

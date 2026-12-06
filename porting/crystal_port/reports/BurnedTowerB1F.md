@@ -8,9 +8,3 @@
 
 - LANDMARK_BURNED_TOWER has no region map section; using MAPSEC_NONE
 
-## Sprites
-
-
-## Scripts
-
-- BurnedTowerB1FTMEndure: `itemball TM_ENDURE` has no equivalent yet; skipped

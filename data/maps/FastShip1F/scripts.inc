@@ -8,7 +8,7 @@ FastShip1F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 FastShip1FSailor3Script::
-	msgbox FastShip1FSailor3Script_Text_0, MSGBOX_NPC
+	msgbox FastShip1F_Text_FastShip1FSailor3Text, MSGBOX_NPC
 	return
 
 
@@ -96,13 +96,6 @@ FastShip1FSailor1Script_Olivine::
 	releaseall
 	end
 
-FastShip1FSailor1Text_ToVermilion:
-	.string "FAST SHIP S.S.AQUA\n"
-	.string "is en route to\l"
-	.string "VERMILION CITY.\p"
-	.string "We will make an\n"
-	.string "announcement when\l"
-	.string "we arrive.$"
 
 FastShip1FSailor1Script__Olivine::
 	message FastShip1FSailor1Text_InOlivine
@@ -120,10 +113,6 @@ FastShip1FSailor1Script__Olivine::
 	releaseall
 	end
 
-FastShip1FSailor1Text_InVermilion:
-	.string "FAST SHIP S.S.AQUA\n"
-	.string "has arrived in\l"
-	.string "VERMILION CITY.$"
 
 FastShip1FSailor1Script_LetThePlayerOut_Call::
 	specialvar VAR_RESULT, Crystal_GetPlayerFacing
@@ -135,18 +124,7 @@ FastShip1FSailor1Script_LetThePlayerOut_Call::
 	waitmovement 0
 	return
 
-FastShip1FSailor1Text_ToOlivine:
-	.string "FAST SHIP S.S.AQUA\n"
-	.string "is en route to\l"
-	.string "OLIVINE CITY.\p"
-	.string "We will make an\n"
-	.string "announcement when\l"
-	.string "we arrive.$"
 
-FastShip1FSailor1Text_InOlivine:
-	.string "FAST SHIP S.S.AQUA\n"
-	.string "has arrived in\l"
-	.string "OLIVINE CITY.$"
 
 FastShip1FSailor1Script_YouAreFacingRight_Call::
 	applymovement 1, FastShip1F_SailorStepAsideDownMovement
@@ -189,22 +167,7 @@ FastShip1FSailor2Script_Vermilion::
 	releaseall
 	end
 
-FastShip1FSailor2Text_FirstTime:
-	.string "Here's your cabin.\p"
-	.string "If your POKéMON\n"
-	.string "are hurt, take a\l"
-	.string "nap in the bed.\p"
-	.string "That will heal\n"
-	.string "them.$"
 
-FastShip1FSailor2Text:
-	.string "Here's your cabin.\p"
-	.string "You can heal your\n"
-	.string "POKéMON by taking\l"
-	.string "a nap in the bed.\p"
-	.string "The ship will\n"
-	.string "arrive while\l"
-	.string "you're sleeping.$"
 
 FastShip1F_ObjectEvent::
 	lock
@@ -216,8 +179,6 @@ FastShip1F_ObjectEvent::
 	releaseall
 	end
 
-FastShip1F_ObjectEventText:
-	.string "Object event$"
 
 FastShip1F_WorriedGrandpaSceneLeft::
 	lockall
@@ -258,15 +219,6 @@ FastShip1F_GrandpaApproachesPlayerMovement:
 	walk_right
 	step_end
 
-FastShip1FGrandpaText:
-	.string "Whoa! Excuse me.\n"
-	.string "I was in a hurry!\p"
-	.string "My granddaughter\n"
-	.string "is missing!\p"
-	.string "She's just a wee\n"
-	.string "girl. If you see\p"
-	.string "her, please let me\n"
-	.string "know!$"
 
 FastShip1F_GrandpaRunsOutMovement:
 	walk_fast_down
@@ -286,10 +238,3 @@ FastShip1F_WorriedGrandpaSceneRight::
 	lockall
 	setobjectxyperm 4, 20, 6
 	goto FastShip1F_WorriedGrandpaSceneLeft
-
-FastShip1FSailor3Script_Text_0:
-	.string "The passengers are\n"
-	.string "all trainers.\p"
-	.string "They're all itch-\n"
-	.string "ing to battle in\l"
-	.string "their cabins.$"

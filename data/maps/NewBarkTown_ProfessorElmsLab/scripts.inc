@@ -9,32 +9,32 @@ NewBarkTown_ProfessorElmsLab_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 
 
 ElmsLabTravelTip1::
-	msgbox ElmsLabTravelTip1_Text_0, MSGBOX_SIGN
+	msgbox ElmsLab_Text_ElmsLabTravelTip1Text, MSGBOX_SIGN
 	return
 
 
 ElmsLabTravelTip2::
-	msgbox ElmsLabTravelTip2_Text_0, MSGBOX_SIGN
+	msgbox ElmsLab_Text_ElmsLabTravelTip2Text, MSGBOX_SIGN
 	return
 
 
 ElmsLabTravelTip3::
-	msgbox ElmsLabTravelTip3_Text_0, MSGBOX_SIGN
+	msgbox ElmsLab_Text_ElmsLabTravelTip3Text, MSGBOX_SIGN
 	return
 
 
 ElmsLabTravelTip4::
-	msgbox ElmsLabTravelTip4_Text_0, MSGBOX_SIGN
+	msgbox ElmsLab_Text_ElmsLabTravelTip4Text, MSGBOX_SIGN
 	return
 
 
 ElmsLabTrashcan::
-	msgbox ElmsLabTrashcan_Text_0, MSGBOX_SIGN
+	msgbox ElmsLab_Text_ElmsLabTrashcanText, MSGBOX_SIGN
 	return
 
 
 ElmsLabPC::
-	msgbox ElmsLabPC_Text_0, MSGBOX_SIGN
+	msgbox ElmsLab_Text_ElmsLabPCText, MSGBOX_SIGN
 	return
 
 
@@ -63,31 +63,6 @@ ElmsLab_WalkUpToElmMovement:
 	face_left
 	step_end
 
-ElmsLab_ElmText_Intro:
-	.string "ELM: {PLAYER}!\n"
-	.string "There you are!\p"
-	.string "I needed to ask\n"
-	.string "you a favor.\p"
-	.string "I'm conducting new\n"
-	.string "POKéMON research\p"
-	.string "right now. I was\n"
-	.string "wondering if you\p"
-	.string "could help me with\n"
-	.string "it, {PLAYER}.\p"
-	.string "You see…\p"
-	.string "I'm writing a\n"
-	.string "paper that I want\p"
-	.string "to present at a\n"
-	.string "conference.\p"
-	.string "But there are some\n"
-	.string "things I don't\p"
-	.string "quite understand\n"
-	.string "yet.\p"
-	.string "So!\p"
-	.string "I'd like you to\n"
-	.string "raise a POKéMON\p"
-	.string "that I recently\n"
-	.string "caught.$"
 
 ElmsLabWalkUpToElmScript_MustSayYes::
 	yesnobox 20, 8
@@ -133,53 +108,10 @@ ElmsLabWalkUpToElmScript_ElmGetsEmail::
 	releaseall
 	end
 
-ElmsLab_ElmText_Refused:
-	.string "But… Please, I\n"
-	.string "need your help!$"
 
-ElmsLab_ElmText_Accepted:
-	.string "Thanks, {PLAYER}!\p"
-	.string "You're a great\n"
-	.string "help!$"
 
-ElmsLab_ElmText_ResearchAmbitions:
-	.string "When I announce my\n"
-	.string "findings, I'm sure\p"
-	.string "we'll delve a bit\n"
-	.string "deeper into the\p"
-	.string "many mysteries of\n"
-	.string "POKéMON.\p"
-	.string "You can count on\n"
-	.string "it!$"
 
-ElmsLab_ElmText_GotAnEmail:
-	.string "Oh, hey! I got an\n"
-	.string "e-mail!\p"
-	.string "………………\n"
-	.string "Hm… Uh-huh…\p"
-	.string "Okay…$"
 
-ElmsLab_ElmText_MissionFromMrPokemon:
-	.string "Hey, listen.\p"
-	.string "I have an acquain-\n"
-	.string "tance called MR.\l"
-	.string "POKéMON.\p"
-	.string "He keeps finding\n"
-	.string "weird things and\p"
-	.string "raving about his\n"
-	.string "discoveries.\p"
-	.string "Anyway, I just got\n"
-	.string "an e-mail from him\p"
-	.string "saying that this\n"
-	.string "time it's real.\p"
-	.string "It is intriguing,\n"
-	.string "but we're busy\p"
-	.string "with our POKéMON\n"
-	.string "research…\p"
-	.string "Wait!\p"
-	.string "I know!\p"
-	.string "{PLAYER}, can you\n"
-	.string "go in our place?$"
 
 ElmsLab_ElmToDefaultPositionMovement1:
 	walk_up
@@ -192,15 +124,6 @@ ElmsLab_ElmToDefaultPositionMovement2:
 	face_down
 	step_end
 
-ElmsLab_ElmText_ChooseAPokemon:
-	.string "I want you to\n"
-	.string "raise one of the\p"
-	.string "POKéMON contained\n"
-	.string "in these BALLS.\p"
-	.string "You'll be that\n"
-	.string "POKéMON's first\l"
-	.string "partner, {PLAYER}!\p"
-	.string "Go on. Pick one!$"
 
 ElmsLabMoveElmCallback_Callback::
 	copyvar VAR_RESULT, VAR_SCENE_ELMS_LAB
@@ -228,7 +151,7 @@ ElmsLab_ElmGiveTicketScript::
 	message ElmsLab_ElmGiveTicketText1
 	waitmessage
 	waitbuttonpress
-	giveitem ITEM_SS_TICKET, 1
+	giveitem ITEM_S_S_TICKET, 1
 	setflag FLAG_GOT_SS_TICKET_FROM_ELM
 	message ElmsLab_ElmGiveTicketText2
 	waitmessage
@@ -269,27 +192,7 @@ ElmsLab_ElmGiveMasterBallScript::
 	waitbuttonpress
 	goto ElmsLab_ElmGiveMasterBallScript_notdone
 
-ElmsLab_ElmGiveTicketText1:
-	.string "ELM: {PLAYER}!\n"
-	.string "There you are!\p"
-	.string "I called because I\n"
-	.string "have something for\l"
-	.string "you.\p"
-	.string "See? It's an\n"
-	.string "S.S.TICKET.\p"
-	.string "Now you can catch\n"
-	.string "POKéMON in KANTO.$"
 
-ElmsLab_ElmGiveTicketText2:
-	.string "The ship departs\n"
-	.string "from OLIVINE CITY.\p"
-	.string "But you knew that\n"
-	.string "already, {PLAYER}.\p"
-	.string "After all, you've\n"
-	.string "traveled all over\l"
-	.string "with your POKéMON.\p"
-	.string "Give my regards to\n"
-	.string "PROF.OAK in KANTO!$"
 
 ElmsLab_ElmScript_CallYou::
 	message ElmsLab_ElmText_CallYou
@@ -333,73 +236,21 @@ ElmsLab_ShowElmTogepiScript::
 	waitbuttonpress
 	goto ElmsLab_ElmGiveEverstoneScript
 
-ElmsLab_ElmThoughtEggHatchedText:
-	.string "{PLAYER}? I thought\n"
-	.string "the EGG hatched.\p"
-	.string "Where is the\n"
-	.string "POKéMON?$"
 
-ElmsLab_ElmGiveMasterBallText1:
-	.string "ELM: Hi, {PLAYER}!\n"
-	.string "Thanks to you, my\p"
-	.string "research is going\n"
-	.string "great!\p"
-	.string "Take this as a\n"
-	.string "token of my\l"
-	.string "appreciation.$"
 
 ElmsLab_ElmGiveMasterBallScript_notdone::
 	closemessage
 	releaseall
 	end
 
-ElmsLab_ElmGiveMasterBallText2:
-	.string "The MASTER BALL is\n"
-	.string "the best!\p"
-	.string "It's the ultimate\n"
-	.string "BALL! It'll catch\p"
-	.string "any POKéMON with-\n"
-	.string "out fail.\p"
-	.string "It's given only to\n"
-	.string "recognized POKéMON\l"
-	.string "researchers.\p"
-	.string "I think you can\n"
-	.string "make much better\p"
-	.string "use of it than I\n"
-	.string "can, {PLAYER}!$"
 
-ElmsLab_ElmText_CallYou:
-	.string "ELM: {PLAYER}, I'll\n"
-	.string "call you if any-\l"
-	.string "thing comes up.$"
 
 ElmsLab_ElmScript_NoRoomForEverstone::
 	closemessage
 	releaseall
 	end
 
-ElmsLab_ElmGiveEverstoneText1:
-	.string "Thanks, {PLAYER}!\n"
-	.string "You're helping\p"
-	.string "unravel POKéMON\n"
-	.string "mysteries for us!\p"
-	.string "I want you to have\n"
-	.string "this as a token of\l"
-	.string "our appreciation.$"
 
-ElmsLab_ElmGiveEverstoneText2:
-	.string "That's an\n"
-	.string "EVERSTONE.\p"
-	.string "Some species of\n"
-	.string "POKéMON evolve\p"
-	.string "when they grow to\n"
-	.string "certain levels.\p"
-	.string "A POKéMON holding\n"
-	.string "the EVERSTONE\l"
-	.string "won't evolve.\p"
-	.string "Give it to a POKé-\n"
-	.string "MON you don't want\l"
-	.string "to evolve.$"
 
 ElmsLab_ElmCheckGotEggAgain::
 	goto_if_set FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, ElmsLab_ElmWaitingEggHatchScript
@@ -425,23 +276,8 @@ ElmsLab_ElmEggHatchedScript::
 	goto_if_ne ElmsLab_ShowElmTogepiScript
 	goto ElmsLab_ElmCheckGotEggAgain
 
-ElmsLab_ShowElmTogepiText1:
-	.string "ELM: {PLAYER}, you\n"
-	.string "look great!$"
 
-ElmsLab_ShowElmTogepiText2:
-	.string "What?\n"
-	.string "That POKéMON!?!$"
 
-ElmsLab_ShowElmTogepiText3:
-	.string "The EGG hatched!\n"
-	.string "So, POKéMON are\l"
-	.string "born from EGGS…\p"
-	.string "No, perhaps not\n"
-	.string "all POKéMON are.\p"
-	.string "Wow, there's still\n"
-	.string "a lot of research\l"
-	.string "to be done.$"
 
 ElmsLab_ElmWaitingEggHatchScript::
 	message ElmsLab_ElmWaitingEggHatchText
@@ -510,39 +346,10 @@ ElmsLab_ElmDescribesMrPokemonScript::
 	releaseall
 	end
 
-ElmsLab_ElmText_LetYourMonBattleIt:
-	.string "If a wild POKéMON\n"
-	.string "appears, let your\l"
-	.string "POKéMON battle it!$"
 
-ElmsLab_ElmWaitingEggHatchText:
-	.string "ELM: Hey, has that\n"
-	.string "EGG changed any?$"
 
-ElmsLab_ElmAideHasEggText:
-	.string "ELM: {PLAYER}?\n"
-	.string "Didn't you meet my\l"
-	.string "assistant?\p"
-	.string "He should have met\n"
-	.string "you with the EGG\p"
-	.string "at VIOLET CITY's\n"
-	.string "POKéMON CENTER.\p"
-	.string "You must have just\n"
-	.string "missed him. Try to\l"
-	.string "catch him there.$"
 
-ElmsLab_ElmStudyingEggText:
-	.string "ELM: Don't give\n"
-	.string "up! I'll call if\p"
-	.string "I learn anything\n"
-	.string "about that EGG!$"
 
-ElmsLab_ElmAfterTheftText1:
-	.string "ELM: {PLAYER}, this\n"
-	.string "is terrible…\p"
-	.string "Oh, yes, what was\n"
-	.string "MR.POKéMON's big\l"
-	.string "discovery?$"
 
 ElmsLab_ElmAfterTheftDoneScript::
 	waitbuttonpress
@@ -550,10 +357,6 @@ ElmsLab_ElmAfterTheftDoneScript::
 	releaseall
 	end
 
-ElmsLab_ElmAfterTheftText2:
-	.string "{PLAYER} handed\n"
-	.string "the MYSTERY EGG to\l"
-	.string "PROF.ELM.$"
 
 ElmsLab_ElmJumpBackScript1_Call::
 	closemessage
@@ -568,8 +371,6 @@ ElmsLab_ElmJumpBackScript1_Call::
 	goto_if_eq ElmsLab_ElmJumpRightScript_Call
 	return
 
-ElmsLab_ElmAfterTheftText3:
-	.string "ELM: This?$"
 
 ElmsLab_ElmJumpBackScript2_Call::
 	closemessage
@@ -584,53 +385,9 @@ ElmsLab_ElmJumpBackScript2_Call::
 	goto_if_eq ElmsLab_ElmJumpLeftScript_Call
 	return
 
-ElmsLab_ElmAfterTheftText4:
-	.string "But… Is it a\n"
-	.string "POKéMON EGG?\p"
-	.string "If it is, it is a\n"
-	.string "great discovery!$"
 
-ElmsLab_ElmAfterTheftText5:
-	.string "ELM: What?!?\p"
-	.string "PROF.OAK gave you\n"
-	.string "a POKéDEX?\p"
-	.string "{PLAYER}, is that\n"
-	.string "true? Th-that's\l"
-	.string "incredible!\p"
-	.string "He is superb at\n"
-	.string "seeing the poten-\l"
-	.string "tial of people as\l"
-	.string "trainers.\p"
-	.string "Wow, {PLAYER}. You\n"
-	.string "may have what it\p"
-	.string "takes to become\n"
-	.string "the CHAMPION.\p"
-	.string "You seem to be\n"
-	.string "getting on great\l"
-	.string "with POKéMON too.\p"
-	.string "You should take\n"
-	.string "the POKéMON GYM\l"
-	.string "challenge.\p"
-	.string "The closest GYM\n"
-	.string "would be the one\l"
-	.string "in VIOLET CITY.$"
 
-ElmsLab_ElmAfterTheftText6:
-	.string "…{PLAYER}. The\n"
-	.string "road to the\p"
-	.string "championship will\n"
-	.string "be a long one.\p"
-	.string "Before you leave,\n"
-	.string "make sure that you\l"
-	.string "talk to your mom.$"
 
-ElmsLab_ElmDescribesMrPokemonText:
-	.string "MR.POKéMON goes\n"
-	.string "everywhere and\l"
-	.string "finds rarities.\p"
-	.string "Too bad they're\n"
-	.string "just rare and\l"
-	.string "not very useful…$"
 
 ElmsLab_ElmJumpDownScript_Call::
 	applymovement 1, ElmsLab_ElmJumpDownMovement
@@ -713,46 +470,9 @@ ElmsLab_AideScript_TheftTestimony::
 	releaseall
 	end
 
-ElmsLab_AideText_AlwaysBusy:
-	.string "There are only two\n"
-	.string "of us, so we're\l"
-	.string "always busy.$"
 
-ElmsLab_AideText_AfterTheft:
-	.string "…sigh… That\n"
-	.string "stolen POKéMON.\p"
-	.string "I wonder how it's\n"
-	.string "doing.\p"
-	.string "They say a POKéMON\n"
-	.string "raised by a bad\p"
-	.string "person turns bad\n"
-	.string "itself.$"
 
-ElmsLab_AideText_ExplainBalls:
-	.string "To add to your\n"
-	.string "POKéDEX, you have\l"
-	.string "to catch POKéMON.\p"
-	.string "Throw POKé BALLS\n"
-	.string "at wild POKéMON\l"
-	.string "to get them.$"
 
-ElmsLab_AideText_TheftTestimony:
-	.string "There was a loud\n"
-	.string "noise outside…\p"
-	.string "When we went to\n"
-	.string "look, someone\l"
-	.string "stole a POKéMON.\p"
-	.string "It's unbelievable\n"
-	.string "that anyone would\l"
-	.string "do that!\p"
-	.string "…sigh… That\n"
-	.string "stolen POKéMON.\p"
-	.string "I wonder how it's\n"
-	.string "doing.\p"
-	.string "They say a POKéMON\n"
-	.string "raised by a bad\p"
-	.string "person turns bad\n"
-	.string "itself.$"
 
 ElmsLab_CyndaquilPokeBallScript::
 	lock
@@ -796,10 +516,6 @@ ElmsLab_LookAtElmPokeBallScript::
 	releaseall
 	end
 
-ElmsLab_TakeCyndaquilText:
-	.string "ELM: You'll take\n"
-	.string "CYNDAQUIL, the\l"
-	.string "fire POKéMON?$"
 
 ElmsLab_DidntChooseStarterScript::
 	message ElmsLab_DidntChooseStarterText
@@ -809,14 +525,7 @@ ElmsLab_DidntChooseStarterScript::
 	releaseall
 	end
 
-ElmsLab_ChoseStarterText:
-	.string "ELM: I think\n"
-	.string "that's a great\l"
-	.string "POKéMON too!$"
 
-ElmsLab_ReceivedStarterText:
-	.string "{PLAYER} received\n"
-	.string "{STR_VAR_1}!$"
 
 ElmsLab_ElmDirectionsScript::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
@@ -854,46 +563,11 @@ ElmsLab_AfterCyndaquilMovement:
 	face_up
 	step_end
 
-ElmsLab_ElmPokeBallText:
-	.string "It contains a\n"
-	.string "POKéMON caught by\l"
-	.string "PROF.ELM.$"
 
-ElmsLab_DidntChooseStarterText:
-	.string "ELM: Think it over\n"
-	.string "carefully.\p"
-	.string "Your partner is\n"
-	.string "important.$"
 
-ElmsLab_ElmDirectionsText1:
-	.string "MR.POKéMON lives a\n"
-	.string "little bit beyond\p"
-	.string "CHERRYGROVE, the\n"
-	.string "next city over.\p"
-	.string "It's almost a\n"
-	.string "direct route\p"
-	.string "there, so you\n"
-	.string "can't miss it.\p"
-	.string "But just in case,\n"
-	.string "here's my phone\p"
-	.string "number. Call me if\n"
-	.string "anything comes up!$"
 
-ElmsLab_GotElmsNumberText:
-	.string "{PLAYER} got ELM's\n"
-	.string "phone number.$"
 
-ElmsLab_ElmDirectionsText2:
-	.string "If your POKéMON is\n"
-	.string "hurt, you should\p"
-	.string "heal it with this\n"
-	.string "machine.\p"
-	.string "Feel free to use\n"
-	.string "it anytime.$"
 
-ElmsLab_ElmDirectionsText3:
-	.string "{PLAYER}, I'm\n"
-	.string "counting on you!$"
 
 ElmsLab_TotodilePokeBallScript::
 	lock
@@ -926,10 +600,6 @@ ElmsLab_TotodilePokeBallScript::
 	waitmovement 0
 	goto ElmsLab_ElmDirectionsScript
 
-ElmsLab_TakeTotodileText:
-	.string "ELM: Do you want\n"
-	.string "TOTODILE, the\l"
-	.string "water POKéMON?$"
 
 ElmsLab_AfterTotodileMovement:
 	walk_left
@@ -969,10 +639,6 @@ ElmsLab_ChikoritaPokeBallScript::
 	waitmovement 0
 	goto ElmsLab_ElmDirectionsScript
 
-ElmsLab_TakeChikoritaText:
-	.string "ELM: So, you like\n"
-	.string "CHIKORITA, the\l"
-	.string "grass POKéMON?$"
 
 ElmsLab_AfterChikoritaMovement:
 	walk_left
@@ -1000,26 +666,7 @@ ElmsLab_CopScript::
 	releaseall
 	end
 
-ElmsLabOfficerText1:
-	.string "I heard a POKéMON\n"
-	.string "was stolen here…\p"
-	.string "I was just getting\n"
-	.string "some information\l"
-	.string "from PROF.ELM.\p"
-	.string "Apparently, it was\n"
-	.string "a young male with\l"
-	.string "long, red hair…\p"
-	.string "What?\p"
-	.string "You battled a\n"
-	.string "trainer like that?\p"
-	.string "Did you happen to\n"
-	.string "get his name?$"
 
-ElmsLabOfficerText2:
-	.string "OK! So {RIVAL}\n"
-	.string "was his name.\p"
-	.string "Thanks for helping\n"
-	.string "my investigation!$"
 
 ElmsLab_OfficerLeavesMovement:
 	walk_down
@@ -1041,9 +688,6 @@ ElmsLab_LabTryToLeaveScript::
 	releaseall
 	end
 
-ElmsLab_LabWhereGoingText:
-	.string "ELM: Wait! Where\n"
-	.string "are you going?$"
 
 ElmsLab_CantLeaveMovement:
 	walk_up
@@ -1106,10 +750,6 @@ ElmsLab_AideWalksLeft1:
 	face_down
 	step_end
 
-ElmsLab_AideText_GiveYouPotion:
-	.string "{PLAYER}, I want\n"
-	.string "you to have this\l"
-	.string "for your errand.$"
 
 ElmsLab_AideScript_WalkPotion2::
 	lockall
@@ -1161,10 +801,6 @@ ElmsLab_AideScript_GiveYouBalls_Call::
 	setvar VAR_SCENE_ELMS_LAB, SCENE_ELMSLAB_NOOP
 	return
 
-ElmsLab_AideText_GiveYouBalls:
-	.string "{PLAYER}!\p"
-	.string "Use these on your\n"
-	.string "POKéDEX quest!$"
 
 ElmsLab_AideScript_ReceiveTheBalls_Call::
 	goto Crystal_Std_ReceiveItemScript_Call
@@ -1200,13 +836,7 @@ ElmsLabHealingMachine_CanHeal::
 	releaseall
 	end
 
-ElmsLabHealingMachineText1:
-	.string "I wonder what this\n"
-	.string "does?$"
 
-ElmsLabHealingMachineText2:
-	.string "Would you like to\n"
-	.string "heal your POKéMON?$"
 
 ElmsLabHealingMachine_HealParty::
 	@ TODO: special StubbedTrainerRankings_Healings
@@ -1245,54 +875,3 @@ ElmsLabWindow_BreakIn::
 	closemessage
 	releaseall
 	end
-
-ElmsLabWindowText1:
-	.string "The window's open.\p"
-	.string "A pleasant breeze\n"
-	.string "is blowing in.$"
-
-ElmsLabWindowText2:
-	.string "He broke in\n"
-	.string "through here!$"
-
-ElmsLabTravelTip1_Text_0:
-	.string "{PLAYER} opened a\n"
-	.string "book.\p"
-	.string "Travel Tip 1:\p"
-	.string "Press START to\n"
-	.string "open the MENU.$"
-
-ElmsLabTravelTip2_Text_0:
-	.string "{PLAYER} opened a\n"
-	.string "book.\p"
-	.string "Travel Tip 2:\p"
-	.string "Record your trip\n"
-	.string "with SAVE!$"
-
-ElmsLabTravelTip3_Text_0:
-	.string "{PLAYER} opened a\n"
-	.string "book.\p"
-	.string "Travel Tip 3:\p"
-	.string "Open your PACK and\n"
-	.string "press SELECT to\l"
-	.string "move items.$"
-
-ElmsLabTravelTip4_Text_0:
-	.string "{PLAYER} opened a\n"
-	.string "book.\p"
-	.string "Travel Tip 4:\p"
-	.string "Check your POKéMON\n"
-	.string "moves. Press the\p"
-	.string "A Button to switch\n"
-	.string "moves.$"
-
-ElmsLabTrashcan_Text_0:
-	.string "The wrapper from\n"
-	.string "the snack PROF.ELM\l"
-	.string "ate is in there…$"
-
-ElmsLabPC_Text_0:
-	.string "OBSERVATIONS ON\n"
-	.string "POKéMON EVOLUTION\p"
-	.string "…It says on the\n"
-	.string "screen…$"

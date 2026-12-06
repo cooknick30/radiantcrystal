@@ -3,7 +3,7 @@ SilphCo1F_MapScripts::
 
 
 SilphCoReceptionistScript::
-	msgbox SilphCoReceptionistScript_Text_0, MSGBOX_NPC
+	msgbox SilphCo1F_Text_SilphCoReceptionistText, MSGBOX_NPC
 	return
 
 
@@ -26,27 +26,8 @@ SilphCo1F_SilphCoOfficerScript_GotUpGrade::
 	waitbuttonpress
 	goto SilphCo1F_SilphCoOfficerScript_NoRoom
 
-SilphCo1F_SilphCoOfficerText:
-	.string "Only employees are\n"
-	.string "permitted to go\l"
-	.string "upstairs.\p"
-	.string "But since you came\n"
-	.string "such a long way,\p"
-	.string "have this neat\n"
-	.string "little souvenir.$"
 
 SilphCo1F_SilphCoOfficerScript_NoRoom::
 	closemessage
 	releaseall
 	end
-
-SilphCo1F_SilphCoOfficerText_GotUpGrade:
-	.string "It's SILPH CO.'s\n"
-	.string "latest product.\p"
-	.string "It's not for sale\n"
-	.string "anywhere yet.$"
-
-SilphCoReceptionistScript_Text_0:
-	.string "Welcome. This is\n"
-	.string "SILPH CO.'s HEAD\l"
-	.string "OFFICE BUILDING.$"

@@ -6,14 +6,11 @@ mapscripts CeruleanTradeSpeechHouse_MapScripts {
 }
 
 script CeruleanTradeSpeechHouseGrannyScript {
-    msgbox("My husband lives\n"
-           "happily with POKé-\l"
-           "MON he got through\l"
-           "trades.", MSGBOX_NPC)
+    msgbox(CeruleanTradeSpeechHouse_Text_CeruleanTradeSpeechHouseGrannyText, MSGBOX_NPC)
 }
 
 script CeruleanTradeSpeechHouseGrampsScript {
-    msgbox("Ah… I'm so happy…", MSGBOX_NPC)
+    msgbox(CeruleanTradeSpeechHouse_Text_CeruleanTradeSpeechHouseGrampsText, MSGBOX_NPC)
 }
 
 raw `
@@ -27,9 +24,6 @@ CeruleanTradeSpeechHouseRhydonScript::
 	releaseall
 	end
 
-CeruleanTradeSpeechHouseRhydonText:
-	.string "KANGASKHAN: Garu\n"
-	.string "garuu.$"
 
 CeruleanTradeSpeechHouseZubatScript::
 	lock
@@ -41,7 +35,5 @@ CeruleanTradeSpeechHouseZubatScript::
 	releaseall
 	end
 
-CeruleanTradeSpeechHouseZubatText:
-	.string "ZUBAT: Zuba zubaa.$"
 
 `

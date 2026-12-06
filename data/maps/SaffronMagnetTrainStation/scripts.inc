@@ -3,12 +3,12 @@ SaffronMagnetTrainStation_MapScripts::
 
 
 SaffronMagnetTrainStationTeacherScript::
-	msgbox SaffronMagnetTrainStationTeacherScript_Text_0, MSGBOX_NPC
+	msgbox SaffronMagnetTrainStation_Text_SaffronMagnetTrainStationTeacherText, MSGBOX_NPC
 	return
 
 
 SaffronMagnetTrainStationLassScript::
-	msgbox SaffronMagnetTrainStationLassScript_Text_0, MSGBOX_NPC
+	msgbox SaffronMagnetTrainStation_Text_SaffronMagnetTrainStationLassText, MSGBOX_NPC
 	return
 
 
@@ -29,8 +29,7 @@ SaffronMagnetTrainStationOfficerScript_MagnetTrainToGoldenrod::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq SaffronMagnetTrainStationOfficerScript_DecidedNotToRide
-	@ TODO: checkitem PASS
-	setvar VAR_RESULT, FALSE
+	checkitem ITEM_PASS, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq SaffronMagnetTrainStationOfficerScript_PassNotInBag
 	message SaffronMagnetTrainStationOfficerRightThisWayText
@@ -50,16 +49,7 @@ SaffronMagnetTrainStationOfficerScript_MagnetTrainToGoldenrod::
 	releaseall
 	end
 
-SaffronMagnetTrainStationOfficerTrainIsntOperatingText:
-	.string "I'm sorry, but the\n"
-	.string "MAGNET TRAIN isn't\l"
-	.string "operating now.$"
 
-SaffronMagnetTrainStationOfficerAreYouComingOnBoardText:
-	.string "We'll soon depart\n"
-	.string "for GOLDENROD.\p"
-	.string "Are you coming on\n"
-	.string "board?$"
 
 SaffronMagnetTrainStationOfficerScript_DecidedNotToRide::
 	message SaffronMagnetTrainStationOfficerHopeToSeeYouAgainText
@@ -77,11 +67,6 @@ SaffronMagnetTrainStationOfficerScript_PassNotInBag::
 	releaseall
 	end
 
-SaffronMagnetTrainStationOfficerRightThisWayText:
-	.string "May I see your\n"
-	.string "rail PASS, please?\p"
-	.string "OK. Right this\n"
-	.string "way, please.$"
 
 SaffronMagnetTrainStationOfficerApproachTrainDoorMovement:
 	walk_up
@@ -105,13 +90,7 @@ SaffronMagnetTrainStationOfficerScript_MovementBoardTheTrain:
 	face_down
 	step_end
 
-SaffronMagnetTrainStationOfficerHopeToSeeYouAgainText:
-	.string "We hope to see you\n"
-	.string "again.$"
 
-SaffronMagnetTrainStationOfficerYouDontHaveAPassText:
-	.string "Sorry, but you\n"
-	.string "don't have a PASS.$"
 
 SaffronMagnetTrainStationGymGuideScript::
 	lock
@@ -132,24 +111,7 @@ SaffronMagnetTrainStationGymGuideScript_ReturnedMachinePart::
 	releaseall
 	end
 
-SaffronMagnetTrainStationGymGuideText:
-	.string "The MAGNET TRAIN\n"
-	.string "is a super-modern\p"
-	.string "rail liner that\n"
-	.string "uses electricity\p"
-	.string "and magnets to\n"
-	.string "attain incredible\l"
-	.string "speed.\p"
-	.string "However, if there\n"
-	.string "isn't any elec-\l"
-	.string "tricity…$"
 
-SaffronMagnetTrainStationGymGuideText_ReturnedMachinePart:
-	.string "Whew…\p"
-	.string "How many times\n"
-	.string "have I gone back\p"
-	.string "and forth between\n"
-	.string "KANTO and JOHTO?$"
 
 SaffronMagnetTrainStation_Script_ArriveFromGoldenrod::
 	lockall
@@ -181,26 +143,3 @@ SaffronMagnetTrainStationOfficerReturnToBoardingGateMovement:
 	walk_down
 	walk_down
 	step_end
-
-SaffronMagnetTrainStationOfficerArrivedInSaffronText:
-	.string "We have arrived in\n"
-	.string "SAFFRON.\p"
-	.string "We hope to see you\n"
-	.string "again.$"
-
-SaffronMagnetTrainStationTeacherScript_Text_0:
-	.string "Before the MAGNET\n"
-	.string "TRAIN STATION was\p"
-	.string "built, there was a\n"
-	.string "house there.\p"
-	.string "A little girl\n"
-	.string "named COPYCAT used\l"
-	.string "to live there.$"
-
-SaffronMagnetTrainStationLassScript_Text_0:
-	.string "Hi. Do you have a\n"
-	.string "rail PASS? I have\p"
-	.string "one. All the peo-\n"
-	.string "ple in SAFFRON who\p"
-	.string "ride the MAGNET\n"
-	.string "TRAIN have PASSES.$"

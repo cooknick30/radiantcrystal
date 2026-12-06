@@ -3,32 +3,32 @@ CeladonMansion3F_MapScripts::
 
 
 GameFreakProgrammerScript::
-	msgbox GameFreakProgrammerScript_Text_0, MSGBOX_NPC
+	msgbox CeladonMansion3F_Text_GameFreakProgrammerText, MSGBOX_NPC
 	return
 
 
 GameFreakCharacterDesignerScript::
-	msgbox GameFreakCharacterDesignerScript_Text_0, MSGBOX_NPC
+	msgbox CeladonMansion3F_Text_GameFreakCharacterDesignerText, MSGBOX_NPC
 	return
 
 
 CeladonMansion3FDevRoomSign::
-	msgbox CeladonMansion3FDevRoomSign_Text_0, MSGBOX_SIGN
+	msgbox CeladonMansion3F_Text_CeladonMansion3FDevRoomSignText, MSGBOX_SIGN
 	return
 
 
 CeladonMansion3FDrawing::
-	msgbox CeladonMansion3FDrawing_Text_0, MSGBOX_SIGN
+	msgbox CeladonMansion3F_Text_CeladonMansion3FDrawingText, MSGBOX_SIGN
 	return
 
 
 CeladonMansion3FGameProgram::
-	msgbox CeladonMansion3FGameProgram_Text_0, MSGBOX_SIGN
+	msgbox CeladonMansion3F_Text_CeladonMansion3FGameProgramText, MSGBOX_SIGN
 	return
 
 
 CeladonMansion3FReferenceMaterial::
-	msgbox CeladonMansion3FReferenceMaterial_Text_0, MSGBOX_SIGN
+	msgbox CeladonMansion3F_Text_CeladonMansion3FReferenceMaterialText, MSGBOX_SIGN
 	return
 
 
@@ -45,13 +45,6 @@ CeladonMansion3F_GameFreakGameDesignerScript::
 	releaseall
 	end
 
-CeladonMansion3F_GameFreakGameDesignerText:
-	.string "Is that right?\p"
-	.string "I'm the GAME\n"
-	.string "DESIGNER!\p"
-	.string "Filling up your\n"
-	.string "POKéDEX is tough,\l"
-	.string "but don't give up!$"
 
 CeladonMansion3F_GameFreakGameDesignerScript_CompletedPokedex::
 	waitbuttonpress
@@ -71,21 +64,8 @@ CeladonMansion3F_GameFreakGameDesignerScript_CompletedPokedex::
 	releaseall
 	end
 
-CeladonMansion3F_GameFreakGameDesignerCompletedPokedexText:
-	.string "Wow! Excellent!\n"
-	.string "You completed your\l"
-	.string "POKéDEX!\p"
-	.string "Congratulations!$"
 
-CeladonMansion3F_GameFreakGameDesignerPauseForDiplomaText:
-	.string "…$"
 
-CeladonMansion3F_GameFreakGameDesignerAfterDiplomaText:
-	.string "The GRAPHIC ARTIST\n"
-	.string "will print out a\l"
-	.string "DIPLOMA for you.\p"
-	.string "You should go show\n"
-	.string "it off.$"
 
 CeladonMansion3F_GameFreakGraphicArtistScript::
 	lock
@@ -109,18 +89,7 @@ CeladonMansion3F_GameFreakGraphicArtistScript_CanPrintDiploma::
 	releaseall
 	end
 
-CeladonMansion3F_GameFreakGraphicArtistText:
-	.string "I'm the GRAPHIC\n"
-	.string "ARTIST.\p"
-	.string "I drew you!$"
 
-CeladonMansion3F_GameFreakGraphicArtistPrintDiplomaText:
-	.string "I'm the GRAPHIC\n"
-	.string "ARTIST.\p"
-	.string "Oh, you completed\n"
-	.string "your POKéDEX?\p"
-	.string "Want me to print\n"
-	.string "out your DIPLOMA?$"
 
 CeladonMansion3F_GameFreakGraphicArtistScript_Refused::
 	message CeladonMansion3F_GameFreakGraphicArtistRefusedText
@@ -129,42 +98,3 @@ CeladonMansion3F_GameFreakGraphicArtistScript_Refused::
 	closemessage
 	releaseall
 	end
-
-CeladonMansion3F_GameFreakGraphicArtistRefusedText:
-	.string "Give me a shout if\n"
-	.string "you want your\l"
-	.string "DIPLOMA printed.$"
-
-GameFreakProgrammerScript_Text_0:
-	.string "Who, me? I'm the\n"
-	.string "PROGRAMMER.\p"
-	.string "Play the slot\n"
-	.string "machines!$"
-
-GameFreakCharacterDesignerScript_Text_0:
-	.string "Aren't the TWINS\n"
-	.string "adorable?\p"
-	.string "JASMINE's pretty\n"
-	.string "too.\p"
-	.string "Oh, I love them!$"
-
-CeladonMansion3FDevRoomSign_Text_0:
-	.string "GAME FREAK\n"
-	.string "DEVELOPMENT ROOM$"
-
-CeladonMansion3FDrawing_Text_0:
-	.string "It's a detailed\n"
-	.string "drawing of a\l"
-	.string "pretty girl.$"
-
-CeladonMansion3FGameProgram_Text_0:
-	.string "It's the game\n"
-	.string "program. Messing\p"
-	.string "with it could put\n"
-	.string "a bug in the game!$"
-
-CeladonMansion3FReferenceMaterial_Text_0:
-	.string "It's crammed with\n"
-	.string "reference materi-\l"
-	.string "als. There's even\l"
-	.string "a POKé DOLL.$"

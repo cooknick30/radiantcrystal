@@ -6,10 +6,9 @@ mapscripts Route10North_MapScripts {
 }
 
 script PowerPlantSign {
-    msgbox("KANTO POWER PLANT", MSGBOX_SIGN)
+    msgbox(Route10North_Text_PowerPlantSignText, MSGBOX_SIGN)
 }
 
 script Route10PokecenterSign {
-    msgbox("Heal Your POKéMON!\n"
-           "POKéMON CENTER", MSGBOX_SIGN)
+    msgbox(Crystal_StdText_PokecenterSignText, MSGBOX_SIGN)
 }

@@ -6,11 +6,5 @@ mapscripts Route38EcruteakGate_MapScripts {
 }
 
 script Route38EcruteakGateOfficerScript {
-    msgbox("Where did you say\n"
-           "you're from?\p"
-           "NEW BARK TOWN?\p"
-           "PROF.ELM lives\n"
-           "over there, right?\p"
-           "You've come a long\n"
-           "way to get here.", MSGBOX_NPC)
+    msgbox(Route38EcruteakGate_Text_Route38EcruteakGateOfficerText, MSGBOX_NPC)
 }

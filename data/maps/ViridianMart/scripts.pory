@@ -6,16 +6,11 @@ mapscripts ViridianMart_MapScripts {
 }
 
 script ViridianMartLassScript {
-    msgbox("The GYM LEADER\n"
-           "here is totally\l"
-           "cool.", MSGBOX_NPC)
+    msgbox(ViridianMart_Text_ViridianMartLassText, MSGBOX_NPC)
 }
 
 script ViridianMartCooltrainerMScript {
-    msgbox("Have you been to\n"
-           "CINNABAR?\p"
-           "It's an island way\n"
-           "south of here.", MSGBOX_NPC)
+    msgbox(ViridianMart_Text_ViridianMartCooltrainerMText, MSGBOX_NPC)
 }
 
 raw `

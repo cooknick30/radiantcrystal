@@ -6,22 +6,11 @@ mapscripts EcruteakMart_MapScripts {
 }
 
 script EcruteakMartSuperNerdScript {
-    msgbox("My EEVEE evolved\n"
-           "into an ESPEON.\p"
-           "But my friend's\n"
-           "EEVEE turned into\l"
-           "an UMBREON.\p"
-           "I wonder why? We\n"
-           "both were raising\p"
-           "our EEVEE in the\n"
-           "same way…", MSGBOX_NPC)
+    msgbox(EcruteakMart_Text_EcruteakMartSuperNerdText, MSGBOX_NPC)
 }
 
 script EcruteakMartGrannyScript {
-    msgbox("If you use REVIVE,\n"
-           "a POKéMON that's\p"
-           "fainted will wake\n"
-           "right up.", MSGBOX_NPC)
+    msgbox(EcruteakMart_Text_EcruteakMartGrannyText, MSGBOX_NPC)
 }
 
 raw `

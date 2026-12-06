@@ -3,7 +3,7 @@ Route32_PokemonCenter_1F_MapScripts::
 
 
 Route32Pokecenter1FCooltrainerFScript::
-	msgbox Route32Pokecenter1FCooltrainerFScript_Text_0, MSGBOX_NPC
+	msgbox Route32Pokecenter1F_Text_Route32Pokecenter1FCooltrainerFText, MSGBOX_NPC
 	return
 
 
@@ -40,14 +40,6 @@ Route32Pokecenter1FFishingGuruScript_GotOldRod::
 	releaseall
 	end
 
-Route32Pokecenter1FFishingGuruText_Question:
-	.string "This is a great\n"
-	.string "fishing spot.\p"
-	.string "You saw people\n"
-	.string "fishing? How\l"
-	.string "about you?\p"
-	.string "Would you like one\n"
-	.string "of my RODS?$"
 
 Route32Pokecenter1FFishingGuruScript_Refused::
 	message Route32Pokecenter1FFishingGuruText_No
@@ -56,31 +48,3 @@ Route32Pokecenter1FFishingGuruScript_Refused::
 	closemessage
 	releaseall
 	end
-
-Route32Pokecenter1FFishingGuruText_Yes:
-	.string "Heh, that's good\n"
-	.string "to hear.\p"
-	.string "Now you're an\n"
-	.string "angler too!$"
-
-Route32Pokecenter1FFishingGuruText_GiveOldRod:
-	.string "Fishing is great!\p"
-	.string "If there's water,\n"
-	.string "be it the sea or a\p"
-	.string "stream, try out\n"
-	.string "your ROD.$"
-
-Route32Pokecenter1FFishingGuruText_After:
-	.string "Yo, kid. How are\n"
-	.string "they biting?$"
-
-Route32Pokecenter1FFishingGuruText_No:
-	.string "Oh. That's rather\n"
-	.string "disappointing…$"
-
-Route32Pokecenter1FCooltrainerFScript_Text_0:
-	.string "What should I make\n"
-	.string "my POKéMON hold?\p"
-	.string "Maybe an item that\n"
-	.string "increases ATTACK\l"
-	.string "power…$"

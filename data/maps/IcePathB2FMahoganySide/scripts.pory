@@ -7,8 +7,7 @@ mapscripts IcePathB2FMahoganySide_MapScripts {
 
 script IcePathB2FMahoganySideBoulder {
     lock
-    msgbox("It's immovably\n"
-           "imbedded in ice.")
+    msgbox(IcePathB2FMahoganySide_Text_IcePathB2FMahoganySideBoulderText)
     release
 }
 

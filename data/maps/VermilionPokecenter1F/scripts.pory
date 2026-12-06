@@ -6,18 +6,11 @@ mapscripts VermilionPokecenter1F_MapScripts {
 }
 
 script VermilionPokecenter1FSailorScript {
-    msgbox("The FAST SHIP is a\n"
-           "great place to\p"
-           "meet and battle\n"
-           "trainers.", MSGBOX_NPC)
+    msgbox(VermilionPokecenter1F_Text_VermilionPokecenter1FSailorText, MSGBOX_NPC)
 }
 
 script VermilionPokecenter1FBugCatcherScript {
-    msgbox("Oh? You have some\n"
-           "BADGES I've never\l"
-           "seen before.\p"
-           "Oh, I get it. You\n"
-           "got them in JOHTO.", MSGBOX_NPC)
+    msgbox(VermilionPokecenter1F_Text_VermilionPokecenter1FBugCatcherText, MSGBOX_NPC)
 }
 
 raw `
@@ -44,21 +37,6 @@ VermilionPokecenter1FFishingGuruScript_FoughtSnorlax::
 	releaseall
 	end
 
-VermilionPokecenter1FFishingGuruText:
-	.string "A sleeping POKéMON\n"
-	.string "is lying in front\l"
-	.string "of DIGLETT'S CAVE.\p"
-	.string "It's a fantastic\n"
-	.string "opportunity to get\p"
-	.string "it, but how do you\n"
-	.string "wake it up?$"
 
-VermilionPokecenter1FFishingGuruText_FoughtSnorlax:
-	.string "There used to be a\n"
-	.string "sleeping POKéMON\p"
-	.string "lying in front of\n"
-	.string "DIGLETT'S CAVE.\p"
-	.string "But it seems to\n"
-	.string "have disappeared.$"
 
 `

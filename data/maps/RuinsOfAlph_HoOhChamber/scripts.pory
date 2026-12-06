@@ -10,16 +10,11 @@ mapscripts RuinsOfAlph_HoOhChamber_MapScripts {
 }
 
 script RuinsOfAlphHoOhChamberAncientReplica {
-    msgbox("It's a replica of\n"
-           "an ancient POKé-\l"
-           "MON.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphHoOhChamber_Text_RuinsOfAlphHoOhChamberAncientReplicaText, MSGBOX_SIGN)
 }
 
 script RuinsOfAlphHoOhChamberDescriptionSign {
-    msgbox("A POKéMON that\n"
-           "flew gracefully on\p"
-           "rainbow-colored\n"
-           "wings.", MSGBOX_SIGN)
+    msgbox(RuinsOfAlphHoOhChamber_Text_RuinsOfAlphHoOhChamberDescriptionText, MSGBOX_SIGN)
 }
 
 raw `
@@ -145,9 +140,6 @@ RuinsOfAlphHoOhChamberWallPatternLeft::
 	releaseall
 	end
 
-RuinsOfAlphHoOhChamberWallPatternLeftText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
 RuinsOfAlphHoOhChamberWallPatternRight::
 	lockall
@@ -168,12 +160,6 @@ RuinsOfAlphHoOhChamberWallPatternRight_WallOpen::
 	releaseall
 	end
 
-RuinsOfAlphHoOhChamberWallPatternRightText:
-	.string "Patterns appeared\n"
-	.string "on the walls…$"
 
-RuinsOfAlphHoOhChamberWallHoleText:
-	.string "There's a big hole\n"
-	.string "in the wall!$"
 
 `

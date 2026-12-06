@@ -3,7 +3,7 @@ BlackthornDragonSpeechHouse_MapScripts::
 
 
 BlackthornDragonSpeechHouseGrannyScript::
-	msgbox BlackthornDragonSpeechHouseGrannyScript_Text_0, MSGBOX_NPC
+	msgbox BlackthornDragonSpeechHouse_Text_BlackthornDragonSpeechHouseGrannyText, MSGBOX_NPC
 	return
 
 
@@ -16,17 +16,3 @@ BlackthornDragonSpeechHouseDratiniScript::
 	closemessage
 	releaseall
 	end
-
-BlackthornDragonSpeechHouseDratiniText:
-	.string "DRATINI: Draa!$"
-
-BlackthornDragonSpeechHouseGrannyScript_Text_0:
-	.string "A clan of trainers\n"
-	.string "who can freely\p"
-	.string "command dragons\n"
-	.string "live right here in\l"
-	.string "BLACKTHORN.\p"
-	.string "As a result, there\n"
-	.string "are many legends\p"
-	.string "about dragons in\n"
-	.string "this town.$"

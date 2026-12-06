@@ -3,7 +3,7 @@ SaffronPokecenter1F_MapScripts::
 
 
 SaffronPokecenter1FYoungsterScript::
-	msgbox SaffronPokecenter1FYoungsterScript_Text_0, MSGBOX_NPC
+	msgbox SaffronPokecenter1F_Text_SaffronPokecenter1FYoungsterText, MSGBOX_NPC
 	return
 
 
@@ -33,30 +33,7 @@ SaffronPokecenter1FTeacherScript_mobile::
 	releaseall
 	end
 
-SaffronPokecenter1FTeacherText:
-	.string "What are JOHTO's\n"
-	.string "POKéMON CENTERS\l"
-	.string "like?\p"
-	.string "…Oh, I see. So\n"
-	.string "they're not much\p"
-	.string "different from the\n"
-	.string "ones in KANTO.\p"
-	.string "I can go to JOHTO\n"
-	.string "without worrying,\l"
-	.string "then!$"
 
-SaffronPokecenter1FTeacherMobileText:
-	.string "What are JOHTO's\n"
-	.string "POKéMON CENTERS\l"
-	.string "like?\p"
-	.string "…Oh, I see.\n"
-	.string "So they let you\p"
-	.string "link with people\n"
-	.string "far away?\p"
-	.string "Then I'll get my\n"
-	.string "friend in JOHTO to\p"
-	.string "catch a MARILL and\n"
-	.string "trade it to me!$"
 
 SaffronPokecenter1FFisherScript::
 	lock
@@ -76,30 +53,3 @@ SaffronPokecenter1FFisherScript_SolvedKantoPowerCrisis::
 	closemessage
 	releaseall
 	end
-
-SaffronPokecenter1FFisherText:
-	.string "I just happened to\n"
-	.string "come through ROCK\p"
-	.string "TUNNEL. There was\n"
-	.string "some commotion at\l"
-	.string "the POWER PLANT.$"
-
-SaffronPokecenter1FFisherReturnedMachinePartText:
-	.string "Caves collapse\n"
-	.string "easily.\p"
-	.string "Several caves have\n"
-	.string "disappeared in the\p"
-	.string "past few years,\n"
-	.string "like the one out-\l"
-	.string "side CERULEAN.\p"
-	.string "As a pro HIKER,\n"
-	.string "that's common\l"
-	.string "knowledge.$"
-
-SaffronPokecenter1FYoungsterScript_Text_0:
-	.string "SILPH CO.'s HEAD\n"
-	.string "OFFICE and the\p"
-	.string "MAGNET TRAIN STA-\n"
-	.string "TION--they're the\p"
-	.string "places to see in\n"
-	.string "SAFFRON.$"

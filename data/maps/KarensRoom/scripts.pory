@@ -96,41 +96,7 @@ KarensRoom_KarenScript_AfterBattle::
 	releaseall
 	end
 
-KarensRoom_KarenScript_KarenBeforeText:
-	.string "I am KAREN of the\n"
-	.string "ELITE FOUR.\p"
-	.string "You're {PLAYER}?\n"
-	.string "How amusing.\p"
-	.string "I love dark-type\n"
-	.string "POKéMON.\p"
-	.string "I find their wild,\n"
-	.string "tough image to be\p"
-	.string "so appealing. And\n"
-	.string "they're so strong.\p"
-	.string "Think you can take\n"
-	.string "them? Just try to\l"
-	.string "entertain me.\p"
-	.string "Let's go.$"
 
-KarensRoom_KarenScript_KarenBeatenText:
-	.string "Well, aren't you\n"
-	.string "good. I like that\l"
-	.string "in a trainer.$"
 
-KarensRoom_KarenScript_KarenDefeatText:
-	.string "Strong POKéMON.\p"
-	.string "Weak POKéMON.\p"
-	.string "That is only the\n"
-	.string "selfish perception\l"
-	.string "of people.\p"
-	.string "Truly skilled\n"
-	.string "trainers should\p"
-	.string "try to win with\n"
-	.string "their favorites.\p"
-	.string "I like your style.\n"
-	.string "You understand\l"
-	.string "what's important.\p"
-	.string "Go on--the CHAM-\n"
-	.string "PION is waiting.$"
 
 `

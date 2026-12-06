@@ -4,32 +4,32 @@ MahoganyTown_MapScripts::
 
 
 MahoganyTownFisherScript::
-	msgbox MahoganyTownFisherScript_Text_0, MSGBOX_NPC
+	msgbox MahoganyTown_Text_MahoganyTownFisherText, MSGBOX_NPC
 	return
 
 
 MahoganyTownLassScript::
-	msgbox MahoganyTownLassScript_Text_0, MSGBOX_NPC
+	msgbox MahoganyTown_Text_MahoganyTownLassText, MSGBOX_NPC
 	return
 
 
 MahoganyTownSign::
-	msgbox MahoganyTownSign_Text_0, MSGBOX_SIGN
+	msgbox MahoganyTown_Text_MahoganyTownSignText, MSGBOX_SIGN
 	return
 
 
 MahoganyTownRagecandybarSign::
-	msgbox MahoganyTownRagecandybarSign_Text_0, MSGBOX_SIGN
+	msgbox MahoganyTown_Text_MahoganyTownRagecandybarSignText, MSGBOX_SIGN
 	return
 
 
 MahoganyGymSign::
-	msgbox MahoganyGymSign_Text_0, MSGBOX_SIGN
+	msgbox MahoganyTown_Text_MahoganyGymSignText, MSGBOX_SIGN
 	return
 
 
 MahoganyTownPokecenterSign::
-	msgbox MahoganyTownPokecenterSign_Text_0, MSGBOX_SIGN
+	msgbox Crystal_StdText_PokecenterSignText, MSGBOX_SIGN
 	return
 
 
@@ -66,8 +66,7 @@ MahoganyTown_RageCandyBarMerchantScript_SellRageCandyBars_Call::
 	checkmoney 300, 0
 	compare VAR_RESULT, FALSE
 	goto_if_eq MahoganyTown_RageCandyBarMerchantScript_NotEnoughMoney_Call
-	@ TODO: giveitem RAGECANDYBAR
-	setvar VAR_RESULT, FALSE
+	additem ITEM_RAGECANDYBAR, 1
 	compare VAR_RESULT, FALSE
 	goto_if_eq MahoganyTown_RageCandyBarMerchantScript_NoRoom_Call
 	waitse
@@ -82,24 +81,7 @@ MahoganyTown_RageCandyBarMerchantScript_SellRageCandyBars_Call::
 	hidemoneybox
 	return
 
-MahoganyTown_RageCandyBarMerchantSoldOutText:
-	.string "RAGECANDYBAR's\n"
-	.string "sold out.\p"
-	.string "I'm packing up.\n"
-	.string "Don't bother me,\l"
-	.string "kiddo.$"
 
-MahoganyTown_RageCandyBarMerchantTryOneText:
-	.string "Hiya, kid!\p"
-	.string "I see you're new\n"
-	.string "in MAHOGANY TOWN.\p"
-	.string "Since you're new,\n"
-	.string "you should try a\p"
-	.string "yummy RAGECANDY-\n"
-	.string "BAR!\p"
-	.string "Right now, it can\n"
-	.string "be yours for just\l"
-	.string "¥300! Want one?$"
 
 MahoganyTown_RageCandyBarMerchantScript_Refused_Call::
 	message MahoganyTown_RageCandyBarMerchantRefusedText
@@ -122,19 +104,9 @@ MahoganyTown_RageCandyBarMerchantScript_NoRoom_Call::
 	closemessage
 	return
 
-MahoganyTown_RageCandyBarMerchantSavorItText:
-	.string "Good! Savor it!$"
 
-MahoganyTown_RageCandyBarMerchantRefusedText:
-	.string "Oh, fine then…$"
 
-MahoganyTown_RageCandyBarMerchantNotEnoughMoneyText:
-	.string "You don't have\n"
-	.string "enough money.$"
 
-MahoganyTown_RageCandyBarMerchantNoRoomText:
-	.string "You don't have\n"
-	.string "room for this.$"
 
 MahoganyTownGrampsScript::
 	lock
@@ -155,18 +127,7 @@ MahoganyTownGrampsScript_ClearedRocketHideout::
 	releaseall
 	end
 
-MahoganyTownGrampsText:
-	.string "Are you off to see\n"
-	.string "the GYARADOS ram-\l"
-	.string "page at the LAKE?$"
 
-MahoganyTownGrampsText_ClearedRocketHideout:
-	.string "MAGIKARP have\n"
-	.string "returned to LAKE\l"
-	.string "OF RAGE.\p"
-	.string "That should be\n"
-	.string "good news for the\l"
-	.string "anglers there.$"
 
 MahoganyTownTryARageCandyBarScript::
 	lockall
@@ -211,40 +172,3 @@ MahoganyTown_RageCandyBarMerchantScript_ClearedRocketHideout_Call::
 	waitbuttonpress
 	closemessage
 	return
-
-MahoganyTownFisherScript_Text_0:
-	.string "Since you came\n"
-	.string "this far, take the\p"
-	.string "time to do some\n"
-	.string "sightseeing.\p"
-	.string "You should head\n"
-	.string "north and check\p"
-	.string "out LAKE OF RAGE\n"
-	.string "right now.$"
-
-MahoganyTownLassScript_Text_0:
-	.string "Visit Grandma's\n"
-	.string "shop. She sells\p"
-	.string "stuff that nobody\n"
-	.string "else has.$"
-
-MahoganyTownSign_Text_0:
-	.string "MAHOGANY TOWN\p"
-	.string "Welcome to the\n"
-	.string "Home of the Ninja$"
-
-MahoganyTownRagecandybarSign_Text_0:
-	.string "While visiting\n"
-	.string "MAHOGANY TOWN, try\l"
-	.string "a RAGECANDYBAR!$"
-
-MahoganyGymSign_Text_0:
-	.string "MAHOGANY TOWN\n"
-	.string "POKéMON GYM\l"
-	.string "LEADER: PRYCE\p"
-	.string "The Teacher of\n"
-	.string "Winter's Harshness$"
-
-MahoganyTownPokecenterSign_Text_0:
-	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"

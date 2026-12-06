@@ -39,6 +39,7 @@ Crystal_Text_BattlePlaceholder:
 Crystal_EventScript_GivePokeResult::
 	compare VAR_RESULT, 2
 	goto_if_eq Crystal_EventScript_GivePokeFailed
+	setflag FLAG_SYS_POKEMON_GET
 	setvar VAR_RESULT, TRUE
 	return
 

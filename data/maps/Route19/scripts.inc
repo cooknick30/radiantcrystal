@@ -4,12 +4,12 @@ Route19_MapScripts::
 
 
 Route19Sign::
-	msgbox Route19Sign_Text_0, MSGBOX_SIGN
+	msgbox Route19_Text_Route19SignText, MSGBOX_SIGN
 	return
 
 
 CarefulSwimmingSign::
-	msgbox CarefulSwimmingSign_Text_0, MSGBOX_SIGN
+	msgbox Route19_Text_CarefulSwimmingSignText, MSGBOX_SIGN
 	return
 
 
@@ -48,13 +48,7 @@ Route19_TrainerSwimmerfDawn::
 	trainerbattle_single TRAINER_SWIMMER_F_DAWN, Route19_SwimmerfDawnSeenText, Route19_SwimmerfDawnBeatenText
 	goto Route19_TrainerSwimmerfDawn_Script
 
-Route19_SwimmerfDawnSeenText:
-	.string "I'm disgusted by\n"
-	.string "wimpy people!$"
 
-Route19_SwimmerfDawnBeatenText:
-	.string "I could beat you\n"
-	.string "at swimming…$"
 
 Route19_TrainerSwimmerfDawn_Script::
 	message Route19_SwimmerfDawnAfterBattleText
@@ -64,26 +58,12 @@ Route19_TrainerSwimmerfDawn_Script::
 	releaseall
 	end
 
-Route19_SwimmerfDawnAfterBattleText:
-	.string "It's a quick swim\n"
-	.string "between FUCHSIA\p"
-	.string "and SEAFOAM IS-\n"
-	.string "LANDS…\p"
-	.string "Sheesh, some big\n"
-	.string "man my boyfriend\p"
-	.string "is! What a wimp!$"
 
 Route19_TrainerSwimmermHarold::
 	trainerbattle_single TRAINER_SWIMMER_M_HAROLD, Route19_SwimmermHaroldSeenText, Route19_SwimmermHaroldBeatenText
 	goto Route19_TrainerSwimmermHarold_Script
 
-Route19_SwimmermHaroldSeenText:
-	.string "Have you ever gone\n"
-	.string "swimming in the\l"
-	.string "sea at night?$"
 
-Route19_SwimmermHaroldBeatenText:
-	.string "Glub…$"
 
 Route19_TrainerSwimmermHarold_Script::
 	message Route19_SwimmermHaroldAfterBattleText
@@ -93,26 +73,12 @@ Route19_TrainerSwimmermHarold_Script::
 	releaseall
 	end
 
-Route19_SwimmermHaroldAfterBattleText:
-	.string "At night, the sea\n"
-	.string "turns black. It\p"
-	.string "feels like it will\n"
-	.string "swallow you up.$"
 
 Route19_TrainerSwimmermJerome::
 	trainerbattle_single TRAINER_SWIMMER_M_JEROME, Route19_SwimmermJeromeSeenText, Route19_SwimmermJeromeBeatenText
 	goto Route19_TrainerSwimmermJerome_Script
 
-Route19_SwimmermJeromeSeenText:
-	.string "Swimming?\n"
-	.string "I'm lousy at it.\p"
-	.string "I'm just splashing\n"
-	.string "around in these\l"
-	.string "shallow waters.$"
 
-Route19_SwimmermJeromeBeatenText:
-	.string "I thought I could\n"
-	.string "win.$"
 
 Route19_TrainerSwimmermJerome_Script::
 	message Route19_SwimmermJeromeAfterBattleText
@@ -122,23 +88,12 @@ Route19_TrainerSwimmermJerome_Script::
 	releaseall
 	end
 
-Route19_SwimmermJeromeAfterBattleText:
-	.string "I might be bad at\n"
-	.string "swimming, but I\l"
-	.string "love the sea.$"
 
 Route19_TrainerSwimmermTucker::
 	trainerbattle_single TRAINER_SWIMMER_M_TUCKER, Route19_SwimmermTuckerSeenText, Route19_SwimmermTuckerBeatenText
 	goto Route19_TrainerSwimmermTucker_Script
 
-Route19_SwimmermTuckerSeenText:
-	.string "Pant, pant…\n"
-	.string "Just… a little…\p"
-	.string "farther… to…\n"
-	.string "FUCHSIA…$"
 
-Route19_SwimmermTuckerBeatenText:
-	.string "I'm drowning!$"
 
 Route19_TrainerSwimmermTucker_Script::
 	message Route19_SwimmermTuckerAfterBattleText
@@ -148,10 +103,6 @@ Route19_TrainerSwimmermTucker_Script::
 	releaseall
 	end
 
-Route19_SwimmermTuckerAfterBattleText:
-	.string "I… asked my girl-\n"
-	.string "friend to swim to\l"
-	.string "FUCHSIA… Gasp…$"
 
 Route19Fisher1Script::
 	lock
@@ -172,18 +123,7 @@ Route19Fisher1Script_RocksCleared::
 	releaseall
 	end
 
-Route19Fisher1Text:
-	.string "Sorry. This road\n"
-	.string "is closed for\l"
-	.string "construction.\p"
-	.string "If you want to get\n"
-	.string "to CINNABAR, you'd\p"
-	.string "better go south\n"
-	.string "from PALLET TOWN.$"
 
-Route19Fisher1Text_RocksCleared:
-	.string "I'm all sweaty.\n"
-	.string "Time for a swim!$"
 
 Route19Fisher2Script::
 	lock
@@ -203,26 +143,3 @@ Route19Fisher2Script_RocksCleared::
 	closemessage
 	releaseall
 	end
-
-Route19Fisher2Text:
-	.string "Who knows how long\n"
-	.string "it would take to\l"
-	.string "move this boulder…$"
-
-Route19Fisher2Text_RocksCleared:
-	.string "The roadwork is\n"
-	.string "finally finished.\p"
-	.string "Now I can go\n"
-	.string "fishing again.$"
-
-Route19Sign_Text_0:
-	.string "ROUTE 19\p"
-	.string "FUCHSIA CITY -\n"
-	.string "SEAFOAM ISLANDS$"
-
-CarefulSwimmingSign_Text_0:
-	.string "Please be careful\n"
-	.string "if you are swim-\l"
-	.string "ming to SEAFOAM\l"
-	.string "ISLANDS.\p"
-	.string "FUCHSIA POLICE$"

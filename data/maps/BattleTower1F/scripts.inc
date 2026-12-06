@@ -25,11 +25,11 @@ BattleTower1FGrannyScript::
 BattleTower1FCheckStateScene::
 	lockall
 	setvar VAR_RESULT, 9
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, FALSE
 	goto_if_eq BattleTower1FCheckStateScene_SkipEverything
 	setvar VAR_RESULT, 2
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 0
 	goto_if_eq BattleTower1FCheckStateScene_SkipEverything
 	compare VAR_RESULT, 2
@@ -49,13 +49,17 @@ BattleTower1FCheckStateScene_SkipEverything::
 	goto BattleTower1FNoopScene
 
 BattleTower1FCheckStateScene_LeftWithoutSaving::
+	setvar VAR_RESULT, 4
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
+	setvar VAR_RESULT, 6
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	goto BattleTower1F_BattleTower_LeftWithoutSaving
 
 
 BattleTower1F_Script_ResumeBattleTowerChallenge::
 	closemessage
 	setvar VAR_RESULT, 8
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	goto BattleTower1F_Script_WalkToBattleTowerElevator
 
 BattleTower1FNoopScene::
@@ -79,8 +83,8 @@ BattleTower1F_Script_WalkToBattleTowerElevator::
 	applymovement 1, BattleTower1F_MovementData_BattleTower1FWalkToElevator
 	waitmovement 0
 	setvar VAR_RESULT, 10
-	@ TODO: special BattleTowerAction
-	@ TODO: warpsound
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
+	playse SE_EXIT
 	removeobject 1
 	special Crystal_StopFollow
 	applymovement OBJ_EVENT_ID_PLAYER, BattleTower1F_MovementData_BattleTowerHallwayPlayerEntersBattleRoom
@@ -115,14 +119,14 @@ BattleTower1F_MovementData_BattleTowerHallwayPlayerEntersBattleRoom:
 BattleTower1FReceptionistScript::
 	lock
 	setvar VAR_RESULT, 2
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 3
 	goto_if_eq BattleTower1F_Script_BeatenAllTrainers2
 	message BattleTower1F_Text_BattleTowerWelcomesYou
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, 0
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 0
 	goto_if_ne BattleTower1F_Script_Menu_ChallengeExplanationCancel
 	goto BattleTower1F_Script_BattleTowerIntroductionYesNo
@@ -137,7 +141,7 @@ BattleTower1F_Script_Menu_ChallengeExplanationCancel::
 	message BattleTower1F_Text_WantToGoIntoABattleRoom
 	waitmessage
 	setvar VAR_RESULT, 1
-	@ TODO: special Menu_ChallengeExplanationCancel
+	call Crystal_EventScript_ChallengeExplanationCancel
 	compare VAR_RESULT, 1
 	goto_if_eq BattleTower1F_Script_ChooseChallenge
 	compare VAR_RESULT, 2
@@ -155,18 +159,17 @@ BattleTower1F_Script_BattleTowerIntroductionYesNo::
 
 BattleTower1F_Script_GivePlayerHisPrize::
 	setvar VAR_RESULT, 28
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	setvar VAR_RESULT, 27
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 18
 	goto_if_eq BattleTower1F_Script_YourPackIsStuffedFull
-	@ TODO: getitemname STRING_BUFFER_4, USE_SCRIPT_VAR
-	@ TODO: giveitem ITEM_FROM_MEM, BATTLETOWER_REWARD_QUANTITY
-	setvar VAR_RESULT, FALSE
+	bufferitemname 1, VAR_RESULT
+	additem VAR_RESULT, 5
 	message BattleTower1F_Text_PlayerGotFive
 	waitmessage
 	setvar VAR_RESULT, 29
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	closemessage
 	releaseall
 	end
@@ -174,8 +177,8 @@ BattleTower1F_Script_GivePlayerHisPrize::
 
 BattleTower1F_Script_ChooseChallenge::
 	setvar VAR_RESULT, 26
-	@ TODO: special BattleTowerAction
-	@ TODO: special CheckForBattleTowerRules
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
+	call Crystal_EventScript_CheckForBattleTowerRules
 	compare VAR_RESULT, 0
 	goto_if_ne BattleTower1F_Script_WaitButton
 	message BattleTower1F_Text_SaveBeforeEnteringBattleRoom
@@ -189,20 +192,20 @@ BattleTower1F_Script_ChooseChallenge::
 	goto_if_eq BattleTower1F_Script_Menu_ChallengeExplanationCancel
 	setvar VAR_SCENE_BATTLE_TOWER_1F, SCENE_BATTLETOWER1F_NOOP
 	setvar VAR_RESULT, 1
-	@ TODO: special BattleTowerAction
-	@ TODO: special BattleTowerRoomMenu
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
+	call Crystal_EventScript_BattleTowerRoomMenu
 	compare VAR_RESULT, 10
 	goto_if_eq BattleTower1F_Script_Menu_ChallengeExplanationCancel
 	compare VAR_RESULT, 0
 	goto_if_ne BattleTower1F_Script_MobileError
 	setvar VAR_RESULT, 17
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	message BattleTower1F_Text_RightThisWayToYourBattleRoom
 	waitmessage
 	waitbuttonpress
 	closemessage
 	setvar VAR_RESULT, 30
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	goto BattleTower1F_Script_WalkToBattleTowerElevator
 
 BattleTower1F_Script_BattleTowerExplanation::
@@ -213,7 +216,7 @@ BattleTower1F_Script_BattleTowerExplanation::
 
 BattleTower1F_Script_BattleTowerSkipExplanation::
 	setvar VAR_RESULT, 1
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	goto BattleTower1F_Script_Menu_ChallengeExplanationCancel
 
 BattleTower1F_Script_YourPackIsStuffedFull::
@@ -233,7 +236,7 @@ BattleTower1F_Script_WaitButton::
 
 
 BattleTower1F_Script_MobileError::
-	@ TODO: special BattleTowerMobileError
+	@ TODO(link): special BattleTowerMobileError
 	closemessage
 	releaseall
 	end

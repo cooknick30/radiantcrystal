@@ -52,7 +52,8 @@ def split_args(s):
 class Source:
     """Every label block in pokecrystal's script, text and map files."""
 
-    DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone', 'home')
+    DIRS = ('maps', 'engine/events', 'data/text', 'data/phone', 'data/maps', 'engine/phone', 'home',
+            'data/battle_tower', 'mobile')
 
     def scene_maps(self):
         """Map constants that have a scene variable (data/maps/scenes.asm)."""
@@ -201,7 +202,9 @@ EMERALD_DIR = {'UP': 'DIR_NORTH', 'DOWN': 'DIR_SOUTH', 'LEFT': 'DIR_WEST', 'RIGH
 CRYSTAL_DIR_VALUE = {'DOWN': 0, 'UP': 1, 'LEFT': 2, 'RIGHT': 3}
 STRING_BUFFERS = {'STRING_BUFFER_3': '0', 'STRING_BUFFER_4': '1', 'STRING_BUFFER_5': '2'}  # STR_VAR_1..3
 TEXT_RAM = {'wStringBuffer3': '{STR_VAR_1}', 'wStringBuffer4': '{STR_VAR_2}', 'wStringBuffer5': '{STR_VAR_3}',
-            'wPlayerName': '{PLAYER}', 'wRivalName': '{RIVAL}'}
+            'wPlayerName': '{PLAYER}', 'wRivalName': '{RIVAL}',
+            'wcd49': '{STR_VAR_1}',  # Battle Tower room menu: the uber's name
+            'wStringBuffer2': '{STR_VAR_3}'}
 TIMES = {'MORN': 'TIME_MORNING', 'DAY': 'TIME_DAY', 'NITE': 'TIME_NIGHT'}
 WEEKDAYS = {'SUNDAY': 0, 'MONDAY': 1, 'TUESDAY': 2, 'WEDNESDAY': 3, 'THURSDAY': 4, 'FRIDAY': 5, 'SATURDAY': 6}
 MONEY = {'HAVE_MORE': 'TRUE', 'HAVE_AMOUNT': 'TRUE', 'HAVE_LESS': 'FALSE'}
@@ -273,6 +276,17 @@ SPECIALS = {
     'BugContestJudging': ['call Crystal_EventScript_BugContestJudging'],
     'ContestReturnMons': ['special Crystal_ContestReturnMons'],
     'CheckPartyFullAfterContest': ['specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest'],
+    # Battle Tower (src/crystal_battle_tower.c, data/scripts/crystal_battle_tower.inc)
+    'BattleTowerAction': ['specialvar VAR_RESULT, Crystal_BattleTowerAction'],
+    'CheckForBattleTowerRules': ['call Crystal_EventScript_CheckForBattleTowerRules'],
+    'BattleTowerRoomMenu': ['call Crystal_EventScript_BattleTowerRoomMenu'],
+    'Menu_ChallengeExplanationCancel': ['call Crystal_EventScript_ChallengeExplanationCancel'],
+    'LoadOpponentTrainerAndPokemonWithOTSprite': ['special Crystal_LoadBattleTowerOpponent'],
+    'BattleTowerBattle': ['call Crystal_EventScript_BattleTowerBattle'],
+    'BattleTowerFade': ['fadescreen FADE_TO_WHITE'],
+    'LoadMapPalettes': [],
+    # Only the Battle Tower's "save and end the session" resets the game in Crystal.
+    'Reset': ['special Crystal_BattleTowerSaveAndReset'],
 }
 # Text labels whose Crystal text is generated at build time (build_text.py), not stored
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
@@ -322,7 +336,8 @@ LINK_SPECIALS = {'WaitForOtherPlayerToExit', 'CloseLink', 'WaitForLinkedFriend',
                  'FailedLinkToPast', 'AskMobileOrCable', 'SetBitsForTimeCapsuleRequest',
                  'SetBitsForLinkTradeRequest', 'SetBitsForBattleRequest', 'Mobile_SelectThreeMons',
                  'GetMysteryGiftItem', 'Function103780', 'EnterTimeCapsule', 'DisplayLinkRecord',
-                 'CheckTimeCapsuleCompatibility', 'CheckMysteryGift', 'TradeCenter', 'Colosseum'}
+                 'CheckTimeCapsuleCompatibility', 'CheckMysteryGift', 'TradeCenter', 'Colosseum',
+                 'BattleTowerMobileError'}
 
 # Crystal events this engine already tracks another way: event -> (var, value)
 VAR_ALIASES = {
@@ -405,6 +420,8 @@ class Translator:
         full = self.src.resolve(crystal_label, crystal_label, self.rel)
         if full not in self.src.blocks:
             return None
+        if kind == 'object' and self._is_movement(full):
+            return None  # Crystal points the object at movement data; talking does nothing
         ctx = Ctx.CALLBACK if kind == 'callback' else Ctx.TOP
         name = self.script_name(full, ctx)
         key = ('script', full, ctx)
@@ -625,7 +642,16 @@ class Translator:
         state = self.entry_state.get(('script', full, ctx))
         st = {'cond': state, 'sound': None, 'winloss': None, 'trainer': None, 'money_box': False}
         terminated = False
-        body = self.src.blocks.get(full, [])
+        body = list(self.src.blocks.get(full, []))
+        # sdefer runs its script after the current one ends: move it after the commands
+        # that follow it (BattleTower* scenes: `sdefer Script; setscene NOOP`).
+        for i, ins in enumerate(body):
+            if parse(ins)[0] == 'sdefer':
+                j = i + 1
+                while j < len(body) and parse(body[j])[0] not in TERMINATORS:
+                    j += 1
+                body.insert(j - 1, body.pop(i))
+                break
         for ins in body:
             cmd, args = parse(ins)
             lines, terminated = self.command(cmd, args, ins, full, ctx, st)
@@ -852,6 +878,12 @@ class Translator:
             return ['\tyesnobox 20, 8'], False
 
         # ---- items and money
+        if cmd in ('giveitem', 'verbosegiveitem') and a[0] == 'ITEM_FROM_MEM':
+            # the item is in the script result (Battle Tower prize)
+            st['cond'] = ('var',)
+            q = self.value(a[1], st) if len(a) > 1 else '1'
+            q = {'BATTLETOWER_REWARD_QUANTITY': '5'}.get(q, q)
+            return [f'\t{"additem" if cmd == "giveitem" else "giveitem"} VAR_RESULT, {q}'], False
         if cmd in ('checkitem', 'verbosegiveitem', 'giveitem', 'takeitem'):
             it = self.item_name(a[0])
             q = self.num(a[1]) if len(a) > 1 else '1'
@@ -882,6 +914,8 @@ class Translator:
             buf = STRING_BUFFERS.get(a[0], '0')
             if cmd == 'getmonname':
                 return [f'\tbufferspeciesname {buf}, {species(a[1])}'], False
+            if cmd == 'getitemname' and a[1] == 'USE_SCRIPT_VAR':
+                return [f'\tbufferitemname {buf}, VAR_RESULT'], False
             if cmd == 'getitemname':
                 it = self.item_name(a[1])
                 return ([f'\tbufferitemname {buf}, {it}'] if it else self.todo_line(ins, full)), False
@@ -954,7 +988,23 @@ class Translator:
                 lines.append(f'\tcopyvar {var}, {o}' if o.startswith('VAR_') else f'\tsetvar {var}, {o}')
             return lines + ['\tspecial Crystal_StartFollow'], False
         if cmd == 'faceobject':
-            return self.todo_line(ins, full), False
+            a0, a1 = self.obj(a[0]), self.obj(a[1])
+            if not a0 or not a1 or a0.startswith('VAR_') or a1.startswith('VAR_'):
+                return self.todo_line(ins, full), False
+            return [f'\tsetvar VAR_0x8004, {a0}', f'\tsetvar VAR_0x8005, {a1}', '\tspecial Crystal_FaceObject'], False
+        if cmd == 'battletowertext':
+            which = {'BATTLETOWERTEXT_INTRO': 1, 'BATTLETOWERTEXT_WIN_TEXT': 2, 'BATTLETOWERTEXT_LOSS_TEXT': 3}.get(a[0], 1)
+            return [f'\tsetvar VAR_0x8004, {which}', '\tspecial Crystal_BattleTowerText',
+                    '\tmessage gStringVar4', '\twaitmessage'], False
+        if cmd == 'warpsound':
+            st['sound'] = 'se'
+            return ['\tplayse SE_EXIT'], False
+        if cmd == 'readmem' and a and a[0] == 'wNrOfBeatenBattleTowerTrainers':
+            st['cond'] = ('var',)
+            return ['\tspecialvar VAR_RESULT, Crystal_GetBattleTowerBeaten'], False
+        if cmd == 'callasm' and a and a[0].endswith('asm_load_battle_room'):
+            st['cond'] = ('var',)
+            return ['\tspecialvar VAR_RESULT, Crystal_GetBattleTowerLevelGroup'], False
 
         # ---- sound and music
         if cmd == 'playsound':
@@ -985,11 +1035,17 @@ class Translator:
         if cmd == 'pause':
             return [f'\tdelay {int(self.num(a[0])) * 2}'], False
         if cmd == 'special':
+            if a[0] == 'FadeOutToWhite' and st.pop('bt_battle', False):
+                # The battle already returned to the reloaded map; Crystal's
+                # FadeOutToWhite + reloadmap pair would leave a white screen.
+                return [], False
             if a[0] in SPECIALS:
                 lines = SPECIALS[a[0]]
+                if a[0] == 'BattleTowerBattle':
+                    st['bt_battle'] = True
                 if a[0] == 'PlaceMoneyTopRight':
                     st['money_box'] = True
-                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or lines[-1].startswith('call Crystal_EventScript_BugContest')):
+                if lines and (lines[-1].startswith('specialvar VAR_RESULT') or lines[-1].startswith('call Crystal_EventScript_')):
                     st['cond'] = ('var',)
                 return [f'\t{l}' for l in lines], False
             if a[0] in LINK_SPECIALS:
@@ -1077,13 +1133,26 @@ class Translator:
 
         # ---- warps and the map
         if cmd in ('warp', 'warpfacing'):
+            facing = None
             if cmd == 'warpfacing':
-                a = a[1:]
+                facing, a = a[0], a[1:]
             mid = self.map_id(a[0])
             if not mid:
                 self.report('Warps', f'{full.split("@")[0]}: `{ins}` goes to a map not converted yet; skipped')
                 return [f'\t@ TODO: {ins} (map not converted yet)'], False
-            return [f'\twarp {mid}, 255, {self.num(a[1])}, {self.num(a[2])}', '\twaitstate'], False
+            lines = [f'\twarp {mid}, 255, {self.num(a[1])}, {self.num(a[2])}', '\twaitstate']
+            if self.prefix.startswith('BattleTower'):
+                # Crystal scripts keep running on the new map after a warp; Emerald's
+                # warp ends the script. Battle Tower scripts rely on it (results and
+                # the prize are given on 1F), so resume at a label after the warp.
+                self._warp_n = getattr(self, '_warp_n', 0) + 1
+                lbl = f'{self.script_name(full, ctx)}_AfterWarp{self._warp_n}'
+                lines = [f'\tloadword 0, {lbl}', '\tcallnative Crystal_SetWarpContinuation'] + lines
+                lines += [f'{lbl}:', '\tlockall']
+                if facing in ('UP', 'DOWN', 'LEFT', 'RIGHT'):
+                    d = {'UP': 'NORTH', 'DOWN': 'SOUTH', 'LEFT': 'WEST', 'RIGHT': 'EAST'}[facing]
+                    lines.append(f'\tturnobject OBJ_EVENT_ID_PLAYER, DIR_{d}')
+            return lines, False
         if cmd == 'changeblock':
             return self.changeblock(a, ins, full), False
         if cmd in ('reloadmappart', 'refreshmap'):

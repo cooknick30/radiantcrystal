@@ -944,7 +944,9 @@ Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleChangeApperance_Call::
 	setvar VAR_RESULT, 128
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerSpinsClockwiseEndsFacingDown
 	waitmovement 0
-	@ TODO: faceobject PLAYER, POKECENTER2F_TIME_CAPSULE_RECEPTIONIST
+	setvar VAR_0x8004, OBJ_EVENT_ID_PLAYER
+	setvar VAR_0x8005, 3
+	special Crystal_FaceObject
 	setflag FLAG_ENGINE_KRIS_IN_CABLE_CLUB
 	message Pokecenter2F_Text_LikeTheLook
 	waitmessage

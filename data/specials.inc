@@ -606,3 +606,14 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_ContestReturnMons
 	def_special Crystal_CheckPartyFullAfterContest
 	def_special Crystal_BufferLandmarkName
+	def_special Crystal_BattleTowerAction
+	def_special Crystal_GetBattleTowerLevelGroup
+	def_special Crystal_GetBattleTowerBeaten
+	def_special Crystal_CheckBattleTowerRules
+	def_special Crystal_CheckBattleTowerLevel
+	def_special Crystal_BattleTowerLevelMenu
+	def_special Crystal_LoadBattleTowerOpponent
+	def_special Crystal_BattleTowerText
+	def_special Crystal_BattleTowerBattle
+	def_special Crystal_BattleTowerSaveAndReset
+	def_special Crystal_FaceObject

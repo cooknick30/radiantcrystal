@@ -98,6 +98,7 @@ SECTIONS {
         src/crystal_phone_rematch.o(.text);
         src/crystal_follow.o(.text);
         src/crystal_phone_gift.o(.text);
+        src/crystal_battle_tower.o(.text);
         src/trig.o(.text);
         src/random.o(.text);
         src/util.o(.text);
@@ -509,6 +510,7 @@ SECTIONS {
         src/crystal_phone.o(.rodata);
         src/crystal_phone_rematch.o(.rodata);
         src/crystal_phone_gift.o(.rodata);
+        src/crystal_battle_tower.o(.rodata);
         src/trig.o(.rodata);
         src/util.o(.rodata);
         src/daycare.o(.rodata);

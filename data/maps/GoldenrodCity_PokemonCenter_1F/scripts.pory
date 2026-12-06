@@ -86,7 +86,7 @@ GoldenrodPokecenter1FPokefanF_NoRoom::
 GoldenrodPokecenter1F_GSBallSceneLeft::
 	lockall
 	setvar VAR_RESULT, 11
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 11
 	goto_if_eq GoldenrodPokecenter1F_GSBallSceneLeft_gsball
 	releaseall
@@ -143,7 +143,7 @@ GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftD
 GoldenrodPokecenter1F_GSBallSceneRight::
 	lockall
 	setvar VAR_RESULT, 11
-	@ TODO: special BattleTowerAction
+	specialvar VAR_RESULT, Crystal_BattleTowerAction
 	compare VAR_RESULT, 11
 	goto_if_eq GoldenrodPokecenter1F_GSBallSceneRight_gsball
 	releaseall

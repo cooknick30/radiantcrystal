@@ -1,5 +1,6 @@
 #include "global.h"
 #include "frontier_util.h"
+#include "crystal_battle_tower.h"
 #include "event_data.h"
 #include "battle_setup.h"
 #include "overworld.h"
@@ -1694,6 +1695,11 @@ u8 GetFrontierBrainStatus(void)
 
 void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
 {
+    if (trainerId == TRAINER_CRYSTAL_BATTLE_TOWER)
+    {
+        Crystal_CopyBattleTowerBattleText(whichText == FRONTIER_PLAYER_WON_TEXT);
+        return;
+    }
     switch (whichText)
     {
     case FRONTIER_BEFORE_TEXT:

@@ -3,27 +3,3 @@
 ## Map header
 
 - LANDMARK_BATTLE_TOWER has no region map section; using MAPSEC_NONE
-
-## Scripts
-
-- BattleTower1FCheckStateScene: `special BattleTowerAction` has no equivalent yet; skipped
-- BattleTower1FCheckStateScene: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_ResumeBattleTowerChallenge: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_WalkToBattleTowerElevator: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_WalkToBattleTowerElevator: `warpsound` has no equivalent yet; skipped
-- BattleTower1FReceptionistScript: `special BattleTowerAction` has no equivalent yet; skipped
-- BattleTower1FReceptionistScript: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_Menu_ChallengeExplanationCancel: `special Menu_ChallengeExplanationCancel` has no equivalent yet; skipped
-- Script_GivePlayerHisPrize: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_GivePlayerHisPrize: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_GivePlayerHisPrize: `getitemname STRING_BUFFER_4, USE_SCRIPT_VAR` has no equivalent yet; skipped
-- Script_GivePlayerHisPrize: `giveitem ITEM_FROM_MEM, BATTLETOWER_REWARD_QUANTITY` item ITEM_FROM_MEM is not in the engine yet; treated as not there
-- Script_GivePlayerHisPrize: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_ChooseChallenge: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_ChooseChallenge: `special CheckForBattleTowerRules` has no equivalent yet; skipped
-- Script_ChooseChallenge: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_ChooseChallenge: `special BattleTowerRoomMenu` has no equivalent yet; skipped
-- Script_ChooseChallenge: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_ChooseChallenge: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_BattleTowerSkipExplanation: `special BattleTowerAction` has no equivalent yet; skipped
-- Script_MobileError: `special BattleTowerMobileError` has no equivalent yet; skipped

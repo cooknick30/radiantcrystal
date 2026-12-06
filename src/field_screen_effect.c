@@ -24,6 +24,7 @@
 #include "overworld.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "constants/map_scripts.h"
 #include "sound.h"
 #include "start_menu.h"
 #include "task.h"
@@ -296,7 +297,11 @@ static void SetUpWarpExitTask(bool8 forceBlack)
     else
     {
         StartWarpFadeIn(forceBlack);
-        if (MetatileBehavior_IsNonAnimDoor(behavior) == TRUE)
+        // Crystal walks the player out of a door only when nothing else runs first:
+        // a scene script that is due on arrival (the Battle Tower elevator) keeps
+        // the player on the door tile.
+        if (MetatileBehavior_IsNonAnimDoor(behavior) == TRUE
+         && MapHeaderCheckScriptTable(MAP_SCRIPT_ON_FRAME_TABLE) == NULL)
             func = Task_ExitNonAnimDoor;
         else if (!gIsStaircaseWarpAnimDisabled &&
                  MetatileBehavior_IsStaircase(behavior) == TRUE)

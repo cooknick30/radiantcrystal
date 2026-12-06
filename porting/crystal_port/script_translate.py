@@ -273,6 +273,13 @@ SPECIALS = {
     'BugContestJudging': ['call Crystal_EventScript_BugContestJudging'],
     'ContestReturnMons': ['special Crystal_ContestReturnMons'],
     'CheckPartyFullAfterContest': ['specialvar VAR_RESULT, Crystal_CheckPartyFullAfterContest'],
+    # Ruins of Alph (src/crystal_ruins_of_alph.c, src/ruins_of_alph_puzzle.c)
+    'UnownPuzzle': ['special Crystal_UnownPuzzle', 'waitstate'],
+    'DisplayUnownWords': ['call Crystal_EventScript_DisplayUnownWords'],
+    'HoOhChamber': ['special Crystal_HoOhChamber'],
+    'OmanyteChamber': ['special Crystal_OmanyteChamber'],
+    # Crystal prints the Unown with the Game Boy Printer, which the GBA has no equivalent for.
+    'UnownPrinter': [],
 }
 # Text labels whose Crystal text is generated at build time (build_text.py), not stored
 # in the repository: name -> (kind, a, b). 'tr': Translator text block a;
@@ -587,6 +594,8 @@ class Translator:
                     lines.append('\tset_visible')
                 elif cmd == 'show_emote':
                     lines.append('\temote_exclamation_mark')
+                elif cmd == 'skyfall_top':
+                    lines.append('\tfly_up')
                 elif cmd == 'step_sleep' and args:
                     lines += delays(int(self.num(args[0])))
                 elif cmd in ('set_sliding', 'remove_sliding', 'hide_emote', 'step_wait_end'):
@@ -850,6 +859,8 @@ class Translator:
                 return ['\tspecialvar VAR_RESULT, Crystal_GetContestMinutes'], False
             if v == 'VAR_BOXSPACE':
                 return ['\tspecialvar VAR_RESULT, Crystal_GetBoxSpace'], False
+            if v == 'VAR_UNOWNCOUNT':
+                return ['\tspecialvar VAR_RESULT, Crystal_GetUnownCount'], False
             return self.todo_line(ins, full), False
         if cmd == 'checktime':
             st['cond'] = ('time', TIMES.get(a[0], 'TIME_DAY'))

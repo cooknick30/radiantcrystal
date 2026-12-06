@@ -1,10 +1,11 @@
 RuinsOfAlph_HoOhChamber_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, RuinsOfAlphHoOhChamber_SceneGuardResume
 	map_script MAP_SCRIPT_ON_LOAD, RuinsOfAlphHoOhChamberHiddenDoorsCallback_Callback
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RuinsOfAlph_HoOhChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
 RuinsOfAlph_HoOhChamber_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-	map_script_2 VAR_SCENE_RUINS_OF_ALPH_HO_OH_CHAMBER, SCENE_RUINSOFALPHHOOHCHAMBER_CHECK_WALL, RuinsOfAlphHoOhChamberCheckWallScene
+	map_script_2 VAR_TEMP_F, 1, RuinsOfAlphHoOhChamberCheckWallScene_Guarded
 	.2byte 0
 
 
@@ -20,7 +21,7 @@ RuinsOfAlphHoOhChamberDescriptionSign::
 
 RuinsOfAlphHoOhChamberCheckWallScene::
 	lockall
-	@ TODO: special HoOhChamber
+	special Crystal_HoOhChamber
 	goto_if_set FLAG_WALL_OPENED_IN_HO_OH_CHAMBER, RuinsOfAlphHoOhChamberCheckWallScene_OpenWall
 	releaseall
 	end
@@ -56,6 +57,25 @@ RuinsOfAlphHoOhChamberWallOpenScript::
 	releaseall
 	end
 
+RuinsOfAlphHoOhChamberCheckWallScene_Guard::
+	special Crystal_HoOhChamber
+	compare VAR_SCENE_RUINS_OF_ALPH_HO_OH_CHAMBER, SCENE_RUINSOFALPHHOOHCHAMBER_CHECK_WALL
+	goto_if_ne RuinsOfAlphHoOhChamberCheckWallScene_Guard_Done
+	goto_if_set FLAG_WALL_OPENED_IN_HO_OH_CHAMBER, RuinsOfAlphHoOhChamberCheckWallScene_Guard_On
+RuinsOfAlphHoOhChamberCheckWallScene_Guard_Done:
+	return
+RuinsOfAlphHoOhChamberCheckWallScene_Guard_On:
+	setvar VAR_TEMP_F, 1
+	return
+
+RuinsOfAlphHoOhChamberCheckWallScene_Guarded::
+	setvar VAR_TEMP_F, 0
+	goto RuinsOfAlphHoOhChamberCheckWallScene
+
+RuinsOfAlphHoOhChamber_SceneGuardResume::
+	call RuinsOfAlphHoOhChamberCheckWallScene_Guard
+	return
+
 RuinsOfAlphHoOhChamberHiddenDoorsCallback_Callback::
 	goto_if_set FLAG_WALL_OPENED_IN_HO_OH_CHAMBER, RuinsOfAlphHoOhChamberHiddenDoorsCallback_WallOpen_Callback
 	setmetatile 4, 0, 680, TRUE
@@ -82,7 +102,8 @@ RuinsOfAlphHoOhChamberHiddenDoorsCallback_FloorClosed_Callback::
 RuinsOfAlphHoOhChamberPuzzle::
 	lockall
 	setvar VAR_RESULT, 3
-	@ TODO: special UnownPuzzle
+	special Crystal_UnownPuzzle
+	waitstate
 	closemessage
 	compare VAR_RESULT, FALSE
 	goto_if_ne RuinsOfAlphHoOhChamberPuzzle_PuzzleComplete
@@ -128,7 +149,7 @@ RuinsOfAlphHoOhChamberPuzzle_PuzzleComplete::
 	end
 
 RuinsOfAlphHoOhChamberSkyfallTopMovement:
-	@ TODO: skyfall_top
+	fly_up
 	step_end
 
 RuinsOfAlphHoOhChamberWallPatternLeft::
@@ -136,7 +157,7 @@ RuinsOfAlphHoOhChamberWallPatternLeft::
 	message RuinsOfAlphHoOhChamberWallPatternLeftText
 	waitmessage
 	setvar VAR_RESULT, 3
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end
@@ -148,7 +169,7 @@ RuinsOfAlphHoOhChamberWallPatternRight::
 	message RuinsOfAlphHoOhChamberWallPatternRightText
 	waitmessage
 	setvar VAR_RESULT, 3
-	@ TODO: special DisplayUnownWords
+	call Crystal_EventScript_DisplayUnownWords
 	closemessage
 	releaseall
 	end

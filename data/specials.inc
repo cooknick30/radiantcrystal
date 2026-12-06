@@ -606,3 +606,7 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_ContestReturnMons
 	def_special Crystal_CheckPartyFullAfterContest
 	def_special Crystal_BufferLandmarkName
+	def_special Crystal_UnownPuzzle
+	def_special Crystal_HoOhChamber
+	def_special Crystal_OmanyteChamber
+	def_special Crystal_GetUnownCount

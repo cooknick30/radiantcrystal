@@ -155,3 +155,36 @@ Crystal_EventScript_WarpCheck::
 	waitstate
 Crystal_EventScript_WarpCheck_None:
 	return
+
+@ special DisplayUnownWords: VAR_RESULT is Crystal's UNOWNWORDS_* (ESCAPE, LIGHT,
+@ WATER, HO-OH); the word stays up in Unown letters until a button is pressed.
+Crystal_EventScript_DisplayUnownWords::
+	switch VAR_RESULT
+	case 1, Crystal_EventScript_DisplayUnownWords_Light
+	case 2, Crystal_EventScript_DisplayUnownWords_Water
+	case 3, Crystal_EventScript_DisplayUnownWords_HoOh
+	unownmessage Crystal_UnownWord_Escape
+	goto Crystal_EventScript_DisplayUnownWords_Wait
+Crystal_EventScript_DisplayUnownWords_Light:
+	unownmessage Crystal_UnownWord_Light
+	goto Crystal_EventScript_DisplayUnownWords_Wait
+Crystal_EventScript_DisplayUnownWords_Water:
+	unownmessage Crystal_UnownWord_Water
+	goto Crystal_EventScript_DisplayUnownWords_Wait
+Crystal_EventScript_DisplayUnownWords_HoOh:
+	unownmessage Crystal_UnownWord_HoOh
+Crystal_EventScript_DisplayUnownWords_Wait:
+	waitbuttonpress
+	playse SE_SELECT
+	closeunownmessage
+	return
+
+Crystal_UnownWord_Escape:
+	.unown "ESCAPE$"
+Crystal_UnownWord_Light:
+	.unown "LIGHT$"
+Crystal_UnownWord_Water:
+	.unown "WATER$"
+@ The Unown font has no hyphen.
+Crystal_UnownWord_HoOh:
+	.unown "HO OH$"

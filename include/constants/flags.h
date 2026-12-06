@@ -1585,7 +1585,7 @@
 #define FLAG_UNUSED_0x94C                           				(DAILY_FLAGS_START + 0x4C) // Unused Flag
 #define FLAG_UNUSED_0x94D                           				(DAILY_FLAGS_START + 0x4D) // Unused Flag
 #define FLAG_UNUSED_0x94E                           				(DAILY_FLAGS_START + 0x4E) // Unused Flag
-#define FLAG_UNUSED_0x94F                           				(DAILY_FLAGS_START + 0x4F) // Unused Flag
+#define FLAG_UNUSED_0x94F                           				(DAILY_FLAGS_START + 0x4F) // Used: FLAG_CRYSTAL_PHONE_YANMA_SWARM
 #define FLAG_UNUSED_0x950                           				(DAILY_FLAGS_START + 0x50) // Unused Flag
 #define FLAG_UNUSED_0x951                           				(DAILY_FLAGS_START + 0x51) // Unused Flag
 #define FLAG_UNUSED_0x952                           				(DAILY_FLAGS_START + 0x52) // Unused Flag

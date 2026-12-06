@@ -18,6 +18,7 @@ PlayersHouse2FInitializeRoomCallback_SkipInitialization_Callback::
 	end
 
 PlayersHouse2FSetUpTileDecorationsCallback_Callback::
+	special Crystal_BlockBigDollTiles
 	compare VAR_CRYSTAL_DECO_BED, 2
 	goto_if_ne PlayersHouse2FSetUpTileDecorationsCallback_Callback_Deco1
 	setmetatile 0, 4, 673, TRUE

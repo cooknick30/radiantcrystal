@@ -680,5 +680,159 @@
     "n": 1,
     "path": "graphics/object_events/pics/crystal/16x16/console.png",
     "inanimate": true
+  },
+  {
+    "const": "BULBASAUR_DOLL",
+    "name": "BulbasaurDoll",
+    "slot": "TORCHIC_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 2,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/bulbasaur_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "CHARMANDER_DOLL",
+    "name": "CharmanderDoll",
+    "slot": "MUDKIP_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 0,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/charmander_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "POLIWAG_DOLL",
+    "name": "PoliwagDoll",
+    "slot": "DUSKULL_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 1,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/poliwag_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "STARYU_DOLL",
+    "name": "StaryuDoll",
+    "slot": "WYNAUT_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 3,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/staryu_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "MAGIKARP_DOLL",
+    "name": "MagikarpDoll",
+    "slot": "KECLEON_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 3,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/magikarp_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "ODDISH_DOLL",
+    "name": "OddishDoll",
+    "slot": "AZURILL_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 19,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/oddish_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "GENGAR_DOLL",
+    "name": "GengarDoll",
+    "slot": "SKITTY_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 0,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/gengar_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "SHELLDER_DOLL",
+    "name": "ShellderDoll",
+    "slot": "SWABLU_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 0,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/shellder_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "GRIMER_DOLL",
+    "name": "GrimerDoll",
+    "slot": "GULPIN_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 2,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/grimer_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "WEEDLE_DOLL",
+    "name": "WeedleDoll",
+    "slot": "LOTAD_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 3,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/weedle_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "UNOWN_DOLL",
+    "name": "UnownDoll",
+    "slot": "SEEDOT_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 3,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/unown_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "GEODUDE_DOLL",
+    "name": "GeodudeDoll",
+    "slot": "SMOOCHUM_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 3,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/geodude_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "TENTACOOL_DOLL",
+    "name": "TentacoolDoll",
+    "slot": "DITTO_DOLL",
+    "w": 16,
+    "h": 16,
+    "pal": 1,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/16x16/tentacool_doll.png",
+    "inanimate": true
+  },
+  {
+    "const": "BIG_ONIX_DOLL",
+    "name": "BigOnixDoll",
+    "slot": "BIG_REGIROCK_DOLL",
+    "w": 32,
+    "h": 32,
+    "pal": 3,
+    "n": 1,
+    "path": "graphics/object_events/pics/crystal/32x32/big_onix_doll.png",
+    "inanimate": true
   }
 ]

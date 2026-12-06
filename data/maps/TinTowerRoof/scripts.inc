@@ -30,6 +30,7 @@ TinTowerRoof_TinTowerHoOh::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_HO_OH, 60, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	removeobject 1
 	setflag FLAG_SET_WHEN_FOUGHT_HO_OH
 	releaseall

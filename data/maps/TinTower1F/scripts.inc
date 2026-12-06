@@ -105,6 +105,7 @@ TinTower1FSuicuneBattleScript_Next2::
 	@ loadvar VAR_BATTLETYPE, BATTLETYPE_SUICUNE: Emerald scripted wild battles cannot be run from
 	setwildbattle SPECIES_SUICUNE, 40, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	removeobject 1
 	setflag FLAG_FOUGHT_SUICUNE
 	setflag FLAG_SAW_SUICUNE_ON_ROUTE_42

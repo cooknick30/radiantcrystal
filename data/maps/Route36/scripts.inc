@@ -107,6 +107,7 @@ Route36_WateredWeirdTreeScript::
 	closemessage
 	setwildbattle SPECIES_SUDOWOODO, 20, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	setflag FLAG_FOUGHT_SUDOWOODO
 	compare VAR_RESULT, 2
 	goto_if_eq Route36_DidntCatchSudowoodo

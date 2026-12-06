@@ -35,6 +35,7 @@ TeamRocketBaseB2F_RocketElectrode1::
 	playmoncry SPECIES_ELECTRODE, 0
 	setwildbattle SPECIES_ELECTRODE, 23, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	compare VAR_RESULT, FALSE
 	goto_if_ne TeamRocketBaseB2FReloadMap
 	removeobject 5
@@ -136,6 +137,7 @@ TeamRocketBaseB2F_RocketElectrode2::
 	playmoncry SPECIES_ELECTRODE, 0
 	setwildbattle SPECIES_ELECTRODE, 23, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	compare VAR_RESULT, FALSE
 	goto_if_ne TeamRocketBaseB2FReloadMap
 	removeobject 6
@@ -166,6 +168,7 @@ TeamRocketBaseB2F_RocketElectrode3::
 	playmoncry SPECIES_ELECTRODE, 0
 	setwildbattle SPECIES_ELECTRODE, 23, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	compare VAR_RESULT, FALSE
 	goto_if_ne TeamRocketBaseB2FReloadMap
 	removeobject 7

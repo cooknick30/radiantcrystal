@@ -81,6 +81,7 @@ UnionCaveB2F_UnionCaveLapras::
 	playmoncry SPECIES_LAPRAS, 0
 	setwildbattle SPECIES_LAPRAS, 20, ITEM_NONE
 	dowildbattle
+	special Crystal_GetBattleResult
 	removeobject 6
 	setflag FLAG_ENGINE_UNION_CAVE_LAPRAS
 	releaseall

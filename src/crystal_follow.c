@@ -9,6 +9,8 @@
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "overworld.h"
+#include "battle.h"
+#include "constants/battle.h"
 #include "constants/event_objects.h"
 
 u8 GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2);
@@ -122,5 +124,23 @@ void Crystal_WarpCheck(void)
             gSpecialVar_Result = TRUE;
             return;
         }
+    }
+}
+
+// Crystal's startbattle leaves WIN (0), LOSE (1) or DRAW (2) in the script result;
+// map Emerald's battle outcome onto those for converted `ifequal LOSE` checks.
+void Crystal_GetBattleResult(void)
+{
+    switch (gBattleOutcome)
+    {
+    case B_OUTCOME_LOST:
+        gSpecialVar_Result = 1;
+        break;
+    case B_OUTCOME_DREW:
+        gSpecialVar_Result = 2;
+        break;
+    default:
+        gSpecialVar_Result = 0;
+        break;
     }
 }

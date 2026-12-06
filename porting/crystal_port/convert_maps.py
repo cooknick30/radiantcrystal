@@ -70,7 +70,7 @@ COLLISION = {
     'LONG_GRASS': ('MB_LONG_GRASS', False, 3),
     'WATER': WATER, 'WATER_21': WATER,
     'BUOY': ('MB_NORMAL', True, 1),
-    'WHIRLPOOL': ('MB_NORMAL', True, 1),  # needs Whirlpool support
+    'WHIRLPOOL': ('MB_WHIRLPOOL', True, 1),  # cleared with the Whirlpool field move
     'WATERFALL': ('MB_WATERFALL', False, 1),
     'WATERFALL_UP': ('MB_WATERFALL', False, 1),
     'ICE': ('MB_ICE', False, 3),
@@ -652,9 +652,9 @@ class MapConverter:
                 for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
                     grid[by * 2 + dy][bx * 2 + dx] = entry(b, qi)
                     cname = ts['block_quads'][b][qi][1]
-                    if cname in ('CUT_TREE', 'WHIRLPOOL'):
+                    if cname == 'CUT_TREE':
                         rep.add('Field moves', f'{cname} square at ({bx * 2 + dx},{by * 2 + dy}) is solid until '
-                                f'{"Cut" if cname == "CUT_TREE" else "Whirlpool"} is wired up')
+                                'Cut is wired up')
 
         layout_dir = r.p('data/layouts', dest)
         os.makedirs(layout_dir, exist_ok=True)

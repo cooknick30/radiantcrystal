@@ -380,9 +380,9 @@ EventScript_EndWhirlpool:
 	end
 
 Text_CantWhirlpool:
-	.string "It's a vicious whirlpool!\p"
-	.string "A POKéMON may be able to pass it.$"
+	.string "The water is churning violently.\p"
+	.string "A POKéMON's move might calm it.$"
 
 Text_WantToWhirlpool:
-	.string "A whirlpool is in the way.\p"
-	.string "Want to use WHIRLPOOL?$"
+	.string "The churning water blocks the way.\p"
+	.string "Would you like to use WHIRLPOOL?$"

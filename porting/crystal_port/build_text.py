@@ -21,9 +21,9 @@ def placeholder(name):
     return '(' + re.sub(r'[^A-Za-z0-9 ]', ' ', name) + ': text not ported yet)'
 
 
-def std_labels(c):
+def std_labels(c, rel='data/text/std_text.asm'):
     out, cur = {}, None
-    for raw in open(c.path('data/text/std_text.asm')):
+    for raw in open(c.path(rel)):
         m = re.match(r'^(\w+):', raw)
         if m:
             cur = m.group(1)
@@ -78,6 +78,10 @@ def main():
                 t = c.text_block(map_cache[x], y)
             elif kind == 'std':
                 t = c.text_block(std, y)
+            elif kind == 'asm':  # any pokecrystal text file: x = path, y = label
+                if x not in map_cache:
+                    map_cache[x] = std_labels(c, x)
+                t = c.text_block(map_cache[x], y)
             elif kind == 'menu':
                 hb = src.blocks[x]
                 data = re.match(r'dw\s+(\S+)', hb[2]).group(1)

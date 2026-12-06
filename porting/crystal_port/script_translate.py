@@ -314,7 +314,8 @@ def text_asm(name, t):
 # Crystal special phone calls the engine already has as forced calls.
 FORCED_CALLS = {'SPECIALCALL_ROBBED': 'FLAG_FORCED_CALL_ELM_STOLEN_MON',
                 'SPECIALCALL_ASSISTANT': 'FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET',
-                'SPECIALCALL_BIKESHOP': 'FLAG_FORCED_CALL_BIKE_SHOP'}
+                'SPECIALCALL_BIKESHOP': 'FLAG_FORCED_CALL_BIKE_SHOP',
+                'SPECIALCALL_SSTICKET': 'FLAG_FORCED_CALL_ELM_SS_TICKET'}
 _HEAL = None
 
 

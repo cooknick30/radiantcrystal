@@ -999,6 +999,12 @@ static const struct ForcedPhoneCall sForcedPhoneCalls[] = {
         .callCondition = ReceiveCallWhenOutside,
         .script = PhoneScript_Bill_JustRanOutOfRoom
     },
+    {
+        .flag = FLAG_FORCED_CALL_ELM_SS_TICKET,
+        .phoneContactId = PHONE_CONTACT_ELM,
+        .callCondition = ReceiveCallWhenOutside,
+        .script = PhoneScript_ElmSSTicketCall
+    },
 };
 
 static const struct ScanlineEffectParams sScanlineParams =

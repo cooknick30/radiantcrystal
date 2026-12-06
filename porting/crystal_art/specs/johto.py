@@ -193,3 +193,38 @@ room_variants(RULES, VARIANTS, {}, 'gym', '''
 30 1352 33 34 35 36
 40 1452 43 44 45 46
 ''', gym_front)
+
+# ---- last GBC pieces: the Burned Tower front, path edges, whirlpools ----------
+RULES.update({
+    0x2BA: roof(A(H, 0, 0)), 0x2BB: roof(A(H, 1, 0)), 0x2BE: roof(A(H, 1, 0)), 0x2BF: roof(A(H, 2, 0)),
+    0x2BC: roof(A(H, 3, 0)), 0x2BD: roof(A(H, 4, 0)), 0x2C0: roof(A(H, 4, 0)), 0x2C1: roof(A(H, 5, 0)),
+    0x2D6: A(H, 0, 1), 0x2D7: A(H, 7, 1), 0x2D9: A(H, 7, 1), 0x2DA: A(H, 6, 1),
+    0x2D8: A(H, 0, 2),
+    0x307: PATH,
+    # Olivine Lighthouse balcony
+    0x30B: A(H, 0, 1), 0x30C: A(H, 7, 1), 0x30F: A(H, 7, 1), 0x310: A(H, 6, 1),
+    0x30D: A(H, 0, 2), 0x30E: A(H, 1, 2), 0x311: A(H, 1, 2), 0x312: A(H, 3, 2),
+})
+
+
+def _whirlpool(tiles):
+    """Crystal's whirlpool swirl painted over the FireRed sea in sea blues."""
+    def f(ctx):
+        base, _ = G(0x12B)(ctx)
+        im = base.convert('RGBA').copy()
+        ts = ctx.c.tileset('TILESET_' + ctx.base.upper())
+        p = im.load()
+        cols = {0: (230, 245, 255), 2: (74, 123, 205), 3: (41, 74, 148)}
+        for k, t in enumerate(tiles):
+            px = ctx.c.tile_pixels(ts, t)
+            ox, oy = (k % 2) * 8, (k // 2) * 8
+            for y in range(8):
+                for x in range(8):
+                    v = px[y][x]
+                    if v in cols:
+                        p[ox + x, oy + y] = cols[v] + (255,)
+        return im, None
+    return f
+
+
+RULES[0x289] = _whirlpool((0x32, 0x33, 0x42, 0x43))

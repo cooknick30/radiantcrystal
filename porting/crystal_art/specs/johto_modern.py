@@ -66,3 +66,20 @@ room_variants(RULES, VARIANTS, {}, 'gym', '''
 30 1352 33 34 35 36
 40 1452 43 44 45 46
 ''', gym_front)
+
+
+# ---- last GBC pieces ----------------------------------------------------------
+_MC = 'johto_mart_center.png'
+RULES.update({
+    0x2D1: A(_MC, 2, 3, dx=8, dy=-4),                                    # MART sign
+    # Azalea's thatched roofs (Kurt's house, the Day-Care)
+    0x28B: roof(A(H, 0, 0)), 0x28C: roof(A(H, 1, 0)), 0x28F: roof(A(H, 2, 0)),
+    0x28D: roof(A(H, 3, 0)), 0x28E: roof(A(H, 4, 0)), 0x290: roof(A(H, 5, 0)),
+    # Slowpoke Well and cave mouths
+    0x2F3: G(0x0B3), 0x2F5: G(0x0B2), 0x2F4: G(0x0A9), 0x30B: G(0x0A9),
+    0x2F2: over(G(0x001), J.LIP_DOWN), 0x2DA: over(G(0x001), J.LIP_DOWN),
+    0x2F6: G(0x0B3), 0x2F8: G(0x0B2), 0x2F7: F('frlg_cave.png', 0x284),
+    0x303: G(0x078), 0x305: G(0x07A),                       # cliff corners
+    # Goldenrod flower-shop planters
+    0x2FE: G(0x004), 0x2FF: G(0x004), 0x2FD: G(0x004),
+})

@@ -358,7 +358,133 @@ def velocity_for(kind, vol):
     return max(24, min(127, round(127 * (vol / 15.0) ** 0.6)))
 
 
-def convert(src, dst, progs, opts):
+def channel_notes(sim, tempos, end, opts):
+    """One Game Boy channel as a list of notes plus its control changes.
+
+    Notes are dicts with t, len (sounding length), dur (time until the next
+    note on the channel's grid), key and vel; drums carry the GBA drum key.
+    Controls are (t, cc, value) for pan and vibrato."""
+    kind = sim.kind
+    is_drums = kind == 3
+    notes, ctrls = [], []
+    vol, fade = 15, 0
+    pan = None
+    vib_on = False
+    for t, k, d in sorted(sim.events, key=lambda e: e[0]):
+        if t >= end:
+            break
+        if k == 'env':
+            vol, fade = d
+        elif k == 'pan':
+            p = 64 if d[0] == d[1] else (44 if d[0] else 84)
+            if p != pan:
+                pan = p
+                ctrls.append((t, 10, p))
+        elif k == 'vibrato':
+            on = d[1] > 0 and not is_drums
+            if on != vib_on:
+                vib_on = on
+                if on:
+                    ctrls.append((t, 21, 44))                  # LFO speed
+                    ctrls.append((t, 26, min(127, d[0] * 2)))  # LFO delay
+                ctrls.append((t, 1, 3 if on else 0))
+        elif k == 'drum':
+            if not is_drums:
+                continue
+            pitch, dur, kit = d
+            kitname = DRUMKITS[kit % len(DRUMKITS)]
+            name = kitname[pitch] if pitch < len(kitname) else None
+            hit = DRUMS.get(name)
+            if not hit:
+                continue
+            key, vel = hit
+            notes.append(dict(t=t, key=key, vel=vel, dur=dur, len=max(1, min(dur, 12))))
+        elif k == 'note':
+            if is_drums:
+                continue
+            key, dur = d
+            vel = velocity_for(kind, vol)
+            if vel == 0:
+                continue
+            length = dur
+            if kind != 2 and fade > 0 and vol > 0:
+                # Game Boy volume envelope: -1 step every fade/64 s
+                audible_s = vol * fade / 64.0 * 0.6
+                tempo_now = [v for tt, _, v in tempos if tt <= t][-1]
+                unit_s = tempo_now / 256.0 / GB_FRAME_RATE
+                gate = max(int(audible_s / unit_s), 3)
+                length = max(min(dur, gate), min(dur, int(dur * opts.get('min_gate', 0.5))))
+            notes.append(dict(t=t, key=key, vel=vel, dur=dur, len=length))
+    return notes, ctrls
+
+
+def layer_notes(notes, layer, unit_s, end, loop_start=None):
+    """Apply one arrangement layer's treatment to a channel's notes."""
+    out = []
+    delay = 0
+    if layer.get('echo'):
+        # a soft repeat of the line, like a delay pedal (FRLG/Emerald do this
+        # with a second track a fraction of a beat behind)
+        delay = max(1, round(layer['echo'] / unit_s))
+    shift = 12 * layer.get('oct', 0)
+    velmul = layer.get('vel', 1.0)
+    legato = layer.get('legato')
+    keep = layer.get('filter')
+    if keep:
+        notes = [n for i, n in enumerate(notes) if keep(n, i, notes)]
+    if layer.get('thin'):
+        # a pad only follows the longer notes of a busy line (an arpeggio
+        # becomes one held note per beat or so)
+        short = layer['thin'] / unit_s
+        kept, last = [], None
+        for n in notes:
+            if n['dur'] >= short or last is None or n['t'] - last >= 2 * short:
+                kept.append(n)
+                last = n['t']
+        notes = kept
+    for i, n in enumerate(notes):
+        key = n['key'] + shift
+        while key < layer.get('lo', 0):
+            key += 12
+        while key > layer.get('hi', 127):
+            key -= 12
+        length = n['len']
+        if legato:
+            # hold the note until the next one starts (or for at most
+            # `legato` seconds of silence), so the line becomes a pad
+            nxt = notes[i + 1]['t'] if i + 1 < len(notes) else end
+            gap_max = max(1, round(legato / unit_s))
+            length = max(length, min(nxt - n['t'], n['dur'] + gap_max))
+        else:
+            length = round(length * layer.get('gate', 1.0)) or 1
+        t = n['t'] + delay
+        if t >= end:
+            if loop_start is None or not delay:
+                continue
+            t -= end - loop_start   # an echo past the loop end sounds after the jump back
+
+        length = min(length, end - t)
+        vel = max(1, min(127, round(n['vel'] * velmul)))
+        out.append(dict(t=t, key=key, vel=vel, len=length))
+    return out
+
+
+def convert(src, dst, layers, opts):
+    """Write a MIDI arrangement of a Crystal song.
+
+    layers: list of dicts, one per MIDI track, each taking the notes of one
+    Game Boy channel (`src`: 0/1 pulse, 2 wave, 3 noise) and playing them on
+    `prog` with these optional treatments:
+        vol   track volume (CC7)          pan   fixed pan (else the GB panning)
+        oct   octave shift                vel   velocity multiplier
+        echo  delay in seconds (an echo track)
+        legato  hold notes over gaps of up to this many seconds (pads)
+        thin  drop notes shorter than this many seconds, keeping about
+              one every 2x that (so a pad doesn't chase an arpeggio)
+        filter  function(note, index, notes) -> keep the note?
+        gate  note-length multiplier      mod   keep Crystal's vibrato (default
+        lo/hi  fold notes into this key range                       True)
+    """
     song = Song(src)
     sims, loop = simulate(song)
     # global tempo map (Crystal tempo is global; the last channel to set it wins)
@@ -374,6 +500,9 @@ def convert(src, dst, progs, opts):
         return 60.0 / (24 * unit_s * scale)
     while bpm_for(fastest, scale) > 500:
         scale *= 2
+    # one tempo is enough to size echoes and pads
+    main_tempo = max(((v, sum(1 for x in tempos if x[2] == v)) for _, _, v in tempos), key=lambda p: p[1])[0]
+    unit_s = main_tempo / 256.0 / GB_FRAME_RATE
 
     def tick(t):
         return t // scale
@@ -389,84 +518,42 @@ def convert(src, dst, progs, opts):
         meta.append((tick(loop[1]), 9, meta_text(']')))
     tracks.append(track_bytes(meta))
 
-    midi_chan = 0
+    by_kind = {}
     for sim in sims:
-        kind = sim.kind
-        is_drums = kind == 3
-        prog = 0 if is_drums else progs[kind]
-        if prog is None:
+        by_kind[sim.kind] = channel_notes(sim, tempos, end, opts)
+
+    ch = 0
+    for layer in layers:
+        if layer['src'] not in by_kind:
             continue
-        if is_drums and opts.get('no_drums'):
+        notes, ctrls = by_kind[layer['src']]
+        if not notes:
             continue
-        ch = midi_chan
-        midi_chan += 1
-        cc_vol = opts.get('vol', {}).get(kind, 100 if kind != 1 else 104)
-        octave_shift = opts.get('octave', {}).get(kind, 0)
         evs = []
+        prog = layer['prog']
         def setup(at, order):
             evs.append((tick(at), order, bytes([0xC0 | ch, prog])))
-            evs.append((tick(at), order, bytes([0xB0 | ch, 7, cc_vol])))
+            evs.append((tick(at), order, bytes([0xB0 | ch, 7, layer.get('vol', 100)])))
+            if layer.get('pan') is not None:
+                evs.append((tick(at), order, bytes([0xB0 | ch, 10, layer['pan']])))
         setup(0, 0)
-        vol, fade = 15, 0
-        pan = None
-        vib_on = False
-        # state to re-send right after the loop marker
-        for t, k, d in sorted(sim.events, key=lambda e: e[0]):
-            if t >= end:
-                break
-            if k == 'env':
-                vol, fade = d
-            elif k == 'pan':
-                p = 64 if d[0] == d[1] else (44 if d[0] else 84)
-                if not d[0] and not d[1]:
-                    p = 64
-                if p != pan:
-                    pan = p
-                    evs.append((tick(t), 1, bytes([0xB0 | ch, 10, p])))
-            elif k == 'vibrato':
-                on = d[1] > 0 and not is_drums and opts.get('vibrato', True)
-                if on != vib_on:
-                    vib_on = on
-                    if on:
-                        evs.append((tick(t), 1, bytes([0xB0 | ch, 21, 44])))   # LFO speed
-                        evs.append((tick(t), 1, bytes([0xB0 | ch, 26, min(127, d[0] * 2)])))  # LFO delay
-                    evs.append((tick(t), 1, bytes([0xB0 | ch, 1, 3 if on else 0])))
-            elif k == 'note' or k == 'drum':
-                if k == 'drum':
-                    if not is_drums:
-                        continue
-                    pitch, dur, kit = d
-                    kitname = DRUMKITS[kit % len(DRUMKITS)]
-                    name = kitname[pitch] if pitch < len(kitname) else None
-                    hit = DRUMS.get(name)
-                    if not hit:
-                        continue
-                    key, vel = hit
-                    vel = round(vel * opts.get('drum_vel', 1.0))
-                    length = max(1, min(dur, 12 * scale))
-                else:
-                    if is_drums:
-                        continue
-                    key, dur = d
-                    key += 12 * octave_shift
-                    vel = velocity_for(kind, vol)
-                    if vel == 0:
-                        continue
-                    length = dur
-                    if kind != 2 and fade > 0 and vol > 0:
-                        # Game Boy volume envelope: -1 step every fade/64 s
-                        audible_s = vol * fade / 64.0 * 0.6
-                        tempo_now = [v for tt, _, v in tempos if tt <= t][-1]
-                        unit_s = tempo_now / 256.0 / GB_FRAME_RATE
-                        gate = max(int(audible_s / unit_s), 3)
-                        length = max(min(dur, gate), min(dur, int(dur * opts.get('min_gate', 0.5))))
-                if t + length > end:
-                    length = end - t
-                st, en = tick(t), tick(t + length)
-                if en <= st:
-                    en = st + 1
-                evs.append((st, 3, bytes([0x90 | ch, key, vel])))
-                evs.append((en, 2, bytes([0x80 | ch, key, 0])))
+        delay = max(1, round(layer['echo'] / unit_s)) if layer.get('echo') else 0
+        use_mod = layer.get('mod', True) and opts.get('vibrato', True)
+        for t, cc, v in ctrls:
+            if cc == 10 and layer.get('pan') is not None:
+                continue
+            if cc in (1, 21, 26) and not use_mod:
+                continue
+            if cc == 10 and layer.get('pan_spread'):
+                v = max(0, min(127, 64 + round((v - 64) * layer['pan_spread'])))
+            if t + delay < end:
+                evs.append((tick(t + delay), 1, bytes([0xB0 | ch, cc, v])))
+        for n in layer_notes(notes, layer, unit_s, end, loop[0] if loop else None):
+            st, en = tick(n['t']), tick(n['t'] + n['len'])
+            if en <= st:
+                en = st + 1
+            evs.append((st, 3, bytes([0x90 | ch, n['key'], n['vel']])))
+            evs.append((en, 2, bytes([0x80 | ch, n['key'], 0])))
         if loop:
             # after the jump back, re-establish what was in effect at the loop start
             setup(loop[0], 1)
@@ -476,13 +563,13 @@ def convert(src, dst, progs, opts):
                         if e[0] <= lt and e[2][0] == (0xB0 | ch) and e[2][1] == cc]
                 if last:
                     evs.append((lt, 1, last[-1][2]))
-        tracks.append((evs, sim))
-    out = [tracks[0]]
-    for evs, sim in tracks[1:]:
-        out.append(track_bytes(evs))
-    header = b'MThd' + struct.pack('>IHHH', 6, 1, len(out), 24)
+        tracks.append(track_bytes(evs))
+        ch += 1
+        if ch == 16:
+            raise ValueError('more than 16 layers')
+    header = b'MThd' + struct.pack('>IHHH', 6, 1, len(tracks), 24)
     with open(dst, 'wb') as f:
-        f.write(header + b''.join(out))
+        f.write(header + b''.join(tracks))
     return scale
 
 

@@ -150,6 +150,193 @@ const struct PhoneContact gPhoneContacts[PHONE_CONTACT_COUNT] =
         .availability = PHONE_AVAILABILITY_ALWAYS,
         .isPermanent = FALSE,
     },
+    [PHONE_CONTACT_JACK] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(NATIONAL_PARK),
+        .mapGroup = MAP_GROUP(NATIONAL_PARK),
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_HUEY] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_GAVEN] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_BETH] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_JOSE] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_REENA] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_ARNIE] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE35),
+        .mapGroup = MAP_GROUP(ROUTE35),
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_ALAN] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE36),
+        .mapGroup = MAP_GROUP(ROUTE36),
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_DANA] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_CHAD] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_TULLY] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_BRENT] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_TIFFANY] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_VANCE] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_CRYSTAL_WILTON] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = 0xFF,
+        .mapGroup = 0xFF,
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_PARRY] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE45),
+        .mapGroup = MAP_GROUP(ROUTE45),
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
+    [PHONE_CONTACT_ERIN] = {
+        .customDisplayName = NULL,
+        .phoneScript = PhoneScript_CrystalTrainer,
+        .canAcceptRematch = CanAcceptRematch_Never,
+        .mapNum = MAP_NUM(ROUTE46),
+        .mapGroup = MAP_GROUP(ROUTE46),
+        .registeredFlag = 0,
+        .rematchTrainerId = 0xFF,
+        .availability = PHONE_AVAILABILITY_ALWAYS,
+        .isPermanent = FALSE,
+    },
     [PHONE_CONTACT_ANDRES] = {
         .customDisplayName = NULL,
         .phoneScript = PhoneScript_StandardMatchCallTrainer,
@@ -1038,6 +1225,8 @@ static u16 CrystalPhoneDisplayTrainer(const struct PhoneContact *contact)
     u8 index = CrystalPhoneEarlyIndex(contact - gPhoneContacts);
     if (index < ARRAY_COUNT(trainers))
         return trainers[index];
+    if (CrystalPhoneIsRematchContact(contact - gPhoneContacts))
+        return CrystalPhoneRematchDisplayTrainer(contact - gPhoneContacts);
     return gRematchTable[contact->rematchTrainerId].trainerIds[0];
 }
 
@@ -1054,7 +1243,8 @@ const u8 *BuildPhoneContactDisplayName(const struct PhoneContact *phoneContact, 
         return phoneContact->customDisplayName;
     }
     else if (phoneContact->rematchTrainerId != 0xFF
-        || CrystalPhoneEarlyIndex(phoneContact - gPhoneContacts) < CRYSTAL_PHONE_EARLY_COUNT)
+        || CrystalPhoneEarlyIndex(phoneContact - gPhoneContacts) < CRYSTAL_PHONE_EARLY_COUNT
+        || CrystalPhoneIsRematchContact(phoneContact - gPhoneContacts))
     {
         int trainerId = CrystalPhoneDisplayTrainer(phoneContact);
         src = gTrainers[trainerId].trainerName;
@@ -1096,7 +1286,8 @@ const u8 *BuildPhoneContactDisplayNameForCall(const struct PhoneContact *phoneCo
         return phoneContact->customDisplayName;
     }
     else if (phoneContact->rematchTrainerId != 0xFF
-        || CrystalPhoneEarlyIndex(phoneContact - gPhoneContacts) < CRYSTAL_PHONE_EARLY_COUNT)
+        || CrystalPhoneEarlyIndex(phoneContact - gPhoneContacts) < CRYSTAL_PHONE_EARLY_COUNT
+        || CrystalPhoneIsRematchContact(phoneContact - gPhoneContacts))
     {
         int trainerId = CrystalPhoneDisplayTrainer(phoneContact);
         src = gTrainers[trainerId].trainerName;

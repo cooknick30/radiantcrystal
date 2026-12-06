@@ -525,6 +525,16 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_HIKER, 10},
     {TRAINER_CLASS_YOUNG_COUPLE, 8},
     {TRAINER_CLASS_RIVAL, 10},
+    {TRAINER_CLASS_POKEMON_PROF, 7},
+    {TRAINER_CLASS_SCIENTIST, 3},
+    {TRAINER_CLASS_SKIER, 4},
+    {TRAINER_CLASS_TEACHER, 3},
+    {TRAINER_CLASS_BIKER, 1},
+    {TRAINER_CLASS_BURGLAR, 6},
+    {TRAINER_CLASS_MEDIUM, 2},
+    {TRAINER_CLASS_BOARDER, 4},
+    {TRAINER_CLASS_KIMONO_GIRL, 5},
+    {TRAINER_CLASS_MYSTICALMAN, 7},
     {0xFF, 5},
 };
 
@@ -5034,7 +5044,15 @@ static void HandleEndTurn_BattleWon(void)
         BattleStopLowHpSound();
         gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
 
-        switch (gTrainers[gTrainerBattleOpponent_A].trainerClass)
+        // Crystal: leaders, the Elite Four, Lance and Red get the gym victory theme.
+        if (GetCrystalTrainerClass(gTrainerBattleOpponent_A) != CRYSTAL_TRAINER_CLASS_NONE)
+        {
+            if (IsCrystalGymLeaderClass(GetCrystalTrainerClass(gTrainerBattleOpponent_A)))
+                PlayBGM(MUS_VICTORY_GYM_LEADER);
+            else
+                PlayBGM(MUS_VICTORY_TRAINER);
+        }
+        else switch (gTrainers[gTrainerBattleOpponent_A].trainerClass)
         {
         case TRAINER_CLASS_ELITE_FOUR:
         case TRAINER_CLASS_CHAMPION:

@@ -112,6 +112,40 @@
 #define TRAINER_PIC_EM_BRENDAN            93
 #define TRAINER_PIC_EM_MAY                94
 
+// Crystal trainer pics (porting/crystal_trainers/import_pics.py)
+#define TRAINER_PIC_LEADER_MORTY                   95
+#define TRAINER_PIC_LEADER_PRYCE                   96
+#define TRAINER_PIC_LEADER_JASMINE                 97
+#define TRAINER_PIC_LEADER_CHUCK                   98
+#define TRAINER_PIC_LEADER_CLAIR                   99
+#define TRAINER_PIC_PROF_OAK                       100
+#define TRAINER_PIC_ELITE_FOUR_WILL                101
+#define TRAINER_PIC_CAL                            102
+#define TRAINER_PIC_ELITE_FOUR_BRUNO               103
+#define TRAINER_PIC_ELITE_FOUR_KAREN               104
+#define TRAINER_PIC_ELITE_FOUR_KOGA                105
+#define TRAINER_PIC_CHAMPION_LANCE                 106
+#define TRAINER_PIC_LEADER_BROCK                   107
+#define TRAINER_PIC_LEADER_MISTY                   108
+#define TRAINER_PIC_LEADER_LT_SURGE                109
+#define TRAINER_PIC_SCIENTIST                      110
+#define TRAINER_PIC_LEADER_ERIKA                   111
+#define TRAINER_PIC_LEADER_JANINE                  112
+#define TRAINER_PIC_SKIER                          113
+#define TRAINER_PIC_TEACHER                        114
+#define TRAINER_PIC_LEADER_SABRINA                 115
+#define TRAINER_PIC_RIVAL2                         116
+#define TRAINER_PIC_BIKER                          117
+#define TRAINER_PIC_LEADER_BLAINE                  118
+#define TRAINER_PIC_BURGLAR                        119
+#define TRAINER_PIC_EXECUTIVE_M                    120
+#define TRAINER_PIC_EXECUTIVE_F                    121
+#define TRAINER_PIC_MEDIUM                         122
+#define TRAINER_PIC_BOARDER                        123
+#define TRAINER_PIC_KIMONO_GIRL                    124
+#define TRAINER_PIC_LEADER_BLUE                    125
+#define TRAINER_PIC_MYSTICALMAN                    126
+
 #define TRAINER_BACK_PIC_GOLD                   0
 #define TRAINER_BACK_PIC_KRIS                   1
 #define TRAINER_BACK_PIC_EMERALD_BRENDAN        2
@@ -356,6 +390,18 @@
 #define TRAINER_CLASS_PIKE_QUEEN     0x3f
 #define TRAINER_CLASS_PYRAMID_KING   0x40
 #define TRAINER_CLASS_RS_PROTAG      0x41
+
+// Crystal trainer classes (porting/crystal_trainers/convert_trainers.py)
+#define TRAINER_CLASS_POKEMON_PROF   0x42
+#define TRAINER_CLASS_SCIENTIST      0x43
+#define TRAINER_CLASS_SKIER          0x44
+#define TRAINER_CLASS_TEACHER        0x45
+#define TRAINER_CLASS_BIKER          0x46
+#define TRAINER_CLASS_BURGLAR        0x47
+#define TRAINER_CLASS_MEDIUM         0x48
+#define TRAINER_CLASS_BOARDER        0x49
+#define TRAINER_CLASS_KIMONO_GIRL    0x4a
+#define TRAINER_CLASS_MYSTICALMAN    0x4b
 
 #define TRAINER_ENCOUNTER_MUSIC_MALE         0 // standard male encounter music
 #define TRAINER_ENCOUNTER_MUSIC_FEMALE       1 // standard female encounter music

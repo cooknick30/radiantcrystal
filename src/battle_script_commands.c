@@ -5846,9 +5846,8 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
         }
 
         // Crystal's reward is four quarters of the last party level times
-        // its original class base. These scoped trainer battles are singles.
-        if (CrystalChapterMoneyBase(trainerId, &crystalBase)
-            || CrystalWhitneyMoneyBase(trainerId, &crystalBase))
+        // its original class base.
+        if (CrystalChapterMoneyBase(trainerId, &crystalBase))
             return 4 * lastMonLevel * crystalBase * gBattleStruct->moneyMultiplier;
 
         for (; gTrainerMoneyTable[i].classId != 0xFF; i++)

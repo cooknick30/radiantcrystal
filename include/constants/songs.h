@@ -453,6 +453,9 @@
 #define MUS_RG_VICTORY_ROAD         507 // MUS_RG_CHAMP_R
 #define MUS_RG_VS_GYM_LEADER        508 // MUS_RG_VS_GYM
 #define MUS_RG_VS_TRAINER           509 // MUS_RG_VS_TORE
+// Crystal's Kanto battle themes play through these FRLG slots (GBS, see song_table.inc).
+#define MUS_VS_KANTO_LEADER         MUS_RG_VS_GYM_LEADER
+#define MUS_VS_KANTO_TRAINER        MUS_RG_VS_TRAINER
 #define MUS_RG_VS_WILD              510 // MUS_RG_VS_YASEI
 #define MUS_RG_VS_CHAMPION          511 // MUS_RG_VS_LAST
 #define MUS_RG_PALLET               512 // MUS_RG_MASARA

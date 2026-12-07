@@ -44,7 +44,6 @@ for _k in (0, 1):
                                         (4, 12, 27, 24), CAP, _k)
 # the PC's monitor on the back wall, its foot on the floor below
 CUSTOM[0xF09] = fit_under(PC(0x062), _WALL, CAP)
-# a potted plant in the square beside the healing machine (a shelf in Crystal)
 _WALLC = [(246, 238, 164), (230, 139, 98), (131, 131, 139)]
 
 
@@ -76,7 +75,9 @@ def _plant(ctx):
     return out, None
 
 
-CUSTOM[0xF0C] = _plant
+# FireRed's raised counter wing with its vase of flowers, as beside
+# FireRed's healing machine
+CUSTOM[0xF0C] = PC(0x2B1)
 RULES, VARIANTS = {}, {}
 
 # Crystal's stairs are one square; FireRed's escalator is 2x3, so use a
@@ -86,7 +87,7 @@ RULES[0x29A] = RULES[0x29C] = A('pc_stairs.png', 0, 0)
 # Crystal quadrant -> FireRed metatile, used wherever no room template matches
 BASE = {
     0x281: 0x2AA, 0x282: 0x2AB, 0x283: 0x2B2, 0x284: 0x2B3,  # healing machine
-    0x285: 0x28C, 0x287: 0xF0C,                              # shelf: wall, potted plant
+    0x285: 0x28C, 0x287: 0xF0C,                              # shelf: wall, counter wing
     0x286: 0x28C, 0x289: 0x28C, 0x294: 0x28C, 0x2A9: 0x28C,  # back wall
     0x28A: 0x2B4,                                            # counter gadget
     0x28B: 0x281, 0x288: 0x281,                              # floor, floor by counters

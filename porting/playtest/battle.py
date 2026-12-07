@@ -46,6 +46,18 @@ def run_battle(e, maxframes=60*60*10, movepick=None, log=print, shots=None):
         if s!=last and s.strip():
             log('  > '+s.replace('\\n',' ').replace('\\l',' ').replace('\\p',' ')); last=s
         f0=e.r32(ctl)&~1
+        if cb==e.sym.get('CB2_UpdatePartyMenu'):
+            # our lead fainted: point the cursor at a healthy party member, SHIFT
+            act=e.r8(e.sym['gBattlerPartyIndexes'])
+            pp=e.sym['gPlayerParty']
+            ok=[i for i in range(6) if i!=act and e.r16(pp+100*i+86)>0 and e.r8(pp+100*i+84)>0]
+            if ok:
+                e.w8(e.sym['gPartyMenu']+9,ok[0])
+            e.press('A',2,20); e.press('A',2,20)
+            continue
+        if cb==e.sym.get('CB2_UpdateSummaryScreen') or cb==e.sym.get('CB2_InitSummaryScreen'):
+            e.press('B',2,20)
+            continue
         if f0==F_ACTION:
             turn+=1
             e.w8('gActionSelectionCursor',0)

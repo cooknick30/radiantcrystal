@@ -3,7 +3,9 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 # ROM_DIR points the harness at another checkout's build (e.g. an older release).
 ROMDIR=os.path.abspath(os.environ.get('ROM_DIR') or os.path.join(HERE,'..','..'))
 OUT=os.environ.get('PLAYTEST_OUT',os.path.join(HERE,'out')); os.makedirs(OUT,exist_ok=True)
-OW_STATE=os.path.join(OUT,'ow.ss')   # made by boot.py: new game, standing in the player's room
+# Save states only load in the emulator that made them, so name them per host.
+SS_TAG='' if os.environ.get('EMU_HOST','h')=='h' else '_'+os.environ['EMU_HOST']
+OW_STATE=os.path.join(OUT,'ow%s.ss'%SS_TAG)   # made by boot.py: new game, standing in the player's room
 CRYSTAL=os.environ.get('POKECRYSTAL',os.path.normpath(os.path.join(ROMDIR,'..','pokecrystal')))
 sys.path.insert(0,os.path.join(ROMDIR,'porting','crystal_trainers'))
 KEYS={'A':1,'B':2,'SELECT':4,'START':8,'RIGHT':0x10,'LEFT':0x20,'UP':0x40,'DOWN':0x80,'R':0x100,'L':0x200}
@@ -42,9 +44,9 @@ class Emu:
     def w16(self,a,v): self.w(a,struct.pack('<H',v))
     def w32(self,a,v): self.w(a,struct.pack('<I',v))
     def shot(self,p):
-        self.cmd('shot '+OUT+'/_s.ppm')
+        tmp=OUT+'/_s%d.ppm'%os.getpid(); self.cmd('shot '+tmp)
         from PIL import Image
-        Image.open(OUT+'/_s.ppm').save(p)
+        Image.open(tmp).save(p); os.remove(tmp)
     def ss(self,p): return self.cmd('ss '+p)
     def ls(self,p): return self.cmd('ls '+p)
     def time(self,t): return self.cmd('time %d'%t)

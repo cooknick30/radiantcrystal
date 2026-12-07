@@ -1023,8 +1023,11 @@ bool8 FldEff_PokecenterHeal(void)
     nPokemon = CalculatePlayerPartyCount();
     task = &gTasks[CreateTask(Task_PokecenterHeal, 0xff)];
     task->tNumMons = nPokemon;
-    task->tFirstBallX = 93;
-    task->tFirstBallY = 36;
+    // Crystal's Pokémon Centers keep the healing machine two tiles left of
+    // the nurse (Emerald's sits on the counter beside her), so the balls go
+    // into the machine's six green slots.
+    task->tFirstBallX = 77;
+    task->tFirstBallY = 37;
     task->tMonitorX = 128;
     task->tMonitorY = 24;
     return FALSE;

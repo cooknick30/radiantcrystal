@@ -113,12 +113,20 @@ void CopyCurrentDayOfWeekStringToVar1(void)
         StringCopy(gStringVar1, gText_None);
 }
 
+static bool8 ShouldTintOverworld(void);
+
 static void LoadPaletteOverrides(void)
 {
     u8 i, j;
     const u16* src;
     u16* dest;
     s8 hour;
+
+    // The night overrides (lit windows) are drawn for outdoor palettes. Caves
+    // and interiors share the General primary tileset but use other colours
+    // in those slots, so applying them there paints the floor yellow at night.
+    if (!ShouldTintOverworld())
+        return;
 
 #if DEBUG
     if (gPaletteOverrideDisabled)

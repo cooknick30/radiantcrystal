@@ -104,7 +104,7 @@ POST_E4_CLEAR = ['FLAG_RED_IN_MT_SILVER', 'FLAG_OLIVINE_PORT_SPRITES_AFTER_HALL_
 def base(e, path=None, flags=(), clear=()):
     """Post-League start: new game state + strong party, Johto badges, E4 flags, S.S. Ticket, HMs.
     Saved to out/kanto_base.ss and reused."""
-    path = path or os.path.join(OUT, 'kanto_base.ss')
+    path = path or os.path.join(OUT, 'kanto_base%s.ss' % SS_TAG)
     e.time(UNIX)
     rom = os.path.getmtime(ROMDIR + '/CrystalDust_legacy.gba')
     if not os.path.exists(OW_STATE) or os.path.getmtime(OW_STATE) < rom:
@@ -224,6 +224,7 @@ def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, ch
         e.press('A')
     fr = 0
     idle = 0
+    pending = None
     while fr < maxf:
         s = decode(e.r(sv4, 400))
         if s != last:
@@ -249,10 +250,20 @@ def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, ch
             fr += 20
             continue
         if multichoice_open(e) and choose is not None:
-            c = choose.pop(0) if isinstance(choose, list) else choose
-            for _ in range(c):
-                e.press('DOWN', 2, 6)
+            if pending is None:            # a new menu: take the next answer
+                pending = choose.pop(0) if isinstance(choose, list) else choose
+                if log: log('  MULTICHOICE -> %d' % pending)
+            cur = e.sym['sMenu'] + 2
+            for _ in range(12):            # set the cursor absolutely (an A can be eaten)
+                if e.r8(cur) == pending:
+                    break
+                e.press('DOWN' if e.r8(cur) < pending else 'UP', 2, 6)
             e.press('A', 2, 10)
+            for _ in range(30):
+                if not multichoice_open(e):
+                    pending = None
+                    break
+                e.f(2)
             continue
         if not busy(e):
             idle += 1

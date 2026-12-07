@@ -230,3 +230,7 @@ shore_variants(VARIANTS, RULES, _KWATER, _KWATER)
 J.ledge_kit(VARIANTS, RULES,
             {0x2C7: 'H', 0x2C8: 'H', 0x2E6: 'L', 0x2E9: 'R', 0x2EB: 'LD', 0x2ED: 'RD'},
             {q: GRASS for q in (0x2C7, 0x2C8, 0x2E6, 0x2E9, 0x2EB, 0x2ED)})
+
+
+# tree tops at the water's edge (see johto.py)
+J.add_canopy(VARIANTS, RULES, _KWATER, {0x29D})

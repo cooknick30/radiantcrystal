@@ -70,6 +70,11 @@ for k, (l, m, r) in enumerate(((0x289, 0x28A, 0x28B), (0x291, 0x292, 0x293), (0x
     CUSTOM[0xF10 + 2 * k] = straddle(PC(l), PC(m))
     CUSTOM[0xF11 + 2 * k] = straddle(PC(m), PC(r))
 
+# FireRed's floor shading (under the counter, behind it, below the
+# escalator) and its faint Poké Ball read as stray patches here: plain floor
+for n in (0x363, 0x2B5, 0x2D1, 0x2D9, 0x2E1, 0x2D0, 0x2D8, 0x2E0):
+    CUSTOM[0xF000 | n] = floor_from(PC(n), _FLOOR, _SHADE)
+
 # the 1F room shared by 21 Centers, laid out like FireRed's: the machine
 # behind the counter's left end, the TV over the nurse, the raised wing with
 # its flowers at the counter's right end, the PC and map poster on the wall
@@ -84,13 +89,13 @@ room_variants(RULES, VARIANTS, BASE, 'center', '''
 29C 28B 28B 29B 29B 28B 28B 2A6 2A6 28B
 ''', '''
 2AA 2AB 28C 28E 28F 2AD 29E 29F 28C 062
-F01 2B3 F03 F03 363 2B5 2C6 2C6 2C6 295
-F02 2BC 2BC 298 2BC 2BD 2C5 281 281 281
-2A3 2B7 2B7 2B7 2B7 2B7 2BF 281 281 281
-281 281 281 F10 F11 281 281 281 281 281
-2D1 281 281 F12 F13 281 281 2F5 2FD 281
-2D9 281 281 F14 F15 281 281 281 281 281
-2E1 281 281 F16 F17 281 281 2F5 2FD 281
+F01 2B3 F03 F03 F363 F2B5 281 281 281 F06
+F02 2BC 2BC 298 2BC 2BD 281 281 281 281
+281 281 281 281 281 281 281 281 281 281
+281 281 281 281 281 281 281 281 281 281
+F2D1 281 281 281 281 281 281 2F5 2FD 281
+F2D9 281 281 281 281 281 281 281 281 281
+F2E1 281 281 F16 F17 281 281 2F5 2FD 281
 ''', P)
 
 
@@ -120,8 +125,8 @@ ceiling_row(VARIANTS, PC(0x284), {0x290: PC(0x285), 0x2AD: PC(0x285)}, rooms=[('
 . . . . . . . . . . . .
 . . . . . . . . . . . .
 . . . . . . . . . . . .
-2D0 . . . . . . . . . . .
-2D8 . . . . . . . . . . .
-2E0 . . . . . . . . . . .
+F2D0 . . . . . . . . . . .
+F2D8 . . . . . . . . . . .
+F2E0 . . . . . . . . . . .
 . . . . F18 F19 . . . . . .
 ''')], make=lambda n: void_black(P(n)))

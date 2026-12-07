@@ -114,6 +114,10 @@ CUSTOM[0xF55] = straddle(H(0x012), H(0x013))
 CUSTOM[0xF56] = straddle(H(0x013), H(0x014))
 CUSTOM[0xF57] = straddle(_H(0x01A), _H(0x01B))
 CUSTOM[0xF58] = straddle(_H(0x01B), _H(0x01C))
+# the TV on its stand, centred across the two blocked squares under the wall
+_TV = floor_from(_H(0x288), _H(0x009), [(172, 197, 180)])
+CUSTOM[0xF5B] = straddle(_H(0x009), _TV)
+CUSTOM[0xF5C] = straddle(_TV, _H(0x009))
 room_variants(RULES, VARIANTS, BASE, 'home', '''
 287 288 295 296 284 282 282 282 282 28E
 289 28A 297 296 29A 29B 283 283 283 283
@@ -124,8 +128,8 @@ room_variants(RULES, VARIANTS, BASE, 'home', '''
 283 283 283 283 283 283 283 283 283 283
 283 283 283 283 283 283 286 286 283 283
 ''', '''
-F40 F41 035 030 28A 028 029 02A 028 F49
-F42 F43 03D 038 F44 03E F44 F44 F4B F45
+F40 F41 035 030 028 028 029 02A 028 F49
+F42 F43 03D 038 F5B F5C F44 F44 F4B F45
 F44 . . 047 . . . . F4C F47
 F44 . . 04F F04B F04C F04D F04E . .
 F44 . . . F04B F054 F055 F04E . .

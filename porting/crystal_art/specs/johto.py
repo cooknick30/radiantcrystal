@@ -4,6 +4,7 @@ Indices are metatile ids in the crystal_johto_* secondary tilesets
 (render them with porting/crystal_art/sheet.py). G(n) is a General
 primary-tileset metatile (FireRed art).
 """
+from PIL import Image
 from art import SMALL_TREE, G, A, over, flat, roof, region, hflip, toponly, piece, template_variants, dirt, DIRT_ART, dirt_chooser, sign_on_ground
 
 DIRT = dirt()   # FireRed route dirt (Crystal's paths)
@@ -327,7 +328,7 @@ def _column(cell, trees, dx):
     return k, d, cell.outside(0, -k - 1)
 
 
-def forest(trees, canopy, side_of=None, water=()):
+def forest(trees, canopy, side_of=None, water=(), tops=None):
     """Chooser for tree quadrants. Roles are counted up from the bottom of
     each tree column (B, U, L, U, L, ...), so a trunk always follows a crown.
     The top row of a column whose next role would be L becomes the tip T;
@@ -341,6 +342,13 @@ def forest(trees, canopy, side_of=None, water=()):
         # a border square can't carry the tip (every border square is alike)
         return (not cell.outside(0, -1) and cell.at(0, -1) in water and cell.at(-dx, -1) in water
                 and not getattr(cell.at(0, -1), 'border', False) and not getattr(cell.at(-dx, -1), 'border', False))
+
+    tops = canopy if tops is None else tops       # what can carry the tip of a crown (U)
+
+    def room(cell, dx):
+        # both squares above can carry the tip (a border square can't: every
+        # border square is alike)
+        return all(cell.at(x, -1) in tops and not getattr(cell.at(x, -1), 'border', False) for x in (0, -dx))
 
     def f(cell):
         s = side(cell)
@@ -359,7 +367,7 @@ def forest(trees, canopy, side_of=None, water=()):
                     role = 'T'
                 elif wet_above(cell, dx):
                     role = 'W'                      # FireRed's crown on the shore, tip in the water
-                elif not (cell.at(0, -1) in canopy and cell.at(-dx, -1) in canopy):
+                elif not room(cell, dx):
                     role = 'R'
             edge = 'E' if role != 'T' and not cell.outside(dx, 0) and cell.at(dx, 0) not in trees else ''
             return role + s + edge
@@ -371,7 +379,7 @@ def forest(trees, canopy, side_of=None, water=()):
             role = 'U'
             if k == 0 and not top_out and wet_above(cell, dx):
                 role = 'W'                          # FireRed's crown on the shore, tip in the water
-            elif k == 0 and not top_out and not (cell.at(0, -1) in canopy and cell.at(-dx, -1) in canopy):
+            elif k == 0 and not top_out and not room(cell, dx):
                 role = 'R'                          # no room for the tip: round the crown off
         else:
             role = 'T' if k == 0 and not top_out else 'L'
@@ -380,7 +388,7 @@ def forest(trees, canopy, side_of=None, water=()):
     return f
 
 
-def add_canopy(variants, rules, quads, trees, side_of=None, plain=()):
+def add_canopy(variants, rules, quads, trees, side_of=None, plain=(), tops=None):
     """Give each quad in `quads` a tree-tip variant for when a tree column
     whose top row is a crown (U) starts right below it. Keeps the quad's own
     variants (grass tufts, dirt rims) except for quads in `plain`, whose tip
@@ -403,7 +411,7 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=()):
             c2 = Cell(cell.grid, cell.W, cell.H, cell.x, cell.y + 1)
             s = side(c2)
             px = 1 if s == 'L' else -1              # partner column
-            if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in quads_set:
+            if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in (quads_set if tops is None else tops):
                 return name
             k, d, _ = _column(c2, trees, -px)
             if c2.outside(0, d + 1):                # runs off the map bottom: row parity
@@ -424,9 +432,10 @@ from art import Cell, above  # noqa: E402
 CANOPY = {0x2CF, 0x282, 0x283, 0x281,          # (not flowers: a tip would hide them)
           0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
           0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x2E2, 0x2ED}
-VARIANTS[0x286] = (forest(TREES, CANOPY), FOREST_ART)
-VARIANTS[0x287] = (forest(TREES, CANOPY), FOREST_ART)
-add_canopy(VARIANTS, RULES, CANOPY, TREES)
+TOPS = set(CANOPY)                             # grows in tips_over() below
+VARIANTS[0x286] = (forest(TREES, CANOPY, tops=TOPS), FOREST_ART)
+VARIANTS[0x287] = (forest(TREES, CANOPY, tops=TOPS), FOREST_ART)
+add_canopy(VARIANTS, RULES, CANOPY, TREES, tops=TOPS)
 
 
 # ---- rocks, boulders and roof corners on the ground around them ------------------
@@ -749,9 +758,9 @@ def water_tips(variants, rules, water, wet, trees, chooser, side_of=None):
 
 
 _WET = SHORE_WATER | {0x28A, 0x289, 0x292, 0x293, 0x294, 0x295}
-VARIANTS[0x286] = (forest(TREES, CANOPY, water=SHORE_WATER), FOREST_ART)
-VARIANTS[0x287] = (forest(TREES, CANOPY, water=SHORE_WATER), FOREST_ART)
-water_tips(VARIANTS, RULES, SHORE_WATER, _WET, TREES, forest(TREES, CANOPY, water=SHORE_WATER))
+VARIANTS[0x286] = (forest(TREES, CANOPY, water=SHORE_WATER, tops=TOPS), FOREST_ART)
+VARIANTS[0x287] = (forest(TREES, CANOPY, water=SHORE_WATER, tops=TOPS), FOREST_ART)
+water_tips(VARIANTS, RULES, SHORE_WATER, _WET, TREES, forest(TREES, CANOPY, water=SHORE_WATER, tops=TOPS))
 
 
 # ---- rocks at the water: the whole rock stands in the sea ------------------------
@@ -768,18 +777,52 @@ _ROCK_WET = WATERY | set(BOULDER_QUADS)
 
 
 def _rock_in_sea(rock, m):
+    """A boulder standing in the water: the water (with the rock's shadow) on
+    the bottom layer, the shore rim and the rock on the middle layer, so a
+    reflection shows on the water only. A strip of water one or two pixels
+    wide between the rock and the bank reads as an outline gone wrong, so
+    there the bank's rim is carried on to the rock: the rock leans on the
+    bank and water shows only in the pockets beside it."""
     def f(ctx):
         im = _flat(rock, ctx)
         p = im.load()
-        w = _flat(shore_rule(m), ctx).load()
+        sb, st = shore_rule(m)(ctx)
+        bot = sb.convert('RGBA').copy()
+        top = st.convert('RGBA').copy() if st is not None else Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        b, t = bot.load(), top.load()
+        rim = [[t[x, y][3] > 0 for y in range(16)] for x in range(16)]
+
+        def solid(x, y):
+            return p[x, y][:3] not in _ROCK_GRASS and p[x, y][:3] != _ROCK_SHADOW
+        for bit, line in ((0, lambda i, j: (i, j)), (4, lambda i, j: (i, 15 - j)),
+                          (6, lambda i, j: (j, i)), (2, lambda i, j: (15 - j, i))):
+            if not m >> bit & 1:
+                continue
+            for i in range(16):
+                j = 0
+                while j < 16 and rim[line(i, j)[0]][line(i, j)[1]]:
+                    j += 1
+                if j < 2 or j > 13:
+                    continue
+                k = j
+                while k < 16 and k - j <= 2 and not solid(*line(i, k)):
+                    k += 1
+                if k == j or k - j > 2 or k >= 16:
+                    continue                    # the rock is not that close on this line
+                body = t[line(i, j - 2)]
+                for jj in range(j - 1, k):
+                    t[line(i, jj)] = body
         for y in range(16):
             for x in range(16):
                 c = p[x, y][:3]
                 if c in _ROCK_GRASS:
-                    p[x, y] = w[x, y]
-                elif c == _ROCK_SHADOW:
-                    p[x, y] = _WATER_SHADE + (255,)
-        return im, None
+                    continue
+                if c == _ROCK_SHADOW:
+                    if not t[x, y][3]:
+                        b[x, y] = _WATER_SHADE + (255,)
+                else:
+                    t[x, y] = p[x, y]
+        return bot, top
     return f
 
 
@@ -794,13 +837,36 @@ def _rock_mask(cell):
     return out
 
 
+def _rock_sides(ox, oy):
+    """The squares along each side of the 2x2 rock whose corner is at (ox, oy)."""
+    return [[(ox, oy - 1), (ox + 1, oy - 1)], [(ox + 2, oy), (ox + 2, oy + 1)],
+            [(ox, oy + 2), (ox + 1, oy + 2)], [(ox - 1, oy), (ox - 1, oy + 1)]]
+
+
+def _rock_out(cell, ox, oy):
+    """Water along two or more sides: the rock stands out in the water."""
+    return sum(any(not cell.outside(dx, dy) and cell.at(dx, dy) in WATERY for dx, dy in side)
+               for side in _rock_sides(ox, oy)) >= 2
+
+
 def _rock_choose(cell, old=VARIANTS[0x292][0]):
-    ox, oy = _ROCK_POS.get(cell.at(0, 0), (0, 0))
-    ring = [(dx, dy) for dy in range(-1 - oy, 3 - oy) for dx in range(-1 - ox, 3 - ox)
-            if not (-ox <= dx <= 1 - ox and -oy <= dy <= 1 - oy)]
-    if any(not cell.outside(dx, dy) and cell.at(dx, dy) in WATERY for dx, dy in ring):
-        return 'sea%02X' % _rock_mask(cell)
-    return old(cell)
+    """A boulder is drawn in the water when it stands out in it, or leans on
+    one that does and touches water itself; one with water along a single
+    side sits on the bank, as before."""
+    px, py = _ROCK_POS.get(cell.at(0, 0), (0, 0))
+    ox, oy = -px, -py
+    sea = _rock_out(cell, ox, oy)
+    if not sea:
+        ring = [(dx, dy) for dy in range(oy - 1, oy + 3) for dx in range(ox - 1, ox + 3)
+                if not (ox <= dx <= ox + 1 and oy <= dy <= oy + 1)]
+        if any(not cell.outside(dx, dy) and cell.at(dx, dy) in WATERY for dx, dy in ring):
+            for side in _rock_sides(ox, oy):
+                for dx, dy in side:
+                    if cell.outside(dx, dy) or cell.at(dx, dy) not in _ROCK_POS:
+                        continue
+                    qx, qy = _ROCK_POS[cell.at(dx, dy)]
+                    sea = sea or _rock_out(cell, dx - qx, dy - qy)
+    return 'sea%02X' % _rock_mask(cell) if sea else old(cell)
 
 
 for _q in BOULDER_QUADS:
@@ -822,3 +888,47 @@ def PC_ROOF_TOP(tx):
 
 
 overhang(VARIANTS, RULES, MART_PC_TEMPLATE, MART_PC, 'pc', PC_ROOF_TOP)
+
+
+# ---- tree tips over whatever stands above a forest ------------------------------
+# A FireRed tree column always ends in its pointed tip. Where the square above
+# the column is not plain ground (flowers, a ledge, a boulder, a wall or roof
+# behind the trees), the tip still goes on that square's top layer, in front of
+# it, as the tree stands nearer the viewer; a rounded-off crown read as a tree
+# cut off. Signs keep their square so they stay readable.
+def tips_over(variants, rules, tops, trees, skip=(), side_of=None):
+    tip = {'L': toponly(G(0x00E)), 'R': toponly(G(0x00F))}
+    extra = (set(rules) | set(variants)) - set(trees) - set(tops) - set(skip)
+
+    def side(cell):
+        return side_of(cell) if side_of else ('L' if cell.x % 2 == 0 else 'R')
+    tops |= extra
+    for q in extra:
+        oc, oart = variants.get(q, (None, {}))
+
+        def choose(cell, oc=oc):
+            name = oc(cell) if oc else None
+            if cell.outside(0, 1):
+                return name
+            c2 = Cell(cell.grid, cell.W, cell.H, cell.x, cell.y + 1)
+            s = side(c2)
+            px = 1 if s == 'L' else -1
+            if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in tops:
+                return name
+            if getattr(c2.at(0, 0), 'border', False):
+                return name                         # border trees: fixed blocks, drawn as they are
+            k, d, _ = _column(c2, trees, -px)
+            if c2.outside(0, d + 1):
+                if c2.y % 2:
+                    return name
+            elif d % 2 == 0:                        # its own tip, or a one-row tree
+                return name
+            return '%s|tip%s' % (name or '', s)
+        art = dict(oart)
+        for n, r in ([(None, rules[q])] if q in rules else []) + list(oart.items()):
+            for sd in 'LR':
+                art['%s|tip%s' % (n or '', sd)] = above(over(r, tip[sd]))
+        variants[q] = (choose, art)
+
+
+tips_over(VARIANTS, RULES, TOPS, TREES, skip=set(SHORE_WATER) | {0x2E0})

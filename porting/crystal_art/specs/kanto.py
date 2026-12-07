@@ -193,13 +193,16 @@ _KCANOPY = {0x295, 0x291, 0x296, 0x281, 0x282, 0x302, 0x308}   # what stands abo
 _KFOREST = {k: v for k, v in J.FOREST_ART.items() if k not in ('RLE', 'RRE')}   # metatile budget
 
 
-def _kforest(cell, f=J.forest({0x29D}, _KCANOPY)):
+_KTOPS = set(_KCANOPY)
+
+
+def _kforest(cell, f=J.forest({0x29D}, _KCANOPY, tops=_KTOPS)):
     n = f(cell)
     return n[:2] if n and n[0] == 'R' else n
 
 
 VARIANTS[0x29D] = (_kforest, _KFOREST)
-J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308})
+J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308}, tops=_KTOPS)
 
 
 # ---- posts, cliffs and roof corners on the ground around them (see johto.py) ----
@@ -232,7 +235,7 @@ J.ledge_kit(VARIANTS, RULES,
 _KWET = _KWATER
 
 
-def _kforest_w(cell, f=J.forest({0x29D}, _KCANOPY, water=_KWATER)):
+def _kforest_w(cell, f=J.forest({0x29D}, _KCANOPY, water=_KWATER, tops=_KTOPS)):
     n = f(cell)
     return n[:2] if n and n[0] == 'R' else n
 
@@ -247,3 +250,6 @@ J.overhang(VARIANTS, RULES, [[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                              [0x2F6, 0x2F9, 0x2CC, 0x2FB],
                              [0x2CD, 0x286, None, 0x2FF]],
            {'mart': (0x300, 0), 'pc': (0x2FE, 4)}, 'pc', J.PC_ROOF_TOP)
+
+
+J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292})

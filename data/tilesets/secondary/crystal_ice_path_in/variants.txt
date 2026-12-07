@@ -1,9 +1,9 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 2E7 hall_of_fame_0_6
-281 2E7 hall_of_fame_9_10
-282 2E7 hall_of_fame_2_6
+280 2E7 hall_of_fame_0_11
+281 2E7 hall_of_fame_9_9
+282 2E7 hall_of_fame_2_2
 283 2E7 hall_of_fame_8_3
-284 2E7 hall_of_fame_8_8
+284 2E7 hall_of_fame_2_12
 285 2E7 base
 286 2E8 base
 287 2E9 base

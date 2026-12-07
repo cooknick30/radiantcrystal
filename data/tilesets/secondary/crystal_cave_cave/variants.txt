@@ -1,17 +1,17 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 28C p_face_c_rim
+280 28C r_face_c_c
 281 281 base
-282 285 r_mid_side_c
-283 288 p_mid_c_side
+282 285 p_mid_side_c
+283 288 r_mid_c_side
 284 283 r_mid_side_c
 285 283 r_top_side_c
-286 286 r_face_c_c
-287 287 p_mid_c_side
+286 286 p_face_c_c
+287 287 r_mid_c_side
 288 287 p_top_c_side
 289 28B p_face_c_c
 28A 28B r_face_side_c
 28B 28B p_mid_side_c
-28C 28D p_face_c_c
+28C 28D r_face_c_c
 28D 28D r_face_c_side
 28E 28D p_mid_c_side
 28F 29C p_mid_side_c

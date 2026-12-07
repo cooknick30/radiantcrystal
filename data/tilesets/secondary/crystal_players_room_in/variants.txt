@@ -1,5 +1,5 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 286 bedroom_1_1
+280 286 bedroom_0_1
 281 280 base
 282 282 base
 283 283 base
@@ -30,8 +30,8 @@
 29C 287 ceil
 29D 288 ceil
 29E 28B bedroom_4_5
-29F 286 bedroom_1_1
-2A0 286 bedroom_1_1
+29F 286 bedroom_0_1
+2A0 286 bedroom_0_1
 2A1 2A1 base
 2A2 2A2 base
 2A3 2A3 base

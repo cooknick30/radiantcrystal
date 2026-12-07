@@ -1,19 +1,19 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
 280 2B2 mart_9_2
-281 29C mart_10_0|ceil
+281 29C mart_8_0|ceil
 282 282 base
 283 283 base
-284 29D mart_7_0|ceil
+284 29D wall|ceil
 285 29E mart_8_1
 286 29F mart_9_1
-287 2A2 mart_1_4
+287 2A2 mart_0_4
 288 2A3 floor
-289 2B2 mart_6_2
-28A 2B2 mart_11_2
-28B 29C mart_6_0|ceil
-28C 29D mart_11_0|ceil
+289 2B2 mart_0_2
+28A 2B2 mart_5_2
+28B 29C wall_l|ceil
+28C 29D wall_r|ceil
 28D 29E wall_l
-28E 29F wall_r
+28E 29F mart_11_1
 28F 2A0 mart_1_0
 290 2A1 mart_5_1
 291 280 base

@@ -1,5 +1,5 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 29B mahogany_9_0
+280 29B mahogany_2_0
 281 280 base
 282 281 base
 283 282 base

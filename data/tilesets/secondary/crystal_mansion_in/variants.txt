@@ -1,7 +1,7 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 2A1 roof_6_9
-281 29F roof_5_8
-282 29F roof_3_1
+280 2A1 roof_3_9
+281 29F roof_3_8
+282 29F roof_4_1
 283 2A1 roof_4_7
 284 2A7 roof_3_0
 285 2A9 roof_5_1

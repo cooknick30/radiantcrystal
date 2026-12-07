@@ -1120,11 +1120,19 @@ def shore_rule(mask):
                     if flip:
                         q = q.transpose(Image.FLIP_TOP_BOTTOM)
                     dst.paste(q, (qx * 8, qy * 8))
-        # one layer: the rim on the bottom layer, so the player's reflection
-        # shows over it as in FireRed instead of being cut off under it
-        bot = bot.convert('RGBA')
-        bot.alpha_composite(top)
-        return unshade(lambda _c: (bot, None))(ctx)
+        # two layers as in FireRed: the water (animated General tiles) below,
+        # the rim on the middle layer, so a reflection shows on the water only
+        # and the rim covers it, instead of the reflection starting on the rocks
+        if top.getbbox() is None:
+            return unshade(lambda _c: (bot, None))(ctx)
+        bot, _ = unshade(lambda _c: (bot, None))(ctx)
+        top = top.convert('RGBA').copy()
+        p = top.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][3] and p[x, y][:3] in SHADE:
+                    p[x, y] = (0, 0, 0, 0)
+        return bot, (top if top.getbbox() else None)
     return f
 
 

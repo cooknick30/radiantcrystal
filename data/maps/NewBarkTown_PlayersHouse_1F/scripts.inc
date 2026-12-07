@@ -1,4 +1,5 @@
 NewBarkTown_PlayersHouse_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PlayersHouse1F_TimeOfDayObjects_Callback
 	.byte 0
 
 
@@ -249,3 +250,32 @@ PlayersHouse1F_MomTurnsTowardPlayerMovement:
 PlayersHouse1F_MomWalksToPlayerMovement:
 	walk_slow_right
 	step_end
+
+PlayersHouse1F_TimeOfDayObjects::
+	setflag FLAG_TEMP_3
+	setflag FLAG_TEMP_4
+	setflag FLAG_TEMP_5
+	goto_if_set FLAG_PLAYERS_HOUSE_MOM_2, PlayersHouse1F_TimeOfDayObjects_End
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_MORNING
+	goto_if_eq PlayersHouse1F_TimeOfDayObjects_M
+	compare VAR_RESULT, TIME_DAY
+	goto_if_eq PlayersHouse1F_TimeOfDayObjects_D
+	compare VAR_RESULT, TIME_NIGHT
+	goto_if_eq PlayersHouse1F_TimeOfDayObjects_N
+	return
+PlayersHouse1F_TimeOfDayObjects_M:
+	clearflag FLAG_TEMP_3
+	return
+PlayersHouse1F_TimeOfDayObjects_D:
+	clearflag FLAG_TEMP_4
+	return
+PlayersHouse1F_TimeOfDayObjects_N:
+	clearflag FLAG_TEMP_5
+	return
+PlayersHouse1F_TimeOfDayObjects_End:
+	return
+
+PlayersHouse1F_TimeOfDayObjects_Callback::
+	call PlayersHouse1F_TimeOfDayObjects
+	end

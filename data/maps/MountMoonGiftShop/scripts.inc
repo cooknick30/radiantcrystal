@@ -1,4 +1,5 @@
 MountMoonGiftShop_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MountMoonGiftShop_TimeOfDayObjects_Callback
 	.byte 0
 
 
@@ -26,4 +27,28 @@ MountMoonGiftShopClerkScript::
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	closemessage
 	releaseall
+	end
+
+MountMoonGiftShop_TimeOfDayObjects::
+	setflag FLAG_TEMP_3
+	setflag FLAG_TEMP_4
+	setflag FLAG_TEMP_5
+	setflag FLAG_TEMP_6
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_MORNING
+	goto_if_eq MountMoonGiftShop_TimeOfDayObjects_M
+	compare VAR_RESULT, TIME_DAY
+	goto_if_eq MountMoonGiftShop_TimeOfDayObjects_D
+	return
+MountMoonGiftShop_TimeOfDayObjects_M:
+	clearflag FLAG_TEMP_3
+	clearflag FLAG_TEMP_5
+	return
+MountMoonGiftShop_TimeOfDayObjects_D:
+	clearflag FLAG_TEMP_4
+	clearflag FLAG_TEMP_6
+	return
+
+MountMoonGiftShop_TimeOfDayObjects_Callback::
+	call MountMoonGiftShop_TimeOfDayObjects
 	end

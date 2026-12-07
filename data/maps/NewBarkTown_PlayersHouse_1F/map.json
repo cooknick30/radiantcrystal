@@ -44,7 +44,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PlayersHouse1F_MomScript",
-      "flag": "FLAG_PLAYERS_HOUSE_MOM_2"
+      "flag": "FLAG_TEMP_3"
     },
     {
       "type": "original",
@@ -59,7 +59,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PlayersHouse1F_MomScript",
-      "flag": "FLAG_PLAYERS_HOUSE_MOM_2"
+      "flag": "FLAG_TEMP_4"
     },
     {
       "type": "original",
@@ -74,7 +74,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PlayersHouse1F_MomScript",
-      "flag": "FLAG_PLAYERS_HOUSE_MOM_2"
+      "flag": "FLAG_TEMP_5"
     },
     {
       "type": "original",

@@ -98,6 +98,7 @@ SECTIONS {
         src/crystal_ruins_of_alph.o(.text);
         src/crystal_phone_rematch.o(.text);
         src/crystal_follow.o(.text);
+        src/follower.o(.text);
         src/crystal_phone_gift.o(.text);
         src/crystal_battle_tower.o(.text);
         src/trig.o(.text);
@@ -515,6 +516,7 @@ SECTIONS {
         src/crystal_phone.o(.rodata);
         src/crystal_phone_rematch.o(.rodata);
         src/crystal_phone_gift.o(.rodata);
+        src/follower.o(.rodata);
         src/crystal_battle_tower.o(.rodata);
         src/crystal_script_specials.o(.rodata);
         src/trig.o(.rodata);

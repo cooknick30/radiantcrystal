@@ -1,4 +1,5 @@
 #include "global.h"
+#include "follower.h"
 #include "crystal_headbutt_rules.h"
 #include "battle_setup.h"
 #include "bike.h"
@@ -396,6 +397,9 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
     const u8 *script;
 
     objectEventId = GetObjectEventIdByXYZ(position->x, position->y, position->height);
+    if (objectEventId < OBJECT_EVENTS_COUNT && Follower_IsFollowerObject(&gObjectEvents[objectEventId])
+     && gObjectEvents[objectEventId].invisible)
+        objectEventId = OBJECT_EVENTS_COUNT; // still in its Poké Ball
     if (objectEventId == OBJECT_EVENTS_COUNT || gObjectEvents[objectEventId].localId == OBJ_EVENT_ID_PLAYER)
     {
         if (MetatileBehavior_IsCounter(metatileBehavior) != TRUE)

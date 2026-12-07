@@ -309,6 +309,10 @@
 
 #define NUM_OBJ_EVENT_GFX                        239
 
+// The following Pokémon (src/follower.c). Its graphics depend on the species,
+// so it has no entry in gObjectEventGraphicsInfoPointers.
+#define OBJ_EVENT_GFX_FOLLOWER                   239
+
 
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
@@ -347,5 +351,6 @@
 
 #define OBJ_EVENT_ID_PLAYER 0xFF
 #define OBJ_EVENT_ID_CAMERA 0x7F
+#define OBJ_EVENT_ID_FOLLOWER 0xFE
 
 #endif  // GUARD_CONSTANTS_EVENT_OBJECTS_H

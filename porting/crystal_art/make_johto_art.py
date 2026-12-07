@@ -279,6 +279,22 @@ def main():
     for name, primary in sorted(frlg_secondaries(fr).items()):
         if name != 'cave':
             frlg_sheet(fr, name, primary).save(os.path.join(HERE, 'art', 'frlg_%s.png' % name))
+    silph_co(fr).save(os.path.join(HERE, 'art', 'frlg_silph_co.png'))
+
+
+def silph_co(fr):
+    """Silph Co.'s metatiles draw with Condominiums' tiles and palettes
+    (pokefirered src/data/tilesets/headers.h), which frlg_secondaries skips
+    because silph_co/ has no tiles.png of its own."""
+    import tempfile
+    sec = os.path.join(os.path.abspath(fr), 'data/tilesets/secondary')
+    d = tempfile.mkdtemp()
+    os.symlink(os.path.join(sec, 'condominiums', 'tiles.png'), os.path.join(d, 'tiles.png'))
+    os.symlink(os.path.join(sec, 'condominiums', 'palettes'), os.path.join(d, 'palettes'))
+    os.symlink(os.path.join(sec, 'silph_co', 'metatiles.bin'), os.path.join(d, 'metatiles.bin'))
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    from tsrender import render
+    return render(os.path.join(fr, 'data/tilesets/primary/building'), d, 'sec', 640, 7, cols=16).convert('RGBA')
 
 
 if __name__ == '__main__':

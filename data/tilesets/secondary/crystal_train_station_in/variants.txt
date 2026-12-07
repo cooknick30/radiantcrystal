@@ -48,3 +48,7 @@
 2AE 2AE base
 2AF 2AF base
 2B0 2B0 base
+2B1 28A upper
+2B2 28C hall
+2B3 28D hall
+2B4 2A7 hall

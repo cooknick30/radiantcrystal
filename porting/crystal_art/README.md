@@ -35,7 +35,9 @@ Corners, Magnet Train stations, Radio Towers, Mr. Pokémon's facility tileset, I
 Forest, Ice Path, Ruins of Alph, the Lighthouse and Fast Ship, the underground and
 Saffron Gym, Cerulean Gym and the ports, Celadon Mansion (roof included), the
 Battle Tower (Emerald Battle Frontier art), the Hall of Fame, the Unown word rooms,
-National Park, the Battle Tower grounds, and Kanto's big buildings (FireRed Saffron
+National Park, the Battle Tower grounds, the Rocket Base, Power Plant and Trainer House
+(FireRed Power Plant walls and tanks, Silph Co. art cut by `make_johto_art.silph_co`),
+the cafés (FireRed restaurant tables), Vermilion Gym (FireRed Vermilion Gym), and Kanto's big buildings (FireRed Saffron
 art), streets, bridges (Silence Bridge planks), ledges and water edges.
 The Pokécom Center admin room layout has no map using it and is left as it is.
 `em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share

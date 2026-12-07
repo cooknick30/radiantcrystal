@@ -223,3 +223,60 @@ def narrow(left, right):
         out.paste(rb.crop((8, 0, 16, 16)), (8, 0))
         return out, None
     return f
+
+
+def stack(*parts):
+    """One square from pixel rows of other rules: parts are (rule, rows),
+    top to bottom, 16 rows in all (both layers flattened)."""
+    from PIL import Image
+
+    def f(ctx):
+        out = Image.new('RGBA', (16, 16))
+        k = 0
+        for rule, rows in parts:
+            b, t = _layers(rule, ctx)
+            if t is not None:
+                b.alpha_composite(t)
+            for r in rows:
+                out.paste(b.crop((0, r, 16, r + 1)), (0, k))
+                k += 1
+        assert k == 16, k
+        return out, None
+    return f
+
+
+def columns(rule, cols, rows=range(16)):
+    """rule with whole pixel columns set: cols is {x: (r, g, b)}, on rows."""
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        p = b.load()
+        for x, c in cols.items():
+            for y in rows:
+                p[x, y] = tuple(c) + (255,)
+        if t is not None:
+            tp = t.load()
+            for x in cols:
+                for y in rows:
+                    tp[x, y] = (0, 0, 0, 0)
+        return b, t
+    return f
+
+
+def only_colors(rule, colors):
+    """Just the pixels of rule in colors (others transparent), to draw over
+    another rule with art.over (a beam, a sparkle)."""
+    from PIL import Image
+    colors = set(colors)
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        if t is not None:
+            b.alpha_composite(t)
+        out = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        p, o = b.load(), out.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][:3] in colors:
+                    o[x, y] = p[x, y]
+        return out, None
+    return f

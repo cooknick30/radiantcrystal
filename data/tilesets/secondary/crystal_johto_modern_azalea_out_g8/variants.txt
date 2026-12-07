@@ -20,45 +20,45 @@
 292 283 base
 293 289 base
 294 28A base
-295 2AC base
-296 2AD base
-297 2AF base
+295 28C base
+296 28E base
+297 2AC base
 298 2D2 base
-299 2E0 base
-29A 2E8 base
-29B 28C base
-29C 2E9 base
-29D 2F3 base
-29E 28E base
-29F 290 base
-2A0 295 base
-2A1 297 base
-2A2 29A base
-2A3 2F4 base
-2A4 29E base
-2A5 2F5 base
-2A6 2F6 base
-2A7 29F base
-2A8 291 base
-2A9 2B3 base
-2AA 2B4 base
-2AB 2F7 base
-2AC 292 base
-2AD 293 base
-2AE 294 base
-2AF 2A3 base
-2B0 2A4 base
-2B1 2A6 base
-2B2 2A7 base
-2B3 2A8 base
-2B4 2A9 base
-2B5 2B6 base
-2B6 2B7 base
-2B7 2D4 base
-2B8 2D6 base
-2B9 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2BA 2CE base
-2BB 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+299 2AD base
+29A 2AF base
+29B 290 base
+29C 2E0 base
+29D 295 base
+29E 297 base
+29F 29A base
+2A0 29E base
+2A1 29F base
+2A2 2E8 base
+2A3 2B3 base
+2A4 2E9 base
+2A5 2F3 base
+2A6 2B4 base
+2A7 291 base
+2A8 292 base
+2A9 2CE base
+2AA 2D8 base
+2AB 293 base
+2AC 294 base
+2AD 28C base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2AE 2A3 base
+2AF 2A4 base
+2B0 2A6 base
+2B1 2A7 base
+2B2 2A8 base
+2B3 2A9 base
+2B4 2B6 base
+2B5 2B7 base
+2B6 2D4 base
+2B7 2D6 base
+2B8 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2B9 28D base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2BA 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2BB 28E base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
 2BC 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
 2BD 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
 2BE 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
@@ -88,55 +88,55 @@
 2D6 294 rockd.d.d.d
 2D7 296 dirt
 2D8 300 dirt
-2D9 2F8 base
-2DA 300 base
-2DB 303 base
-2DC 305 base
-2DD 306 base
-2DE 2D8 base
-2DF 28C base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2E0 300 base johto
-2E1 301 base
-2E2 302 base
-2E3 304 base
-2E4 28D base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2E5 28E base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2E6 290 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2E7 2AA base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2E8 28B dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2E9 28F dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2EA 292 rockd.d.d.d johto
-2EB 293 rockd.d.d.d johto
-2EC 294 rockd.d.d.d johto
-2ED 295 rockd.d.d.d johto
-2EE 2FC dirt johto
-2EF 2FD dirt johto
-2F0 2FF dirt johto
-2F1 281 0101
-2F2 281 1000
-2F3 287 BL
-2F4 287 BRE
-2F5 28F dirt
-2F6 296 sea
-2F7 299 dirt
-2F8 29D dirt
-2F9 2A0 dirt
-2FA 2B0 dirt
-2FB 2D2 grass
-2FC 2D9 jumpS
-2FD 2D9 lgw|jumpS
-2FE 2EC shore41
-2FF 2EC shore51
-300 2ED shore11
-301 2EE shore40
-302 2EF shore05
-303 2F0 shore04
-304 2F0 shore14
-305 2FC shore90
-306 301 dirt
-307 302 dirt
-308 307 dirt
-309 309 dirt
+2D9 2F4 base
+2DA 2F5 base
+2DB 2F6 base
+2DC 2F7 base
+2DD 2F8 base
+2DE 300 base
+2DF 290 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2E0 2AA base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2E1 300 base johto
+2E2 301 base
+2E3 302 base
+2E4 304 base
+2E5 28B dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2E6 28F dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2E7 292 rockd.d.d.d johto
+2E8 293 rockd.d.d.d johto
+2E9 294 rockd.d.d.d johto
+2EA 295 rockd.d.d.d johto
+2EB 2FC dirt johto
+2EC 2FD dirt johto
+2ED 2FF dirt johto
+2EE 281 0101
+2EF 281 1000
+2F0 287 BL
+2F1 287 BRE
+2F2 28F dirt
+2F3 296 sea
+2F4 299 dirt
+2F5 29D dirt
+2F6 2A0 dirt
+2F7 2B0 dirt
+2F8 2D2 grass
+2F9 2D9 jumpS
+2FA 2D9 lgw|jumpS
+2FB 2EC shore41
+2FC 2EC shore51
+2FD 2ED shore11
+2FE 2EE shore40
+2FF 2EF shore05
+300 2F0 shore04
+301 2F0 shore14
+302 2FC shore90
+303 301 dirt
+304 302 dirt
+305 307 dirt
+306 309 dirt
+307 303 base
+308 305 base
+309 306 base
 30A 307 base
 30B 309 base
 30C 30B base
@@ -147,52 +147,56 @@
 311 281 0010
 312 281 1001
 313 281 1010
-314 28B dirt
-315 291 rockd.g.d.g
-316 293 rockd.g.d.g
-317 294 rockd.g.d.g
-318 299 mart12|dirt
-319 299 mart22|dirt
-31A 299 pc12|dirt
-31B 299 pc22|dirt
-31C 2A0 mart33|dirt
-31D 2A0 pc33|dirt
-31E 2A1 dirt
-31F 2A2 dirt
-320 2A3 gym_0_3|dirt
-321 2A4 gym_1_3
-322 2A4 gym_3_3
-323 2A4 gym_4_3
-324 2A5 dirt
-325 2A6 gym_5_3|dirt
-326 2A7 gym_2_3
-327 2A9 gym_3_2
-328 2AA dirt
-329 2AA gym_0_0|dirt
-32A 2AC gym_0_1|dirt
-32B 2AE dirt
-32C 2AE gym_5_0|dirt
-32D 2AF gym_5_1
-32E 2B0 mart02|dirt
-32F 2B0 pc02|dirt
-330 2B1 mart32|dirt
-331 2B1 pc32
-332 2B2 pc23|dirt
-333 2B3 gym_0_2|dirt
-334 2B4 gym_1_2
-335 2B5 gym_2_2
-336 2B6 gym_4_2
-337 2B7 gym_5_2
-338 2D1 mart23|dirt
-339 2D2 1001
-33A 2D2 1010
-33B 2D2 1110
-33C 2D9 lge|jumpS
-33D 2DA lgwe
-33E 2DF jumpW
-33F 2DF lgn|jumpW
-340 2E5 lge/010|jumpS
-341 2F1 0010
-342 2F2 lgwe
-343 304 dirt
-344 308 dirt
+314 286 BL
+315 286 BR
+316 286 single
+317 287 single
+318 28B dirt
+319 291 rockd.g.d.g
+31A 293 rockd.g.d.g
+31B 294 rockd.g.d.g
+31C 299 mart12|dirt
+31D 299 mart22|dirt
+31E 299 pc12|dirt
+31F 299 pc22|dirt
+320 2A0 mart33|dirt
+321 2A0 pc33|dirt
+322 2A1 dirt
+323 2A2 dirt
+324 2A3 gym_0_3|dirt
+325 2A4 gym_1_3
+326 2A4 gym_3_3
+327 2A4 gym_4_3
+328 2A5 dirt
+329 2A6 gym_5_3|dirt
+32A 2A7 gym_2_3
+32B 2A9 gym_3_2
+32C 2AA dirt
+32D 2AA gym_0_0|dirt
+32E 2AC gym_0_1|dirt
+32F 2AE dirt
+330 2AE gym_5_0|dirt
+331 2AF gym_5_1
+332 2B0 mart02|dirt
+333 2B0 pc02|dirt
+334 2B1 mart32|dirt
+335 2B1 pc32
+336 2B2 pc23|dirt
+337 2B3 gym_0_2|dirt
+338 2B4 gym_1_2
+339 2B5 gym_2_2
+33A 2B6 gym_4_2
+33B 2B7 gym_5_2
+33C 2D1 mart23|dirt
+33D 2D2 1001
+33E 2D2 1010
+33F 2D2 1110
+340 2D9 lge|jumpS
+341 2DA lgwe
+342 2DF jumpW
+343 2DF lgn|jumpW
+344 2E5 lge/010|jumpS
+345 2F1 0010
+346 2F2 lgwe
+347 304 dirt
+348 308 dirt

@@ -390,6 +390,8 @@ class BorderQuad(int):
     quadrant index; choosers can tell it from a real map square (art drawn on
     it, like a tree tip, would not show: every border square is the same)."""
     border = True
+    real = None     # where another map on another tileset lies there: its square, as one of
+    #                 this tileset's (None when this tileset has no such square)
 
 
 class EdgeContext:
@@ -400,6 +402,7 @@ class EdgeContext:
 
     def __init__(self, repo):
         self.repo = repo
+        self.same = None
         self.grids = {}          # layout label -> (base grid, border 2x2, secondary tileset)
         for lay in repo.layouts['layouts']:
             if not lay or not lay.get('secondary_tileset', '').startswith('gTileset_Crystal'):
@@ -437,14 +440,19 @@ class EdgeContext:
     def padded(self, lay_id, base_of):
         """The layout's base grid with PAD cells of surroundings on every side.
         base_of(secondary tileset label) is that tileset's Crystal base name;
-        a connected map on another Crystal tileset counts as border."""
+        a connected map on another Crystal tileset counts as border, with the
+        map's own square noted on it (BorderQuad.real) when self.same, a
+        function (from base, to base, square) -> square or None, is set."""
         g, border, ts = self.grids[lay_id]
         H, W = len(g), len(g[0])
         out = [[BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0 for x in range(-PAD, W + PAD)]
                for y in range(-PAD, H + PAD)]
         for d, off, other in self.conns.get(lay_id, []):
             og, _, ots = self.grids.get(other, (None, None, None))
-            if not og or base_of(ots) != base_of(ts):
+            if not og:
+                continue
+            foreign = base_of(ots) != base_of(ts)
+            if foreign and not self.same:
                 continue
             oh, ow = len(og), len(og[0])
             for y in range(-PAD, H + PAD):
@@ -460,7 +468,14 @@ class EdgeContext:
                     else:
                         continue
                     if 0 <= oy < oh and 0 <= ox < ow:
-                        out[y + PAD][x + PAD] = og[oy][ox]
+                        if foreign:
+                            # still drawn as border (the art of this map goes by its
+                            # border blocks there), but choosers can ask what is real
+                            q = BorderQuad(out[y + PAD][x + PAD])
+                            q.real = self.same(base_of(ots), base_of(ts), og[oy][ox])
+                            out[y + PAD][x + PAD] = q
+                        else:
+                            out[y + PAD][x + PAD] = og[oy][ox]
         for y in range(H):
             out[y + PAD][PAD:PAD + W] = g[y]
         return out
@@ -924,7 +939,20 @@ class TilesetBuilder:
     def edges(self):
         if not hasattr(self, '_edges'):
             self._edges = EdgeContext(self.repo)
+            self._edges.same = self.same_square
         return self._edges
+
+    def same_square(self, src, dst, i):
+        """Square i of Crystal tileset src as tileset dst's own (the same
+        tiles and collision), or None."""
+        if not hasattr(self, '_same'):
+            self._same = {}
+        if (src, dst) not in self._same:
+            index = {k: NUM_METATILES_IN_PRIMARY + n for n, k in enumerate(self._keys_of(dst)[0])}
+            self._same[(src, dst)] = [index.get(k) for k in self._keys_of(src)[0]]
+        table = self._same[(src, dst)]
+        n = i - NUM_METATILES_IN_PRIMARY
+        return table[n] if 0 <= n < len(table) else None
 
     def base_of(self, label):
         """Crystal tileset base name ('johto', ...) of a converted secondary label."""

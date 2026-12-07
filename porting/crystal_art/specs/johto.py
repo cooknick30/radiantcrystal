@@ -317,12 +317,18 @@ FOREST_ART.update({'RL': _dome(G(0x01C), 'L'), 'RR': _dome(G(0x01D), 'R'),
                    'RLE': _dome(G(0x01E), 'L'), 'RRE': _dome(G(0x01F), 'R')})
 
 
+def _tree(q, trees):
+    """A tree square. Past the map edge a map goes by its border blocks, but
+    where another map really lies there and has no tree, there is none."""
+    return q in trees and getattr(q, 'real', None) in (None,) + tuple(trees)
+
+
 def _column(cell, trees, dx):
     """For a tree half whose partner is at -dx: rows of the tree pair above
     (k) and below (d) this one, and whether the pair runs off the map top."""
     def pair(dy):
-        return (not cell.outside(0, dy) and cell.at(0, dy) in trees
-                and cell.at(-dx, dy) in trees)
+        return (not cell.outside(0, dy) and _tree(cell.at(0, dy), trees)
+                and _tree(cell.at(-dx, dy), trees))
     k = 0
     while pair(-k - 1):
         k += 1
@@ -415,7 +421,8 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=(), tops=None)
             c2 = Cell(cell.grid, cell.W, cell.H, cell.x, cell.y + 1)
             s = side(c2)
             px = 1 if s == 'L' else -1              # partner column
-            if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in (quads_set if tops is None else tops):
+            if (not _tree(c2.at(0, 0), trees) or not _tree(c2.at(px, 0), trees)
+                    or cell.at(px, 0) not in (quads_set if tops is None else tops)):
                 return name
             k, d, _ = _column(c2, trees, -px)
             if c2.outside(0, d + 1):                # runs off the map bottom: row parity
@@ -918,7 +925,7 @@ def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), gr
             c2 = Cell(cell.grid, cell.W, cell.H, cell.x, cell.y + 1)
             s = side(c2)
             px = 1 if s == 'L' else -1
-            if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in tops:
+            if not _tree(c2.at(0, 0), trees) or not _tree(c2.at(px, 0), trees) or cell.at(px, 0) not in tops:
                 return name
             if getattr(c2.at(0, 0), 'border', False):
                 return name                         # border trees: fixed blocks, drawn as they are

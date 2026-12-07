@@ -28,37 +28,37 @@
 29A 28B base
 29B 2AE base
 29C 2B0 base
-29D 2B4 base
-29E 2DE base
+29D 2DE base
+29E 2B4 base
 29F 2F9 base
 2A0 2FD base
 2A1 306 base
 2A2 281 0001
-2A3 281 |pctop0
-2A4 297 base
-2A5 2E0 base
-2A6 281 1010
-2A7 286 RLE
-2A8 28B shore01
-2A9 281 0000/nw
+2A3 297 base
+2A4 2E0 base
+2A5 281 1010
+2A6 286 RLE
+2A7 28B shore01
+2A8 281 0000/nw
+2A9 281 |pctop0
 2AA 281 |pctop1
-2AB 28B shore40
-2AC 286 RL
-2AD 286 RR
-2AE 281 |pctop2
-2AF 281 |pctop3
-2B0 286 RRE
-2B1 28B shore02
-2B2 28B shore04
-2B3 28B shore05
-2B4 28B shore08
-2B5 28B shore10
-2B6 297 dirt
-2B7 2A8 dirt
-2B8 28B shore14
-2B9 28B shore20
-2BA 28B shore41
-2BB 28B shore50
+2AB 286 RL
+2AC 286 RR
+2AD 281 |pctop2
+2AE 281 |pctop3
+2AF 286 RRE
+2B0 28B shore02
+2B1 28B shore04
+2B2 28B shore05
+2B3 28B shore08
+2B4 28B shore10
+2B5 297 dirt
+2B6 2A8 dirt
+2B7 28B shore14
+2B8 28B shore20
+2B9 28B shore40
+2BA 28B shore50
+2BB 28B shore41
 2BC 292 rockse.d.so.so
 2BD 292 sea00
 2BE 292 sea01
@@ -93,9 +93,9 @@
 2DB 2A7 dirt
 2DC 2A3 dirt
 2DD 2AE dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2DE 2AF dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2DF 2B0 dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2E0 2A4 dirt
+2DE 2A4 dirt
+2DF 2AF dirt johto @gTileset_CrystalJohtoOlivineOutG1
+2E0 2B0 dirt johto @gTileset_CrystalJohtoOlivineOutG1
 2E1 2A5 dirt
 2E2 2A5 gym_0_3|dirt
 2E3 2A6 dirt

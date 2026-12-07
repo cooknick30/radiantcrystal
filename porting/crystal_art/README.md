@@ -47,3 +47,16 @@ Crystal's drawing repainted in FireRed greys (FireRed has no train), like the S.
 `em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.
+
+## Rooms on FireRed's own floor plans
+
+Where FireRed has the same building, its floor plan is used square for square instead of
+Crystal's, with Crystal's people, warps and scripts moved into it (`rebuild.py` does not touch
+these layouts):
+
+- `frlg_pokecenter.py`: the 21 Pokémon Centers that share Crystal's room use FireRed's
+  `PokemonCenter_1F` on the tileset `frlg_pokemon_center`, which keeps FireRed's metatile
+  numbers so the engine's escalator animation works as it is. The heal machine and monitor
+  use FireRed's positions and monitor flash (`field_effect.c`). `PLACE` in the script says
+  where each of Crystal's squares went. The shared 2F and the Indigo Plateau Center still
+  use Crystal's rooms.

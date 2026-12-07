@@ -2000,6 +2000,26 @@ gTilesetPalettes_CrystalPokecenterIn::
 	.incbin "data/tilesets/secondary/crystal_pokecenter_in/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgPokemonCenter::
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPokemonCenter::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalMartIn::
 	.incbin "data/tilesets/secondary/crystal_mart_in/tiles.4bpp.lz"
 

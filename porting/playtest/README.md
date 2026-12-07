@@ -89,3 +89,7 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `reflect_check.py`: the player's reflection beside every outdoor pond.
 - `ui_tour.py`: start menu screens, summary pages, bag, Pokégear, trainer
   card, save, options, Mart, a wild battle and the overworld at night.
+- `pokecenter.py`: every Pokémon Center on FireRed's floor plan played
+  through: door in, everyone talked to, heal, PC, escalator both ways, mat
+  out, the scripted scenes (Bill, Elm's aide, Eusine, the GS Ball
+  receptionist), save + Continue. Exit status 1 on any failure.

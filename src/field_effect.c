@@ -253,6 +253,8 @@ static const u32 sPokecenterMonitor0_Gfx[] = INCBIN_U32("graphics/misc/pokecente
 static const u32 sPokecenterMonitor1_Gfx[] = INCBIN_U32("graphics/misc/pokecenter_monitor/1.4bpp");
 static const u32 sPokecenterMonitor2_Gfx[] = INCBIN_U32("graphics/misc/pokecenter_monitor/2.4bpp");
 static const u32 sPokecenterMonitor3_Gfx[] = INCBIN_U32("graphics/misc/pokecenter_monitor/3.4bpp");
+// FireRed's own monitor flash, for the Centers on FireRed's floor plan
+static const u32 sPokecenterMonitorFrlg_Gfx[] = INCBIN_U32("graphics/misc/pokecenter_monitor/frlg.4bpp");
 static const u32 sHofMonitorBig_Gfx[] = INCBIN_U32("graphics/misc/hof_monitor_big.4bpp");
 static const u8 sHofMonitorSmall_Gfx[] = INCBIN_U8("graphics/misc/hof_monitor_small.4bpp");
 static const u16 sHofMonitor_Pal[16] = INCBIN_U16("graphics/field_effects/palettes/hof_monitor.gbapal");
@@ -368,6 +370,14 @@ static const struct SpriteFrameImage sPicTable_PokecenterMonitor[] =
     obj_frame_tiles(sPokecenterMonitor1_Gfx),
     obj_frame_tiles(sPokecenterMonitor2_Gfx),
     obj_frame_tiles(sPokecenterMonitor3_Gfx)
+};
+
+static const struct SpriteFrameImage sPicTable_PokecenterMonitorFrlg[] =
+{
+    {(const u8 *)sPokecenterMonitorFrlg_Gfx + 0x000, 0x100},
+    {(const u8 *)sPokecenterMonitorFrlg_Gfx + 0x100, 0x100},
+    {(const u8 *)sPokecenterMonitorFrlg_Gfx + 0x200, 0x100},
+    {(const u8 *)sPokecenterMonitorFrlg_Gfx + 0x300, 0x100}
 };
 
 static const struct SpriteFrameImage sPicTable_HofMonitorBig[] =
@@ -502,6 +512,17 @@ static const struct SpriteTemplate sSpriteTemplate_PokecenterMonitor =
     .oam = &sOam_16x16,
     .anims = gSpriteAnimTable_855C2F8,
     .images = sPicTable_PokecenterMonitor,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PokecenterMonitor
+};
+
+static const struct SpriteTemplate sSpriteTemplate_PokecenterMonitorFrlg =
+{
+    .tileTag = SPRITE_INVALID_TAG,
+    .paletteTag = FLDEFF_PAL_TAG_POKEBALL_GLOW,
+    .oam = &sOam_16x16,
+    .anims = gSpriteAnimTable_855C2F8,
+    .images = sPicTable_PokecenterMonitorFrlg,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_PokecenterMonitor
 };
@@ -1015,6 +1036,15 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 // Sprite data for SpriteCB_PokeballGlow
 #define sEffectSpriteId data[0]
 
+extern const struct Tileset gTileset_FrlgPokemonCenter;
+
+// A Center drawn on FireRed's own floor plan (the 21 standard ones; the
+// Indigo Plateau's keeps Crystal's room)
+static bool32 InFrlgPokemonCenter(void)
+{
+    return gMapHeader.mapLayout->secondaryTileset == &gTileset_FrlgPokemonCenter;
+}
+
 bool8 FldEff_PokecenterHeal(void)
 {
     u8 nPokemon;
@@ -1023,6 +1053,17 @@ bool8 FldEff_PokecenterHeal(void)
     nPokemon = CalculatePlayerPartyCount();
     task = &gTasks[CreateTask(Task_PokecenterHeal, 0xff)];
     task->tNumMons = nPokemon;
+    if (InFrlgPokemonCenter())
+    {
+        // FireRed's room (porting/crystal_art/frlg_pokecenter.py) and
+        // FireRed's numbers: the machine is left of the nurse, the monitor
+        // on the wall above her.
+        task->tFirstBallX = 93;
+        task->tFirstBallY = 36;
+        task->tMonitorX = 128;
+        task->tMonitorY = 24;
+        return FALSE;
+    }
     // Crystal's Pokémon Centers keep the healing machine two tiles left of
     // the nurse (Emerald's sits on the counter beside her), so the balls go
     // into the machine's six green slots. The monitor flashes over the TV on
@@ -1279,7 +1320,8 @@ static u8 CreatePokecenterMonitorSprite(s16 x, s16 y)
 {
     u8 spriteId;
     struct Sprite *sprite;
-    spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor, x, y, 0);
+    spriteId = CreateSpriteAtEnd(InFrlgPokemonCenter() ? &sSpriteTemplate_PokecenterMonitorFrlg
+                                                       : &sSpriteTemplate_PokecenterMonitor, x, y, 0);
     sprite = &gSprites[spriteId];
     sprite->oam.priority = 2;
     sprite->invisible = TRUE;

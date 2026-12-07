@@ -93,7 +93,7 @@ GoldenrodPokecenter1F_GSBallSceneLeft::
 GoldenrodPokecenter1F_GSBallSceneLeft_gsball::
 	goto_if_set FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER, GoldenrodPokecenter1F_GSBallSceneLeft_cancel
 	playse SE_EXIT
-	setobjectxyperm 2, 0, 7
+	setobjectxyperm 2, 1, 6
 	removeobject 2
 	addobject 2
 	playbgm MUS_FOLLOW_ME, FALSE
@@ -114,6 +114,7 @@ GoldenrodPokecenter1F_GSBallSceneLeft_gsball::
 	waitmovement 0
 	fadedefaultbgm
 	removeobject 2
+	setobjectxyperm 2, 40, 8 @ back out of sight: she has no flag to hide her
 	playse SE_EXIT
 	goto GoldenrodPokecenter1F_GSBallSceneLeft_cancel
 
@@ -122,20 +123,26 @@ GoldenrodPokecenter1F_GSBallSceneLeft_cancel::
 	end
 
 GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtLeftDoorwayTileMovement:
-	walk_up
 	walk_right
 	walk_right
 	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
 	face_down
 	step_end
 
 
 
 GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftDoorwayTileMovement:
+	walk_up
 	walk_left
 	walk_left
 	walk_left
-	walk_down
+	walk_left
+	walk_left
+	walk_left
 	step_end
 
 GoldenrodPokecenter1F_GSBallSceneRight::
@@ -150,7 +157,7 @@ GoldenrodPokecenter1F_GSBallSceneRight::
 GoldenrodPokecenter1F_GSBallSceneRight_gsball::
 	goto_if_set FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER, GoldenrodPokecenter1F_GSBallSceneRight_cancel
 	playse SE_EXIT
-	setobjectxyperm 2, 0, 7
+	setobjectxyperm 2, 1, 6
 	removeobject 2
 	addobject 2
 	playbgm MUS_FOLLOW_ME, FALSE
@@ -171,6 +178,7 @@ GoldenrodPokecenter1F_GSBallSceneRight_gsball::
 	waitmovement 0
 	fadedefaultbgm
 	removeobject 2
+	setobjectxyperm 2, 40, 8 @ back out of sight: she has no flag to hide her
 	playse SE_EXIT
 	goto GoldenrodPokecenter1F_GSBallSceneRight_cancel
 
@@ -179,18 +187,24 @@ GoldenrodPokecenter1F_GSBallSceneRight_cancel::
 	end
 
 GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtRightDoorwayTileMovement:
-	walk_up
 	walk_right
 	walk_right
 	walk_right
 	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
 	face_down
 	step_end
 
 GoldenrodPokecenter1F_GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromRightDoorwayTileMovement:
+	walk_up
 	walk_left
 	walk_left
 	walk_left
 	walk_left
-	walk_down
+	walk_left
+	walk_left
+	walk_left
 	step_end

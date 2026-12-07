@@ -426,7 +426,10 @@ add_canopy(VARIANTS, RULES, CANOPY, TREES)
 # the sea they take that ground instead (art.ground_variants).
 from art import is_sheet_grass, keep, not_water, ground_variants, not_grass  # noqa: E402
 SEA = G(0x12B)
-RULES[0x28A] = over(SEA, keep(G(0x118), not_water))
+# Crystal's buoy squares (solid sea) carry four little rocks, one per corner, so
+# a buoy line reads as a wall; FireRed's sea rock (top right of 0x118) four times.
+_BUOY = keep(G(0x118), not_water)
+RULES[0x28A] = over(SEA, *(piece(_BUOY, (8, 0, 16, 8), at=(x, y)) for y in (0, 8) for x in (0, 8)))
 WATERY = {0x28B, 0x28A, 0x2DF, 0x2F5, 0x2F6, 0x2F8, 0x2F4, 0x2F7, 0x308, 0x309, 0x289}
 DIRTY = {0x281, 0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x307, 0x296, 0x298, 0x299, 0x2E0, 0x2E3, 0x2E6, 0x2EC, 0x2EF}
 BOULDER = {0x292, 0x293, 0x294, 0x295,                              # boulders,

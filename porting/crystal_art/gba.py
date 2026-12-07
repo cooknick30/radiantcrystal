@@ -23,6 +23,12 @@ NUM_PRIMARY_PALS = 7
 NUM_SECONDARY_PALS = 6
 MAX_SECONDARY_TILES = 1024 - 640
 LAYER_NORMAL, LAYER_COVERED, LAYER_SPLIT = 0, 1, 2
+# Palette colours the day/night system repaints at night (lit windows, see
+# data/tilesets/overrides.inc, gTilesetPalOverrides_General): General's
+# palette 2 colour 15 and colours 10-14 of the first secondary palette (7).
+# Art must not use them, or it turns window-yellow in the evening.
+NIGHT_LIT = {2: {15}, 7: {10, 11, 12, 13, 14}}
+FIRST_SEC_PAL_COLORS = min(NIGHT_LIT[NUM_PRIMARY_PALS]) - 1     # colours 1-9 only
 
 
 def c5(rgb):
@@ -110,6 +116,11 @@ class Primary:
         return out[0], out[1]
 
 
+def _day_colors(pal, pi):
+    """Colours of primary palette pi that keep their colour at night."""
+    return {c for i, c in enumerate(pal) if i and i not in NIGHT_LIT.get(pi, ())}
+
+
 def _tile_sigs(im):
     """RGBA 16x16 -> four 64-tuples of 5-bit colors (None = transparent)."""
     p = im.load()
@@ -157,7 +168,7 @@ def build(out_dir, primary, metatiles, behaviors):
             return ('pri',) + primary.lookup[sig]
         cols = {c for c in sig if c is not None}
         for pi, pal in enumerate(primary.pals):
-            if cols <= set(pal[1:]):
+            if cols <= _day_colors(pal, pi):
                 return ('pripal', pi)
         return None
 
@@ -197,6 +208,14 @@ def build(out_dir, primary, metatiles, behaviors):
                 pals.append(set(s))
             else:
                 return None
+        # the first secondary palette has only colours 1-9 that stay put at night:
+        # it gets the smallest set (or none, when a palette is free)
+        if len(pals) < NUM_SECONDARY_PALS:
+            pals.insert(0, set())
+        small = min(range(len(pals)), key=lambda i: len(pals[i]))
+        if len(pals[small]) > FIRST_SEC_PAL_COLORS:
+            return None
+        pals.insert(0, pals.pop(small))
         return pals
 
     freq = {}
@@ -250,7 +269,8 @@ def build(out_dir, primary, metatiles, behaviors):
         if f and f[0] == 'pripal':
             pi = f[1]
             pal = primary.pals[pi]
-            idx = tuple(0 if c is None else pal.index(c, 1) for c in sig)
+            usable = [i for i in range(1, len(pal)) if i not in NIGHT_LIT.get(pi, ())]
+            idx = tuple(0 if c is None else next(i for i in usable if pal[i] == c) for c in sig)
             pslot = pi
         else:
             m = mapped(sig)

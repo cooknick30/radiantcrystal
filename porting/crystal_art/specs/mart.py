@@ -20,7 +20,10 @@ BASE = {
     0x29C: 0x29E, 0x29D: 0x29F, 0x29E: 0x2AE, 0x29F: 0x2AF,  # wide shelf
 }
 
-# the Mart shared by 13 towns
+# the Mart shared by 13 towns. The back wall is two squares tall in Crystal as
+# in FireRed, so it is FireRed's wall shelving as it is: three shelf units with
+# their end pieces and the shelves' feet on the floor below, and the counter
+# meeting the wall in the gap between them, as in FireRed's Mart.
 room_variants(RULES, VARIANTS, BASE, 'mart', '''
 2A0 2A0 2B5 2A2 2A0 2A0 29C 29D 29C 29D 29C 29D
 2A1 2A1 28D 2A3 2A1 2A1 29E 29F 29E 29F 29E 29F
@@ -31,9 +34,9 @@ room_variants(RULES, VARIANTS, BASE, 'mart', '''
 2B2 2B2 2B2 2B2 2B2 2B2 2B2 2B2 2B2 2B2 2B2 29A
 2B2 2B2 289 289 2B2 2B2 2B2 2B2 2B2 2B2 2B2 29B
 ''', '''
-293 293 285 285 293 293 287 287 287 287 287 287
-29B 29B 28D 2A6 29B 29B 28F 28F 28F 28F 28F 28F
-281 281 29D 281 281 281 281 281 281 281 281 281
+292 294 285 292 293 294 292 293 293 293 293 294
+29A 29C 295 29A 29B 29C 29A 29B 29B 29B 29B 29C
+2A2 2A4 29D 2A2 2A3 2A4 2A2 2A3 2A3 2A3 2A3 2A4
 281 281 2A5 281 281 281 281 281 281 281 281 281
 29E 29E 2AD 281 29E 29F 29E 29F 29E 29F 281 296
 2AE 2AE 281 281 2AE 2AF 2AE 2AF 2AE 2AF 281 29E
@@ -60,4 +63,10 @@ RULES.update({
 
 # the top row of the room ends in FireRed's wall moulding (art.ceiling)
 from art import ceiling  # noqa: E402
-ceiling(VARIANTS, RULES, M(0x287), 4, skip=set(range(0x2A4, 0x2CE)) | {0x28A})   # not the rooftop
+ceiling(VARIANTS, RULES, M(0x287), 4, skip=set(range(0x2A4, 0x2CE)) | {0x28A, 0x2A0})   # not the rooftop
+# the Mart's top row is FireRed's upper wall already (0x2A0 is its shelf top)
+from interior import uncap  # noqa: E402
+uncap(VARIANTS, [(0x2A0, 'mart_0_0', 0x292), (0x2A0, 'mart_1_0', 0x294), (0x2B5, 'mart_2_0', 0x285),
+                 (0x2A2, 'mart_3_0', 0x292), (0x2A0, 'mart_5_0', 0x294)]
+      + [(0x29C if x % 2 == 0 else 0x29D, 'mart_%d_0' % x, a)
+         for x, a in zip(range(6, 12), (0x292, 0x293, 0x293, 0x293, 0x293, 0x294))], M)

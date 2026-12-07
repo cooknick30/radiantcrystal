@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from crystal import Crystal  # noqa: E402
 import script_translate as st  # noqa: E402
+from reflow import reflow, overflows  # noqa: E402
 
 
 def placeholder(name):
@@ -94,6 +95,11 @@ def main():
         if t is None:
             missing += 1
             t = placeholder(x if kind == 'tr' else (y or x or name))
+        elif kind in ('tr', 'map', 'std', 'asm'):
+            # Crystal's lines are broken for the Game Boy's narrow box; refill Emerald's.
+            t = reflow(t)
+            for line in overflows(t):
+                print(f'build_text.py: {name}: a line is wider than the text box after reflowing', file=sys.stderr)
         out += st.text_asm(name, t) + ['']
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
     new = '\n'.join(out) + '\n'

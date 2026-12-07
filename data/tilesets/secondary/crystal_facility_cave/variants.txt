@@ -1,7 +1,7 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
 280 280 base
-281 282 base
-282 283 base
+281 283 base
+282 282 base
 283 284 base
 284 285 base
 285 286 base

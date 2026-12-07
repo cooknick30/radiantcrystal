@@ -169,6 +169,12 @@ def starter(e):
         scene(e)
     check(var(e, 'VAR_SCENE_ELMS_LAB') != 0, 'Elm\'s lab scene advanced (%d)' % var(e, 'VAR_SCENE_ELMS_LAB'))
     strong_party(e)
+    # leave town to the west: Mom runs out with the Running Shoes
+    enter(e, 4, 11, 'DOWN')
+    at(e, 'MAP_NEW_BARK_TOWN')
+    walkto(e, 2, 8)
+    walkto(e, 1, 8)
+    check(flag(e, 'FLAG_SYS_B_DASH'), 'Mom gave the Running Shoes on the way out of town')
 
 
 @step

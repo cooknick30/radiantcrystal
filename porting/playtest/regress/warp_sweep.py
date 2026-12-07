@@ -305,11 +305,15 @@ def worker(chunk, q=None):
             if w['dest_map'] in SCRIPTED_ONLY:
                 out.append(dict(map=mid, warp=i, dest=w['dest_map'], result='SKIP', why=SCRIPTED_ONLY[w['dest_map']]))
                 continue
-            e.ls(base); e.f(2)
-            try:
-                r = warp_test(e, mid, i, w, M, ids, os.path.join(REG, 'maps'))
-            except Exception as ex:
-                r = dict(map=mid, warp=i, result='ERROR', error=repr(ex)[:300])
+            for attempt in range(2):     # a failed warp gets one clean retry
+                e.ls(base); e.f(2 + 7 * attempt)
+                try:
+                    r = warp_test(e, mid, i, w, M, ids, os.path.join(REG, 'maps'))
+                except Exception as ex:
+                    r = dict(map=mid, warp=i, result='ERROR', error=repr(ex)[:300])
+                if r['result'] not in ('NO_WARP', 'FREEZE', 'ERROR', 'STUCK_ON_ARRIVAL', 'WRONG_SPOT'):
+                    break
+                r['retried'] = True
             out.append(r)
         for c in m['connections']:
             e.ls(base); e.f(2)

@@ -104,7 +104,7 @@ POST_E4_CLEAR = ['FLAG_RED_IN_MT_SILVER', 'FLAG_OLIVINE_PORT_SPRITES_AFTER_HALL_
 def base(e, path=None, flags=(), clear=()):
     """Post-League start: new game state + strong party, Johto badges, E4 flags, S.S. Ticket, HMs.
     Saved to out/kanto_base.ss and reused."""
-    path = path or os.path.join(OUT, 'kanto_base.ss')
+    path = path or os.path.join(OUT, 'kanto_base%s.ss' % SS_TAG)
     e.time(UNIX)
     rom = os.path.getmtime(ROMDIR + '/CrystalDust_legacy.gba')
     if not os.path.exists(OW_STATE) or os.path.getmtime(OW_STATE) < rom:

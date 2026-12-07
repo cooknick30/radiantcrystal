@@ -1,6 +1,9 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from emu import *
-e=Emu()
+_fresh = OUT + '/boot.sav'
+if os.path.exists(_fresh):
+    os.remove(_fresh)   # never boot into an old save's Continue
+e=Emu(save=_fresh)
 rev={}
 for k,v in e.sym.items(): rev.setdefault(v,k)
 last=None

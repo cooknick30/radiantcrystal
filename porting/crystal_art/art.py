@@ -354,6 +354,9 @@ def load_spec(base, crystal=None):
             for m in back.get(pi, []):
                 if m not in variants:
                     variants[m] = (_translated(base, chooser), names)
+        # the spec's own finishing touches, with the parent's art in place
+        if hasattr(mod, 'after_inherit'):
+            mod.after_inherit(rules, variants, mapping)
     if crystal is not None:
         ledge_jumps(variants, quad_keys(crystal, base), getattr(mod, 'JUMP_ART', None) if mod else None)
     _spec_cache[base] = rules

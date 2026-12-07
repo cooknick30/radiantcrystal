@@ -93,9 +93,9 @@
 2DB 2A7 dirt
 2DC 2A3 dirt
 2DD 2AE dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2DE 2A4 dirt
-2DF 2AF dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2E0 2B0 dirt johto @gTileset_CrystalJohtoOlivineOutG1
+2DE 2AF dirt johto @gTileset_CrystalJohtoOlivineOutG1
+2DF 2B0 dirt johto @gTileset_CrystalJohtoOlivineOutG1
+2E0 2A4 dirt
 2E1 2A5 dirt
 2E2 2A5 gym_0_3|dirt
 2E3 2A6 dirt

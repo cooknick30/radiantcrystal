@@ -93,9 +93,9 @@
 2DB 2A7 dirt
 2DC 2A8 mart13|dirt
 2DD 2AE dirt
-2DE 2BB base johto @gTileset_CrystalJohtoVioletOutG4
-2DF 2AF dirt
-2E0 2B0 dirt
+2DE 2AF dirt
+2DF 2B0 dirt
+2E0 2BB base johto @gTileset_CrystalJohtoVioletOutG4
 2E1 2BC base johto @gTileset_CrystalJohtoVioletOutG4
 2E2 2BD base johto @gTileset_CrystalJohtoVioletOutG4
 2E3 2BE base johto @gTileset_CrystalJohtoVioletOutG4

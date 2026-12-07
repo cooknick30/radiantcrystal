@@ -275,9 +275,7 @@ def _pack_tight(pending, remap, held, link):
                     if x in KEEP_COLORS or y in KEEP_COLORS:
                         d *= 4          # rocks and cliffs keep their shading
                     if x in live and y in live:
-                        d *= 50         # both show at a map edge: the last to go
-                    elif x in live or y in live:
-                        d *= 2
+                        d *= 2          # both show at a map edge: every tileset has to follow
                     if best is None or d < best[0]:
                         best = (d, x, y)
         _, x, y = best
@@ -503,4 +501,5 @@ def build(out_dir, primary, metatiles, behaviors, shared=(), tight=False, link=N
             f.write(struct.pack('<H', a))
     if tight:       # with the merges taken over from the neighbours
         merges = sum(1 for c, v in remap.items() if c != v)
-    return dict(tiles=len(sec_tiles), palettes=len(pal_lists), merges=merges, edge=edge)
+    worst = max([_dist(c, v) ** 0.5 for c, v in remap.items()] or [0])
+    return dict(tiles=len(sec_tiles), palettes=len(pal_lists), merges=merges, edge=edge, worst=worst)

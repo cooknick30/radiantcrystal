@@ -918,7 +918,7 @@ def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), gr
     for q in extra:
         oc, oart = variants.get(q, (None, {}))
 
-        def choose(cell, oc=oc):
+        def choose(cell, oc=oc, oart=oart):
             name = oc(cell) if oc else None
             if cell.outside(0, 1):
                 return name
@@ -935,7 +935,8 @@ def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), gr
                     return name
             elif d % 2 == 0:                        # its own tip, or a one-row tree
                 return name
-            return '%s|tip%s' % (name or '', s)
+            # (a name the square has no art for stands for its plain look)
+            return '%s|tip%s' % (name if name in oart else '', s)
         art = dict(oart)
         for n, r in ([(None, rules[q])] if q in rules else []) + list(oart.items()):
             for sd in 'LR':

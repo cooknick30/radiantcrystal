@@ -46,7 +46,7 @@ def main():
                 continue
             if tb.key(info) in tb.built and any(col in tb.link for col in tb.stats[name]['edge']):
                 del tb.built[tb.key(info)]
-                again = True
+            again = again or tb.key(info) not in tb.built    # a build: look at all of them once more
             ts = tb.get(info)
             by_label[ts['label']] = ts
     changed = 0
@@ -77,7 +77,8 @@ def main():
                 changed += 1
     for name, st in sorted(tb.stats.items()):
         print(f'{name}: {st["metatiles"]} metatiles ({st["gba_art"]} with GBA art), '
-              f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges')
+              f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges'
+              + (f' (largest {st["worst"]:.0f})' if st.get('worst') else ''))
     print(f'{changed} layout files updated')
 
 

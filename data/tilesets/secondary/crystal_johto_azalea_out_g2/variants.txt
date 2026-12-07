@@ -90,11 +90,11 @@
 2D8 2B9 base
 2D9 2C4 base
 2DA 2C5 base
-2DB 2C7 base
-2DC 2C8 base
-2DD 2CD base
-2DE 2F0 base
-2DF 2F1 base
+2DB 2F0 base
+2DC 2F1 base
+2DD 2C7 base
+2DE 2C8 base
+2DF 2CD base
 2E0 304 base
 2E1 306 base
 2E2 281 0000/nwne

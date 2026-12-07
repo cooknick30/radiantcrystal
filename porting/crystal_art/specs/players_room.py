@@ -29,6 +29,21 @@ BASE = {
     0x28D: 0x28C, 0x28E: 0x290,                              # bed, console
 }
 
+# the bedroom laid out like Red's: FireRed's two-square back wall (its
+# upper half in the frame's ceiling row, art.ceiling_row), the PC on its desk
+# with the chair, the desk the radio stands on, the TV the console plugs
+# into, a one-square bookcase and the poster, all full height; the stairs
+# down open in the corner with their rail in the frame beside them
+from art import ceiling_row, halves, hflip  # noqa: E402
+from interior import void_black  # noqa: E402
+CUSTOM.update({
+    0xF60: _H(0x020), 0xF61: _H(0x287), 0xF62: _H(0x096), 0xF63: _H(0x015),
+    0xF64: halves(_H(0x02B), _H(0x02C)), 0xF65: halves(_H(0x033), _H(0x034)),
+    0xF66: halves(_H(0x03B), _H(0x03C)),
+    0xF67: _H(0x009),                      # parquet in the wall's shadow
+    0xF68: _H(0x006), 0xF69: hflip(_H(0x005)), 0xF6A: hflip(_H(0x00D)),
+    0xF6B: _H(0x28A), 0xF6C: _H(0x03E),
+})
 room_variants(RULES, VARIANTS, BASE, 'bedroom', '''
 282 282 281 282 287 288 282 285
 286 286 283 284 289 28A 286 286
@@ -37,23 +52,29 @@ room_variants(RULES, VARIANTS, BASE, 'bedroom', '''
 286 286 286 286 28D 28E 286 286
 286 286 286 286 28B 28C 286 286
 ''', '''
-028 028 28F 030 033 034 028 006
-009 009 297 038 03B 03C 009 .
+028 028 28F 086 F6B F65 0A6 F68
+F67 F67 297 05A F6C F66 F67 F67
 . . . . . . . .
 . . . . . . . .
 . . . . 28C 290 . .
 . . . . 294 . . .
 ''', H)
-
-
-# Crystal's back wall is one square tall, FireRed's two: the top row shows
-# the lower half of FireRed's wall and what stands against it, and the game
-# draws the upper half in the ceiling row above the map (art.ceiling_row)
-from art import ceiling_row  # noqa: E402
-ceiling_row(VARIANTS, H(0x020), {0x287: H(0x02B), 0x288: H(0x02C)}, rooms=[('bedroom', '''
-3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE
-282 282 281 282 287 288 282 285
+ceiling_row(VARIANTS, H(0xF60), {}, rooms=[('bedroom', '''
+3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE
+3FD 282 282 281 282 287 288 282 285 3FC
+3FD 286 286 283 284 289 28A 286 286 3FC
+3FD 286 286 28B 28C 286 286 286 286 3FC
+3FD 286 286 286 286 286 286 286 286 3FC
+3FD 286 286 286 286 28D 28E 286 286 3FC
+3FD 286 286 286 286 28B 28C 286 286 3FC
+3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB
 ''', '''
-020 020 287 020 02B 02C 020 020
-. . . . . . . .
-''')], make=H)
+. F60 F60 F61 F60 F60 F64 F62 F60 .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+''')], make=lambda n: void_black(H(n)))

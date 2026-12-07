@@ -436,26 +436,36 @@ def _translated(base, chooser):
     return f
 
 
-# A pseudo quadrant for the ceiling row: the row of squares drawn above an
-# interior's top row (Crystal's one-square back wall) so it can show
-# FireRed's two-square wall whole. A spec opts in by giving VARIANTS[CEIL]
-# a chooser that names an art for every cell (see ceiling_row); the chooser
-# sees the map's top row below it, cell.at(0, 1).
-CEIL = 0x3FE
+# Pseudo quadrants for the frame: the ring of squares drawn around an
+# interior, outside its walkable area (fieldmap.c InitBackupMapLayoutFrame).
+# CEIL is the row above the map (x = -1..W): Crystal's back wall is one
+# square tall, so it shows the upper half of FireRed's two-square wall.
+# SIDE_L/SIDE_R are the columns beside the map (rows 0..H-1) and BOTTOM the
+# row below it (x = -1..W), for FireRed's slanted side walls, staircases that
+# are wider than Crystal's and the door frame under the exit mat. A spec opts
+# in with ceiling_row; a frame square its choosers leave unnamed keeps the
+# map's border.
+CEIL, SIDE_L, SIDE_R, BOTTOM = 0x3FE, 0x3FD, 0x3FC, 0x3FB
+FRAME = (CEIL, SIDE_L, SIDE_R, BOTTOM)
 
 
-def ceiling_row(variants, default, below, rooms=(), make=None):
-    """Opt a spec into the ceiling row (CEIL): the upper half of FireRed's
-    back wall, drawn above the map. default: the plain upper wall; below:
-    {Crystal quadrant on the top row: upper-half rule} for what stands or
-    hangs there; rooms: [(name, quads, arts)] whole-room templates (as
-    room_variants, with a first row of 3FE for the ceiling row and '.' for
-    the map rows) drawn with make."""
+def ceiling_row(variants, default, below, rooms=(), make=None, keep=()):
+    """Opt a spec into the frame (see CEIL). default: the plain upper wall
+    for the ceiling row; below: {Crystal quadrant on the top row: upper-half
+    rule} for what stands or hangs there; rooms: [(name, quads, arts)]
+    whole-room templates (as room_variants) drawn with make. A template may
+    cover the whole frame: a first and last row of 3FE/3FB and a first and
+    last column of 3FD/3FC around the room's quads, '.' where it adds
+    nothing. The ceiling's corners and the sides and bottom keep the border
+    unless a template names them, and so does the ceiling over the quadrants
+    in keep (a room's void)."""
     names = {'plain': default}
     names.update({'over_%x' % q: r for q, r in below.items()})
 
     def choose(cell):
         q = cell.at(0, 1)
+        if q in FRAME or q in keep:     # a corner, above a side column; a void
+            return None
         return 'over_%x' % q if q in below else 'plain'
     variants[CEIL] = (_Chain([choose]), names)
     for name, quads, arts in rooms:
@@ -1090,7 +1100,7 @@ def ceiling(variants, rules, cap, h, skip=(), rows=None):
         return f
 
     VOID = gba.NUM_TILES_IN_PRIMARY
-    for q in (set(rules) | set(variants)) - set(skip) - {CEIL}:
+    for q in (set(rules) | set(variants)) - set(skip) - set(FRAME):
         oc, oart = variants.get(q, (None, {}))
 
         def choose(cell, oc=oc, q=q, oart=oart):

@@ -1031,7 +1031,7 @@ bool8 FldEff_PokecenterHeal(void)
     // (porting/crystal_art/specs/pokecenter.py, art.ceiling_row).
     task->tFirstBallX = 77;
     task->tFirstBallY = 37;
-    task->tMonitorX = 112;
+    task->tMonitorX = 128;
     task->tMonitorY = 24;
     return FALSE;
 }

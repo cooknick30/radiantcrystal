@@ -62,7 +62,17 @@ BASE = {
     0x29F: 0x2B7, 0x2A0: 0x365, 0x2A2: 0x2B7,
 }
 
-# the 1F room shared by 21 Centers
+# FireRed's door mat and the floor's Poké Ball are three squares wide,
+# Crystal's exit two: their middle 32 pixels (interior.straddle)
+from interior import straddle  # noqa: E402
+for k, (l, m, r) in enumerate(((0x289, 0x28A, 0x28B), (0x291, 0x292, 0x293), (0x299, 0x29A, 0x29B),
+                               (0x2C2, 0x2C3, 0x2C4), (0x01A, 0x01B, 0x01C))):
+    CUSTOM[0xF10 + 2 * k] = straddle(PC(l), PC(m))
+    CUSTOM[0xF11 + 2 * k] = straddle(PC(m), PC(r))
+
+# the 1F room shared by 21 Centers, laid out like FireRed's: the machine
+# behind the counter's left end, the TV over the nurse, the raised wing with
+# its flowers at the counter's right end, the PC and map poster on the wall
 room_variants(RULES, VARIANTS, BASE, 'center', '''
 281 282 285 286 286 289 286 286 286 290
 283 284 287 288 288 28A 288 288 288 291
@@ -73,27 +83,45 @@ room_variants(RULES, VARIANTS, BASE, 'center', '''
 28B 28B 28B 28B 28B 28B 28B 28B 28B 28B
 29C 28B 28B 29B 29B 28B 28B 2A6 2A6 28B
 ''', '''
-2AA 2AB 28E 28F 28C 2AC 29E 29F 28C 062
-F01 2B3 F0C F03 F03 2B4 281 281 281 F06
-F02 2BC 2BC 298 2BC F05 281 281 281 281
-281 281 281 281 281 281 281 281 281 281
-281 281 281 281 281 281 281 281 281 281
-281 281 281 281 281 281 281 2F5 2FD 281
-281 281 281 281 281 281 281 281 281 281
-2D8 281 281 2C3 2C3 281 281 2F5 2FD 281
+2AA 2AB 28C 28E 28F 2AD 29E 29F 28C 062
+F01 2B3 F03 F03 363 2B5 2C6 2C6 2C6 295
+F02 2BC 2BC 298 2BC 2BD 2C5 281 281 281
+2A3 2B7 2B7 2B7 2B7 2B7 2BF 281 281 281
+281 281 281 F10 F11 281 281 281 281 281
+2D1 281 281 F12 F13 281 281 2F5 2FD 281
+2D9 281 281 F14 F15 281 281 281 281 281
+2E1 281 281 F16 F17 281 281 2F5 2FD 281
 ''', P)
 
 
-# Crystal's back wall is one square tall, FireRed's two: the top row shows
-# the lower half of FireRed's wall with what stands or hangs on it, and the
-# game draws the upper half in the ceiling row above the map
-# (art.ceiling_row). The healing animation's monitor sprite flashes over the
-# TV across both rows (field_effect.c FldEff_PokecenterHeal).
+# Crystal's back wall is one square tall, FireRed's two: the frame around
+# the room (art.ceiling_row) holds the wall's upper half above the map,
+# FireRed's slanted side walls and the escalator's left half beside it, and
+# the door frame under the mat. The healing animation's monitor sprite
+# flashes over the TV across the top row and the ceiling row
+# (field_effect.c FldEff_PokecenterHeal).
+from interior import void_black  # noqa: E402
 from art import ceiling_row  # noqa: E402
 ceiling_row(VARIANTS, PC(0x284), {0x290: PC(0x285), 0x2AD: PC(0x285)}, rooms=[('center', '''
-3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE
-281 282 285 286 286 289 286 286 286 290
+3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE
+3FD 281 282 285 286 286 289 286 286 286 290 3FC
+3FD 283 284 287 288 288 28A 288 288 288 291 3FC
+3FD 28C 28C 28D 28C 28E 28F 28B 28B 28B 288 3FC
+3FD 288 288 288 288 288 288 28B 28B 28B 28B 3FC
+3FD 28B 28B 28B 28B 28B 28B 28B 28B 28B 28B 3FC
+3FD 28B 28B 28B 28B 28B 28B 28B 2A6 2A6 28B 3FC
+3FD 28B 28B 28B 28B 28B 28B 28B 28B 28B 28B 3FC
+3FD 29C 28B 28B 29B 29B 28B 28B 2A6 2A6 28B 3FC
+3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB
 ''', '''
-284 284 286 287 284 284 296 297 284 285
-. . . . . . . . . .
-''')], make=P)
+2A0 284 284 284 286 287 284 296 297 284 285 2A6
+2A8 . . . . . . . . . . 2AE
+2B0 . . . . . . . . . . 2B6
+. . . . . . . . . . . .
+. . . . . . . . . . . .
+. . . . . . . . . . . .
+2D0 . . . . . . . . . . .
+2D8 . . . . . . . . . . .
+2E0 . . . . . . . . . . .
+. . . . F18 F19 . . . . . .
+''')], make=lambda n: void_black(P(n)))

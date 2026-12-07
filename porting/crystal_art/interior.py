@@ -391,3 +391,40 @@ def only_colors(rule, colors):
                     o[x, y] = p[x, y]
         return out, None
     return f
+
+
+def straddle(left, right):
+    """A square centred on the seam between two: left's right half beside
+    right's left half (FireRed's door mat is drawn across three squares; two
+    of these make it two squares wide, Crystal's exit)."""
+    def f(ctx):
+        lb, _ = _layers(left, ctx)
+        rb, _ = _layers(right, ctx)
+        out = lb.copy()
+        out.paste(lb.crop((8, 0, 16, 16)), (0, 0))
+        out.paste(rb.crop((0, 0, 8, 16)), (8, 0))
+        return out, None
+    return f
+
+
+# the rooms' void (Crystal's black, quadrant 0x280, the border around every
+# interior) as the game draws it; FireRed's is pure black
+VOID_RGB = (56, 56, 56)
+
+
+def void_black(rule):
+    """rule with FireRed's pure black drawn in the rooms' own void colour, so
+    frame pieces (slanted wall corners, the door frame under the mat) run
+    into the border around the room without a seam."""
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        for im in (b, t):
+            if im is None:
+                continue
+            p = im.load()
+            for y in range(16):
+                for x in range(16):
+                    if p[x, y][3] >= 128 and p[x, y][:3] == (0, 0, 0):
+                        p[x, y] = VOID_RGB + (255,)
+        return b, t
+    return f

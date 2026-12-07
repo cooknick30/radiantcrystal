@@ -456,6 +456,17 @@ class EdgeContext:
                         out[y + PAD][x + PAD] = og[oy][ox]
         for y in range(H):
             out[y + PAD][PAD:PAD + W] = g[y]
+        # interiors whose art has a frame (art.CEIL): the ring of squares
+        # around the map, drawn by the game from the layout's frame.bin
+        # (fieldmap.c): the upper half of FireRed's two-square back wall
+        # above the map, side walls beside it, the door frame below it
+        if not self.conns.get(lay_id) and crystal_art.has_ceiling(base_of(ts)):
+            for x in range(-1, W + 1):
+                out[PAD - 1][PAD + x] = crystal_art.CEIL
+                out[PAD + H][PAD + x] = crystal_art.BOTTOM
+            for y in range(H):
+                out[PAD + y][PAD - 1] = crystal_art.SIDE_L
+                out[PAD + y][PAD + W] = crystal_art.SIDE_R
         return out
 
     def border_field(self, lay_id):
@@ -727,7 +738,8 @@ class TilesetBuilder:
                 if isinstance(rule, crystal_art.Jump):
                     r = (X['ctx'].render(rule.rule) if rule.rule else X['art'][i]), rule.behavior
                 else:
-                    r = X['ctx'].render(rule), X['attrs'][i]
+                    # the ceiling row (art.CEIL) has no Crystal quadrant behind it
+                    r = X['ctx'].render(rule), (X['attrs'][i] if i < len(X['attrs']) else 'MB_NORMAL')
         cache[(label, q)] = r
         return r
 
@@ -756,7 +768,9 @@ class TilesetBuilder:
                 if field is None:
                     continue
                 ng = crystal_art.variant_names(base, field)
-                sq = [[self.square(base, v, ng[y][x][1] if ng[y][x] else None) if v >= NUM_METATILES_IN_PRIMARY else None
+                # a frame square no chooser names keeps the border: no metatile
+                sq = [[self.square(base, v, ng[y][x][1] if ng[y][x] else None)
+                       if v >= NUM_METATILES_IN_PRIMARY and (ng[y][x] or v not in crystal_art.FRAME) else None
                        for x, v in enumerate(row)] for y, row in enumerate(field)]
                 got |= {q for row in sq for q in row if q}
                 if keep:

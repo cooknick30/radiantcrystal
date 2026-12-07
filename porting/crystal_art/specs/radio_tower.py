@@ -7,7 +7,7 @@ from interior import Wall
 from office import cols, stack, refloor
 
 S = FR('frlg_silph_co.png')
-W = Wall(S, 0x330, 0x338)
+W = Wall(S, 0x330, 0x338, top=(0, 1, 2, 5))
 FLOOR, SHADE = S(0x334), S(0x335)
 STUDIO = S(0x281)                         # olive slat floor (studio rooms)
 TOP, BODY, BOT = range(12, 16), range(0, 6), range(0, 6)

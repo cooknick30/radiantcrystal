@@ -17,6 +17,18 @@
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
+#include "constants/layouts.h"
+
+// Interior maps converted from Crystal have one-square back walls; FireRed's
+// are two squares tall, and its rooms have side walls and a door frame
+// around them. A layout listed here gets a frame of squares drawn around it
+// in place of the border: the row above it (the upper half of the back
+// wall), the columns beside it and the row below it (porting/crystal_art:
+// the specs' frame art, written by rebuild.py). The frame is outside the
+// map, so it is never walkable, like the border it replaces. It is only in
+// gBackupMapLayout, which the game rebuilds on every map load, and never in
+// save data.
+#include "data/layout_frames.h"
 
 struct ConnectionFlags
 {
@@ -43,6 +55,7 @@ static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
+static void InitBackupMapLayoutFrame(u16 layoutId, int width, int height);
 static void ClearSavedMapView(void);
 
 struct MapHeader const *const GetMapHeaderFromConnection(struct MapConnection *connection)
@@ -102,6 +115,39 @@ static void InitMapLayoutData(struct MapHeader *mapHeader)
     {
         InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
         InitBackupMapLayoutConnections(mapHeader);
+        InitBackupMapLayoutFrame(mapHeader->mapLayoutId, mapLayout->width, mapLayout->height);
+    }
+}
+
+static void SetFrameSquare(u16 *dest, u16 metatileId)
+{
+    if (metatileId != METATILE_ID_UNDEFINED)
+        *dest = metatileId | METATILE_COLLISION_MASK;
+}
+
+static void InitBackupMapLayoutFrame(u16 layoutId, int width, int height)
+{
+    u32 i;
+    int x, y;
+    const u16 *ring;
+    // the map starts 7 squares in (InitBackupMapLayoutData)
+    u16 *topLeft = gBackupMapLayout.map + gBackupMapLayout.width * (7 - 1) + (7 - 1);
+    u16 *bottomLeft = gBackupMapLayout.map + gBackupMapLayout.width * (7 + height) + (7 - 1);
+
+    for (i = 0; i < ARRAY_COUNT(sLayoutFrames); i++)
+    {
+        if (sLayoutFrames[i].layoutId != layoutId || sLayoutFrames[i].ring == NULL)
+            continue;
+        ring = sLayoutFrames[i].ring;
+        for (x = 0; x < width + 2; x++)
+            SetFrameSquare(&topLeft[x], *ring++);
+        for (x = 0; x < width + 2; x++)
+            SetFrameSquare(&bottomLeft[x], *ring++);
+        for (y = 1; y <= height; y++)
+            SetFrameSquare(&topLeft[gBackupMapLayout.width * y], *ring++);
+        for (y = 1; y <= height; y++)
+            SetFrameSquare(&topLeft[gBackupMapLayout.width * y + width + 1], *ring++);
+        return;
     }
 }
 

@@ -19,6 +19,7 @@ report of everything that still needs a person to port to
 porting/crystal_port/reports/<Map>.md.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -768,6 +769,13 @@ class TilesetBuilder:
                     need[label].add(mine)
                     a, b = find((label, mine)), find((olabel, q))
                     parent[a] = b
+        # map scripts (Crystal's changeblock) put plain quadrant q at metatile
+        # id q: pin those squares to that slot, packed even if no map shows them
+        pins = self._script_pins(lays)
+        for label, ids in pins.items():
+            base = self.base_of(label)
+            for i in ids:
+                need.setdefault(label, set()).add(('b', base, i))
         groups = {}
         for label, items in need.items():
             for q in items:
@@ -775,7 +783,20 @@ class TilesetBuilder:
         taken = {label: set() for label in need}
         slot = {}
         order_key = lambda g: (-len(g), sorted((l,) + tuple(str(v) for v in q) for l, q in g))  # noqa: E731
-        for g in sorted(groups.values(), key=order_key):
+        def pin_of(g):
+            got = {i - NUM_METATILES_IN_PRIMARY for l, q in g if q[0] == 'b'
+                   for i in pins.get(l, ()) if q == ('b', self.base_of(l), i)}
+            if len(got) > 1:
+                raise SystemExit(f'squares tied across a connection need different script ids: {sorted(got)}')
+            return got.pop() if got else None
+        pinned = [(pin_of(g), g) for g in groups.values()]
+        for k, g in sorted(((k, g) for k, g in pinned if k is not None), key=lambda kg: kg[0]):
+            if any(k in taken[l] for l, _ in g):
+                raise SystemExit(f'script metatile id {k + NUM_METATILES_IN_PRIMARY:#x} pinned twice in one tileset')
+            for l, q in g:
+                slot[(l, q)] = k
+                taken[l].add(k)
+        for g in sorted((g for k, g in pinned if k is None), key=order_key):
             k = 0
             while any(k in taken[l] for l, _ in g):
                 k += 1
@@ -794,6 +815,25 @@ class TilesetBuilder:
             plans[label] = ([q or first for q in order],
                             {q: NUM_METATILES_IN_PRIMARY + slot[(label, q)] for q in items})
         return plans
+
+    def _script_pins(self, lays):
+        """{tileset label: {metatile id}} that map scripts set with setmetatile."""
+        label_of = {l['id']: l['secondary_tileset'] for l in lays}
+        pins = {}
+        for f in sorted(glob.glob(self.repo.p('data/maps/*/map.json'))):
+            m = json.load(open(f))
+            label = label_of.get(m.get('layout'))
+            sc = os.path.join(os.path.dirname(f), 'scripts.inc')
+            if not label or not os.path.exists(sc):
+                continue
+            for v in re.findall(r'setmetatile\s+\w+\s*,\s*\w+\s*,\s*(\w+)', open(sc).read()):
+                try:
+                    i = int(v, 0)
+                except ValueError:
+                    continue
+                if i >= NUM_METATILES_IN_PRIMARY:
+                    pins.setdefault(label, set()).add(i)
+        return pins
 
     def edges(self):
         if not hasattr(self, '_edges'):

@@ -129,4 +129,4 @@ F2D0 . . . . . . . . . . .
 F2D8 . . . . . . . . . . .
 F2E0 . . . . . . . . . . .
 . . . . F18 F19 . . . . . .
-''')], make=lambda n: void_black(P(n)))
+''')], make=lambda n: void_black(P(n)), keep=(0x280,))

@@ -223,3 +223,59 @@ def narrow(left, right):
         out.paste(rb.crop((8, 0, 16, 16)), (8, 0))
         return out, None
     return f
+
+
+def tone(rule, dark, light, gamma=1.0):
+    """Recolour a rule onto a dark..light ramp by brightness (absolute, so
+    tiles toned alike keep their relative shading). Alpha is kept."""
+    def f(ctx):
+        out = []
+        for im in _layers(rule, ctx):
+            if im is not None:
+                p = im.load()
+                for y in range(16):
+                    for x in range(16):
+                        r, g, b, a = p[x, y]
+                        k = ((r * 3 + g * 6 + b) / 2550) ** gamma
+                        p[x, y] = tuple(int(dark[i] + (light[i] - dark[i]) * k) for i in range(3)) + (a,)
+            out.append(im)
+        return tuple(out)
+    return f
+
+
+def boxes(rule, rects):
+    """Fill rectangles [(x0, y0, x1, y1, (r, g, b))] (inclusive) on the bottom layer."""
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        p = b.load()
+        for x0, y0, x1, y1, c in rects:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    p[x, y] = tuple(c) + (255,)
+        return b, t
+    return f
+
+
+def key_out(rule, colors):
+    """rule with the given (r, g, b) colours made transparent (to lay a piece
+    from one sheet over another sheet's floor with art.over)."""
+    colors = set(colors)
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        p = b.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][:3] in colors:
+                    p[x, y] = (0, 0, 0, 0)
+        return b, t
+    return f
+
+
+def solid(color):
+    """A flat 16x16 square."""
+    from PIL import Image
+
+    def f(ctx):
+        return Image.new('RGBA', (16, 16), tuple(color) + (255,)), None
+    return f

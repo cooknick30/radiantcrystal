@@ -17,6 +17,7 @@ import math
 import os
 import random
 import struct
+import sys
 
 from PIL import Image
 
@@ -250,6 +251,8 @@ def _pack_tight(pending, remap, held, link):
             x = next((x for x in sorted({remap.get(c, c) for c in held}) if x in link), None)
             if x is None:
                 return
+            if os.environ.get('PACK_DEBUG'):
+                print('  follow %s -> %s' % (x, link[x]), file=sys.stderr)
             for c in list(freq):
                 if remap.get(c, c) == x:
                     remap[c] = link[x]
@@ -260,9 +263,10 @@ def _pack_tight(pending, remap, held, link):
     merges = 0
     while cost:
         live = {remap.get(c, c) for c in held}
-        used = {}
+        used, was = {}, {}
         for c, f in freq.items():
             used[remap.get(c, c)] = used.get(remap.get(c, c), 0) + f
+            was.setdefault(remap.get(c, c), []).append(c)
         best = None
         for bi, b in enumerate(bins):
             if len(b) <= _CAPS[bi]:
@@ -270,18 +274,27 @@ def _pack_tight(pending, remap, held, link):
             cols = sorted(b)
             for i, x in enumerate(cols):
                 for y in cols[i + 1:]:
-                    # the fewer tiles change colour, and the less, the better
-                    d = _dist(x, y) * min(used[x], used[y]) ** 0.5
+                    keep, drop = (x, y) if used[x] >= used[y] else (y, x)
+                    if drop in live and keep not in live:
+                        keep, drop = drop, keep     # a square the next map shows too keeps its colour
+                    # The less the colour changes the better, and the fewer
+                    # tiles change with it; how far it moves counts most, so
+                    # that a rare but distinct colour (the red stripes of
+                    # Sprout Tower's roof) is not the first to go.
+                    # Measured from the colours the art has, not from what
+                    # earlier merges made of them: or a colour drifts away
+                    # in small steps (a cream gable into the tan of its roof).
+                    d = max(_dist(c, keep) for c in was[drop]) * used[drop] ** 0.25
                     if x in KEEP_COLORS or y in KEEP_COLORS:
                         d *= 4          # rocks and cliffs keep their shading
                     if x in live and y in live:
                         d *= 2          # both show at a map edge: every tileset has to follow
                     if best is None or d < best[0]:
-                        best = (d, x, y)
-        _, x, y = best
-        keep, drop = (x, y) if used[x] >= used[y] else (y, x)
-        if drop in live and keep not in live:
-            keep, drop = drop, keep     # a square the next map shows too keeps its colour
+                        best = (d, keep, drop)
+        _, keep, drop = best
+        if os.environ.get('PACK_DEBUG'):
+            print('  merge %s -> %s  dist %.1f  tiles %d / %d%s' % (drop, keep, _dist(keep, drop), used[drop], used[keep],
+                  '  (edge)' if drop in live else ''), file=sys.stderr)
         for c in list(freq):
             if remap.get(c, c) == drop:
                 remap[c] = keep
@@ -394,7 +407,13 @@ def build(out_dir, primary, metatiles, behaviors, shared=(), tight=False, link=N
             for sig in b + (t or []):
                 if sig in pending:
                     held.update(c for c in sig if c is not None)
+        if os.environ.get('PACK_DEBUG'):
+            print('pack', out_dir, file=sys.stderr)
         pals, merges, edge = _pack_tight(pending, remap, held, {} if link is None else link)
+        if os.environ.get('PACK_DEBUG'):
+            for c in sorted(freq):
+                if remap.get(c, c) != c:
+                    print('  remap %s -> %s  tiles %d' % (c, remap[c], freq[c]), file=sys.stderr)
     else:
         pals = try_pack()
     while pals is None:

@@ -829,7 +829,12 @@ void sub_80885C4(u8 a1)
             srci = (y + r8) * 15 + r9;
             src = &mapView[srci + i];
             dest = &gBackupMapData[x0 + desti + j];
-            *dest = *src;
+            // A square the old map left undefined was drawn with its own
+            // border block. On this map that square already holds the old
+            // map's border id (FillBordersOfNearestMaps): keep it, or the
+            // square would turn into this map's border at the step.
+            if ((*src & METATILE_ID_MASK) != METATILE_ID_UNDEFINED)
+                *dest = *src;
             i++;
             j++;
         }
@@ -931,7 +936,13 @@ bool8 CameraMove(int x, int y)
     int old_x, old_y;
     gCamera.active = FALSE;
     direction = GetPostCameraMoveMapBorderId(x, y);
-    if (direction + 1 <= 1)
+    connection = NULL;
+    if (direction + 1 > 1)
+        connection = sub_8088950(direction, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+    // No map lies that way: the squares past the maps are filled in now
+    // (FillBordersOfNearestMaps) and no longer read as undefined, so a move
+    // that ignores walls could come here with no connection to cross.
+    if (connection == NULL)
     {
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
@@ -942,7 +953,6 @@ bool8 CameraMove(int x, int y)
         ClearMirageTowerPulseBlendEffect();
         old_x = gSaveBlock1Ptr->pos.x;
         old_y = gSaveBlock1Ptr->pos.y;
-        connection = sub_8088950(direction, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
         sub_80887F8(connection, direction, x, y);
         LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
         gCamera.active = TRUE;

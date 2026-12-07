@@ -424,11 +424,17 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=(), tops=None)
             if (not _tree(c2.at(0, 0), trees) or not _tree(c2.at(px, 0), trees)
                     or cell.at(px, 0) not in (quads_set if tops is None else tops)):
                 return name
+            if getattr(c2.at(0, 0), 'border', False) and cell.at(px, 0) not in quads:
+                return name                         # tips_over() gives its half no tip over a border tree
             k, d, _ = _column(c2, trees, -px)
             if c2.outside(0, d + 1):                # runs off the map bottom: row parity
                 if c2.y % 2:
                     return name
             elif d % 2 == 0 and d:                  # that column starts with its own tip
+                return name
+            elif d == 0 and cell.at(px, 0) not in quads:
+                # a one-row tree is pointed only with canopy over both its
+                # halves (forest()): half a tip beside a cut tree, say, is none
                 return name
             return '%s|tip%s' % ((name if keep else None) or '', s)
         art = dict(oart)

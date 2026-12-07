@@ -78,19 +78,30 @@ def _fence(cell):
         top -= 1
     while b(0, bottom + 1):
         bottom += 1
+    rows = [top, bottom] + list(range(top + 1, bottom))
+    # A column that runs on into the next map: each map sees only the six
+    # rows of the other beside the join, so those twelve rows set the side
+    # (nearest the join first), or the rail would jog at the join.
+    join = next((dy for dy in range(top, bottom) if cell.own(0, dy) != cell.own(0, dy + 1)), None)
+    if join is not None:
+        rows = sorted(range(max(top, join - 5), min(bottom, join + 6) + 1), key=lambda dy: (abs(2 * (dy - join) - 1), dy))
     side = 'L'
-    for dy in [top, bottom] + list(range(top + 1, bottom)):
+    for dy in rows:
         if b(1, dy) != b(-1, dy):
             side = 'L' if b(1, dy) else 'R'
             break
     if up and down:
-        return 'rail' + side
+        # a row that ends at the column: the rail runs through a pair of posts
+        # there, so the row joins it (not where two columns stand side by side)
+        tee = (e and not b(1, -1) and not b(1, 1)) or (w and not b(-1, -1) and not b(-1, 1))
+        return ('tee' if tee else 'rail') + side
     return ('top' if down else 'bottom') + ('' if e or w else 'end') + side
 
 
 VARIANTS[0x2A5] = (_fence, {
     'in': GRASS,
     'railL': G(0x0F4), 'railR': G(0x0F5),
+    'teeL': over(G(0x0EC), toponly(G(0x0FC))), 'teeR': over(G(0x0ED), toponly(G(0x0FD))),
     'topL': G(0x0EC), 'topR': G(0x0ED), 'topendL': G(0x0EF), 'topendR': G(0x0EE),
     'bottomL': G(0x0FC), 'bottomR': G(0x0FD), 'bottomendL': G(0x0F7), 'bottomendR': G(0x0F6),
 })
@@ -300,31 +311,49 @@ ground_variants(VARIANTS, RULES, {0x297, 0x29B, 0x283, 0x284, 0x287, 0x303, 0x30
 
 # A fence rail between grass and path: each side of the rail gets its own
 # ground, so the line between the two runs under the rail and not beside it.
+from art import Cell  # noqa: E402
+
+
 def _rail_grounds():
     oc, oart = VARIANTS[0x2A5]
 
-    def kind(q):
-        return 'd' if q in _KDIRTY else 'g' if q in GRASSY else None
+    def kind(cell, dx):
+        """The ground of the square beside a rail: 'd' path, 'g' grass, None as here."""
+        q = cell.at(dx, 0)
+        c2 = Cell(cell.grid, cell.W, cell.H, cell.x + dx, cell.y)
+        if q in BOLLARD:                # two rails side by side: path between them if either has it
+            n = oc(c2)
+            return 'd' if n and 'dirt' in n.split('|') else None
+        if q in _KDIRTY:
+            return 'd'
+        if q in GRASSY:
+            return 'g'
+        v = VARIANTS.get(q)             # a brown bollard row on the path, say
+        n = v[0](c2) if v else None
+        return 'd' if n and 'dirt' in n.split('|') else None
 
     def choose(cell):
         name = oc(cell)
-        if name and name.startswith('rail') and not cell.outside(-1, 0) and not cell.outside(1, 0):
-            kl, kr = kind(cell.at(-1, 0)), kind(cell.at(1, 0))
-            if kl and kr and kl != kr:
-                return name.split('|')[0] + '|' + kl + kr
+        piece = name.split('|')[0] if name else ''
+        if piece[-1:] in ('L', 'R') and not cell.outside(-1, 0) and not cell.outside(1, 0):
+            own = 'd' if 'dirt' in name.split('|') else 'g'
+            kl, kr = kind(cell, -1) or own, kind(cell, 1) or own
+            if kl != kr:
+                return piece + '|' + kl + kr
         return name
 
-    def split(side, left, right):
+    def split(piece, left, right):
         def f(ctx):
             b = left(ctx)[0].convert('RGBA').copy()
-            x = 4 if side == 'L' else 12            # under the rail
+            x = 4 if piece[-1] == 'L' else 12       # under the rail
             b.paste(right(ctx)[0].convert('RGBA').crop((x, 0, 16, 16)), (x, 0))
-            return b, oart['rail' + side](ctx)[1]
+            return b, oart[piece](ctx)[1]
         return f
     art = dict(oart)
-    for side in 'LR':
-        art['rail%s|gd' % side] = split(side, GRASS, PATH)
-        art['rail%s|dg' % side] = split(side, PATH, GRASS)
+    for piece in oart:
+        if '|' not in piece and piece[-1] in 'LR':
+            art[piece + '|gd'] = split(piece, GRASS, PATH)
+            art[piece + '|dg'] = split(piece, PATH, GRASS)
     VARIANTS[0x2A5] = (choose, art)
 
 

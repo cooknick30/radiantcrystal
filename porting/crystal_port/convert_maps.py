@@ -361,6 +361,52 @@ def square_ids(ts, grid):
     return out
 
 
+_SOURCE_QUADS = {}
+
+
+def source_squares(c, info):
+    """A map's squares as Crystal has them: rows of (quadrant id, wall and
+    elevation bits), the way MapConverter.convert() writes a layout. The
+    rebuild reads map.bin back into quadrants, so this is what tells a square
+    that was once written wrongly from a right one."""
+    if info.tileset not in _SOURCE_QUADS:
+        ts = c.tileset(info.tileset)
+        meta, coll = ts['metatiles'], ts['collision']
+        index, blocks = {}, []
+        for b in range(len(meta) // 16):
+            blk = meta[b * 16:b * 16 + 16]
+            cl = coll[b] if b < len(coll) else ['WALL'] * 4
+            quads = []
+            for qi, (qx, qy) in enumerate(((0, 0), (2, 0), (0, 2), (2, 2))):
+                key = (tuple(blk[(qy + dy) * 4 + qx + dx] for dy in (0, 1) for dx in (0, 1)), cl[qi])
+                _, solid, elev = collision(cl[qi])
+                quads.append((NUM_METATILES_IN_PRIMARY + index.setdefault(key, len(index)),
+                              ((1 if solid else 0) << 10) | (elev << 12)))
+            blocks.append(quads)
+        _SOURCE_QUADS[info.tileset] = blocks
+    blocks = _SOURCE_QUADS[info.tileset]
+    data = c.blocks(info)
+    out = [[None] * (info.width * 2) for _ in range(info.height * 2)]
+    for by in range(info.height):
+        for bx in range(info.width):
+            b = data[by * info.width + bx]
+            if b >= len(blocks):
+                b = 0
+            for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
+                out[by * 2 + dy][bx * 2 + dx] = blocks[b][qi]
+    return out
+
+
+def checked(ids, what):
+    """ids, after making sure each fits the 10 bits a map square has for it:
+    a larger one would run into the wall bit and draw a primary metatile."""
+    for row in ids:
+        for n in row:
+            if not 0 <= n < NUM_METATILES_IN_PRIMARY + MAX_SECONDARY:
+                raise SystemExit(f'{what}: metatile id {n:#x} does not fit a map square')
+    return ids
+
+
 def variant_grid_in_context(ts, lay, edges, base_of):
     """Metatile ids for a whole layout, choosing variants with the border
     blocks and connected maps around it in view. Returns (map grid, border)."""
@@ -378,7 +424,7 @@ def variant_grid(ts, grid):
     into Crystal quadrants with the tileset's variants.txt as last built."""
     to_base = ts.get('old_variants', {})
     ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
-    new = square_ids(ts, ids)
+    new = checked(square_ids(ts, ids), ts['label'])
     return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
 
 
@@ -446,8 +492,9 @@ class EdgeContext:
         function (from base, to base, square) -> square or None, is set."""
         g, border, ts = self.grids[lay_id]
         H, W = len(g), len(g[0])
-        out = [[BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0 for x in range(-PAD, W + PAD)]
-               for y in range(-PAD, H + PAD)]
+        out = crystal_art.Field([BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0
+                                 for x in range(-PAD, W + PAD)] for y in range(-PAD, H + PAD))
+        out.pad = PAD
         for d, off, other in self.conns.get(lay_id, []):
             og, _, ots = self.grids.get(other, (None, None, None))
             if not og:
@@ -887,28 +934,67 @@ class TilesetBuilder:
             base = self.base_of(label)
             for i in ids:
                 need.setdefault(label, set()).add(('b', base, i))
-        # variants of one Crystal quadrant that come out drawn the same (a dirt
-        # rim hidden under a roof top, say) share one slot. Only squares that
-        # no connection ties to another tileset and no script pins, so a slot
-        # never has to show two different pictures, and only within one
-        # quadrant, so map.bin still reads back to the right Crystal square.
+        # squares of one tileset that come out drawn the same share one slot:
+        # variants of a Crystal quadrant (a dirt rim hidden under a roof top,
+        # say), a variant that looks like the plain quadrant, and a
+        # neighbour's square that this tileset draws just like its own. Two
+        # groups of tied squares are joined only if no tileset then has to
+        # show two different pictures in the slot, no two script pins meet,
+        # and a tileset's own squares in it are of one Crystal quadrant, so
+        # map.bin still reads back to the right Crystal square.
         # Outdoor tilesets only: they are the ones near the 384 limit, and the
         # interiors keep their slots (and so their files) as they were.
-        pinned_sq = {(l, ('b', self.base_of(l), i)) for l, ids in pins.items() for i in ids}
+        pin_id = {(l, ('b', self.base_of(l), i)): i for l, ids in pins.items() for i in ids}
+
+        def picture(label, q):
+            (b, t), beh = self._art(label, q)
+            return (beh, b.convert('RGBA').tobytes(),
+                    None if t is None else (t.convert('RGBA').tobytes(), bool(t.info.get('above'))))
+
+        def facts(label, q):
+            """(picture, own Crystal quadrant or None, script pin or None)"""
+            cache = self.__dict__.setdefault('_factc', {})
+            if (label, q) not in cache:
+                own = (q[1], q[2]) if q[0] != 'o' and q[1] == self.base_of(label) else None
+                cache[(label, q)] = (picture(label, q), own, pin_id.get((label, q)))
+            return cache[(label, q)]
+
+        members = {}
         for label, items in need.items():
+            for q in items:
+                members.setdefault(find((label, q)), []).append((label, q))
+        outdoor = {r: all('Out' in str(l) for l, _ in g) for r, g in members.items()}
+
+        def joinable(ga, gb):
+            pic, own, pin = {}, {}, set()
+            for l, q in ga + gb:
+                p, o, k = facts(l, q)
+                if pic.setdefault(l, p) != p:
+                    return False
+                if o is not None and own.setdefault(l, o) != o:
+                    return False
+                if k is not None:
+                    pin.add(k)
+            return len(pin) <= 1
+
+        for label in sorted(need, key=str):
             if 'Out' not in str(label):
                 continue
-            seen = {}
-            for q in sorted(items, key=lambda q: tuple(str(v) for v in q)):
-                if q[0] != 'v' or (label, q) in parent or (label, q) in pinned_sq:
+            kept = {}       # picture -> roots of the groups that show it here
+            for q in sorted(need[label], key=lambda q: tuple(str(v) for v in q)):
+                r = find((label, q))
+                if not outdoor[r]:
                     continue
-                (b, t), beh = self._art(label, q)
-                key = (q[1], q[2], beh, b.convert('RGBA').tobytes(),
-                       None if t is None else (t.convert('RGBA').tobytes(), bool(t.info.get('above'))))
-                if key in seen:
-                    parent[find((label, q))] = find((label, seen[key]))
+                roots = kept.setdefault(facts(label, q)[0], [])
+                if r in roots:
+                    continue
+                for o in roots:
+                    if joinable(members[o], members[r]):
+                        parent[r] = o
+                        members[o] += members.pop(r)
+                        break
                 else:
-                    seen[key] = q
+                    roots.append(r)
         groups = {}
         for label, items in need.items():
             for q in items:
@@ -949,7 +1035,10 @@ class TilesetBuilder:
                 raise SystemExit(f'{label}: {n} metatiles with shared squares exceed {MAX_SECONDARY}')
             order = [None] * n
             # squares that share a slot: always the same one names it (variants.txt)
-            for q in sorted(items, key=lambda q: tuple(str(v) for v in q), reverse=True):
+            # (one of the tileset's own squares if it has any there, so map.bin reads back)
+            base = self.base_of(label)
+            for q in sorted(items, key=lambda q: (q[0] == 'o' or q[1] != base, tuple(str(v) for v in q)),
+                            reverse=True):
                 order[slot[(label, q)]] = q
             first = next((q for q in order if q), None)
             plans[label] = ([q or first for q in order],
@@ -1198,7 +1287,7 @@ class MapConverter:
                                 'Cut is wired up')
 
         # grid holds Crystal quadrant ids here, not a built map's metatile ids
-        quads = square_ids(ts, [[e & 0x3FF for e in row] for row in grid])
+        quads = checked(square_ids(ts, [[e & 0x3FF for e in row] for row in grid]), label)
         grid = [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, quads)]
 
         layout_dir = r.p('data/layouts', dest)
@@ -1208,7 +1297,7 @@ class MapConverter:
                 f.write(struct.pack('<%dH' % W, *row))
         with open(os.path.join(layout_dir, 'border.bin'), 'wb') as f:
             bq = [entry(info.border_block, qi) for qi in range(4)]
-            bn = square_ids(ts, [[e & 0x3FF for e in bq]])[0]
+            bn = checked(square_ids(ts, [[e & 0x3FF for e in bq]]), label)[0]
             f.write(struct.pack('<4H', *((e & ~0x3FF) | n for e, n in zip(bq, bn))))
 
         layout_id = 'LAYOUT_' + info.const

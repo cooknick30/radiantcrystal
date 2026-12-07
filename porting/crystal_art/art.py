@@ -265,9 +265,19 @@ def region(rules, name, col, row, grid, under=None):
 # writer swaps it in wherever chooser(cell) returns that name. Scripts that
 # set a metatile by Crystal block still get the plain index.
 
+class Field(list):
+    """A map's grid with `pad` squares of what lies around it on every side."""
+    pad = 0
+
+
 class Cell:
     def __init__(self, grid, W, H, x, y):
         self.grid, self.W, self.H, self.x, self.y = grid, W, H, x, y
+
+    def own(self, dx, dy):
+        """Is the neighbour a square of the map itself (not of what lies around it)?"""
+        pad = getattr(self.grid, 'pad', 0)
+        return pad <= self.x + dx < self.W - pad and pad <= self.y + dy < self.H - pad
 
     def at(self, dx, dy):
         """Base metatile index of a neighbour (clamped at the map edge)."""
@@ -434,7 +444,8 @@ def _translated(base, chooser):
     """Run a parent tileset's chooser on this tileset's grid, seen as parent ids."""
     def f(cell):
         mapping = _inherit[base][1]
-        grid = [[mapping.get(v, -1) for v in row] for row in cell.grid]
+        grid = Field([mapping.get(v, -1) for v in row] for row in cell.grid)
+        grid.pad = getattr(cell.grid, 'pad', 0)
         return chooser(Cell(grid, cell.W, cell.H, cell.x, cell.y))
     return f
 

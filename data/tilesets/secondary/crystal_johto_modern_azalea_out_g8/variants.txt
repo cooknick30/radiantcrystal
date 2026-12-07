@@ -1,225 +1,205 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 281 base
-281 286 UL johto
-282 286 ULE johto
-283 286 UR johto
-284 287 BLE johto
-285 287 BR johto
-286 287 LL johto
-287 287 LLE johto
-288 287 LR johto
-289 2CE base
-28A 281 0001 johto
-28B 2AB gym_1_0|dirt
-28C 2AD gym_1_1
-28D 29D mart03|dirt
-28E 28D base
-28F 293 base
-290 294 base
-291 2A1 base
-292 280 base
-293 283 base
-294 289 base
-295 28A base
-296 28C base
-297 2A2 base
-298 2D2 base
-299 28E base
-29A 2D0 base
-29B 2A3 base
-29C 2A4 base
-29D 290 base
-29E 295 base
-29F 297 base
-2A0 29A base
-2A1 29E base
-2A2 29F base
-2A3 2A6 base
-2A4 2AB base
-2A5 2AC base
-2A6 2B3 base
-2A7 291 base
-2A8 292 base
-2A9 2A7 base
-2AA 2A8 base
-2AB 2A9 base
-2AC 2B6 base
-2AD 2B4 base
-2AE 2B7 base
-2AF 2D8 base
-2B0 28C base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B1 2D4 base
-2B2 2D6 base
-2B3 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B4 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B5 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B6 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B7 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B8 281 0001
-2B9 28D base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2BA 281 0100
-2BB 28E base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2BC 282 g00
-2BD 282 g01
-2BE 282 g10
-2BF 282 g11
-2C0 286 UL
-2C1 286 ULE
-2C2 286 UR
-2C3 286 URE
-2C4 287 BLE
-2C5 287 BR
-2C6 287 LL
-2C7 287 LLE
-2C8 287 LR
-2C9 287 LRE
-2CA 291 rockd.d.d.d
-2CB 292 rockd.d.d.d
-2CC 293 rockd.d.d.d
-2CD 294 rockd.d.d.d
-2CE 296 dirt
-2CF 300 dirt
-2D0 2AD base
-2D1 2AF base
-2D2 2E0 base
-2D3 2E8 base
-2D4 2E9 base
-2D5 2F3 base
-2D6 290 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2D7 2AA base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2D8 300 base johto
-2D9 301 base
-2DA 302 base
-2DB 304 base
-2DC 307 base
-2DD 28B dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2DE 28F dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2DF 292 rockd.d.d.d johto
-2E0 293 rockd.d.d.d johto
-2E1 294 rockd.d.d.d johto
-2E2 295 rockd.d.d.d johto
-2E3 2FC dirt johto
-2E4 2FD dirt johto
-2E5 2FF dirt johto
-2E6 280 |tipL
-2E7 281 0101
-2E8 281 1000
-2E9 281 |tipL
-2EA 281 |tipR
-2EB 283 |tipL
-2EC 283 |tipR
-2ED 287 BL
-2EE 287 BRE
-2EF 28A |tipR
-2F0 28F dirt
-2F1 293 rockd.d.d.d|tipL
-2F2 293 |tipL
-2F3 294 rockd.d.d.d|tipR
-2F4 294 |tipR
-2F5 295 |tipL
-2F6 296 dirt|tipL
-2F7 296 dirt|tipR
-2F8 296 sea
-2F9 299 dirt
-2FA 29D dirt
-2FB 2A0 dirt
-2FC 2A3 |tipL
-2FD 2A4 |tipL
-2FE 2A4 |tipR
-2FF 2A6 |tipR
-300 2A7 |tipR
-301 2B0 dirt
-302 2D2 grass
-303 2D9 jumpS
-304 2D9 lgw|jumpS
-305 2EC shore41
-306 2EC shore51
-307 2ED shore11
-308 2EE shore40
-309 2EF shore05
-30A 2F0 shore04
-30B 2F0 shore14
-30C 2FC shore90
-30D 301 dirt
-30E 302 dirt
-30F 307 dirt
-310 307 dirt|tipL
-311 307 dirt|tipR
-312 307 |tipL
-313 309 dirt
-314 2F4 base
-315 2F5 base
-316 2F6 base
-317 2F7 base
-318 2F8 base
-319 300 base
-31A 303 base
-31B 305 base
-31C 306 base
-31D 309 base
-31E 30B base
-31F 281 0000/ne
-320 281 0000/nw
-321 281 0000/se
-322 281 0000/sw
-323 281 0010
-324 281 0010|tipL
-325 281 1001
-326 281 1010
-327 282 g01|tipL
-328 282 g11|tipR
-329 286 BL
-32A 286 BR
-32B 286 single
-32C 287 single
-32D 28B dirt
-32E 291 rockd.g.d.g
-32F 293 rockd.g.d.g
-330 294 rockd.g.d.g
-331 299 mart12|dirt
-332 299 mart22|dirt
-333 299 pc12|dirt
-334 299 pc22|dirt
-335 2A0 mart33|dirt
-336 2A0 pc33|dirt
-337 2A1 dirt
-338 2A2 dirt
-339 2A3 gym_0_3|dirt
-33A 2A4 gym_1_3
-33B 2A4 gym_3_3
-33C 2A4 gym_4_3
-33D 2A5 dirt
-33E 2A6 gym_5_3|dirt
-33F 2A7 gym_2_3
-340 2A9 gym_3_2
-341 2AA dirt
-342 2AA gym_0_0|dirt
-343 2AC gym_0_1|dirt
-344 2AE dirt
-345 2AE gym_5_0|dirt
-346 2AF gym_5_1
-347 2B0 mart02|dirt
-348 2B0 pc02|dirt
-349 2B1 mart32|dirt
-34A 2B1 pc32
-34B 2B2 pc23|dirt
-34C 2B3 gym_0_2|dirt
-34D 2B4 gym_1_2
-34E 2B5 gym_2_2
-34F 2B6 gym_4_2
-350 2B7 gym_5_2
-351 2CE |tipL
-352 2CE |tipR
-353 2D1 mart23|dirt
-354 2D2 1001
-355 2D2 1010
-356 2D2 1110
-357 2D9 lge|jumpS
-358 2DA lgwe
-359 2DF jumpW
-35A 2DF lgn|jumpW
-35B 2E5 lge/010|jumpS
-35C 2F1 0010
-35D 2F2 lgwe
-35E 304 dirt
-35F 308 dirt
+280 286 UL
+281 286 ULE
+282 286 UR
+283 287 BLE
+284 287 LL
+285 287 LLE
+286 287 LR
+287 281 0001
+288 282 g00
+289 282 g10
+28A 286 URE
+28B 287 LRE
+28C 282 g01
+28D 282 g11
+28E 287 BL
+28F 286 BR
+290 287 BRE
+291 2AB gym_1_0|dirt
+292 281 base
+293 2CE base
+294 2AD gym_1_1
+295 281 0100
+296 280 base
+297 283 base
+298 289 base
+299 293 rockd.d.d.d
+29A 2D2 base
+29B 294 rockd.d.d.d
+29C 2D0 base
+29D 2A2 base
+29E 29D mart03|dirt
+29F 28D base
+2A0 28A base
+2A1 293 base
+2A2 294 base
+2A3 28C base
+2A4 291 rockd.d.d.d
+2A5 292 rockd.d.d.d
+2A6 281 0101
+2A7 296 dirt
+2A8 307 dirt|tipL
+2A9 2A1 base
+2AA 2A3 base
+2AB 2A4 base
+2AC 2A7 base
+2AD 309 base
+2AE 28E base
+2AF 290 base
+2B0 295 base
+2B1 301 dirt
+2B2 297 base
+2B3 29A base
+2B4 29E base
+2B5 302 dirt
+2B6 287 BR
+2B7 296 sea
+2B8 300 dirt
+2B9 2A6 base
+2BA 291 base
+2BB 292 base
+2BC 29F base
+2BD 2A8 base
+2BE 2B3 base
+2BF 2A9 base
+2C0 2B6 base
+2C1 2B7 base
+2C2 2D4 base
+2C3 2D6 base
+2C4 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C5 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C6 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C7 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C8 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C9 304 dirt
+2CA 294 |tipR
+2CB 307 dirt
+2CC 2AB base
+2CD 2AC base
+2CE 2AD base
+2CF 2AF base
+2D0 2E0 base
+2D1 2E8 base
+2D2 2E9 base
+2D3 2F3 base
+2D4 2F4 base
+2D5 2F5 base
+2D6 2F6 base
+2D7 2F7 base
+2D8 2F8 base
+2D9 300 base
+2DA 303 base
+2DB 305 base
+2DC 306 base
+2DD 30B base
+2DE 281 0000/ne
+2DF 281 0000/nw
+2E0 281 0000/se
+2E1 281 0000/sw
+2E2 281 0010
+2E3 281 0010|tipL
+2E4 281 1001
+2E5 281 1010
+2E6 282 g01|tipL
+2E7 2B4 base
+2E8 2D8 base
+2E9 28C base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2EA 300 base johto
+2EB 301 base
+2EC 302 base
+2ED 304 base
+2EE 307 base
+2EF 28D base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F0 28E base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F1 290 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F2 2AA base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F3 28B dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F4 28F dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F5 280 |tipL
+2F6 281 1000
+2F7 281 |tipL
+2F8 281 |tipR
+2F9 283 |tipL
+2FA 283 |tipR
+2FB 28A |tipR
+2FC 28F dirt
+2FD 293 rockd.d.d.d|tipL
+2FE 293 |tipL
+2FF 294 rockd.d.d.d|tipR
+300 295 |tipL
+301 296 dirt|tipL
+302 296 dirt|tipR
+303 299 dirt
+304 29D dirt
+305 2A0 dirt
+306 2A3 |tipL
+307 2A4 |tipL
+308 2A4 |tipR
+309 2A6 |tipR
+30A 2A7 |tipR
+30B 2B0 dirt
+30C 2D2 grass
+30D 2D9 jumpS
+30E 2D9 lgw|jumpS
+30F 2EC shore41
+310 2EC shore51
+311 2ED shore11
+312 2EE shore40
+313 2EF shore05
+314 2F0 shore04
+315 2F0 shore14
+316 2FC shore90
+317 307 dirt|tipR
+318 282 g11|tipR
+319 286 BL
+31A 286 single
+31B 287 single
+31C 28B dirt
+31D 291 rockd.g.d.g
+31E 294 rockd.g.d.g
+31F 299 mart12|dirt
+320 299 mart22|dirt
+321 299 pc12|dirt
+322 299 pc22|dirt
+323 2A0 mart33|dirt
+324 2A0 pc33|dirt
+325 2A1 dirt
+326 2A3 gym_0_3|dirt
+327 2A4 gym_1_3
+328 2A4 gym_3_3
+329 2A4 gym_4_3
+32A 2A5 dirt
+32B 2A6 gym_5_3|dirt
+32C 2A7 gym_2_3
+32D 2A9 gym_3_2
+32E 2AA dirt
+32F 2AA gym_0_0|dirt
+330 2AC gym_0_1|dirt
+331 2AE dirt
+332 2AE gym_5_0|dirt
+333 2AF gym_5_1
+334 2B0 mart02|dirt
+335 2B0 pc02|dirt
+336 2B1 mart32|dirt
+337 2B1 pc32
+338 2B2 pc23|dirt
+339 2B3 gym_0_2|dirt
+33A 2B4 gym_1_2
+33B 2B5 gym_2_2
+33C 2B6 gym_4_2
+33D 2B7 gym_5_2
+33E 2CE |tipL
+33F 2CE |tipR
+340 2D1 mart23|dirt
+341 2D2 1001
+342 2D2 1010
+343 2D2 1110
+344 2D9 lge|jumpS
+345 2DA lgwe
+346 2DF jumpW
+347 2DF lgn|jumpW
+348 2E5 lge/010|jumpS
+349 2F1 0010
+34A 2F2 lgwe
+34B 308 dirt

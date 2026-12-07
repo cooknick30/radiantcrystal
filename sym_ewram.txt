@@ -173,3 +173,4 @@
 	.include "src/crystal_phone_rematch.o"
 	.include "src/crystal_phone_gift.o"
 	.include "src/crystal_ai.o"
+	.include "src/follower.o"

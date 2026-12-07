@@ -5,6 +5,12 @@
 
 #include "constants/crystal_vars.h"
 
+// Following Pokémon (src/follower.c): bit 0 of the state is set while one follows;
+// the personality value says which party Pokémon it is.
+#define VAR_FOLLOWER_STATE              (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 13)
+#define VAR_FOLLOWER_PERSONALITY_LO     (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 12)
+#define VAR_FOLLOWER_PERSONALITY_HI     (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 11)
+
 // Crystal's room decorations (engine/overworld/decorations.asm). Each slot holds a Crystal
 // decoration id (the index into its DecorationAttributes table); 0 means nothing placed.
 #define VAR_CRYSTAL_DECO_BED            (CRYSTAL_VARS_START + CRYSTAL_VARS_COUNT - 10)

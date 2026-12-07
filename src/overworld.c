@@ -1,4 +1,5 @@
 #include "global.h"
+#include "follower.h"
 #include "game_build.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -1652,6 +1653,7 @@ void CB1_Overworld(void)
 
 static void OverworldBasic(void)
 {
+    Follower_Update();
     PhoneScriptContext_RunScript();
     ScriptContext2_RunScript();
     RunTasks();

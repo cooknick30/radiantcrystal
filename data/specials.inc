@@ -658,3 +658,4 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_DecorationsChanged
 	def_special Crystal_ReloadMapAtPlayerPosition
 	def_special UseRepelFromField
+	def_special Follower_Interact

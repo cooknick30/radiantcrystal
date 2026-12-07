@@ -9,6 +9,7 @@ bool8 CrystalPhoneEnsureInitialized(void);
 u8 CrystalPhoneGetCount(void);
 u8 CrystalPhoneGetContact(u8 slot);
 bool8 CrystalPhoneHasContact(u16 contact);
+bool8 CrystalPhoneListHasContact(u16 contact);
 bool8 CrystalPhoneAddContact(u16 contact);
 bool8 CrystalPhoneDeleteContact(u16 contact);
 u8 CrystalPhoneEarlyIndex(u16 contact);

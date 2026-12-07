@@ -1,6 +1,7 @@
 import subprocess, struct, os, sys
 HERE=os.path.dirname(os.path.abspath(__file__))
-ROMDIR=os.path.normpath(os.path.join(HERE,'..','..'))
+# ROM_DIR points the harness at another checkout's build (e.g. an older release).
+ROMDIR=os.path.abspath(os.environ.get('ROM_DIR') or os.path.join(HERE,'..','..'))
 OUT=os.environ.get('PLAYTEST_OUT',os.path.join(HERE,'out')); os.makedirs(OUT,exist_ok=True)
 OW_STATE=os.path.join(OUT,'ow.ss')   # made by boot.py: new game, standing in the player's room
 CRYSTAL=os.environ.get('POKECRYSTAL',os.path.normpath(os.path.join(ROMDIR,'..','pokecrystal')))

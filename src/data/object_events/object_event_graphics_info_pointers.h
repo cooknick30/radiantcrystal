@@ -1,3 +1,17 @@
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBigOnixDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalTentacoolDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalGeodudeDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalUnownDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalWeedleDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalGrimerDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalShellderDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalGengarDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalOddishDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMagikarpDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalStaryuDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalPoliwagDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalCharmanderDoll;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalBulbasaurDoll;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalFruitTree;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalConsole;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CrystalMurkrow;
@@ -461,21 +475,21 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_JIGGLYPUFF_DOLL] =          &gObjectEventGraphicsInfo_JigglypuffDoll,
     [OBJ_EVENT_GFX_MEOWTH_DOLL] =              &gObjectEventGraphicsInfo_MeowthDoll,
     [OBJ_EVENT_GFX_CLEFAIRY_DOLL] =            &gObjectEventGraphicsInfo_ClefairyDoll,
-    [OBJ_EVENT_GFX_DITTO_DOLL] =               &gObjectEventGraphicsInfo_DittoDoll,
-    [OBJ_EVENT_GFX_SMOOCHUM_DOLL] =            &gObjectEventGraphicsInfo_SmoochumDoll,
+    [OBJ_EVENT_GFX_TENTACOOL_DOLL] = &gObjectEventGraphicsInfo_CrystalTentacoolDoll,
+    [OBJ_EVENT_GFX_GEODUDE_DOLL] = &gObjectEventGraphicsInfo_CrystalGeodudeDoll,
     [OBJ_EVENT_GFX_CONSOLE] = &gObjectEventGraphicsInfo_CrystalConsole,
-    [OBJ_EVENT_GFX_TORCHIC_DOLL] =             &gObjectEventGraphicsInfo_TorchicDoll,
-    [OBJ_EVENT_GFX_MUDKIP_DOLL] =              &gObjectEventGraphicsInfo_MudkipDoll,
-    [OBJ_EVENT_GFX_DUSKULL_DOLL] =             &gObjectEventGraphicsInfo_DuskullDoll,
-    [OBJ_EVENT_GFX_WYNAUT_DOLL] =              &gObjectEventGraphicsInfo_WynautDoll,
+    [OBJ_EVENT_GFX_BULBASAUR_DOLL] = &gObjectEventGraphicsInfo_CrystalBulbasaurDoll,
+    [OBJ_EVENT_GFX_CHARMANDER_DOLL] = &gObjectEventGraphicsInfo_CrystalCharmanderDoll,
+    [OBJ_EVENT_GFX_POLIWAG_DOLL] = &gObjectEventGraphicsInfo_CrystalPoliwagDoll,
+    [OBJ_EVENT_GFX_STARYU_DOLL] = &gObjectEventGraphicsInfo_CrystalStaryuDoll,
     [OBJ_EVENT_GFX_SQUIRTLE_DOLL] =            &gObjectEventGraphicsInfo_UnusedSquirtleDoll,
-    [OBJ_EVENT_GFX_KECLEON_DOLL] =             &gObjectEventGraphicsInfo_KecleonDoll,
-    [OBJ_EVENT_GFX_AZURILL_DOLL] =             &gObjectEventGraphicsInfo_AzurillDoll,
-    [OBJ_EVENT_GFX_SKITTY_DOLL] =              &gObjectEventGraphicsInfo_SkittyDoll,
-    [OBJ_EVENT_GFX_SWABLU_DOLL] =              &gObjectEventGraphicsInfo_SwabluDoll,
-    [OBJ_EVENT_GFX_GULPIN_DOLL] =              &gObjectEventGraphicsInfo_GulpinDoll,
-    [OBJ_EVENT_GFX_LOTAD_DOLL] =               &gObjectEventGraphicsInfo_LotadDoll,
-    [OBJ_EVENT_GFX_SEEDOT_DOLL] =              &gObjectEventGraphicsInfo_SeedotDoll,
+    [OBJ_EVENT_GFX_MAGIKARP_DOLL] = &gObjectEventGraphicsInfo_CrystalMagikarpDoll,
+    [OBJ_EVENT_GFX_ODDISH_DOLL] = &gObjectEventGraphicsInfo_CrystalOddishDoll,
+    [OBJ_EVENT_GFX_GENGAR_DOLL] = &gObjectEventGraphicsInfo_CrystalGengarDoll,
+    [OBJ_EVENT_GFX_SHELLDER_DOLL] = &gObjectEventGraphicsInfo_CrystalShellderDoll,
+    [OBJ_EVENT_GFX_GRIMER_DOLL] = &gObjectEventGraphicsInfo_CrystalGrimerDoll,
+    [OBJ_EVENT_GFX_WEEDLE_DOLL] = &gObjectEventGraphicsInfo_CrystalWeedleDoll,
+    [OBJ_EVENT_GFX_UNOWN_DOLL] = &gObjectEventGraphicsInfo_CrystalUnownDoll,
     [OBJ_EVENT_GFX_PIKA_CUSHION] =             &gObjectEventGraphicsInfo_PikaCushion,
     [OBJ_EVENT_GFX_ROUND_CUSHION] =            &gObjectEventGraphicsInfo_RoundCushion,
     [OBJ_EVENT_GFX_KISS_CUSHION] =             &gObjectEventGraphicsInfo_KissCushion,
@@ -493,7 +507,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[] =
     [OBJ_EVENT_GFX_BIG_CHARIZARD_DOLL] =       &gObjectEventGraphicsInfo_BigCharizardDoll,
     [OBJ_EVENT_GFX_BIG_BLASTOISE_DOLL] =       &gObjectEventGraphicsInfo_BigBlastoiseDoll,
     [OBJ_EVENT_GFX_BIG_WAILMER_DOLL] =         &gObjectEventGraphicsInfo_BigWailmerDoll,
-    [OBJ_EVENT_GFX_BIG_REGIROCK_DOLL] =        &gObjectEventGraphicsInfo_BigRegirockDoll,
+    [OBJ_EVENT_GFX_BIG_ONIX_DOLL] = &gObjectEventGraphicsInfo_CrystalBigOnixDoll,
     [OBJ_EVENT_GFX_BIG_REGICE_DOLL] =          &gObjectEventGraphicsInfo_BigRegiceDoll,
     [OBJ_EVENT_GFX_BIG_REGISTEEL_DOLL] =       &gObjectEventGraphicsInfo_BigRegisteelDoll,
     [OBJ_EVENT_GFX_LANCE] = &gObjectEventGraphicsInfo_CrystalLance,

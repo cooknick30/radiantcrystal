@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, 'graphics', 'title_screen', 'radiant')
 
 BG_BANDS = [(0, 6), (6, 12), (12, 16), (16, 20)]
 PAL_SUICUNE, PAL_LOGO, PAL_SUB = 4, 5, 7
-LOGO_ROWS = 10
+LOGO_ROWS = 14
 PK_X, PK_Y = 4, 0          # wordmark inside the logo layer
 SUB_Y = 64
 PORTRAIT_X, PORTRAIT_Y = 128, 40     # tile position; BG2 scroll nudges it below
@@ -112,13 +112,13 @@ def main():
     pidx_logo = np.zeros(pk.shape[:2], dtype=np.uint8)
     solid = pk[..., 3] > 0
     pidx_logo[solid] = G.dither_to_palette(pk[..., :3].astype(float), ppal, 0)[solid] + 1
-    sub = art_logo.subtitle()
+    sub = art_logo.version_logo()
     canvas = np.zeros((LOGO_ROWS * 8, 240), dtype=np.uint8)
     palnum = np.full((LOGO_ROWS, 30), PAL_LOGO)
     ph, pw = pidx_logo.shape
     canvas[PK_Y:PK_Y + ph, PK_X:PK_X + pw] = pidx_logo
     sh_, sw_ = sub.shape
-    sub_x = PK_X + 4
+    sub_x = PK_X + 2
     canvas[SUB_Y:SUB_Y + sh_, sub_x:sub_x + sw_] = sub
     palnum[SUB_Y // 8:] = PAL_SUB
     assert (PK_Y + ph) <= (SUB_Y // 8) * 8, 'wordmark and subtitle must not share tile rows'
@@ -130,8 +130,8 @@ def main():
         return [tuple(int(v + (255 - v) * k) for v in c) if sum(c[:3]) > 330 else tuple(c) for c in cols]
     bgpal += pal16(ppal)
     bgpal += pal16(bright(ppal))
-    bgpal += pal16(art_logo.PAL)
-    shine = bright(art_logo.PAL)
+    bgpal += pal16(art_logo.VPAL)
+    shine = bright(art_logo.VPAL)
     bgpal += pal16(shine)
     for p in fpals[1:]:                          # slots 9-12
         bgpal += pal16(p)
@@ -140,7 +140,7 @@ def main():
     prev_logo = np.zeros(canvas.shape + (4,), dtype=np.uint8)
     for ty in range(LOGO_ROWS):
         for tx in range(30):
-            pal = ppal if palnum[ty, tx] == PAL_LOGO else art_logo.PAL
+            pal = ppal if palnum[ty, tx] == PAL_LOGO else art_logo.VPAL
             blk = canvas[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
             for i, c in enumerate(pal):
                 prev_logo[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8][blk == i + 1] = (*c[:3], 255)

@@ -293,7 +293,8 @@ struct TextPrinterSubStruct
 {
     u8 glyphId:4;  // 0x14
     bool8 hasPrintBeenSpedUp:1;
-    u8 unk:3;
+    bool8 isPlayerMessage:1; // printed while gTextFlags.canABSpeedUpPrint was set
+    u8 unk:2;
     u8 downArrowDelay:5;
     u8 downArrowXPosIdx:2;
     bool8 hasGlyphIdBeenSet:1;

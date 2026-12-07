@@ -10,3 +10,15 @@ RULES = {
     0x281: CG(0x28E),                                        # wall
     0x2AB: CG(0x2D0), 0x2AC: CG(0x2D2),                      # statue
 }
+
+# ---- the S.S. Aqua at the Olivine / Vermilion piers ------------------------------
+# Crystal's ship tiles, recoloured toward FireRed's S.S. Anne (white hull, navy
+# trim) and set on the FireRed sea instead of the GBC water around them.
+from art import crystal_object  # noqa: E402
+SHIP = set(range(0x28D, 0x2A8)) - {0x2A8}
+_SHIP_COLORS = {(222, 255, 222): (248, 248, 248), (115, 139, 255): (120, 160, 232),
+                (57, 90, 123): (56, 80, 136), (57, 57, 57): (40, 40, 56),
+                (189, 189, 255): (200, 216, 248), (148, 156, 255): (120, 160, 232), (106, 98, 255): (72, 104, 184)}
+_GBC_WATER = {(189, 189, 255), (148, 156, 255), (106, 98, 255)}
+for _q in SHIP:
+    RULES.setdefault(_q, crystal_object(G(0x12B), _SHIP_COLORS, _GBC_WATER))

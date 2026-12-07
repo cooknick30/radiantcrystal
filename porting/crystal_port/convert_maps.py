@@ -348,7 +348,7 @@ def variant_grid(ts, grid):
     # ids beyond the Crystal quadrants were variants of the tileset as last built
     to_base = ts.get('old_variants', {})
     ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
-    new = crystal_art.apply_variants(ts['base'], ids, first)
+    new = crystal_art.apply_variants(ts['base'], ids, first, ts.get('used'))
     return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
 
 
@@ -445,15 +445,7 @@ class TilesetBuilder:
         # Crystal's own tiles everywhere else.
         ctx = crystal_art.Context(self.c, self.repo.root, ts['name'], roof, gbc_pals, info)
         art = [ctx.art(i, key[0]) or (quad_image(key[0]), None) for i, key in enumerate(keys)]
-        for idx, _vname, rule in crystal_art.variant_table(ts['name'], len(keys)):
-            art.append(ctx.render(rule))
-            attrs.append(attrs[idx - NUM_METATILES_IN_PRIMARY])
-        if len(art) > MAX_SECONDARY:
-            raise SystemExit(f'{name}: {len(art)} metatiles with variants exceed {MAX_SECONDARY}')
-        behaviors = self._behavior_values()
         out = self.repo.p('data/tilesets/secondary', name)
-        # variants.txt: which Crystal quadrant each extra metatile stands for, so
-        # maps written with an older art spec can be re-pointed after a rebuild
         vfile = os.path.join(out, 'variants.txt')
         old_variants = {}
         if os.path.exists(vfile):
@@ -461,10 +453,20 @@ class TilesetBuilder:
                 if line.strip() and not line.startswith('#'):
                     a, b = line.split()[:2]
                     old_variants[int(a, 16)] = int(b, 16)
+        # only the variants the maps on this tileset actually use get a metatile
+        used = self._used_variants('gTileset_' + camel, ts['name'], old_variants)
+        for idx, _vname, rule in crystal_art.variant_table(ts['name'], len(keys), used):
+            art.append(ctx.render(rule))
+            attrs.append(attrs[idx - NUM_METATILES_IN_PRIMARY])
+        if len(art) > MAX_SECONDARY:
+            raise SystemExit(f'{name}: {len(art)} metatiles with variants exceed {MAX_SECONDARY}')
+        behaviors = self._behavior_values()
+        # variants.txt: which Crystal quadrant each extra metatile stands for, so
+        # maps written with an older art spec can be re-pointed after a rebuild
         stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
         with open(vfile, 'w') as f:
             f.write('# variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)\n')
-            for k, (idx, vname, _) in enumerate(crystal_art.variant_table(ts['name'], len(keys))):
+            for k, (idx, vname, _) in enumerate(crystal_art.variant_table(ts['name'], len(keys), used)):
                 f.write('%X %X %s\n' % (NUM_METATILES_IN_PRIMARY + len(keys) + k, idx, vname))
         self.stats[name] = dict(stats, metatiles=len(keys), gba_art=ctx.covered)
         metatiles = keys
@@ -472,8 +474,26 @@ class TilesetBuilder:
 
         self._register(name, camel)
         return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
-                    base=ts['name'], nbase=len(keys), old_variants=old_variants,
+                    base=ts['name'], nbase=len(keys), old_variants=old_variants, used=used,
                     metatiles=len(metatiles), tiles=len(tiles))
+
+    def _used_variants(self, label, base, old_variants):
+        """(quadrant, variant name) pairs the layouts already on this tileset
+        pick, or None when no layout uses it yet (first conversion)."""
+        lays = [l for l in self.repo.layouts['layouts'] if l and l.get('secondary_tileset') == label]
+        if not lays:
+            return None
+        used = set()
+        for lay in lays:
+            for key, w, h in (('blockdata_filepath', lay['width'], lay['height']),
+                              ('border_filepath', lay.get('border_width', 2), lay.get('border_height', 2))):
+                data = open(self.repo.p(lay[key]), 'rb').read()
+                if len(data) != w * h * 2:
+                    continue
+                vals = struct.unpack('<%dH' % (w * h), data)
+                grid = [[old_variants.get(v & 0x3FF, v & 0x3FF) for v in vals[y * w:(y + 1) * w]] for y in range(h)]
+                used |= crystal_art.used_variants(base, grid)
+        return used
 
     def _behavior_values(self):
         if hasattr(self, '_bv'):

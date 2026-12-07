@@ -17,3 +17,23 @@ RULES = {
     0x287: P(0x2C9), 0x288: P(0x2C9), 0x289: P(0x2C9), 0x28A: P(0x2C9),  # outer walls
     0x282: B(0x017), 0x283: B(0x016),                        # stairs
 }
+
+# ---- Sprout Tower's centre pillar, statues, urns; Tin Tower walls -----------
+RULES.update({
+    0x28B: P(0x2C9), 0x28C: P(0x2C9), 0x28D: P(0x2C9), 0x28E: P(0x2C9),   # swaying pillar
+    0x291: P(0x2CD), 0x292: P(0x2CD),                                    # pillar foot
+    0x2AF: P(0x2D6), 0x2AB: P(0x2D6),                                    # Bellsprout statues
+    0x2AD: P(0x2E4),                                                     # urn
+    0x2AC: P(0x2CF), 0x2AE: P(0x2CF),                                    # scrolls
+    0x2A5: P(0x2C9), 0x2A6: P(0x2C9), 0x2A7: P(0x2C9), 0x2A9: P(0x2C9),  # Tin Tower walls
+    0x2B5: P(0x2C9), 0x2B6: P(0x2C9), 0x2B7: P(0x2C9),
+    0x2A4: P(0x2D5), 0x2A8: P(0x2D5),                                    # posts
+})
+RULES.update({
+    0x296: P(0x2CD), 0x2B3: P(0x2CD),                                    # columns
+    0x2B4: P(0x2C9), 0x2B8: P(0x2C9),
+    0x295: P(0x2B2),                                                     # gym sign
+})
+from art import A  # noqa: E402
+_ROOF = A('johto_house.png', 1, 0)
+RULES.update({0x297: _ROOF, 0x298: _ROOF, 0x29C: _ROOF, 0x29D: _ROOF})  # Tin Tower roof

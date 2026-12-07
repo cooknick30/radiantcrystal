@@ -1,6 +1,6 @@
 """National Park (pokecrystal gfx/tilesets/park.png): FireRed outdoor art from
 the General tileset (trees, grass, paving, pond, wooden fences)."""
-from art import G, E, over, toponly, _module
+from art import SMALL_TREE, G, E, over, toponly, _module
 
 J = _module('johto')
 PATH, GRASS, WATER = G(0x16E), G(0x001), G(0x12B)
@@ -59,7 +59,11 @@ def _tree(cell):
 
 
 for _q in TREES:
-    RULES[_q] = G(0x005)
-VARIANTS = {q: (_tree, J.TREE_ART) for q in TREES}
+    RULES[_q] = SMALL_TREE
+_SIDE = lambda cell: 'L' if cell.at(0, 0) in (0x280, 0x282) else 'R'  # noqa: E731
+_PCANOPY = {0x284, 0x2C8, 0x287, 0x2A7, 0x2B0, 0x2B5, 0x2BA, 0x2C1, 0x286, 0x2A0, 0x2CE, 0x2CD, 0x2CF, 0x2D8, 0x2D9}
+VARIANTS = {q: (J.forest(TREES, _PCANOPY, _SIDE), J.FOREST_ART) for q in TREES}
 VARIANTS[0x287] = J.VARIANTS[0x282]
 
+
+J.add_canopy(VARIANTS, RULES, _PCANOPY, TREES, _SIDE)

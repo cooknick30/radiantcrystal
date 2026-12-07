@@ -89,9 +89,9 @@
 2D7 2C4 base
 2D8 2C5 base
 2D9 2C7 base
-2DA 2C8 base
-2DB 2F0 base
-2DC 2F1 base
+2DA 2F0 base
+2DB 2F1 base
+2DC 2C8 base
 2DD 2CD base
 2DE 304 base
 2DF 306 base

@@ -434,7 +434,8 @@ BOULDER = {0x292, 0x293, 0x294, 0x295,                              # boulders,
 ROOF_CORNERS = {0x2D1, 0x2D2, 0x28C, 0x290, 0x2AE, 0x2B2, 0x2A3, 0x2A9, 0x2BA, 0x2BF,
                 # the Mart / Center fronts (template variants) have grass corners too
                 0x2AF, 0x2B0, 0x2B1, 0x2B3, 0x2A7, 0x29C, 0x29D, 0x2A0, 0x2A8, 0x2A2, 0x2AD, 0x2B4,
-                0x2A4}                                        # one-row roof middle
+                0x2A4,                                        # one-row roof middle
+                0x2A5, 0x2A6, 0x2AA, 0x2B5, 0x2B6, 0x2B7, 0x2B8, 0x2B9, 0x2AC}   # gym front
 BOULDER |= {0x297, 0x2DB, 0x2DD}                                      # white fences
 ground_variants(VARIANTS, RULES, BOULDER, [('sea', WATERY, SEA), ('dirt', DIRTY, DIRT)],
                 pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)

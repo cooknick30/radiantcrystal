@@ -771,12 +771,15 @@ def not_water(c):
 # FireRed draws boulders and house-roof corners with a square of grass (Pallet's
 # pale grass on the roofs). Where Crystal stands them on dirt, sand or water
 # that square shows. ground_variants swaps the ground for what is around.
-PALE_GRASS = {(189, 238, 213), (139, 213, 189), (148, 222, 189), (115, 205, 164)}
+PALE_GRASS = {(189, 238, 213), (139, 213, 189), (148, 222, 189), (115, 205, 164),
+              (164, 230, 197), (65, 180, 139)}     # and the grass tufts
 
 
 def is_sheet_grass(c):
-    """Exactly the grass colours of the building sheets: a green roof stays a roof."""
-    return tuple(c[:3]) in PALE_GRASS
+    """The grass colours of the building sheets (to within the GBA's 5-bit
+    rounding, 8 per channel): a green roof stays a roof."""
+    r, g, b = c[:3]
+    return any(abs(r - pr) <= 8 and abs(g - pg) <= 8 and abs(b - pb) <= 8 for pr, pg, pb in PALE_GRASS)
 
 
 def is_grass(c):
@@ -812,9 +815,9 @@ def ground_variants(variants, rules, quads, grounds, grass=None, pred=is_grass, 
     has more of that ground than of grassy quads around it gets that ground. Keeps existing variants; with grass, the
     plain rule's own grass becomes that ground too (Pallet's pale grass)."""
     for q in quads:
-        if q not in rules:
+        if q not in rules and q not in variants:
             continue
-        if grass is not None:
+        if grass is not None and q in rules:
             rules[q] = reground(rules[q], grass, pred)
         old = variants.get(q)
         oc, oart = old if old else (None, {})
@@ -834,7 +837,8 @@ def ground_variants(variants, rules, quads, grounds, grass=None, pred=is_grass, 
             return name
         art = dict(oart)
         for gname, _, grule in grounds:
-            art[gname] = reground(rules[q], grule, pred)
+            if q in rules:
+                art[gname] = reground(rules[q], grule, pred)
             for n, r in oart.items():
                 art['%s|%s' % (n, gname)] = reground(r, grule, pred)
         variants[q] = (choose, art)

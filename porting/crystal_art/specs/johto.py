@@ -459,3 +459,82 @@ for _q, _g in ((0x2E6, PATH), (0x2EA, GRASS)):
 from art import shore_variants  # noqa: E402
 SHORE_WATER = {0x28B, 0x2DF, 0x2F4, 0x2F5, 0x2F6, 0x2F7, 0x2F8, 0x308, 0x309}
 shore_variants(VARIANTS, RULES, SHORE_WATER, SHORE_WATER | {0x28A, 0x289, 0x292, 0x293, 0x294, 0x295})
+
+
+# ---- ledges: FireRed's ledge lip with rounded ends ----------------------------
+# A Crystal ledge row stops wherever the ledge does (often at the edges of a
+# path), and drawn with one lip piece it ended in a flat cut. Each lip square
+# now takes the left/right halves of FireRed's ledge-end pieces where the
+# ledge ends (0xC0/0xC1 on a path, 0xB0/0xB1 in grass), and a path ledge keeps
+# the path's grass fringe above its lip.
+from art import _chain, is_sheet_grass  # noqa: E402
+
+LEDGE_LIPS = {0x2E2: False, 0x2ED: True}       # quad -> on a path
+
+
+def _flat(rule, ctx):
+    b, t = rule(ctx)
+    im = b.convert('RGBA').copy()
+    if t is not None:
+        im.alpha_composite(t.convert('RGBA'))
+    return im
+
+
+def _lip_rule(path, n, w, e, wend, eend):
+    def f(ctx):
+        base = _flat(dirt(bool(n), False, bool(w), bool(e)) if path else GRASS, ctx)
+        grass = _flat(GRASS, ctx).load()
+        out = base.copy()
+        p, bp = out.load(), base.load()
+        ends = ((0xC0, 0xC1) if path else (0xB0, 0xB1))
+        mids = (0x87, 0x87)
+        for half, x0 in ((0, 0), (1, 8)):
+            src = G(ends[half] if (wend, eend)[half] else mids[half])
+            s = _flat(src, ctx).load()
+            for y in range(8, 16):
+                for x in range(x0, x0 + 8):
+                    r, g, b, a = s[x, y]
+                    if r > g + 15 or r + g + b < 260:          # rock and outline
+                        p[x, y] = (r, g, b, a)
+                    elif is_sheet_grass((r, g, b)):            # past the rounded end
+                        p[x, y] = grass[x, y] if not path else bp[x, y]
+                    else:                                      # path above the lip
+                        p[x, y] = bp[x, y]
+        return out, None
+    return f
+
+
+def _lip_chooser(path):
+    def f(cell):
+        def at(dx, dy):
+            return None if cell.outside(dx, dy) else cell.at(dx, dy)
+        L, R = at(-1, 0), at(1, 0)
+        wend, eend = L not in LEDGE_LIPS, R not in LEDGE_LIPS
+        if path:
+            n = at(0, -1) in GRASSY
+            w = L in GRASSY or L == 0x2E2
+            e = R in GRASSY or R == 0x2E2
+        else:
+            n = w = e = False
+        if not (wend or eend or n or w or e):
+            return None
+        return 'lip%d%d%d%d%d' % (n, w, e, wend, eend)
+    return f
+
+
+for _q, _path in LEDGE_LIPS.items():
+    _ch, _names = _chain(VARIANTS, _q)
+    _ch.choosers.append(_lip_chooser(_path))
+    for _n in (0, 1):
+        for _w in (0, 1):
+            for _e in (0, 1):
+                for _we in (0, 1):
+                    for _ee in (0, 1):
+                        _names['lip%d%d%d%d%d' % (_n, _w, _e, _we, _ee)] = _lip_rule(_path, _n, _w, _e, _we, _ee)
+
+# the other path squares (beside hops and ledges) get the path's grass fringe too
+for _q in (0x296, 0x298, 0x299, 0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x307):
+    if RULES.get(_q) is DIRT:
+        _ch, _names = _chain(VARIANTS, _q)
+        _ch.choosers.append(dirt_chooser(GRASSY))
+        _names.update(DIRT_ART)

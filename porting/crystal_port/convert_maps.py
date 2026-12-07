@@ -339,29 +339,45 @@ class Report:
         open(path, 'w').write('\n'.join(out))
 
 
+def square_ids(ts, grid):
+    """grid of Crystal quadrant indices (and primary ids) -> metatile ids of
+    tileset ts, with the art's context variants chosen on grid."""
+    names = crystal_art.variant_names(ts['base'], grid)
+    ids = ts['ids']
+    out = []
+    for y, row in enumerate(grid):
+        o = []
+        for x, v in enumerate(row):
+            if v < NUM_METATILES_IN_PRIMARY:
+                o.append(v)
+                continue
+            n = names[y][x]
+            q = ('v', ts['base'], v, n[1]) if n else ('b', ts['base'], v)
+            if q not in ids and n:
+                q = ('b', ts['base'], v)
+            o.append(ids.get(q, v))
+        out.append(o)
+    return out
+
+
 def variant_grid_in_context(ts, lay, edges, base_of):
-    """variant_grid for a whole layout, choosing variants with the border
+    """Metatile ids for a whole layout, choosing variants with the border
     blocks and connected maps around it in view. Returns (map grid, border)."""
-    first = NUM_METATILES_IN_PRIMARY + ts['nbase']
     W, H = lay['width'], lay['height']
     pad = edges.padded(lay['id'], base_of)
-    new = crystal_art.apply_variants(ts['base'], pad, first, ts.get('used'))
-    grid = crop(new, PAD, PAD, W, H)
-    bf = crystal_art.apply_variants(ts['base'], edges.border_field(lay['id']), first, ts.get('used'))
+    grid = crop(square_ids(ts, pad), PAD, PAD, W, H)
+    bf = square_ids(ts, edges.border_field(lay['id']))
     border = [[bf[PAD + r][PAD + c] for c in range(2)] for r in range(2)]
     return grid, border
 
 
 def variant_grid(ts, grid):
-    """Swap in the art's context variants (see porting/crystal_art/art.py).
-
-    grid holds map.bin entries; collision and elevation bits are kept, and
-    entries that already hold a variant are first turned back into their base."""
-    first = NUM_METATILES_IN_PRIMARY + ts['nbase']
-    # ids beyond the Crystal quadrants were variants of the tileset as last built
+    """Metatile ids for map.bin entries (see porting/crystal_art/art.py);
+    collision and elevation bits are kept, and entries are first turned back
+    into Crystal quadrants with the tileset's variants.txt as last built."""
     to_base = ts.get('old_variants', {})
     ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
-    new = crystal_art.apply_variants(ts['base'], ids, first, ts.get('used'))
+    new = square_ids(ts, ids)
     return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
 
 
@@ -484,9 +500,9 @@ class TilesetBuilder:
             parts.append('g%d' % info.group)
         return '_'.join(parts)
 
-    def _build(self, info, tileset_const, roof, _sig):
-        name = self._name(info, roof)
-        camel = ''.join(w.capitalize() for w in name.split('_'))
+    def _base_art(self, tileset_const, roof, info, name='?'):
+        """A Crystal tileset's quadrant keys, behaviours, block layout and
+        art, with this roof and the map's palettes."""
         ts = self.c.tileset(tileset_const)
         palmap = ts['palmap']
         roof_tiles = self.c.roof_pixels(roof) if roof else None
@@ -544,6 +560,14 @@ class TilesetBuilder:
         # Crystal's own tiles everywhere else.
         ctx = crystal_art.Context(self.c, self.repo.root, ts['name'], roof, gbc_pals, info)
         art = [ctx.art(i, key[0]) or (quad_image(key[0]), None) for i, key in enumerate(keys)]
+        return dict(ts=ts, keys=keys, attrs=attrs, block_quads=block_quads, ctx=ctx, art=art)
+
+    def _build(self, info, tileset_const, roof, _sig):
+        name = self._name(info, roof)
+        camel = ''.join(w.capitalize() for w in name.split('_'))
+        B = self._base_art(tileset_const, roof, info, name)
+        ts, keys, attrs, block_quads, ctx, art = (B[k] for k in ('ts', 'keys', 'attrs', 'block_quads', 'ctx', 'art'))
+        gbc_pals = self.c.map_palettes(info)
         out = self.repo.p('data/tilesets/secondary', name)
         vfile = os.path.join(out, 'variants.txt')
         old_variants = {}
@@ -552,36 +576,55 @@ class TilesetBuilder:
                 if line.strip() and not line.startswith('#'):
                     a, b = line.split()[:2]
                     old_variants[int(a, 16)] = int(b, 16)
-        # only the variants the maps on this tileset actually use get a metatile
-        used = self._used_variants('gTileset_' + camel, ts['name'], old_variants)
         for k, (_, c) in enumerate(keys):
             if c in crystal_art.HOP_DIRS:     # the jump moves onto the lip (art.ledge_jumps)
                 attrs[k] = 'MB_NORMAL'
-        for idx, _vname, rule in crystal_art.variant_table(ts['name'], len(keys), used):
+        bases = {ts['name']: B}
+
+        def square_art(q):
+            # a square of this tileset or a neighbour's, in this map's roof and palettes
+            ib, idx, vname = q[1], q[2], (q[3] if q[0] == 'v' else None)
+            if ib not in bases:
+                bases[ib] = self._base_art(self._keys_of(ib)[1], roof, info, name)
+                for k, (_, c) in enumerate(bases[ib]['keys']):
+                    if c in crystal_art.HOP_DIRS:
+                        bases[ib]['attrs'][k] = 'MB_NORMAL'
+            X = bases[ib]
+            i = idx - NUM_METATILES_IN_PRIMARY
+            if vname is None:
+                return X['art'][i], X['attrs'][i]
+            rule = crystal_art.load_variants(ib)[idx][1][vname]
             if isinstance(rule, crystal_art.Jump):
-                art.append(ctx.render(rule.rule) if rule.rule else art[idx - NUM_METATILES_IN_PRIMARY])
-                attrs.append(rule.behavior)
-                continue
-            art.append(ctx.render(rule))
-            attrs.append(attrs[idx - NUM_METATILES_IN_PRIMARY])
+                return (X['ctx'].render(rule.rule) if rule.rule else X['art'][i]), rule.behavior
+            return X['ctx'].render(rule), X['attrs'][i]
+
+        # only the squares the maps on this tileset (and their neighbours'
+        # edges) show get a metatile; see _slots
+        order, ids = self._slots('gTileset_' + camel)
+        if order is None:       # no map on it yet (first conversion): everything
+            order = [('b', ts['name'], NUM_METATILES_IN_PRIMARY + i) for i in range(len(keys))]
+            order += [('v', ts['name'], idx, vn) for idx, vn, _ in crystal_art.variant_table(ts['name'], len(keys))]
+            ids = {q: NUM_METATILES_IN_PRIMARY + k for k, q in enumerate(order)}
+        made = [square_art(q) for q in order]
+        art = [m[0] for m in made]
+        attrs = [m[1] for m in made]
         if len(art) > MAX_SECONDARY:
-            raise SystemExit(f'{name}: {len(art)} metatiles with variants exceed {MAX_SECONDARY}')
+            raise SystemExit(f'{name}: {len(art)} metatiles exceed {MAX_SECONDARY}')
         behaviors = self._behavior_values()
-        # variants.txt: which Crystal quadrant each extra metatile stands for, so
-        # maps written with an older art spec can be re-pointed after a rebuild
         stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
+        # variants.txt: the Crystal quadrant (and variant) each metatile stands
+        # for, so maps can be re-pointed after a rebuild
         with open(vfile, 'w') as f:
-            f.write('# variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)\n')
-            for k, (idx, vname, _) in enumerate(crystal_art.variant_table(ts['name'], len(keys), used)):
-                f.write('%X %X %s\n' % (NUM_METATILES_IN_PRIMARY + len(keys) + k, idx, vname))
-        self.stats[name] = dict(stats, metatiles=len(keys), gba_art=ctx.covered)
-        metatiles = keys
-        tiles = range(stats['tiles'])
+            f.write('# metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one\n')
+            for k, q in enumerate(order):
+                f.write('%X %X %s%s\n' % (NUM_METATILES_IN_PRIMARY + k, q[2], q[3] if q[0] == 'v' else 'base',
+                                           '' if q[1] == ts['name'] else ' ' + q[1]))
+        self.stats[name] = dict(stats, metatiles=len(order), gba_art=ctx.covered)
 
         self._register(name, camel)
         return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
-                    base=ts['name'], nbase=len(keys), old_variants=old_variants, used=used,
-                    metatiles=len(metatiles), tiles=len(tiles))
+                    base=ts['name'], nbase=len(keys), old_variants=old_variants, ids=ids,
+                    metatiles=len(order), tiles=stats['tiles'])
 
     def _used_variants(self, label, base, old_variants):
         """(quadrant, variant name) pairs the layouts already on this tileset
@@ -600,6 +643,158 @@ class TilesetBuilder:
                 used |= crystal_art.used_variants(base, edges.border_field(lay['id']))
         return used
 
+    # how far into a connected map the game shows its squares: the camera
+    # reaches 8 squares past the edge (MAP_OFFSET 7 plus the half square)
+    STRIP = 8
+
+    def _slots(self, label):
+        """(squares in metatile order from id 640, {square: id}) for one tileset.
+
+        A square is ('b', base, quadrant) for a plain Crystal quadrant,
+        ('v', base, quadrant, variant) for one of the art's context variants;
+        base is the Crystal tileset it comes from. Only the squares a tileset's
+        own maps use get a metatile, packed from id 640.
+
+        The game draws a connected map's squares with the CURRENT map's
+        tilesets, so wherever one map shows another's squares (within STRIP of
+        the shared edge), those squares must have the same id in both
+        tilesets: the current tileset holds them too, and the two copies are
+        tied to one id. Ids are then shared out like colours on a graph. Where
+        the two maps come from different Crystal tilesets (Route 32 / Route 33,
+        Route 35 / Goldenrod), a plain quadrant both tilesets have (same Crystal
+        tiles and collision) counts as the same square, as on the Game Boy."""
+        if not hasattr(self, '_plan'):
+            self._plan = self._plan_slots()
+        return self._plan.get(label, (None, None))
+
+    def _keys_of(self, base):
+        """[(tiles, collision)] quadrant keys of a Crystal tileset, in metatile
+        order, and its constant."""
+        if not hasattr(self, '_kb'):
+            self._kb = {}
+            for info in self.c.maps.values():
+                ts = self.c.tileset(info.tileset)
+                if ts['name'] in self._kb:
+                    continue
+                keys, seen = [], set()
+                meta, coll = ts['metatiles'], ts['collision']
+                for b in range(len(meta) // 16):
+                    blk = meta[b * 16:b * 16 + 16]
+                    cl = coll[b] if b < len(coll) else ['WALL'] * 4
+                    for qi, (qx, qy) in enumerate(((0, 0), (2, 0), (0, 2), (2, 2))):
+                        k = (tuple(blk[(qy + dy) * 4 + qx + dx] for dy in (0, 1) for dx in (0, 1)), cl[qi])
+                        if k not in seen:
+                            seen.add(k)
+                            keys.append(k)
+                self._kb[ts['name']] = (keys, info.tileset)
+        if base not in self._kb:
+            low = base.lower()
+            hits = [n for n in self._kb if low.startswith(n.replace('_', ''))]
+            return self._kb[max(hits, key=len)] if hits else ([], None)
+        return self._kb[base]
+
+    @staticmethod
+    def square(base, idx, vname):
+        return ('v', base, idx, vname) if vname else ('b', base, idx)
+
+    def _plan_slots(self):
+        edges = self.edges()
+        lays = [l for l in self.repo.layouts['layouts']
+                if l and l.get('secondary_tileset', '').startswith('gTileset_Crystal')
+                and l['id'] in edges.grids and edges.grids[l['id']][0]]
+        label_of = {l['id']: l['secondary_tileset'] for l in lays}
+        for base in {self.base_of(label) for label in label_of.values()} & set(self._known_bases()):
+            crystal_art.load_spec(base, self.c)     # inherited variants need crystal
+        names = {}      # layout id -> grid of squares (None for primary ids), map cells only
+        need = {}       # tileset label -> set of squares
+        for lay in lays:
+            lid, label = lay['id'], lay['secondary_tileset']
+            base = self.base_of(label)
+            got = need.setdefault(label, set())
+            for field, keep in ((edges.padded(lid, self.base_of), True),
+                                (edges.border_field(lid) if edges.grids[lid][1] else None, False)):
+                if field is None:
+                    continue
+                ng = crystal_art.variant_names(base, field)
+                sq = [[self.square(base, v, ng[y][x][1] if ng[y][x] else None) if v >= NUM_METATILES_IN_PRIMARY else None
+                       for x, v in enumerate(row)] for y, row in enumerate(field)]
+                got |= {q for row in sq for q in row if q}
+                if keep:
+                    g = edges.grids[lid][0]
+                    names[lid] = [row[PAD:PAD + len(g[0])] for row in sq[PAD:PAD + len(g)]]
+
+        def strip(lid, d):
+            g = names[lid]
+            h, w = len(g), len(g[0])
+            ys = {'up': range(max(0, h - self.STRIP), h), 'down': range(min(h, self.STRIP))}.get(d, range(h))
+            xs = {'left': range(max(0, w - self.STRIP), w), 'right': range(min(w, self.STRIP))}.get(d, range(w))
+            return [(x, y) for y in ys for x in xs]
+
+        parent = {}
+
+        def find(a):
+            parent.setdefault(a, a)
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        index_of = {}
+
+        def in_base(base, q):
+            """The same square seen as tileset base's own, if it has one."""
+            if q[1] == base:
+                return q
+            if q[0] != 'b':
+                return None
+            if base not in index_of:
+                index_of[base] = {k: NUM_METATILES_IN_PRIMARY + i for i, k in enumerate(self._keys_of(base)[0])}
+            key = self._keys_of(q[1])[0][q[2] - NUM_METATILES_IN_PRIMARY]
+            i = index_of[base].get(key)
+            return ('b', base, i) if i is not None else None
+
+        for lay in lays:
+            lid, label = lay['id'], lay['secondary_tileset']
+            base = self.base_of(label)
+            for d, _off, other in edges.conns.get(lid, []):
+                if other not in names or label_of[other] == label:
+                    continue
+                olabel = label_of[other]
+                for x, y in strip(other, d):
+                    q = names[other][y][x]
+                    if q is None:
+                        continue
+                    mine = in_base(base, q) or q
+                    need[label].add(mine)
+                    a, b = find((label, mine)), find((olabel, q))
+                    parent[a] = b
+        groups = {}
+        for label, items in need.items():
+            for q in items:
+                groups.setdefault(find((label, q)), []).append((label, q))
+        taken = {label: set() for label in need}
+        slot = {}
+        order_key = lambda g: (-len(g), sorted((l,) + tuple(str(v) for v in q) for l, q in g))  # noqa: E731
+        for g in sorted(groups.values(), key=order_key):
+            k = 0
+            while any(k in taken[l] for l, _ in g):
+                k += 1
+            for l, q in g:
+                slot[(l, q)] = k
+                taken[l].add(k)
+        plans = {}
+        for label, items in need.items():
+            n = max(slot[(label, q)] + 1 for q in items) if items else 0
+            if n > MAX_SECONDARY:
+                raise SystemExit(f'{label}: {n} metatiles with shared squares exceed {MAX_SECONDARY}')
+            order = [None] * n
+            for q in items:
+                order[slot[(label, q)]] = q
+            first = next((q for q in order if q), None)
+            plans[label] = ([q or first for q in order],
+                            {q: NUM_METATILES_IN_PRIMARY + slot[(label, q)] for q in items})
+        return plans
+
     def edges(self):
         if not hasattr(self, '_edges'):
             self._edges = EdgeContext(self.repo)
@@ -611,7 +806,10 @@ class TilesetBuilder:
         for base in sorted(self._known_bases(), key=len, reverse=True):
             if camel.lower().startswith(base.replace('_', '')):
                 return base
-        return camel
+        # no art spec: the Crystal tileset's own name
+        self._keys_of('')
+        hits = [n for n in self._kb if camel.lower().startswith(n.replace('_', ''))]
+        return max(hits, key=len) if hits else camel
 
     def _known_bases(self):
         if not hasattr(self, '_bases'):
@@ -806,7 +1004,9 @@ class MapConverter:
                         rep.add('Field moves', f'{cname} square at ({bx * 2 + dx},{by * 2 + dy}) is solid until '
                                 'Cut is wired up')
 
-        grid = variant_grid(ts, grid)
+        # grid holds Crystal quadrant ids here, not a built map's metatile ids
+        quads = square_ids(ts, [[e & 0x3FF for e in row] for row in grid])
+        grid = [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, quads)]
 
         layout_dir = r.p('data/layouts', dest)
         os.makedirs(layout_dir, exist_ok=True)
@@ -814,7 +1014,9 @@ class MapConverter:
             for row in grid:
                 f.write(struct.pack('<%dH' % W, *row))
         with open(os.path.join(layout_dir, 'border.bin'), 'wb') as f:
-            f.write(struct.pack('<4H', *(entry(info.border_block, qi) for qi in range(4))))
+            bq = [entry(info.border_block, qi) for qi in range(4)]
+            bn = square_ids(ts, [[e & 0x3FF for e in bq]])[0]
+            f.write(struct.pack('<4H', *((e & ~0x3FF) | n for e, n in zip(bq, bn))))
 
         layout_id = 'LAYOUT_' + info.const
         if old.get('layout') and self._layout_users(old['layout']) <= 1:

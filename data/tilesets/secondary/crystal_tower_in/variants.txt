@@ -1,1 +1,18 @@
-# variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+# metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
+280 280 base
+281 281 base
+282 282 base
+283 283 base
+284 284 base
+285 285 base
+286 286 base
+287 28F base
+288 290 base
+289 294 base
+28A 295 base
+28B 299 base
+28C 29A base
+28D 29B base
+28E 29F base
+28F 2B0 base
+290 2B1 base

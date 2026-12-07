@@ -9,6 +9,9 @@
 #include "pokemon_storage_system.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
+#include "constants/maps.h"
+#include "load_save.h"
+#include "overworld.h"
 
 // Saves written by every earlier release depend on these. If one of these
 // lines stops compiling, a change moved or resized saved data: put it back and
@@ -89,6 +92,33 @@ static void MigrateFromFormat0(void)
 
 }
 
+// Format 1 -> 2. The Celadon Mansion now uses FireRed's floor plans, so a
+// position saved inside it names another square (maybe a wall, maybe in a
+// room cut off from the stairs) and its people's saved places are stale.
+// CONTINUE enters the floor afresh by one of its warps instead.
+static void MigrateFromFormat1(void)
+{
+    static const struct { u16 map; s8 warpId; } sRebuilt[] = {
+        {MAP_CELADON_MANSION_1F, 0},            // the front door mat
+        {MAP_CELADON_MANSION_2F, 3},            // by the right-hand staircases
+        {MAP_CELADON_MANSION_3F, 2},
+        {MAP_CELADON_MANSION_ROOF, 1},
+        {MAP_CELADON_MANSION_ROOF_HOUSE, 0},    // the doormat
+    };
+    u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuilt); i++)
+    {
+        if (sRebuilt[i].map == here)
+        {
+            SetContinueGameWarp(sRebuilt[i].map >> 8, sRebuilt[i].map & 0xFF, sRebuilt[i].warpId, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
 // on CONTINUE before the game uses any saved data; the result is written the
 // next time the player saves.
@@ -102,6 +132,9 @@ void MigrateSaveData(void)
         {
         case 0:
             MigrateFromFormat0();
+            break;
+        case 1:
+            MigrateFromFormat1();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

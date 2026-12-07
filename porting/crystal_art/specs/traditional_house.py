@@ -93,3 +93,36 @@ RULES[0x2B2] = boxes(H(0x109), _LIP[:1] + [(0, 10, 15, 12, (160, 112, 64)), (0, 
 VARIANTS[0x29C] = (lambda cell: 'left' if cell.at(1, 0) == 0x2A9 else None, {'left': _BOOK_L})
 ceiling(VARIANTS, RULES, _PLAIN, 4)
 VARIANTS[0x281][1]['barn|ceil'] = _BARN_WALL
+
+# ---- low wooden tables and counters (Kurt's tables and workbench, the
+# Mahogany Mart and gift shop counter): Crystal draws them in its own art
+# over several squares; they were left as tatami, which read as invisible
+# walls. Drawn as one wooden slab with a front face where it ends.
+_SLAB = {0x28D, 0x28E, 0x294, 0x2B3, 0x2B4, 0x2B5, 0x2B6, 0x2B7, 0x2B8, 0x2B9, 0x2BA, 0x299, 0x29A}
+_TOP, _GRAIN, _EDGE, _FACE, _DARK = (216, 168, 104), (192, 144, 88), (104, 64, 32), (160, 104, 56), (72, 40, 16)
+
+
+def _slab(n, s, w, e):
+    rects = [(0, 0, 15, 15, _TOP), (0, 5, 15, 5, _GRAIN), (0, 11, 15, 11, _GRAIN)]
+    if s:
+        rects += [(0, 10, 15, 10, _EDGE), (0, 11, 15, 14, _FACE), (0, 15, 15, 15, _DARK)]
+    if n:
+        rects += [(0, 0, 15, 0, _EDGE)]
+    if w:
+        rects += [(0, 0, 0, 15, _EDGE)]
+    if e:
+        rects += [(15, 0, 15, 15, _EDGE)]
+    return boxes(H(0x109), rects)
+
+
+def _slab_edges(cell):
+    bits = [int(cell.outside(dx, dy) or cell.at(dx, dy) not in _SLAB)
+            for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0))]
+    return 'slab%d%d%d%d' % tuple(bits)
+
+
+_SLAB_ART = {'slab%d%d%d%d' % (n, s, w, e): _slab(n, s, w, e)
+             for n in (0, 1) for s in (0, 1) for w in (0, 1) for e in (0, 1)}
+for _q in _SLAB:
+    RULES[_q] = _slab(0, 0, 0, 0)
+    VARIANTS[_q] = (_slab_edges, _SLAB_ART)

@@ -279,3 +279,23 @@ def solid(color):
     def f(ctx):
         return Image.new('RGBA', (16, 16), tuple(color) + (255,)), None
     return f
+
+
+def squeeze(make, upper, lower, head=3, tail=4):
+    """A two-square-tall object (upper over lower) squeezed into one square,
+    dropping rows from its middle (a potted plant in a one-square spot)."""
+    from PIL import Image
+
+    def f(ctx):
+        col = Image.new('RGBA', (16, 32))
+        for rule, y in ((make(upper), 0), (make(lower), 16)):
+            b, t = _layers(rule, ctx)
+            if t is not None:
+                b.alpha_composite(t)
+            col.paste(b, (0, y))
+        keep = _sample(list(range(32)), 16, head, tail)
+        out = Image.new('RGBA', (16, 16))
+        for k, r in enumerate(keep):
+            out.paste(col.crop((0, r, 16, r + 1)), (0, k))
+        return out, None
+    return f

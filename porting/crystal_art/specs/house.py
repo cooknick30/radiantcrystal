@@ -1,6 +1,6 @@
 """Ordinary houses (pokecrystal gfx/tilesets/house.png): FireRed house art
 (gTileset_Building + GenericBuilding1)."""
-from art import FR, room_variants, below_wall
+from art import FR, room_variants
 
 H = FR('frlg_generic_building_1.png')
 RULES, VARIANTS = {}, {}
@@ -41,4 +41,8 @@ room_variants(RULES, VARIANTS, BASE, 'house', '''
 156 . . . . . . 156
 15E . 147 147 . . . 15E
 ''', H)
-below_wall(VARIANTS, [0x281], [0x285, 0x2A2, 0x28A, 0x292, 0x2B3, 0x2A0], H(0x111))
+
+
+# the top row of the room ends in FireRed's wall moulding (art.ceiling)
+from art import ceiling  # noqa: E402
+ceiling(VARIANTS, RULES, H(0x020), 5)

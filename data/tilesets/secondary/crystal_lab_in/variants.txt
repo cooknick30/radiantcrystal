@@ -1,7 +1,16 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
 2D5 281 shade
 2D6 283 R
-2D7 284 R
-2D8 28F elm_0_1
-2D9 290 elm_1_1
-2DA 291 elm_2_1
+2D7 283 R|ceil
+2D8 283 ceil
+2D9 284 R
+2DA 28A ceil
+2DB 28D ceil
+2DC 28E ceil
+2DD 28F elm_0_1
+2DE 290 elm_1_1
+2DF 291 elm_2_1
+2E0 293 ceil
+2E1 294 ceil
+2E2 296 ceil
+2E3 297 ceil

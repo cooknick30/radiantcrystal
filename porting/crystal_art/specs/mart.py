@@ -56,3 +56,8 @@ RULES.update({
     0x2C4: _DS(0x332), 0x2C5: _DS(0x35B), 0x2CF: _DS(0x333),
     0x2C7: _DS(0x2FC), 0x2C8: _DS(0x2FE),                       # benches
 })
+
+
+# the top row of the room ends in FireRed's wall moulding (art.ceiling)
+from art import ceiling  # noqa: E402
+ceiling(VARIANTS, RULES, M(0x287), 4, skip=set(range(0x2A4, 0x2CE)) | {0x28A})   # not the rooftop

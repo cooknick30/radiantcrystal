@@ -52,3 +52,8 @@ RULES.update({
     0x297: L(0x069),                                         # wall
     0x299: _S(0x299),                                        # teacher's desk
 })
+
+
+# the top row of the room ends in FireRed's wall moulding (art.ceiling)
+from art import ceiling  # noqa: E402
+ceiling(VARIANTS, RULES, L(0x069), 5)

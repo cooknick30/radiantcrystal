@@ -69,3 +69,23 @@ Notes: set the RTC (`e.time`) before loading a state, or the game sees the day
 change and clears daily flags (swarms, rematches). The Crystal phone storage
 initialises lazily, so a test that writes phone vars directly must also set
 `VAR_CRYSTAL_PHONE_FORMAT`.
+
+## In-game visual checks (regress/)
+
+These look at what the running game draws, which offline map renders cannot
+show. Each writes pictures under `out/regress/<emu>/` for review; all take an
+optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
+
+- `live_seams.py [--night]`: for every map connection, the same view from both
+  sides of the edge; tiles that change colour by side are outlined (neighbour
+  strip drawn with the current map's palettes).
+- `walk_shots.py [--all]`: walks each map to waypoints spread over it, one
+  contact sheet per map, and on every tile walked draws the player visible
+  and hidden to list tiles that cover the standing player (tree tips, walls).
+- `night_check.py`: day vs night at the same spots; pixels that are not just
+  the night tint were repainted by a night palette override.
+- `anim_check.py`: pixels that tile animations change, to catch animations
+  writing over redrawn tiles.
+- `reflect_check.py`: the player's reflection beside every outdoor pond.
+- `ui_tour.py`: start menu screens, summary pages, bag, Pokégear, trainer
+  card, save, options, Mart, a wild battle and the overworld at night.

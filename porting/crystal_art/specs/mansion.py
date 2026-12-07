@@ -45,6 +45,17 @@ BASE = {
     0x2A5: 0x337, 0x2A6: 0x33F, 0x2A0: 0x33C, 0x2A1: 0x33E,
 }
 
+# the stair houses are three squares wide in Crystal, FireRed's two: a
+# potted plant on the roof fills the third (it was an invisible wall)
+from art import over  # noqa: E402
+from interior import key_out  # noqa: E402
+_PLANT = over(M(0x307), key_out(M(0x2D1), [(65, 98, 156), (90, 123, 180)]))
+
+
+def _roof_make(n):
+    return _PLANT if n == 0xF50 else M(n)
+
+
 room_variants(RULES, VARIANTS, BASE, 'roof', '''
 2A8 2AA 2AE 2A7 2A7 2A8 2AA 2AB
 2A9 2AC 2AF 29F 29F 2A9 2AC 2AD
@@ -58,7 +69,7 @@ room_variants(RULES, VARIANTS, BASE, 'roof', '''
 2A0 2A1 2A1 2A1 2A1 2A1 2A1 2B7
 ''', '''
 319 30C 30D 320 320 320 30C 30D
-321 314 315 307 307 307 314 315
+F50 314 315 307 307 F50 314 315
 321 306 306 306 306 337 306 322
 321 31D 31E 31F 306 337 306 322
 321 330 331 333 306 337 306 322
@@ -67,7 +78,7 @@ room_variants(RULES, VARIANTS, BASE, 'roof', '''
 33C 33E 33D 33E 33D 33F 306 322
 321 30F 30F 30F 30F 30F 306 322
 329 320 320 320 320 320 320 32A
-''', M)
+''', _roof_make)
 
 # shelves come in pairs
 def _pair(cell):

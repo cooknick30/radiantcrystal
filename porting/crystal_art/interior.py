@@ -223,3 +223,79 @@ def narrow(left, right):
         out.paste(rb.crop((8, 0, 16, 16)), (8, 0))
         return out, None
     return f
+
+
+def tone(rule, dark, light, gamma=1.0):
+    """Recolour a rule onto a dark..light ramp by brightness (absolute, so
+    tiles toned alike keep their relative shading). Alpha is kept."""
+    def f(ctx):
+        out = []
+        for im in _layers(rule, ctx):
+            if im is not None:
+                p = im.load()
+                for y in range(16):
+                    for x in range(16):
+                        r, g, b, a = p[x, y]
+                        k = ((r * 3 + g * 6 + b) / 2550) ** gamma
+                        p[x, y] = tuple(int(dark[i] + (light[i] - dark[i]) * k) for i in range(3)) + (a,)
+            out.append(im)
+        return tuple(out)
+    return f
+
+
+def boxes(rule, rects):
+    """Fill rectangles [(x0, y0, x1, y1, (r, g, b))] (inclusive) on the bottom layer."""
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        p = b.load()
+        for x0, y0, x1, y1, c in rects:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    p[x, y] = tuple(c) + (255,)
+        return b, t
+    return f
+
+
+def key_out(rule, colors):
+    """rule with the given (r, g, b) colours made transparent (to lay a piece
+    from one sheet over another sheet's floor with art.over)."""
+    colors = set(colors)
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        p = b.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][:3] in colors:
+                    p[x, y] = (0, 0, 0, 0)
+        return b, t
+    return f
+
+
+def solid(color):
+    """A flat 16x16 square."""
+    from PIL import Image
+
+    def f(ctx):
+        return Image.new('RGBA', (16, 16), tuple(color) + (255,)), None
+    return f
+
+
+def squeeze(make, upper, lower, head=3, tail=4):
+    """A two-square-tall object (upper over lower) squeezed into one square,
+    dropping rows from its middle (a potted plant in a one-square spot)."""
+    from PIL import Image
+
+    def f(ctx):
+        col = Image.new('RGBA', (16, 32))
+        for rule, y in ((make(upper), 0), (make(lower), 16)):
+            b, t = _layers(rule, ctx)
+            if t is not None:
+                b.alpha_composite(t)
+            col.paste(b, (0, y))
+        keep = _sample(list(range(32)), 16, head, tail)
+        out = Image.new('RGBA', (16, 16))
+        for k, r in enumerate(keep):
+            out.paste(col.crop((0, r, 16, r + 1)), (0, k))
+        return out, None
+    return f

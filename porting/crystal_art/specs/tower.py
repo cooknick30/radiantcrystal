@@ -37,3 +37,9 @@ RULES.update({
 from art import A  # noqa: E402
 _ROOF = A('johto_house.png', 1, 0)
 RULES.update({0x297: _ROOF, 0x298: _ROOF, 0x29C: _ROOF, 0x29D: _ROOF})  # Tin Tower roof
+
+# ---- rubble (Burned Tower, Pewter and Cianwood gyms): FireRed's Pewter Gym
+# boulder on the plank floor; it was drawn as a white partition post
+from art import over  # noqa: E402
+from interior import key_out  # noqa: E402
+RULES[0x29F] = over(P(0x2C0), key_out(P(0x2A2), [(131, 106, 82), (164, 139, 115), (197, 189, 139)]))

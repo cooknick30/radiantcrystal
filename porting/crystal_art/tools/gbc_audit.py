@@ -15,7 +15,7 @@ def patched(self, index, tids):
         miss[(self.base, self.roof)].add(index + 0x280)
     return r
 art.Context.art = patched
-sys.argv = ['rebuild.py', '--crystal', '../pokecrystal'] + sys.argv[1:]
+sys.argv = ['rebuild.py', '--crystal', '/home/user/pokecrystal'] + sys.argv[1:]
 import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     runpy.run_path('porting/crystal_art/rebuild.py', run_name='__main__')
@@ -36,18 +36,27 @@ for l in L:
             key = (b, r); break
     if not key: continue
     g = open(l['blockdata_filepath'], 'rb').read(); W = l['width']
+    # map.bin holds packed metatile ids; variants.txt maps them back to the
+    # Crystal quadrant (base art only: variants always have their own rule)
+    vmap = {}
+    vf = os.path.join('data/tilesets/secondary', d, 'variants.txt')
+    if os.path.exists(vf):
+        for line in open(vf):
+            p = line.split()
+            if p and not line.startswith('#') and p[2] == 'base' and len(p) == 3:
+                vmap[int(p[0], 16)] = int(p[1], 16)
     for i in range(0, len(g), 2):
-        m = struct.unpack_from('<H', g, i)[0] & 0x3FF
-        if m in miss[key]:
+        m = vmap.get(struct.unpack_from('<H', g, i)[0] & 0x3FF)
+        if m is not None and m in miss[key]:
             tot[(key, m)] += 1; where[(key, m)].append((l['name'], (i//2) % W, (i//2)//W))
 from crystal import Crystal
-c = Crystal('../pokecrystal')
+c = Crystal('/home/user/pokecrystal')
 def flat(b, m):
     tiles = art.quad_keys(c, b)[m - 0x280][0]
     ts = c.tileset('TILESET_' + b.upper())
     vals = set()
     for t in tiles:
-        for row in c.tile_pixels(ts, t): vals |= set(row)
+        for row in (c.tile_pixels(ts, t) or [[0]]): vals |= set(row)
     return len(vals) == 1
 for k in list(tot):
     if flat(k[0][0], k[1]): del tot[k]

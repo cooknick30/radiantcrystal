@@ -52,7 +52,7 @@ room_variants(RULES, VARIANTS, BASE, 'bedroom', '''
 286 286 286 286 28D 28E 286 286
 286 286 286 286 28B 28C 286 286
 ''', '''
-028 028 28F 086 F6B F65 0A6 F68
+028 028 28F 086 F6B F65 028 F68
 F67 F67 297 05A F6C F66 F67 F67
 . . . . . . . .
 . . . . . . . .
@@ -69,7 +69,7 @@ ceiling_row(VARIANTS, H(0xF60), {}, rooms=[('bedroom', '''
 3FD 286 286 286 286 28B 28C 286 286 3FC
 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB
 ''', '''
-. F60 F60 F61 F60 F60 F64 F62 F60 .
+. F60 F60 F61 F60 F60 F64 F60 F60 .
 . . . . . . . . . .
 . . . . . . . . . .
 . . . . . . . . . .

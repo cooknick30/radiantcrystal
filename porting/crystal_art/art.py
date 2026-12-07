@@ -354,9 +354,77 @@ def load_spec(base, crystal=None):
             for m in back.get(pi, []):
                 if m not in variants:
                     variants[m] = (_translated(base, chooser), names)
+    if crystal is not None:
+        ledge_jumps(variants, quad_keys(crystal, base), getattr(mod, 'JUMP_ART', None) if mod else None)
     _spec_cache[base] = rules
     _variant_cache[base] = variants
     return rules
+
+
+# --- ledges -----------------------------------------------------------------
+# Crystal hops from the ledge square the player stands on (its HOP_* collision)
+# over the square beyond, which has the lip drawn on it. The GBA engine jumps
+# when the player steps onto a jump square instead, so that the hop lands one
+# square short. Here the jump behaviour moves onto the lip square the player
+# hops over (the square next to a HOP square in its hop direction), and the
+# HOP squares become plain ground (convert_maps: HOP_* -> MB_NORMAL), so the
+# player jumps from the same square, over the lip, onto the same square as in
+# Crystal, the way FireRed's own ledges work.
+HOP_DIRS = {'HOP_DOWN': 'S', 'HOP_LEFT': 'W', 'HOP_RIGHT': 'E',
+            'HOP_DOWN_LEFT': 'SW', 'HOP_DOWN_RIGHT': 'SE'}
+JUMP_BEHAVIOR = {'S': 'MB_JUMP_SOUTH', 'W': 'MB_JUMP_WEST', 'E': 'MB_JUMP_EAST'}
+_DIR_STEP = {'S': (0, 1), 'W': (-1, 0), 'E': (1, 0)}
+
+
+class Jump:
+    """A variant drawn like rule (None: like the base quadrant) that the
+    player jumps over in one direction."""
+    def __init__(self, rule, behavior):
+        self.rule, self.behavior = rule, behavior
+
+    def __call__(self, ctx):
+        return self.rule(ctx)
+
+
+def ledge_jumps(variants, keys, jump_art=None):
+    """jump_art {'S'|'W'|'E': rule}: draw every jump square with these (a
+    spec whose Crystal art has no lip of its own there)."""
+    hops = {}
+    for i, (_, coll) in enumerate(keys):
+        if coll in HOP_DIRS:
+            hops[i + gba.NUM_TILES_IN_PRIMARY] = HOP_DIRS[coll]
+    if not hops:
+        return
+
+    def jump_dir(cell):
+        for d in 'SWE':
+            dx, dy = _DIR_STEP[d]
+            if cell.outside(-dx, -dy):
+                continue
+            if d in hops.get(cell.at(-dx, -dy), ''):
+                return d
+        return None
+
+    for i in range(len(keys)):
+        q = i + gba.NUM_TILES_IN_PRIMARY
+        oc, oart = variants.get(q, (None, {}))
+
+        def choose(cell, oc=oc):
+            name = oc(cell) if oc else None
+            if name is not None and 'jump' in name:   # an inherited chooser did it already
+                return name
+            d = jump_dir(cell)
+            if d is None:
+                return name
+            return 'jump' + d if name is None else '%s|jump%s' % (name, d)
+        art = dict(oart)
+        for d in 'SWE':
+            fixed = jump_art.get(d) if jump_art else None
+            art['jump' + d] = Jump(fixed, JUMP_BEHAVIOR[d])
+            for n, r in oart.items():
+                if 'jump' not in n:
+                    art['%s|jump%s' % (n, d)] = Jump(fixed or r, JUMP_BEHAVIOR[d])
+        variants[q] = (choose, art)
 
 
 def _translated(base, chooser):
@@ -820,3 +888,78 @@ def above(rule):
             t.info['above'] = True
         return b, t
     return f
+
+
+# --- shores -----------------------------------------------------------------
+# FireRed draws a rock rim with a shadow inside the water wherever a pond or
+# the sea meets land (0x120-0x131). Each water square is built from four 8x8
+# quarters, each picked from those pieces by the land around that corner, so
+# the General tiles are reused (the water keeps animating). FireRed puts the
+# bottom rim on the land square below; here it is the top rim flipped, so
+# every land/water boundary is drawn on the water side.
+_SHORE_TOP = {   # (qx, kind) -> (piece, quarter x)
+    (0, 'corner'): (0x120, 0), (1, 'corner'): (0x121, 1),
+    (0, 'edge'): (0x123, 0), (1, 'edge'): (0x123, 1),
+    (0, 'side'): (0x12A, 0), (1, 'side'): (0x12C, 1),
+    (0, 'inner'): (0x131, 0), (1, 'inner'): (0x130, 1),
+    (0, 'open'): (0x12B, 0), (1, 'open'): (0x12B, 1),
+}
+
+
+def _shore_kind(h, v, d):
+    return 'corner' if h and v else 'edge' if v else 'side' if h else 'inner' if d else 'open'
+
+
+def shore_mask(cell, wet):
+    """8 bits, land around the square: N NE E SE S SW W NW (1 = land)."""
+    out = 0
+    for i, (dx, dy) in enumerate(((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))):
+        if cell.at(dx, dy) not in wet:
+            out |= 1 << i
+    for d, a, b in ((1, 0, 2), (3, 2, 4), (5, 4, 6), (7, 6, 0)):
+        if out >> a & 1 or out >> b & 1:     # a corner beside land shows no inner corner
+            out &= ~(1 << d)
+    return out
+
+
+def shore_rule(mask):
+    land = lambda i: bool(mask >> i & 1)   # noqa: E731
+    N, NE, E, SE, S, SW, W, NW = (land(i) for i in range(8))
+
+    def f(ctx):
+        bot = Image.new('RGBA', (16, 16))
+        top = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        for qx in (0, 1):
+            h = W if qx == 0 else E
+            for qy in (0, 1):
+                v = N if qy == 0 else S
+                d = (NW if qx == 0 else NE) if qy == 0 else (SW if qx == 0 else SE)
+                kind = _shore_kind(h, v, d)
+                if qy == 1 and kind == 'side':
+                    piece, sx, sy, flip = (0x12A if qx == 0 else 0x12C), qx * 8, 8, False
+                elif qy == 1 and kind == 'open':
+                    piece, sx, sy, flip = 0x12B, qx * 8, 8, False
+                else:
+                    piece, px = _SHORE_TOP[(qx, kind)]
+                    sx, sy, flip = px * 8, 0, qy == 1
+                b, t = ctx.primary.metatile_layers(piece)
+                for src, dst in ((b, bot), (t, top)):
+                    q = src.crop((sx, sy, sx + 8, sy + 8))
+                    if flip:
+                        q = q.transpose(Image.FLIP_TOP_BOTTOM)
+                    dst.paste(q, (qx * 8, qy * 8))
+        return bot, (None if top.getbbox() is None else top)
+    return f
+
+
+def shore_variants(variants, rules, water, wet):
+    """Every square in water gets FireRed rims on each side that meets land
+    (any square not in wet). Squares with water all around keep their rule."""
+    for q in water:
+        assert q not in variants, hex(q)
+        def choose(cell):
+            m = shore_mask(cell, wet)
+            return 'shore%02X' % m if m else None
+        art = {'shore%02X' % m: shore_rule(m) for m in range(1, 256)}
+        rules[q] = shore_rule(0)
+        variants[q] = (choose, art)

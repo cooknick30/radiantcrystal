@@ -57,3 +57,8 @@ RULES.update({
     0x293: GRASS, 0x297: GRASS,
     0x2A0: roof(A(_H, 7, 0), colors=J.SHINGLE), 0x2A1: A(_H, 3, 1),   # shrine: a tiny wooden-roofed hut
 })
+
+# Shores: the Ilex pond gets FireRed's rim on every side that meets land.
+from art import shore_variants  # noqa: E402
+_POND = {0x285, 0x286, 0x28A, 0x28B, 0x28D, 0x28E}
+shore_variants(VARIANTS, RULES, _POND, _POND)

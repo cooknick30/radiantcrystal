@@ -453,3 +453,8 @@ for _q, _g in ((0x2E6, PATH), (0x2EA, GRASS)):
     _old = VARIANTS.get(_q)
     if _old is None:
         VARIANTS[_q] = (_lip_top, {'top': over(_g, LIP_RIGHT_TOP)})
+
+# Shores: every water square gets FireRed's rim on each side that meets land.
+from art import shore_variants  # noqa: E402
+SHORE_WATER = {0x28B, 0x2DF, 0x2F4, 0x2F5, 0x2F6, 0x2F7, 0x2F8, 0x308, 0x309}
+shore_variants(VARIANTS, RULES, SHORE_WATER, SHORE_WATER | {0x28A, 0x289, 0x292, 0x293, 0x294, 0x295})

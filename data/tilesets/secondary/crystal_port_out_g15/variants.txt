@@ -1,1 +1,20 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2B2 283 shore01
+2B3 283 shore02
+2B4 283 shore04
+2B5 283 shore05
+2B6 283 shore08
+2B7 283 shore09
+2B8 283 shore10
+2B9 283 shore11
+2BA 283 shore14
+2BB 283 shore15
+2BC 283 shore20
+2BD 283 shore40
+2BE 283 shore41
+2BF 283 shore44
+2C0 283 shore50
+2C1 283 shore51
+2C2 283 shore54
+2C3 283 shore80
+2C4 285 shore45

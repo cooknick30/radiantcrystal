@@ -21,3 +21,15 @@
 2C3 284 g10
 2C4 284 g11
 2C5 284 g11|tipR
+2C6 285 shore08
+2C7 285 shore10
+2C8 286 shore01
+2C9 28A shore41
+2CA 28B shore40
+2CB 28B shore50
+2CC 28D shore04
+2CD 28D shore14
+2CE 28E shore05
+2CF 291 jumpW
+2D0 295 jumpS
+2D1 298 jumpE

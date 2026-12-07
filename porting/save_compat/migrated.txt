@@ -10,3 +10,8 @@ flag 0x22
 flag 0x39
 flag 0x3A
 flag 0x3B
+
+# The day counter starts on the first clock check for saves that never set it
+# (DoTimeBasedEvents in src/clock.c): FLAG_SYS_CLOCK_SET and VAR_DAYS.
+flag 0x895
+var 0x4040

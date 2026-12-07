@@ -66,6 +66,14 @@ jobs:
           gcc -O2 -o porting/playtest/h porting/playtest/h.c -lmgba
           python3 porting/save_compat/savetool.py check
 
+      # Heal at every Pokémon Center and walk out (the nurse once crashed the
+      # game after healing). VBA-M is Delta's core; mGBA reuses the host above.
+      - name: Pokémon Centers heal and let you leave (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/pc_visit.py
+
+      - name: Pokémon Centers heal and let you leave (mGBA)
+        run: python3 porting/playtest/regress/pc_visit.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

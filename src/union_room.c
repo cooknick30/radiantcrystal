@@ -3329,9 +3329,15 @@ static void Task_InitUnionRoom(u8 taskId)
 
 bool16 BufferUnionRoomPlayerName(void)
 {
-    if (sUnionRoomPlayerName[0] != EOS)
+    // Emerald's Pokémon Centers clear this name on every visit (InitUnionRoom
+    // in the 1F's resume script); Crystal's don't, so it can still hold the
+    // zeroed EWRAM it started with. Zero is a space, not EOS, so the nurse
+    // then "found" a Union Room player and copied memory until a stray 0xFF,
+    // running over the text buffers and crashing the game after healing.
+    if (sUnionRoomPlayerName[0] != EOS && sUnionRoomPlayerName[0] != 0)
     {
-        StringCopy(gStringVar1, sUnionRoomPlayerName);
+        StringCopyN(gStringVar1, sUnionRoomPlayerName, PLAYER_NAME_LENGTH);
+        gStringVar1[PLAYER_NAME_LENGTH] = EOS;
         sUnionRoomPlayerName[0] = EOS;
         return TRUE;
     }

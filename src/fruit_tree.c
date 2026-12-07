@@ -5,6 +5,11 @@
 #include "field_camera.h"
 #include "field_player_avatar.h"
 #include "item.h"
+#include "event_object_movement.h"
+#include "script.h"
+#include "sprite.h"
+#include "constants/event_objects.h"
+#include "constants/vars.h"
 #include "constants/event_bg.h"
 #include "constants/fruit_trees.h"
 #include "constants/items.h"
@@ -181,13 +186,66 @@ u16 Crystal_GetFruitTreeItem(void)
     return sCrystalFruitTreeItems[CrystalFruitTreeIndex()];
 }
 
+extern const struct SpriteFrameImage gObjectEventPicTable_CrystalFruitTree[];
+extern const struct SpriteFrameImage gObjectEventPicTable_CrystalFruitTreeEmpty[];
+
+// A tree's object script is "setvar VAR_0x8004, <tree>; goto Crystal_EventScript_FruitTree".
+// Returns the tree number (1-30), or 0 if the object isn't a fruit tree.
+static u16 FruitTreeIdOfObject(u8 objectEventId)
+{
+    const u8 *script;
+    u16 tree;
+
+    if (objectEventId >= OBJECT_EVENTS_COUNT || !gObjectEvents[objectEventId].active
+     || gObjectEvents[objectEventId].graphicsId != OBJ_EVENT_GFX_FRUIT_TREE)
+        return 0;
+    script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
+    if (script == NULL || script[0] != 0x16 /* setvar */
+     || (script[1] | (script[2] << 8)) != VAR_0x8004)
+        return 0;
+    tree = script[3] | (script[4] << 8);
+    if (tree < 1 || tree > CRYSTAL_NUM_FRUIT_TREES)
+        return 0;
+    return tree;
+}
+
+// Picked trees show no fruit until it regrows the next day.
+void Crystal_UpdateFruitTreeSprite(u8 objectEventId)
+{
+    struct Sprite *sprite;
+    const struct SpriteFrameImage *images;
+    u16 tree = FruitTreeIdOfObject(objectEventId);
+
+    if (tree == 0 || gObjectEvents[objectEventId].spriteId >= MAX_SPRITES)
+        return;
+    sprite = &gSprites[gObjectEvents[objectEventId].spriteId];
+    images = FlagGet(FLAG_FRUIT_TREES_START + tree - 1)
+           ? gObjectEventPicTable_CrystalFruitTreeEmpty : gObjectEventPicTable_CrystalFruitTree;
+    if (sprite->images != images)
+    {
+        sprite->images = images;
+        StartSpriteAnim(sprite, 0); // copies the new frame into VRAM
+    }
+}
+
+void Crystal_UpdateFruitTreeSprites(void)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        Crystal_UpdateFruitTreeSprite(i);
+}
+
 // TRUE if the tree was already picked today.
 u16 Crystal_CheckFruitTree(void)
 {
-    return FlagGet(FLAG_FRUIT_TREES_START + CrystalFruitTreeIndex());
+    u16 picked = FlagGet(FLAG_FRUIT_TREES_START + CrystalFruitTreeIndex());
+    Crystal_UpdateFruitTreeSprites(); // a new day may have just regrown it
+    return picked;
 }
 
 void Crystal_PickFruitTree(void)
 {
     FlagSet(FLAG_FRUIT_TREES_START + CrystalFruitTreeIndex());
+    Crystal_UpdateFruitTreeSprites();
 }

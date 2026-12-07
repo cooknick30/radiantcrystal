@@ -61,6 +61,7 @@ const u32 gObjectEventPic_CrystalDiglett[] = INCBIN_U32("graphics/object_events/
 const u32 gObjectEventPic_CrystalAmpharos[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/ampharos.4bpp");
 const u32 gObjectEventPic_CrystalMurkrow[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/murkrow.4bpp");
 const u32 gObjectEventPic_CrystalFruitTree[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/fruit_tree.4bpp");
+const u32 gObjectEventPic_CrystalFruitTreeEmpty[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/fruit_tree_empty.4bpp");
 const u32 gObjectEventPic_CrystalConsole[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/console.4bpp");
 const u32 gObjectEventPic_CrystalBulbasaurDoll[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/bulbasaur_doll.4bpp");
 const u32 gObjectEventPic_CrystalCharmanderDoll[] = INCBIN_U32("graphics/object_events/pics/crystal/16x16/charmander_doll.4bpp");
@@ -732,6 +733,12 @@ const struct SpriteFrameImage gObjectEventPicTable_CrystalMurkrow[] = {
 const struct SpriteFrameImage gObjectEventPicTable_CrystalFruitTree[] = {
     overworld_frame(gObjectEventPic_CrystalFruitTree, 2, 2, 0),
 };
+
+// A picked tree (src/fruit_tree.c swaps this in until the fruit regrows).
+const struct SpriteFrameImage gObjectEventPicTable_CrystalFruitTreeEmpty[] = {
+    overworld_frame(gObjectEventPic_CrystalFruitTreeEmpty, 2, 2, 0),
+};
+
 const struct SpriteFrameImage gObjectEventPicTable_CrystalConsole[] = {
     overworld_frame(gObjectEventPic_CrystalConsole, 2, 2, 0),
 };

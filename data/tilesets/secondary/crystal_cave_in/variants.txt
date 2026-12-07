@@ -1,12 +1,14 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
 280 281 base
-281 284 base
-282 285 base
-283 286 base
-284 288 base
-285 28C base
-286 28F base
-287 290 base
-288 293 base
-289 294 base
-28A 295 base
+281 293 base
+282 295 base
+283 284 exitL
+284 284 exitR
+285 284 r_top_c_c
+286 285 r_mid_side_c
+287 286 r_mid_c_c
+288 288 r_mid_c_side
+289 28C r_face_c_c
+28A 28F r_mid_c_v
+28B 290 r_mid_v_c
+28C 294 mat

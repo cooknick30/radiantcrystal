@@ -74,6 +74,12 @@ jobs:
       - name: Pokémon Centers heal and let you leave (mGBA)
         run: python3 porting/playtest/regress/pc_visit.py
 
+      - name: Fruit trees look picked and regrow next day (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/fruit_trees.py
+
+      - name: Fruit trees look picked and regrow next day (mGBA)
+        run: python3 porting/playtest/regress/fruit_trees.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

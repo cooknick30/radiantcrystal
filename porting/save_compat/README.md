@@ -7,11 +7,12 @@ real saves from earlier releases.
   `.json`, together with what the save held: party, bag, money, map and
   position, every flag and var). Some are made on mGBA, some on VBA-M (Delta's
   core), and some set up states a migration has to handle (`run`: RUN toggle
-  on; `wade`: Wade registered in the phone).
+  on; `wade`: Wade registered in the phone; `at=X,Y`: standing where an
+  update redrew a few tiles of Cherrygrove).
 - `savetool.py check` loads each one into the current build, presses
   CONTINUE and compares the game it gets back with the record. It fails on a
-  new game, a garbled map around the player (old metatile ids restored from the
-  saved map view), a refused or corrupt save, or any change to the saved data that is
+  new game, a garbled map around the player (compared with the same spot drawn
+  fresh by a warp), a refused or corrupt save, or any change to the saved data that is
   not a migration listed in `migrated.txt` (whose results it works out from
   the old save on its own and checks too).
 - `check_ids.py` fails when a map, item, species or move changes its number

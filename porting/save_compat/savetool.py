@@ -6,7 +6,7 @@
 # would make players lose their save fails CI instead.
 #
 #   # make a fixture from a build of an older release (ROM_DIR = that checkout)
-#   ROM_DIR=/path/to/old/checkout python3 porting/save_compat/savetool.py make NAME [run] [wade]
+#   ROM_DIR=/path/to/old/checkout python3 porting/save_compat/savetool.py make NAME [run] [wade] [at=X,Y]
 #
 #   # load every fixture into this checkout's build
 #   python3 porting/save_compat/savetool.py check [NAME...]
@@ -178,7 +178,8 @@ def make(name, options=()):
 
     Options set up states a migration has to handle:
       run   the start menu RUN toggle is on (flag 0x21 before format 1)
-      wade  Wade is registered in the phone (also flag 0x21 before format 1)"""
+      wade  Wade is registered in the phone (also flag 0x21 before format 1)
+      at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead"""
     os.makedirs(FIXTURES, exist_ok=True)
     sav = os.path.join(OUT, 'fixture_%s.sav' % name)
     if os.path.exists(sav):
@@ -210,14 +211,17 @@ def make(name, options=()):
             '\tsetvar 0x40F7, %d' % (phone_contact_id('PHONE_CONTACT_WADE') + 1),
             '\tsetflag 0x21',
         ]))
-    run_script(e, '\twarp MAP_CHERRYGROVE_CITY, 255, 17, 7\n\twaitstate\n\tend\n')
+    at = [o for o in options if o.startswith('at=')]
+    wx, wy = map(int, at[0][3:].split(',')) if at else (17, 7)
+    run_script(e, '\twarp MAP_CHERRYGROVE_CITY, 255, %d, %d\n\twaitstate\n\tend\n' % (wx, wy))
     for i in range(60):
         e.f(10)
         if i > 5 and e.cb2() == e.sym['CB2_Overworld'] and not e.r8(e.sym['sScriptContext2Enabled']):
             break
     e.f(60)
-    for k in ('DOWN', 'DOWN', 'LEFT'):
-        e.press(k, hold=16, after=30)
+    if not at:
+        for k in ('DOWN', 'DOWN', 'LEFT'):
+            e.press(k, hold=16, after=30)
     # Save through the game's save dialog, as a player would.
     run_script(e, '\tspecial SaveGame\n\twaitstate\n\treleaseall\n\tend')
     for _ in range(12):

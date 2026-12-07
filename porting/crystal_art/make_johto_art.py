@@ -137,11 +137,13 @@ def mart_and_center(fr):
         if 0 <= x < 80 and 0 <= y < 64 and px[x, y] in path:
             px[x, y] = (115, 205, 164)
             todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    # Four squares from five without mirroring: drop x 8-24 (the left window),
+    # so the door lands in the second column with the emblem right above it,
+    # and the sign moves from the cut left side onto the right-hand wall
+    psign = pc5.crop((4, 48, 28, 64))
     pc = Image.new('RGB', (64, 64))
-    pc.paste(pc5.crop((0, 0, 48, 64)), (0, 0))
-    pc.paste(pc5.crop((64, 0, 80, 64)), (48, 0))
-    psign = pc.crop((4, 48, 28, 64))
-    pc = pc.transpose(Image.FLIP_LEFT_RIGHT)
+    pc.paste(pc5.crop((0, 0, 8, 64)), (0, 0))
+    pc.paste(pc5.crop((24, 0, 80, 64)), (8, 0))
     pc.paste(psign, (36, 48))
     out = Image.new('RGBA', (128, 64))
     out.paste(mart.convert('RGBA'), (0, 0))

@@ -29,7 +29,13 @@ static void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
-    if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
+    // Emerald starts the day counter when the clock is set; Crystal's intro
+    // sets the clock without it, so start it here (also for saves made before
+    // this fix). Without it no day ever passed: fruit trees never regrew and
+    // the daily events (Kurt, Buena, the Bug-Catching Contest...) never reset.
+    if (!FlagGet(FLAG_SYS_CLOCK_SET))
+        InitTimeBasedEvents();
+    if (!InPokemonCenter())
     {
         RtcCalcLocalTime();
         UpdatePerDay(&gLocalTime);
@@ -42,11 +48,18 @@ static void UpdatePerDay(struct Time *localTime)
     u16 *days = GetVarPointer(VAR_DAYS);
     u16 daysSince;
 
-    if (*days != localTime->days && *days <= localTime->days)
+    // Compare as signed day counts: the clock can read before the day it was
+    // set (a device clock moved back), and VAR_DAYS then holds a negative day.
+    if ((s16)*days > localTime->days)
+    {
+        *days = localTime->days; // the clock went back: count new days from here
+    }
+    else if ((s16)*days != localTime->days)
     {
         daysSince = localTime->days - *days;
         ClearDailyFlags();
         SetFruitTreeMetatiles(TRUE);
+        Crystal_UpdateFruitTreeSprites();
         UpdateDewfordTrendPerDay(daysSince);
         UpdateTVShowsPerDay(daysSince);
         UpdateWeatherPerDay(daysSince);

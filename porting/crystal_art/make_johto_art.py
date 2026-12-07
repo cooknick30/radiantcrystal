@@ -231,6 +231,21 @@ def frlg_secondaries(fr):
             if v and os.path.exists(os.path.join(fr, 'data/tilesets/secondary', k, 'tiles.png'))}
 
 
+def silph_co(fr):
+    """FireRed's Silph Co. / Rocket Hideout tileset: its metatiles are drawn
+    with the Condominiums tiles and palettes (it has no tiles.png of its own)."""
+    import shutil
+    import tempfile
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    from tsrender import render
+    sec = os.path.join(fr, 'data/tilesets/secondary')
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(os.path.join(sec, 'condominiums', 'tiles.png'), tmp)
+        shutil.copytree(os.path.join(sec, 'condominiums', 'palettes'), os.path.join(tmp, 'palettes'))
+        shutil.copy(os.path.join(sec, 'silph_co', 'metatiles.bin'), tmp)
+        return render(os.path.join(fr, 'data/tilesets/primary/building'), tmp, 'sec', 640, 7, cols=16).convert('RGBA')
+
+
 def gym(fr):
     """FireRed's Pewter Gym front (7x5 metatiles), for Kanto's gym blocks."""
     return render_frlg(fr, 'PewterCity_Layout').crop((12 * 16, 12 * 16, 19 * 16, 17 * 16))
@@ -264,6 +279,7 @@ def main():
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
     tatami().save(os.path.join(HERE, 'art', 'tatami.png'))
     gym(fr).save(os.path.join(HERE, 'art', 'frlg_gym.png'))
+    silph_co(fr).save(os.path.join(HERE, 'art', 'frlg_silph_co.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
     frlg_sheet(os.path.join(os.path.dirname(os.path.abspath(fr)), 'pokeemerald'), None, 'building', 512, 6).save(
         os.path.join(HERE, 'art', 'em_building.png'))

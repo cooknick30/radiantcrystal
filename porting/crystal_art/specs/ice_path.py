@@ -1,19 +1,22 @@
-"""Ice Path (pokecrystal gfx/tilesets/ice_path.png): FireRed Seafoam Islands
-art, picked by each quadrant's collision. Rock above walkable ground shows
-Seafoam's rock face."""
+"""Ice Path (pokecrystal gfx/tilesets/ice_path.png): FireRed Seafoam Islands art.
+
+The cave squares are drawn like the other caves (cave_autotile): Crystal's
+chains of ice rock and the light ground that fills the map around the rooms
+become Seafoam's rock with height, a flat top and a face where it drops to
+the floor. Floor that can be walked to stays floor, and the sliding ice is
+Seafoam's ice. Collision and the ice behaviour come from Crystal, untouched,
+so the sliding puzzles play the same.
+"""
 import os
 import sys
-from art import F, G, over, piece
+from art import F, flat
+from cave_autotile import CaveTiler, arch
 
 S = 'frlg_seafoam_islands.png'
 
 
 def M(n):
     return F(S, n)
-
-
-FLOOR, ROCK, FACE, ICE = M(0x281), M(0x2A7), M(0x2C4), M(0x359)
-_LIP = (0, 9, 16, 16)
 
 
 def _collisions():
@@ -24,34 +27,84 @@ def _collisions():
     return {i + 0x280: k[1] for i, k in enumerate(art.quad_keys(c, 'ice_path'))}
 
 
-COLL = _collisions()
-RULES, VARIANTS = {}, {}
-WALLS = set()
+def _is_hof(q):
+    """Hall of Fame pieces (drawn with this tileset too) keep their own art below."""
+    return q >= 0x2E7 and not 0x2F9 <= q <= 0x300 and q != 0x304
+
+
+ALL = _collisions()
+COLL = {q: c for q, c in ALL.items() if not _is_hof(q)}
+LADDER_UP = 0x288                       # ladder against the rock
+LADDER_DOWN = 0x294                     # ladder down a hole in the floor
+MOUTH = 0x2AF
+EXIT = 0x2E2                            # floor square at the cave's way out
+EXIT_MAT = 0x2E4                        # the mat in the rock below it
+WARPS = {q for q, c in COLL.items() if c in ('LADDER', 'CAVE', 'WARP_CARPET_DOWN', 'PIT')}
+
+RULES = {}
 for q, col in COLL.items():
-    if q >= 0x2E7 and q != 0x304:          # Hall of Fame pieces keep Crystal's art
-        continue
-    if col in ('FLOOR', 'PIT'):
-        RULES[q] = FLOOR
+    if col in ('WALL', 'UP_WALL'):
+        RULES[q] = M(0x291)               # rock top (the map pass picks the piece)
     elif col == 'ICE':
-        RULES[q] = ICE
-    elif col in ('WALL', 'UP_WALL'):
-        RULES[q] = ROCK
-        WALLS.add(q)
-    elif col == 'LADDER':
-        RULES[q] = M(0x28E)
-    elif col == 'CAVE':
+        RULES[q] = M(0x359)
+    else:
+        RULES[q] = M(0x281)               # floor, hop squares, the exit
+RULES.update({
+    LADDER_UP: M(0x296),
+    LADDER_DOWN: M(0x285),
+    MOUTH: flat(M(0x299), arch),
+    EXIT_MAT: M(0x2C9),
+})
+for q, col in COLL.items():
+    if col == 'PIT':
         RULES[q] = M(0x286)
-    elif col.startswith('HOP_'):
-        RULES[q] = FLOOR         # the player hops from here over the lip beyond
+
+# Every walkable square but the warps is light ground: floor where it can be
+# walked to (from a ladder, hole or the way in), rock where it cannot.
+TILER = CaveTiler(M, COLL, light={q for q, c in COLL.items() if c not in ('WALL', 'UP_WALL')} - WARPS,
+                  raised=False, exits={MOUTH, EXIT}, on_ground=WARPS, exit_mat=EXIT_MAT, mouth=MOUTH)
+ICE = M(0x359)
 
 
-def _face(cell):
-    below = cell.at(0, 1)
-    return 'face' if not cell.outside(0, 1) and below not in WALLS and below in RULES else None
+def on_ice(rule):
+    """rule with its floor showing ice instead (rock standing in the ice)."""
+    floor = M(0x281)
+
+    def f(ctx):
+        b, t = flat(rule)(ctx)
+        fl, _ = floor(ctx)
+        ice, _ = ICE(ctx)
+        out = b.copy()
+        p, fp, ip = out.load(), fl.load(), ice.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y] == fp[x, y]:
+                    p[x, y] = ip[x, y]
+        return out, None
+    return f
 
 
-for q in WALLS:
-    VARIANTS[q] = (_face, {'face': FACE})
+ART = dict(TILER.art)
+ART['boulder'] = M(0x282)               # a lone rock in the floor
+ART['ledgeW'] = ART['r_mid_side_side']   # a rock ridge to hop over (Seafoam has no raised floor rim)
+ART['ledgeE'] = ART['r_mid_side_side']
+for _n in [n for n in ART if n[:2] == 'r_'] + ['boulder', 'ledgeS', 'ledgeW', 'ledgeE']:
+    ART[_n + '|ice'] = on_ice(ART[_n])
+
+
+def choose(cell):
+    name = TILER.choose(cell)
+    if name is None or not name.startswith(('r_', 'ledge')):
+        return name
+    if name == 'r_thin_side_side':
+        name = 'boulder'
+    if any(COLL.get(cell.at(dx, dy)) == 'ICE' for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+           if (dx or dy) and not cell.outside(dx, dy)):
+        name += '|ice'
+    return name
+
+
+VARIANTS = {q: (choose, ART) for q in COLL}
 
 
 # The Hall of Fame (also drawn with this tileset): FireRed's Hall of Fame,
@@ -96,9 +149,3 @@ for _qr, _ar in zip(_grid(_HOF_Q), _grid(_HOF_A)):
     for _q, _a in zip(_qr, _ar):
         _HOF_BASE.setdefault(_q, _a)
 room_variants(RULES, VARIANTS, _HOF_BASE, 'hall_of_fame', _HOF_Q, _HOF_A, FR('frlg_hall_of_fame.png'))
-
-
-# the square hopped over (art.ledge_jumps) shows the lip, facing the jump
-JUMP_ART = {'S': over(FLOOR, piece(G(0x087), _LIP, at=(0, 9))),
-            'W': over(FLOOR, piece(G(0x087), _LIP, at=(0, 0), rotate=-90)),
-            'E': over(FLOOR, piece(G(0x087), _LIP, at=(9, 0), rotate=90))}

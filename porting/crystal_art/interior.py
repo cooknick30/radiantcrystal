@@ -129,7 +129,10 @@ def plain_parquet(make):
     and no wall shading (it only shows in patches in Crystal's rooms), on
     the floor and under furniture alike."""
     from art import recolor
-    floor = recolor(make(0x001), {(123, 123, 123): (131, 115, 16)})
+    # the square's own edge is FireRed's darkest olive, the lines between its
+    # planks a lighter one: drawn alike, the planks run on from square to
+    # square instead of every square showing a dark frame (a grid of seams)
+    floor = recolor(make(0x001), {(123, 123, 123): (164, 148, 49), (131, 115, 16): (164, 148, 49)})
 
     def m(n):
         if n >= 0x280:

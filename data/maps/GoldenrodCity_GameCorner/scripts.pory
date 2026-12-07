@@ -16,6 +16,7 @@ script GoldenrodGameCornerLeftTheirDrinkScript {
 
 raw `
 GoldenrodGameCornerMoveTutorCallback_Callback::
+	call GoldenrodGameCorner_TimeOfDayObjects
 	goto_if_unset FLAG_BEAT_ELITE_FOUR, GoldenrodGameCornerMoveTutorCallback_finish_Callback
 	checkitem ITEM_COIN_CASE, 1
 	compare VAR_RESULT, FALSE
@@ -372,4 +373,22 @@ GoldenrodGameCornerCardFlipMachineScript::
 	releaseall
 	end
 
+`
+
+raw `
+GoldenrodGameCorner_TimeOfDayObjects::
+	setflag FLAG_TEMP_3
+	setflag FLAG_TEMP_4
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_DAY
+	goto_if_eq GoldenrodGameCorner_TimeOfDayObjects_D
+	compare VAR_RESULT, TIME_NIGHT
+	goto_if_eq GoldenrodGameCorner_TimeOfDayObjects_N
+	return
+GoldenrodGameCorner_TimeOfDayObjects_D:
+	clearflag FLAG_TEMP_3
+	return
+GoldenrodGameCorner_TimeOfDayObjects_N:
+	clearflag FLAG_TEMP_4
+	return
 `

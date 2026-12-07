@@ -3,6 +3,7 @@
 // Crystal commands that have no equivalent yet.
 
 mapscripts CeladonGameCorner_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: CeladonGameCorner_TimeOfDayObjects_Callback
 }
 
 script CeladonGameCornerReceptionistScript {
@@ -176,4 +177,26 @@ CeladonGameCornerSlotMachineScript::
 	releaseall
 	end
 
+`
+
+raw `
+CeladonGameCorner_TimeOfDayObjects::
+	setflag FLAG_TEMP_3
+	setflag FLAG_TEMP_4
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_DAY
+	goto_if_eq CeladonGameCorner_TimeOfDayObjects_D
+	compare VAR_RESULT, TIME_NIGHT
+	goto_if_eq CeladonGameCorner_TimeOfDayObjects_N
+	return
+CeladonGameCorner_TimeOfDayObjects_D:
+	clearflag FLAG_TEMP_3
+	return
+CeladonGameCorner_TimeOfDayObjects_N:
+	clearflag FLAG_TEMP_4
+	return
+
+CeladonGameCorner_TimeOfDayObjects_Callback::
+	call CeladonGameCorner_TimeOfDayObjects
+	end
 `

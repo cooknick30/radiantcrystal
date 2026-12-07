@@ -580,24 +580,12 @@ class TilesetBuilder:
         for k, (_, c) in enumerate(keys):
             if c in crystal_art.HOP_DIRS:     # the jump moves onto the lip (art.ledge_jumps)
                 attrs[k] = 'MB_NORMAL'
-        bases = {ts['name']: B}
+        label = 'gTileset_' + camel
 
         def square_art(q):
-            # a square of this tileset or a neighbour's, in this map's roof and palettes
-            ib, idx, vname = q[1], q[2], (q[3] if q[0] == 'v' else None)
-            if ib not in bases:
-                bases[ib] = self._base_art(self._keys_of(ib)[1], roof, info, name)
-                for k, (_, c) in enumerate(bases[ib]['keys']):
-                    if c in crystal_art.HOP_DIRS:
-                        bases[ib]['attrs'][k] = 'MB_NORMAL'
-            X = bases[ib]
-            i = idx - NUM_METATILES_IN_PRIMARY
-            if vname is None:
-                return X['art'][i], X['attrs'][i]
-            rule = crystal_art.load_variants(ib)[idx][1][vname]
-            if isinstance(rule, crystal_art.Jump):
-                return (X['ctx'].render(rule.rule) if rule.rule else X['art'][i]), rule.behavior
-            return X['ctx'].render(rule), X['attrs'][i]
+            # a square of this tileset or a neighbour's, in this map's roof and
+            # palettes (or, for ('o', label, q), exactly as that neighbour draws it)
+            return self._art(label, q, B)
 
         # only the squares the maps on this tileset (and their neighbours'
         # edges) show get a metatile; see _slots
@@ -618,8 +606,11 @@ class TilesetBuilder:
         with open(vfile, 'w') as f:
             f.write('# metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one\n')
             for k, q in enumerate(order):
-                f.write('%X %X %s%s\n' % (NUM_METATILES_IN_PRIMARY + k, q[2], q[3] if q[0] == 'v' else 'base',
-                                           '' if q[1] == ts['name'] else ' ' + q[1]))
+                origin = ''
+                if q[0] == 'o':
+                    origin, q = ' @' + q[1], q[2]
+                f.write('%X %X %s%s%s\n' % (NUM_METATILES_IN_PRIMARY + k, q[2], q[3] if q[0] == 'v' else 'base',
+                                             ' ' + q[1] if q[1] != ts['name'] or origin else '', origin))
         self.stats[name] = dict(stats, metatiles=len(order), gba_art=ctx.covered)
 
         self._register(name, camel)
@@ -698,6 +689,54 @@ class TilesetBuilder:
     def square(base, idx, vname):
         return ('v', base, idx, vname) if vname else ('b', base, idx)
 
+    def _look(self, label):
+        """(roof, map info) a converted secondary label is drawn with."""
+        if not hasattr(self, '_looks'):
+            self._looks = {}
+            for info in self.c.maps.values():
+                roof = self.key(info)[1]
+                name = self._name(info, roof)
+                lab = 'gTileset_' + ''.join(w.capitalize() for w in name.split('_'))
+                self._looks.setdefault(lab, (roof, info))
+        return self._looks[label]
+
+    def _art(self, label, q, own=None):
+        """((bottom, top), behaviour) of square q in tileset label."""
+        cache = self.__dict__.setdefault('_artc', {})
+        if (label, q) in cache:
+            return cache[(label, q)]
+        if q[0] == 'o':
+            r = self._art(q[1], q[2])
+        else:
+            roof, info = self._look(label)
+            ib, idx, vname = q[1], q[2], (q[3] if q[0] == 'v' else None)
+            bases = self.__dict__.setdefault('_basec', {})
+            bk = (ib, roof, self.key(info)[2])
+            if bk not in bases:
+                X = own if own is not None and own['ts']['name'] == ib else \
+                    self._base_art(self._keys_of(ib)[1], roof, info, label)
+                X = dict(X, attrs=['MB_NORMAL' if c in crystal_art.HOP_DIRS else a
+                                   for a, (_, c) in zip(X['attrs'], X['keys'])])
+                bases[bk] = X
+            X = bases[bk]
+            i = idx - NUM_METATILES_IN_PRIMARY
+            if vname is None:
+                r = X['art'][i], X['attrs'][i]
+            else:
+                rule = crystal_art.load_variants(ib)[idx][1][vname]
+                if isinstance(rule, crystal_art.Jump):
+                    r = (X['ctx'].render(rule.rule) if rule.rule else X['art'][i]), rule.behavior
+                else:
+                    r = X['ctx'].render(rule), X['attrs'][i]
+        cache[(label, q)] = r
+        return r
+
+    def _same_art(self, la, qa, lb, qb):
+        (a, ba), (b, bb) = self._art(la, qa), self._art(lb, qb)
+        def raw(im):
+            return None if im is None else im.convert('RGBA').tobytes()
+        return ba == bb and raw(a[0]) == raw(b[0]) and raw(a[1]) == raw(b[1])
+
     def _plan_slots(self):
         edges = self.edges()
         lays = [l for l in self.repo.layouts['layouts']
@@ -766,6 +805,10 @@ class TilesetBuilder:
                     if q is None:
                         continue
                     mine = in_base(base, q) or q
+                    if not self._same_art(label, mine, olabel, q):
+                        # drawn differently here (another roof or palettes):
+                        # carry the neighbour's own art for its strip
+                        mine = ('o', olabel, q)
                     need[label].add(mine)
                     a, b = find((label, mine)), find((olabel, q))
                     parent[a] = b

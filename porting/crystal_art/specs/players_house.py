@@ -2,7 +2,7 @@
 gfx/tilesets/players_house.png): FireRed art from Red's house
 (gTileset_Building + GenericBuilding1)."""
 from art import FR, room_variants
-from interior import Wall, narrow, plain_parquet
+from interior import Wall, narrow, plain_parquet, squeeze
 
 _H = FR('frlg_generic_building_1.png')
 
@@ -17,6 +17,9 @@ CUSTOM = {
     0xF24: _W.obj(0x021, 0x029), 0xF25: _W.obj(0x022, 0x02A),                                # window
     0xF28: narrow(_W.obj(0x021, 0x029), _W.obj(0x022, 0x02A)),                               # one-square window
     0xF26: _W.obj(0x0AC, 0x0B4, standing=True), 0xF27: _W.obj(0x0AD, 0x0B5, standing=True),  # bookcase
+    # Crystal's stairs take one square, with floor below: FireRed's
+    # two-square staircase: its steps, under the moulding (art.ceiling)
+    0xF29: plain_parquet(_H)(0x017),
 }
 # parquet without FireRed's grey nail dots or wall shading (interior.py)
 _P = plain_parquet(_H)
@@ -24,6 +27,10 @@ _P = plain_parquet(_H)
 
 def H(n):
     return CUSTOM.get(n) or _P(n)
+
+
+# the end of the kitchen partition (a wall square in Crystal): a potted plant
+CUSTOM[0xF2A] = squeeze(H, 0x04F, 0x05F)
 
 
 RULES, VARIANTS = {}, {}
@@ -42,7 +49,7 @@ BASE = {
     0x28C: 0x04C, 0x28D: 0x04D, 0x290: 0x054, 0x292: 0x055,  # table
     0x2AB: 0x04C, 0x2AC: 0x04D, 0x2AD: 0x054, 0x2AE: 0x055,
     0x286: 0x013,                                            # exit mat
-    0x28E: 0x017, 0x28F: 0x017,                              # stairs
+    0x28E: 0xF29, 0x28F: 0xF29,                              # stairs
     0x298: 0x28F, 0x299: 0x297,                              # PC
     0x2A2: 0xF26, 0x2A3: 0xF27, 0x2A4: 0x11C, 0x2A5: 0x11D,  # bookcases
 }
@@ -58,10 +65,10 @@ room_variants(RULES, VARIANTS, BASE, 'home', '''
 283 283 283 283 283 283 283 283 283 283
 283 283 283 283 283 283 286 286 283 283
 ''', '''
-F21 F22 F23 F20 F20 F20 F24 F25 F20 016
-039 03A 03D 030 288 . . . . 017
+F21 F22 F23 F20 F20 F20 F24 F25 F20 F29
+039 03A 03D 030 288 . . . . .
 . . . 038 . . . . . .
-. . . 001 04B 04C 04D 04E . .
+. . . F2A 04B 04C 04D 04E . .
 . . . . 04B 054 055 04E . .
 . . . . . . . . . .
 . . . . . . . . . .

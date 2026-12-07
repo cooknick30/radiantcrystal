@@ -39,7 +39,11 @@ National Park, the Battle Tower grounds, the Rocket Base, Power Plant and Traine
 (FireRed Power Plant walls and tanks, Silph Co. art cut by `make_johto_art.silph_co`),
 the cafés (FireRed restaurant tables), Vermilion Gym (FireRed Vermilion Gym), and Kanto's big buildings (FireRed Saffron
 art), streets, bridges (Silence Bridge planks), ledges and water edges.
-The Pokécom Center admin room layout has no map using it and is left as it is.
+Radio Towers and the Pokécom admin office use FireRed's Silph Co. art (art/frlg_silph_co.png;
+`office.py` squeezes its two-square desks and counters into Crystal's one-square ones). Only the
+admin office corner of the Pokécom layout is drawn; the rest of that layout (Crystal's unused
+mobile Pokémon Center) keeps Crystal's tiles. The Magnet Train, its tracks and ticket gates keep
+Crystal's drawing repainted in FireRed greys (FireRed has no train), like the S.S. Aqua.
 `em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.

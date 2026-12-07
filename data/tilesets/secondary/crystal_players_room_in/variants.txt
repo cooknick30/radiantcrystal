@@ -29,9 +29,9 @@
 29B 286 bedroom_0_1
 29C 286 bedroom_1_1
 29D 286 bedroom_6_1
-29E 286 bedroom_7_1
-29F 287 ceil
-2A0 288 ceil
+29E 287 ceil
+29F 288 ceil
+2A0 28B bedroom_4_5
 2A1 2A1 base
 2A2 2A2 base
 2A3 2A3 base
@@ -49,4 +49,3 @@
 2AF 2AF base
 2B0 2B0 base
 2B1 2B1 base
-2B2 28B bedroom_4_5

@@ -20,3 +20,13 @@ BASE = {
 for q, a in BASE.items():
     RULES[q] = G2(a)
 below_wall(VARIANTS, [0x281], [0x282, 0x285], G2(0x284))
+
+# Goldenrod Underground and the National Park gates
+from art import FR as _FR  # noqa: E402
+from office import refloor  # noqa: E402
+_PC = _FR('frlg_pokemon_center.png')
+RULES.update({
+    0x2B6: refloor(_PC(0x2F5), _PC(0x281), G2(0x281)),       # stools
+    0x2B8: G2(0x2E8), 0x2B9: G2(0x2F0),                      # potted plants
+    0x2B5: G2(0x2B3),                                        # Underground exit stairs
+})

@@ -1,6 +1,6 @@
 """Labs (pokecrystal gfx/tilesets/lab.png: Elm's lab, Earl's academy, Dragon
 Shrine, Fuchsia Gym): FireRed art from Oak's lab (gTileset_Building + Lab)."""
-from art import FR, room_variants, below_wall
+from art import FR, room_variants
 
 L = FR('frlg_lab.png')
 RULES, VARIANTS = {}, {}
@@ -42,7 +42,8 @@ room_variants(RULES, VARIANTS, BASE, 'elm', '''
 2A8 2A9 2AA
 2B0 2B1 2B2
 ''', L)
-below_wall(VARIANTS, [0x281], [0x28A, 0x2A4, 0x28D, 0x28E], L(0x281))
+# (no shaded floor under the walls: it showed as dark patches across the
+# Fuchsia Gym maze and under lab walls)
 
 # ---- Earl's academy: FireRed's Pokémon school desks and blackboard ----------
 _S = FR('frlg_school.png')

@@ -101,8 +101,10 @@ RULES.update({
     # ledges on grass and cliff corners
     0x2C7: G(0x087), 0x2C8: G(0x087),
     0x2E7: GRASS, 0x2E8: GRASS, 0x2EA: GRASS, 0x2EC: GRASS,
-    0x2E6: over(GRASS, J.LIP_RIGHT), 0x2E9: over(GRASS, J.LIP_LEFT),
-    0x2EB: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN), 0x2ED: over(GRASS, J.LIP_LEFT, J.LIP_DOWN),
+    # Crystal draws these lips on the far side of the square the player hops
+    # over (2E6 left of a hop-left square, 2E9 right of a hop-right one)
+    0x2E6: over(GRASS, J.LIP_LEFT), 0x2E9: over(GRASS, J.LIP_RIGHT),
+    0x2EB: over(GRASS, J.LIP_LEFT, J.LIP_DOWN), 0x2ED: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
     0x2D2: G(0x078), 0x2D9: G(0x07A), 0x2C3: G(0x0B3), 0x2BD: G(0x0B2),
     # bridges (Routes 12, 20, 21, 24, 25): FireRed's Silence Bridge planks
     0x28B: F(LAV, 0x2FC),
@@ -213,3 +215,8 @@ ground_variants(VARIANTS, RULES, {0x2AB, 0x2A5, 0x28E, 0x2BE, 0x2C4, 0x2BF, 0x2D
                 [('dirt', _KDIRTY, PATH)], pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)
 ground_variants(VARIANTS, RULES, {0x297, 0x29B, 0x283, 0x284, 0x287, 0x303, 0x305},
                 [('dirt', _KDIRTY, PATH)], grass=GRASS, grassy=GRASSY, pred=is_sheet_grass)
+
+# Shores: every water square gets FireRed's rim on each side that meets land.
+from art import shore_variants  # noqa: E402
+_KWATER = {0x2A6, 0x2AC, 0x2AD, 0x2AE, 0x2AF, 0x2B0, 0x2C5, 0x2C6, 0x307}
+shore_variants(VARIANTS, RULES, _KWATER, _KWATER)

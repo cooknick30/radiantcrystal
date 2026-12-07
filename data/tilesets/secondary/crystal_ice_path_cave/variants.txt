@@ -14,9 +14,11 @@
 313 2BA face
 314 2BC face
 315 2C5 face
-316 2D0 face
-317 2D1 face
-318 2D4 face
-319 2D5 face
-31A 2E6 face
-31B 304 face
+316 2CE jumpW
+317 2D0 face
+318 2D1 face|jumpS
+319 2D4 face|jumpS
+31A 2D5 face|jumpS
+31B 2DF jumpE
+31C 2E6 face
+31D 304 face

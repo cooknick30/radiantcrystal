@@ -554,7 +554,14 @@ class TilesetBuilder:
                     old_variants[int(a, 16)] = int(b, 16)
         # only the variants the maps on this tileset actually use get a metatile
         used = self._used_variants('gTileset_' + camel, ts['name'], old_variants)
+        for k, (_, c) in enumerate(keys):
+            if c in crystal_art.HOP_DIRS:     # the jump moves onto the lip (art.ledge_jumps)
+                attrs[k] = 'MB_NORMAL'
         for idx, _vname, rule in crystal_art.variant_table(ts['name'], len(keys), used):
+            if isinstance(rule, crystal_art.Jump):
+                art.append(ctx.render(rule.rule) if rule.rule else art[idx - NUM_METATILES_IN_PRIMARY])
+                attrs.append(rule.behavior)
+                continue
             art.append(ctx.render(rule))
             attrs.append(attrs[idx - NUM_METATILES_IN_PRIMARY])
         if len(art) > MAX_SECONDARY:

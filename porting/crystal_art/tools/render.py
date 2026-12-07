@@ -28,12 +28,14 @@ def palsrc(repo,label):
     i=gfx.index(f'gTilesetPalettes_{camel}::')
     blk=gfx[i:].split('\n\n')[0] if '\n\n' in gfx[i:] else gfx[i:]
     return re.findall(r'"([^"]+)"',blk)
-def render_map(repo, name, blk=None):
+def render_map(repo, name, blk=None, raw=None):
+    """raw=(bytes, W, H): render that grid of metatile ids with the layout's tilesets."""
     fm=open(os.path.join(repo,'include/fieldmap.h')).read()
     NPT=int(re.search(r'NUM_TILES_IN_PRIMARY\s+(\d+)',fm).group(1)); NPP=int(re.search(r'NUM_PALS_IN_PRIMARY\s+(\d+)',fm).group(1)); NPM=int(re.search(r'NUM_METATILES_IN_PRIMARY\s+(\d+)',fm).group(1))
     L=json.load(open(os.path.join(repo,'data/layouts/layouts.json')))['layouts']
     lay=next(l for l in L if l and l['name']==name)
     W,H=lay['width'],lay['height']
+    if raw is not None: W,H=raw[1],raw[2]
     pd,sd=tsdir(repo,lay['primary_tileset']),tsdir(repo,lay['secondary_tileset'])
     pm,sm=mdir(repo,lay['primary_tileset']),mdir(repo,lay['secondary_tileset'])
     # palettes: use files listed in graphics.inc
@@ -42,7 +44,7 @@ def render_map(repo, name, blk=None):
     pim=tiles_px(pd).load(); sim=tiles_px(sd).load()
     pw=tiles_px(pd).width//8; sw=tiles_px(sd).width//8
     pmeta=open(os.path.join(pm,'metatiles.bin'),'rb').read(); smeta=open(os.path.join(sm,'metatiles.bin'),'rb').read()
-    grid=open(os.path.join(repo,blk or lay['blockdata_filepath']),'rb').read()
+    grid=raw[0] if raw is not None else open(os.path.join(repo,blk or lay['blockdata_filepath']),'rb').read()
     out=Image.new('RGB',(W*16,H*16)); o=out.load()
     for my in range(H):
         for mx in range(W):

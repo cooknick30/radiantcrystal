@@ -121,7 +121,22 @@ def mart_and_center(fr):
     sign = mart.crop((4, 48, 28, 64))
     mart = mart.transpose(Image.FLIP_LEFT_RIGHT)
     mart.paste(sign, (36, 48))
-    pc5 = city.crop((24 * 16, 23 * 16, 29 * 16, 27 * 16))
+    # The Center's roof starts 6px above its four-square footprint, so take
+    # 72 rows from 2px above the roof and drop 8 rows (two periods of the
+    # roof's 4px grid) from the middle of the roof to make it fit.
+    tall = city.crop((24 * 16, 22 * 16 + 8, 29 * 16, 27 * 16))
+    pc5 = Image.new('RGB', (80, 64))
+    pc5.paste(tall.crop((0, 0, 80, 16)), (0, 0))
+    pc5.paste(tall.crop((0, 24, 80, 72)), (0, 16))
+    # the strip above the roof is Viridian's path: make it grass like the Mart's
+    px = pc5.load()
+    path = {(222, 230, 230), (197, 205, 213), (172, 189, 205), (148, 164, 180)}
+    todo = [(x, y) for x in range(80) for y in (0, 1)]
+    while todo:
+        x, y = todo.pop()
+        if 0 <= x < 80 and 0 <= y < 64 and px[x, y] in path:
+            px[x, y] = (115, 205, 164)
+            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
     pc = Image.new('RGB', (64, 64))
     pc.paste(pc5.crop((0, 0, 48, 64)), (0, 0))
     pc.paste(pc5.crop((64, 0, 80, 64)), (48, 0))
@@ -131,6 +146,17 @@ def mart_and_center(fr):
     out = Image.new('RGBA', (128, 64))
     out.paste(mart.convert('RGBA'), (0, 0))
     out.paste(pc.convert('RGBA'), (64, 0))
+    return out
+
+
+def pc_stairs(fr):
+    """FireRed's Center escalator squeezed into one square, for Crystal's
+    one-square stairs: its rails and a slice of its treads."""
+    b = render_frlg(fr, 'PokemonCenter_1F_Layout').crop((16, 80, 32, 144))
+    out, y = Image.new('RGB', (16, 16)), 0
+    for a, c in ((8, 13), (16, 22), (32, 37)):
+        out.paste(b.crop((0, a, 16, c)), (0, y))
+        y += c - a
     return out
 
 
@@ -232,6 +258,7 @@ def main():
     fr = sys.argv[1] if len(sys.argv) > 1 else '../pokefirered'
     house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
+    pc_stairs(fr).save(os.path.join(HERE, 'art', 'pc_stairs.png'))
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
     tatami().save(os.path.join(HERE, 'art', 'tatami.png'))
     gym(fr).save(os.path.join(HERE, 'art', 'frlg_gym.png'))

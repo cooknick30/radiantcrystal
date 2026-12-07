@@ -1,1 +1,4 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
+2B1 2A4 jumpW
+2B2 2A7 jumpS
+2B3 2AA jumpE

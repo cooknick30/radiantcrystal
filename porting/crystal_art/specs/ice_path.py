@@ -41,12 +41,8 @@ for q, col in COLL.items():
         RULES[q] = M(0x28E)
     elif col == 'CAVE':
         RULES[q] = M(0x286)
-    elif col.startswith('HOP_DOWN'):
-        RULES[q] = over(FLOOR, piece(G(0x087), _LIP, at=(0, 9)))
-    elif col == 'HOP_LEFT':
-        RULES[q] = over(FLOOR, piece(G(0x087), _LIP, at=(0, 0), rotate=-90))
-    elif col == 'HOP_RIGHT':
-        RULES[q] = over(FLOOR, piece(G(0x087), _LIP, at=(9, 0), rotate=90))
+    elif col.startswith('HOP_'):
+        RULES[q] = FLOOR         # the player hops from here over the lip beyond
 
 
 def _face(cell):
@@ -100,3 +96,9 @@ for _qr, _ar in zip(_grid(_HOF_Q), _grid(_HOF_A)):
     for _q, _a in zip(_qr, _ar):
         _HOF_BASE.setdefault(_q, _a)
 room_variants(RULES, VARIANTS, _HOF_BASE, 'hall_of_fame', _HOF_Q, _HOF_A, FR('frlg_hall_of_fame.png'))
+
+
+# the square hopped over (art.ledge_jumps) shows the lip, facing the jump
+JUMP_ART = {'S': over(FLOOR, piece(G(0x087), _LIP, at=(0, 9))),
+            'W': over(FLOOR, piece(G(0x087), _LIP, at=(0, 0), rotate=-90)),
+            'E': over(FLOOR, piece(G(0x087), _LIP, at=(9, 0), rotate=90))}

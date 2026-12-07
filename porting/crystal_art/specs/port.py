@@ -22,3 +22,10 @@ _SHIP_COLORS = {(222, 255, 222): (248, 248, 248), (115, 139, 255): (120, 160, 23
 _GBC_WATER = {(189, 189, 255), (148, 156, 255), (106, 98, 255)}
 for _q in SHIP:
     RULES.setdefault(_q, crystal_object(G(0x12B), _SHIP_COLORS, _GBC_WATER))
+
+# Shores: FireRed's rim wherever the water meets a pier or the gym floor.
+from art import shore_variants  # noqa: E402
+_WATER = {0x283, 0x285, 0x2B0}
+VARIANTS = {}
+shore_variants(VARIANTS, RULES, _WATER,
+               _WATER | SHIP | {0x287, 0x289, 0x28A, 0x28B, 0x299, 0x29A, 0x29D, 0x29E, 0x2A1, 0x2A2})

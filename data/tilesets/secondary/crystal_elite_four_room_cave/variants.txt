@@ -1,11 +1,1 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
-2BA 29B mahogany_0_0
-2BB 29B mahogany_1_0
-2BC 29B mahogany_2_0
-2BD 29B mahogany_3_0
-2BE 29B mahogany_4_0
-2BF 29B mahogany_5_0
-2C0 29B mahogany_6_0
-2C1 29B mahogany_7_0
-2C2 29B mahogany_8_0
-2C3 29B mahogany_9_0

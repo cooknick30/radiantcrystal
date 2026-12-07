@@ -17,6 +17,13 @@
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
+#include "constants/layouts.h"
+
+// Interior maps converted from Crystal have one-square back walls; FireRed's
+// are two squares tall. A layout listed here gets one more row of wall drawn
+// just above its top row (porting/crystal_art: the specs' CEILING art,
+// written by rebuild.py). It is never walkable, like the border around it.
+#include "data/layout_ceilings.h"
 
 struct ConnectionFlags
 {
@@ -43,6 +50,7 @@ static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
+static void InitBackupMapLayoutCeiling(u16 layoutId, u16 width);
 static void ClearSavedMapView(void);
 
 struct MapHeader const *const GetMapHeaderFromConnection(struct MapConnection *connection)
@@ -102,6 +110,24 @@ static void InitMapLayoutData(struct MapHeader *mapHeader)
     {
         InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
         InitBackupMapLayoutConnections(mapHeader);
+        InitBackupMapLayoutCeiling(mapHeader->mapLayoutId, mapLayout->width);
+    }
+}
+
+static void InitBackupMapLayoutCeiling(u16 layoutId, u16 width)
+{
+    u32 i, x;
+    u16 *dest;
+
+    for (i = 0; i < ARRAY_COUNT(sLayoutCeilings); i++)
+    {
+        if (sLayoutCeilings[i].layoutId != layoutId || sLayoutCeilings[i].row == NULL)
+            continue;
+        // the row just above the map: MAP_OFFSET (7) squares in, one up
+        dest = gBackupMapLayout.map + gBackupMapLayout.width * 6 + 7;
+        for (x = 0; x < width; x++)
+            dest[x] = sLayoutCeilings[i].row[x] | METATILE_COLLISION_MASK;
+        return;
     }
 }
 

@@ -1,7 +1,7 @@
 """Pokémon Center interiors (pokecrystal gfx/tilesets/pokecenter.png): FireRed
 Pokémon Center art (gTileset_Building + PokemonCenter)."""
 from art import A, FR, room_variants
-from interior import fit_under, floor_from, key_out, object_on_wall, paint, rows_from, squeeze
+from interior import floor_from, paint, rows_from
 
 PC = FR('frlg_pokemon_center.png')
 
@@ -26,53 +26,10 @@ CUSTOM = {
                  {**{(14, y): _D for y in range(0, 6)}, **{(15, y): _O for y in range(0, 6)}}),
     0xF06: floor_from(PC(0x295), _FLOOR, _SHADE),             # PC foot, plain floor
 }
-# Crystal's back wall is one square tall, FireRed's two. The top CAP rows of
-# the top row are FireRed's moulding and orange trim (art.ceiling, below);
-# what hangs or stands on the wall fits in the rows under it.
-CAP_ROWS = (0, 1, 5, 6, 7)
-CAP = len(CAP_ROWS)
-_WALL = PC(0x28C)
-# the TV over the nurse, cut from FireRed's two-square art. The healing
-# animation's monitor sprite flashes over it and is cut the same way
-# (field_effect.c FldEff_PokecenterHeal, tools/fit_monitor.py).
-TV_BOX = (3, 9, 28, 24)
-for _k in (0, 1):
-    CUSTOM[0xF07 + _k] = object_on_wall(_WALL, PC(0x286), PC(0x287), PC(0x28E), PC(0x28F),
-                                        TV_BOX, CAP, _k)
-    # the map poster
-    CUSTOM[0xF0A + _k] = object_on_wall(_WALL, PC(0x296), PC(0x297), PC(0x29E), PC(0x29F),
-                                        (4, 12, 27, 24), CAP, _k)
-# the PC's monitor on the back wall, its foot on the floor below
-CUSTOM[0xF09] = fit_under(PC(0x062), _WALL, CAP)
-_WALLC = [(246, 238, 164), (230, 139, 98), (131, 131, 139)]
 
 
 def P(n):
     return CUSTOM.get(n) or PC(n)
-
-
-def _plant(ctx):
-    """FireRed's potted plant (0x28D leaves over 0x294 pot) in one floor
-    square: the leaves keyed off their wall and squeezed onto the floor."""
-    from PIL import Image
-    leaves, _ = key_out(PC(0x28D), _WALLC)(ctx)
-    pot, pt = PC(0x294)(ctx)
-    pot = pot.convert('RGBA').copy()
-    if pt is not None:
-        pot.alpha_composite(pt.convert('RGBA'))
-    col = Image.new('RGBA', (16, 32))
-    col.paste(leaves.convert('RGBA'), (0, 0))
-    col.paste(pot, (0, 16))
-    fb, _ = _FLOOR(ctx)
-    out = fb.convert('RGBA').copy()
-    from interior import _sample
-    top = Image.new('RGBA', (16, 16))
-    # leaves (0x28D) sampled into the top nine rows, the pot (0x294's top
-    # seven rows) whole below them
-    for k, r in enumerate(_sample(list(range(1, 16)), 9, 3, 3) + list(range(16, 23))):
-        top.paste(col.crop((0, r, 16, r + 1)), (0, k))
-    out.alpha_composite(top)
-    return out, None
 
 
 # FireRed's raised counter wing with its vase of flowers, as beside
@@ -116,7 +73,7 @@ room_variants(RULES, VARIANTS, BASE, 'center', '''
 28B 28B 28B 28B 28B 28B 28B 28B 28B 28B
 29C 28B 28B 29B 29B 28B 28B 2A6 2A6 28B
 ''', '''
-2AA 2AB F07 F08 28C 2AC F0A F0B 28C F09
+2AA 2AB 28E 28F 28C 2AC 29E 29F 28C 062
 F01 2B3 F0C F03 F03 2B4 281 281 281 F06
 F02 2BC 2BC 298 2BC F05 281 281 281 281
 281 281 281 281 281 281 281 281 281 281
@@ -127,7 +84,16 @@ F02 2BC 2BC 298 2BC F05 281 281 281 281
 ''', P)
 
 
-# the top row of the room carries a thin band of FireRed's moulding and
-# orange trim (CAP_ROWS of its upper wall, 0x284) over whatever is there
-from art import ceiling  # noqa: E402
-ceiling(VARIANTS, RULES, PC(0x284), CAP, rows=CAP_ROWS)
+# Crystal's back wall is one square tall, FireRed's two: the top row shows
+# the lower half of FireRed's wall with what stands or hangs on it, and the
+# game draws the upper half in the ceiling row above the map
+# (art.ceiling_row). The healing animation's monitor sprite flashes over the
+# TV across both rows (field_effect.c FldEff_PokecenterHeal).
+from art import ceiling_row  # noqa: E402
+ceiling_row(VARIANTS, PC(0x284), {0x290: PC(0x285), 0x2AD: PC(0x285)}, rooms=[('center', '''
+3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE
+281 282 285 286 286 289 286 286 286 290
+''', '''
+284 284 286 287 284 284 296 297 284 285
+. . . . . . . . . .
+''')], make=P)

@@ -436,6 +436,39 @@ def _translated(base, chooser):
     return f
 
 
+# A pseudo quadrant for the ceiling row: the row of squares drawn above an
+# interior's top row (Crystal's one-square back wall) so it can show
+# FireRed's two-square wall whole. A spec opts in by giving VARIANTS[CEIL]
+# a chooser that names an art for every cell (see ceiling_row); the chooser
+# sees the map's top row below it, cell.at(0, 1).
+CEIL = 0x3FE
+
+
+def ceiling_row(variants, default, below, rooms=(), make=None):
+    """Opt a spec into the ceiling row (CEIL): the upper half of FireRed's
+    back wall, drawn above the map. default: the plain upper wall; below:
+    {Crystal quadrant on the top row: upper-half rule} for what stands or
+    hangs there; rooms: [(name, quads, arts)] whole-room templates (as
+    room_variants, with a first row of 3FE for the ceiling row and '.' for
+    the map rows) drawn with make."""
+    names = {'plain': default}
+    names.update({'over_%x' % q: r for q, r in below.items()})
+
+    def choose(cell):
+        q = cell.at(0, 1)
+        return 'over_%x' % q if q in below else 'plain'
+    variants[CEIL] = (_Chain([choose]), names)
+    for name, quads, arts in rooms:
+        room_variants({}, variants, {}, name + '_ceil', quads, arts, make)
+
+
+def has_ceiling(base):
+    try:
+        return CEIL in load_variants(base)
+    except Exception:
+        return False
+
+
 def load_variants(base):
     load_spec(base)
     return _variant_cache.get(base, {})
@@ -1057,7 +1090,7 @@ def ceiling(variants, rules, cap, h, skip=(), rows=None):
         return f
 
     VOID = gba.NUM_TILES_IN_PRIMARY
-    for q in (set(rules) | set(variants)) - set(skip):
+    for q in (set(rules) | set(variants)) - set(skip) - {CEIL}:
         oc, oart = variants.get(q, (None, {}))
 
         def choose(cell, oc=oc, q=q, oart=oart):

@@ -456,6 +456,12 @@ class EdgeContext:
                         out[y + PAD][x + PAD] = og[oy][ox]
         for y in range(H):
             out[y + PAD][PAD:PAD + W] = g[y]
+        # interiors whose art has a ceiling row (art.CEIL): the row just above
+        # the map is the upper half of FireRed's two-square back wall, drawn
+        # by the game from the layout's ceiling.bin (fieldmap.c)
+        if not any(d == 'up' for d, _, _ in self.conns.get(lay_id, [])) and crystal_art.has_ceiling(base_of(ts)):
+            for x in range(W):
+                out[PAD - 1][PAD + x] = crystal_art.CEIL
         return out
 
     def border_field(self, lay_id):
@@ -597,7 +603,8 @@ class TilesetBuilder:
             rule = crystal_art.load_variants(ib)[idx][1][vname]
             if isinstance(rule, crystal_art.Jump):
                 return (X['ctx'].render(rule.rule) if rule.rule else X['art'][i]), rule.behavior
-            return X['ctx'].render(rule), X['attrs'][i]
+            # the ceiling row (art.CEIL) has no Crystal quadrant behind it
+            return X['ctx'].render(rule), (X['attrs'][i] if i < len(X['attrs']) else 'MB_NORMAL')
 
         # only the squares the maps on this tileset (and their neighbours'
         # edges) show get a metatile; see _slots

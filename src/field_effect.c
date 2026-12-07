@@ -1026,12 +1026,13 @@ bool8 FldEff_PokecenterHeal(void)
     // Crystal's Pokémon Centers keep the healing machine two tiles left of
     // the nurse (Emerald's sits on the counter beside her), so the balls go
     // into the machine's six green slots. The monitor flashes over the TV on
-    // the back wall, the two tiles up-left of the nurse
-    // (porting/crystal_art/specs/pokecenter.py).
+    // the back wall, the two tiles up-left of the nurse, whose screen spans
+    // the wall's top row and the ceiling row above it
+    // (porting/crystal_art/specs/pokecenter.py, art.ceiling_row).
     task->tFirstBallX = 77;
     task->tFirstBallY = 37;
     task->tMonitorX = 112;
-    task->tMonitorY = 32;
+    task->tMonitorY = 24;
     return FALSE;
 }
 

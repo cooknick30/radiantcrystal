@@ -354,6 +354,30 @@ def rebuilt_rooms(fmt):
                 num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % m['id'], groups).groups()
                 w = m['warp_events'][0]
                 rooms[(int(group), int(num))] = [w['x'], w['y']]
+    if fmt < 3:
+        # format 3: the Marts on FireRed's floor plan continue at their warp 1
+        # (the mat's middle square)
+        rooms.update(maps_on(('gTileset_FrlgMart',), 1))
+    return rooms
+
+
+def maps_on(tilesets, warp):
+    """{(map group, map num): [x, y] of the map's warp `warp`} for every map
+    drawn with one of these secondary tilesets."""
+    repo = os.path.join(HERE, '..', '..')
+    lays = json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
+    ids = {l['id'] for l in lays if l and l.get('secondary_tileset') in tilesets}
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    rooms = {}
+    for d in sorted(os.listdir(os.path.join(repo, 'data/maps'))):
+        f = os.path.join(repo, 'data/maps', d, 'map.json')
+        if not os.path.exists(f):
+            continue
+        m = json.load(open(f))
+        if m.get('layout') in ids:
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % m['id'], groups).groups()
+            w = m['warp_events'][warp]
+            rooms[(int(group), int(num))] = [w['x'], w['y']]
     return rooms
 
 

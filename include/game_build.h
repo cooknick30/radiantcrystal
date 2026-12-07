@@ -29,12 +29,14 @@
 //      the Indigo Plateau's) moved to FireRed's floor plans; a save made
 //      inside one continues on its entrance mat (upstairs: at the top of the
 //      escalator)
+//   3: the 13 Poké Marts on Crystal's shared room moved to FireRed's floor
+//      plan; a save made inside one continues on its entrance mat
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like format 2's (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 2
+#define SAVE_FORMAT_VERSION 3
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

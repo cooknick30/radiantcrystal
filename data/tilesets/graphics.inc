@@ -2060,6 +2060,26 @@ gTilesetPalettes_CrystalMartIn::
 	.incbin "data/tilesets/secondary/crystal_mart_in/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgMart::
+	.incbin "data/tilesets/secondary/frlg_mart/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgMart::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_mart/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_mart/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_mart/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_mart/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_mart/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_mart/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalTowerIn::
 	.incbin "data/tilesets/secondary/crystal_tower_in/tiles.4bpp.lz"
 

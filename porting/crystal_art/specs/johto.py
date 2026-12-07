@@ -964,8 +964,8 @@ def _tip_on(rule, tip, q=None):
     return f
 
 
-# squares that already draw on their top layer (big rocks, boulders, ledges,
-# the cut tree): a tip there would share tiles with them and cost the tileset
-# colours, so a forest under them keeps its rounded crown
-_TIP_SKIP = {0x301, 0x302, 0x303, 0x297, 0x294, 0x295, 0x2FC, 0x2DC}
+# the cut tree and the berry tree keep the square to themselves: a forest
+# under them keeps its rounded crown. (Rocks, ledges and fences were here too
+# while the palettes had no room for a tip beside them; gba._pack_tight has.)
+_TIP_SKIP = {0x2FC, 0x2DC}
 tips_over(VARIANTS, RULES, TOPS, TREES, skip=set(SHORE_WATER) | {0x2E0} | _TIP_SKIP, hidden={0x284, 0x285}, ground=GRASS)

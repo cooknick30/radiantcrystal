@@ -39,345 +39,344 @@
 2A5 2F8 shore14
 2A6 2B1 gym_1_1|dirt
 2A7 292 base
-2A8 293 base
-2A9 2CF |tipL
-2AA 281 0110|tipL
-2AB 294 base
-2AC 295 base
-2AD 2CF |tipR
-2AE 2A8 base
-2AF 2AB base
-2B0 2AC base
-2B1 2B8 base
-2B2 2B9 base
-2B3 2DC base
-2B4 2DE base
-2B5 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B6 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B7 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B8 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2B9 281 0000/ne
-2BA 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2BB 281 0101|tipR
-2BC 281 0001 johto_modern
-2BD 281 0100 johto_modern
-2BE 282 g00 johto_modern
-2BF 282 g01 johto_modern
-2C0 282 g10 johto_modern
-2C1 282 g11 johto_modern
-2C2 286 RL johto_modern
-2C3 286 RLE johto_modern
-2C4 286 RR johto_modern
-2C5 286 UL johto_modern
-2C6 286 ULE johto_modern
-2C7 286 UR johto_modern
-2C8 286 URE johto_modern
-2C9 287 BLE johto_modern
-2CA 287 BR johto_modern
-2CB 287 LL johto_modern
-2CC 287 LLE johto_modern
-2CD 287 LR johto_modern
-2CE 287 LRE johto_modern
-2CF 291 rockd.d.d.d johto_modern
-2D0 292 rockd.d.d.d johto_modern
-2D1 293 rockd.d.d.d johto_modern
-2D2 294 rockd.d.d.d johto_modern
-2D3 296 dirt johto_modern
-2D4 300 dirt johto_modern
-2D5 28D base
-2D6 28E base
-2D7 28F base
-2D8 291 base
-2D9 284 base
-2DA 281 0101
-2DB 2E1 base
-2DC 2E2 lgw|jumpS
-2DD 300 base
-2DE 2FC base
-2DF 2FD base
-2E0 2FF base
-2E1 28C base
-2E2 290 base
-2E3 292 rockd.d.d.d
-2E4 293 rockd.d.d.d
-2E5 294 rockd.d.d.d
-2E6 295 rockd.d.d.d
-2E7 2FC dirt
-2E8 2FD dirt
-2E9 2FF dirt
-2EA 29A base
-2EB 29B base
-2EC 29E base
-2ED 29F base
-2EE 2C3 base
-2EF 2C6 base
-2F0 2D0 base
-2F1 286 RRE johto_modern
-2F2 2D2 base
-2F3 2D4 base
-2F4 2D5 base
-2F5 2FA base
-2F6 281 0000/nw
-2F7 281 1010
-2F8 282 g01|pctop2
-2F9 282 g11|pctop3
-2FA 285 |tipL
-2FB 285 |tipR
-2FC 296 0100|tipL
-2FD 296 1000
-2FE 299 0100|tipR
-2FF 299 1000
-300 29C pc22|dirt
-301 29D pc32
-302 2A0 |tipL
-303 2A1 |tipL
-304 2A1 |tipR
-305 2A2 pc33|dirt
-306 2A2 |tipR
-307 2AF pc20
-308 2B1 pc21|dirt
-309 2B2 pc30
-30A 2B3 pc31
-30B 2B4 pc23|dirt
+2A8 2CF |tipL
+2A9 281 0110|tipL
+2AA 293 base
+2AB 2CF |tipR
+2AC 2A8 base
+2AD 2AB base
+2AE 2AC base
+2AF 2B8 base
+2B0 2B9 base
+2B1 2DC base
+2B2 2DE base
+2B3 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2B4 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2B5 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2B6 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2B7 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2B8 281 0000/ne
+2B9 281 0001 johto_modern
+2BA 281 0101|tipR
+2BB 281 0100 johto_modern
+2BC 282 g00 johto_modern
+2BD 282 g01 johto_modern
+2BE 282 g10 johto_modern
+2BF 282 g11 johto_modern
+2C0 286 UL johto_modern
+2C1 286 ULE johto_modern
+2C2 286 UR johto_modern
+2C3 286 URE johto_modern
+2C4 287 BLE johto_modern
+2C5 287 BR johto_modern
+2C6 287 LL johto_modern
+2C7 287 LLE johto_modern
+2C8 287 LR johto_modern
+2C9 287 LRE johto_modern
+2CA 291 rockd.d.d.d johto_modern
+2CB 292 rockd.d.d.d johto_modern
+2CC 293 rockd.d.d.d johto_modern
+2CD 294 rockd.d.d.d johto_modern
+2CE 296 dirt johto_modern
+2CF 300 dirt johto_modern
+2D0 28D base
+2D1 28E base
+2D2 28F base
+2D3 291 base
+2D4 284 base
+2D5 281 0101
+2D6 2E1 base
+2D7 2E2 lgw|jumpS
+2D8 300 base
+2D9 2FC base
+2DA 2FD base
+2DB 2FF base
+2DC 28C base
+2DD 290 base
+2DE 292 rockd.d.d.d
+2DF 293 rockd.d.d.d
+2E0 294 rockd.d.d.d
+2E1 295 rockd.d.d.d
+2E2 2FC dirt
+2E3 2FD dirt
+2E4 2FF dirt
+2E5 29A base
+2E6 29B base
+2E7 29E base
+2E8 29F base
+2E9 2C3 base
+2EA 2C6 base
+2EB 2D0 base
+2EC 2D2 base
+2ED 2D4 base
+2EE 2D5 base
+2EF 2FA base
+2F0 281 0000/nw
+2F1 293 |tipL johto_modern
+2F2 281 1010
+2F3 294 |tipR johto_modern
+2F4 282 g01|pctop2
+2F5 282 g11|pctop3
+2F6 285 |tipL
+2F7 285 |tipR
+2F8 296 0100|tipL
+2F9 296 1000
+2FA 299 0100|tipR
+2FB 299 1000
+2FC 29C pc22|dirt
+2FD 29D pc32
+2FE 2A0 |tipL
+2FF 2A1 |tipL
+300 2A1 |tipR
+301 2A2 pc33|dirt
+302 2A2 |tipR
+303 2AF pc20
+304 2B1 pc21|dirt
+305 2B2 pc30
+306 2B3 pc31
+307 2B4 pc23|dirt
+308 2E2 jumpS
+309 2F5 shore01
+30A 2F7 shore05
+30B 286 WL
 30C 301 dirt johto_modern
 30D 302 dirt johto_modern
-30E 307 dirt johto_modern
-30F 309 dirt johto_modern
-310 285 base
-311 288 base johto_modern
-312 297 base
-313 2A1 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-314 2A2 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-315 2A5 base
-316 2A6 base
-317 2A5 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-318 2AA base
-319 2BE base johto_modern
-31A 2BF base johto_modern
-31B 2DD base
-31C 2FD base johto_modern
-31D 2FE base johto_modern
-31E 2FF base johto_modern
-31F 2FB base
-320 298 base
-321 281 0110
-322 28C dirt
-323 290 dirt
-324 297 dirt
-325 297 sea
-326 2DB dirt
-327 2DD sea
-328 2F6 shore40
-329 2F6 shore50
-32A 281 0000/se johto_modern
-32B 291 rockso.so.so.so johto_modern
-32C 291 sea00 johto_modern
-32D 292 rockso.so.so.so johto_modern
-32E 292 rockso.ss.so.ss johto_modern
-32F 292 sea00 johto_modern
-330 292 sea04 johto_modern
-331 293 rockso.so.d.d johto_modern
-332 293 rockso.so.so.so johto_modern
-333 293 sea00 johto_modern
-334 294 rockso.so.so.d johto_modern
-335 294 rockso.ss.d.d johto_modern
-336 294 sea00 johto_modern
-337 294 sea04 johto_modern
-338 2A1 dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-339 2A2 dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-33A 2A3 gym_0_3|dirt johto_modern
-33B 2A4 gym_1_3 johto_modern
-33C 2A4 gym_3_3 johto_modern
-33D 2A4 gym_4_3 johto_modern
-33E 2A5 dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-33F 2A6 gym_5_3|dirt johto_modern
-340 2A7 gym_2_3 johto_modern
-341 2A9 gym_3_2 johto_modern
-342 2AA dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-343 2AA gym_0_0|dirt johto_modern
-344 2AB gym_1_0|dirt johto_modern
-345 2AB gym_2_0|dirt johto_modern
-346 2AB gym_3_0|dirt johto_modern
-347 2AB gym_4_0 johto_modern
-348 2AC gym_0_1|dirt johto_modern
-349 2AD gym_1_1 johto_modern
-34A 2AD gym_2_1 johto_modern
-34B 2AD gym_3_1 johto_modern
-34C 2AD gym_4_1 johto_modern
-34D 2AE gym_5_0 johto_modern
-34E 2AF gym_5_1|dirt johto_modern
-34F 2B3 gym_0_2|dirt johto_modern
-350 2B4 gym_1_2 johto_modern
-351 2B5 gym_2_2 johto_modern
-352 2B6 gym_4_2 johto_modern
-353 2B7 gym_5_2|dirt johto_modern
-354 2BC dirt johto_modern
-355 2BD dirt johto_modern
-356 300 sea johto_modern
-357 301 sea johto_modern
-358 2E2 jumpS
-359 2F5 shore01
-35A 2F7 shore05
-35B 286 WL
-35C 286 WR
-35D 2A0 mart03|dirt
-35E 2A8 mart13|dirt
-35F 2AE pc00
-360 2AF pc10
-361 2E2 lge|jumpS
-362 288 base
-363 28A base
-364 2A0 base
-365 2A1 base
-366 2A2 base
-367 2A4 base
-368 2A7 base
-369 2A9 base
-36A 2C2 base
-36B 2C4 base
-36C 2C5 base
-36D 2C7 base
-36E 2C8 base
-36F 2C9 base
-370 2CA base
-371 2CB base
-372 2CC base
-373 2CD base
-374 2CE base
-375 2D1 base
-376 2D3 base
-377 2E9 base
-378 2EE base
-379 2EF base
-37A 2F2 base
-37B 2F3 base
-37C 2F9 base
-37D 2FE base
-37E 301 base
-37F 302 base
-380 303 base
-381 305 base
-382 306 base
-383 307 base
-384 281 0000/nwsw
-385 281 0000/sw
-386 281 0001/nw
-387 281 0001|pctop1
-388 281 1001
-389 281 |pctop0
-38A 286 BL
-38B 286 BR
-38C 286 RL
-38D 286 RLE
-38E 286 RR
-38F 286 RRE
-390 286 single
-391 287 BLE|pctop0
-392 287 BL|pctop2
-393 287 BR|pctop1
-394 287 BR|pctop3
-395 287 TL
-396 287 TR
-397 287 single
-398 28B shore01
-399 28B shore02
-39A 28B shore04
-39B 28B shore08
-39C 28B shore14
-39D 28B shore20
-39E 28B shore40
-39F 28B shore41
-3A0 28B shore50
-3A1 28B shore80
-3A2 28B wtip00L
-3A3 28B wtip00R
-3A4 28B wtip04R
-3A5 28B wtip08R
-3A6 292 rockd.g.d.g
-3A7 292 sea00
-3A8 292 sea01
-3A9 293 rockd.g.d.g
-3AA 293 sea01
-3AB 293 sea04
-3AC 294 rockd.g.d.g
-3AD 294 rockg.g.g.d
-3AE 294 rockg.g.gv.so
-3AF 294 rockg.g.se.g
-3B0 294 sea00
-3B1 295 rockd.g.d.g
-3B2 295 rockg.d.g.d
-3B3 295 rockg.g.gv.si
-3B4 295 sea00
-3B5 295 sea04
-3B6 29C dirt
-3B7 29C mart12|dirt
-3B8 29C mart22|dirt
-3B9 29C pc12|dirt
-3BA 29D mart32
-3BB 2A2 mart33|dirt
-3BC 2A2 pc33
-3BD 2A3 dirt
-3BE 2A4 dirt
-3BF 2A5 dirt
-3C0 2A5 gym_0_3|dirt
-3C1 2A6 dirt
-3C2 2A6 gym_1_3|dirt
-3C3 2A6 gym_3_3|dirt
-3C4 2A6 gym_4_3|dirt
-3C5 2A7 mart02|dirt
-3C6 2A7 pc02|dirt
-3C7 2A8 dirt
-3C8 2A8 gym_2_3|dirt
-3C9 2AA gym_5_3|dirt
-3CA 2AC gym_3_2|dirt
-3CB 2AD mart23|dirt
-3CC 2AE gym_0_0|dirt
-3CD 2AE mart00|dirt
-3CE 2AF mart10
-3CF 2AF mart20
-3D0 2B0 gym_0_1
-3D1 2B0 mart01|dirt
-3D2 2B0 pc01|dirt
-3D3 2B1 mart11|dirt
-3D4 2B1 mart21|dirt
-3D5 2B1 pc11|dirt
-3D6 2B2 gym_5_0|dirt
-3D7 2B2 mart30
-3D8 2B3 gym_5_1|dirt
-3D9 2B3 mart31
-3DA 2B5 gym_0_2
-3DB 2B6 gym_1_2|dirt
-3DC 2B7 gym_2_2|dirt
-3DD 2B8 gym_4_2|dirt
-3DE 2B9 gym_5_2|dirt
-3DF 2D2 dirt
-3E0 2DD dirt
-3E1 2DF shore01
-3E2 2DF shore05
-3E3 2E0 1010
-3E4 2E0 1110
-3E5 2E6 lgn|jumpE
-3E6 2EA jumpE
-3E7 2EA lgn|jumpE
-3E8 2EC lgen
-3E9 2ED lge|jumpS
-3EA 2ED lgw
-3EB 2ED lgwe/010|jumpS
-3EC 2ED lgwe|jumpS
-3ED 2ED lgw|jumpS
-3EE 2EF lgn
-3EF 2F4 shore41
-3F0 2F5 shore05
-3F1 2F5 shore40
-3F2 2F6 wtip40L
-3F3 2F7 shore04
-3F4 2F9 0010
-3F5 2FB dirt
-3F6 2FB sea
-3F7 2FC sea
-3F8 2FE dirt
-3F9 2FE sea
-3FA 2FF sea
-3FB 300 dirt
-3FC 301 dirt
-3FD 302 dirt
+30E 307 dirt|tipL johto_modern
+30F 307 dirt|tipR johto_modern
+310 309 dirt johto_modern
+311 285 base
+312 288 base johto_modern
+313 294 base
+314 295 base
+315 297 base
+316 2A1 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+317 2A2 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+318 2A5 base
+319 2A6 base
+31A 2A5 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+31B 2AA base
+31C 2BE base johto_modern
+31D 2BF base johto_modern
+31E 2DD base
+31F 2FD base johto_modern
+320 2FE base johto_modern
+321 2FF base johto_modern
+322 2FB base
+323 298 base
+324 281 0110
+325 28C dirt
+326 290 dirt
+327 297 dirt
+328 297 sea
+329 2DB dirt
+32A 2DD sea
+32B 2F6 shore40
+32C 2F6 shore50
+32D 281 0000/se johto_modern
+32E 291 rockso.so.so.so johto_modern
+32F 291 sea00 johto_modern
+330 292 rockso.so.so.so johto_modern
+331 292 rockso.ss.so.ss johto_modern
+332 292 sea00 johto_modern
+333 292 sea04 johto_modern
+334 293 rockso.so.d.d johto_modern
+335 293 rockso.so.so.so johto_modern
+336 293 sea00 johto_modern
+337 294 rockso.so.so.d johto_modern
+338 294 rockso.ss.d.d johto_modern
+339 294 sea00 johto_modern
+33A 294 sea04 johto_modern
+33B 2A1 dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+33C 2A2 dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+33D 2A3 gym_0_3|dirt johto_modern
+33E 2A4 gym_1_3 johto_modern
+33F 2A4 gym_3_3 johto_modern
+340 2A4 gym_4_3 johto_modern
+341 2A5 dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+342 2A6 gym_5_3|dirt johto_modern
+343 2A7 gym_2_3 johto_modern
+344 2A9 gym_3_2 johto_modern
+345 2AA dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+346 2AA gym_0_0|dirt johto_modern
+347 2AB gym_1_0|dirt johto_modern
+348 2AB gym_2_0|dirt johto_modern
+349 2AB gym_3_0|dirt johto_modern
+34A 2AB gym_4_0 johto_modern
+34B 2AC gym_0_1|dirt johto_modern
+34C 2AD gym_1_1 johto_modern
+34D 2AD gym_2_1 johto_modern
+34E 2AD gym_3_1 johto_modern
+34F 2AD gym_4_1 johto_modern
+350 2AE gym_5_0 johto_modern
+351 2AF gym_5_1|dirt johto_modern
+352 2B3 gym_0_2|dirt johto_modern
+353 2B4 gym_1_2 johto_modern
+354 2B5 gym_2_2 johto_modern
+355 2B6 gym_4_2 johto_modern
+356 2B7 gym_5_2|dirt johto_modern
+357 2BC dirt johto_modern
+358 2BD dirt johto_modern
+359 300 sea johto_modern
+35A 301 sea johto_modern
+35B 286 WR
+35C 2A0 mart03|dirt
+35D 2A8 mart13|dirt
+35E 2AE pc00
+35F 2AF pc10
+360 2E2 lge|jumpS
+361 288 base
+362 28A base
+363 2A0 base
+364 2A1 base
+365 2A2 base
+366 2A4 base
+367 2A7 base
+368 2A9 base
+369 2C2 base
+36A 2C4 base
+36B 2C5 base
+36C 2C7 base
+36D 2C8 base
+36E 2C9 base
+36F 2CA base
+370 2CB base
+371 2CC base
+372 2CD base
+373 2CE base
+374 2D1 base
+375 2D3 base
+376 2E9 base
+377 2EE base
+378 2EF base
+379 2F2 base
+37A 2F3 base
+37B 2F9 base
+37C 2FE base
+37D 301 base
+37E 302 base
+37F 303 base
+380 305 base
+381 306 base
+382 307 base
+383 281 0000/nwsw
+384 281 0000/sw
+385 281 0001/nw
+386 281 0001|pctop1
+387 281 1001
+388 281 |pctop0
+389 286 BL
+38A 286 BR
+38B 286 RL
+38C 286 RLE
+38D 286 RR
+38E 286 RRE
+38F 286 single
+390 287 BLE|pctop0
+391 287 BL|pctop2
+392 287 BR|pctop1
+393 287 BR|pctop3
+394 287 TL
+395 287 TR
+396 287 single
+397 28B shore01
+398 28B shore02
+399 28B shore04
+39A 28B shore08
+39B 28B shore14
+39C 28B shore20
+39D 28B shore40
+39E 28B shore41
+39F 28B shore50
+3A0 28B shore80
+3A1 28B wtip00L
+3A2 28B wtip00R
+3A3 28B wtip04R
+3A4 28B wtip08R
+3A5 292 rockd.g.d.g
+3A6 292 sea00
+3A7 292 sea01
+3A8 293 rockd.g.d.g
+3A9 293 sea01
+3AA 293 sea04
+3AB 294 rockd.g.d.g
+3AC 294 rockg.g.g.d
+3AD 294 rockg.g.gv.so
+3AE 294 rockg.g.se.g
+3AF 294 sea00
+3B0 295 rockd.g.d.g
+3B1 295 rockg.d.g.d
+3B2 295 rockg.g.gv.si
+3B3 295 sea00
+3B4 295 sea04
+3B5 29C dirt
+3B6 29C mart12|dirt
+3B7 29C mart22|dirt
+3B8 29C pc12|dirt
+3B9 29D mart32
+3BA 2A2 mart33|dirt
+3BB 2A2 pc33
+3BC 2A3 dirt
+3BD 2A4 dirt
+3BE 2A5 dirt
+3BF 2A5 gym_0_3|dirt
+3C0 2A6 dirt
+3C1 2A6 gym_1_3|dirt
+3C2 2A6 gym_3_3|dirt
+3C3 2A6 gym_4_3|dirt
+3C4 2A7 mart02|dirt
+3C5 2A7 pc02|dirt
+3C6 2A8 dirt
+3C7 2A8 gym_2_3|dirt
+3C8 2AA gym_5_3|dirt
+3C9 2AC gym_3_2|dirt
+3CA 2AD mart23|dirt
+3CB 2AE gym_0_0|dirt
+3CC 2AE mart00|dirt
+3CD 2AF mart10
+3CE 2AF mart20
+3CF 2B0 gym_0_1
+3D0 2B0 mart01|dirt
+3D1 2B0 pc01|dirt
+3D2 2B1 mart11|dirt
+3D3 2B1 mart21|dirt
+3D4 2B1 pc11|dirt
+3D5 2B2 gym_5_0|dirt
+3D6 2B2 mart30
+3D7 2B3 gym_5_1|dirt
+3D8 2B3 mart31
+3D9 2B5 gym_0_2
+3DA 2B6 gym_1_2|dirt
+3DB 2B7 gym_2_2|dirt
+3DC 2B8 gym_4_2|dirt
+3DD 2B9 gym_5_2|dirt
+3DE 2D2 dirt
+3DF 2DD dirt
+3E0 2DF shore01
+3E1 2DF shore05
+3E2 2E0 1010
+3E3 2E0 1110
+3E4 2E6 lgn|jumpE
+3E5 2EA jumpE
+3E6 2EA lgn|jumpE
+3E7 2EC lgen
+3E8 2ED lge|jumpS
+3E9 2ED lgw
+3EA 2ED lgwe/010|jumpS
+3EB 2ED lgwe|jumpS
+3EC 2ED lgw|jumpS
+3ED 2EF lgn
+3EE 2F4 shore41
+3EF 2F5 shore05
+3F0 2F5 shore40
+3F1 2F6 wtip40L
+3F2 2F7 shore04
+3F3 2F9 0010
+3F4 2FB dirt
+3F5 2FB sea
+3F6 2FC sea
+3F7 2FE dirt
+3F8 2FE sea
+3F9 2FF sea
+3FA 300 dirt
+3FB 301 dirt
+3FC 302 dirt

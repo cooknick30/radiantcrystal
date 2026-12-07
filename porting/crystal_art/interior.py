@@ -80,6 +80,15 @@ def uncap(variants, quads_names, make):
         variants[q][1][name + '|ceil'] = make(a)
 
 
+def fit_rows(box, at_y):
+    """The rows of box (x0, y0, x1, y1) that object_on_wall keeps so the cut
+    fits between row at_y and the square's bottom (its top and bottom rows
+    kept, the middle sampled). field_effect.c's heal monitor sprite is cut
+    the same way (tools/fit_monitor.py)."""
+    rows = list(range(box[1], box[3]))
+    return _sample(rows, min(len(rows), 16 - at_y), 3, 3)
+
+
 def object_on_wall(bg, tl, tr, bl, br, box, at_y, half):
     """One half (0 left, 1 right) of a two-square-wide wall object cut from
     FireRed's 32x32 art (tl, tr, bl, br) by box (x0, y0, x1, y1) and drawn at
@@ -97,6 +106,12 @@ def object_on_wall(bg, tl, tr, bl, br, box, at_y, half):
             big.paste(rb, xy)
         x0, y0, x1, y1 = box
         cut = big.crop(box)
+        keep = fit_rows(box, at_y)
+        if len(keep) < y1 - y0:     # taller than the room left under the cap
+            short = Image.new('RGBA', (x1 - x0, len(keep)))
+            for k, r in enumerate(keep):
+                short.paste(cut.crop((0, r - y0, x1 - x0, r - y0 + 1)), (0, k))
+            cut = short
         wide = Image.new('RGBA', (32, 16))
         wide.paste(b, (0, 0))
         wide.paste(b, (16, 0))
@@ -129,7 +144,10 @@ def plain_parquet(make):
     and no wall shading (it only shows in patches in Crystal's rooms), on
     the floor and under furniture alike."""
     from art import recolor
-    floor = recolor(make(0x001), {(123, 123, 123): (131, 115, 16)})
+    # the square's own edge is FireRed's darkest olive, the lines between its
+    # planks a lighter one: drawn alike, the planks run on from square to
+    # square instead of every square showing a dark frame (a grid of seams)
+    floor = recolor(make(0x001), {(123, 123, 123): (164, 148, 49), (131, 115, 16): (164, 148, 49)})
 
     def m(n):
         if n >= 0x280:
@@ -156,7 +174,7 @@ class Wall:
     sink) into the same square, keeping its frame and dropping rows from its
     middle, so it shows whole instead of cut off by the room's top edge."""
 
-    def __init__(self, make, upper, lower, top=(0, 1, 2, 5), skirting=(24, 25, 29, 31)):
+    def __init__(self, make, upper, lower, top=(0, 2, 5), skirting=(24, 25, 29, 31)):
         self.make, self.upper, self.lower = make, upper, lower
         self.top, self.skirting = list(top), list(skirting)
 
@@ -281,6 +299,23 @@ def solid(color):
     return f
 
 
+def fit_under(rule, bg, top, head=3, tail=3):
+    """rule's 16 rows sampled into rows top..15 over bg's top rows: an object
+    on Crystal's one-square wall that would otherwise lose its top to the
+    ceiling moulding (art.ceiling)."""
+    from PIL import Image
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        if t is not None:
+            b.alpha_composite(t)
+        out, _ = _layers(bg, ctx)
+        for k, r in enumerate(_sample(list(range(16)), 16 - top, head, tail)):
+            out.paste(b.crop((0, r, 16, r + 1)), (0, top + k))
+        return out, None
+    return f
+
+
 def squeeze(make, upper, lower, head=3, tail=4):
     """A two-square-tall object (upper over lower) squeezed into one square,
     dropping rows from its middle (a potted plant in a one-square spot)."""
@@ -355,4 +390,41 @@ def only_colors(rule, colors):
                 if p[x, y][:3] in colors:
                     o[x, y] = p[x, y]
         return out, None
+    return f
+
+
+def straddle(left, right):
+    """A square centred on the seam between two: left's right half beside
+    right's left half (FireRed's door mat is drawn across three squares; two
+    of these make it two squares wide, Crystal's exit)."""
+    def f(ctx):
+        lb, _ = _layers(left, ctx)
+        rb, _ = _layers(right, ctx)
+        out = lb.copy()
+        out.paste(lb.crop((8, 0, 16, 16)), (0, 0))
+        out.paste(rb.crop((0, 0, 8, 16)), (8, 0))
+        return out, None
+    return f
+
+
+# the rooms' void (Crystal's black, quadrant 0x280, the border around every
+# interior) as the game draws it; FireRed's is pure black
+VOID_RGB = (56, 56, 56)
+
+
+def void_black(rule):
+    """rule with FireRed's pure black drawn in the rooms' own void colour, so
+    frame pieces (slanted wall corners, the door frame under the mat) run
+    into the border around the room without a seam."""
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        for im in (b, t):
+            if im is None:
+                continue
+            p = im.load()
+            for y in range(16):
+                for x in range(16):
+                    if p[x, y][3] >= 128 and p[x, y][:3] == (0, 0, 0):
+                        p[x, y] = VOID_RGB + (255,)
+        return b, t
     return f

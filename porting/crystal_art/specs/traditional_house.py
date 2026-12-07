@@ -71,7 +71,7 @@ VARIANTS[0x2A7] = (_stable, {'barn': H(0x147)})
 from art import ceiling  # noqa: E402
 from interior import Wall, uncap  # noqa: E402
 
-_W = Wall(H, 0x09B, 0x0A3)
+_W = Wall(H, 0x09B, 0x0A3, top=(0, 1, 2, 5))
 _PLAIN = _W.plain()
 _BOOK_L, _BOOK_R = _W.obj(0x0AC, 0x0B4, standing=True), _W.obj(0x0AD, 0x0B5, standing=True)
 RULES.update({

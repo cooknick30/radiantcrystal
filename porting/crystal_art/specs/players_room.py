@@ -23,12 +23,27 @@ RULES, VARIANTS = {}, {}
 
 BASE = {
     0x286: 0x001, 0x28B: 0x001, 0x28C: 0x001,                # parquet floor
-    0x282: 0xF30, 0x281: 0xF30, 0x287: 0xF33, 0x288: 0xF34,  # wall, shelf top
+    0x282: 0x028, 0x281: 0x028, 0x287: 0x033, 0x288: 0x034,  # wall, shelf (lower halves)
     0x283: 0x297, 0x284: 0x038, 0x289: 0x03B, 0x28A: 0x03C,  # PC, radio, shelf
-    0x285: 0xF35,                                            # stairs
+    0x285: 0x006,                                            # stairs down
     0x28D: 0x28C, 0x28E: 0x290,                              # bed, console
 }
 
+# the bedroom laid out like Red's: FireRed's two-square back wall (its
+# upper half in the frame's ceiling row, art.ceiling_row), the PC on its desk
+# with the chair, the desk the radio stands on, the TV the console plugs
+# into, a one-square bookcase and the poster, all full height; the stairs
+# down open in the corner with their rail in the frame beside them
+from art import ceiling_row, halves, hflip  # noqa: E402
+from interior import void_black  # noqa: E402
+CUSTOM.update({
+    0xF60: _H(0x020), 0xF61: _H(0x287), 0xF62: _H(0x096), 0xF63: _H(0x015),
+    0xF64: halves(_H(0x02B), _H(0x02C)), 0xF65: halves(_H(0x033), _H(0x034)),
+    0xF66: halves(_H(0x03B), _H(0x03C)),
+    0xF67: _H(0x009),                      # parquet in the wall's shadow
+    0xF68: _H(0x006), 0xF69: hflip(_H(0x005)), 0xF6A: hflip(_H(0x00D)),
+    0xF6B: _H(0x28A), 0xF6C: _H(0x03E),
+})
 room_variants(RULES, VARIANTS, BASE, 'bedroom', '''
 282 282 281 282 287 288 282 285
 286 286 283 284 289 28A 286 286
@@ -37,15 +52,29 @@ room_variants(RULES, VARIANTS, BASE, 'bedroom', '''
 286 286 286 286 28D 28E 286 286
 286 286 286 286 28B 28C 286 286
 ''', '''
-F30 F30 F31 F32 F33 F34 F30 F35
-009 009 297 038 03B 03C 009 .
+028 028 28F 086 F6B F65 028 F68
+F67 F67 297 05A F6C F66 F67 F67
 . . . . . . . .
 . . . . . . . .
 . . . . 28C 290 . .
 . . . . 294 . . .
 ''', H)
-
-
-# the top row of the room ends in FireRed's wall moulding (art.ceiling)
-from art import ceiling  # noqa: E402
-ceiling(VARIANTS, RULES, H(0xF30), 4)
+ceiling_row(VARIANTS, H(0xF60), {}, rooms=[('bedroom', '''
+3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE 3FE
+3FD 282 282 281 282 287 288 282 285 3FC
+3FD 286 286 283 284 289 28A 286 286 3FC
+3FD 286 286 28B 28C 286 286 286 286 3FC
+3FD 286 286 286 286 286 286 286 286 3FC
+3FD 286 286 286 286 28D 28E 286 286 3FC
+3FD 286 286 286 286 28B 28C 286 286 3FC
+3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB 3FB
+''', '''
+. F60 F60 F61 F60 F60 F64 F60 F60 .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+''')], make=lambda n: void_black(H(n)))

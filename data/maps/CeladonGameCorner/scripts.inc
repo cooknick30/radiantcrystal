@@ -1,4 +1,5 @@
 CeladonGameCorner_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CeladonGameCorner_TimeOfDayObjects_Callback
 	.byte 0
 
 
@@ -174,4 +175,24 @@ CeladonGameCornerSlotMachineScript::
 	call Crystal_EventScript_SlotMachine
 	closemessage
 	releaseall
+	end
+
+CeladonGameCorner_TimeOfDayObjects::
+	setflag FLAG_TEMP_3
+	setflag FLAG_TEMP_4
+	specialvar VAR_RESULT, Crystal_GetTimeOfDay
+	compare VAR_RESULT, TIME_DAY
+	goto_if_eq CeladonGameCorner_TimeOfDayObjects_D
+	compare VAR_RESULT, TIME_NIGHT
+	goto_if_eq CeladonGameCorner_TimeOfDayObjects_N
+	return
+CeladonGameCorner_TimeOfDayObjects_D:
+	clearflag FLAG_TEMP_3
+	return
+CeladonGameCorner_TimeOfDayObjects_N:
+	clearflag FLAG_TEMP_4
+	return
+
+CeladonGameCorner_TimeOfDayObjects_Callback::
+	call CeladonGameCorner_TimeOfDayObjects
 	end

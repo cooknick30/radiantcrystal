@@ -967,3 +967,43 @@ def shore_variants(variants, rules, water, wet):
         art = {'shore%02X' % m: shore_rule(m) for m in range(1, 256)}
         rules[q] = shore_rule(0)
         variants[q] = (choose, art)
+
+
+# --- ceilings ---------------------------------------------------------------
+def ceiling(variants, rules, cap, h, skip=()):
+    """Crystal's back walls are one square tall, FireRed's two: the top row
+    of a room shows the top h pixels of FireRed's upper wall piece cap (its
+    white moulding) over whatever the square is, so the wall ends like a
+    FireRed wall instead of in a hard cut against the black above it. Every
+    square on the top row of a map gets it, objects on the wall included."""
+    def capped(rule):
+        def f(ctx):
+            b, t = rule(ctx)
+            b = b.copy()
+            c, ct = cap(ctx)
+            strip = c.convert('RGBA').crop((0, 0, 16, h))
+            if ct is not None:
+                strip.alpha_composite(ct.convert('RGBA').crop((0, 0, 16, h)))
+            b.paste(strip, (0, 0))
+            if t is not None:
+                t = t.copy()
+                t.paste((0, 0, 0, 0), (0, 0, 16, h))
+            return b, t
+        return f
+
+    VOID = gba.NUM_TILES_IN_PRIMARY
+    for q in (set(rules) | set(variants)) - set(skip):
+        oc, oart = variants.get(q, (None, {}))
+
+        def choose(cell, oc=oc, q=q):
+            name = oc(cell) if oc else None
+            # above: off the map, or the rooms' black border square (0x280)
+            if not (cell.outside(0, -1) or cell.at(0, -1) == VOID) or q == VOID:
+                return name
+            return 'ceil' if name is None else '%s|ceil' % name
+        art = dict(oart)
+        if q in rules:
+            art['ceil'] = capped(rules[q])
+        for n, r in oart.items():
+            art['%s|ceil' % n] = capped(r)
+        variants[q] = (choose, art)

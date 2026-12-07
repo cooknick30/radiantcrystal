@@ -1,9 +1,18 @@
 """The player's house, Elm's house, Copycat's house (pokecrystal
 gfx/tilesets/players_house.png): FireRed art from Red's house
 (gTileset_Building + GenericBuilding1)."""
-from art import FR, room_variants, below_wall
+from art import FR, room_variants, recolor
 
-H = FR('frlg_generic_building_1.png')
+_H = FR('frlg_generic_building_1.png')
+
+
+def H(n):
+    # FireRed's parquet has grey nail dots at every square corner, which read
+    # as a grid of seams over a whole room: make them dark wood instead
+    r = _H(n)
+    return recolor(r, {(123, 123, 123): (131, 115, 16)}) if n == 0x001 else r
+
+
 RULES, VARIANTS = {}, {}
 
 WALLS = [0x282, 0x284, 0x287, 0x288, 0x295, 0x298, 0x281, 0x2A0, 0x2A2, 0x2A3]
@@ -37,7 +46,7 @@ room_variants(RULES, VARIANTS, BASE, 'home', '''
 283 283 283 283 283 283 286 286 283 283
 ''', '''
 031 032 035 028 028 028 029 02A 028 016
-039 03A 03D 030 288 . 009 009 009 017
+039 03A 03D 030 288 . . . . 017
 . . . 038 . . . . . .
 . . . 001 04B 04C 04D 04E . .
 . . . . 04B 054 055 04E . .
@@ -45,4 +54,8 @@ room_variants(RULES, VARIANTS, BASE, 'home', '''
 . . . . . . . . . .
 . . . . . . 013 013 . .
 ''', H)
-below_wall(VARIANTS, [0x283], WALLS, H(0x009))
+
+
+# the top row of the room ends in FireRed's wall moulding (art.ceiling)
+from art import ceiling  # noqa: E402
+ceiling(VARIANTS, RULES, H(0x020), 5)

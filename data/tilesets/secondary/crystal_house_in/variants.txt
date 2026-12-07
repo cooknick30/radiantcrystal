@@ -1,4 +1,12 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
-2BC 281 shade
-2BD 282 house_5_3
-2BE 282 house_5_4
+2BC 282 house_5_3
+2BD 282 house_5_4
+2BE 285 ceil
+2BF 286 ceil
+2C0 287 ceil
+2C1 28A ceil
+2C2 292 ceil
+2C3 29E ceil
+2C4 2A0 ceil
+2C5 2A2 ceil
+2C6 2B3 ceil

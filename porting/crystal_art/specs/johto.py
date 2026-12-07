@@ -585,3 +585,107 @@ for _q in (0x296, 0x298, 0x299, 0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x307):
         _ch, _names = _chain(VARIANTS, _q)
         _ch.choosers.append(dirt_chooser(GRASSY))
         _names.update(DIRT_ART)
+
+
+# ---- boulders at the shore: the ground under each corner of the rock --------------
+# FireRed's boulder (0x68/0x6A/0x78/0x7A) stands on a square of grass. Each 8x8
+# corner of a boulder square now takes the ground beside that corner (sea,
+# dirt or grass; land wins a tie, so two rocks side by side share one ground),
+# and in the sea the rock's grey ground shadow becomes the water's own shade.
+import itertools  # noqa: E402
+
+BOULDER_QUADS = (0x292, 0x293, 0x294, 0x295)
+_ROCK_GRASS = {(112, 200, 160), (64, 176, 136)}
+_ROCK_SHADOW = (120, 120, 128)
+_WATER_SHADE = (48, 96, 176)
+_ROCK_COLS = {(144, 104, 104), (184, 144, 136), (232, 208, 192), (216, 192, 160), (120, 72, 72), (88, 56, 64)}
+
+
+def _ground_of(v):
+    """Ground a square shows around a rock (None: trees, buildings, rocks)."""
+    return 's' if v in WATERY else 'd' if v in DIRTY else 'g' if v in GRASSY else None
+
+
+def _pick(kinds):
+    kinds = [k for k in kinds if k]
+    land = [k for k in kinds if k != 's']
+    if land and len(land) >= len(kinds) - len(land):
+        return max(sorted(set(land)), key=land.count)
+    return 's' if kinds else None
+
+
+from art import shore_rule, unshade  # noqa: E402
+
+_KIND_BITS = {'o': (0, 0, 0), 'e': (0, 1, 0), 's': (1, 0, 0), 'c': (1, 1, 0), 'i': (0, 0, 1)}
+_BIT = {'N': 0, 'NE': 1, 'E': 2, 'SE': 3, 'S': 4, 'SW': 5, 'W': 6, 'NW': 7}
+
+
+def _quarter_mask(qx, qy, kind):
+    h, v, d = _KIND_BITS[kind]
+    sides = ('W' if qx == 0 else 'E', 'N' if qy == 0 else 'S', ('N' if qy == 0 else 'S') + ('W' if qx == 0 else 'E'))
+    return sum(1 << _BIT[sd] for sd, on in zip(sides, (h, v, d)) if on)
+
+
+def _boulder_rule(rock, ground):
+    """ground: four quarter tokens, 'd' / 'g' or 's' + shore kind (o/e/s/c/i)."""
+    def f(ctx):
+        im = _flat(rock, ctx)
+        p = im.load()
+        g = {'d': _flat(DIRT, ctx).load(), 'g': _flat(GRASS, ctx).load()}
+        for i, tok in enumerate(ground):
+            qx, qy = i % 2, i // 2
+            src = g[tok[0]] if tok[0] in g else _flat(shore_rule(_quarter_mask(qx, qy, tok[1])), ctx).load()
+            for y in range(qy * 8, qy * 8 + 8):
+                for x in range(qx * 8, qx * 8 + 8):
+                    c = p[x, y][:3]
+                    if c in _ROCK_GRASS:
+                        p[x, y] = src[x, y]
+                    elif c == _ROCK_SHADOW and tok[0] == 's':
+                        p[x, y] = _WATER_SHADE + (255,)
+            if tok[1:] == 'v':                      # land over/under water: FireRed's rim on its edge
+                rim = _flat(unshade(G(0x123)), ctx).load()
+                for r in range(4):
+                    y = qy * 8 + (4 + r if qy == 1 else 3 - r)
+                    for x in range(qx * 8, qx * 8 + 8):
+                        if p[x, y][:3] not in _ROCK_COLS:
+                            p[x, y] = rim[x, r]
+        return im, None
+    return f
+
+
+def _boulder_choose(cell):
+    def kind(a, b):
+        return None if cell.outside(a, b) else _ground_of(cell.at(a, b))
+
+    def land(a, b):
+        return not cell.outside(a, b) and cell.at(a, b) not in WATERY and cell.at(a, b) not in BOULDER_QUADS
+    out = []
+    for qy in (0, 1):
+        for qx in (0, 1):
+            dx, dy = (-1 if qx == 0 else 1), (-1 if qy == 0 else 1)
+            # the ground beside it in its row, else above / below it, else diagonal
+            # (past the other half of the same rock: two steps)
+            side = kind(dx, 0) if cell.outside(dx, 0) or cell.at(dx, 0) not in BOULDER_QUADS else kind(2 * dx, 0)
+            k = side or kind(0, dy) or kind(dx, dy)
+            if k is None:
+                k = _pick([kind(a, b) for a in range(-2, 3) for b in range(-2, 3)])
+            k = k or 'g'
+            if k != 's' and kind(0, dy) == 's':
+                k += 'v'
+            if k == 's':                            # the shore rim where land meets this water
+                h, v, d = land(dx, 0), land(0, dy), land(dx, dy)
+                k += 'c' if h and v else 'e' if v else 's' if h else 'i' if d else 'o'
+            out.append(k)
+    return None if out == ['g'] * 4 else 'rock' + '.'.join(out)
+
+
+_TOKENS = ['d', 'g', 'dv', 'gv'] + ['s' + k for k in 'oesci']
+for _q in BOULDER_QUADS:
+    _rock = RULES[_q]
+    VARIANTS[_q] = (_boulder_choose, {'rock' + '.'.join(k): _boulder_rule(_rock, k)
+                                      for k in itertools.product(_TOKENS, repeat=4) if list(k) != ['g'] * 4})
+
+
+# ---- tree tops at the water's edge: the crowns reach into the water square above,
+# as they do into grass (the rim stays behind them)
+add_canopy(VARIANTS, RULES, SHORE_WATER, TREES)

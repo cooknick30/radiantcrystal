@@ -148,6 +148,11 @@ class TilesetTooBig(Exception):
     pass
 
 
+# FireRed's rock colours (5-bit): merged last, so a crowded tileset does not
+# grey out its boulders and cliffs
+KEEP_COLORS = {(18, 13, 13), (23, 18, 17), (29, 26, 24), (27, 24, 20), (15, 9, 9), (11, 7, 8), (15, 15, 16)}
+
+
 def build(out_dir, primary, metatiles, behaviors):
     """Write a secondary tileset.
 
@@ -235,6 +240,8 @@ def build(out_dir, primary, metatiles, behaviors):
         for i, a in enumerate(cols):
             for b2 in cols[i + 1:]:
                 d = _dist(a, b2)
+                if a in KEEP_COLORS or b2 in KEEP_COLORS:
+                    d *= 4          # rocks and cliffs keep their shading
                 if best is None or d < best[0]:
                     best = (d, a, b2)
         _, a, b2 = best

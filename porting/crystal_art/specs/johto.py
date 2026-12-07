@@ -157,6 +157,9 @@ VARIANTS = {
     0x287: (edged(_tree, TREES), TREE_ART),
     0x282: (_grass, GRASS_ART),
 }
+# the grass with its tufts, as the other outdoor tilesets borrow it: without
+# this tileset's treetops (add_canopy below), which go by its own tree squares
+GRASS_TUFTS = VARIANTS[0x282]
 
 # ---- houses -----------------------------------------------------------------
 # art/johto_house.png (make_johto_art.py): FireRed's Pallet Town house re-cut to

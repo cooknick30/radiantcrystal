@@ -44,7 +44,7 @@ def _forest(cell):
 
 VARIANTS = {
     0x29D: (J.forest({0x29D}, set()), J.FOREST_ART),
-    0x295: J.VARIANTS[0x282],
+    0x295: J.GRASS_TUFTS,
 }
 
 

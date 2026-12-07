@@ -32,7 +32,7 @@ RULES = {
 }
 _SIDE = lambda cell: 'L' if cell.at(0, 0) in (0x280, 0x282) else 'R'  # noqa: E731
 VARIANTS = {q: (J.forest(TREES, {0x284, 0x287}, _SIDE), J.FOREST_ART) for q in TREES}
-VARIANTS[0x284] = J.VARIANTS[0x282]
+VARIANTS[0x284] = J.GRASS_TUFTS
 J.add_canopy(VARIANTS, RULES, {0x284, 0x287}, TREES, _SIDE)
 
 # ---- the Route 34 gatehouse at the forest's north end: Johto house kit ------

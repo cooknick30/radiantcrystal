@@ -64,12 +64,14 @@ def asm_script(body, addr=SCRIPT_ADDR):
     import tempfile
     hdr=[l for l in open(ROMDIR+'/data/event_scripts.s').read().split('.section')[0].splitlines() if l.startswith('#include') or l.strip().startswith('.include')]
     src='\n'.join(hdr)+'\n\t.section .text\n\t.global TestScript\nTestScript:\n'+body+'\n'
-    d=tempfile.mkdtemp()
-    open(d+'/t.s','w').write(src)
-    cmd=f"cd {ROMDIR} && tools/preproc/preproc {d}/t.s charmap.txt | arm-none-eabi-cpp -I include - | arm-none-eabi-as -mcpu=arm7tdmi --defsym MODERN=0 -o {d}/t.o && arm-none-eabi-ld -Ttext=0x{addr:x} --just-symbols={ROMDIR}/CrystalDust_legacy.elf -o {d}/t.elf {d}/t.o && arm-none-eabi-objcopy -O binary -j .text {d}/t.elf {d}/t.bin"
-    r=subprocess.run(cmd,shell=True,capture_output=True,text=True)
-    if r.returncode: raise RuntimeError(r.stderr[-3000:])
-    return open(d+'/t.bin','rb').read()
+    # the linked t.elf is ~2 MB and a long run assembles tens of thousands of
+    # scripts: remove the folder each time, or /tmp fills the disk
+    with tempfile.TemporaryDirectory() as d:
+        with open(d+'/t.s','w') as f: f.write(src)
+        cmd=f"cd {ROMDIR} && tools/preproc/preproc {d}/t.s charmap.txt | arm-none-eabi-cpp -I include - | arm-none-eabi-as -mcpu=arm7tdmi --defsym MODERN=0 -o {d}/t.o && arm-none-eabi-ld -Ttext=0x{addr:x} --just-symbols={ROMDIR}/CrystalDust_legacy.elf -o {d}/t.elf {d}/t.o && arm-none-eabi-objcopy -O binary -j .text {d}/t.elf {d}/t.bin"
+        r=subprocess.run(cmd,shell=True,capture_output=True,text=True)
+        if r.returncode: raise RuntimeError(r.stderr[-3000:])
+        with open(d+'/t.bin','rb') as f: return f.read()
 
 def run_script(e, body):
     b=asm_script(body)

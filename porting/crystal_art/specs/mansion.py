@@ -99,20 +99,25 @@ VARIANTS[0x28F] = (_pair, {'right': M(0x2F6)})
 # ---- 1F-3F laid out like FireRed's Condominiums ---------------------------
 # Crystal's back wall is one square tall, FireRed's two: the frame above the
 # room (art.ceiling_row) holds the wall's upper half. FireRed's staircases
-# are two squares wide and three tall and its desks three by three; Crystal
-# has each staircase one square wide, up and down side by side in a corner,
-# and each desk two squares wide over a row of chairs. So the outer staircase
-# of a corner runs into the frame column beside the room, the inner one is
-# drawn one square wide, both two squares tall (the stair square and the one
-# below it, where the player steps on), and the desk keeps its computer and
-# drops its book, its top over the square above and its legs on the chairs'
-# row. The door is FireRed's, two squares wide, centred on Crystal's. (A
-# template names its whole ceiling row: a matched template leaves the
-# squares it does not name to no chooser at all, which in the frame means
-# the border.)
+# are two squares wide and three tall, walked onto from the side; Crystal
+# has each staircase one square wide in the back wall, walked onto from
+# below, up and down side by side in a corner. Each staircase here keeps
+# FireRed's width and its pixels: it stands on the wall's two rows, the
+# square the player walks onto and the one beside it (the outer staircase
+# of a corner into the frame column, a plant on the square below that; the
+# inner one over the wall, on the right over the partition's head, which
+# starts a row lower for it). To fit the two rows the flight up loses nine
+# rows of its bars' length and its skirting, the well down six rows of its
+# steps' feet and its base: whole rows of plain colour, so nothing in them
+# is resampled. FireRed's desks are three by three; Crystal's are two wide
+# over a row of chairs: the desk keeps its computer and drops its book, its
+# top over the square above and its legs on the chairs' row. The door is
+# FireRed's, two squares wide, centred on Crystal's. (A template names its
+# whole ceiling row: a matched template leaves the squares it does not name
+# to no chooser at all, which in the frame means the border.)
 from PIL import Image  # noqa: E402
 from art import CEIL, ceiling_row, hflip  # noqa: E402
-from interior import _sample, straddle  # noqa: E402
+from interior import straddle  # noqa: E402
 
 _CARPET = [(65, 98, 156), (90, 123, 180), (115, 156, 197)]
 
@@ -130,18 +135,6 @@ def _block(rows, ctx):
     for r, row in enumerate(rows):
         for c, n in enumerate(row):
             out.paste(_tile(n, ctx), (c * 16, r * 16))
-    return out
-
-
-def _fit(img, w, h, hx=(3, 3), hy=(4, 4)):
-    """img resampled to w x h by dropping columns and rows from its middle."""
-    cols = _sample(list(range(img.width)), w, *hx)
-    rows = _sample(list(range(img.height)), h, *hy)
-    out = Image.new('RGBA', (w, h))
-    p, q = img.load(), out.load()
-    for j, y in enumerate(rows):
-        for i, x in enumerate(cols):
-            q[i, j] = p[x, y]
     return out
 
 
@@ -188,18 +181,69 @@ def _tile_rule(rule, ctx):
     return b
 
 
-# up stairs, rising to the left (FireRed 2F's), wall face beside them
+_EDGE = (82, 82, 106, 255)      # FireRed's outline
+
+
+def _cut(rows, ctx):
+    """FireRed's picture of a staircase (its squares in rows, the first of
+    them on the wall) without the wall and the carpet behind it."""
+    img = _keyed(_block(rows, ctx))
+    wall = _tile(0x291, ctx).load()
+    p = img.load()
+    for x in range(img.width):
+        for y in range(16):
+            if p[x, y] == wall[x % 16, y]:
+                p[x, y] = (0, 0, 0, 0)
+        ys = [y for y in range(img.height) if p[x, y][3]]
+        for y in range(ys[0], ys[-1]) if ys else ():      # an outline the wall shares
+            if not p[x, y][3]:
+                p[x, y] = _EDGE
+    return img
+
+
+# the flight up, rising to the left (FireRed 2F's): 32 x 32
 def _up(ctx):
-    return _keyed(_block([[0x300, 0x301, 0x291], [0x308, 0x309, 0x30A], [0x310, 0x311, 0x312]], ctx).crop((0, 0, 36, 48)))
+    src = _cut([[0x300, 0x301], [0x308, 0x309], [0x310, 0x311]], ctx).load()
+    out = Image.new('RGBA', (32, 32))
+    q = out.load()
+    for x in range(32):
+        col = [src[x, y] for y in range(40)]                    # down to the skirting
+        top = next(y for y in range(40) if col[y][3])
+        col = col[top:top + 3] + col[top + 12:] + [_EDGE]       # the bar's cap, the bar nine rows shorter, an edge
+        for y, c in enumerate(col):
+            q[x, 32 - len(col) + y] = c
+    return out
 
 
-# down stairs, rail on the right (FireRed 2F's)
+# the same flight where its high end stands free on the wall (FireRed's is
+# always at the room's edge): an edge down that end, the rest a pixel along
+def _up_free(ctx):
+    src = _up(ctx)
+    out = Image.new('RGBA', (32, 32))
+    out.paste(src.crop((0, 0, 31, 32)), (1, 0))
+    q = out.load()
+    for y in range(1, 32):
+        q[0, y] = _EDGE
+    return out
+
+
+# the well down, its steps falling to the right, its post there (FireRed 2F's): 32 x 32
 def _down(ctx):
-    return _keyed(_block([[0x291, 0x305], [0x30C, 0x30D], [0x314, 0x315]], ctx))
+    src = _cut([[0x291, 0x305], [0x30C, 0x30D], [0x314, 0x315]], ctx).load()
+    out = Image.new('RGBA', (32, 32))
+    q = out.load()
+    for j, y in enumerate(list(range(6, 32)) + list(range(38, 44))):   # six rows of the steps' feet and the base left out
+        for x in range(32):
+            q[x, j] = src[x, y]
+    for x in range(27, 32):                                     # the post five rows shorter, under the moulding
+        cap = q[x, 0]
+        for y in range(5):
+            q[x, y] = (0, 0, 0, 0)
+        q[x, 5] = cap
+    return out
 
 
 _FLOOR = M(0x281)
-_SB = [M(0x291), _FLOOR]      # behind a staircase: the wall face, then the carpet
 CUSTOM = {}
 
 
@@ -209,14 +253,13 @@ def _put(first, grid):
             CUSTOM[first + y * len(row) + x] = rule
 
 
-_put(0xF60, _squares(lambda c: _fit(_up(c), 32, 32), 2, 2, base=_SB))                     # up, outer left
-_put(0xF64, _squares(lambda c: _fit(_up(c), 32, 32), 2, 2, base=_SB, flip=True))          # up, outer right
-_put(0xF68, _squares(lambda c: _fit(_up(c), 16, 32), 1, 2, base=_SB))                     # up, inner left
-_put(0xF6A, _squares(lambda c: _fit(_up(c), 16, 32), 1, 2, base=_SB, flip=True))          # up, inner right
-_put(0xF6C, _squares(lambda c: _fit(_down(c), 32, 32), 2, 2, base=_SB, flip=True))        # down, outer left
-_put(0xF70, _squares(lambda c: _fit(_down(c), 32, 32), 2, 2, base=_SB))                   # down, outer right
-_put(0xF74, _squares(lambda c: _fit(_down(c), 16, 32), 1, 2, base=_SB))                   # down, inner left
-_put(0xF76, _squares(lambda c: _fit(_down(c), 16, 32), 1, 2, base=_SB, flip=True))        # down, inner right
+_WALL = [M(0x289), M(0x291)]      # behind a staircase: the wall's two rows
+_put(0xF60, _squares(_up, 2, 2, base=_WALL))                   # up, rising to the left
+_put(0xF64, _squares(_up, 2, 2, base=_WALL, flip=True))        # up, rising to the right
+_put(0xF68, _squares(_down, 2, 2, base=_WALL))                 # down, its post on the right
+_put(0xF6C, _squares(_down, 2, 2, base=_WALL, flip=True))      # down, its post on the left
+_put(0xF70, _squares(_up_free, 2, 2, base=_WALL))              # up, rising to the left, its high end free
+_put(0xF74, _squares(_up_free, 2, 2, base=_WALL, flip=True))   # up, rising to the right, its high end free
 
 
 # the desk: FireRed's 3x3 with the book's column dropped, keyed off its carpet
@@ -254,9 +297,9 @@ ceiling_row(VARIANTS, M(0x289), {}, keep=(0x280, 0x2A7, 0x2A8, 0x2AA, 0x2AB, 0x2
 3FD 28D 28E 28D 286 286 288 283 283 3FC
 3FD 28F 290 28F 295 282 289 283 283 3FC
 ''', '''
-289 289 289 F90 F91 F92 289 289 289 289
-F60 F61 . F93 F94 F95 . . F64 F65
-F62 F63 . . . . . . F66 F67
+F60 F61 289 F90 F91 F92 289 289 F64 F65
+F62 F63 . F93 F94 F95 291 . F66 F67
+2D1 . . . . . . . . 2D1
 . . . . . . . . . .
 . . . . . . . . . .
 '''),
@@ -268,9 +311,9 @@ F62 F63 . . . . . . F66 F67
 3FD 296 297 28F 295 282 289 283 283 3FC
 3FD 298 299 282 282 282 289 283 283 3FC
 ''', '''
-289 289 289 289 289 289 289 289 289 289
-F6C F6D F68 . . . . F6A F70 F71
-F6E F6F F69 . . . . F6B F72 F73
+F6C F6D F74 F75 289 289 F70 F71 F68 F69
+F6E F6F F76 F77 . . F72 F73 F6A F6B
+2D1 . . . . . . . . 2D1
 . F80 F81 . . . . . . .
 . F84 F85 . . . . . . .
 . F86 F87 . . . . . . .
@@ -286,9 +329,9 @@ F6E F6F F69 . . . . F6B F72 F73
 3FD 296 297 282 282 282 28A 283 283 3FC
 3FD 298 299 282 282 282 283 283 283 3FC
 ''', '''
-289 289 289 289 289 289 289 289 289 289
-F60 F61 F74 . . . . F76 F64 F65
-F62 F63 F75 . . . . F77 F66 F67
+F60 F61 F68 F69 289 289 F6C F6D F64 F65
+F62 F63 F6A F6B . . F6E F6F F66 F67
+2D1 . . . . . . . . 2D1
 . F80 F81 . F80 F81 . . . .
 . F84 F85 . F84 F85 . . . .
 . F86 F87 . F86 F87 . . . .

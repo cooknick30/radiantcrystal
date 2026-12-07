@@ -10,7 +10,8 @@ real saves from earlier releases.
   on; `wade`: Wade registered in the phone).
 - `savetool.py check` loads each one into the current build, presses
   CONTINUE and compares the game it gets back with the record. It fails on a
-  new game, a refused or corrupt save, or any change to the saved data that is
+  new game, a garbled map around the player (old metatile ids restored from the
+  saved map view), a refused or corrupt save, or any change to the saved data that is
   not a migration listed in `migrated.txt` (whose results it works out from
   the old save on its own and checks too).
 - `check_ids.py` fails when a map, item, species or move changes its number

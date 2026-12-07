@@ -127,6 +127,33 @@ def read_state(e):
     )
 
 
+def view_window(e):
+    """Metatile ids of the 15x14 block around the player, as drawn now."""
+    sb1 = e.r32(e.sym['gSaveBlock1Ptr'])
+    x, y = struct.unpack('<hh', e.r(sb1 + SB1_POS, 4))
+    width = struct.unpack('<i', e.r(e.sym['gBackupMapLayout'], 4))[0]
+    data = e.sym['gBackupMapData']
+    rows = []
+    for i in range(y, y + 14):
+        row = e.r(data + 2 * (width * i + x), 30)
+        rows.append([v & 0x3FF for v in struct.unpack('<15H', row)])
+    return rows
+
+
+def fresh_view(e, state):
+    """Warp to where the player stands so the map is drawn from the build's own
+    layout, and return the same block."""
+    group, num = state['map']
+    x, y = state['pos']
+    run_script(e, '\twarp (%d | (%d << 8)), 255, %d, %d\n\twaitstate\n\tend\n' % (num, group, x, y))
+    for i in range(60):
+        e.f(10)
+        if i > 5 and e.cb2() == e.sym['CB2_Overworld'] and not e.r8(e.sym['sScriptContext2Enabled']):
+            break
+    e.f(30)
+    return view_window(e)
+
+
 def git_rev(path):
     r = subprocess.run(['git', '-C', path, 'rev-parse', '--short=8', 'HEAD'], capture_output=True, text=True)
     return r.stdout.strip() or 'unknown'
@@ -306,9 +333,16 @@ def check_one(path):
     got = read_state(e)
     fmt = e.r16(e.r32(e.sym['gSaveBlock1Ptr']) + SB1_SAVE_FORMAT)
     e.shot(os.path.join(OUT, 'savecompat_%s.png' % name))
+    # The map around the player must be the map as this build draws it, not
+    # metatile ids an older build saved in the map view.
+    loaded_view = view_window(e)
+    drawn_view = fresh_view(e, got)
     e.quit()
 
     errors = []
+    wrong = sum(a != b for r1, r2 in zip(loaded_view, drawn_view) for a, b in zip(r1, r2))
+    if wrong:
+        errors.append('map around the player is garbled: %d of 210 metatiles differ from the map as built' % wrong)
     want_fmt = current_format()
     if fmt != want_fmt:
         errors.append('save format after CONTINUE is %s, expected %s' % (fmt, want_fmt))

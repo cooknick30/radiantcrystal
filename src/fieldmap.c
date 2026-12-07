@@ -555,6 +555,15 @@ static bool32 SavedMapViewMatchesLayout(void)
     return changed <= SAVED_MAP_VIEW_MAX_CHANGED_METATILES;
 }
 
+static EWRAM_DATA bool8 sSkipSavedMapView = FALSE;
+
+// For MigrateSaveData: the next CONTINUE draws the map fresh instead of
+// restoring the saved map view.
+void SkipSavedMapView(void)
+{
+    sSkipSavedMapView = TRUE;
+}
+
 static void ClearSavedMapView(void)
 {
     CpuFill16(0, gSaveBlock1Ptr->mapView, sizeof(gSaveBlock1Ptr->mapView));
@@ -562,13 +571,16 @@ static void ClearSavedMapView(void)
 
 static void LoadSavedMapView(void)
 {
+    bool8 skip;
     u8 yMode;
     int i, j;
     int x, y;
     u16 *mapView;
     int width;
     mapView = gSaveBlock1Ptr->mapView;
-    if (!SavedMapViewIsEmpty() && SavedMapViewMatchesLayout())
+    skip = sSkipSavedMapView;
+    sSkipSavedMapView = FALSE;
+    if (!skip && !SavedMapViewIsEmpty() && SavedMapViewMatchesLayout())
     {
         width = gBackupMapLayout.width;
         x = gSaveBlock1Ptr->pos.x;

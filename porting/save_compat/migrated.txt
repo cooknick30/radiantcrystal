@@ -1,0 +1,12 @@
+# Flags and vars whose saved value a migration in MigrateSaveData
+# (src/game_build.c) is allowed to change. savetool.py check skips them when
+# it compares an old save with the game it continues into; the migration's own
+# test (savetool.py migrate) checks them instead.
+#
+# Format 0 -> 1: settings moved off the phone flags 0x20-0x22.
+flag 0x20
+flag 0x21
+flag 0x22
+flag 0x39
+flag 0x3A
+flag 0x3B

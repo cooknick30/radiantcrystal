@@ -16,6 +16,25 @@ It writes three headers (do not edit them by hand):
 | `include/crystal_wild_data.h` | grass/cave (morning, day, night), swarms, surf, all 13 fishing groups with day/night fish, Bug Catching Contest, Rock Smash maps |
 | `include/crystal_treemon_data.h` | headbutt and Rock Smash sets, and which map uses which set |
 
+## Radiant Crystal changes
+
+`radiant_changes.py` lists the slots Radiant Crystal changes on purpose; the
+generator applies them after reading pokecrystal and stops if a replaced slot no
+longer holds the species it expects. Edit that list and rerun the generator.
+
+| Map | When | Slot (chance) | Pokémon |
+| --- | --- | --- | --- |
+| Route 36 | night | 5% | Houndour L5 (was Hoothoot) |
+| Route 37 | night | 10% | Murkrow L15 (was Stantler L16) |
+| Burned Tower 1F | always | 20% / 5% | Houndour L14, Slugma L14 (were Rattata) |
+| Burned Tower B1F | always | 20% / 4% | Slugma L15, Houndour L16 (were Koffing) |
+| Mt. Mortar 1F (inside) | always / night | 4% / 10% | Larvitar L15 (was Golbat), Misdreavus L14 at night (was Zubat) |
+| Mt. Mortar B1F | always / night | 4% / 5% | Larvitar L17 (was Raticate), Misdreavus L16 at night (was Geodude) |
+| Dark Cave (Blackthorn side) | always / night | 4% / 5% | Larvitar L21 (was Golbat), Misdreavus L22 at night (was Wobbuffet L25) |
+
+The old twelve-slot tables in `src/data/wild_encounters.json` mirror these too
+(only match-call text still reads them for these maps).
+
 ## How data attaches to maps
 
 Each row is wrapped in `#ifdef CRYSTAL_MAP_<CONST>`. That macro resolves to

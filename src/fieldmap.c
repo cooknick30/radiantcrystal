@@ -525,6 +525,45 @@ static bool32 SavedMapViewIsEmpty(void)
         return FALSE;
 }
 
+// The saved map view holds raw metatile ids. When a save made by an older build is
+// loaded after a map's tiles were renumbered, copying those ids back garbles the
+// screen around the player (and its collision). The view only exists to keep small
+// temporary changes such as cut trees, so if it disagrees with the map as built by
+// more than that, drop it and draw the map fresh.
+#define SAVED_MAP_VIEW_MAX_CHANGED_METATILES 32
+
+static bool32 SavedMapViewMatchesLayout(void)
+{
+    int i, j;
+    int x, y;
+    int width;
+    int changed = 0;
+    u16 *mapView = gSaveBlock1Ptr->mapView;
+
+    width = gBackupMapLayout.width;
+    x = gSaveBlock1Ptr->pos.x;
+    y = gSaveBlock1Ptr->pos.y;
+    for (i = y; i < y + 14; i++)
+    {
+        for (j = x; j < x + 15; j++)
+        {
+            if ((*mapView & METATILE_ID_MASK) != (gBackupMapData[j + width * i] & METATILE_ID_MASK))
+                changed++;
+            mapView++;
+        }
+    }
+    return changed <= SAVED_MAP_VIEW_MAX_CHANGED_METATILES;
+}
+
+static EWRAM_DATA bool8 sSkipSavedMapView = FALSE;
+
+// For MigrateSaveData: the next CONTINUE draws the map fresh instead of
+// restoring the saved map view.
+void SkipSavedMapView(void)
+{
+    sSkipSavedMapView = TRUE;
+}
+
 static void ClearSavedMapView(void)
 {
     CpuFill16(0, gSaveBlock1Ptr->mapView, sizeof(gSaveBlock1Ptr->mapView));
@@ -532,13 +571,16 @@ static void ClearSavedMapView(void)
 
 static void LoadSavedMapView(void)
 {
+    bool8 skip;
     u8 yMode;
     int i, j;
     int x, y;
     u16 *mapView;
     int width;
     mapView = gSaveBlock1Ptr->mapView;
-    if (!SavedMapViewIsEmpty())
+    skip = sSkipSavedMapView;
+    sSkipSavedMapView = FALSE;
+    if (!skip && !SavedMapViewIsEmpty() && SavedMapViewMatchesLayout())
     {
         width = gBackupMapLayout.width;
         x = gSaveBlock1Ptr->pos.x;

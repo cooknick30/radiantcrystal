@@ -3730,9 +3730,9 @@
                   "species": "SPECIES_TEDDIURSA"
                 },
                 {
-                  "min_level": 23,
-                  "max_level": 23,
-                  "species": "SPECIES_GOLBAT"
+                  "min_level": 21,
+                  "max_level": 21,
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 20,
@@ -3792,9 +3792,9 @@
                   "species": "SPECIES_URSARING"
                 },
                 {
-                  "min_level": 23,
-                  "max_level": 23,
-                  "species": "SPECIES_GOLBAT"
+                  "min_level": 21,
+                  "max_level": 21,
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 30,
@@ -3849,19 +3849,19 @@
                   "species": "SPECIES_WOBBUFFET"
                 },
                 {
-                  "min_level": 25,
-                  "max_level": 25,
-                  "species": "SPECIES_WOBBUFFET"
+                  "min_level": 22,
+                  "max_level": 22,
+                  "species": "SPECIES_MISDREAVUS"
                 },
                 {
-                  "min_level": 23,
-                  "max_level": 23,
-                  "species": "SPECIES_GOLBAT"
+                  "min_level": 21,
+                  "max_level": 21,
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
-                  "min_level": 25,
-                  "max_level": 25,
-                  "species": "SPECIES_WOBBUFFET"
+                  "min_level": 22,
+                  "max_level": 22,
+                  "species": "SPECIES_MISDREAVUS"
                 },
                 {
                   "min_level": 23,
@@ -23931,7 +23931,7 @@
                 {
                   "min_level": 5,
                   "max_level": 5,
-                  "species": "SPECIES_HOOTHOOT"
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
                   "min_level": 5,
@@ -23941,7 +23941,7 @@
                 {
                   "min_level": 5,
                   "max_level": 5,
-                  "species": "SPECIES_HOOTHOOT"
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
                   "min_level": 5,
@@ -35678,14 +35678,14 @@
                   "species": "SPECIES_HOOTHOOT"
                 },
                 {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_STANTLER"
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_MURKROW"
                 },
                 {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_STANTLER"
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_MURKROW"
                 },
                 {
                   "min_level": 15,
@@ -36129,14 +36129,14 @@
                   "species": "SPECIES_KOFFING"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
                   "min_level": 14,
@@ -36149,9 +36149,9 @@
                   "species": "SPECIES_ZUBAT"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
                   "min_level": 15,
@@ -36159,71 +36159,9 @@
                   "species": "SPECIES_RATICATE"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATICATE"
-                }
-              ],
-              [
-                {
-                  "min_level": 13,
-                  "max_level": 13,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
                   "min_level": 14,
                   "max_level": 14,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 13,
-                  "max_level": 13,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_ZUBAT"
-                },
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_ZUBAT"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATICATE"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
                   "min_level": 15,
@@ -36253,14 +36191,14 @@
                   "species": "SPECIES_KOFFING"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
                   "min_level": 14,
@@ -36273,9 +36211,9 @@
                   "species": "SPECIES_ZUBAT"
                 },
                 {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_RATTATA"
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
                   "min_level": 15,
@@ -36283,9 +36221,71 @@
                   "species": "SPECIES_RATICATE"
                 },
                 {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_SLUGMA"
+                },
+                {
                   "min_level": 15,
                   "max_level": 15,
+                  "species": "SPECIES_RATICATE"
+                }
+              ],
+              [
+                {
+                  "min_level": 13,
+                  "max_level": 13,
                   "species": "SPECIES_RATTATA"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_KOFFING"
+                },
+                {
+                  "min_level": 13,
+                  "max_level": 13,
+                  "species": "SPECIES_RATTATA"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_KOFFING"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_HOUNDOUR"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_HOUNDOUR"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_ZUBAT"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_ZUBAT"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_SLUGMA"
+                },
+                {
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_RATICATE"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
                   "min_level": 15,
@@ -36324,14 +36324,14 @@
                   "species": "SPECIES_KOFFING"
                 },
                 {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
                   "min_level": 15,
@@ -36351,69 +36351,7 @@
                 {
                   "min_level": 16,
                   "max_level": 16,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 12,
-                  "max_level": 12,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_WEEZING"
-                }
-              ],
-              [
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_RATTATA"
-                },
-                {
-                  "min_level": 14,
-                  "max_level": 14,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_ZUBAT"
-                },
-                {
-                  "min_level": 15,
-                  "max_level": 15,
-                  "species": "SPECIES_ZUBAT"
-                },
-                {
-                  "min_level": 12,
-                  "max_level": 12,
-                  "species": "SPECIES_KOFFING"
-                },
-                {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
                   "min_level": 12,
@@ -36448,14 +36386,14 @@
                   "species": "SPECIES_KOFFING"
                 },
                 {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
-                  "min_level": 16,
-                  "max_level": 16,
-                  "species": "SPECIES_KOFFING"
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_SLUGMA"
                 },
                 {
                   "min_level": 15,
@@ -36475,7 +36413,69 @@
                 {
                   "min_level": 16,
                   "max_level": 16,
+                  "species": "SPECIES_HOUNDOUR"
+                },
+                {
+                  "min_level": 12,
+                  "max_level": 12,
                   "species": "SPECIES_KOFFING"
+                },
+                {
+                  "min_level": 16,
+                  "max_level": 16,
+                  "species": "SPECIES_WEEZING"
+                }
+              ],
+              [
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_RATTATA"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_KOFFING"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_RATTATA"
+                },
+                {
+                  "min_level": 14,
+                  "max_level": 14,
+                  "species": "SPECIES_KOFFING"
+                },
+                {
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_SLUGMA"
+                },
+                {
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_SLUGMA"
+                },
+                {
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_ZUBAT"
+                },
+                {
+                  "min_level": 15,
+                  "max_level": 15,
+                  "species": "SPECIES_ZUBAT"
+                },
+                {
+                  "min_level": 12,
+                  "max_level": 12,
+                  "species": "SPECIES_KOFFING"
+                },
+                {
+                  "min_level": 16,
+                  "max_level": 16,
+                  "species": "SPECIES_HOUNDOUR"
                 },
                 {
                   "min_level": 12,
@@ -39657,7 +39657,7 @@
                 {
                   "min_level": 15,
                   "max_level": 15,
-                  "species": "SPECIES_GOLBAT"
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 15,
@@ -39719,7 +39719,7 @@
                 {
                   "min_level": 15,
                   "max_level": 15,
-                  "species": "SPECIES_GOLBAT"
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 15,
@@ -39766,12 +39766,12 @@
                 {
                   "min_level": 14,
                   "max_level": 14,
-                  "species": "SPECIES_ZUBAT"
+                  "species": "SPECIES_MISDREAVUS"
                 },
                 {
                   "min_level": 14,
                   "max_level": 14,
-                  "species": "SPECIES_ZUBAT"
+                  "species": "SPECIES_MISDREAVUS"
                 },
                 {
                   "min_level": 15,
@@ -39781,7 +39781,7 @@
                 {
                   "min_level": 15,
                   "max_level": 15,
-                  "species": "SPECIES_GOLBAT"
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 15,
@@ -40131,9 +40131,9 @@
                   "species": "SPECIES_GEODUDE"
                 },
                 {
-                  "min_level": 18,
-                  "max_level": 18,
-                  "species": "SPECIES_RATICATE"
+                  "min_level": 17,
+                  "max_level": 17,
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 16,
@@ -40193,9 +40193,9 @@
                   "species": "SPECIES_GEODUDE"
                 },
                 {
-                  "min_level": 18,
-                  "max_level": 18,
-                  "species": "SPECIES_RATICATE"
+                  "min_level": 17,
+                  "max_level": 17,
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 16,
@@ -40252,17 +40252,17 @@
                 {
                   "min_level": 16,
                   "max_level": 16,
-                  "species": "SPECIES_GEODUDE"
+                  "species": "SPECIES_MISDREAVUS"
                 },
                 {
-                  "min_level": 18,
-                  "max_level": 18,
-                  "species": "SPECIES_RATICATE"
+                  "min_level": 17,
+                  "max_level": 17,
+                  "species": "SPECIES_LARVITAR"
                 },
                 {
                   "min_level": 16,
                   "max_level": 16,
-                  "species": "SPECIES_GEODUDE"
+                  "species": "SPECIES_MISDREAVUS"
                 },
                 {
                   "min_level": 18,

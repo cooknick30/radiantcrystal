@@ -1921,6 +1921,7 @@ void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
 
+    MigrateSaveData();
     CrystalTryMigrateBag();
 
     FieldClearVBlankHBlankCallbacks();

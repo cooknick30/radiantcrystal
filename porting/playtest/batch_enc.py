@@ -34,6 +34,14 @@ def parse_grass():
             if l=='end_grass_wildmons': cur=None
     for k,v in T.items():
         v['morn'],v['day'],v['nite']=v['mons'][0:7],v['mons'][7:14],v['mons'][14:21]
+    # Radiant Crystal's deliberate slot changes (porting/crystal_wild/radiant_changes.py).
+    sys.path.insert(0,ROMDIR+'/porting/crystal_wild')
+    from radiant_changes import GRASS_CHANGES
+    for const,periods,slot,sp,lv,old in GRASS_CHANGES:
+        for per in periods:
+            row=T[const][{'morning':'morn','day':'day','night':'nite'}[per]]
+            assert row[slot][0]==old,(const,per,slot,row[slot])
+            row[slot]=(sp,lv)
     return T
 PROB=[30,30,20,10,5,4,1]
 TIMES={'morn':7,'day':12,'nite':22}  # host hour; game shows hour-1

@@ -1,5 +1,5 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 294 rockg.so.g.so
+280 294 rockg.so.g.se
 281 295 rockg.d.g.d
 282 281 base
 283 283 base

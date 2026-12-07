@@ -9,8 +9,8 @@
 287 287 LLE johto
 288 287 LR johto
 289 281 0001 johto
-28A 2AB gym_2_0|dirt
-28B 2AD gym_1_1
+28A 2AB gym_1_0|dirt
+28B 2AD gym_4_1
 28C 29D mart03|dirt
 28D 28D base
 28E 2A1 base

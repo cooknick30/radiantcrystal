@@ -12,7 +12,7 @@
 28A 2A5 dirt
 28B 2AB dirt
 28C 291 1000
-28D 298 gym_2_0|dirt
+28D 298 gym_4_0|dirt
 28E 2CE base
 28F 2FA base
 290 29A gym_4_1

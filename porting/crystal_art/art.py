@@ -966,7 +966,14 @@ def ground_variants(variants, rules, quads, grounds, grass=None, pred=is_grass, 
                       if (dx or dy) and not cell.outside(dx, dy)]
             for gname, gset, _ in grounds:
                 if gname == 'sea':
-                    hit = any(v in gset for v in around)
+                    # water beside it; or only at a corner, when no ground lies
+                    # along the two sides of that corner (a hill's corner on a
+                    # sand island keeps the sand, not the sea a step away)
+                    orth = [cell.at(dx, dy) for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))
+                            if not cell.outside(dx, dy)]
+                    land = set(grassy).union(*(g for n2, g, _ in grounds if n2 != 'sea'))
+                    hit = any(v in gset for v in orth) or (
+                        any(v in gset for v in around) and not any(v in land for v in orth))
                 else:
                     nd, ng = sum(v in gset for v in around), sum(v in grassy for v in around)
                     hit = nd > ng or (grassy and ng == 0)    # no grass around at all: not grass

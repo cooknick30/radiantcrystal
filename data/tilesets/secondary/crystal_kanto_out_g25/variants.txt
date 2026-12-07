@@ -21,7 +21,7 @@
 293 2F9 dirt
 294 2FF dirt
 295 28F base
-296 298 gym_2_0|dirt
+296 298 gym_4_0|dirt
 297 2B8 base
 298 2C0 base
 299 28E dirt
@@ -40,7 +40,7 @@
 2A6 29D ULE
 2A7 29D UR
 2A8 29D URE
-2A9 298 gym8_1_0
+2A9 298 gym8_3_0
 2AA 285 base
 2AB 2B1 dirt
 2AC 2B2 dirt
@@ -57,10 +57,10 @@
 2B7 2CB base
 2B8 29D RL
 2B9 29D RR
-2BA 288 gym8_1_3|dirt
-2BB 288 gym8_2_3|dirt
+2BA 288 gym_1_3|dirt
+2BB 288 gym_2_3|dirt
 2BC 299 gym_0_1|dirt
-2BD 29E gym8_0_2|dirt
+2BD 29E gym_0_2|dirt
 2BE 2CC dirt
 2BF 2B1 base
 2C0 2B2 base
@@ -174,9 +174,9 @@
 32C 288 dirt
 32D 29D single
 32E 29E dirt
-32F 29F gym8_1_2
+32F 29F gym_1_2
 330 2A0 dirt
-331 2A0 gym8_0_3|dirt
+331 2A0 gym_0_3|dirt
 332 2A1 gym_2_2
 333 2A3 dirt
 334 2CC mart22|dirt

@@ -35,10 +35,10 @@
 2A1 283 |tipL
 2A2 283 |tipR
 2A3 28B shore10
-2A4 2AF gym_2_0
+2A4 2AF gym_3_0
 2A5 2F8 shore04
 2A6 2F8 shore14
-2A7 2B1 gym_4_1|dirt
+2A7 2B1 gym_3_1|dirt
 2A8 292 base
 2A9 2CF |tipL
 2AA 2CF |tipR
@@ -217,10 +217,10 @@
 357 2E2 jumpS
 358 2F5 shore01
 359 2F7 shore05
-35A 286 WLE
-35B 286 WR
-35C 2A0 mart03|dirt
-35D 2A8 mart13|dirt
+35A 286 WL
+35B 286 WRE
+35C 2A0 pc03|dirt
+35D 2A8 pc13|dirt
 35E 2AE pc00|dirt
 35F 2AF pc10
 360 2E2 lge|jumpS

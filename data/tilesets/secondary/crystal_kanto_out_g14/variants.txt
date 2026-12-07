@@ -14,7 +14,7 @@
 28C 291 1000
 28D 28C base
 28E 298 gym_2_0|dirt
-28F 29A gym_4_1
+28F 29A gym_2_1
 290 282 0001
 291 2BE dirt
 292 2BE base
@@ -47,7 +47,7 @@
 2AD 2C3 base
 2AE 2C4 base
 2AF 292 0101
-2B0 2CD pc03|dirt
+2B0 2CD mart03|dirt
 2B1 2C4 dirt
 2B2 301 base
 2B3 302 base

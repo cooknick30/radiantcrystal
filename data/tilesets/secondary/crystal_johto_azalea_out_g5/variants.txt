@@ -27,7 +27,7 @@
 299 282 g01|tipL
 29A 282 g11|tipR
 29B 2E0 grass
-29C 2AF gym_1_0|dirt
+29C 2AF gym_2_0|dirt
 29D 2FC dirt
 29E 283 base
 29F 281 0000/nwne
@@ -82,15 +82,15 @@
 2D0 281 0001/nw
 2D1 281 1010
 2D2 29C dirt
-2D3 2A0 mart03|dirt
-2D4 2A8 mart13|dirt
+2D3 2A0 pc03|dirt
+2D4 2A8 pc13|dirt
 2D5 2E2 lgwe|jumpS
 2D6 2E2 lgw|jumpS
 2D7 2E7 jumpW
 2D8 2E7 lgn|jumpW
 2D9 2EA jumpE
 2DA 2EA lgn|jumpE
-2DB 304 dirt
+2DB 304 sea
 2DC 28B base
 2DD 292 base
 2DE 293 base

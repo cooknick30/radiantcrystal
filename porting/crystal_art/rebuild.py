@@ -32,14 +32,23 @@ def main():
     maps = [m for line in open(repo.p('porting/crystal_port/chapters.txt'))
             if not line.startswith('#') for m in line.split()]
     by_label = {}
-    for m in maps:
-        info = c.maps[m]
-        roof = c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
-        name = tb._name(info, roof)
-        if a.only and not any(name.startswith(o) for o in a.only):
-            continue
-        ts = tb.get(info)
-        by_label[ts['label']] = ts
+    again = True
+    while again:
+        # a tileset that had to merge a colour it shows at a map edge notes it
+        # in tb.link (gba._pack_tight); the tilesets built before it that show
+        # the colour too are built again, until all of them agree
+        again = False
+        for m in maps:
+            info = c.maps[m]
+            roof = c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
+            name = tb._name(info, roof)
+            if a.only and not any(name.startswith(o) for o in a.only):
+                continue
+            if tb.key(info) in tb.built and any(col in tb.link for col in tb.stats[name]['edge']):
+                del tb.built[tb.key(info)]
+                again = True
+            ts = tb.get(info)
+            by_label[ts['label']] = ts
     changed = 0
     edges = tb.edges()
     for lay in repo.layouts['layouts']:

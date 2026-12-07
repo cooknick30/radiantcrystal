@@ -27,7 +27,7 @@
 299 282 g01|tipL
 29A 282 g11|tipR
 29B 2E0 grass
-29C 2A0 pc03|dirt
+29C 2A0 mart03|dirt
 29D 28B base
 29E 283 base
 29F 281 0000/nwne
@@ -35,7 +35,7 @@
 2A1 283 |tipL
 2A2 283 |tipR
 2A3 28B shore10
-2A4 2A8 pc13|dirt
+2A4 2A8 mart13|dirt
 2A5 2F8 shore04
 2A6 2F8 shore14
 2A7 2AA base

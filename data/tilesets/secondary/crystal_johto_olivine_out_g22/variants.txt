@@ -8,7 +8,7 @@
 286 287 LL
 287 287 LLE
 288 287 LR
-289 2AF gym_2_0|dirt
+289 2AF gym_1_0|dirt
 28A 282 g00
 28B 282 g10
 28C 286 URE
@@ -19,8 +19,8 @@
 291 281 1000
 292 282 g01
 293 282 g11
-294 2B1 gym_4_1|dirt
-295 305 sea
+294 2B1 gym_1_1|dirt
+295 305 dirt
 296 289 base
 297 298 base
 298 2AB base

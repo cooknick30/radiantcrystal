@@ -484,6 +484,7 @@ class TilesetBuilder:
         self.repo = repo
         self.built = {}
         self.stats = {}
+        self.link = {}      # colour merges the outdoor tilesets make alike (gba._pack_tight)
 
     def key(self, info):
         roof = self.c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
@@ -607,7 +608,13 @@ class TilesetBuilder:
         if len(art) > MAX_SECONDARY:
             raise SystemExit(f'{name}: {len(art)} metatiles exceed {MAX_SECONDARY}')
         behaviors = self._behavior_values()
-        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
+        # outdoor tilesets are the crowded ones: pack their colours with the
+        # slower packer, and merge the colours of squares that show on both
+        # sides of a map edge last (the interiors keep their files as they were)
+        tied = getattr(self, '_shared', {}).get(label, ())
+        shared = {k for k, q in enumerate(order) if q in tied}
+        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs],
+                          shared=shared, tight='Out' in str(label), link=self.link)
         # variants.txt: the Crystal quadrant (and variant) each metatile stands
         # for, so maps can be re-pointed after a rebuild
         with open(vfile, 'w') as f:
@@ -852,6 +859,12 @@ class TilesetBuilder:
         for label, items in need.items():
             for q in items:
                 groups.setdefault(find((label, q)), []).append((label, q))
+        # squares that two tilesets show (gba.build merges their colours last)
+        self._shared = {}
+        for g in groups.values():
+            if len({l for l, _ in g}) > 1:
+                for l, q in g:
+                    self._shared.setdefault(l, set()).add(q)
         taken = {label: set() for label in need}
         slot = {}
         order_key = lambda g: (-len(g), sorted((l,) + tuple(str(v) for v in q) for l, q in g))  # noqa: E731
@@ -881,7 +894,8 @@ class TilesetBuilder:
             if n > MAX_SECONDARY:
                 raise SystemExit(f'{label}: {n} metatiles with shared squares exceed {MAX_SECONDARY}')
             order = [None] * n
-            for q in items:
+            # squares that share a slot: always the same one names it (variants.txt)
+            for q in sorted(items, key=lambda q: tuple(str(v) for v in q), reverse=True):
                 order[slot[(label, q)]] = q
             first = next((q for q in order if q), None)
             plans[label] = ([q or first for q in order],

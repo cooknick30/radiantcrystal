@@ -13,7 +13,9 @@ General primary tileset:
 - everything else gets packed into the six secondary palettes, merging the
   closest colors when the art has more colors than fit.
 """
+import math
 import os
+import random
 import struct
 
 from PIL import Image
@@ -153,12 +155,166 @@ class TilesetTooBig(Exception):
 KEEP_COLORS = {(18, 13, 13), (23, 18, 17), (29, 26, 24), (27, 24, 20), (15, 9, 9), (11, 7, 8), (15, 15, 16)}
 
 
-def build(out_dir, primary, metatiles, behaviors):
+_CAPS = [FIRST_SEC_PAL_COLORS] + [15] * (NUM_SECONDARY_PALS - 1)
+
+
+def _maximal(sets):
+    out = []
+    for s in sorted(set(sets), key=lambda s: (-len(s), sorted(s))):
+        if not any(s <= k for k in out):
+            out.append(s)
+    return out
+
+
+def _settle(sets, seed=0, iters=120000, start=None):
+    """Sort colour sets into the secondary palettes with as few colours too
+    many as it can find (simulated annealing; the same every run).
+    Returns (colours too many, [colour set of each palette])."""
+    rnd = random.Random(seed)
+    cols = sorted(set().union(*sets)) if sets else []
+    bit = {c: 1 << i for i, c in enumerate(cols)}
+    masks = [sum(bit[c] for c in s) for s in sets]
+    nb, n = len(_CAPS), len(masks)
+    members = [set() for _ in _CAPS]
+    union = [0] * nb
+    where = [0] * n
+
+    def over(b, m):
+        return max(0, m.bit_count() - _CAPS[b])
+
+    first = [None if start is None else sum(bit[c] for c in p if c in bit) for p in start or _CAPS]
+    for i in sorted(range(n), key=lambda i: -masks[i].bit_count()):
+        m = masks[i]
+        home = None
+        if start is not None:
+            home = next((b for b in range(nb) if m & ~first[b] == 0), None)
+        if home is None:
+            home = min(range(nb), key=lambda b: (over(b, union[b] | m), (m & ~union[b]).bit_count()))
+        where[i] = home
+        members[home].add(i)
+        union[home] |= m
+    cost = sum(over(b, union[b]) for b in range(nb))
+    best = (cost, list(union))
+    hot = 0.4 if start else 1.5
+    rand, randrange, exp = rnd.random, rnd.randrange, math.exp
+    for it in range(iters):
+        if cost == 0:
+            break
+        i = randrange(n)
+        a, b = where[i], randrange(nb)
+        if a == b:
+            continue
+        m = masks[i]
+        ua = 0
+        for k in members[a]:
+            if k != i:
+                ua |= masks[k]
+        ub = union[b] | m
+        d = over(a, ua) + over(b, ub) - over(a, union[a]) - over(b, union[b])
+        if d <= 0 or rand() < exp(-d / (hot * (1 - it / iters) + 0.05)):
+            where[i] = b
+            members[a].discard(i)
+            members[b].add(i)
+            union[a], union[b] = ua, ub
+            cost += d
+            if cost < best[0]:
+                best = (cost, list(union))
+    return best[0], [{c for c in cols if bit[c] & u} for u in best[1]]
+
+
+def _pack_tight(pending, remap, held, link):
+    """Fit the colour sets of the tiles in `pending` into the secondary
+    palettes: sort them as well as can be found, and only where a palette
+    still has colours too many, merge the closest two colours in it.
+    Colours in `held` (squares the next map shows too) are merged last and
+    never given up for another. When one does go, the merge is noted in
+    `link` ({colour: colour}, one for all tilesets), and every tileset that
+    shows the colour at a map edge makes the same merge, so the two sides
+    of the edge stay alike. Adds the merges to remap; returns
+    (palettes, number of merges, the held colours as they end up)."""
+    freq = {}
+    for sig in pending:
+        for c in sig:
+            if c is not None:
+                freq[c] = freq.get(c, 0) + 1
+
+    def sets_now():
+        return _maximal(frozenset(remap.get(c, c) for c in sig if c is not None) for sig in pending)
+
+    def over_of(bins):
+        return sum(max(0, len(b) - cap) for b, cap in zip(bins, _CAPS))
+
+    def follow():
+        # merges other tilesets made of colours that show at a map edge here
+        while True:
+            x = next((x for x in sorted({remap.get(c, c) for c in held}) if x in link), None)
+            if x is None:
+                return
+            for c in list(freq):
+                if remap.get(c, c) == x:
+                    remap[c] = link[x]
+
+    follow()
+    sets = sets_now()
+    cost, bins = min((_settle(sets, seed) for seed in range(4)), key=lambda r: r[0])
+    merges = 0
+    while cost:
+        live = {remap.get(c, c) for c in held}
+        used = {}
+        for c, f in freq.items():
+            used[remap.get(c, c)] = used.get(remap.get(c, c), 0) + f
+        best = None
+        for bi, b in enumerate(bins):
+            if len(b) <= _CAPS[bi]:
+                continue
+            cols = sorted(b)
+            for i, x in enumerate(cols):
+                for y in cols[i + 1:]:
+                    # the fewer tiles change colour, and the less, the better
+                    d = _dist(x, y) * min(used[x], used[y]) ** 0.5
+                    if x in KEEP_COLORS or y in KEEP_COLORS:
+                        d *= 4          # rocks and cliffs keep their shading
+                    if x in live and y in live:
+                        d *= 50         # both show at a map edge: the last to go
+                    elif x in live or y in live:
+                        d *= 2
+                    if best is None or d < best[0]:
+                        best = (d, x, y)
+        _, x, y = best
+        keep, drop = (x, y) if used[x] >= used[y] else (y, x)
+        if drop in live and keep not in live:
+            keep, drop = drop, keep     # a square the next map shows too keeps its colour
+        for c in list(freq):
+            if remap.get(c, c) == drop:
+                remap[c] = keep
+        merges += 1
+        if drop in live:
+            for c, v in list(link.items()):
+                if v == drop:
+                    link[c] = keep
+            link[drop] = keep
+            follow()
+        bins = [{remap.get(c, c) for c in b} for b in bins]
+        sets = sets_now()
+        cost, bins = min([_settle(sets, 0, 40000, start=bins), _settle(sets, merges, 40000)],
+                         key=lambda r: r[0])
+    return bins, merges, {remap.get(c, c) for c in held}
+
+
+def build(out_dir, primary, metatiles, behaviors, shared=(), tight=False, link=None):
     """Write a secondary tileset.
 
     metatiles: list of (bottom RGBA 16x16, top RGBA 16x16 or None).
     behaviors: list of int behavior values, one per metatile.
     The bottom layer must be fully opaque.
+    tight: pack the colours with the slower packer, which merges far fewer
+      of them (_pack_tight). The outdoor tilesets use it.
+    shared: indices of squares that a map next door shows as well; with
+      tight, their colours are the last to be merged, and merged alike in
+      every tileset through `link` (see _pack_tight), so that both sides of
+      a map edge keep the same look. A merge added to link by a later
+      tileset asks for the earlier ones to be built again: stats['edge']
+      has the colours to look for (rebuild.py does this).
     """
     # 1. signatures per layer
     layers = []
@@ -231,8 +387,18 @@ def build(out_dir, primary, metatiles, behaviors):
         for c in sig:
             if c is not None:
                 freq[c] = freq.get(c, 0) + 1
-    pals = try_pack()
     merges = 0
+    edge = set()
+    if tight:
+        held = set()
+        for k in shared:
+            b, t = layers[k]
+            for sig in b + (t or []):
+                if sig in pending:
+                    held.update(c for c in sig if c is not None)
+        pals, merges, edge = _pack_tight(pending, remap, held, {} if link is None else link)
+    else:
+        pals = try_pack()
     while pals is None:
         # merge the closest pair of colors still in use
         cols = sorted({remap.get(c, c) for c in freq})
@@ -335,4 +501,6 @@ def build(out_dir, primary, metatiles, behaviors):
     with open(os.path.join(out_dir, 'metatile_attributes.bin'), 'wb') as f:
         for a in attr_out:
             f.write(struct.pack('<H', a))
-    return dict(tiles=len(sec_tiles), palettes=len(pal_lists), merges=merges)
+    if tight:       # with the merges taken over from the neighbours
+        merges = sum(1 for c, v in remap.items() if c != v)
+    return dict(tiles=len(sec_tiles), palettes=len(pal_lists), merges=merges, edge=edge)

@@ -22,7 +22,7 @@
 294 2CF base
 295 281 0100|tipL
 296 281 0100|tipR
-297 2B1 gym_3_1|dirt
+297 2B1 gym_1_1|dirt
 298 2E0 base
 299 2AF gym_2_0|dirt
 29A 297 base
@@ -106,7 +106,7 @@
 2E8 286 RLE
 2E9 286 RR
 2EA 286 WL
-2EB 286 WRE
+2EB 286 WR
 2EC 28C dirt
 2ED 292 rockd.d.d.d
 2EE 293 rockd.d.d.d

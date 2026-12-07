@@ -23,7 +23,7 @@
 295 281 0100|tipL
 296 281 0100|tipR
 297 281 0100
-298 2AF gym_3_0
+298 2AF gym_1_0
 299 28A base
 29A 28B base
 29B 2E0 grass
@@ -89,9 +89,9 @@
 2D7 2FE base
 2D8 2FF base
 2D9 2A0 dirt
-2DA 2A0 pc03|dirt
+2DA 2A0 mart03|dirt
 2DB 2A7 dirt
-2DC 2A8 pc13|dirt
+2DC 2A8 mart13|dirt
 2DD 2AE dirt
 2DE 2AF dirt
 2DF 2B0 dirt

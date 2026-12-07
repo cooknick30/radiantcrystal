@@ -52,6 +52,7 @@ const u8 *BattleSetup_GetTrainerPostBattleScript(void);
 void ShowTrainerCantBattleSpeech(void);
 void SetUpTrainerEncounterMusic(void);
 const u8 *GetTrainerALoseText(void);
+u8 GetCannoliGymLeaderIndex(void);
 const u8 *GetTrainerBLoseText(void);
 const u8 *GetTrainerWonSpeech(void);
 void UpdateRematchIfDefeated(s32 rematchTableId);

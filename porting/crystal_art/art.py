@@ -50,6 +50,11 @@ class Context:
         self.primary = _primary_cache[pdir]
         self.rules = load_spec(base, crystal)
         self.covered = 0
+        mod = _module(base)
+        # a spec's own say in how its tileset is packed (gba.build) and drawn
+        self.keep_colors = getattr(mod, 'KEEP_COLORS', ()) if mod else ()
+        self.pack_search = getattr(mod, 'PACK_SEARCH', 0) if mod else 0
+        self.lift_over = getattr(mod, 'LIFT_OVER', None) if mod else None
 
     def art(self, index, tids):
         rule = self.rules.get(index + gba.NUM_TILES_IN_PRIMARY)
@@ -64,8 +69,30 @@ class Context:
         bottom = bottom.copy()
         if top is not None:
             top = top.copy()
+        elif self.lift_over is not None:
+            bottom, top = _lifted(bottom, self.lift_over(self)[0])
         # bottom layer must be opaque: fill holes with the first opaque color
         return _opaque(bottom), top
+
+
+def _lifted(im, floor):
+    """A one-layer square standing on the floor (a spec's LIFT_OVER): the
+    floor below and, on the top layer, the pixels that are not the floor's.
+    It looks the same and is still under the player, but its tiles no longer
+    carry the floor's colours, so a crowded tileset packs with fewer merges."""
+    im, floor = im.convert('RGBA'), floor.convert('RGBA').copy()
+    top = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    p, f, t = im.load(), floor.load(), top.load()
+    same = 0
+    for y in range(im.height):
+        for x in range(im.width):
+            if p[x, y][3] >= 128 and p[x, y][:3] == f[x, y][:3]:
+                same += 1
+            else:
+                t[x, y] = p[x, y]
+    if same < 16 or same == im.width * im.height:      # no floor in it, or nothing but
+        return im, None
+    return floor, top
 
 
 def _opaque(im):

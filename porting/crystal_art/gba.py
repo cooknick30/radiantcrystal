@@ -13,6 +13,7 @@ General primary tileset:
 - everything else gets packed into the six secondary palettes, merging the
   closest colors when the art has more colors than fit.
 """
+import random
 import os
 import struct
 
@@ -153,13 +154,18 @@ class TilesetTooBig(Exception):
 KEEP_COLORS = {(18, 13, 13), (23, 18, 17), (29, 26, 24), (27, 24, 20), (15, 9, 9), (11, 7, 8), (15, 15, 16)}
 
 
-def build(out_dir, primary, metatiles, behaviors):
+def build(out_dir, primary, metatiles, behaviors, keep=(), search=0):
     """Write a secondary tileset.
 
     metatiles: list of (bottom RGBA 16x16, top RGBA 16x16 or None).
     behaviors: list of int behavior values, one per metatile.
     The bottom layer must be fully opaque.
+    keep: colours (8-bit) this tileset merges last of all, after every other
+    pair (a spec's KEEP_COLORS: a floor's close shades, say).
+    search: when the usual packing fails, this many other orders are tried
+    before colours are merged (a spec's PACK_SEARCH).
     """
+    keep = {c5(c) for c in keep}
     # 1. signatures per layer
     layers = []
     for bottom, top in metatiles:
@@ -226,12 +232,35 @@ def build(out_dir, primary, metatiles, behaviors):
         pals.insert(0, pals.pop(small))
         return pals
 
+    def try_search():
+        """The same packing over other orders of the sets, the small first
+        palette's limit held while packing (the usual way packs first and
+        fails if no palette came out small enough)."""
+        sets = {frozenset(c for c in mapped(sig) if c is not None) for sig in pending}
+        if any(len(s) > 15 for s in sets):
+            return None
+        sets = sorted((s for s in sets if not any(s < t for t in sets)), key=lambda s: (-len(s), sorted(s)))
+        caps = [FIRST_SEC_PAL_COLORS] + [15] * (NUM_SECONDARY_PALS - 1)
+        rnd = random.Random(len(sets))
+        for attempt in range(search):
+            pals = [set() for _ in caps]
+            for s in sets if attempt == 0 else rnd.sample(sets, len(sets)):
+                if any(s <= p for p in pals):
+                    continue
+                fits = [(len(p | s) - len(p), -len(p), i) for i, p in enumerate(pals) if len(p | s) <= caps[i]]
+                if not fits:
+                    break
+                pals[min(fits)[2]] |= s
+            else:
+                return pals
+        return None
+
     freq = {}
     for sig in pending:
         for c in sig:
             if c is not None:
                 freq[c] = freq.get(c, 0) + 1
-    pals = try_pack()
+    pals = try_pack() or (try_search() if search else None)
     merges = 0
     while pals is None:
         # merge the closest pair of colors still in use
@@ -242,17 +271,21 @@ def build(out_dir, primary, metatiles, behaviors):
                 d = _dist(a, b2)
                 if a in KEEP_COLORS or b2 in KEEP_COLORS:
                     d *= 4          # rocks and cliffs keep their shading
+                if a in keep or b2 in keep:
+                    d *= 1000       # the tileset's own colours to keep
                 if best is None or d < best[0]:
                     best = (d, a, b2)
         _, a, b2 = best
         fa = sum(f for c, f in freq.items() if remap.get(c, c) == a)
         fb = sum(f for c, f in freq.items() if remap.get(c, c) == b2)
-        keep, drop = (a, b2) if fa >= fb else (b2, a)
+        keep_c, drop = (a, b2) if fa >= fb else (b2, a)
         for c in list(freq):
             if remap.get(c, c) == drop:
-                remap[c] = keep
+                remap[c] = keep_c
         merges += 1
-        pals = try_pack()
+        if os.environ.get('GBA_MERGES'):        # which colours a crowded tileset loses
+            print('  %s: merged %s into %s' % (os.path.basename(out_dir), c8(drop), c8(keep_c)))
+        pals = try_pack() or (try_search() if search else None)
     pal_lists = [sorted(p) for p in pals]
 
     # 4. emit tiles

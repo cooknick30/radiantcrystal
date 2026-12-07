@@ -181,7 +181,10 @@ def make(name, options=()):
       wade  Wade is registered in the phone (also flag 0x21 before format 1)
       at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead
       center=X,Y  stand at X,Y in Cherrygrove's Pokémon Center instead (a room
-              whose floor plan an update replaced, see REBUILT_ROOMS)"""
+              whose floor plan an update replaced, see rebuilt_rooms)
+      upstairs=X,Y  stand at X,Y on the Pokémon Centers' floor upstairs
+              instead, having come up from Cherrygrove's
+      map=MAP_X  with at=X,Y: stand at X,Y in that map instead"""
     os.makedirs(FIXTURES, exist_ok=True)
     sav = os.path.join(OUT, 'fixture_%s.sav' % name)
     if os.path.exists(sav):
@@ -216,11 +219,18 @@ def make(name, options=()):
     at = [o for o in options if o.startswith('at=')]
     center = [o for o in options if o.startswith('center=')]
     wx, wy = map(int, at[0][3:].split(',')) if at else (17, 7)
-    where = 'MAP_CHERRYGROVE_CITY'
+    where = ([o[4:] for o in options if o.startswith('map=')] or ['MAP_CHERRYGROVE_CITY'])[0]
+    upstairs = [o for o in options if o.startswith('upstairs=')]
     if center:
         at = center
         wx, wy = map(int, center[0][7:].split(','))
         where = 'MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F'
+    if upstairs:
+        at = upstairs
+        wx, wy = map(int, upstairs[0][9:].split(','))
+        where = 'MAP_POKECENTER_2F'
+        # the stairs down lead back by the dynamic warp, set on the way up (warp 2 of the Center)
+        script(e, '\tsetdynamicwarp MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F, 2, 0, 7')
     run_script(e, '\twarp %s, 255, %d, %d\n\twaitstate\n\tend\n' % (where, wx, wy))
     for i in range(60):
         e.f(10)
@@ -328,10 +338,12 @@ def rebuilt_rooms(fmt):
     continues (MigrateSaveData re-enters them by a warp)."""
     rooms = {}
     if fmt < 2:
-        # format 2: the Pokémon Centers on FireRed's floor plan continue on the entrance mat
+        # format 2: the Pokémon Centers on FireRed's floor plans continue at their
+        # warp 0 (the entrance mat; upstairs, the top of the escalator)
         repo = os.path.join(HERE, '..', '..')
         lays = json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
-        ids = {l['id'] for l in lays if l and l.get('secondary_tileset') == 'gTileset_FrlgPokemonCenter'}
+        ids = {l['id'] for l in lays if l and l.get('secondary_tileset') in
+               ('gTileset_FrlgPokemonCenter', 'gTileset_FrlgPokemonCenter2F')}
         groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
         for d in sorted(os.listdir(os.path.join(repo, 'data/maps'))):
             f = os.path.join(repo, 'data/maps', d, 'map.json')

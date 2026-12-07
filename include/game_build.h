@@ -25,8 +25,10 @@
 //   0: saves made before versioning (up to v0.1.4 builds of 2026-12-06)
 //   1: FLAG_FORCED_CALL_ELM_SS_TICKET, FLAG_AUTO_RUN and
 //      FLAG_CRYSTAL_DECO_INITIALIZED moved off the phone's flags 0x20-0x22
-//   2: the 21 standard Pokémon Centers moved to FireRed's floor plan; a save
-//      made inside one continues on its entrance mat
+//   2: the Pokémon Centers (the 21 standard ones, their floor upstairs and
+//      the Indigo Plateau's) moved to FireRed's floor plans; a save made
+//      inside one continues on its entrance mat (upstairs: at the top of the
+//      escalator)
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside

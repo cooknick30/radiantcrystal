@@ -1062,6 +1062,18 @@ gTileset_FrlgPokemonCenter::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgPokemonCenter2F::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPokemonCenter2F
+	.4byte gTilesetPalettes_FrlgPokemonCenter2F
+	.4byte gMetatiles_FrlgPokemonCenter2F
+	.4byte gMetatileAttributes_FrlgPokemonCenter2F
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalMartIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

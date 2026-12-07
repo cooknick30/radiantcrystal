@@ -14,6 +14,7 @@ General primary tileset:
   closest colors when the art has more colors than fit.
 """
 import os
+import random
 import struct
 
 from PIL import Image
@@ -153,12 +154,18 @@ class TilesetTooBig(Exception):
 KEEP_COLORS = {(18, 13, 13), (23, 18, 17), (29, 26, 24), (27, 24, 20), (15, 9, 9), (11, 7, 8), (15, 15, 16)}
 
 
-def build(out_dir, primary, metatiles, behaviors):
+def build(out_dir, primary, metatiles, behaviors, pack_tries=0, keep_free=()):
     """Write a secondary tileset.
 
     metatiles: list of (bottom RGBA 16x16, top RGBA 16x16 or None).
     behaviors: list of int behavior values, one per metatile.
     The bottom layer must be fully opaque.
+    pack_tries: when the colour sets do not fit the palettes in the usual
+    order, try this many other orders (always the same ones) before merging
+    any colours. 0 leaves every existing tileset exactly as it packs today.
+    keep_free: palette slots (7-12) the art must stay out of, for a room where
+    something loads its own colours over them: the shop's buy menu takes slot
+    11 while it shows the room beside its list. Needs a palette to spare.
     """
     # 1. signatures per layer
     layers = []
@@ -201,29 +208,43 @@ def build(out_dir, primary, metatiles, behaviors):
             if len(s) > 15:
                 return None
             sets[s] = sets.get(s, 0) + 1
-        pals = []
-        for s in sorted(sets, key=lambda s: -len(s)):
-            if any(s <= p for p in pals):
-                continue
-            best, bi = None, -1
-            for i, p in enumerate(pals):
-                u = p | s
-                if len(u) <= 15 and (best is None or len(u) - len(p) < best):
-                    best, bi = len(u) - len(p), i
-            if bi >= 0:
-                pals[bi] = pals[bi] | s
-            elif len(pals) < NUM_SECONDARY_PALS:
-                pals.append(set(s))
-            else:
+        def place(order):
+            pals = []
+            for s in order:
+                if any(s <= p for p in pals):
+                    continue
+                best, bi = None, -1
+                for i, p in enumerate(pals):
+                    u = p | s
+                    if len(u) <= 15 and (best is None or len(u) - len(p) < best):
+                        best, bi = len(u) - len(p), i
+                if bi >= 0:
+                    pals[bi] = pals[bi] | s
+                elif len(pals) < NUM_SECONDARY_PALS:
+                    pals.append(set(s))
+                else:
+                    return None
+            # the first secondary palette has only colours 1-9 that stay put at night:
+            # it gets the smallest set (or none, when a palette is free)
+            if len(pals) < NUM_SECONDARY_PALS:
+                pals.insert(0, set())
+            small = min(range(len(pals)), key=lambda i: len(pals[i]))
+            if len(pals[small]) > FIRST_SEC_PAL_COLORS:
                 return None
-        # the first secondary palette has only colours 1-9 that stay put at night:
-        # it gets the smallest set (or none, when a palette is free)
-        if len(pals) < NUM_SECONDARY_PALS:
-            pals.insert(0, set())
-        small = min(range(len(pals)), key=lambda i: len(pals[i]))
-        if len(pals[small]) > FIRST_SEC_PAL_COLORS:
-            return None
-        pals.insert(0, pals.pop(small))
+            pals.insert(0, pals.pop(small))
+            return pals
+
+        pals = place(sorted(sets, key=lambda s: -len(s)))
+        if pals is None and pack_tries:
+            # largest sets first spreads shared colours over every palette; another
+            # order often fits where that one does not
+            order = sorted(sets, key=lambda s: (-len(s), sorted(s)))
+            rng = random.Random(0)
+            for _ in range(pack_tries):
+                rng.shuffle(order)
+                pals = place(order)
+                if pals is not None:
+                    break
         return pals
 
     freq = {}
@@ -254,6 +275,13 @@ def build(out_dir, primary, metatiles, behaviors):
         merges += 1
         pals = try_pack()
     pal_lists = [sorted(p) for p in pals]
+    for slot in sorted(keep_free):
+        i = slot - NUM_PRIMARY_PALS
+        if i >= len(pal_lists) or not pal_lists[i]:
+            continue
+        if len(pal_lists) >= NUM_SECONDARY_PALS:
+            raise ValueError('no palette to spare to keep slot %d free' % slot)
+        pal_lists.insert(i, [])
 
     # 4. emit tiles
     sec_tiles = [tuple([0] * 64)]

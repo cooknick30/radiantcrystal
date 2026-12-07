@@ -1038,11 +1038,49 @@ void FieldShowRegionMap(void)
     SetMainCallback2(CB2_FieldShowRegionMap);
 }
 
+// What the PC's square showed before it was switched on. Rooms that draw
+// their PC with their own tileset's art (the FireRed-plan Pokémon Centers)
+// get that art back when the PC flickers and when it is switched off, not
+// the primary tileset's METATILE_Building_PC_Off.
+static EWRAM_DATA u16 sPCOffMetatileId = 0;
+
+static void GetPCSquare(s16 *x, s16 *y)
+{
+    *x = gSaveBlock1Ptr->pos.x + 7;
+    *y = gSaveBlock1Ptr->pos.y + 7;
+    switch (GetPlayerFacingDirection())
+    {
+    case DIR_NORTH:
+        *y -= 1;
+        break;
+    case DIR_WEST:
+        *x -= 1;
+        *y -= 1;
+        break;
+    case DIR_EAST:
+        *x += 1;
+        *y -= 1;
+        break;
+    }
+}
+
+static u16 GetPCOffMetatileId(void)
+{
+    return sPCOffMetatileId != 0 ? sPCOffMetatileId : METATILE_Building_PC_Off;
+}
+
 void DoPCTurnOnEffect(void)
 {
     if (FuncIsActiveTask(Task_PCTurnOnEffect) != TRUE)
     {
         u8 taskId = CreateTask(Task_PCTurnOnEffect, 8);
+        s16 x, y;
+        u16 metatileId;
+
+        GetPCSquare(&x, &y);
+        metatileId = MapGridGetMetatileIdAt(x, y);
+        if (metatileId != METATILE_Building_PC_On)
+            sPCOffMetatileId = metatileId;
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].data[1] = taskId;
         gTasks[taskId].data[2] = 0;
@@ -1102,7 +1140,7 @@ static void PCTurnOnEffect_1(s16 isPcTurnedOn, s8 dx, s8 dy)
     {
         if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
         {
-            tileId = METATILE_Building_PC_Off;
+            tileId = GetPCOffMetatileId();
         }
         else if (gSpecialVar_0x8004 == PC_LOCATION_PLAYERS_HOUSE)
         {
@@ -1151,7 +1189,7 @@ static void PCTurnOffEffect(void)
     }
     if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
     {
-        tileId = METATILE_Building_PC_Off;
+        tileId = GetPCOffMetatileId();
     }
     else if (gSpecialVar_0x8004 == PC_LOCATION_PLAYERS_HOUSE)
     {

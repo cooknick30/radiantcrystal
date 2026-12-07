@@ -1038,8 +1038,8 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 
 extern const struct Tileset gTileset_FrlgPokemonCenter;
 
-// A Center drawn on FireRed's own floor plan (the 21 standard ones; the
-// Indigo Plateau's keeps Crystal's room)
+// A Center drawn on FireRed's own floor plan (the 21 standard ones and the
+// Indigo Plateau's: around the nurse they are the same)
 static bool32 InFrlgPokemonCenter(void)
 {
     return gMapHeader.mapLayout->secondaryTileset == &gTileset_FrlgPokemonCenter;

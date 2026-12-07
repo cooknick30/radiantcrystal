@@ -9,7 +9,9 @@ real saves from earlier releases.
   core), and some set up states a migration has to handle (`run`: RUN toggle
   on; `wade`: Wade registered in the phone; `at=X,Y`: standing where an
   update redrew a few tiles of Cherrygrove; `center=X,Y`: standing inside
-  Cherrygrove's Pokémon Center as it was before its floor plan was replaced).
+  Cherrygrove's Pokémon Center as it was before its floor plan was replaced;
+  `upstairs=X,Y`: on the floor above it, having come up its stairs;
+  `map=MAP_X` with `at=X,Y`: standing in any other map).
 - `savetool.py check` loads each one into the current build, presses
   CONTINUE and compares the game it gets back with the record. It fails on a
   new game, a garbled map around the player (compared with the same spot drawn
@@ -34,8 +36,9 @@ Redrawing a map is free, replacing its floor plan is not: a position saved in
 the old room can be inside a wall of the new one. A change like that needs a
 format bump and a migration step that re-enters the room by a warp (see
 `MigrateFromFormat1`), a fixture saved inside the old room (`center=X,Y`
-shows how) and an entry in `rebuilt_rooms` in `savetool.py`, which tells the
-check where such a save has to continue.
+shows how; `map=MAP_X at=X,Y` does it for any room) and an entry in
+`rebuilt_rooms` in `savetool.py`, which tells the check where such a save has
+to continue.
 
 ## For each release
 

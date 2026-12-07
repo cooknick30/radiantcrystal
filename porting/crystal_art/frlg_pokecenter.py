@@ -16,9 +16,21 @@ without merging colours. The few squares FireRed takes from its primary
 tileset (the PC, the black void, the door frame) follow from 0x380.
 
 Crystal's people, warps and triggers move with the room, once (a layout that
-is already 15 squares wide is left alone): PLACE below says where each of
+already has FireRed's width is left alone): place() below says where each of
 Crystal's squares went. Warp numbers stay Crystal's. Only the middle square
 of FireRed's mat leaves the building, as in FireRed.
+
+The floor upstairs (the one Pokecenter2F map every Center's escalator leads
+to) is FireRed's PokemonCenter_2F: upstairs() below puts Crystal's three
+attendants behind FireRed's counter. Its scripts are edited by hand
+(data/maps/Pokecenter2F/scripts.pory). It has a tileset of its own
+(frlg_pokemon_center_2f, same numbers): the two floors' colours together do
+not fit six palettes.
+
+The Indigo Plateau's Center is FireRed's IndigoPlateau_PokemonCenter_1F, on
+the downstairs tileset: indigo() below. Crystal's corridor to the Elite Four
+is FireRed's door between the two statues, and the rival's ambush on the way
+to it (data/maps/IndigoPlateauPokecenter1F/scripts.pory) is redrawn by hand.
 
 rebuild.py leaves these layouts alone. Run this after changing anything here:
 
@@ -40,8 +52,12 @@ import frlg_floors as ff  # noqa: E402
 
 TILESET = 'frlg_pokemon_center'
 CAMEL = 'FrlgPokemonCenter'
+TILESET_2F = 'frlg_pokemon_center_2f'
+CAMEL_2F = 'FrlgPokemonCenter2F'
 FR_SECONDARY = 'pokemon_center'
 FR_LAYOUT = 'PokemonCenter_1F'
+FR_LAYOUT_2F = 'PokemonCenter_2F'
+FR_LAYOUT_INDIGO = 'IndigoPlateau_PokemonCenter_1F'
 NPM = ff.NPM
 FR_SECONDARY_METATILES = 255        # FireRed's numbers 0x280..0x37E stay as they are
 EXTRA = NPM + 0x100                 # FireRed primary metatiles the layouts use: from 0x380
@@ -69,6 +85,18 @@ BEHAVIOURS = {
     'MB_SOUTH_ARROW_WARP': 'MB_SOUTH_ARROW_WARP',
     'MB_BOOKSHELF': 'MB_POKEMON_CENTER_BOOKSHELF',      # the magazine rack by the plant
     'MB_REGION_MAP': 'MB_REGION_MAP',                   # the map on the wall
+    # upstairs
+    'MB_IMPASSABLE_EAST': 'MB_IMPASSABLE_EAST',         # the bench against the right wall
+    # the link rooms' doors: no door animation (the engine's is drawn for its
+    # own Center tileset's palettes), and nobody gets to them, see upstairs()
+    'MB_WARP_DOOR': 'MB_NON_ANIMATED_DOOR',
+    # FireRed's wireless monitor and battle record machines open engine
+    # screens that talk to link hardware: plain furniture here
+    'MB_CABLE_CLUB_WIRELESS_MONITOR': 'MB_NORMAL', 'MB_BATTLE_RECORDS': 'MB_NORMAL',
+    # the Indigo Plateau: the door to the Elite Four (no door of its own to
+    # animate), and the two statues, which say nothing in Crystal
+    'MB_CAVE_DOOR': 'MB_NON_ANIMATED_DOOR',
+    'MB_INDIGO_PLATEAU_SIGN_1': 'MB_NORMAL', 'MB_INDIGO_PLATEAU_SIGN_2': 'MB_NORMAL',
 }
 
 
@@ -124,10 +152,8 @@ def place_object(o):
     o['x'], o['y'] = place(x, y)
 
 
-def move_events(repo, name):
+def downstairs(m):
     """Crystal's events of one Center into FireRed's room."""
-    p = os.path.join(repo, 'data/maps', name, 'map.json')
-    m = json.load(open(p))
     for o in m['object_events']:
         place_object(o)
     for w in m['warp_events']:
@@ -135,16 +161,95 @@ def move_events(repo, name):
     for key in ('coord_events', 'bg_events'):
         for e in m.get(key, []):
             e['x'], e['y'] = place(e['x'], e['y'])
+
+
+# ---- upstairs -----------------------------------------------------------------
+# Crystal: three attendants standing in the aisles to the Trade Center (5,2),
+# the Colosseum (9,2) and the Time Capsule (13,3), each in front of her own
+# door, two more doors for the Japanese Mobile Adapter rooms, the stairs (0,7).
+# FireRed: attendants behind a counter at (2,2) (6,2) (10,2), two doors, (5,1)
+# and (9,1), each behind a gate in the counter left of its attendant, the
+# escalator stepped onto at (1,6).
+UPSTAIRS = {     # by script: where she stands in FireRed's room
+    'Pokecenter2F_LinkReceptionistScript_Trade': (6, 2),
+    'Pokecenter2F_LinkReceptionistScript_Battle': (10, 2),
+    'Pokecenter2F_LinkReceptionistScript_TimeCapsule': (2, 2),      # no door of her own in FireRed's room
+    'Pokecenter2FOfficerScript': (1, 2),                            # FireRed's Mystery Gift man's spot
+}
+UPSTAIRS_WARPS = [(1, 6), (5, 1), (9, 1)]       # the stairs, the Trade Center, the Colosseum
+UPSTAIRS_SIGN = (8, 3)      # the link record sign: the machine between the two attendants
+
+
+def upstairs(m):
+    """Crystal's events of the floor upstairs into FireRed's room."""
+    for o in m['object_events']:
+        o['x'], o['y'] = UPSTAIRS[o['script']]
+    # Crystal's other three doors (the Time Capsule's and the two Mobile
+    # Adapter rooms') only ever led back to themselves here, and FireRed's
+    # room has no doors for them
+    m['warp_events'] = m['warp_events'][:len(UPSTAIRS_WARPS)]
+    for w, (x, y) in zip(m['warp_events'], UPSTAIRS_WARPS):
+        w['x'], w['y'] = x, y
+    (sign,) = m['bg_events']
+    sign['x'], sign['y'] = UPSTAIRS_SIGN
+
+
+# ---- the Indigo Plateau ---------------------------------------------------------
+# Crystal: one hall with the nurse (3,7) on the left and the shop's clerk
+# (11,7) on the right, the exit (5,13) (6,13), the stairs (0,13), and on the
+# right a corridor two squares wide up to the door to Will's room (14,3). The
+# rival steps out behind the player on the corridor's top two squares.
+# FireRed: an L. Its left wing has the shop's counter on the left wall (clerk
+# (0,7) facing right), the door to the Elite Four (4,1) between two statues,
+# reached over (3,2) (4,2) (5,2), and the escalator stepped onto at (1,14);
+# its right wing has the nurse (13,10) and the exit mat (10..12,16).
+INDIGO = {      # by script: square, and facing where it changes
+    'IndigoPlateauPokecenter1FNurseScript': (13, 10, None),
+    'IndigoPlateauPokecenter1FClerkScript': (0, 7, 'MOVEMENT_TYPE_FACE_RIGHT'),
+    'IndigoPlateauPokecenter1FCooltrainerMScript': (16, 15, None),      # paces the right wing
+    # the rival, hidden until his scene: seven squares below the door's approach, out of sight from there
+    'IndigoPlateauPokecenter1F_ObjectEvent': (4, 9, None),
+    # the man who teleports you home and his Abra (on his left, as in Crystal): the open floor by the escalator
+    'IndigoPlateauPokecenter1F_TeleportGuyScript': (7, 14, None),
+    'IndigoPlateauPokecenter1F_AbraScript': (6, 14, None),
+}
+# Route 23's two doors both lead onto the mat's middle square (the only one that
+# leaves, as in FireRed), then the stairs and Will's room
+INDIGO_WARPS = [(11, 16), (11, 16), (1, 14), (4, 1)]
+# the rival's ambush: Crystal's corridor had two squares, the way to FireRed's door has three
+INDIGO_TRIGGERS = [((3, 2), 'IndigoPlateauPokecenter1F_PlateauRivalBattle1'),
+                   ((4, 2), 'IndigoPlateauPokecenter1F_PlateauRivalBattle1'),
+                   ((5, 2), 'IndigoPlateauPokecenter1F_PlateauRivalBattle2')]
+
+
+def indigo(m):
+    """Crystal's events of the Indigo Plateau's Center into FireRed's room."""
+    for o in m['object_events']:
+        o['x'], o['y'], facing = INDIGO[o['script']]
+        if facing:
+            o['movement_type'] = facing
+    assert len(m['warp_events']) == len(INDIGO_WARPS)
+    for w, (x, y) in zip(m['warp_events'], INDIGO_WARPS):
+        w['x'], w['y'] = x, y
+    first = m['coord_events'][0]
+    m['coord_events'] = [dict(first, x=x, y=y, script=script) for (x, y), script in INDIGO_TRIGGERS]
+
+
+def move_events(repo, name, move):
+    p = os.path.join(repo, 'data/maps', name, 'map.json')
+    m = json.load(open(p))
+    move(m)
     with open(p, 'w') as f:
         json.dump(m, f, indent=2)
         f.write('\n')
 
 
 # ---- tileset -----------------------------------------------------------------
-def register(repo):
-    """The tileset's rows in data/tilesets/*.inc, once, after Crystal's Center
-    tileset (not at the end of the files, where other work appends)."""
-    sec = 'data/tilesets/secondary/%s' % TILESET
+def register(repo, tileset, camel, after):
+    """The tileset's rows in data/tilesets/*.inc, once, after the tileset
+    `after` (not at the end of the files, where other work appends)."""
+    sec = 'data/tilesets/secondary/%s' % tileset
+    CAMEL = camel
 
     def add(fname, text, mine, after):
         p = os.path.join(repo, 'data/tilesets', fname)
@@ -163,29 +268,29 @@ def register(repo):
     add('headers.inc', '\t.align 2\ngTileset_%s::\n\t.byte TRUE @ is compressed\n\t.byte TRUE @ is secondary tileset\n'
         '\t.2byte 0 @ padding\n\t.4byte gTilesetTiles_%s\n\t.4byte gTilesetPalettes_%s\n\t.4byte gMetatiles_%s\n'
         '\t.4byte gMetatileAttributes_%s\n\t.4byte NULL @ animation callback\n\t.4byte NULL @ palette overrides\n'
-        % ((CAMEL,) * 5), 'gTileset_%s::' % CAMEL, 'gTileset_CrystalPokecenterIn::')
+        % ((CAMEL,) * 5), 'gTileset_%s::' % CAMEL, 'gTileset_%s::' % after)
     add('graphics.inc', '\t.align 2\ngTilesetTiles_%s::\n\t.incbin "%s/tiles.4bpp.lz"\n\n\t.align 2\n'
         'gTilesetPalettes_%s::\n%s' % (CAMEL, sec, CAMEL, pals), 'gTilesetTiles_%s::' % CAMEL,
-        'gTilesetPalettes_CrystalPokecenterIn::')
+        'gTilesetPalettes_%s::' % after)
     add('metatiles.inc', '\t.align 1\ngMetatiles_%s::\n\t.incbin "%s/metatiles.bin"\n\n\t.align 1\n'
         'gMetatileAttributes_%s::\n\t.incbin "%s/metatile_attributes.bin"\n' % (CAMEL, sec, CAMEL, sec),
-        'gMetatiles_%s::' % CAMEL, 'gMetatileAttributes_CrystalPokecenterIn::')
+        'gMetatiles_%s::' % CAMEL, 'gMetatileAttributes_%s::' % after)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--firered', default='../pokefirered')
-    ap.add_argument('--repo', default='.')
-    a = ap.parse_args()
-    repo = a.repo
-    ours = ff.consts(os.path.join(repo, 'include/constants/metatile_behaviors.h'))
-    primary = gba.Primary(os.path.join(repo, 'data/tilesets/primary/general'))
-    fr = ff.FireRed(a.firered, FR_SECONDARY)
-    frl, grid, border = fr.layout(FR_LAYOUT)
-    shown = {v & 0x3FF for row in grid + border for v in row}
+# the floor an open counter gate shows (METATILE_PokemonCenter_Floor_ShadeLeft):
+# not in the layout upstairs, set by number by Pokecenter2F's scripts
+OPEN_GATE = 0x2C5
+SHOP_PALETTE = 11           # the buy menu's own colours go over this palette (and over 6)
+
+
+def build(repo, fr, ours, primary, tileset, camel, after, rooms, also=(), pack_tries=0, keep_free=()):
+    """One tileset and the layouts drawn with it. rooms: [(FireRed layout, map
+    folders, events mover)]; also: metatiles drawn though no layout shows them."""
+    rooms = [(fr.layout(name), maps, move) for name, maps, move in rooms]
+    shown = {v & 0x3FF for (_, grid, border), _, _ in rooms for row in grid + border for v in row}
     extra = sorted(n for n in shown if n < NPM)
     slot = {n: EXTRA + k for k, n in enumerate(extra)}
-    drawn = {n for n in shown if n >= NPM} | set(ESCALATOR)
+    drawn = {n for n in shown if n >= NPM} | set(ESCALATOR) | set(also)
 
     black = Image.new('RGBA', (16, 16), (0, 0, 0, 255))
     art, behs, layer = [], [], []
@@ -201,33 +306,56 @@ def main():
         art.append(img)
         behs.append(ours[BEHAVIOURS[name]])
         layer.append(lt)
-    out = os.path.join(repo, 'data/tilesets/secondary', TILESET)
-    st = gba.build(out, primary, art, behs)
+    out = os.path.join(repo, 'data/tilesets/secondary', tileset)
+    st = gba.build(out, primary, art, behs, pack_tries=pack_tries, keep_free=keep_free)
     # FireRed's own layer types: what draws over the player stays over him
     ap_ = os.path.join(out, 'metatile_attributes.bin')
     attrs = ff.u(ap_, 'H')
     open(ap_, 'wb').write(struct.pack('<%dH' % len(attrs), *[(x & 0x0FFF) | (lt << 12) for x, lt in zip(attrs, layer)]))
-    register(repo)
+    register(repo, tileset, camel, after)
     print('%s: %d metatiles drawn, %d tiles, %d palettes, %d colour merges'
-          % (TILESET, len(drawn) + len(extra), st['tiles'], st['palettes'], st['merges']))
+          % (tileset, len(drawn) + len(extra), st['tiles'], st['palettes'], st['merges']))
 
     lj = os.path.join(repo, 'data/layouts/layouts.json')
     layouts = json.load(open(lj))
-    moved = 0
-    for name in MAPS:
-        lay = next(l for l in layouts['layouts'] if l and l.get('blockdata_filepath', '').split('/')[-2:-1] == [name])
-        if lay['width'] != frl['width']:        # still Crystal's room: its events move once
-            move_events(repo, name)
-            moved += 1
-        lay.update(width=frl['width'], height=frl['height'], border_width=len(border[0]), border_height=len(border),
-                   primary_tileset='gTileset_General', secondary_tileset='gTileset_' + CAMEL)
-        for key, gr in (('blockdata_filepath', grid), ('border_filepath', border)):
-            vals = [(v & 0xFC00) | slot.get(v & 0x3FF, v & 0x3FF) for row in gr for v in row]
-            open(os.path.join(repo, lay[key]), 'wb').write(struct.pack('<%dH' % len(vals), *vals))
+    moved = n = 0
+    for (frl, grid, border), maps, move in rooms:
+        for name in maps:
+            lay = next(l for l in layouts['layouts']
+                       if l and l.get('blockdata_filepath', '').split('/')[-2:-1] == [name])
+            if lay['width'] != frl['width']:        # still Crystal's room: its events move once
+                move_events(repo, name, move)
+                moved += 1
+            lay.update(width=frl['width'], height=frl['height'], border_width=len(border[0]),
+                       border_height=len(border), primary_tileset='gTileset_General',
+                       secondary_tileset='gTileset_' + camel)
+            for key, gr in (('blockdata_filepath', grid), ('border_filepath', border)):
+                vals = [(v & 0xFC00) | slot.get(v & 0x3FF, v & 0x3FF) for row in gr for v in row]
+                open(os.path.join(repo, lay[key]), 'wb').write(struct.pack('<%dH' % len(vals), *vals))
+            n += 1
     with open(lj, 'w') as f:
         json.dump(layouts, f, indent=2)
         f.write('\n')
-    print('%d layouts, events moved in %d maps' % (len(MAPS), moved))
+    print('%d layouts, events moved in %d maps' % (n, moved))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--firered', default='../pokefirered')
+    ap.add_argument('--repo', default='.')
+    a = ap.parse_args()
+    repo = a.repo
+    ours = ff.consts(os.path.join(repo, 'include/constants/metatile_behaviors.h'))
+    primary = gba.Primary(os.path.join(repo, 'data/tilesets/primary/general'))
+    fr = ff.FireRed(a.firered, FR_SECONDARY)
+    # the Indigo Plateau's Center has a shop: its buy menu shows the room beside
+    # the list and loads its own colours over palette 11 (src/shop.c)
+    build(repo, fr, ours, primary, TILESET, CAMEL, 'CrystalPokecenterIn',
+          [(FR_LAYOUT, MAPS, downstairs), (FR_LAYOUT_INDIGO, ['IndigoPlateauPokecenter1F'], indigo)],
+          keep_free=[SHOP_PALETTE])
+    # upstairs packs without merging colours, but not in the packer's usual order
+    build(repo, fr, ours, primary, TILESET_2F, CAMEL_2F, CAMEL, [(FR_LAYOUT_2F, ['Pokecenter2F'], upstairs)],
+          also=[OPEN_GATE], pack_tries=200)
 
 
 if __name__ == '__main__':

@@ -126,7 +126,10 @@ IndigoPlateauPokecenter1F_PlateauRivalBattle1::
 	goto_if_eq IndigoPlateauPokecenter1F_PlateauRivalScriptDone
 	compare VAR_RESULT, 6
 	goto_if_eq IndigoPlateauPokecenter1F_PlateauRivalScriptDone
-	setobjectxyperm 4, 17, 9
+	@ on the player's right, seven squares down (out of sight from the door's approach)
+	getplayerxy VAR_0x8004, VAR_0x8005
+	addvar VAR_0x8004, 1
+	setobjectxyperm 4, VAR_0x8004, 9
 	clearflag FLAG_INDIGO_PLATEAU_POKECENTER_RIVAL
 	addobject 4
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
@@ -145,6 +148,8 @@ IndigoPlateauPokecenter1F_PlateauRivalScriptDone::
 	end
 
 IndigoPlateauPokecenter1F_PlateauRivalMovement1:
+	walk_up
+	walk_up
 	walk_up
 	walk_up
 	walk_up
@@ -202,6 +207,8 @@ IndigoPlateauPokecenter1F_PlateauRivalLeavesMovement:
 	walk_down
 	walk_down
 	walk_down
+	walk_down
+	walk_down
 	step_end
 
 IndigoPlateauPokecenter1F_PlateauRivalBattle2::
@@ -219,6 +226,8 @@ IndigoPlateauPokecenter1F_PlateauRivalBattle2::
 	goto_if_eq IndigoPlateauPokecenter1F_PlateauRivalScriptDone
 	compare VAR_RESULT, 6
 	goto_if_eq IndigoPlateauPokecenter1F_PlateauRivalScriptDone
+	@ on the player's left, seven squares down
+	setobjectxyperm 4, 4, 9
 	clearflag FLAG_INDIGO_PLATEAU_POKECENTER_RIVAL
 	addobject 4
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
@@ -233,6 +242,8 @@ IndigoPlateauPokecenter1F_PlateauRivalBattle2::
 	goto IndigoPlateauPokecenter1F_PlateauRivalBattleCommon
 
 IndigoPlateauPokecenter1F_PlateauRivalMovement2:
+	walk_up
+	walk_up
 	walk_up
 	walk_up
 	walk_up

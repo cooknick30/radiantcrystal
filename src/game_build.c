@@ -92,17 +92,20 @@ static void MigrateFromFormat0(void)
 
 }
 
-// Format 1 -> 2. The 21 Pokémon Centers that shared Crystal's 10x8 room were
-// rebuilt on FireRed's 15x10 floor plan (porting/crystal_art/
-// frlg_pokecenter.py). A position saved in the old room does not name the
-// same square of the new one (some are inside the new counter), and the
-// people saved with it would stand where they stood in the old room. A save
-// made inside one of these Centers therefore continues on its entrance mat
-// (warp 0), loaded as a fresh walk in: CB2_ContinueSavedGame takes the
-// continue-game warp, which builds the map and everyone in it from the ROM.
+// Format 1 -> 2. The 21 Pokémon Centers that shared Crystal's 10x8 room, the
+// floor upstairs they share and the Indigo Plateau's Center were rebuilt on
+// FireRed's floor plans (porting/crystal_art/frlg_pokecenter.py). A position saved in the old room
+// does not name the same square of the new one (some are inside the new
+// counter), and the people saved with it would stand where they stood in the
+// old room. A save made inside one of these rooms therefore continues at its
+// warp 0 (the entrance mat; upstairs, the top of the escalator), loaded as a
+// fresh walk in: CB2_ContinueSavedGame takes the continue-game warp, which
+// builds the map and everyone in it from the ROM. The way back down from
+// upstairs (the dynamic warp) is saved separately and stays as it was.
 static void MigrateFromFormat1(void)
 {
     static const u16 sRebuiltCenters[] = {
+        MAP_POKECENTER_2F, MAP_INDIGO_PLATEAU_POKECENTER_1F,
         MAP_AZALEA_TOWN_POKEMON_CENTER_1F, MAP_BLACKTHORN_POKECENTER_1F, MAP_CELADON_POKECENTER_1F,
         MAP_CERULEAN_POKECENTER_1F, MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F, MAP_CIANWOOD_POKECENTER_1F,
         MAP_CINNABAR_POKECENTER_1F, MAP_ECRUTEAK_POKECENTER_1F, MAP_FUCHSIA_POKECENTER_1F,

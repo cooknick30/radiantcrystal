@@ -77,11 +77,6 @@ def _keeps_break(line):
     return (not plain or re.fullmatch(r'[.…!?\s]+', plain) is not None or plain.endswith(':'))
 
 
-def _ends_box(box):
-    last = re.split(r'\\[nl]', box)[-1].strip()
-    return not last or re.search(r'[.!?…"\')]$|\\"$', last) is not None or _keeps_break(last)
-
-
 # Word parts that never stand as half of a hyphenated compound.
 _PREFIXES = {'com', 'con', 'de', 'dis', 'en', 'ex', 'im', 'in', 'per', 'pre', 'pro', 're', 'un'}
 _SUFFIXES = {'ed', 'ence', 'ences', 'er', 'ers', 'est', 'ing', 'ings', 'less', 'lings', 'ly', 'ment',
@@ -89,9 +84,14 @@ _SUFFIXES = {'ed', 'ence', 'ences', 'er', 'ers', 'est', 'ing', 'ings', 'less', '
 
 
 def _join(lines, vocab):
-    """Join a box's source lines into chunks that may be re-wrapped freely."""
+    """Join source lines into chunks that may be re-wrapped freely."""
+    return [c for c, _ in _join_breaks([(l, '') for l in lines], vocab)]
+
+
+def _join_breaks(src, vocab):
+    """Like _join, for (line, break after it) pairs; returns (chunk, break after it)."""
     chunks, cur = [], ''
-    for line in lines:
+    for line, brk in src:
         line = line.strip()
         if cur.endswith('-') and line[:1].isalpha():
             # A word the Game Boy split across lines ("effec-" + "tive"): rejoin it,
@@ -108,10 +108,10 @@ def _join(lines, vocab):
             cur += ' '
         cur += line
         if _keeps_break(line):
-            chunks.append(cur)
+            chunks.append((cur, brk))
             cur = ''
     if cur:
-        chunks.append(cur)
+        chunks.append((cur, ''))
     return chunks
 
 
@@ -150,27 +150,42 @@ def vocabulary(texts):
     return words
 
 
+def _ends_sentence(line):
+    return re.search(r'[.!?…"\')]$|\\"$', line.strip()) is not None
+
+
 def reflow(t, limit=BOX_WIDTH, vocab=frozenset()):
-    """Reflow every box of t to fill the message box."""
-    boxes = []
-    for box in t.split('\\p'):
-        # The Game Boy box was often full mid-sentence, so Crystal starts a new box
-        # there. Only keep box breaks that end a sentence (or a line kept on purpose).
-        if boxes and not _ends_box(boxes[-1]):
-            boxes[-1] += '\\n' + box
+    """Refill t's lines to the message box and re-paginate it.
+
+    All of a text's lines and boxes are one flow. Lines are filled to the box
+    width; after two lines a new box starts (\\p) where the last line ends a
+    sentence, otherwise the text scrolls on (\\l), as Emerald's own text does.
+    Breaks kept on purpose (an ellipsis-only line, a line ending in a colon)
+    stay line breaks, and a box break right after one stays a box break.
+    """
+    # Source lines with the break that followed each; Crystal's boxes are joined too.
+    parts = re.split(r'(\\[nlp])', t)
+    src = [(parts[i], parts[i + 1] if i + 1 < len(parts) else '') for i in range(0, len(parts), 2)]
+    lines, hard = [], []  # wrapped lines; hard[i]: a box break must follow line i
+    for chunk, brk in _join_breaks(src, vocab):
+        lines += _wrap(chunk, limit)
+        hard += [False] * (len(lines) - len(hard))
+        if brk == '\\p' and _keeps_break(chunk):
+            hard[-1] = True
+    text, in_box = '', 0
+    for i, line in enumerate(lines):
+        if i == 0:
+            in_box = 1
+        elif hard[i - 1] or (in_box >= 2 and _ends_sentence(lines[i - 1])):
+            text += '\\p'
+            in_box = 1
+        elif in_box == 1:
+            text += '\\n'
+            in_box = 2
         else:
-            boxes.append(box)
-    out = []
-    for box in boxes:
-        lines = re.split(r'\\[nl]', box)
-        wrapped = []
-        for chunk in _join(lines, vocab):
-            wrapped += _wrap(chunk, limit)
-        text = ''
-        for i, line in enumerate(wrapped):
-            text += ('' if i == 0 else '\\n' if i == 1 else '\\l') + line
-        out.append(text)
-    return '\\p'.join(out)
+            text += '\\l'
+        text += line
+    return text
 
 
 def overflows(t, limit=BOX_WIDTH):

@@ -13,7 +13,7 @@
 #
 # Both run on mGBA by default; EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so
 # runs them on VBA-M (Delta's core). Fixtures live in porting/save_compat/fixtures.
-import os, sys, json, struct, shutil, subprocess
+import os, re, sys, json, struct, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'playtest'))
@@ -179,7 +179,9 @@ def make(name, options=()):
     Options set up states a migration has to handle:
       run   the start menu RUN toggle is on (flag 0x21 before format 1)
       wade  Wade is registered in the phone (also flag 0x21 before format 1)
-      at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead"""
+      at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead
+      center=X,Y  stand at X,Y in Cherrygrove's Pokémon Center instead (a room
+              whose floor plan an update replaced, see REBUILT_ROOMS)"""
     os.makedirs(FIXTURES, exist_ok=True)
     sav = os.path.join(OUT, 'fixture_%s.sav' % name)
     if os.path.exists(sav):
@@ -212,8 +214,14 @@ def make(name, options=()):
             '\tsetflag 0x21',
         ]))
     at = [o for o in options if o.startswith('at=')]
+    center = [o for o in options if o.startswith('center=')]
     wx, wy = map(int, at[0][3:].split(',')) if at else (17, 7)
-    run_script(e, '\twarp MAP_CHERRYGROVE_CITY, 255, %d, %d\n\twaitstate\n\tend\n' % (wx, wy))
+    where = 'MAP_CHERRYGROVE_CITY'
+    if center:
+        at = center
+        wx, wy = map(int, center[0][7:].split(','))
+        where = 'MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F'
+    run_script(e, '\twarp %s, 255, %d, %d\n\twaitstate\n\tend\n' % (where, wx, wy))
     for i in range(60):
         e.f(10)
         if i > 5 and e.cb2() == e.sym['CB2_Overworld'] and not e.r8(e.sym['sScriptContext2Enabled']):
@@ -314,6 +322,29 @@ def expected_migrations(state, fmt):
     return want
 
 
+def rebuilt_rooms(fmt):
+    """{(map group, map num): [x, y]} for a save of format fmt: maps whose
+    floor plan a later format replaced, and where a save made inside one
+    continues (MigrateSaveData re-enters them by a warp)."""
+    rooms = {}
+    if fmt < 2:
+        # format 2: the Pokémon Centers on FireRed's floor plan continue on the entrance mat
+        repo = os.path.join(HERE, '..', '..')
+        lays = json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
+        ids = {l['id'] for l in lays if l and l.get('secondary_tileset') == 'gTileset_FrlgPokemonCenter'}
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        for d in sorted(os.listdir(os.path.join(repo, 'data/maps'))):
+            f = os.path.join(repo, 'data/maps', d, 'map.json')
+            if not os.path.exists(f):
+                continue
+            m = json.load(open(f))
+            if m.get('layout') in ids:
+                num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % m['id'], groups).groups()
+                w = m['warp_events'][0]
+                rooms[(int(group), int(num))] = [w['x'], w['y']]
+    return rooms
+
+
 def diff_bytes(label, old, new, unit, skip):
     old, new = bytes.fromhex(old), bytes.fromhex(new)
     bad = []
@@ -350,14 +381,19 @@ def check_one(path):
     want_fmt = current_format()
     if fmt != want_fmt:
         errors.append('save format after CONTINUE is %s, expected %s' % (fmt, want_fmt))
+    old_fmt = meta.get('save_format', 0)
+    moved = rebuilt_rooms(old_fmt).get(tuple(want['map']))
     for k in ('name', 'gender', 'trainer_id', 'map', 'pos', 'money', 'party', 'bag'):
-        if got[k] != want[k]:
+        if k == 'pos' and moved:
+            if got[k] != moved:
+                errors.append('pos: saved %r in a room that was rebuilt, expected to continue at %r, loaded %r'
+                              % (want[k], moved, got[k]))
+        elif got[k] != want[k]:
             errors.append('%s: saved %r, loaded %r' % (k, want[k], got[k]))
     if got['play_time'] < want['play_time']:
         errors.append('play time went back: %r -> %r' % (want['play_time'], got['play_time']))
     mflags, mvars = migrated_ids()
     errors += diff_flags('flag byte', want['flags'], got['flags'], set(TEMP_FLAG_BYTES), mflags)
-    old_fmt = meta.get('save_format', 0)
     migrated = expected_migrations(want, old_fmt)
     for n, v in sorted(migrated.items()):
         if flag(got['flags'], n) != v:

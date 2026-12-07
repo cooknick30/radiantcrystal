@@ -7,7 +7,10 @@
 #include "crystal_phone.h"
 #include "phone_contact.h"
 #include "pokemon_storage_system.h"
+#include "load_save.h"
+#include "overworld.h"
 #include "constants/flags.h"
+#include "constants/maps.h"
 #include "constants/vars.h"
 
 // Saves written by every earlier release depend on these. If one of these
@@ -89,6 +92,41 @@ static void MigrateFromFormat0(void)
 
 }
 
+// Format 1 -> 2. The 21 Pokémon Centers that shared Crystal's 10x8 room were
+// rebuilt on FireRed's 15x10 floor plan (porting/crystal_art/
+// frlg_pokecenter.py). A position saved in the old room does not name the
+// same square of the new one (some are inside the new counter), and the
+// people saved with it would stand where they stood in the old room. A save
+// made inside one of these Centers therefore continues on its entrance mat
+// (warp 0), loaded as a fresh walk in: CB2_ContinueSavedGame takes the
+// continue-game warp, which builds the map and everyone in it from the ROM.
+static void MigrateFromFormat1(void)
+{
+    static const u16 sRebuiltCenters[] = {
+        MAP_AZALEA_TOWN_POKEMON_CENTER_1F, MAP_BLACKTHORN_POKECENTER_1F, MAP_CELADON_POKECENTER_1F,
+        MAP_CERULEAN_POKECENTER_1F, MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F, MAP_CIANWOOD_POKECENTER_1F,
+        MAP_CINNABAR_POKECENTER_1F, MAP_ECRUTEAK_POKECENTER_1F, MAP_FUCHSIA_POKECENTER_1F,
+        MAP_GOLDENROD_CITY_POKEMON_CENTER_1F, MAP_LAVENDER_POKECENTER_1F, MAP_MAHOGANY_POKECENTER_1F,
+        MAP_OLIVINE_POKECENTER_1F, MAP_PEWTER_POKECENTER_1F, MAP_ROUTE_10_POKECENTER_1F,
+        MAP_ROUTE32_POKEMON_CENTER_1F, MAP_SAFFRON_POKECENTER_1F, MAP_SILVER_CAVE_POKECENTER_1F,
+        MAP_VERMILION_POKECENTER_1F, MAP_VIOLET_CITY_POKEMON_CENTER_1F, MAP_VIRIDIAN_POKECENTER_1F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltCenters); i++)
+    {
+        if (sRebuiltCenters[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
 // on CONTINUE before the game uses any saved data; the result is written the
 // next time the player saves.
@@ -102,6 +140,9 @@ void MigrateSaveData(void)
         {
         case 0:
             MigrateFromFormat0();
+            break;
+        case 1:
+            MigrateFromFormat1();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

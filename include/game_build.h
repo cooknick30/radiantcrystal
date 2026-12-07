@@ -25,9 +25,14 @@
 //   0: saves made before versioning (up to v0.1.4 builds of 2026-12-06)
 //   1: FLAG_FORCED_CALL_ELM_SS_TICKET, FLAG_AUTO_RUN and
 //      FLAG_CRYSTAL_DECO_INITIALIZED moved off the phone's flags 0x20-0x22
+//   2: the 21 standard Pokémon Centers moved to FireRed's floor plan; a save
+//      made inside one continues on its entrance mat
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
-#define SAVE_FORMAT_VERSION 1
+// A map's floor plan may not: a position saved in the old room can be inside
+// a wall of the new one, and the people saved with it stand where they stood.
+// Give the map a migration step like format 2's (re-enter by a warp).
+#define SAVE_FORMAT_VERSION 2
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

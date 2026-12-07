@@ -446,11 +446,30 @@ def variant_table(base, nbase, used=None):
     With used (a set of (index, name)), only those variants."""
     out = []
     variants = load_variants(base)
+    if isinstance(used, list):      # a fixed order (convert_maps _slots): own variants only
+        # (aliases and a neighbour's squares come back with rule None)
+        return [(it[2], it[3], variants[it[2]][1][it[3]] if it[0] == 'v' and it[1] == base else None)
+                for it in used]
     for idx in sorted(variants):
         _, names = variants[idx]
         for name in sorted(names):
             if used is None or (idx, name) in used:
                 out.append((idx, name, names[name]))
+    return out
+
+
+def variant_names(base, grid):
+    """Per cell, the (index, name) variant the choosers pick on grid, or None."""
+    variants = load_variants(base)
+    H, W = len(grid), len(grid[0]) if grid else 0
+    out = [[None] * W for _ in range(H)]
+    for y in range(H):
+        for x in range(W):
+            v = variants.get(grid[y][x])
+            if v:
+                name = v[0](Cell(grid, W, H, x, y))
+                if name is not None and name in v[1]:
+                    out[y][x] = (grid[y][x], name)
     return out
 
 
@@ -476,8 +495,9 @@ def apply_variants(base, grid, first_id, used=None):
     if not variants:
         return grid
     ids = {}
-    for k, (idx, name, _) in enumerate(variant_table(base, None, used)):
-        ids[(idx, name)] = first_id + k
+    for k, (idx, name, rule) in enumerate(variant_table(base, None, used)):
+        if rule is not None:
+            ids.setdefault((idx, name), first_id + k)
     H, W = len(grid), len(grid[0])
     out = [row[:] for row in grid]
     for y in range(H):

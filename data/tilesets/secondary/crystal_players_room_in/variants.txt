@@ -1,8 +1,22 @@
-# variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
-2B3 281 bedroom_2_0
-2B4 282 bedroom_3_0
-2B5 286 bedroom_0_1
-2B6 286 bedroom_1_1
-2B7 286 bedroom_6_1
-2B8 286 bedroom_7_1
-2B9 28B bedroom_4_5
+# metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
+280 280 base
+281 282 base
+282 283 base
+283 284 base
+284 285 base
+285 286 base
+286 287 base
+287 288 base
+288 289 base
+289 28A base
+28A 28B base
+28B 28C base
+28C 28D base
+28D 28E base
+28E 281 bedroom_2_0
+28F 282 bedroom_3_0
+290 286 bedroom_0_1
+291 286 bedroom_1_1
+292 286 bedroom_6_1
+293 286 bedroom_7_1
+294 28B bedroom_4_5

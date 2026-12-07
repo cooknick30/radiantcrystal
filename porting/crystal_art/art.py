@@ -946,6 +946,36 @@ def shore_mask(cell, wet):
     return out
 
 
+# FireRed's pond pieces shade the water under their rims; next to Crystal's
+# open sea that reads as dark boxes along every shore and around every rock
+SHADE = {(48, 96, 176), (64, 120, 184)}
+
+
+def _open_water(ctx):
+    return ctx.primary.metatile_layers(0x12B)[0].convert('RGBA')
+
+
+def unshade(rule):
+    """rule with FireRed's shaded water turned back into open water."""
+    def f(ctx):
+        b, t = rule(ctx)
+        w = _open_water(ctx).load()
+        out = []
+        for im in (b, t):
+            if im is None:
+                out.append(None)
+                continue
+            im = im.convert('RGBA').copy()
+            p = im.load()
+            for y in range(16):
+                for x in range(16):
+                    if p[x, y][3] and p[x, y][:3] in SHADE:
+                        p[x, y] = w[x, y]
+            out.append(im)
+        return tuple(out)
+    return f
+
+
 def shore_rule(mask):
     land = lambda i: bool(mask >> i & 1)   # noqa: E731
     N, NE, E, SE, S, SW, W, NW = (land(i) for i in range(8))
@@ -972,7 +1002,11 @@ def shore_rule(mask):
                     if flip:
                         q = q.transpose(Image.FLIP_TOP_BOTTOM)
                     dst.paste(q, (qx * 8, qy * 8))
-        return bot, (None if top.getbbox() is None else top)
+        # one layer: the rim on the bottom layer, so the player's reflection
+        # shows over it as in FireRed instead of being cut off under it
+        bot = bot.convert('RGBA')
+        bot.alpha_composite(top)
+        return unshade(lambda _c: (bot, None))(ctx)
     return f
 
 
@@ -987,6 +1021,13 @@ def shore_variants(variants, rules, water, wet):
         art = {'shore%02X' % m: shore_rule(m) for m in range(1, 256)}
         rules[q] = shore_rule(0)
         variants[q] = (choose, art)
+    # rocks and other wet squares: no dark box of shaded water around them
+    for q in set(wet) - set(water):
+        if q in rules:
+            rules[q] = unshade(rules[q])
+        if q in variants:
+            c, art = variants[q]
+            variants[q] = (c, {n: unshade(r) for n, r in art.items()})
 
 
 # --- ceilings ---------------------------------------------------------------

@@ -43,6 +43,7 @@ static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
+static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader);
 static void ClearSavedMapView(void);
 
 struct MapHeader const *const GetMapHeaderFromConnection(struct MapConnection *connection)
@@ -152,6 +153,268 @@ static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader)
                 FillEastConnection(mapHeader, cMap, offset);
                 gMapConnectionFlags.east = 1;
                 break;
+            }
+        }
+        FillBordersOfNearestMaps(mapHeader);
+    }
+}
+
+// Past the maps' own squares the game used to draw the border block of the
+// map the player stands on, so everything out there changed the moment the
+// player crossed into the next map (trees to sea, say). Now every empty square
+// around the map belongs to the map nearest to it: this map, the maps
+// connected to it and the maps connected to those, within BORDER_REACH
+// squares. A square inside one of those further maps shows that map's own
+// square there; any other shows the nearest map's border block, laid out as
+// that map lays it out. The answer is the same from either side of a map
+// edge, so nothing changes on crossing. All of these squares are walls, as the
+// border always was. The converter puts those squares into this map's
+// tileset under the same ids (convert_maps.py, _plan_slots).
+#define MAX_BORDER_OWNERS 16
+#define BORDER_REACH 8      // a map further than this from the grid owns nothing in it
+
+struct BorderOwner
+{
+    const struct MapLayout *layout;
+    s16 x, y;               // where its top left square lies in the backup grid
+};
+
+static int AddBorderOwner(struct BorderOwner *owners, int count, const struct MapLayout *layout, int x, int y)
+{
+    int i;
+
+    if (count >= MAX_BORDER_OWNERS || layout == NULL || layout->border == NULL
+     || layout->borderWidth == 0 || layout->borderHeight == 0
+     || layout->primaryTileset != owners[0].layout->primaryTileset)
+        return count;
+    // too far away to be the nearest map of any square in the grid
+    if (x - BORDER_REACH >= gBackupMapLayout.width || x + layout->width + BORDER_REACH <= 0
+     || y - BORDER_REACH >= gBackupMapLayout.height || y + layout->height + BORDER_REACH <= 0)
+        return count;
+    for (i = 0; i < count; i++)
+    {
+        if (owners[i].layout == layout)
+            return count;
+    }
+    owners[count].layout = layout;
+    owners[count].x = x;
+    owners[count].y = y;
+    return count + 1;
+}
+
+// Adds the maps connected to the map with this layout at (x, y).
+static int AddConnectedBorderOwners(struct BorderOwner *owners, int count, struct MapHeader const *mapHeader, int x, int y)
+{
+    int i, n;
+    struct MapConnection *connection;
+
+    if (mapHeader->connections == NULL)
+        return count;
+    n = mapHeader->connections->count;
+    connection = mapHeader->connections->connections;
+    for (i = 0; i < n; i++, connection++)
+    {
+        struct MapHeader const *cMap = GetMapHeaderFromConnection(connection);
+        s32 offset = connection->offset;
+        if (cMap == NULL || cMap->mapLayout == NULL)
+            continue;
+        switch (connection->direction)
+        {
+        case CONNECTION_SOUTH:
+            count = AddBorderOwner(owners, count, cMap->mapLayout, x + offset, y + mapHeader->mapLayout->height);
+            break;
+        case CONNECTION_NORTH:
+            count = AddBorderOwner(owners, count, cMap->mapLayout, x + offset, y - cMap->mapLayout->height);
+            break;
+        case CONNECTION_WEST:
+            count = AddBorderOwner(owners, count, cMap->mapLayout, x - cMap->mapLayout->width, y + offset);
+            break;
+        case CONNECTION_EAST:
+            count = AddBorderOwner(owners, count, cMap->mapLayout, x + mapHeader->mapLayout->width, y + offset);
+            break;
+        }
+    }
+    return count;
+}
+
+static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader)
+{
+    struct BorderOwner owners[MAX_BORDER_OWNERS];
+    int count, i, n, x, y;
+    struct MapConnection *connection;
+    u16 *dest;
+
+    owners[0].layout = mapHeader->mapLayout;
+    owners[0].x = 7;
+    owners[0].y = 7;
+    count = AddConnectedBorderOwners(owners, 1, mapHeader, 7, 7);
+    // and the maps connected to those: found again from each of them, placed
+    // by the same sums
+    n = mapHeader->connections->count;
+    connection = mapHeader->connections->connections;
+    for (i = 0; i < n; i++, connection++)
+    {
+        struct MapHeader const *cMap = GetMapHeaderFromConnection(connection);
+        s32 offset = connection->offset;
+        if (cMap == NULL || cMap->mapLayout == NULL)
+            continue;
+        switch (connection->direction)
+        {
+        case CONNECTION_SOUTH:
+            count = AddConnectedBorderOwners(owners, count, cMap, 7 + offset, 7 + mapHeader->mapLayout->height);
+            break;
+        case CONNECTION_NORTH:
+            count = AddConnectedBorderOwners(owners, count, cMap, 7 + offset, 7 - cMap->mapLayout->height);
+            break;
+        case CONNECTION_WEST:
+            count = AddConnectedBorderOwners(owners, count, cMap, 7 - cMap->mapLayout->width, 7 + offset);
+            break;
+        case CONNECTION_EAST:
+            count = AddConnectedBorderOwners(owners, count, cMap, 7 + mapHeader->mapLayout->width, 7 + offset);
+            break;
+        }
+    }
+    if (count == 1)
+        return;
+
+    // Row by row. The answer for one square holds for a run of squares, up
+    // to where a map starts, ends, or comes in or goes out of reach, so the
+    // search runs a few times per row and not for every square: this is
+    // called when the player walks onto a connected map and must not stall.
+    for (y = 0; y < gBackupMapLayout.height; y++)
+    {
+        u8 active[MAX_BORDER_OWNERS];
+        u8 activeDy[MAX_BORDER_OWNERS];
+        int numActive = 0;
+        int numLevel = 0;       // maps this row runs through or straight beside
+        bool32 ownRow = (y >= 7 && y < 7 + mapHeader->mapLayout->height);
+
+        for (i = 0; i < count; i++)
+        {
+            int dy = owners[i].y - y;
+
+            if (dy <= 0)
+            {
+                dy = y - (owners[i].y + owners[i].layout->height - 1);
+                if (dy < 0)
+                    dy = 0;
+            }
+            if (dy > BORDER_REACH)
+                continue;
+            active[numActive] = i;
+            activeDy[numActive] = dy;
+            numActive++;
+            if (dy == 0)
+                numLevel++;
+        }
+
+        dest = &gBackupMapLayout.map[y * gBackupMapLayout.width];
+        x = 0;
+        while (x < gBackupMapLayout.width)
+        {
+            int best, bestDist, until, j;
+            const struct MapLayout *layout;
+
+            if (ownRow && x == 7)
+            {
+                x += mapHeader->mapLayout->width;   // the map itself
+                continue;
+            }
+            if (dest[x] != METATILE_ID_UNDEFINED)
+            {
+                x++;
+                continue;
+            }
+            best = 0;
+            bestDist = 0x7FFFFFFF;
+            until = gBackupMapLayout.width;
+            for (j = 0; j < numActive; j++)
+            {
+                int left, right, dx, dy, dist, edge;
+
+                layout = owners[active[j]].layout;
+                left = owners[active[j]].x;
+                right = left + layout->width;
+                if (x < left)
+                {
+                    dx = left - x;
+                    edge = (dx > BORDER_REACH) ? left - BORDER_REACH : left;
+                }
+                else if (x < right)
+                {
+                    dx = 0;
+                    edge = right;
+                }
+                else
+                {
+                    dx = x - right + 1;
+                    edge = (dx > BORDER_REACH) ? until : right + BORDER_REACH;
+                }
+                if (edge < until)
+                    until = edge;
+                if (dx > BORDER_REACH)
+                    continue;
+                dy = activeDy[j];
+                // A square straight above or below a map goes with that map
+                // first, then one straight beside a map, then the corners: the
+                // lines between two maps' scenery run straight, not in steps.
+                if (dx == 0)
+                    dist = dy;
+                else if (dy == 0)
+                    dist = 0x100 + dx;
+                else
+                    dist = 0x200 + dy * 0x10 + dx;
+                // equally near: always the same one of them, from whichever map it is seen
+                if (dist < bestDist || (dist == bestDist && layout < owners[best].layout))
+                {
+                    best = active[j];
+                    bestDist = dist;
+                }
+            }
+            // Above or below a map the answer holds up to the next edge, and
+            // so it does beside the only map on this row. Elsewhere the
+            // distances change with every square.
+            if (bestDist >= 0x200 || (bestDist >= 0x100 && numLevel != 1))
+                until = x + 1;
+            if (best == 0)
+            {
+                x = until;      // this map's own border block: drawn as ever
+                continue;
+            }
+            layout = owners[best].layout;
+            for (; x < until; x++)
+            {
+                if (dest[x] != METATILE_ID_UNDEFINED)
+                    continue;
+                if (bestDist == 0 && x < gBackupMapLayout.width - 1 && y > 0 && y < gBackupMapLayout.height - 1)
+                {
+                    // inside a neighbour's neighbour, where the screen can
+                    // reach (7 squares to the sides, 6 up and down: the map
+                    // converter gives this map's tileset those squares).
+                    // Never to walk on: the player is not on that map.
+                    dest[x] = layout->map[(x - owners[best].x) + (y - owners[best].y) * layout->width] | METATILE_COLLISION_MASK;
+                }
+                else
+                {
+                    int bx = x - owners[best].x;
+                    int by = y - owners[best].y;
+
+                    if (layout->borderWidth == 2 && layout->borderHeight == 2)
+                    {
+                        bx &= 1;
+                        by &= 1;
+                    }
+                    else
+                    {
+                        bx %= layout->borderWidth;
+                        by %= layout->borderHeight;
+                        if (bx < 0)
+                            bx += layout->borderWidth;
+                        if (by < 0)
+                            by += layout->borderHeight;
+                    }
+                    dest[x] = layout->border[bx + by * layout->borderWidth] | METATILE_COLLISION_MASK;
+                }
             }
         }
     }

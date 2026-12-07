@@ -383,6 +383,7 @@ def variant_grid(ts, grid):
 
 
 PAD = 6   # even, so row and column parity are kept
+FAR_X, FAR_Y = 7, 6   # how far past a map's edge the screen can show (fieldmap.c: FillBordersOfNearestMaps)
 
 
 class BorderQuad(int):
@@ -775,6 +776,7 @@ class TilesetBuilder:
         for base in {self.base_of(label) for label in label_of.values()} & set(self._known_bases()):
             crystal_art.load_spec(base, self.c)     # inherited variants need crystal
         names = {}      # layout id -> grid of squares (None for primary ids), map cells only
+        border_of = {}  # layout id -> the four squares of its border block
         need = {}       # tileset label -> set of squares
         for lay in lays:
             lid, label = lay['id'], lay['secondary_tileset']
@@ -791,6 +793,8 @@ class TilesetBuilder:
                 if keep:
                     g = edges.grids[lid][0]
                     names[lid] = [row[PAD:PAD + len(g[0])] for row in sq[PAD:PAD + len(g)]]
+                else:
+                    border_of[lid] = [sq[PAD + r][PAD + c] for r in range(2) for c in range(2)]
 
         def strip(lid, d):
             g = names[lid]
@@ -822,25 +826,60 @@ class TilesetBuilder:
             i = index_of[base].get(key)
             return ('b', base, i) if i is not None else None
 
+        def tie(label, base, olabel, q):
+            # square q of the tileset olabel, shown by a map on tileset label
+            mine = in_base(base, q) or q
+            if not self._same_art(label, mine, olabel, q):
+                # drawn differently here (another roof or palettes):
+                # carry the neighbour's own art for its strip
+                mine = ('o', olabel, q)
+            need[label].add(mine)
+            a, b = find((label, mine)), find((olabel, q))
+            parent[a] = b
+
+        def place(lid, x, y, d, off, other):
+            """Top left square of the map connected to lid, lid's being at (x, y)."""
+            g, og = names[lid], names[other]
+            return {'up': (x + off, y - len(og)), 'down': (x + off, y + len(g)),
+                    'left': (x - len(og[0]), y + off), 'right': (x + len(g[0]), y + off)}[d]
+
         for lay in lays:
             lid, label = lay['id'], lay['secondary_tileset']
             base = self.base_of(label)
-            for d, _off, other in edges.conns.get(lid, []):
-                if other not in names or label_of[other] == label:
+            h, w = len(names[lid]), len(names[lid][0])
+            first = {lid} | {c[2] for c in edges.conns.get(lid, [])}
+            near = {lid}
+            for d, off, other in edges.conns.get(lid, []):
+                if other not in names:
                     continue
-                olabel = label_of[other]
-                for x, y in strip(other, d):
-                    q = names[other][y][x]
-                    if q is None:
+                # the neighbour's squares in sight of the edge
+                if label_of[other] != label:
+                    for x, y in strip(other, d):
+                        if names[other][y][x] is not None:
+                            tie(label, base, label_of[other], names[other][y][x])
+                # past the maps' own squares the game draws the border block
+                # of the nearest map, out to the neighbours' neighbours
+                # (fieldmap.c, FillBordersOfNearestMaps)
+                ox, oy = place(lid, 0, 0, d, off, other)
+                for d2, off2, o2 in [(None, 0, other)] + list(edges.conns.get(other, [])):
+                    if o2 not in names:
                         continue
-                    mine = in_base(base, q) or q
-                    if not self._same_art(label, mine, olabel, q):
-                        # drawn differently here (another roof or palettes):
-                        # carry the neighbour's own art for its strip
-                        mine = ('o', olabel, q)
-                    need[label].add(mine)
-                    a, b = find((label, mine)), find((olabel, q))
-                    parent[a] = b
+                    if o2 not in near:
+                        near.add(o2)
+                        if label_of[o2] != label:
+                            for q in border_of.get(o2, []):
+                                if q is not None:
+                                    tie(label, base, label_of[o2], q)
+                    # and a neighbour's neighbour itself, where it lies in the
+                    # part of the world the game keeps around this map
+                    if o2 in first or label_of[o2] == label:
+                        continue
+                    x2, y2 = place(other, ox, oy, d2, off2, o2)
+                    g2 = names[o2]
+                    for y in range(max(0, -FAR_Y - y2), min(len(g2), h + FAR_Y - y2)):
+                        for x in range(max(0, -FAR_X - x2), min(len(g2[0]), w + FAR_X - x2)):
+                            if g2[y][x] is not None:
+                                tie(label, base, label_of[o2], g2[y][x])
         # map scripts (Crystal's changeblock) put plain quadrant q at metatile
         # id q: pin those squares to that slot, packed even if no map shows them
         pins = self._script_pins(lays)

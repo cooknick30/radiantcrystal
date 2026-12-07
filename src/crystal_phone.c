@@ -86,6 +86,15 @@ static bool8 AddStoredContact(u16 contact)
     return FALSE;
 }
 
+// Whether the saved phone list holds a contact, without initializing or
+// changing anything (for MigrateSaveData).
+bool8 CrystalPhoneListHasContact(u16 contact)
+{
+    if (contact >= PHONE_CONTACT_COUNT || VarGet(VAR_CRYSTAL_PHONE_FORMAT) != CRYSTAL_PHONE_FORMAT)
+        return FALSE;
+    return HasStoredContact(contact);
+}
+
 bool8 CrystalPhoneEnsureInitialized(void)
 {
     u8 slot;

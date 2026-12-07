@@ -255,7 +255,7 @@ include songs.mk
 $(CRY_SUBDIR)/%.bin: $(CRY_SUBDIR)/%.aif ; $(AIF) $< $@ --compress
 sound/%.bin: sound/%.aif ; $(AIF) $< $@
 data/%.inc: data/%.pory; $(SCRIPT) -i $< -o $@
-$(CRYSTAL_TEXT): porting/crystal_port/text_labels.tsv porting/crystal_port/build_text.py
+$(CRYSTAL_TEXT): porting/crystal_port/text_labels.tsv porting/crystal_port/build_text.py porting/crystal_port/reflow.py
 	python3 porting/crystal_port/build_text.py --crystal "$(CRYSTAL_DIR)" --labels $< --out $@
 
 $(CRYSTAL_CREDITS): porting/crystal_port/build_credits.py porting/crystal_port/script_translate.py

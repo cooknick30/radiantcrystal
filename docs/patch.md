@@ -16,6 +16,31 @@ repository or stored by CI.
 3. Play the patched `.gba` in any GBA emulator (mGBA recommended) or on a
    flash cart. The game uses the same 128 KB flash save as Emerald.
 
+## Updating to a new version (keeping your save)
+
+Your progress is in a save file next to the game, not in the ROM, and every
+new version loads saves from earlier ones. Patch your clean Emerald ROM with
+the new `RadiantCrystal.bps` (always patch the clean ROM, not an older
+Radiant Crystal), then:
+
+- **mGBA and most computer emulators:** the emulator finds the save by the
+  ROM's file name (`RadiantCrystal.gba` uses `RadiantCrystal.sav` in the same
+  folder). Give the new ROM exactly the old name and put it in the old ROM's
+  place. Watch for browsers renaming downloads to `RadiantCrystal (1).gba`:
+  that name looks for `RadiantCrystal (1).sav`, finds none, and the title
+  screen offers only NEW GAME. Your old save is still there; rename the ROM
+  (or a copy of the `.sav`) so the names match. Back up the `.sav` first.
+- **Delta (iPhone/iPad):** Delta treats a changed ROM as a different game. In
+  the old game's long-press menu choose **Export Save File** and save it to
+  Files. Import the new ROM, then in its long-press menu choose
+  **Import Save File** and pick that file. Save states don't carry over
+  between versions, so save in the game (START > SAVE) before updating.
+- **Other phone emulators:** export or copy the `.sav` from the old game and
+  import it into the new one the same way.
+
+If a save was made by a newer version than the ROM you're running, the game
+says so and leaves the save untouched; update the ROM to continue.
+
 ## Building the patch
 
 From a clean checkout, one command fetches every pinned dependency into
@@ -51,9 +76,19 @@ pinned in [`porting/release/pins.env`](../porting/release/pins.env). The
 build embeds no date or path, so the same commit always produces the same ROM
 and the same patch. Bump a pin on purpose when you want newer upstream text.
 
+## Save compatibility
+
+Saves have to keep working across releases. The rules (never move saved data,
+never renumber maps/items/species/moves/flags/vars, bump `SAVE_FORMAT_VERSION`
+and add a migration when saved data has to change meaning) are in
+[`include/game_build.h`](../include/game_build.h), and
+[`porting/save_compat`](../porting/save_compat/README.md) checks them on every
+build with real saves from earlier releases.
+
 ## CI
 
 [`.github/workflows/patch.yml`](../.github/workflows/patch.yml) runs the same
-script on every push to `main` and every pull request. The patch is attached to
+script on every push to `main` and every pull request, then loads saves from
+earlier releases on VBA-M and mGBA. The patch is attached to
 each run as an artifact, and the run summary lists the checksums. Making a
 public GitHub release is a separate, manual step.

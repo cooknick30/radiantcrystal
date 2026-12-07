@@ -1,6 +1,7 @@
 import subprocess, struct, os, sys
 HERE=os.path.dirname(os.path.abspath(__file__))
-ROMDIR=os.path.normpath(os.path.join(HERE,'..','..'))
+# ROM_DIR points the harness at another checkout's build (e.g. an older release).
+ROMDIR=os.path.abspath(os.environ.get('ROM_DIR') or os.path.join(HERE,'..','..'))
 OUT=os.environ.get('PLAYTEST_OUT',os.path.join(HERE,'out')); os.makedirs(OUT,exist_ok=True)
 # Save states only load in the emulator that made them, so name them per host.
 SS_TAG='' if os.environ.get('EMU_HOST','h')=='h' else '_'+os.environ['EMU_HOST']

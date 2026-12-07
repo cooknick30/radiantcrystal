@@ -19,14 +19,14 @@ concurrency:
 jobs:
   patch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
       - name: Install ARM toolchain
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev python3-pil cmake zlib1g-dev
+          sudo apt-get install -y -q binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev python3-pil cmake zlib1g-dev libmgba-dev
 
       # Compiler, patcher and pokecrystal source only. The rebuilt Emerald ROM
       # is deliberately not cached.
@@ -51,6 +51,21 @@ jobs:
       - name: Quality-of-life checks on VBA-M
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/qol.py
 
+      # Players keep their save across updates: map/item/species/move numbers
+      # must not change and no two flags or vars may share a number.
+      - name: Save IDs unchanged
+        run: python3 porting/save_compat/check_ids.py
+
+      # Saves made by earlier releases (porting/save_compat/fixtures) must
+      # CONTINUE on this build with the same party, bag, place and progress.
+      - name: Old saves continue on VBA-M
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/save_compat/savetool.py check
+
+      - name: Old saves continue on mGBA
+        run: |
+          gcc -O2 -o porting/playtest/h porting/playtest/h.c -lmgba
+          python3 porting/save_compat/savetool.py check
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -59,6 +74,7 @@ jobs:
           path: |
             porting/playtest/out/smoke_*.png
             porting/playtest/out/qol_*.png
+            porting/playtest/out/savecompat_*.png
           if-no-files-found: ignore
 
       - name: Summary

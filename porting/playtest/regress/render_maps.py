@@ -42,8 +42,8 @@ def sheets(mids):
             if not os.path.exists(p):
                 continue
             im = Image.open(p)
-            k = max(1, min(cell // im.width, cell // im.height))
-            im = im.resize((im.width * k, im.height * k), Image.NEAREST)
+            z = max(1, min(cell // im.width, cell // im.height))
+            im = im.resize((im.width * z, im.height * z), Image.NEAREST)
             im.thumbnail((cell, cell), Image.NEAREST)
             x, y = (k % 3) * cell, (k // 3) * (cell + 14)
             S.paste(im, (x, y + 14))

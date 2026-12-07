@@ -996,13 +996,14 @@ struct SaveBlock1
     /*0x3B58*/ LilycoveLady lilycoveLady;
     /*0x3B98*/ struct TrainerNameRecord trainerNameRecords[20];
     /*0x3C88*/ u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21];
-    /*0x3D5A*/ u8 filler3D5A[0xA];
+    /*0x3D5A*/ u16 saveFormat; // SAVE_FORMAT_VERSION of the game that last loaded it (0: before versioning); see game_build.h
+    /*0x3D5C*/ u8 filler3D5C[0x8];
     /*0x3D64*/ struct SaveTrainerHill trainerHill;
     /*0x3D70*/ struct WaldaPhrase waldaPhrase;
     /*0x3D88*/ u8 rivalName[PLAYER_NAME_LENGTH + 1];
     /*0x3D90*/ u32 bankedMoney;
     /*0x3D94*/ u32 gameBuild;
-    /*0x3D9C*/ u32 saveBlockMagic;
+    /*0x3D98*/ u32 saveBlockMagic;
     // sizeof: 0x3D9C
 };
 

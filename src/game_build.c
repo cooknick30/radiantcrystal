@@ -3,18 +3,109 @@
 #include "string_util.h"
 #include "text.h"
 #include "item.h"
+#include "event_data.h"
+#include "crystal_phone.h"
+#include "phone_contact.h"
+#include "pokemon_storage_system.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+
+// Saves written by every earlier release depend on these. If one of these
+// lines stops compiling, a change moved or resized saved data: put it back and
+// use a filler field instead (see the save format notes in game_build.h).
+#define SAVE_ASSERT(name, cond) typedef char SaveLayout_##name[(cond) ? 1 : -1]
+#define SAVE_OFFSET(type, field) ((u32)&((type *)0)->field)
+SAVE_ASSERT(SaveBlock1Size, sizeof(struct SaveBlock1) == 0x3D9C);
+SAVE_ASSERT(SaveBlock2Size, sizeof(struct SaveBlock2) == 0xF2C);
+SAVE_ASSERT(PokemonStorageSize, sizeof(struct PokemonStorage) == 0x83D0);
+SAVE_ASSERT(Flags, SAVE_OFFSET(struct SaveBlock1, flags) == 0x1270);
+SAVE_ASSERT(Vars, SAVE_OFFSET(struct SaveBlock1, vars) == 0x139C);
+SAVE_ASSERT(CrystalFlags, SAVE_OFFSET(struct SaveBlock1, crystalFlags) == 0x3598);
+SAVE_ASSERT(CrystalVars, SAVE_OFFSET(struct SaveBlock1, crystalVars) == 0x3648);
+SAVE_ASSERT(SaveFormat, SAVE_OFFSET(struct SaveBlock1, saveFormat) == 0x3D5A);
+SAVE_ASSERT(GameBuild, SAVE_OFFSET(struct SaveBlock1, gameBuild) == 0x3D94);
+SAVE_ASSERT(Magic, SAVE_OFFSET(struct SaveBlock1, saveBlockMagic) == 0x3D98);
 
 void SetBuildNumber(void)
 {
     gSaveBlock1Ptr->gameBuild = GAME_BUILD;
     gSaveBlock1Ptr->saveBlockMagic = SAVE_BLOCK_MAGIC;
+    gSaveBlock1Ptr->saveFormat = SAVE_FORMAT_VERSION;
     CrystalTryMigrateBag();
 }
 
+// A save loads if this build knows its format: every older format is
+// migrated on CONTINUE. Only a save from a newer build (which may hold data
+// this one would misread) is refused. The version number itself does not
+// matter, so bumping GAME_VER_* never locks players out of their saves.
 bool32 CheckBuildNumber(void)
 {
-    // only check most significant versions - patch can be changed arbitrarily
-    return (gSaveBlock1Ptr->gameBuild & 0xFFFF0000) == (GAME_BUILD & 0xFFFF0000);
+    return gSaveBlock1Ptr->saveFormat <= SAVE_FORMAT_VERSION;
+}
+
+// Format 0 -> 1. Three settings had been given flags 0x20-0x22, which are
+// also the phone registration flags of Joey, Wade and Ralph, so each bit
+// could mean either. The phone list (vars) is the record of who is
+// registered, so it decides the phone flags; each setting is recovered
+// from the old bit where the phone cannot have set it.
+static void SetFlagTo(u16 flag, bool8 on)
+{
+    if (on)
+        FlagSet(flag);
+    else
+        FlagClear(flag);
+}
+
+#define OLD_FLAG_JOEY_OR_ELM_CALL   0x20
+#define OLD_FLAG_WADE_OR_AUTO_RUN   0x21
+#define OLD_FLAG_RALPH_OR_DECO_INIT 0x22
+static void MigrateFromFormat0(void)
+{
+    static const u16 sDecoVars[] = {
+        VAR_CRYSTAL_DECO_BED, VAR_CRYSTAL_DECO_CARPET, VAR_CRYSTAL_DECO_PLANT,
+        VAR_CRYSTAL_DECO_POSTER, VAR_CRYSTAL_DECO_CONSOLE, VAR_CRYSTAL_DECO_LEFT_ORNAMENT,
+        VAR_CRYSTAL_DECO_RIGHT_ORNAMENT, VAR_CRYSTAL_DECO_BIG_DOLL,
+    };
+    bool8 joey = CrystalPhoneListHasContact(PHONE_CONTACT_JOEY);
+    bool8 wade = CrystalPhoneListHasContact(PHONE_CONTACT_WADE);
+    bool8 ralph = CrystalPhoneListHasContact(PHONE_CONTACT_RALPH);
+    bool8 elmCall = FlagGet(OLD_FLAG_JOEY_OR_ELM_CALL);
+    bool8 autoRun = FlagGet(OLD_FLAG_WADE_OR_AUTO_RUN) && !wade;
+    bool8 decoInit = FlagGet(OLD_FLAG_RALPH_OR_DECO_INIT) && !ralph;
+    u8 i;
+
+    // Elm's call is only due between the Hall of Fame and getting the ticket.
+    elmCall = elmCall && FlagGet(FLAG_BEAT_ELITE_FOUR) && !FlagGet(FLAG_GOT_SS_TICKET_FROM_ELM);
+    for (i = 0; i < ARRAY_COUNT(sDecoVars); i++)
+        if (VarGet(sDecoVars[i]) != 0)
+            decoInit = TRUE;
+
+    SetFlagTo(OLD_FLAG_JOEY_OR_ELM_CALL, joey);
+    SetFlagTo(OLD_FLAG_WADE_OR_AUTO_RUN, wade);
+    SetFlagTo(OLD_FLAG_RALPH_OR_DECO_INIT, ralph);
+    SetFlagTo(FLAG_FORCED_CALL_ELM_SS_TICKET, elmCall);
+    SetFlagTo(FLAG_AUTO_RUN, autoRun);
+    SetFlagTo(FLAG_CRYSTAL_DECO_INITIALIZED, decoInit);
+}
+
+// Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
+// on CONTINUE before the game uses any saved data; the result is written the
+// next time the player saves.
+void MigrateSaveData(void)
+{
+    if (!CheckSaveBlockMagic())
+        return;
+    while (gSaveBlock1Ptr->saveFormat < SAVE_FORMAT_VERSION)
+    {
+        switch (gSaveBlock1Ptr->saveFormat)
+        {
+        case 0:
+            MigrateFromFormat0();
+            break;
+        }
+        gSaveBlock1Ptr->saveFormat++;
+    }
+    gSaveBlock1Ptr->gameBuild = GAME_BUILD;
 }
 
 bool32 CheckSaveBlockMagic(void)

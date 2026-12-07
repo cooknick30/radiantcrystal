@@ -42,34 +42,37 @@
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 
-#define FLAG_FORCED_CALL_ELM_SS_TICKET 0x20 // Elm calls after the Hall of Fame
-#define FLAG_AUTO_RUN        0x21 // Start menu RUN toggle: run without holding B
-#define FLAG_CRYSTAL_DECO_INITIALIZED 0x22 // the player's room got its starting bed and Town Map
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
+// 0x20-0x38 are the Crystal phone flags in constants/crystal_phone.h. Before save
+// format 1 the next three settings shared 0x20-0x22 with Joey, Wade and Ralph;
+// MigrateSaveData (src/game_build.c) moves them in old saves.
+#define FLAG_UNUSED_0x020    0x20 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x021    0x21 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x022    0x22 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x023    0x23 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x024    0x24 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x025    0x25 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x026    0x26 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x027    0x27 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x028    0x28 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x029    0x29 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x02A    0x2A // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x02B    0x2B // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x02C    0x2C // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x02D    0x2D // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x02E    0x2E // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x02F    0x2F // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x030    0x30 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x031    0x31 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x032    0x32 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x033    0x33 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x034    0x34 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x035    0x35 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x036    0x36 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x037    0x37 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_UNUSED_0x038    0x38 // Used: FLAG_CRYSTAL_PHONE_* (constants/crystal_phone.h)
+#define FLAG_FORCED_CALL_ELM_SS_TICKET 0x39 // Elm calls after the Hall of Fame (0x20 before save format 1)
+#define FLAG_AUTO_RUN        0x3A // Start menu RUN toggle: run without holding B (0x21 before save format 1)
+#define FLAG_CRYSTAL_DECO_INITIALIZED 0x3B // the player's room got its starting bed and Town Map (0x22 before save format 1)
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag

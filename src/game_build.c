@@ -5,7 +5,6 @@
 #include "item.h"
 #include "event_data.h"
 #include "crystal_phone.h"
-#include "fieldmap.h"
 #include "phone_contact.h"
 #include "pokemon_storage_system.h"
 #include "constants/flags.h"
@@ -88,10 +87,6 @@ static void MigrateFromFormat0(void)
     SetFlagTo(FLAG_AUTO_RUN, autoRun);
     SetFlagTo(FLAG_CRYSTAL_DECO_INITIALIZED, decoInit);
 
-    // The saved map view holds raw metatile ids, and format-0 builds
-    // renumbered metatiles (the FireRed/Emerald tileset work). Skip it so the
-    // map around the player is drawn from this build's own layout.
-    SkipSavedMapView();
 }
 
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs

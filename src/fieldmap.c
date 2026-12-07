@@ -43,8 +43,7 @@ static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
-static void LoadSavedMapView(void);
-static bool8 SkipCopyingMetatileFromSavedMap(u16* mapMetatilePtr, u16 mapWidth, u8 yMode);
+static void ClearSavedMapView(void);
 
 struct MapHeader const *const GetMapHeaderFromConnection(struct MapConnection *connection)
 {
@@ -65,7 +64,12 @@ void InitMapFromSavedGame(void)
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     SetFruitTreeMetatiles(FALSE);
-    LoadSavedMapView();
+    // Emerald copied the map view saved around the player back over the map
+    // here. It holds raw metatile ids, so after any update that redraws a map
+    // it painted old tiles (and their collision) onto the new art. Crystal's
+    // maps keep their lasting changes in flags that the map scripts reapply,
+    // so CONTINUE always draws the map as built, like a fresh visit.
+    ClearSavedMapView();
     RunOnLoadMapScript();
     //UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }
@@ -503,113 +507,15 @@ void save_serialize_map(void)
     }
 }
 
-static bool32 SavedMapViewIsEmpty(void)
-{
-    u16 i;
-    u32 marker = 0;
-
-#ifndef UBFIX
-    // BUG: This loop extends past the bounds of the mapView array. Its size is only 0x100.
-    for (i = 0; i < 0x200; i++)
-        marker |= gSaveBlock1Ptr->mapView[i];
-#else
-    // UBFIX: Only iterate over 0x100
-    for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->mapView); i++)
-        marker |= gSaveBlock1Ptr->mapView[i];
-#endif
-
-
-    if (marker == 0)
-        return TRUE;
-    else
-        return FALSE;
-}
-
 // The saved map view holds raw metatile ids. When a save made by an older build is
 // loaded after a map's tiles were renumbered, copying those ids back garbles the
 // screen around the player (and its collision). The view only exists to keep small
 // temporary changes such as cut trees, so if it disagrees with the map as built by
 // more than that, drop it and draw the map fresh.
-#define SAVED_MAP_VIEW_MAX_CHANGED_METATILES 32
-
-static bool32 SavedMapViewMatchesLayout(void)
-{
-    int i, j;
-    int x, y;
-    int width;
-    int changed = 0;
-    u16 *mapView = gSaveBlock1Ptr->mapView;
-
-    width = gBackupMapLayout.width;
-    x = gSaveBlock1Ptr->pos.x;
-    y = gSaveBlock1Ptr->pos.y;
-    for (i = y; i < y + 14; i++)
-    {
-        for (j = x; j < x + 15; j++)
-        {
-            if ((*mapView & METATILE_ID_MASK) != (gBackupMapData[j + width * i] & METATILE_ID_MASK))
-                changed++;
-            mapView++;
-        }
-    }
-    return changed <= SAVED_MAP_VIEW_MAX_CHANGED_METATILES;
-}
-
-static EWRAM_DATA bool8 sSkipSavedMapView = FALSE;
-
-// For MigrateSaveData: the next CONTINUE draws the map fresh instead of
-// restoring the saved map view.
-void SkipSavedMapView(void)
-{
-    sSkipSavedMapView = TRUE;
-}
 
 static void ClearSavedMapView(void)
 {
     CpuFill16(0, gSaveBlock1Ptr->mapView, sizeof(gSaveBlock1Ptr->mapView));
-}
-
-static void LoadSavedMapView(void)
-{
-    bool8 skip;
-    u8 yMode;
-    int i, j;
-    int x, y;
-    u16 *mapView;
-    int width;
-    mapView = gSaveBlock1Ptr->mapView;
-    skip = sSkipSavedMapView;
-    sSkipSavedMapView = FALSE;
-    if (!skip && !SavedMapViewIsEmpty() && SavedMapViewMatchesLayout())
-    {
-        width = gBackupMapLayout.width;
-        x = gSaveBlock1Ptr->pos.x;
-        y = gSaveBlock1Ptr->pos.y;
-        for (i = y; i < y + 14; i++)
-        {
-            if (i == y && i != 0)
-                yMode = 0;
-            else if (i == y + 13 && i != gMapHeader.mapLayout->height - 1)
-                yMode = 1;
-            else
-                yMode = 0xFF;
-
-            for (j = x; j < x + 15; j++)
-            {
-                if (!SkipCopyingMetatileFromSavedMap(&gBackupMapData[j + width * i], width, yMode))
-                    gBackupMapData[j + width * i] = *mapView;
-                mapView++;
-            }
-        }
-        for (j = x; j < x + 15; j++)
-        {
-            if (y != 0)
-                FixLongGrassMetatilesWindowTop(j, y - 1);
-            if (i < gMapHeader.mapLayout->height - 1)
-                FixLongGrassMetatilesWindowBottom(j, y + 13);
-        }
-        ClearSavedMapView();
-    }
 }
 
 void sub_80885C4(u8 a1)
@@ -944,21 +850,6 @@ void MapGridSetMetatileImpassabilityAt(int x, int y, bool32 impassable)
         else
             gBackupMapLayout.map[x + gBackupMapLayout.width * y] &= ~METATILE_COLLISION_MASK;
     }
-}
-
-static bool8 SkipCopyingMetatileFromSavedMap(u16* mapMetatilePtr, u16 mapWidth, u8 yMode)
-{
-    if (yMode == 0xFF)
-        return FALSE;
-
-    if (yMode == 0)
-        mapMetatilePtr -= mapWidth;
-    else
-        mapMetatilePtr += mapWidth;
-
-    if (IsLargeBreakableDecoration(*mapMetatilePtr & METATILE_ID_MASK, yMode) == TRUE)
-        return TRUE;
-    return FALSE;
 }
 
 static void CopyTilesetToVram(struct Tileset const *tileset, u16 numTiles, u16 offset)

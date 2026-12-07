@@ -24,10 +24,9 @@
 // porting/save_compat checks saves made by earlier releases on every build.
 //   0: saves made before versioning (up to v0.1.4 builds of 2026-12-06)
 //   1: FLAG_FORCED_CALL_ELM_SS_TICKET, FLAG_AUTO_RUN and
-//      FLAG_CRYSTAL_DECO_INITIALIZED moved off the phone's flags 0x20-0x22;
-//      the saved map view (old metatile ids) is dropped
-// Map art may change without a format bump: LoadSavedMapView (fieldmap.c)
-// also skips a saved view that no longer matches the map as built.
+//      FLAG_CRYSTAL_DECO_INITIALIZED moved off the phone's flags 0x20-0x22
+// Map art may change freely: CONTINUE never restores the saved map view
+// (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 #define SAVE_FORMAT_VERSION 1
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)

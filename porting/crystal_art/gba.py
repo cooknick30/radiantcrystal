@@ -22,7 +22,7 @@ NUM_TILES_IN_PRIMARY = 640
 NUM_PRIMARY_PALS = 7
 NUM_SECONDARY_PALS = 6
 MAX_SECONDARY_TILES = 1024 - 640
-LAYER_NORMAL, LAYER_COVERED = 0, 1
+LAYER_NORMAL, LAYER_COVERED, LAYER_SPLIT = 0, 1, 2
 
 
 def c5(rgb):
@@ -262,11 +262,14 @@ def build(out_dir, primary, metatiles, behaviors):
         return (NUM_TILES_IN_PRIMARY + t) | (h << 10) | (v << 11) | (pslot << 12)
 
     meta_out, attr_out = [], []
-    for (b, t), beh in zip(layers, behaviors):
+    for (b, t), beh, (_, top_im) in zip(layers, behaviors, metatiles):
         ents = [entry(s) for s in b]
         ents += [entry(s) for s in t] if t else [NUM_TILES_IN_PRIMARY] * 4
         meta_out.append(ents)
-        attr_out.append(beh | ((LAYER_COVERED if t else LAYER_NORMAL) << 12))
+        # a top layer marked 'above' (tree tips) draws over the player (split);
+        # any other top layer stays under objects (covered)
+        layer = LAYER_NORMAL if not t else LAYER_SPLIT if top_im is not None and top_im.info.get('above') else LAYER_COVERED
+        attr_out.append(beh | (layer << 12))
 
     if len(sec_tiles) > MAX_SECONDARY_TILES:
         raise TilesetTooBig(f'{out_dir}: {len(sec_tiles)} tiles > {MAX_SECONDARY_TILES}')

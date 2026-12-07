@@ -703,7 +703,12 @@ def not_water(c):
 # FireRed draws boulders and house-roof corners with a square of grass (Pallet's
 # pale grass on the roofs). Where Crystal stands them on dirt, sand or water
 # that square shows. ground_variants swaps the ground for what is around.
-PALE_GRASS = {(189, 238, 213), (139, 213, 189), (148, 222, 189)}
+PALE_GRASS = {(189, 238, 213), (139, 213, 189), (148, 222, 189), (115, 205, 164)}
+
+
+def is_sheet_grass(c):
+    """Exactly the grass colours of the building sheets: a green roof stays a roof."""
+    return tuple(c[:3]) in PALE_GRASS
 
 
 def is_grass(c):
@@ -803,4 +808,15 @@ def crystal_object(ground, colors, background=None):
                     c = p[x, y][:3]
                     o[x, y] = tuple(colors.get(c, c)) + (255,)
         return out, None
+    return f
+
+
+def above(rule):
+    """Draw the rule's top layer over the player (a tree tip in a walkable row)."""
+    def f(ctx):
+        b, t = rule(ctx)
+        if t is not None:
+            t = t.copy()
+            t.info['above'] = True
+        return b, t
     return f

@@ -41,20 +41,27 @@ def main():
         ts = tb.get(info)
         by_label[ts['label']] = ts
     changed = 0
+    edges = tb.edges()
     for lay in repo.layouts['layouts']:
         if not lay or lay.get('secondary_tileset') not in by_label:
             continue
         ts = by_label[lay['secondary_tileset']]
         W, H = lay['width'], lay['height']
-        for key, w, h in (('blockdata_filepath', W, H), ('border_filepath', lay.get('border_width', 2),
-                                                          lay.get('border_height', 2))):
+        ids = None
+        if lay['id'] in edges.grids and edges.grids[lay['id']][0] and edges.grids[lay['id']][1]:
+            ids = cm.variant_grid_in_context(ts, lay, edges, tb.base_of)
+        for k, (key, w, h) in enumerate((('blockdata_filepath', W, H), ('border_filepath', lay.get('border_width', 2),
+                                                                         lay.get('border_height', 2)))):
             path = repo.p(lay[key])
             data = open(path, 'rb').read()
             if len(data) != w * h * 2:
                 continue
             vals = struct.unpack('<%dH' % (w * h), data)
             grid = [list(vals[y * w:(y + 1) * w]) for y in range(h)]
-            new = cm.variant_grid(ts, grid)
+            if ids is not None:
+                new = [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, ids[k])]
+            else:
+                new = cm.variant_grid(ts, grid)
             out = struct.pack('<%dH' % (w * h), *[v for row in new for v in row])
             if out != data:
                 open(path, 'wb').write(out)

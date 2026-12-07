@@ -339,6 +339,19 @@ class Report:
         open(path, 'w').write('\n'.join(out))
 
 
+def variant_grid_in_context(ts, lay, edges, base_of):
+    """variant_grid for a whole layout, choosing variants with the border
+    blocks and connected maps around it in view. Returns (map grid, border)."""
+    first = NUM_METATILES_IN_PRIMARY + ts['nbase']
+    W, H = lay['width'], lay['height']
+    pad = edges.padded(lay['id'], base_of)
+    new = crystal_art.apply_variants(ts['base'], pad, first, ts.get('used'))
+    grid = crop(new, PAD, PAD, W, H)
+    bf = crystal_art.apply_variants(ts['base'], edges.border_field(lay['id']), first, ts.get('used'))
+    border = [[bf[PAD + r][PAD + c] for c in range(2)] for r in range(2)]
+    return grid, border
+
+
 def variant_grid(ts, grid):
     """Swap in the art's context variants (see porting/crystal_art/art.py).
 
@@ -350,6 +363,92 @@ def variant_grid(ts, grid):
     ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
     new = crystal_art.apply_variants(ts['base'], ids, first, ts.get('used'))
     return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
+
+
+PAD = 6   # even, so row and column parity are kept
+
+
+class EdgeContext:
+    """What lies around each layout in game: the connected maps and, elsewhere,
+    the 2x2 border blocks, as Crystal quadrant indices. Read once, before any
+    tileset or layout is rewritten, so every map.bin is decoded with the
+    variant table it was written with."""
+
+    def __init__(self, repo):
+        self.repo = repo
+        self.grids = {}          # layout label -> (base grid, border 2x2, secondary tileset)
+        for lay in repo.layouts['layouts']:
+            if not lay or not lay.get('secondary_tileset', '').startswith('gTileset_Crystal'):
+                continue
+            camel = lay['secondary_tileset'][len('gTileset_'):]
+            name = re.sub(r'(?<!^)(?=[A-Z])', '_', camel).lower()
+            vfile = repo.p('data/tilesets/secondary', name, 'variants.txt')
+            to_base = {}
+            if os.path.exists(vfile):
+                for line in open(vfile):
+                    if line.strip() and not line.startswith('#'):
+                        a, b = line.split()[:2]
+                        to_base[int(a, 16)] = int(b, 16)
+
+            def read(key, w, h):
+                data = open(repo.p(lay[key]), 'rb').read()
+                if len(data) != w * h * 2:
+                    return None
+                v = struct.unpack('<%dH' % (w * h), data)
+                return [[to_base.get(e & 0x3FF, e & 0x3FF) for e in v[y * w:(y + 1) * w]] for y in range(h)]
+            self.grids[lay['id']] = (read('blockdata_filepath', lay['width'], lay['height']),
+                                     read('border_filepath', 2, 2), lay['secondary_tileset'])
+        self.conns = {}
+        maps = {}
+        for m in os.listdir(repo.p('data/maps')):
+            f = repo.p('data/maps', m, 'map.json')
+            if os.path.exists(f):
+                j = json.load(open(f))
+                maps[j['id']] = j
+        for j in maps.values():
+            if j.get('layout') in self.grids:
+                self.conns[j['layout']] = [(c['direction'], c['offset'], maps[c['map']]['layout'])
+                                           for c in (j.get('connections') or []) if c.get('map') in maps]
+
+    def padded(self, lay_id, base_of):
+        """The layout's base grid with PAD cells of surroundings on every side.
+        base_of(secondary tileset label) is that tileset's Crystal base name;
+        a connected map on another Crystal tileset counts as border."""
+        g, border, ts = self.grids[lay_id]
+        H, W = len(g), len(g[0])
+        out = [[border[(y + 8) & 1][(x + 8) & 1] if border else 0 for x in range(-PAD, W + PAD)]
+               for y in range(-PAD, H + PAD)]
+        for d, off, other in self.conns.get(lay_id, []):
+            og, _, ots = self.grids.get(other, (None, None, None))
+            if not og or base_of(ots) != base_of(ts):
+                continue
+            oh, ow = len(og), len(og[0])
+            for y in range(-PAD, H + PAD):
+                for x in range(-PAD, W + PAD):
+                    if d == 'up' and y < 0:
+                        oy, ox = oh + y, x - off
+                    elif d == 'down' and y >= H:
+                        oy, ox = y - H, x - off
+                    elif d == 'left' and x < 0:
+                        oy, ox = y - off, ow + x
+                    elif d == 'right' and x >= W:
+                        oy, ox = y - off, x - W
+                    else:
+                        continue
+                    if 0 <= oy < oh and 0 <= ox < ow:
+                        out[y + PAD][x + PAD] = og[oy][ox]
+        for y in range(H):
+            out[y + PAD][PAD:PAD + W] = g[y]
+        return out
+
+    def border_field(self, lay_id):
+        """The border blocks tiled over a 2*PAD square (border row r on rows of parity r)."""
+        _, border, _ = self.grids[lay_id]
+        return [[border[y & 1][x & 1] for x in range(2 * PAD)] for y in range(2 * PAD)]
+
+
+def crop(grid, x0, y0, w, h):
+    return [row[x0:x0 + w] for row in grid[y0:y0 + h]]
 
 
 # ---------------------------------------------------------------------------
@@ -479,21 +578,39 @@ class TilesetBuilder:
 
     def _used_variants(self, label, base, old_variants):
         """(quadrant, variant name) pairs the layouts already on this tileset
-        pick, or None when no layout uses it yet (first conversion)."""
+        pick, seen with what surrounds them in game, or None when no layout
+        uses it yet (first conversion)."""
         lays = [l for l in self.repo.layouts['layouts'] if l and l.get('secondary_tileset') == label]
         if not lays:
             return None
+        edges = self.edges()
         used = set()
         for lay in lays:
-            for key, w, h in (('blockdata_filepath', lay['width'], lay['height']),
-                              ('border_filepath', lay.get('border_width', 2), lay.get('border_height', 2))):
-                data = open(self.repo.p(lay[key]), 'rb').read()
-                if len(data) != w * h * 2:
-                    continue
-                vals = struct.unpack('<%dH' % (w * h), data)
-                grid = [[old_variants.get(v & 0x3FF, v & 0x3FF) for v in vals[y * w:(y + 1) * w]] for y in range(h)]
-                used |= crystal_art.used_variants(base, grid)
+            if lay['id'] not in edges.grids or not edges.grids[lay['id']][0]:
+                continue
+            used |= crystal_art.used_variants(base, edges.padded(lay['id'], self.base_of))
+            if edges.grids[lay['id']][1]:
+                used |= crystal_art.used_variants(base, edges.border_field(lay['id']))
         return used
+
+    def edges(self):
+        if not hasattr(self, '_edges'):
+            self._edges = EdgeContext(self.repo)
+        return self._edges
+
+    def base_of(self, label):
+        """Crystal tileset base name ('johto', ...) of a converted secondary label."""
+        camel = label[len('gTileset_Crystal'):]
+        for base in sorted(self._known_bases(), key=len, reverse=True):
+            if camel.lower().startswith(base.replace('_', '')):
+                return base
+        return camel
+
+    def _known_bases(self):
+        if not hasattr(self, '_bases'):
+            spec = os.path.join(os.path.dirname(crystal_art.__file__), 'specs')
+            self._bases = [f[:-3] for f in os.listdir(spec) if f.endswith('.py')]
+        return self._bases
 
     def _behavior_values(self):
         if hasattr(self, '_bv'):

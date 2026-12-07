@@ -1,4 +1,5 @@
 #include "global.h"
+#include "follower.h"
 #include "daycare.h"
 #include "game_build.h"
 #include "constants/maps.h"
@@ -82,7 +83,7 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
     reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
     reflectionSprite->oam.paletteNum = CrystalDaycareReflectionObject(objectEvent)
-        ? sprite->oam.paletteNum : gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];
+        ? sprite->oam.paletteNum : Follower_GetReflectionPaletteNum(objectEvent, reflectionSprite->oam.paletteNum);
     reflectionSprite->usingSheet = TRUE;
     reflectionSprite->anims = gDummySpriteAnimTable;
     StartSpriteAnim(reflectionSprite, 0);
@@ -109,6 +110,8 @@ static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct 
     u16 bridgeReflectionVerticalOffsets[] = { 12, 28, 44 };
     sprite->data[2] = 0;
     if (CrystalDaycareReflectionObject(objectEvent)) return;
+    // The follower's reflection uses its own palette; while one is out, so does the player's.
+    if (Follower_IsFollowerObject(objectEvent) || (objectEvent->isPlayer && Follower_PaletteActive())) return;
     if (!GetObjectEventGraphicsInfo(objectEvent->graphicsId)->disableReflectionPaletteLoad && ((bridgeType = MetatileBehavior_GetBridgeType(objectEvent->previousMetatileBehavior)) || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior))))
     {
         sprite->data[2] = bridgeReflectionVerticalOffsets[bridgeType - 1];
@@ -171,7 +174,7 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
     else
     {
         reflectionSprite->oam.paletteNum = CrystalDaycareReflectionObject(objectEvent)
-            ? mainSprite->oam.paletteNum : gReflectionEffectPaletteMap[mainSprite->oam.paletteNum];
+            ? mainSprite->oam.paletteNum : Follower_GetReflectionPaletteNum(objectEvent, mainSprite->oam.paletteNum);
         reflectionSprite->oam.shape = mainSprite->oam.shape;
         reflectionSprite->oam.size = mainSprite->oam.size;
         reflectionSprite->oam.matrixNum = mainSprite->oam.matrixNum | ST_OAM_VFLIP;

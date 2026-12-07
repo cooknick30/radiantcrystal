@@ -11,7 +11,7 @@ Prints every break.
 """
 import json, struct, re, collections
 
-NEXT = {'T': 'U', 'U': 'LB', 'R': 'LB', 'L': 'U'}
+NEXT = {'T': 'U', 'U': 'LB', 'R': 'LB', 'L': 'UB'}   # L -> B: body then trunk (map edges)
 L = json.load(open('data/layouts/layouts.json'))['layouts']
 bad = collections.Counter(); pairs = 0
 for l in L:
@@ -46,6 +46,76 @@ for l in L:
                 below = nm(x, y + 1)
                 if not below or below[0] not in NEXT[a[0]]:
                     bad[(l['name'], 'column', x, y)] += 1
+# map edges: the border blocks and connected maps around each map
+import os
+names_of = {}
+
+
+def load(l):
+    camel = l['secondary_tileset'][16:]
+    d = 'data/tilesets/secondary/crystal_' + re.sub(r'(?<!^)(?=[A-Z])', '_', camel).lower() + '/variants.txt'
+    vt = {int(a, 16): (r[0] if r else '') for a, b, *r in [x.split() for x in open(d) if not x.startswith('#')]}
+
+    def grid(path, w, h):
+        g = open(path, 'rb').read()
+        if len(g) != w * h * 2:
+            return None
+        return [[vt.get(struct.unpack_from('<H', g, (y * w + x) * 2)[0] & 0x3FF, '') for x in range(w)] for y in range(h)]
+    return grid(l['blockdata_filepath'], l['width'], l['height']), grid(l['border_filepath'], 2, 2)
+
+
+def role(n):
+    return n[0] if re.fullmatch(r'[TULBR][LR]E?', n or '') else ''
+
+
+lay_by_id = {l['id']: l for l in L if l and l['secondary_tileset'].startswith('gTileset_Crystal')}
+maps = {}
+for m in os.listdir('data/maps'):
+    f = 'data/maps/%s/map.json' % m
+    if os.path.exists(f):
+        j = json.load(open(f))
+        if j.get('layout') in lay_by_id:
+            maps[j['id']] = j
+for mid, j in maps.items():
+    l = lay_by_id[j['layout']]
+    try:
+        g, border = load(l)
+    except OSError:
+        continue
+    if not g or not border:
+        continue
+    W, H = l['width'], l['height']
+    above = {x: border[1][x & 1] for x in range(W)}
+    below = {x: border[H & 1][x & 1] for x in range(W)}
+    for c in j.get('connections') or []:
+        o = maps.get(c['map'])
+        if not o or c['direction'] not in ('up', 'down'):
+            continue
+        ol = lay_by_id[o['layout']]
+        og, _ = load(ol)
+        if not og:
+            continue
+        for x in range(W):
+            ox = x - c['offset']
+            if 0 <= ox < ol['width']:
+                if c['direction'] == 'up':
+                    above[x] = og[-1][ox]
+                else:
+                    below[x] = og[0][ox]
+    for r in range(2):                                   # the border on its own
+        for cc in range(2):
+            a, b = role(border[r][cc]), role(border[1 - r][cc])
+            if a and b and b not in NEXT.get(a, ''):
+                bad[(l['name'], 'border', cc, r)] += 1
+    for x in range(W):
+        top, up = role(g[0][x]), role(above[x])
+        tipped = (above[x] or '').endswith('|tip' + g[0][x][1:2]) if top else False
+        if top and top not in 'TR' and not (top in 'UB' and tipped) and (not up or top not in NEXT.get(up, '')):
+            bad[(l['name'], 'edge top ' + (up or '-') + top, x, 0)] += 1
+        bot, dn = role(g[H - 1][x]), role(below[x])
+        if bot and bot != 'B' and (not dn or dn not in NEXT.get(bot, '')):
+            bad[(l['name'], 'edge bottom ' + bot + (dn or '-'), x, H - 1)] += 1
+
 # small trees: any metatile still built exactly like FireRed's hedge piece
 hedge = open('data/tilesets/primary/general/metatiles.bin', 'rb').read()[5 * 16:6 * 16]
 import glob

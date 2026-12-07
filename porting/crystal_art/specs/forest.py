@@ -31,9 +31,9 @@ RULES = {
     0x292: G(0x087), 0x296: G(0x087), 0x295: G(0x087),      # ledges
 }
 _SIDE = lambda cell: 'L' if cell.at(0, 0) in (0x280, 0x282) else 'R'  # noqa: E731
-VARIANTS = {q: (J.forest(TREES, {0x284, 0x287, 0x288}, _SIDE), J.FOREST_ART) for q in TREES}
+VARIANTS = {q: (J.forest(TREES, {0x284, 0x287}, _SIDE), J.FOREST_ART) for q in TREES}
 VARIANTS[0x284] = J.VARIANTS[0x282]
-J.add_canopy(VARIANTS, RULES, {0x284, 0x287, 0x288}, TREES, _SIDE)
+J.add_canopy(VARIANTS, RULES, {0x284, 0x287}, TREES, _SIDE)
 
 # ---- the Route 34 gatehouse at the forest's north end: Johto house kit ------
 from art import A, roof  # noqa: E402

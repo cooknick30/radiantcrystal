@@ -81,7 +81,8 @@ LIP = (0, 9, 16, 16)                                    # the lip of FireRed's l
 LIP_DOWN = piece(G(0x087), LIP, at=(0, 9))
 # thin vertical ledges: the rock faces of FireRed's cliff sides (0x85 / 0x84)
 LIP_LEFT = piece(G(0x085), (0, 0, 8, 16), at=(0, 0))    # face on the left
-LIP_RIGHT = piece(G(0x084), (8, 0, 16, 16), at=(8, 0))
+LIP_RIGHT = piece(G(0x086), (8, 0, 16, 16), at=(8, 0))    # face on the right: tiles downwards
+LIP_RIGHT_TOP = piece(G(0x084), (8, 0, 16, 16), at=(8, 0))   # its rounded top end
 RULES.update({
     0x2ED: over(PATH, LIP_DOWN),
     0x2E3: over(PATH, LIP_LEFT), 0x2E7: over(GRASS, LIP_LEFT),
@@ -342,6 +343,19 @@ def forest(trees, canopy, side_of=None):
         if cell.at(-dx, 0) not in trees:            # half a tree on its own
             return 'single'
         k, d, top_out = _column(cell, trees, dx)
+        bottom_out = cell.outside(0, d + 1)
+        if top_out or bottom_out:
+            # the forest runs on past the map edge (into the border blocks or the
+            # next map): roles follow the row's parity, U on even rows, L on odd,
+            # like the border blocks (row 0 U, row 1 L), so it joins seamlessly
+            role = 'B' if d == 0 and not bottom_out else ('U' if cell.y % 2 == 0 else 'L')
+            if k == 0 and not top_out:              # its top is inside the map
+                if role == 'L':
+                    role = 'T'
+                elif not (cell.at(0, -1) in canopy and cell.at(-dx, -1) in canopy):
+                    role = 'R'
+            edge = 'E' if role != 'T' and not cell.outside(dx, 0) and cell.at(dx, 0) not in trees else ''
+            return role + s + edge
         if k == 0 and d == 0 and (top_out or cell.at(0, -1) not in canopy or cell.at(-dx, -1) not in canopy):
             return 'single'                         # a one-row tree with no room for its tip
         if d == 0:
@@ -383,19 +397,23 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=()):
             if c2.at(0, 0) not in trees or c2.at(px, 0) not in trees or cell.at(px, 0) not in quads_set:
                 return name
             k, d, _ = _column(c2, trees, -px)
-            if d % 2 == 0 and d:                    # that column starts with its own tip
+            if c2.outside(0, d + 1):                # runs off the map bottom: row parity
+                if c2.y % 2:
+                    return name
+            elif d % 2 == 0 and d:                  # that column starts with its own tip
                 return name
             return '%s|tip%s' % ((name if keep else None) or '', s)
         art = dict(oart)
         for n, r in [(None, rules[q])] + (list(oart.items()) if keep else []):
             for s in 'LR':
-                art['%s|tip%s' % (n or '', s)] = over(r, tip[s])
+                art['%s|tip%s' % (n or '', s)] = above(over(r, tip[s]))
         variants[q] = (choose, art)
 
 
-from art import Cell  # noqa: E402
+from art import Cell, above  # noqa: E402
 
-CANOPY = {0x2CF, 0x282, 0x283, 0x284, 0x285, 0x281, 0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
+CANOPY = {0x2CF, 0x282, 0x283, 0x281,          # (not flowers: a tip would hide them)
+          0x2E1, 0x2E8, 0x2E9, 0x2F0, 0x2F2,
           0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x2E2, 0x2ED}
 VARIANTS[0x286] = (forest(TREES, CANOPY), FOREST_ART)
 VARIANTS[0x287] = (forest(TREES, CANOPY), FOREST_ART)
@@ -406,7 +424,7 @@ add_canopy(VARIANTS, RULES, CANOPY, TREES)
 # FireRed's sea rock (0x118) sits on a darker water square: lift it onto the sea.
 # Boulders (0x292-0x295) and roof corners carry a square of grass: on dirt or in
 # the sea they take that ground instead (art.ground_variants).
-from art import keep, not_water, ground_variants, not_grass  # noqa: E402
+from art import is_sheet_grass, keep, not_water, ground_variants, not_grass  # noqa: E402
 SEA = G(0x12B)
 RULES[0x28A] = over(SEA, keep(G(0x118), not_water))
 WATERY = {0x28B, 0x28A, 0x2DF, 0x2F5, 0x2F6, 0x2F8, 0x2F4, 0x2F7, 0x308, 0x309, 0x289}
@@ -416,7 +434,22 @@ BOULDER = {0x292, 0x293, 0x294, 0x295,                              # boulders,
 ROOF_CORNERS = {0x2D1, 0x2D2, 0x28C, 0x290, 0x2AE, 0x2B2, 0x2A3, 0x2A9, 0x2BA, 0x2BF,
                 # the Mart / Center fronts (template variants) have grass corners too
                 0x2AF, 0x2B0, 0x2B1, 0x2B3, 0x2A7, 0x29C, 0x29D, 0x2A0, 0x2A8, 0x2A2, 0x2AD, 0x2B4,
-                0x2A4, 0x297, 0x2DB, 0x2DD}                  # one-row roof middle, white fences
+                0x2A4}                                        # one-row roof middle
+BOULDER |= {0x297, 0x2DB, 0x2DD}                                      # white fences
 ground_variants(VARIANTS, RULES, BOULDER, [('sea', WATERY, SEA), ('dirt', DIRTY, DIRT)],
                 pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)
-ground_variants(VARIANTS, RULES, ROOF_CORNERS, [('dirt', DIRTY, DIRT)], grass=GRASS, grassy=GRASSY)
+ground_variants(VARIANTS, RULES, ROOF_CORNERS, [('dirt', DIRTY, DIRT)], grass=GRASS, grassy=GRASSY, pred=is_sheet_grass)
+
+
+# ---- thin vertical ledges: a rounded top end where the face starts ----------------
+RIGHT_LIPS = {0x2E6, 0x2EA, 0x2EF, 0x2F3}
+
+
+def _lip_top(cell):
+    return 'top' if cell.outside(0, -1) is False and cell.at(0, -1) not in RIGHT_LIPS else None
+
+
+for _q, _g in ((0x2E6, PATH), (0x2EA, GRASS)):
+    _old = VARIANTS.get(_q)
+    if _old is None:
+        VARIANTS[_q] = (_lip_top, {'top': over(_g, LIP_RIGHT_TOP)})

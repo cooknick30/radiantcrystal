@@ -385,6 +385,13 @@ def variant_grid(ts, grid):
 PAD = 6   # even, so row and column parity are kept
 
 
+class BorderQuad(int):
+    """A border-block square in a padded grid. It compares and hashes as its
+    quadrant index; choosers can tell it from a real map square (art drawn on
+    it, like a tree tip, would not show: every border square is the same)."""
+    border = True
+
+
 class EdgeContext:
     """What lies around each layout in game: the connected maps and, elsewhere,
     the 2x2 border blocks, as Crystal quadrant indices. Read once, before any
@@ -433,7 +440,7 @@ class EdgeContext:
         a connected map on another Crystal tileset counts as border."""
         g, border, ts = self.grids[lay_id]
         H, W = len(g), len(g[0])
-        out = [[border[(y + 8) & 1][(x + 8) & 1] if border else 0 for x in range(-PAD, W + PAD)]
+        out = [[BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0 for x in range(-PAD, W + PAD)]
                for y in range(-PAD, H + PAD)]
         for d, off, other in self.conns.get(lay_id, []):
             og, _, ots = self.grids.get(other, (None, None, None))
@@ -819,6 +826,24 @@ class TilesetBuilder:
             base = self.base_of(label)
             for i in ids:
                 need.setdefault(label, set()).add(('b', base, i))
+        # variants of one Crystal quadrant that come out drawn the same (a dirt
+        # rim hidden under a roof top, say) share one slot. Only squares that
+        # no connection ties to another tileset and no script pins, so a slot
+        # never has to show two different pictures, and only within one
+        # quadrant, so map.bin still reads back to the right Crystal square.
+        pinned_sq = {(l, ('b', self.base_of(l), i)) for l, ids in pins.items() for i in ids}
+        for label, items in need.items():
+            seen = {}
+            for q in sorted(items, key=lambda q: tuple(str(v) for v in q)):
+                if q[0] != 'v' or (label, q) in parent or (label, q) in pinned_sq:
+                    continue
+                (b, t), beh = self._art(label, q)
+                key = (q[1], q[2], beh, b.convert('RGBA').tobytes(),
+                       None if t is None else (t.convert('RGBA').tobytes(), bool(t.info.get('above'))))
+                if key in seen:
+                    parent[find((label, q))] = find((label, seen[key]))
+                else:
+                    seen[key] = q
         groups = {}
         for label, items in need.items():
             for q in items:

@@ -82,12 +82,29 @@ def _ends_box(box):
     return not last or re.search(r'[.!?…"\')]$|\\"$', last) is not None or _keeps_break(last)
 
 
-def _join(lines):
+# Word parts that never stand as half of a hyphenated compound.
+_PREFIXES = {'com', 'con', 'de', 'dis', 'en', 'ex', 'im', 'in', 'per', 'pre', 'pro', 're', 'un'}
+_SUFFIXES = {'ed', 'ence', 'ences', 'er', 'ers', 'est', 'ing', 'ings', 'less', 'lings', 'ly', 'ment',
+             'ments', 'ness', 'tion', 'tions'}
+
+
+def _join(lines, vocab):
     """Join a box's source lines into chunks that may be re-wrapped freely."""
     chunks, cur = [], ''
     for line in lines:
         line = line.strip()
-        if cur and not cur.endswith('-'):
+        if cur.endswith('-') and line[:1].isalpha():
+            # A word the Game Boy split across lines ("effec-" + "tive"): rejoin it,
+            # unless it reads as a real compound (both halves are words, the joined
+            # word never appears) such as "far-off".
+            head = re.search(r'([A-Za-z]+)-$', cur)
+            tail = re.match(r'[A-Za-z]+', line)
+            if head and tail and head.group(1)[-1:].isupper() == tail.group(0)[:1].isupper():
+                h, w = head.group(1).lower(), tail.group(0).lower()
+                if (h + '-' + w) not in vocab and ((h + w) in vocab or not (h in vocab and w in vocab)
+                                                   or h in _PREFIXES or w in _SUFFIXES):
+                    cur = cur[:-1]
+        elif cur and not cur.endswith('-'):
             cur += ' '
         cur += line
         if _keeps_break(line):
@@ -98,12 +115,20 @@ def _join(lines):
     return chunks
 
 
+def _words(chunk):
+    """Words to wrap, as (text, space before it). A hyphenated word may wrap after a hyphen."""
+    out = []
+    for word in chunk.split(' '):
+        parts = re.findall(r'[^-]+-|[^-]+$|-', word) if '-' in word and '{' not in word else [word]
+        for i, part in enumerate(p for p in parts if p):
+            out.append((part, i == 0))
+    return [(w, sp) for w, sp in out if w]
+
+
 def _wrap(chunk, limit):
-    words, lines, cur = chunk.split(' '), [], ''
-    for word in words:
-        if not word:
-            continue
-        cand = cur + ' ' + word if cur else word
+    lines, cur = [], ''
+    for word, space in _words(chunk):
+        cand = cur + (' ' if space and cur else '') + word
         if cur and width(cand) > limit:
             lines.append(cur)
             cur = word
@@ -113,7 +138,19 @@ def _wrap(chunk, limit):
     return lines
 
 
-def reflow(t, limit=BOX_WIDTH):
+def vocabulary(texts):
+    """Lower-case words (and one-line hyphenated compounds) used in texts, to tell a word
+    the Game Boy split across lines from a hyphenated one."""
+    words = set()
+    for t in texts:
+        t = re.sub(r'\\[nlp]|\{[^}]*\}', ' ', t)
+        words.update(w.lower() for w in re.findall(r'(?<![A-Za-z-])[A-Za-z]+(?![A-Za-z-])', t))
+        # hyphenated words written on one line are real compounds
+        words.update(w.lower() for w in re.findall(r'(?<![A-Za-z-])[A-Za-z]+-[A-Za-z]+(?![A-Za-z-])', t))
+    return words
+
+
+def reflow(t, limit=BOX_WIDTH, vocab=frozenset()):
     """Reflow every box of t to fill the message box."""
     boxes = []
     for box in t.split('\\p'):
@@ -127,7 +164,7 @@ def reflow(t, limit=BOX_WIDTH):
     for box in boxes:
         lines = re.split(r'\\[nl]', box)
         wrapped = []
-        for chunk in _join(lines):
+        for chunk in _join(lines, vocab):
             wrapped += _wrap(chunk, limit)
         text = ''
         for i, line in enumerate(wrapped):

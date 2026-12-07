@@ -1031,7 +1031,7 @@ def shore_variants(variants, rules, water, wet):
 
 
 # --- ceilings ---------------------------------------------------------------
-def ceiling(variants, rules, cap, h, skip=()):
+def ceiling(variants, rules, cap, h, skip=(), rows=None):
     """Crystal's back walls are one square tall, FireRed's two: the top row
     of a room shows the top h pixels of FireRed's upper wall piece cap (its
     white moulding) over whatever the square is, so the wall ends like a
@@ -1042,9 +1042,13 @@ def ceiling(variants, rules, cap, h, skip=()):
             b, t = rule(ctx)
             b = b.copy()
             c, ct = cap(ctx)
-            strip = c.convert('RGBA').crop((0, 0, 16, h))
+            full = c.convert('RGBA')
             if ct is not None:
-                strip.alpha_composite(ct.convert('RGBA').crop((0, 0, 16, h)))
+                full.alpha_composite(ct.convert('RGBA'))
+            # rows: the cap's rows to stack (a thinner moulding), else its top h
+            strip = Image.new('RGBA', (16, h))
+            for k, r in enumerate(rows if rows else range(h)):
+                strip.paste(full.crop((0, r, 16, r + 1)), (0, k))
             b.paste(strip, (0, 0))
             if t is not None:
                 t = t.copy()
@@ -1056,8 +1060,10 @@ def ceiling(variants, rules, cap, h, skip=()):
     for q in (set(rules) | set(variants)) - set(skip):
         oc, oart = variants.get(q, (None, {}))
 
-        def choose(cell, oc=oc, q=q):
+        def choose(cell, oc=oc, q=q, oart=oart):
             name = oc(cell) if oc else None
+            if name not in oart:    # a template square drawn as the base art
+                name = None
             # above: off the map, or the rooms' black border square (0x280)
             if not (cell.outside(0, -1) or cell.at(0, -1) == VOID) or q == VOID:
                 return name

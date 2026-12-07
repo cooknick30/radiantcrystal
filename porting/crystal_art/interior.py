@@ -80,6 +80,15 @@ def uncap(variants, quads_names, make):
         variants[q][1][name + '|ceil'] = make(a)
 
 
+def fit_rows(box, at_y):
+    """The rows of box (x0, y0, x1, y1) that object_on_wall keeps so the cut
+    fits between row at_y and the square's bottom (its top and bottom rows
+    kept, the middle sampled). field_effect.c's heal monitor sprite is cut
+    the same way (tools/fit_monitor.py)."""
+    rows = list(range(box[1], box[3]))
+    return _sample(rows, min(len(rows), 16 - at_y), 3, 3)
+
+
 def object_on_wall(bg, tl, tr, bl, br, box, at_y, half):
     """One half (0 left, 1 right) of a two-square-wide wall object cut from
     FireRed's 32x32 art (tl, tr, bl, br) by box (x0, y0, x1, y1) and drawn at
@@ -97,6 +106,12 @@ def object_on_wall(bg, tl, tr, bl, br, box, at_y, half):
             big.paste(rb, xy)
         x0, y0, x1, y1 = box
         cut = big.crop(box)
+        keep = fit_rows(box, at_y)
+        if len(keep) < y1 - y0:     # taller than the room left under the cap
+            short = Image.new('RGBA', (x1 - x0, len(keep)))
+            for k, r in enumerate(keep):
+                short.paste(cut.crop((0, r - y0, x1 - x0, r - y0 + 1)), (0, k))
+            cut = short
         wide = Image.new('RGBA', (32, 16))
         wide.paste(b, (0, 0))
         wide.paste(b, (16, 0))
@@ -159,7 +174,7 @@ class Wall:
     sink) into the same square, keeping its frame and dropping rows from its
     middle, so it shows whole instead of cut off by the room's top edge."""
 
-    def __init__(self, make, upper, lower, top=(0, 1, 2, 5), skirting=(24, 25, 29, 31)):
+    def __init__(self, make, upper, lower, top=(0, 2, 5), skirting=(24, 25, 29, 31)):
         self.make, self.upper, self.lower = make, upper, lower
         self.top, self.skirting = list(top), list(skirting)
 
@@ -281,6 +296,23 @@ def solid(color):
 
     def f(ctx):
         return Image.new('RGBA', (16, 16), tuple(color) + (255,)), None
+    return f
+
+
+def fit_under(rule, bg, top, head=3, tail=3):
+    """rule's 16 rows sampled into rows top..15 over bg's top rows: an object
+    on Crystal's one-square wall that would otherwise lose its top to the
+    ceiling moulding (art.ceiling)."""
+    from PIL import Image
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        if t is not None:
+            b.alpha_composite(t)
+        out, _ = _layers(bg, ctx)
+        for k, r in enumerate(_sample(list(range(16)), 16 - top, head, tail)):
+            out.paste(b.crop((0, r, 16, r + 1)), (0, top + k))
+        return out, None
     return f
 
 

@@ -68,4 +68,4 @@ F11 F12 F10 F13 F10 F15 F10 F16
 
 # the top row of the room ends in FireRed's wall moulding (art.ceiling)
 from art import ceiling  # noqa: E402
-ceiling(VARIANTS, RULES, H(0xF10), 4)
+ceiling(VARIANTS, RULES, H(0xF10), 3)

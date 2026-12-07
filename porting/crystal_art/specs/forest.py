@@ -47,3 +47,13 @@ RULES.update({
     0x2AB: A(_H, 0, 2), 0x2AC: A(_H, 2, 2), 0x2AD: A(_H, 1, 2), 0x2AF: A(_H, 3, 2),
     0x289: GRASS,
 })
+
+# ---- sign, thin rock ledges and the Ilex shrine ------------------------------
+from art import over, toponly  # noqa: E402
+RULES.update({
+    0x290: over(GRASS, toponly(G(0x003))),                   # sign
+    0x291: over(GRASS, J.LIP_LEFT), 0x294: over(GRASS, J.LIP_LEFT, J.LIP_DOWN),
+    0x298: over(GRASS, J.LIP_RIGHT), 0x299: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
+    0x293: GRASS, 0x297: GRASS,
+    0x2A0: roof(A(_H, 7, 0), colors=J.SHINGLE), 0x2A1: A(_H, 3, 1),   # shrine: a tiny wooden-roofed hut
+})

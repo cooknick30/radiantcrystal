@@ -56,6 +56,7 @@ class Context:
         if rule is None:
             return None
         self.covered += 1
+        self.tids = tids                # Crystal tiles of the quadrant (crystal_object)
         return self.render(rule)
 
     def render(self, rule):
@@ -372,25 +373,42 @@ def load_variants(base):
     return _variant_cache.get(base, {})
 
 
-def variant_table(base, nbase):
-    """[(base index, name, rule)] in metatile order, after the nbase quadrants."""
+def variant_table(base, nbase, used=None):
+    """[(base index, name, rule)] in metatile order, after the nbase quadrants.
+    With used (a set of (index, name)), only those variants."""
     out = []
     variants = load_variants(base)
     for idx in sorted(variants):
         _, names = variants[idx]
         for name in sorted(names):
-            out.append((idx, name, names[name]))
+            if used is None or (idx, name) in used:
+                out.append((idx, name, names[name]))
     return out
 
 
-def apply_variants(base, grid, first_id):
+def used_variants(base, grid):
+    """The (index, name) variants the choosers pick on grid (base indices)."""
+    variants = load_variants(base)
+    H, W = len(grid), len(grid[0]) if grid else 0
+    out = set()
+    for y in range(H):
+        for x in range(W):
+            v = variants.get(grid[y][x])
+            if v:
+                name = v[0](Cell(grid, W, H, x, y))
+                if name is not None and name in v[1]:
+                    out.add((grid[y][x], name))
+    return out
+
+
+def apply_variants(base, grid, first_id, used=None):
     """grid: rows of base metatile indices (0x280-based). Returns a new grid
     with variant ids; variant k of variant_table gets id first_id + k."""
     variants = load_variants(base)
     if not variants:
         return grid
     ids = {}
-    for k, (idx, name, _) in enumerate(variant_table(base, None)):
+    for k, (idx, name, _) in enumerate(variant_table(base, None, used)):
         ids[(idx, name)] = first_id + k
     H, W = len(grid), len(grid[0])
     out = [row[:] for row in grid]
@@ -652,3 +670,137 @@ def SMALL_TREE(ctx):
                 k = 1
             p[x, y] = shade[k]
     return im, None
+
+
+def keep(rule, pred):
+    """The rule's pixels (both layers flattened) for which pred((r, g, b)) holds;
+    the rest transparent. For lifting an object off its ground."""
+    def f(ctx):
+        b, t = rule(ctx)
+        im = b.convert('RGBA').copy()
+        if t is not None:
+            im.alpha_composite(t.convert('RGBA'))
+        p = im.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][3] < 128 or not pred(p[x, y][:3]):
+                    p[x, y] = (0, 0, 0, 0)
+        return im, None
+    return f
+
+
+def not_grass(c):
+    r, g, b = c
+    return not (g > r + 20 and g >= b)
+
+
+def not_water(c):
+    r, g, b = c
+    return b - r < 40
+
+
+# ---- objects that carry their own ground ------------------------------------------
+# FireRed draws boulders and house-roof corners with a square of grass (Pallet's
+# pale grass on the roofs). Where Crystal stands them on dirt, sand or water
+# that square shows. ground_variants swaps the ground for what is around.
+PALE_GRASS = {(189, 238, 213), (139, 213, 189), (148, 222, 189)}
+
+
+def is_grass(c):
+    r, g, b = c[:3]
+    return tuple(c[:3]) in PALE_GRASS or (g > r + 20 and g >= b)
+
+
+def reground(rule, ground, pred=is_grass):
+    """rule with every pixel for which pred holds taken from ground instead."""
+    def f(ctx):
+        b, t = rule(ctx)
+        gb, _ = ground(ctx)
+        im = b.convert('RGBA').copy()
+        p, g = im.load(), gb.convert('RGBA').load()
+        for y in range(16):
+            for x in range(16):
+                if pred(p[x, y]):
+                    p[x, y] = g[x, y]
+        if t is not None:
+            t = t.convert('RGBA').copy()
+            q = t.load()
+            for y in range(16):
+                for x in range(16):
+                    if q[x, y][3] >= 128 and pred(q[x, y]):
+                        q[x, y] = (0, 0, 0, 0)
+        return im, t
+    return f
+
+
+def ground_variants(variants, rules, quads, grounds, grass=None, pred=is_grass, grassy=()):
+    """grounds: [(name, quad set, ground rule)], tried in order: a quadrant
+    whose 8 neighbours touch one of those quads (water first, say) or are
+    has more of that ground than of grassy quads around it gets that ground. Keeps existing variants; with grass, the
+    plain rule's own grass becomes that ground too (Pallet's pale grass)."""
+    for q in quads:
+        if q not in rules:
+            continue
+        if grass is not None:
+            rules[q] = reground(rules[q], grass, pred)
+        old = variants.get(q)
+        oc, oart = old if old else (None, {})
+
+        def choose(cell, oc=oc):
+            name = oc(cell) if oc else None
+            around = [cell.at(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                      if (dx or dy) and not cell.outside(dx, dy)]
+            for gname, gset, _ in grounds:
+                if gname == 'sea':
+                    hit = any(v in gset for v in around)
+                else:
+                    nd, ng = sum(v in gset for v in around), sum(v in grassy for v in around)
+                    hit = nd > ng or (grassy and ng == 0)    # no grass around at all: not grass
+                if hit:
+                    return gname if name is None else '%s|%s' % (name, gname)
+            return name
+        art = dict(oart)
+        for gname, _, grule in grounds:
+            art[gname] = reground(rules[q], grule, pred)
+            for n, r in oart.items():
+                art['%s|%s' % (n, gname)] = reground(r, grule, pred)
+        variants[q] = (choose, art)
+
+
+
+def crystal_object(ground, colors, background=None):
+    """Crystal's own drawing of the quadrant (its GBC tiles), recoloured with
+    colors {gbc rgb8: rgb8} and set on ground: the GBC background around the
+    object (pixels of the background colours reachable from the square's
+    edge) shows ground instead."""
+    def f(ctx):
+        ts = ctx.c.tileset('TILESET_' + ctx.base.upper())
+        palmap = ts['palmap']
+        names = ctx.c.PAL_NAMES
+        im = Image.new('RGBA', (16, 16))
+        p = im.load()
+        for i, tid in enumerate(ctx.tids):
+            px = ctx.c.tile_pixels(ts, tid) or [[0] * 8 for _ in range(8)]
+            pal = ctx.gbc_pals[palmap[tid] if tid < len(palmap) and palmap[tid] in ctx.gbc_pals else names[0]]
+            for y in range(8):
+                for x in range(8):
+                    r, g, b = pal[px[y][x]]
+                    p[(i % 2) * 8 + x, (i // 2) * 8 + y] = (r * 255 // 31, g * 255 // 31, b * 255 // 31, 255)
+        bg = background or set()
+        seen, todo = set(), [(x, y) for x in range(16) for y in (0, 15)] + [(x, y) for y in range(16) for x in (0, 15)]
+        while todo:
+            x, y = todo.pop()
+            if (x, y) in seen or not (0 <= x < 16 and 0 <= y < 16) or p[x, y][:3] not in bg:
+                continue
+            seen.add((x, y))
+            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        gb, _ = ground(ctx)
+        out = gb.convert('RGBA').copy()
+        o = out.load()
+        for y in range(16):
+            for x in range(16):
+                if (x, y) not in seen:
+                    c = p[x, y][:3]
+                    o[x, y] = tuple(colors.get(c, c)) + (255,)
+        return out, None
+    return f

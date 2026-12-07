@@ -400,3 +400,23 @@ CANOPY = {0x2CF, 0x282, 0x283, 0x284, 0x285, 0x281, 0x2E1, 0x2E8, 0x2E9, 0x2F0, 
 VARIANTS[0x286] = (forest(TREES, CANOPY), FOREST_ART)
 VARIANTS[0x287] = (forest(TREES, CANOPY), FOREST_ART)
 add_canopy(VARIANTS, RULES, CANOPY, TREES)
+
+
+# ---- rocks, boulders and roof corners on the ground around them ------------------
+# FireRed's sea rock (0x118) sits on a darker water square: lift it onto the sea.
+# Boulders (0x292-0x295) and roof corners carry a square of grass: on dirt or in
+# the sea they take that ground instead (art.ground_variants).
+from art import keep, not_water, ground_variants, not_grass  # noqa: E402
+SEA = G(0x12B)
+RULES[0x28A] = over(SEA, keep(G(0x118), not_water))
+WATERY = {0x28B, 0x28A, 0x2DF, 0x2F5, 0x2F6, 0x2F8, 0x2F4, 0x2F7, 0x308, 0x309, 0x289}
+DIRTY = {0x281, 0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x307, 0x296, 0x298, 0x299, 0x2E0, 0x2E3, 0x2E6, 0x2EC, 0x2EF}
+BOULDER = {0x292, 0x293, 0x294, 0x295,                              # boulders,
+           0x2FC, 0x2FB, 0x2FD, 0x302, 0x2FF, 0x2FE, 0x300, 0x301, 0x303, 0x305, 0x304}   # cliffs
+ROOF_CORNERS = {0x2D1, 0x2D2, 0x28C, 0x290, 0x2AE, 0x2B2, 0x2A3, 0x2A9, 0x2BA, 0x2BF,
+                # the Mart / Center fronts (template variants) have grass corners too
+                0x2AF, 0x2B0, 0x2B1, 0x2B3, 0x2A7, 0x29C, 0x29D, 0x2A0, 0x2A8, 0x2A2, 0x2AD, 0x2B4,
+                0x2A4, 0x297, 0x2DB, 0x2DD}                  # one-row roof middle, white fences
+ground_variants(VARIANTS, RULES, BOULDER, [('sea', WATERY, SEA), ('dirt', DIRTY, DIRT)],
+                pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)
+ground_variants(VARIANTS, RULES, ROOF_CORNERS, [('dirt', DIRTY, DIRT)], grass=GRASS, grassy=GRASSY)

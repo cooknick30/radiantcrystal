@@ -253,14 +253,14 @@ Text_Pokegear_Mom_RootingForYou:
 
 PhoneScript_Elm::
 	phone_goto_if_set FLAG_SHOWED_TOGEPI_TO_ELM, PhoneScript_Elm_Discovery
-	phone_goto_if_unset FLAG_GOT_ELMS_EGG, PhoneScript_Elm_SkipEggCheck
+	phone_goto_if_unset FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, PhoneScript_Elm_SkipEggCheck
 	phone_goto_if_set FLAG_HATCHED_ELMS_EGG, PhoneScript_Elm_EggHatched
 PhoneScript_Elm_SkipEggCheck:
-	phone_goto_if_set FLAG_GOT_ELMS_EGG, PhoneScript_Elm_EggUnhatched
+	phone_goto_if_set FLAG_GOT_TOGEPI_EGG_FROM_ELMS_AIDE, PhoneScript_Elm_EggUnhatched
 	phone_goto_if_set FLAG_ELM_CALLED_ABOUT_ASSISTANT_IN_VIOLET, PhoneScript_Elm_SeeAssistant
 	phone_goto_if_set FLAG_GAVE_MYSTERY_EGG_TO_ELM, PhoneScript_Elm_CheckingEgg
 	phone_goto_if_set FLAG_ELM_CALLED_ABOUT_STOLEN_MON, PhoneScript_Elm_MonWasStolen
-	phone_goto_if_set FLAG_RECEIVED_MYSTERY_EGG, PhoneScript_Elm_SawMrPokemon
+	phone_goto_if_set FLAG_GOT_MYSTERY_EGG_FROM_MR_POKEMON, PhoneScript_Elm_SawMrPokemon
 	phone_stdcall Text_Pokegear_Elm_Start
 	phone_end
 
@@ -371,8 +371,9 @@ Route30_Text_ElmCall:
 VioletCity_PhoneScript_ElmCall::
 	phone_stdcall VioletCity_Text_ElmCall
 	phone_setflag FLAG_ELM_CALLED_ABOUT_ASSISTANT_IN_VIOLET
-	phone_setflag FLAG_HIDE_NEW_BARK_TOWN_ELMS_LAB_AIDE
-	phone_clearflag FLAG_HIDE_VIOLET_CITY_POKEMON_CENTER_1F_ELMS_AIDE
+	@ Crystal's object flags: the aide leaves the lab for the Violet Pokémon Center
+	phone_setflag FLAG_ELMS_AIDE_IN_LAB
+	phone_clearflag FLAG_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
 	phone_end
 
 VioletCity_Text_ElmCall:

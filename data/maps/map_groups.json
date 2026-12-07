@@ -764,8 +764,7 @@
     "KarensRoom",
     "LancesRoom",
     "HallOfFame",
-    "FastShip1F",
-    "FastShipB1F"
+    "FastShip1F"
   ],
   "gMapGroup_CrystalPort2": [
     "BillsOlderSistersHouse",
@@ -894,8 +893,7 @@
     "CeruleanGymBadgeSpeechHouse",
     "CeruleanMart",
     "CeruleanPokecenter1F",
-    "CeruleanPoliceStation",
-    "CeruleanTradeSpeechHouse"
+    "CeruleanPoliceStation"
   ],
   "gMapGroup_CrystalPort3": [
     "Route24",
@@ -915,6 +913,8 @@
     "LavenderSpeechHouse",
     "LavRadioTower1F",
     "MrFujisHouse",
-    "SoulHouse"
+    "SoulHouse",
+    "FastShipB1F",
+    "CeruleanTradeSpeechHouse"
   ]
 }

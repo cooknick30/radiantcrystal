@@ -246,6 +246,7 @@ def close_menus(e):
 def scene_party_menu(e):
     """FOLLOW and STOP FOLLOW through the real menus, then talk to the follower."""
     warp(e, 'MAP_ROUTE29', 50, 8)
+    script(e, '\tsetvar VAR_FOLLOWER_STATE, 0\n')
     open_party_menu(e)
     acts = choose_party_action(e, 1, MENU_FOLLOW)
     e.f(40)

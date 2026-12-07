@@ -58,3 +58,38 @@ RULES.update({
 # the top row of the room ends in FireRed's wall moulding (art.ceiling)
 from art import ceiling  # noqa: E402
 ceiling(VARIANTS, RULES, L(0x069), 5)
+
+# ---- Dragon Shrine: FireRed's Pokémon League (Lance's) orange walls with
+# lamps and blue plank floor; it was left in Crystal's own art
+from interior import boxes  # noqa: E402
+_PL = FR('frlg_pokemon_league.png')
+_FLOOR = _PL(0x2B1)
+_M1, _M2, _M3 = (232, 216, 176), (200, 176, 128), (120, 96, 64)
+
+
+def _mat(corner):
+    """A pale round prayer mat, 2x2 squares; corner is TL, TR, BL or BR."""
+    r = []
+    for y in range(16):
+        # rounded outline: inset 4..0 px over the first rows of the mat
+        inset = max(0, 4 - y) if corner[0] == 'T' else max(0, y - 11)
+        x0, x1 = (2 + inset, 15) if corner[1] == 'L' else (0, 13 - inset)
+        r.append((x0, y if corner[0] == 'B' or y >= 2 else 2, x1, y, _M1))
+    edge = [(r[0][0], 2, r[0][2], 2, _M3)] if corner[0] == 'T' else [(r[-1][0], 13, r[-1][2], 13, _M3)]
+    body = [(x0, y0, x1, y1, c) for x0, y0, x1, y1, c in r if (corner[0] == 'T' and y1 >= 2) or (corner[0] == 'B' and y1 <= 13)]
+    return boxes(_FLOOR, body + edge)
+
+
+RULES.update({
+    0x2B5: _FLOOR, 0x2D2: _FLOOR, 0x2D3: _FLOOR,
+    0x2CE: _mat('TL'), 0x2CF: _mat('TR'), 0x2D0: _mat('BL'), 0x2D1: _mat('BR'),
+})
+for _q in (0x2A9, 0x2AA, 0x2C2, 0x2C3, 0x2B1, 0x2B2):
+    RULES[_q] = _PL(0x284)
+RULES[0x2BE], RULES[0x2BF] = _PL(0x285), _PL(0x287)          # lamps
+for _q in (0x2AB, 0x2AC, 0x2C0, 0x2C1, 0x2C4, 0x2C5, 0x2B3, 0x2B4):
+    RULES[_q] = _PL(0x29E)
+for _q in range(0x2B6, 0x2BE):
+    RULES[_q] = _PL(0x29F)                                   # side walls
+for _q in range(0x2C6, 0x2CE):
+    RULES[_q] = _PL(0x29F)

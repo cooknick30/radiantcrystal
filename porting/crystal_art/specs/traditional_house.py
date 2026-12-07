@@ -35,3 +35,61 @@ RULES.update({
     0x2A5: FR('frlg_building.png')(0x017),
     0x2A1: H(0x128), 0x2A0: H(0x129), 0x29F: H(0x130), 0x298: H(0x131),
 })
+
+# ---- Route 39 Barn and the Wise Trio's room: a wooden stable --------------
+# Both use Crystal's wood floor, plank wall and rail fence (0x2A8); FireRed's
+# teal house wall and parquet made them read as an empty house.
+from art import G  # noqa: E402
+from interior import tone, boxes  # noqa: E402
+
+_STRAW = G(0x0D9)
+_PLANKS = tone(FR('frlg_ss_anne.png')(0x299), (56, 32, 16), (176, 120, 64))
+_BARN_WALL = boxes(_PLANKS, [(0, 14, 15, 15, (40, 24, 8))])
+_DK, _MD, _LT = (88, 56, 24), (152, 104, 48), (208, 160, 96)
+_FENCE = boxes(_STRAW, [
+    (0, 4, 15, 4, _LT), (0, 5, 15, 6, _MD), (0, 7, 15, 7, _DK),          # upper rail
+    (0, 10, 15, 10, _LT), (0, 11, 15, 12, _MD), (0, 13, 15, 13, _DK),    # lower rail
+    (2, 2, 4, 14, _MD), (2, 2, 4, 2, _LT), (2, 14, 4, 14, _DK), (5, 3, 5, 14, _DK),
+    (10, 2, 12, 14, _MD), (10, 2, 12, 2, _LT), (10, 14, 12, 14, _DK), (13, 3, 13, 14, _DK),
+])
+RULES[0x2A8] = _FENCE
+
+
+def _stable(cell):
+    return 'barn' if any(0x2A8 in row for row in cell.grid) else None
+
+
+VARIANTS[0x281] = (_stable, {'barn': _BARN_WALL})
+VARIANTS[0x283] = (_stable, {'barn': _STRAW})
+VARIANTS[0x28B] = (_stable, {'barn': _STRAW})
+VARIANTS[0x2A6] = (_stable, {'barn': H(0x147)})               # side exit
+VARIANTS[0x2A7] = (_stable, {'barn': H(0x147)})
+
+# ---- the back wall: FireRed's house wall with the moulding (as house.py) ---
+# Crystal's cabinets, wardrobe and radio stand on the wall row and the plank
+# strip in front of it; they were drawn as teal wall blocks.
+from art import ceiling  # noqa: E402
+from interior import Wall, uncap  # noqa: E402
+
+_W = Wall(H, 0x09B, 0x0A3)
+_PLAIN = _W.plain()
+_BOOK_L, _BOOK_R = _W.obj(0x0AC, 0x0B4, standing=True), _W.obj(0x0AD, 0x0B5, standing=True)
+RULES.update({
+    0x281: _PLAIN,
+    0x29B: _BOOK_L, 0x29C: _BOOK_R, 0x2A9: _BOOK_R,          # cabinets / wardrobe
+    0x29D: H(0x11C), 0x29E: H(0x11D), 0x2AA: H(0x11C), 0x2AB: H(0x11D),
+    0x282: H(0x288),                                         # radio: FireRed's TV
+    0x2A3: _BOOK_R,                                          # Kurt's wide cabinet
+    0x29F: _W.obj(0x0B9, 0x0C1), 0x2A0: _W.obj(0x0B9, 0x0C1),   # pictures
+})
+VARIANTS[0x2A3] = (lambda cell: 'left' if cell.at(1, 0) == 0x2A3 else None, {'left': _BOOK_L})
+VARIANTS[0x29E] = (lambda cell: 'left' if cell.at(1, 0) == 0x29E else None, {'left': H(0x11C)})
+# the Dance Theater's stage: planks ending in a dark lip with posts
+_LIP = [(0, 9, 15, 9, (232, 200, 144)), (0, 10, 15, 15, (88, 56, 32)), (0, 15, 15, 15, (56, 32, 16)),
+        (1, 10, 2, 14, (160, 112, 64)), (9, 10, 10, 14, (160, 112, 64))]
+RULES[0x2AF] = H(0x109)
+RULES[0x2B1] = boxes(H(0x109), _LIP)
+RULES[0x2B2] = boxes(H(0x109), _LIP[:1] + [(0, 10, 15, 12, (160, 112, 64)), (0, 13, 15, 15, (120, 80, 40))])
+VARIANTS[0x29C] = (lambda cell: 'left' if cell.at(1, 0) == 0x2A9 else None, {'left': _BOOK_L})
+ceiling(VARIANTS, RULES, _PLAIN, 4)
+VARIANTS[0x281][1]['barn|ceil'] = _BARN_WALL

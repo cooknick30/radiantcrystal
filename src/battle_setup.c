@@ -1556,16 +1556,53 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void)
         return ReturnEmptyStringIfNull(sTrainerBIntroSpeech);
 }
 
+// Easter egg: one Johto gym leader per save opens their defeat speech with
+// this line. Which one is fixed by the save's trainer ID (random at new game),
+// so it never changes for that save and needs no extra save data.
+static const u8 sText_HolyCannoli[] = _("Holy cannoli! You really\nglazed my buttcheeks!\p");
+
+static const u16 sCannoliGymLeaders[NUM_BADGES] =
+{
+    TRAINER_FALKNER,
+    TRAINER_BUGSY,
+    TRAINER_WHITNEY,
+    TRAINER_MORTY,
+    TRAINER_CHUCK,
+    TRAINER_JASMINE_JASMINE1,
+    TRAINER_PRYCE,
+    TRAINER_CLAIR,
+};
+
+u8 GetCannoliGymLeaderIndex(void)
+{
+    const u8 *id = gSaveBlock2Ptr->playerTrainerId;
+    return (id[0] ^ id[1] ^ id[2] ^ id[3]) % NUM_BADGES;
+}
+
+static bool8 IsCannoliGymLeaderBattle(void)
+{
+    u8 i = GetCannoliGymLeaderIndex();
+
+    // Only the first win, while that gym's badge is not yet set.
+    return gTrainerBattleOpponent_A == sCannoliGymLeaders[i]
+        && !(gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+        && !FlagGet(FLAG_BADGE01_GET + i);
+}
+
 const u8 *GetTrainerALoseText(void)
 {
     const u8 *string;
+    u8 *dest = gStringVar4;
 
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
         string = GetSecretBaseTrainerLoseText();
     else
         string = sTrainerADefeatSpeech;
 
-    StringExpandPlaceholders(gStringVar4, ReturnEmptyStringIfNull(string));
+    if (IsCannoliGymLeaderBattle())
+        dest = StringCopy(dest, sText_HolyCannoli);
+
+    StringExpandPlaceholders(dest, ReturnEmptyStringIfNull(string));
     return gStringVar4;
 }
 

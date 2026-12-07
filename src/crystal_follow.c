@@ -51,6 +51,12 @@ void Crystal_StartFollow(void)
     gTasks[taskId].tCount = 0;
 }
 
+// While someone follows the player, the following Pokémon stays in its ball.
+bool8 Crystal_IsFollowActive(void)
+{
+    return FindTaskIdByFunc(Task_CrystalFollow) != 0xFF;
+}
+
 void Crystal_StopFollow(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_CrystalFollow);

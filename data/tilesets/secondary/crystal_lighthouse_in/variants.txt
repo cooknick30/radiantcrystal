@@ -1,10 +1,8 @@
 # variant metatile -> Crystal quadrant metatile, name (porting/crystal_art)
 2C2 299 face
-2C3 29C face
-2C4 29D face
-2C5 2A1 face
-2C6 2A6 face
-2C7 2A8 face
-2C8 2A9 face
-2C9 2AE face
-2CA 2AF face
+2C3 29D face
+2C4 2A1 face
+2C5 2A8 face
+2C6 2A9 face
+2C7 2AE face
+2C8 2AF face

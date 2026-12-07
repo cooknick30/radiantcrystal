@@ -1,4 +1,5 @@
 #include "global.h"
+#include "follower.h"
 #include "daycare.h"
 #include "game_build.h"
 #include "malloc.h"
@@ -121,7 +122,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[10];
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -404,6 +405,11 @@ static void CursorCb_Trade1(u8);
 static void CursorCb_Trade2(u8);
 static void CursorCb_Toss(u8);
 static void CursorCb_FieldMove(u8);
+static void CursorCb_Follow(u8);
+
+static const u8 sText_Follow[] = _("FOLLOW");
+static const u8 sText_StopFollow[] = _("STOP FOLLOW");
+static const u8 sText_BackInBall[] = _("{STR_VAR_1} went back into its\nPOKé BALL.{PAUSE_UNTIL_PRESS}");
 static bool8 SetUpFieldMove_Surf(void);
 static bool8 SetUpFieldMove_Fly(void);
 static bool8 SetUpFieldMove_Waterfall(void);
@@ -2556,6 +2562,10 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
+    if (mons == gPlayerParty && !InBattlePike() && !InMultiPartnerRoom() && Follower_CanFollow(&mons[slotId]))
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions,
+                     Follower_IsEnabledFor(&mons[slotId]) ? MENU_STOP_FOLLOW : MENU_FOLLOW);
+
     if (!InBattlePike())
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
@@ -3551,6 +3561,29 @@ static void CursorCb_Store(u8 taskId)
 }
 
 // Register mon for the Trading Board in Union Room
+// FOLLOW / STOP FOLLOW: pick which party Pokémon walks behind the player.
+static void CursorCb_Follow(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    if (Follower_IsEnabledFor(mon))
+    {
+        Follower_Stop();
+        GetMonNickname(mon, gStringVar1);
+        StringExpandPlaceholders(gStringVar4, sText_BackInBall);
+    }
+    else
+    {
+        Follower_SetMon(mon);
+        Follower_GetFollowText(mon);
+    }
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+}
+
 static void CursorCb_Register(u8 taskId)
 {
     u16 species2 = GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_SPECIES2);

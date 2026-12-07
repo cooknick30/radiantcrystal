@@ -50,6 +50,16 @@ u8 CrystalPrepareFishingEncounter(u8 rod);
 u16 GetLocalWildMon(bool8 *isWaterMon);
 u16 GetLocalWaterMon(void);
 bool8 UpdateRepelCounter(void);
+
+// VAR_REPEL_STEP_COUNT holds the steps left in its low byte and which Repel
+// is active (1 Repel, 2 Super Repel, 3 Max Repel, 0 unknown) in its high
+// byte, so the wore-off prompt can offer the same kind again. It is zero
+// whenever no Repel is active.
+#define REPEL_STEPS(var)        ((var) & 0xFF)
+#define REPEL_KIND(var)         ((var) >> 8)
+#define REPEL_VAR(kind, steps)  (((kind) << 8) | ((steps) & 0xFF))
+u16 RepelKindFromItem(u16 itemId);
+void UseRepelFromField(void);
 u16 GetMapWildMonFromIndex(u8, u8, u8);
 u8 ChooseWildMonIndex_Land(void);
 u8 ChooseWildMonLevelWithAbility(const struct WildPokemon *wildPokemon, bool8 useAbility);

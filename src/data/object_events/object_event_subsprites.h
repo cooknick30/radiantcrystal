@@ -278,6 +278,105 @@ const struct SubspriteTable gObjectEventSpriteOamTables_32x32[] = {
     {2, gObjectEventSpriteOamTable_32x32_4}
 };
 
+// Crystal's big dolls cover the 2x2 tiles above and to the right of their object
+// (which sits on the bottom-left one), not centred on it like other 32x32 objects,
+// so they fit in the room's corner instead of poking out past the wall.
+const struct Subsprite gObjectEventSpriteOamTable_BigDoll_0[] = {
+    {
+        .x = -8, 
+        .y = -16, 
+        .shape = SPRITE_SHAPE(32x32), 
+        .size = SPRITE_SIZE(32x32), 
+        .tileOffset = 0, 
+        .priority = 2
+    }
+};
+
+const struct Subsprite gObjectEventSpriteOamTable_BigDoll_1[] = {
+    {
+        .x = -8, 
+        .y = -16, 
+        .shape = SPRITE_SHAPE(32x32), 
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 0, 
+        .priority = 1
+    }
+};
+
+const struct Subsprite gObjectEventSpriteOamTable_BigDoll_2[] = {
+    {
+        .x = -8, 
+        .y = -16, 
+        .shape = SPRITE_SHAPE(32x16), 
+        .size = SPRITE_SIZE(32x16), 
+        .tileOffset = 0, 
+        .priority = 2
+    },
+    {
+        .x = -8, 
+        .y = 0, 
+        .shape = SPRITE_SHAPE(32x8), 
+        .size = SPRITE_SIZE(32x8), 
+        .tileOffset = 8, 
+        .priority = 2
+    },
+    {
+        .x = -8, 
+        .y = 8, 
+        .shape = SPRITE_SHAPE(32x8), 
+        .size = SPRITE_SIZE(32x8), 
+        .tileOffset = 12, 
+        .priority = 3
+    }
+};
+
+const struct Subsprite gObjectEventSpriteOamTable_BigDoll_3[] = {
+    {
+        .x = -8, 
+        .y = -16, 
+        .shape = SPRITE_SHAPE(32x16), 
+        .size = SPRITE_SIZE(32x16), 
+        .tileOffset = 0, 
+        .priority = 2
+    },
+    {
+        .x = -8, 
+        .y = 0, 
+        .shape = SPRITE_SHAPE(32x16), 
+        .size = SPRITE_SIZE(32x16),
+        .tileOffset = 8, 
+        .priority = 3
+    }
+};
+
+const struct Subsprite gObjectEventSpriteOamTable_BigDoll_4[] = {
+    {
+        .x = -8, 
+        .y = -16, 
+        .shape = SPRITE_SHAPE(32x16), 
+        .size = SPRITE_SIZE(32x16),
+        .tileOffset = 0, 
+        .priority = 1
+    },
+    {
+        .x = -8, 
+        .y = 0, 
+        .shape = SPRITE_SHAPE(32x16), 
+        .size = SPRITE_SIZE(32x16),
+        .tileOffset = 8, 
+        .priority = 3
+    }
+};
+
+const struct SubspriteTable gObjectEventSpriteOamTables_BigDoll[] = {
+    {0, NULL},
+    {1, gObjectEventSpriteOamTable_BigDoll_0},
+    {1, gObjectEventSpriteOamTable_BigDoll_1},
+    {3, gObjectEventSpriteOamTable_BigDoll_2},
+    {2, gObjectEventSpriteOamTable_BigDoll_3},
+    {2, gObjectEventSpriteOamTable_BigDoll_4}
+};
+
 const struct Subsprite gObjectEventSpriteOamTable_48x48[] = {
     {
         .x = -24, 

@@ -3,6 +3,7 @@
 #include "daycare.h"
 #include "pokemon_icon.h"
 #include "game_build.h"
+#include "follower.h"
 #include "constants/maps.h"
 #include "battle_pyramid.h"
 #include "berry.h"
@@ -1463,7 +1464,7 @@ static bool8 GetAvailableObjectEventId(u16 localId, u8 mapNum, u8 mapGroup, u8 *
     return FALSE;
 }
 
-static void RemoveObjectEvent(struct ObjectEvent *objectEvent)
+void RemoveObjectEvent(struct ObjectEvent *objectEvent)
 {
     objectEvent->active = FALSE;
     RemoveObjectEventInternal(objectEvent);
@@ -1521,6 +1522,10 @@ static u8 TrySetupObjectEventSprite(struct ObjectEventTemplate *objectEventTempl
     else if (paletteSlot == 0)
     {
         LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag1, 0);
+    }
+    else if (objectEvent->graphicsId == OBJ_EVENT_GFX_FOLLOWER)
+    {
+        Follower_LoadPalette();
     }
     else if (paletteSlot == 10)
     {
@@ -1875,6 +1880,10 @@ static void sub_808E1B8(u8 objectEventId, s16 x, s16 y)
     {
         LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag1, graphicsInfo->paletteSlot);
     }
+    else if (objectEvent->graphicsId == OBJ_EVENT_GFX_FOLLOWER)
+    {
+        Follower_LoadPalette();
+    }
     else if (paletteSlot == 10)
     {
         LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag1, graphicsInfo->paletteSlot);
@@ -1954,6 +1963,10 @@ void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u8 graphicsId)
     else if (paletteSlot == 0)
     {
         PatchObjectPalette(graphicsInfo->paletteTag1, graphicsInfo->paletteSlot);
+    }
+    else if (graphicsId == OBJ_EVENT_GFX_FOLLOWER)
+    {
+        Follower_LoadPalette();
     }
     else if (paletteSlot == 10)
     {
@@ -2049,6 +2062,8 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
     const struct ObjectEventGraphicsInfo *yard = CrystalDaycareYardGraphicsInfo(graphicsId);
 
     if (yard != NULL) return yard;
+    if (graphicsId == OBJ_EVENT_GFX_FOLLOWER)
+        return Follower_GetGraphicsInfo();
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
     {
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
@@ -2218,11 +2233,17 @@ void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
 {
     u8 i;
 
+    // While a Pokémon follows, palette 1 is its palette rather than the
+    // player's reflection palette.
+    if (slot == FOLLOWER_PALETTE_SLOT && Follower_PaletteActive())
+        return;
     PatchObjectPalette(tag, slot);
     for (i = 0; gPlayerReflectionPaletteSets[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {
         if (gPlayerReflectionPaletteSets[i].tag == tag)
         {
+            if (gReflectionEffectPaletteMap[slot] == FOLLOWER_PALETTE_SLOT && Follower_PaletteActive())
+                return;
             PatchObjectPalette(gPlayerReflectionPaletteSets[i].data[sCurrentReflectionType], gReflectionEffectPaletteMap[slot]);
             return;
         }
@@ -2537,6 +2558,8 @@ static const u8 *GetObjectEventScriptPointerByLocalIdAndMap(u8 localId, u8 mapNu
 
 const u8 *GetObjectEventScriptPointerByObjectEventId(u8 objectEventId)
 {
+    if (Follower_IsFollowerObject(&gObjectEvents[objectEventId]))
+        return EventScript_Follower;
     return GetObjectEventScriptPointerByLocalIdAndMap(gObjectEvents[objectEventId].localId, gObjectEvents[objectEventId].mapNum, gObjectEvents[objectEventId].mapGroup);
 }
 
@@ -4999,6 +5022,11 @@ static bool8 DoesObjectCollideWithObjectAt(struct ObjectEvent *objectEvent, s16 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         curObject = &gObjectEvents[i];
+        // The player walks through the following Pokémon (they swap places),
+        // and it never blocks a trainer's line of sight.
+        if (Follower_IsFollowerObject(curObject)
+         && (objectEvent->isPlayer || objectEvent->trainerType != TRAINER_TYPE_NONE))
+            continue;
         if (curObject->active && curObject != objectEvent)
         {
             if ((curObject->currentCoords.x == x && curObject->currentCoords.y == y) || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
@@ -5154,6 +5182,7 @@ bool8 ObjectEventSetHeldMovement(struct ObjectEvent *objectEvent, u8 movementAct
     objectEvent->heldMovementActive = TRUE;
     objectEvent->heldMovementFinished = FALSE;
     gSprites[objectEvent->spriteId].data[2] = 0;
+    Follower_OnHeldMovementSet(objectEvent, movementActionId);
     return FALSE;
 }
 

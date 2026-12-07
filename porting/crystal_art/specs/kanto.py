@@ -1,8 +1,8 @@
 """Kanto outdoor tileset (pokecrystal gfx/tilesets/kanto.png): FireRed art."""
-from art import G, A, over, roof, recolor, toponly, piece, _module, template_variants, F  # noqa: F401
+from art import SMALL_TREE, G, A, over, roof, recolor, toponly, piece, _module, template_variants, F, dirt, DIRT_ART, dirt_chooser  # noqa: F401
 
 J = _module('johto')
-PATH, GRASS = G(0x16E), G(0x001)
+PATH, GRASS = dirt(), G(0x001)     # FireRed route dirt
 
 RULES = {
     # ground
@@ -21,7 +21,7 @@ RULES = {
     0x2A5: G(0x0DF),                        # grey bollards
     0x2AB: G(0x0DE),                        # wooden posts
     # trees
-    0x29D: G(0x005),
+    0x29D: SMALL_TREE,
 }
 
 
@@ -43,7 +43,7 @@ def _forest(cell):
 
 
 VARIANTS = {
-    0x29D: (_forest, J.TREE_ART),
+    0x29D: (J.forest({0x29D}, set()), J.FOREST_ART),
     0x295: J.VARIANTS[0x282],
 }
 
@@ -173,3 +173,43 @@ RULES.update({
     0x300: A(MC, 2, 3, dx=8, dy=-4), 0x2FE: A(MC, 6, 3, dx=9, dy=-4),   # MART / POKé signs
     0x2E1: G(0x0B3),                                       # ledge end on a cliff
 })
+
+
+# ---- dirt rims and signs on grass --------------------------------------------
+GRASSY = {0x295, 0x28F, 0x296, 0x302, 0x301, 0x29D, 0x2CA, 0x2C7, 0x2C8,
+          0x2E6, 0x2E7, 0x2E8, 0x2E9, 0x2EA, 0x2EB, 0x2EC, 0x2ED}
+for _p in (0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308):
+    VARIANTS[_p] = (dirt_chooser(GRASSY), DIRT_ART)
+
+
+def _sign_ground(cell):
+    side = [cell.at(dx, 0) for dx in (-1, 1) if not cell.outside(dx, 0)]
+    return 'grass' if side and all(v in GRASSY for v in side) else None
+
+
+VARIANTS[0x292] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})
+
+
+# FireRed forest grammar (see johto.py): tips on the squares above forests
+_KCANOPY = {0x295, 0x291, 0x296, 0x281, 0x282, 0x302, 0x308}   # what stands above Kanto forests
+_KFOREST = {k: v for k, v in J.FOREST_ART.items() if k not in ('RLE', 'RRE')}   # metatile budget
+
+
+def _kforest(cell, f=J.forest({0x29D}, _KCANOPY)):
+    n = f(cell)
+    return n[:2] if n and n[0] == 'R' else n
+
+
+VARIANTS[0x29D] = (_kforest, _KFOREST)
+J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308})
+
+
+# ---- posts, cliffs and roof corners on the ground around them (see johto.py) ----
+from art import ground_variants, not_grass  # noqa: E402
+_KDIRTY = {0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308, 0x2B7, 0x2B8, 0x2B9, 0x2BA, 0x2BB, 0x2C0, 0x2C1,
+           0x2C2, 0x2DA, 0x2DB, 0x2EF, 0x2F0, 0x28A, 0x2A7, 0x2A8, 0x2DE, 0x2DF, 0x2F1, 0x2F2, 0x292,
+           0x2AA, 0x2EE}
+ground_variants(VARIANTS, RULES, {0x2AB, 0x2A5, 0x28E, 0x2BE, 0x2C4, 0x2BF, 0x2D1, 0x2D2, 0x2D9, 0x2C3, 0x2BD},
+                [('dirt', _KDIRTY, PATH)], pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)
+ground_variants(VARIANTS, RULES, {0x297, 0x29B, 0x283, 0x284, 0x287, 0x303, 0x305},
+                [('dirt', _KDIRTY, PATH)], grass=GRASS, grassy=GRASSY)

@@ -653,6 +653,9 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_RedCredits
 	def_special Crystal_GetFirstPokemonHappiness
 	def_special Crystal_ToggleDecorationsVisibility
+	def_special Crystal_BlockBigDollTiles
 	def_special Crystal_DescribeDecoration
 	def_special Crystal_DecorationsChanged
 	def_special Crystal_ReloadMapAtPlayerPosition
+	def_special UseRepelFromField
+	def_special Follower_Interact

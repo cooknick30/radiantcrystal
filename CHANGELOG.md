@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- HGSS-style following Pokémon: pick FOLLOW on any party Pokémon in the POKéMON menu and it walks behind you (all 251 plus every Unown letter, shinies included). Overworld sprites from [aarant/pokeemerald](https://github.com/aarant/pokeemerald) (followers), originally from HeartGold/SoulSilver.
 - Miscellanous files (map screenshots, concept art for new title screen, etc) in other/.
 - New Kris, Firebreather, Rival, and female Rocket Grunt trainer sprites (credit to Momento Rori/RoryAllegory)
 - Morning and night battle terrain variants for all outdoor terrain types.

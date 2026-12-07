@@ -48,8 +48,9 @@
 #define OBJTILE_AURA        (OBJTILE_MOTE + 4)
 
 #define NUM_MOTES    14
-#define NUM_SPARKLES 6
-#define NUM_LOGO_SPARKLES 2
+#define NUM_SPARKLES 7
+#define NUM_LOGO_SPARKLES 3
+#define PRESS_START_Y 128
 // Suicune radiates: a halo of light rays turns slowly behind it while its colours breathe
 #define AURA_X       (183 - 64)
 #define AURA_Y       (98 - 64)
@@ -188,9 +189,9 @@ static void UpdateScene(void)
     // PRESS START blinks once the logo is up
     if (t > 60 && (t & 0x30) != 0x30)
     {
-        n = PutObj(n, 16, 116, ST_OAM_H_RECTANGLE, ST_OAM_SIZE_2, OBJTILE_PRESS_START, 0);
-        n = PutObj(n, 48, 116, ST_OAM_H_RECTANGLE, ST_OAM_SIZE_2, OBJTILE_PRESS_START + 8, 0);
-        n = PutObj(n, 80, 116, ST_OAM_H_RECTANGLE, ST_OAM_SIZE_2, OBJTILE_PRESS_START + 16, 0);
+        n = PutObj(n, 28, PRESS_START_Y, ST_OAM_H_RECTANGLE, ST_OAM_SIZE_2, OBJTILE_PRESS_START, 0);
+        n = PutObj(n, 60, PRESS_START_Y, ST_OAM_H_RECTANGLE, ST_OAM_SIZE_2, OBJTILE_PRESS_START + 8, 0);
+        n = PutObj(n, 92, PRESS_START_Y, ST_OAM_H_RECTANGLE, ST_OAM_SIZE_2, OBJTILE_PRESS_START + 16, 0);
     }
 
     // sparkles twinkle on the logo

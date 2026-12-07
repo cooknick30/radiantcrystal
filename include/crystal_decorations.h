@@ -8,6 +8,7 @@
 #define CRYSTAL_DECO_TOWN_MAP     16
 
 void Crystal_ToggleDecorationsVisibility(void);
+void Crystal_BlockBigDollTiles(void);
 bool8 Crystal_DescribeDecoration(void);
 bool8 Crystal_DecorationsChanged(void);
 void Crystal_ReloadMapAtPlayerPosition(void);

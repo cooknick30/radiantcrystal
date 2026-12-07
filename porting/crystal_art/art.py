@@ -56,6 +56,7 @@ class Context:
         if rule is None:
             return None
         self.covered += 1
+        self.tids = tids                # Crystal tiles of the quadrant (crystal_object)
         return self.render(rule)
 
     def render(self, rule):
@@ -372,25 +373,42 @@ def load_variants(base):
     return _variant_cache.get(base, {})
 
 
-def variant_table(base, nbase):
-    """[(base index, name, rule)] in metatile order, after the nbase quadrants."""
+def variant_table(base, nbase, used=None):
+    """[(base index, name, rule)] in metatile order, after the nbase quadrants.
+    With used (a set of (index, name)), only those variants."""
     out = []
     variants = load_variants(base)
     for idx in sorted(variants):
         _, names = variants[idx]
         for name in sorted(names):
-            out.append((idx, name, names[name]))
+            if used is None or (idx, name) in used:
+                out.append((idx, name, names[name]))
     return out
 
 
-def apply_variants(base, grid, first_id):
+def used_variants(base, grid):
+    """The (index, name) variants the choosers pick on grid (base indices)."""
+    variants = load_variants(base)
+    H, W = len(grid), len(grid[0]) if grid else 0
+    out = set()
+    for y in range(H):
+        for x in range(W):
+            v = variants.get(grid[y][x])
+            if v:
+                name = v[0](Cell(grid, W, H, x, y))
+                if name is not None and name in v[1]:
+                    out.add((grid[y][x], name))
+    return out
+
+
+def apply_variants(base, grid, first_id, used=None):
     """grid: rows of base metatile indices (0x280-based). Returns a new grid
     with variant ids; variant k of variant_table gets id first_id + k."""
     variants = load_variants(base)
     if not variants:
         return grid
     ids = {}
-    for k, (idx, name, _) in enumerate(variant_table(base, None)):
+    for k, (idx, name, _) in enumerate(variant_table(base, None, used)):
         ids[(idx, name)] = first_id + k
     H, W = len(grid), len(grid[0])
     out = [row[:] for row in grid]
@@ -567,3 +585,238 @@ def gym_front(n):
         row, l, r = (n >> 8) & 0xF, (n >> 4) & 0xF, n & 0xF
         return halves(A('frlg_gym.png', l, row), A('frlg_gym.png', r, row))
     return A('frlg_gym.png', n % 16, n // 16)
+
+
+def quads(tl, tr, bl, br):
+    """Assemble a metatile from four 8x8 quadrants; each argument is
+    (rule, qx, qy): quadrant (qx, qy) of that rule's flattened art."""
+    def f(ctx):
+        out = Image.new('RGBA', (16, 16))
+        for (rule, qx, qy), (ox, oy) in zip((tl, tr, bl, br), ((0, 0), (8, 0), (0, 8), (8, 8))):
+            b, t = rule(ctx)
+            im = b.copy()
+            if t is not None:
+                im = Image.alpha_composite(im, t)
+            out.paste(im.crop((qx * 8, qy * 8, qx * 8 + 8, qy * 8 + 8)), (ox, oy))
+        return out, None
+    return f
+
+
+# FireRed route dirt (general 0xD0-0xD2 / 0xE0-0xE2 is a 3x2 dirt patch with
+# a grass rim): a plain centre and rims on any side facing grass.
+_D = {k: G(0xD0 + k) for k in range(3)}
+_E = {k: G(0xE0 + k) for k in range(3)}
+
+
+def dirt(n=False, s=False, w=False, e=False):
+    tl = (_D[0], 0, 0) if n and w else (_D[1], 0, 0) if n else (_E[0], 0, 0) if w else (_E[1], 0, 0)
+    tr = (_D[2], 1, 0) if n and e else (_D[1], 1, 0) if n else (_E[2], 1, 0) if e else (_E[1], 1, 0)
+    bl = (_E[0], 0, 1) if s and w else (_E[1], 0, 1) if s else (_D[0], 0, 1) if w else (_D[1], 0, 1)
+    br = (_E[2], 1, 1) if s and e else (_E[1], 1, 1) if s else (_D[2], 1, 1) if e else (_D[1], 1, 1)
+    return quads(tl, tr, bl, br)
+
+
+DIRT_ART = {'%d%d%d%d' % (n, s, w, e): dirt(n, s, w, e)
+            for n in (0, 1) for s in (0, 1) for w in (0, 1) for e in (0, 1) if n or s or w or e}
+
+
+def dirt_chooser(grassy):
+    """Variant name for a dirt cell: rims where the neighbour is in `grassy`."""
+    def f(cell):
+        bits = tuple(int(not cell.outside(dx, dy) and cell.at(dx, dy) in grassy)
+                     for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)))
+        return '%d%d%d%d' % bits if any(bits) else None
+    return f
+
+
+# ---- small trees ----------------------------------------------------------------
+# FireRed's small tree (General 0x005) is a hedge piece: its crown fills the
+# metatile edge to edge with a flat top, so on its own (Crystal's small and
+# headbutt trees) it reads as a tree cut off at the tile border. SMALL_TREE
+# keeps its leaves, trunk and shadow but gives the crown a round outline
+# inside the square.
+_CROWN = [(6, 9), (3, 12), (2, 13), (1, 14), (0, 15), (0, 15), (0, 15), (1, 14), (3, 12)]
+
+
+def SMALL_TREE(ctx):
+    grass, _ = G(0x001)(ctx)
+    src = G(0x005)(ctx)[0].convert('RGBA').load()     # leaf texture
+    im = grass.convert('RGBA').copy()
+    p = im.load()
+    shade = [(56, 88, 16, 255), (56, 144, 48, 255), (128, 208, 96, 255), (184, 248, 136, 255)]
+    shadow, shadow2 = (64, 176, 136, 255), (24, 160, 104, 255)
+    trunk, trunk2 = (64, 56, 48, 255), (112, 96, 96, 255)
+    for y in range(16):                       # shadow on the grass
+        for x in range(16):
+            if ((x - 7.5) / 6.6) ** 2 + ((y - 13.2) / 2.6) ** 2 <= 1:
+                p[x, y] = shadow2 if ((x - 7.5) / 4.8) ** 2 + ((y - 13.0) / 1.7) ** 2 <= 1 else shadow
+    for y in range(10, 15):                   # trunk
+        for x in (6, 7, 8, 9):
+            p[x, y] = trunk2 if x == 7 and y < 13 else trunk
+    tex = {(56, 144, 48): 1, (128, 208, 96): 2, (184, 248, 136): 3, (56, 88, 16): 0}
+    for y in range(16):
+        for x in range(16):
+            u, v = (x - 7.5) / 7.9, (y - 6.0) / 6.2
+            r = u * u + v * v
+            if r > 1:
+                continue
+            t = tex.get(src[x, min(y, 8)][:3], 2)
+            lit = -0.55 * u - 0.75 * v           # light from the upper left
+            k = 3 if lit > 0.35 else 2 if lit > -0.25 else 1
+            k = max(1, min(3, round((k + t) / 2 + 0.01)))
+            if r > 0.72 and (v > -0.2 or abs(u) > 0.6):
+                k = 0 if v > 0 or abs(u) > 0.75 else 1
+            elif r > 0.80:
+                k = 1
+            p[x, y] = shade[k]
+    return im, None
+
+
+def keep(rule, pred):
+    """The rule's pixels (both layers flattened) for which pred((r, g, b)) holds;
+    the rest transparent. For lifting an object off its ground."""
+    def f(ctx):
+        b, t = rule(ctx)
+        im = b.convert('RGBA').copy()
+        if t is not None:
+            im.alpha_composite(t.convert('RGBA'))
+        p = im.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][3] < 128 or not pred(p[x, y][:3]):
+                    p[x, y] = (0, 0, 0, 0)
+        return im, None
+    return f
+
+
+def not_grass(c):
+    r, g, b = c
+    return not (g > r + 20 and g >= b)
+
+
+def not_water(c):
+    r, g, b = c
+    return b - r < 40
+
+
+# ---- objects that carry their own ground ------------------------------------------
+# FireRed draws boulders and house-roof corners with a square of grass (Pallet's
+# pale grass on the roofs). Where Crystal stands them on dirt, sand or water
+# that square shows. ground_variants swaps the ground for what is around.
+PALE_GRASS = {(189, 238, 213), (139, 213, 189), (148, 222, 189), (115, 205, 164)}
+
+
+def is_sheet_grass(c):
+    """Exactly the grass colours of the building sheets: a green roof stays a roof."""
+    return tuple(c[:3]) in PALE_GRASS
+
+
+def is_grass(c):
+    r, g, b = c[:3]
+    return tuple(c[:3]) in PALE_GRASS or (g > r + 20 and g >= b)
+
+
+def reground(rule, ground, pred=is_grass):
+    """rule with every pixel for which pred holds taken from ground instead."""
+    def f(ctx):
+        b, t = rule(ctx)
+        gb, _ = ground(ctx)
+        im = b.convert('RGBA').copy()
+        p, g = im.load(), gb.convert('RGBA').load()
+        for y in range(16):
+            for x in range(16):
+                if pred(p[x, y]):
+                    p[x, y] = g[x, y]
+        if t is not None:
+            t = t.convert('RGBA').copy()
+            q = t.load()
+            for y in range(16):
+                for x in range(16):
+                    if q[x, y][3] >= 128 and pred(q[x, y]):
+                        q[x, y] = (0, 0, 0, 0)
+        return im, t
+    return f
+
+
+def ground_variants(variants, rules, quads, grounds, grass=None, pred=is_grass, grassy=()):
+    """grounds: [(name, quad set, ground rule)], tried in order: a quadrant
+    whose 8 neighbours touch one of those quads (water first, say) or are
+    has more of that ground than of grassy quads around it gets that ground. Keeps existing variants; with grass, the
+    plain rule's own grass becomes that ground too (Pallet's pale grass)."""
+    for q in quads:
+        if q not in rules:
+            continue
+        if grass is not None:
+            rules[q] = reground(rules[q], grass, pred)
+        old = variants.get(q)
+        oc, oart = old if old else (None, {})
+
+        def choose(cell, oc=oc):
+            name = oc(cell) if oc else None
+            around = [cell.at(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                      if (dx or dy) and not cell.outside(dx, dy)]
+            for gname, gset, _ in grounds:
+                if gname == 'sea':
+                    hit = any(v in gset for v in around)
+                else:
+                    nd, ng = sum(v in gset for v in around), sum(v in grassy for v in around)
+                    hit = nd > ng or (grassy and ng == 0)    # no grass around at all: not grass
+                if hit:
+                    return gname if name is None else '%s|%s' % (name, gname)
+            return name
+        art = dict(oart)
+        for gname, _, grule in grounds:
+            art[gname] = reground(rules[q], grule, pred)
+            for n, r in oart.items():
+                art['%s|%s' % (n, gname)] = reground(r, grule, pred)
+        variants[q] = (choose, art)
+
+
+
+def crystal_object(ground, colors, background=None):
+    """Crystal's own drawing of the quadrant (its GBC tiles), recoloured with
+    colors {gbc rgb8: rgb8} and set on ground: the GBC background around the
+    object (pixels of the background colours reachable from the square's
+    edge) shows ground instead."""
+    def f(ctx):
+        ts = ctx.c.tileset('TILESET_' + ctx.base.upper())
+        palmap = ts['palmap']
+        names = ctx.c.PAL_NAMES
+        im = Image.new('RGBA', (16, 16))
+        p = im.load()
+        for i, tid in enumerate(ctx.tids):
+            px = ctx.c.tile_pixels(ts, tid) or [[0] * 8 for _ in range(8)]
+            pal = ctx.gbc_pals[palmap[tid] if tid < len(palmap) and palmap[tid] in ctx.gbc_pals else names[0]]
+            for y in range(8):
+                for x in range(8):
+                    r, g, b = pal[px[y][x]]
+                    p[(i % 2) * 8 + x, (i // 2) * 8 + y] = (r * 255 // 31, g * 255 // 31, b * 255 // 31, 255)
+        bg = background or set()
+        seen, todo = set(), [(x, y) for x in range(16) for y in (0, 15)] + [(x, y) for y in range(16) for x in (0, 15)]
+        while todo:
+            x, y = todo.pop()
+            if (x, y) in seen or not (0 <= x < 16 and 0 <= y < 16) or p[x, y][:3] not in bg:
+                continue
+            seen.add((x, y))
+            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        gb, _ = ground(ctx)
+        out = gb.convert('RGBA').copy()
+        o = out.load()
+        for y in range(16):
+            for x in range(16):
+                if (x, y) not in seen:
+                    c = p[x, y][:3]
+                    o[x, y] = tuple(colors.get(c, c)) + (255,)
+        return out, None
+    return f
+
+
+def above(rule):
+    """Draw the rule's top layer over the player (a tree tip in a walkable row)."""
+    def f(ctx):
+        b, t = rule(ctx)
+        if t is not None:
+            t = t.copy()
+            t.info['above'] = True
+        return b, t
+    return f

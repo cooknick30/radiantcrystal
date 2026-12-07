@@ -151,3 +151,54 @@ def subtitle(size=11, spacing=2):
     canvas[o1] = 1
     canvas[o2] = 2
     return canvas
+
+
+# Version logo under the Pokemon wordmark: two lines of chunky, slanted ice lettering
+VPAL = [
+    (10, 10, 40),      # 1 outline
+    (40, 34, 118),     # 2 outer rim
+    (24, 18, 70),      # 3 drop shadow
+    (255, 255, 255),   # 4 glint
+    (222, 248, 255),   # 5 ice white
+    (176, 234, 255),   # 6 ice light
+    (128, 206, 255),   # 7 ice
+    (86, 160, 250),    # 8 deep ice
+    (62, 112, 232),    # 9 blue
+    (82, 72, 214),     # 10 blue violet
+    (238, 222, 255),   # 11 CRYSTAL top
+    (204, 170, 255),   # 12 CRYSTAL light
+    (164, 118, 250),   # 13 CRYSTAL mid
+    (122, 76, 220),    # 14 CRYSTAL low
+    (88, 48, 176),     # 15 CRYSTAL deep
+]
+
+
+def version_logo(size=25, spacing=1, skew=0.18, gap=3):
+    """RADIANT over CRYSTAL in big faceted ice letters with a bevel, outline, outer rim
+    and drop shadow, so it reads as a logo like FireRed/LeafGreen's version name."""
+    rad = text_mask('RADIANT', size, spacing, skew=skew)
+    cry = text_mask('CRYSTAL', size, spacing, skew=skew)
+    pad = 4
+    w = max(rad.shape[1], cry.shape[1] + 6) + 2 * pad + 2
+    h = rad.shape[0] + gap + cry.shape[0] + 2 * pad + 2
+    canvas = np.zeros((h, w), dtype=np.uint8)
+    full = np.zeros((h, w), dtype=bool)
+    places = [(rad, shade_word(rad, [4, 5, 6], [7, 8, 9, 10], split=0.5), pad, pad),
+              (cry, shade_word(cry, [11, 12], [13, 14, 15], split=0.5), pad + 6, pad + rad.shape[0] + gap)]
+    for m, ii, ox, oy in places:
+        # shade_word uses the old palette's bevel index 3 for glints: map it to 4 here
+        ii = np.where(ii == 3, 4, ii)
+        sub = canvas[oy:oy + m.shape[0], ox:ox + m.shape[1]]
+        sub[m] = ii[m]
+        full[oy:oy + m.shape[0], ox:ox + m.shape[1]] |= m
+    # sparkle glints: a few bright pixels on the upper facets
+    o1 = grow(full, 1, diag=True) & ~full
+    o2 = grow(full, 2, diag=False) & ~full & ~o1
+    shadow = np.zeros_like(full)
+    shadow[2:, 1:] = (full | o1 | o2)[:-2, :-1]
+    shadow &= ~(full | o1 | o2)
+    canvas[o1] = 1
+    canvas[o2] = 2
+    canvas[shadow] = 3
+    ys, xs = np.nonzero(canvas)
+    return canvas[:ys.max() + 1, :xs.max() + 1]

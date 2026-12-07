@@ -518,6 +518,7 @@ extern const u8 EventScript_PlayerPC[];
 extern const u8 EventScript_PC[];
 extern const u8 EventScript_TestSignpostMsg[];
 extern const u8 EventScript_TestObjectEventMsg[];
+extern const u8 EventScript_Follower[];
 extern const u8 EventScript_HiddenItemScript[];
 extern const u8 EventScript_HeadbuttTree[];
 extern const u8 EventScript_FruitTree[];

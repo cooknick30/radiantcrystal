@@ -49,7 +49,7 @@ const u8 gFontHalfRowOffsets[] =
 
 const u8 gDownArrowTiles[] = INCBIN_U8("graphics/fonts/down_arrow.4bpp");
 const u8 gDownArrowXCoords[] = { 0x0, 0x10, 0x20, 0x10 };
-const u8 gWindowVerticalScrollSpeeds[] = { 0x1, 0x2, 0x4, 0x0 };
+const u8 gWindowVerticalScrollSpeeds[] = { 0x1, 0x2, 0x4, 0x10 };
 
 const struct GlyphWidthFunc gGlyphWidthFuncs[] =
 {
@@ -269,6 +269,7 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, voi
     {
         gTempTextPrinter.subStructFields[i] = 0;
     }
+    ((struct TextPrinterSubStruct *)gTempTextPrinter.subStructFields)->isPlayerMessage = gTextFlags.canABSpeedUpPrint ? TRUE : FALSE;
 
     gTempTextPrinter.printerTemplate = *printerTemplate;
     gTempTextPrinter.callback = callback;
@@ -317,6 +318,20 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, voi
     return TRUE;
 }
 
+// Messages the player reads (dialogue, signs, battle text) print all at once
+// at the INSTANT text speed, or while B is held at any speed. Link and
+// recorded battles keep their own pacing.
+static bool32 ShouldFastForwardText(struct TextPrinter *textPrinter)
+{
+    struct TextPrinterSubStruct *subStruct = (struct TextPrinterSubStruct *)(&textPrinter->subStructFields);
+
+    if (!subStruct->isPlayerMessage || gTextFlags.autoScroll)
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED))
+        return FALSE;
+    return GetPlayerTextSpeed() == OPTIONS_TEXT_SPEED_INSTANT || JOY_HELD(B_BUTTON);
+}
+
 void RunTextPrinters(void)
 {
     int i, j;
@@ -351,6 +366,37 @@ void RunTextPrinters(void)
                         }
                     }
                     CopyWindowToVram(gTextPrinters[i].printerTemplate.windowId, 2);
+                }
+                else if (ShouldFastForwardText(&gTextPrinters[i]))
+                {
+                    // Print until the text waits for a button, a pause, a
+                    // sound or a scroll, or ends; copy the window once.
+                    bool32 drewChar = FALSE;
+
+                    for (j = 0; j < 0x400; ++j)
+                    {
+                        u32 temp = RenderFont(&gTextPrinters[i]);
+
+                        if (temp == 0)
+                        {
+                            drewChar = TRUE;
+                            if (gTextPrinters[i].callback != NULL)
+                                gTextPrinters[i].callback(&gTextPrinters[i].printerTemplate, temp);
+                        }
+                        else if (temp == 3)
+                        {
+                            if (gTextPrinters[i].callback != NULL)
+                                gTextPrinters[i].callback(&gTextPrinters[i].printerTemplate, temp);
+                            break;
+                        }
+                        else if (temp == 1)
+                        {
+                            gTextPrinters[i].active = 0;
+                            break;
+                        }
+                    }
+                    if (drewChar)
+                        CopyWindowToVram(gTextPrinters[i].printerTemplate.windowId, 2);
                 }
                 else
                 {
@@ -998,6 +1044,8 @@ u16 RenderText(struct TextPrinter *textPrinter)
     {
     case 0:
         if ((JOY_HELD(A_BUTTON | B_BUTTON)) && subStruct->hasPrintBeenSpedUp)
+            textPrinter->delayCounter = 0;
+        if (ShouldFastForwardText(textPrinter))
             textPrinter->delayCounter = 0;
 
         if (textPrinter->delayCounter && textPrinter->textSpeed)

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "malloc.h"
+#include "constants/rgb.h"
 #include "apprentice.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -7681,4 +7682,80 @@ u8 *sub_806F4F8(u8 id, u8 arg1)
         arg1 = 0;
 
     return structPtr->byteArrays[arg1];
+}
+
+// Physical/special/status icons, 16x16 each (artwork in rows 2-13), drawn
+// into the battle move-info window and the summary screen's POWER/ACCURACY
+// window. porting/qol/move_category_icons.py makes the PNGs; their colour
+// indices match BG palette 5 in battle (5-10 come from
+// gMoveCategoryIconColors_Battle) and BG palette 6 on the summary screen.
+const u8 gMoveCategoryIcons_Battle[] = INCBIN_U8("graphics/interface/move_category_battle.4bpp");
+const u8 gMoveCategoryIcons_Summary[] = INCBIN_U8("graphics/interface/move_category_summary.4bpp");
+const u16 gMoveCategoryIconColors_Battle[] =
+{
+    RGB(29, 9, 4),   // 5 physical
+    RGB(31, 27, 9),  // 6 physical burst
+    RGB(6, 12, 26),  // 7 special
+    RGB(18, 25, 31), // 8 special rings
+    RGB(19, 19, 20), // 9 status
+    RGB(7, 7, 9),    // 10 outline, status dark half
+};
+
+// Same type as Cmd_hiddenpowercalc picks in battle.
+u8 GetHiddenPowerType(u16 species, u8 hpIV, u8 attackIV, u8 defenseIV, u8 speedIV, u8 spAttackIV, u8 spDefenseIV)
+{
+    u8 type;
+
+    if (species >= SPECIES_BULBASAUR && species <= SPECIES_CELEBI)
+    {
+        type = (((attackIV & 3) << 2) | (defenseIV & 3)) + 1;
+    }
+    else
+    {
+        u8 typeBits = ((hpIV & 1) << 0)
+                    | ((attackIV & 1) << 1)
+                    | ((defenseIV & 1) << 2)
+                    | ((speedIV & 1) << 3)
+                    | ((spAttackIV & 1) << 4)
+                    | ((spDefenseIV & 1) << 5);
+        type = (15 * typeBits) / 63 + 1;
+    }
+    if (type >= TYPE_MYSTERY)
+        type++;
+    return type;
+}
+
+u8 GetMonMoveType(struct Pokemon *mon, u16 move)
+{
+    if (move == MOVE_HIDDEN_POWER)
+        return GetHiddenPowerType(GetMonData(mon, MON_DATA_SPECIES, NULL),
+                                  GetMonData(mon, MON_DATA_HP_IV, NULL),
+                                  GetMonData(mon, MON_DATA_ATK_IV, NULL),
+                                  GetMonData(mon, MON_DATA_DEF_IV, NULL),
+                                  GetMonData(mon, MON_DATA_SPEED_IV, NULL),
+                                  GetMonData(mon, MON_DATA_SPATK_IV, NULL),
+                                  GetMonData(mon, MON_DATA_SPDEF_IV, NULL));
+    return gBattleMoves[move].type;
+}
+
+u8 GetBattlerMoveType(u8 battlerId, u16 move)
+{
+    if (move == MOVE_HIDDEN_POWER)
+        return GetHiddenPowerType(gBattleMons[battlerId].species,
+                                  gBattleMons[battlerId].hpIV,
+                                  gBattleMons[battlerId].attackIV,
+                                  gBattleMons[battlerId].defenseIV,
+                                  gBattleMons[battlerId].speedIV,
+                                  gBattleMons[battlerId].spAttackIV,
+                                  gBattleMons[battlerId].spDefenseIV);
+    return gBattleMoves[move].type;
+}
+
+u8 GetMoveCategory(u16 move, u8 moveType)
+{
+    if (gBattleMoves[move].power == 0)
+        return MOVE_CATEGORY_STATUS;
+    if (IS_TYPE_PHYSICAL(moveType))
+        return MOVE_CATEGORY_PHYSICAL;
+    return MOVE_CATEGORY_SPECIAL;
 }

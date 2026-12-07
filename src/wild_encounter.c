@@ -35,6 +35,8 @@
 #include "crystal_water_fishing.h"
 #include "crystal_headbutt_rules.h"
 #include "crystal_phone.h"
+#include "item.h"
+#include "string_util.h"
 
 extern const u8 EventScript_RepelWoreOff[];
 
@@ -44,6 +46,7 @@ extern const u8 EventScript_RepelWoreOff[];
 static u16 FeebasRandom(void);
 static void FeebasSeedRng(u16 seed);
 static bool8 IsWildLevelAllowedByRepel(u8 level);
+static u16 FindRepelToOffer(u16 kind);
 static void ApplyFluteEncounterRateMod(u32 *encRate);
 static void ApplyCleanseTagEncounterRateMod(u32 *encRate);
 static void ApplyLongGrassEncounterRateMod(u32 *encRate);
@@ -1667,19 +1670,67 @@ bool8 UpdateRepelCounter(void)
     if (InUnionRoom() == TRUE)
         return FALSE;
 
-    steps = VarGet(VAR_REPEL_STEP_COUNT);
+    steps = REPEL_STEPS(VarGet(VAR_REPEL_STEP_COUNT));
 
     if (steps != 0)
     {
+        u16 kind = REPEL_KIND(VarGet(VAR_REPEL_STEP_COUNT));
+
         steps--;
-        VarSet(VAR_REPEL_STEP_COUNT, steps);
         if (steps == 0)
         {
+            // Clear the whole var (kind too) so "is a Repel active" checks,
+            // which test the var for zero, see it as worn off.
+            VarSet(VAR_REPEL_STEP_COUNT, 0);
+            gSpecialVar_0x8004 = FindRepelToOffer(kind);
             ScriptContext1_SetupScript(EventScript_RepelWoreOff);
             return TRUE;
         }
+        VarSet(VAR_REPEL_STEP_COUNT, REPEL_VAR(kind, steps));
     }
     return FALSE;
+}
+
+// Repel, Super Repel and Max Repel, in the order the wore-off prompt
+// falls back to when the bag holds none of the kind that just ran out.
+static const u16 sRepelItems[] = {ITEM_REPEL, ITEM_SUPER_REPEL, ITEM_MAX_REPEL};
+
+u16 RepelKindFromItem(u16 itemId)
+{
+    u16 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRepelItems); i++)
+    {
+        if (sRepelItems[i] == itemId)
+            return i + 1;
+    }
+    return 0;
+}
+
+static u16 FindRepelToOffer(u16 kind)
+{
+    u16 i;
+
+    if (kind != 0 && kind <= ARRAY_COUNT(sRepelItems) && CheckBagHasItem(sRepelItems[kind - 1], 1))
+        return sRepelItems[kind - 1];
+    for (i = 0; i < ARRAY_COUNT(sRepelItems); i++)
+    {
+        if (CheckBagHasItem(sRepelItems[i], 1))
+            return sRepelItems[i];
+    }
+    return ITEM_NONE;
+}
+
+// special UseRepelFromField: uses the Repel in VAR_0x8004 from the bag.
+void UseRepelFromField(void)
+{
+    u16 itemId = gSpecialVar_0x8004;
+
+    if (!RepelKindFromItem(itemId) || !CheckBagHasItem(itemId, 1))
+        return;
+    RemoveBagItem(itemId, 1);
+    VarSet(VAR_REPEL_STEP_COUNT, REPEL_VAR(RepelKindFromItem(itemId), ItemId_GetHoldEffectParam(itemId)));
+    CopyItemName(itemId, gStringVar1);
 }
 
 static bool8 IsWildLevelAllowedByRepel(u8 wildLevel)

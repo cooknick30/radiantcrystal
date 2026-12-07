@@ -48,9 +48,17 @@ grey-haired Pokéfan F). `fix_emerald_palettes.py` re-indexes those PNGs onto th
 closest FRLG palette, moving whole shade ramps, and retags their graphics info.
 It has already been applied; rerunning it changes nothing.
 
-## Still stand-ins
+## Room decorations
 
-The four player's room decorations (console, two dolls, big doll) still use
-`MAN_1`, but they are hidden by their flags until Crystal's decoration system is
-ported, so they never show. The Route 34 Day-Care Pokémon now use
-`OBJ_EVENT_GFX_VAR_E/F`.
+The player's room decorations use real sprites: Emerald's Pikachu, Clefairy,
+Jigglypuff, Squirtle, Big Snorlax and Big Lapras dolls, the FRLG Diglett/Voltorb/
+Machop, and 14 dolls drawn for the port in Emerald's doll style (`art/*_doll.png`:
+Bulbasaur, Charmander, Poliwag, Staryu, Magikarp, Oddish, Gengar, Shellder,
+Grimer, Weedle, Unown, Geodude, Tentacool and the 32x32 Big Onix, which is
+Crystal's own sprite recoloured). They take the unused Hoenn doll slots. Oddish
+uses palette 19 (the unused moving-box palette, now NPC green with a blue ramp)
+in the special-object slot 10, which nothing else in the bedroom uses. Big dolls
+use `gObjectEventSpriteOamTables_BigDoll`, which draws them over the 2x2 tiles
+above-right of their object like Crystal does; the object sits on (0,2) and
+`Crystal_BlockBigDollTiles` makes the other two tiles solid. The
+Route 34 Day-Care Pokémon use `OBJ_EVENT_GFX_VAR_E/F`.

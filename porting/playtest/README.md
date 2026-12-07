@@ -58,6 +58,10 @@ Output goes to `porting/playtest/out/` (or `PLAYTEST_OUT`).
   the credits, the return to Mt. Silver and a save + Continue. Its `walk_to`
   finds paths on the live map (ledges, elevation, one-way edges) and plays
   through any scene or battle on the way.
+- `bg_shots.py [case ...]`: starts a battle in each area-matched map (routes,
+  caves, Ilex Forest, towers, Ruins of Alph, Tin Tower roof, Rocket base, Radio
+  Tower, Ice Path, gyms, each Elite Four room, Lance, Red) and saves the battle
+  screen to `out/bg_<case>.png`.
 - `nav.py in.ss out.ss KEYS...`: step through menus by hand (`A`, `DOWN`,
   `w60` waits 60 frames, `shot` saves a screenshot, `script:file` runs a script).
 

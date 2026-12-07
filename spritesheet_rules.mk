@@ -694,3 +694,7 @@ $(CRYSTAL_OBJ_16x32): %.4bpp: %.png
 
 $(CRYSTAL_OBJ_32x32): %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+# Following Pokémon: 32x32 frames.
+$(OBJEVENTGFXDIR)/followers/%.4bpp: $(OBJEVENTGFXDIR)/followers/%.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4

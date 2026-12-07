@@ -6,25 +6,31 @@ M = FR('frlg_condominiums.png')
 
 
 def _bar(face=False, cap=False):
-    """The one-square partition between the room and the hall, as a white
-    wall top outlined on both sides (FireRed's partitions are two squares
-    thick with the void between, which showed as a white bar beside a black
-    one); its south end shows the wall's face (0x291)."""
+    """The one-square partition between the room and the hall, drawn like
+    FireRed's partitions: the void of the wall's top between two white trims
+    (FireRed's are two squares thick with 8-pixel trims; here they are 4
+    pixels so the void still shows). Its north end (cap) closes against the
+    back wall; its south end shows the trim turning the corner above the
+    wall's face (0x291)."""
+    O, W, G, V = (82, 82, 106, 255), (255, 255, 255, 255), (180, 180, 164, 255), (56, 56, 56, 255)
+    row = [O, W, W, W, G] + [V] * 6 + [G, W, W, W, O]
+
     def f(ctx):
-        src = M(0x294)(ctx)[0]
-        out = src.copy()
-        p, q = out.load(), src.load()
+        from PIL import Image
+        out = Image.new('RGBA', (16, 16))
+        p = out.load()
         for y in range(16):
             for x in range(16):
-                p[x, y] = q[0, y] if x in (0, 15) else q[7, y] if x == 14 else q[3, y]
-        if cap:
-            top = M(0x28C)(ctx)[0].load()
-            for x in range(16):
-                p[x, 0] = top[0, 0]
+                p[x, y] = row[x]
         if face:
-            out.paste(M(0x291)(ctx)[0].crop((0, 7, 16, 16)), (0, 7))
+            for y, c in ((2, O), (3, W), (4, W), (5, W), (6, G)):
+                for x in range(1, 15):
+                    p[x, y] = c
+            out.paste(M(0x291)(ctx)[0].convert('RGBA').crop((0, 7, 16, 16)), (0, 7))
         return out, None
     return f
+
+
 RULES, VARIANTS = {}, {}
 RULES.update({0x28B: _bar(cap=True), 0x289: _bar(), 0x288: _bar(), 0x28A: _bar(face=True)})   # partition
 

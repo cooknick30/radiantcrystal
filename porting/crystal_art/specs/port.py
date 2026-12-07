@@ -29,3 +29,12 @@ _WATER = {0x283, 0x285, 0x2B0}
 VARIANTS = {}
 shore_variants(VARIANTS, RULES, _WATER,
                _WATER | SHIP | {0x287, 0x289, 0x28A, 0x28B, 0x299, 0x29A, 0x29D, 0x29E, 0x2A1, 0x2A2})
+
+# ---- gangway ends, the Cerulean Gym mat, stairs to the passage ---------------
+from art import flat, piece  # noqa: E402
+_SC = FR('frlg_silph_co.png')
+RULES.update({
+    0x28C: CG(0x2B2),                                        # gangway end: walkway
+    0x2AD: FR('frlg_lab.png')(0x291), 0x2AE: FR('frlg_lab.png')(0x291),   # exit mat
+    0x2AF: flat(piece(_SC(0x352), (8, 0, 16, 16)), piece(_SC(0x353), (0, 0, 8, 16), (8, 0))),   # stairs down
+})

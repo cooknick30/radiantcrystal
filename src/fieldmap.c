@@ -56,6 +56,14 @@ static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHead
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
 static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader);
+#define MAX_MAP_RECTS 9
+
+struct MapRect
+{
+    s16 x0, y0, x1, y1;     // in the backup grid; x1 and y1 are past the end
+};
+static int GetMapAndConnectionRects(struct MapRect *rects);
+static void GetMapSquaresOfView(u16 *rows, int x, int y);
 static void InitBackupMapLayoutFrame(u16 layoutId, int width, int height);
 static void ClearSavedMapView(void);
 
@@ -838,6 +846,7 @@ void sub_80885C4(u8 a1)
     int r9, r8;
     int x, y;
     int i, j;
+    u16 rows[14];
     mapView = gSaveBlock1Ptr->mapView;
     width = gBackupMapLayout.width;
     r9 = 0;
@@ -865,6 +874,7 @@ void sub_80885C4(u8 a1)
         x2 = 14;
         break;
     }
+    GetMapSquaresOfView(rows, x0, y0);
     for (y = 0; y < y2; y++)
     {
         i = 0;
@@ -875,11 +885,14 @@ void sub_80885C4(u8 a1)
             srci = (y + r8) * 15 + r9;
             src = &mapView[srci + i];
             dest = &gBackupMapData[x0 + desti + j];
-            // A square the old map left undefined was drawn with its own
-            // border block. On this map that square already holds the old
-            // map's border id (FillBordersOfNearestMaps): keep it, or the
-            // square would turn into this map's border at the step.
-            if ((*src & METATILE_ID_MASK) != METATILE_ID_UNDEFINED)
+            // An undefined square is one the old map had filled in around
+            // itself, or left to its border block (CameraMove,
+            // ForgetFilledSquaresInSavedView): this map's grid already
+            // holds what belongs there.
+            // Nor is a square copied to where this map has only filling:
+            // it stays the wall it is on any other way into this map.
+            if ((*src & METATILE_ID_MASK) != METATILE_ID_UNDEFINED
+             && (rows[y] >> x & 1))
                 *dest = *src;
             i++;
             j++;
@@ -975,6 +988,105 @@ void sub_80887F8(struct MapConnection *connection, int direction, int x, int y)
     }
 }
 
+// The view saved at a step onto the next map is copied into that map's grid,
+// to keep what changed on screen (a cut tree). Only squares of this map and
+// of the maps connected to it are such map data. The rest of the view was
+// filled in around them (FillBordersOfNearestMaps), walls every one, and the
+// next map has its own for the same places: its own connected maps' squares,
+// which can be walked on, or the same filling. Those are left out of the view.
+// Where this map and the maps connected to it lie in the backup grid.
+static int GetMapAndConnectionRects(struct MapRect *rects)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    const struct MapConnections *connections = gMapHeader.connections;
+    int i, cx, cy, n = 1;
+
+    rects[0].x0 = 7;
+    rects[0].y0 = 7;
+    rects[0].x1 = 7 + layout->width;
+    rects[0].y1 = 7 + layout->height;
+    if (connections == NULL)
+        return n;
+    for (i = 0; i < connections->count && n < MAX_MAP_RECTS; i++)
+    {
+        struct MapConnection *connection = &connections->connections[i];
+        struct MapHeader const *cMap = GetMapHeaderFromConnection(connection);
+        s32 offset = connection->offset;
+
+        if (cMap == NULL || cMap->mapLayout == NULL)
+            continue;
+        switch (connection->direction)
+        {
+        case CONNECTION_SOUTH:
+            cx = offset, cy = layout->height;
+            break;
+        case CONNECTION_NORTH:
+            cx = offset, cy = -cMap->mapLayout->height;
+            break;
+        case CONNECTION_WEST:
+            cx = -cMap->mapLayout->width, cy = offset;
+            break;
+        case CONNECTION_EAST:
+            cx = layout->width, cy = offset;
+            break;
+        default:
+            continue;
+        }
+        rects[n].x0 = 7 + cx;
+        rects[n].y0 = 7 + cy;
+        rects[n].x1 = 7 + cx + cMap->mapLayout->width;
+        rects[n].y1 = 7 + cy + cMap->mapLayout->height;
+        n++;
+    }
+    return n;
+}
+
+// For each of the 14 rows of the 15 wide view whose top left square is
+// (x, y) in the backup grid: a bit for every square of this map or of a map
+// connected to it.
+static void GetMapSquaresOfView(u16 *rows, int x, int y)
+{
+    struct MapRect rects[MAX_MAP_RECTS];
+    int n = GetMapAndConnectionRects(rects);
+    int i, k, x0, x1;
+
+    for (i = 0; i < 14; i++)
+        rows[i] = 0;
+    for (k = 0; k < n; k++)
+    {
+        x0 = rects[k].x0 - x;
+        x1 = rects[k].x1 - x;
+        if (x0 < 0)
+            x0 = 0;
+        if (x1 > 15)
+            x1 = 15;
+        if (x0 >= x1)
+            continue;
+        for (i = 0; i < 14; i++)
+        {
+            if (y + i >= rects[k].y0 && y + i < rects[k].y1)
+                rows[i] |= ((1 << x1) - 1) & ~((1 << x0) - 1);
+        }
+    }
+}
+
+static void ForgetFilledSquaresInSavedView(void)
+{
+    u16 rows[14];
+    int i, j;
+    u16 *mapView = gSaveBlock1Ptr->mapView;
+
+    GetMapSquaresOfView(rows, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+    for (i = 0; i < 14; i++)
+    {
+        for (j = 0; j < 15; j++, mapView++)
+        {
+            if (!(rows[i] >> j & 1))
+                *mapView = METATILE_ID_UNDEFINED;
+        }
+    }
+}
+
 bool8 CameraMove(int x, int y)
 {
     unsigned int direction;
@@ -996,6 +1108,7 @@ bool8 CameraMove(int x, int y)
     else
     {
         save_serialize_map();
+        ForgetFilledSquaresInSavedView();
         ClearMirageTowerPulseBlendEffect();
         old_x = gSaveBlock1Ptr->pos.x;
         old_y = gSaveBlock1Ptr->pos.y;

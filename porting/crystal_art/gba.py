@@ -23,6 +23,9 @@ NUM_PRIMARY_PALS = 7
 NUM_SECONDARY_PALS = 6
 MAX_SECONDARY_TILES = 1024 - 640
 LAYER_NORMAL, LAYER_COVERED, LAYER_SPLIT = 0, 1, 2
+# MB_POND_WATER, MB_SOOTOPOLIS_DEEP_WATER, MB_PUDDLE, MB_UNUSED_SOOTOPOLIS_DEEP_WATER_2,
+# MB_ICE, MB_REFLECTION_UNDER_BRIDGE (MetatileBehavior_IsReflective / IsIce)
+REFLECTIVE = {0x10, 0x14, 0x16, 0x1A, 0x20, 0x2B}
 # Palette colours the day/night system repaints at night (lit windows, see
 # data/tilesets/overrides.inc, gTilesetPalOverrides_General): General's
 # palette 2 colour 15 and colours 10-14 of the first secondary palette (7).
@@ -289,6 +292,12 @@ def build(out_dir, primary, metatiles, behaviors):
         # a top layer marked 'above' (tree tips) draws over the player (split);
         # any other top layer stays under objects (covered)
         layer = LAYER_NORMAL if not t else LAYER_SPLIT if top_im is not None and top_im.info.get('above') else LAYER_COVERED
+        if not t and (beh & 0xFF) in REFLECTIVE:
+            # the player's reflection draws between the bottom background and
+            # the middle one: a normal square puts its art on the middle one,
+            # over the reflection, so reflective squares are covered (art on
+            # the bottom background, an empty top)
+            layer = LAYER_COVERED
         attr_out.append(beh | (layer << 12))
 
     if len(sec_tiles) > MAX_SECONDARY_TILES:

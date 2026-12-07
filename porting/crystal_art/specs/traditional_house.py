@@ -71,7 +71,7 @@ VARIANTS[0x2A7] = (_stable, {'barn': H(0x147)})
 from art import ceiling  # noqa: E402
 from interior import Wall, uncap  # noqa: E402
 
-_W = Wall(H, 0x09B, 0x0A3)
+_W = Wall(H, 0x09B, 0x0A3, top=(0, 1, 2, 5))
 _PLAIN = _W.plain()
 _BOOK_L, _BOOK_R = _W.obj(0x0AC, 0x0B4, standing=True), _W.obj(0x0AD, 0x0B5, standing=True)
 RULES.update({
@@ -91,7 +91,7 @@ RULES[0x2AF] = H(0x109)
 RULES[0x2B1] = boxes(H(0x109), _LIP)
 RULES[0x2B2] = boxes(H(0x109), _LIP[:1] + [(0, 10, 15, 12, (160, 112, 64)), (0, 13, 15, 15, (120, 80, 40))])
 VARIANTS[0x29C] = (lambda cell: 'left' if cell.at(1, 0) == 0x2A9 else None, {'left': _BOOK_L})
-ceiling(VARIANTS, RULES, _PLAIN, 3)
+ceiling(VARIANTS, RULES, _PLAIN, 4)
 VARIANTS[0x281][1]['barn|ceil'] = _BARN_WALL
 
 # ---- low wooden tables and counters (Kurt's tables and workbench, the

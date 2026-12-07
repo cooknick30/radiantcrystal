@@ -611,8 +611,7 @@ class TilesetBuilder:
         if len(art) > MAX_SECONDARY:
             raise SystemExit(f'{name}: {len(art)} metatiles exceed {MAX_SECONDARY}')
         behaviors = self._behavior_values()
-        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs],
-                          keep=ctx.keep_colors, search=ctx.pack_search)
+        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
         # variants.txt: the Crystal quadrant (and variant) each metatile stands
         # for, so maps can be re-pointed after a rebuild
         with open(vfile, 'w') as f:

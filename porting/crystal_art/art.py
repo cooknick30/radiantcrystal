@@ -50,11 +50,6 @@ class Context:
         self.primary = _primary_cache[pdir]
         self.rules = load_spec(base, crystal)
         self.covered = 0
-        mod = _module(base)
-        # a spec's own say in how its tileset is packed (gba.build) and drawn
-        self.keep_colors = getattr(mod, 'KEEP_COLORS', ()) if mod else ()
-        self.pack_search = getattr(mod, 'PACK_SEARCH', 0) if mod else 0
-        self.lift_over = getattr(mod, 'LIFT_OVER', None) if mod else None
 
     def art(self, index, tids):
         rule = self.rules.get(index + gba.NUM_TILES_IN_PRIMARY)
@@ -69,30 +64,8 @@ class Context:
         bottom = bottom.copy()
         if top is not None:
             top = top.copy()
-        elif self.lift_over is not None:
-            bottom, top = _lifted(bottom, self.lift_over(self)[0])
         # bottom layer must be opaque: fill holes with the first opaque color
         return _opaque(bottom), top
-
-
-def _lifted(im, floor):
-    """A one-layer square standing on the floor (a spec's LIFT_OVER): the
-    floor below and, on the top layer, the pixels that are not the floor's.
-    It looks the same and is still under the player, but its tiles no longer
-    carry the floor's colours, so a crowded tileset packs with fewer merges."""
-    im, floor = im.convert('RGBA'), floor.convert('RGBA').copy()
-    top = Image.new('RGBA', im.size, (0, 0, 0, 0))
-    p, f, t = im.load(), floor.load(), top.load()
-    same = 0
-    for y in range(im.height):
-        for x in range(im.width):
-            if p[x, y][3] >= 128 and p[x, y][:3] == f[x, y][:3]:
-                same += 1
-            else:
-                t[x, y] = p[x, y]
-    if same < 16 or same == im.width * im.height:      # no floor in it, or nothing but
-        return im, None
-    return floor, top
 
 
 def _opaque(im):
@@ -1101,7 +1074,7 @@ def shore_variants(variants, rules, water, wet):
 
 
 # --- ceilings ---------------------------------------------------------------
-def ceiling(variants, rules, cap, h, skip=(), rows=None):
+def ceiling(variants, rules, cap, h, skip=()):
     """Crystal's back walls are one square tall, FireRed's two: the top row
     of a room shows the top h pixels of FireRed's upper wall piece cap (its
     white moulding) over whatever the square is, so the wall ends like a
@@ -1112,13 +1085,9 @@ def ceiling(variants, rules, cap, h, skip=(), rows=None):
             b, t = rule(ctx)
             b = b.copy()
             c, ct = cap(ctx)
-            full = c.convert('RGBA')
+            strip = c.convert('RGBA').crop((0, 0, 16, h))
             if ct is not None:
-                full.alpha_composite(ct.convert('RGBA'))
-            # rows: the cap's rows to stack (a thinner moulding), else its top h
-            strip = Image.new('RGBA', (16, h))
-            for k, r in enumerate(rows if rows else range(h)):
-                strip.paste(full.crop((0, r, 16, r + 1)), (0, k))
+                strip.alpha_composite(ct.convert('RGBA').crop((0, 0, 16, h)))
             b.paste(strip, (0, 0))
             if t is not None:
                 t = t.copy()
@@ -1127,13 +1096,11 @@ def ceiling(variants, rules, cap, h, skip=(), rows=None):
         return f
 
     VOID = gba.NUM_TILES_IN_PRIMARY
-    for q in (set(rules) | set(variants)) - set(skip) - set(FRAME):
+    for q in (set(rules) | set(variants)) - set(skip):
         oc, oart = variants.get(q, (None, {}))
 
-        def choose(cell, oc=oc, q=q, oart=oart):
+        def choose(cell, oc=oc, q=q):
             name = oc(cell) if oc else None
-            if name not in oart:    # a template square drawn as the base art
-                name = None
             # above: off the map, or the rooms' black border square (0x280)
             if not (cell.outside(0, -1) or cell.at(0, -1) == VOID) or q == VOID:
                 return name

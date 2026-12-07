@@ -57,10 +57,5 @@
 2B7 2BD base
 2B8 2BE base
 2B9 2BF base
-2BA 299 face
-2BB 29D face
-2BC 2A1 face
-2BD 2A8 face
-2BE 2A9 face
-2BF 2AE face
-2C0 2AF face
+2BA 281 hull
+2BB 284 hull

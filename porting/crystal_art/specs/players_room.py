@@ -13,6 +13,7 @@ CUSTOM = {
     0xF31: _W.obj(0x287, 0x28F, standing=True),                                              # PC
     0xF32: _W.obj(0x020, 0x030, standing=True),                                              # dresser
     0xF33: _W.obj(0x02B, 0x033, standing=True), 0xF34: _W.obj(0x02C, 0x034, standing=True),  # shelf
+    0xF35: _P(0x017),                                                                        # stairs (one square)
 }
 
 
@@ -24,7 +25,7 @@ BASE = {
     0x286: 0x001, 0x28B: 0x001, 0x28C: 0x001,                # parquet floor
     0x282: 0xF30, 0x281: 0xF30, 0x287: 0xF33, 0x288: 0xF34,  # wall, shelf top
     0x283: 0x297, 0x284: 0x038, 0x289: 0x03B, 0x28A: 0x03C,  # PC, radio, shelf
-    0x285: 0x016,                                            # stairs
+    0x285: 0xF35,                                            # stairs
     0x28D: 0x28C, 0x28E: 0x290,                              # bed, console
 }
 
@@ -36,8 +37,8 @@ room_variants(RULES, VARIANTS, BASE, 'bedroom', '''
 286 286 286 286 28D 28E 286 286
 286 286 286 286 28B 28C 286 286
 ''', '''
-F30 F30 F31 F32 F33 F34 F30 016
-009 009 297 038 03B 03C 009 017
+F30 F30 F31 F32 F33 F34 F30 F35
+009 009 297 038 03B 03C 009 .
 . . . . . . . .
 . . . . . . . .
 . . . . 28C 290 . .

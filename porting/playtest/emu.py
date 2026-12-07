@@ -41,9 +41,9 @@ class Emu:
     def w16(self,a,v): self.w(a,struct.pack('<H',v))
     def w32(self,a,v): self.w(a,struct.pack('<I',v))
     def shot(self,p):
-        self.cmd('shot '+OUT+'/_s.ppm')
+        tmp=OUT+'/_s%d.ppm'%os.getpid(); self.cmd('shot '+tmp)
         from PIL import Image
-        Image.open(OUT+'/_s.ppm').save(p)
+        Image.open(tmp).save(p); os.remove(tmp)
     def ss(self,p): return self.cmd('ss '+p)
     def ls(self,p): return self.cmd('ls '+p)
     def time(self,t): return self.cmd('time %d'%t)

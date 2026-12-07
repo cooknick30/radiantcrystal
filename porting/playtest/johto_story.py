@@ -96,6 +96,21 @@ def npc(e, lid, *answers, **kw):
     raise RuntimeError('cannot reach %d at %s' % (lid, (x, y)))
 
 
+def meet(e, mapc, lid, *answers, **kw):
+    """Warp next to object `lid` of map `mapc` (from map.json) and talk to it."""
+    sys.path.insert(0, os.path.join(HERE, 'regress'))
+    import mapdata as MD
+    m = MD.maps()[mapc]
+    o = [o for i, o in enumerate(m['object_events']) if o.get('local_id', i + 1) == lid][0]
+    L = m['layout_obj']
+    for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1)):
+        x, y = o['x'] + dx, o['y'] + dy
+        if L.collision(x, y) == 0 and L.behavior(x, y) not in MD.WATER:
+            go(e, mapc, x, y)
+            return npc(e, lid, *answers, **kw)
+    raise RuntimeError('no free tile next to %s object %d' % (mapc, lid))
+
+
 def go(e, mapc, x, y):
     """Warp, then play anything that starts on arrival (phone calls, scenes)."""
     warp(e, mapc, x, y)
@@ -297,6 +312,13 @@ def whitney(e):
 
 
 @step
+def radio_card(e):
+    """The Radio Tower quiz: five answers for the Pokégear's Radio Card."""
+    meet(e, 'MAP_RADIO_TOWER_1F', 6, True, True, True, False, True, False)
+    check(flag(e, 'FLAG_SYS_HAS_RADIO_CARD'), 'Radio Card')
+
+
+@step
 def sudowoodo(e):
     """Squirtbottle from the flower shop, then the Sudowoodo on Route 36."""
     go(e, 'MAP_GOLDENROD_CITY', 29, 6)   # entering Goldenrod sends Floria to the tree
@@ -384,6 +406,194 @@ def amphy(e):
     go(e, 'MAP_OLIVINE_GYM', 5, 5)
     npc(e, 1)
     check(flag(e, 'FLAG_BEAT_JASMINE') and flag(e, 'FLAG_BADGE06_GET'), 'Mineral Badge')
+
+
+# ---------------------------------------------------------------- Mahogany
+
+def run_label(e, label):
+    """Start a map's own event script (one the player would trigger by Surf etc.)."""
+    run_script(e, '\tgoto %s\n' % label)
+    e.f(4)
+    return scene(e)
+
+
+@step
+def lake_of_rage(e):
+    """The red Gyarados, then Lance asks for help."""
+    go(e, 'MAP_LAKE_OF_RAGE', 18, 28)
+    run_label(e, 'LakeOfRage_RedGyarados')   # the player surfs up to it in the game
+    check(has_item(e, 'ITEM_RED_SCALE'), 'got the Red Scale')
+    go(e, 'MAP_LAKE_OF_RAGE', 21, 30)
+    npc(e, 1)
+    check(flag(e, 'FLAG_DECIDED_TO_HELP_LANCE'), 'agreed to help Lance')
+
+
+@step
+def rocket_hideout(e):
+    """Lance opens the stairs in the Mahogany shop; the hideout's scenes and the Electrodes."""
+    go(e, 'MAP_MAHOGANY_TOWN', 11, 8)
+    enter(e, 11, 7, 'UP')
+    at(e, 'MAP_MAHOGANY_MART_1F')
+    if busy(e):
+        scene(e)
+    check(var(e, 'VAR_SCENE_MAHOGANY_MART_1F') != 0 or flag(e, 'FLAG_MAHOGANY_MART_LANCE_AND_DRAGONITE'), 'Lance uncovered the stairs')
+    for lid in (4, 4, 5, 5, 3):            # the two password grunts (battle, then talk), the Murkrow
+        meet(e, 'MAP_TEAM_ROCKET_BASE_B3F', lid)
+    check(flag(e, 'FLAG_LEARNED_SLOWPOKETAIL') and flag(e, 'FLAG_LEARNED_RATICATE_TAIL'), 'learned both passwords')
+    go(e, 'MAP_TEAM_ROCKET_BASE_B3F', 8, 11)
+    walkto(e, 8, 10)                       # rival
+    go(e, 'MAP_TEAM_ROCKET_BASE_B3F', 10, 9)
+    walkto(e, 10, 8)                       # Petrel in the boss room
+    go(e, 'MAP_TEAM_ROCKET_BASE_B2F', 14, 10)
+    walkto(e, 14, 11)                      # Ariana, Lance arrives
+    for lid in (5, 6, 7):
+        meet(e, 'MAP_TEAM_ROCKET_BASE_B2F', lid)
+    check(flag(e, 'FLAG_CLEARED_ROCKET_HIDEOUT'), 'cleared the Rocket hideout')
+
+
+@step
+def pryce(e):
+    go(e, 'MAP_MAHOGANY_GYM', 5, 4)
+    npc(e, 1)
+    check(flag(e, 'FLAG_BEAT_PRYCE') and flag(e, 'FLAG_BADGE07_GET'), 'Glacier Badge')
+
+
+# ---------------------------------------------------------------- Radio Tower
+
+@step
+def radio_tower(e):
+    """The Rocket takeover: fake director, Basement Key, the real director's Card Key, Archer."""
+    check(not flag(e, 'FLAG_RADIO_TOWER_ROCKET_TAKEOVER'), 'Rockets took over the Radio Tower after the 7th badge')
+    go(e, 'MAP_GOLDENROD_CITY', 5, 16)
+    enter(e, 5, 15, 'UP')
+    at(e, 'MAP_RADIO_TOWER_1F')
+    go(e, 'MAP_RADIO_TOWER_5F', 1, 3)
+    walkto(e, 0, 3)
+    check(has_item(e, 'ITEM_BASEMENT_KEY'), 'got the Basement Key')
+    meet(e, 'MAP_GOLDENROD_UNDERGROUND_WAREHOUSE', 4)
+    check(has_item(e, 'ITEM_CARD_KEY'), 'got the Card Key')
+    go(e, 'MAP_RADIO_TOWER_3F', 14, 3)
+    face(e, 'UP')
+    talk(e, log=LOG)
+    check(flag(e, 'FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER'), 'opened the shutter with the Card Key')
+    go(e, 'MAP_RADIO_TOWER_5F', 15, 5)
+    walkto(e, 16, 5)
+    for _ in range(5):
+        if flag(e, 'FLAG_CLEARED_RADIO_TOWER'):
+            break
+        npc(e, 1)
+    check(flag(e, 'FLAG_CLEARED_RADIO_TOWER'), 'cleared the Radio Tower')
+
+
+# ---------------------------------------------------------------- Blackthorn
+
+@step
+def clair(e):
+    go(e, 'MAP_BLACKTHORN_GYM_1F', 5, 4)
+    npc(e, 1)
+    check(flag(e, 'FLAG_BEAT_CLAIR'), 'beat Clair')
+    check(not flag(e, 'FLAG_BADGE08_GET'), 'Clair holds the badge until the Dragon Shrine test')
+
+
+@step
+def dragon_den(e):
+    """The Dragon Shrine quiz, the Rising Badge, Clair's TM24 at the Den."""
+    go(e, 'MAP_DRAGONS_DEN_B1F', 19, 31)
+    walkto(e, 19, 30)
+    enter(e, 19, 29, 'UP')
+    at(e, 'MAP_DRAGON_SHRINE')
+    scene(e, choose=[0, 0, 1, 0, 1])
+    check(not flag(e, 'FLAG_ANSWERED_DRAGON_MASTER_QUIZ_WRONG'), 'answered the quiz right')
+    check(flag(e, 'FLAG_BADGE08_GET'), 'Rising Badge')
+    for _ in range(3):
+        if map_name(e) != 'MAP_DRAGON_SHRINE':
+            break
+        enter(e, 4, 9, 'DOWN')
+    at(e, 'MAP_DRAGONS_DEN_B1F')
+    if busy(e):
+        scene(e)
+    check(flag(e, 'FLAG_GOT_TM24_DRAGONBREATH'), 'got TM24 from Clair')
+
+
+# ---------------------------------------------------------------- League
+
+@step
+def victory_road(e):
+    heal(e)
+    go(e, 'MAP_VICTORY_ROAD', 12, 9)
+    walkto(e, 12, 8)
+    check(var(e, 'VAR_SCENE_VICTORY_ROAD') == const('SCENE_VICTORYROAD_NOOP'), 'rival battle at Victory Road')
+
+
+def heal(e):
+    script(e, '\tspecial HealPlayerParty\n', 30)
+
+
+def e4_room(e, room, beat, nxt):
+    at(e, room)
+    heal(e)
+    if busy(e):
+        scene(e)
+    for _ in range(3):
+        if flag(e, beat):
+            break
+        npc(e, 1)
+    check(flag(e, beat), beat)
+    walkto(e, 5, 3)
+    enter(e, 5, 2, 'UP')
+    at(e, nxt)
+
+
+@step
+def elite_four(e):
+    """Walk the League from the Indigo Plateau Pokémon Center to the Hall of Fame."""
+    go(e, 'MAP_INDIGO_PLATEAU_POKECENTER_1F', 14, 4)
+    enter(e, 14, 3, 'UP')
+    e4_room(e, 'MAP_WILLS_ROOM', 'FLAG_BEAT_ELITE_4_WILL', 'MAP_KOGAS_ROOM')
+    e4_room(e, 'MAP_KOGAS_ROOM', 'FLAG_BEAT_ELITE_4_KOGA', 'MAP_BRUNOS_ROOM')
+    e4_room(e, 'MAP_BRUNOS_ROOM', 'FLAG_BEAT_ELITE_4_BRUNO', 'MAP_KARENS_ROOM')
+    e4_room(e, 'MAP_KARENS_ROOM', 'FLAG_BEAT_ELITE_4_KAREN', 'MAP_LANCES_ROOM')
+    heal(e)
+    if busy(e):
+        scene(e)
+    walkto(e, 5, 5)
+    for _ in range(3):
+        if flag(e, 'FLAG_BEAT_CHAMPION_LANCE'):
+            break
+        if busy(e):
+            scene(e)
+        else:
+            npc(e, 1)
+    check(flag(e, 'FLAG_BEAT_CHAMPION_LANCE'), 'beat Lance')
+    credits = {e.sym[n] for n in ('CB2_StartCreditsSequence', 'CB2_RunCreditsSequence', 'CB2_CrystalCredits') if n in e.sym}
+    for _ in range(600):
+        if e.cb2() in credits:
+            break
+        if map_name(e) == 'MAP_HALL_OF_FAME' or busy(e) or e.cb2() != e.sym['CB2_Overworld']:
+            e.press('A', 2, 8)
+        else:
+            e.f(10)
+    check(e.cb2() in credits, 'Hall of Fame led into the credits')
+    LOG('  Hall of Fame -> credits')
+
+
+@step
+def hall_of_fame(e):
+    """Credits, back to the title, Continue: the game must restart at home in New Bark."""
+    seen = set(); fr = 0
+    while fr < 60 * 60 * 15:
+        e.f(30); fr += 30
+        seen.add(e.cb2())
+        if e.sym['CB2_MainMenu'] in seen and e.cb2() == e.sym['CB2_Overworld'] and not busy(e):
+            break
+        if fr % 300 == 0:
+            e.press('A')
+        if fr % 3000 == 0:
+            e.shot(os.path.join(OUT, 'johto_credits%d.png' % (fr // 3000)))
+    LOG('  %d frames, now %s %s' % (fr, map_name(e), pos(e)))
+    check(e.sym['CB2_MainMenu'] in seen, 'credits ended at the title menu')
+    check(map_name(e).startswith('MAP_NEW_BARK_TOWN'), 'Continue puts you in New Bark')
+    check(flag(e, 'FLAG_SYS_GAME_CLEAR'), 'game clear flag set')
 
 
 # ---------------------------------------------------------------- driver

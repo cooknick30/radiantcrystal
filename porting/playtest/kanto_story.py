@@ -30,8 +30,17 @@ def check(cond, what):
 
 @step
 def ship(e):
-    """Olivine -> S.S. Aqua -> Vermilion; blackoutmod on board and on arrival."""
-    base(e)
+    """Olivine -> S.S. Aqua -> Vermilion; blackoutmod on board and on arrival.
+    Starts from the Johto run's post-credits save when there is one (Elm hands
+    over the S.S. Ticket), otherwise from the generic base state."""
+    johto = os.path.join(OUT, 'johto_hall_of_fame.ss')
+    if os.path.exists(johto):
+        e.ls(johto); e.f(5)
+        warp(e, 'MAP_NEW_BARK_TOWN_PROFESSOR_ELMS_LAB', 5, 4)
+        talk_to(e, 1, log=LOG)
+        check(has_item(e, 'ITEM_S_S_TICKET'), 'Elm gave the S.S. Ticket after the Hall of Fame')
+    else:
+        base(e)
     warp(e, 'MAP_OLIVINE_PORT', 7, 17)
     walk(e, 'UP', 2)
     t = talk(e, press=False, log=LOG)
@@ -203,6 +212,59 @@ def janine(e):
 @step
 def brock(e):
     gym(e, 'MAP_PEWTER_GYM', 4, 12, 1, 'FLAG_ENGINE_BOULDERBADGE', trainers=(2,))
+
+
+# ---------------------------------------------------------------- Kanto end and Red
+# endgame.py's scenes, chained onto this save instead of its own flag setup.
+
+import endgame as EG
+
+
+@step
+def cinnabar(e):
+    EG.fix_battle_syms(e)
+    EG.talk_to(e, 'MAP_CINNABAR_ISLAND', 9, 6, log=LOG)
+    check(flag(e, 'FLAG_BLUE_IN_CINNABAR'), 'Blue left Cinnabar for Viridian')
+
+
+@step
+def blaine(e):
+    EG.talk_to(e, 'MAP_SEAFOAM_GYM', 5, 2, log=LOG)
+    check(flag(e, 'FLAG_ENGINE_VOLCANOBADGE') and flag(e, 'FLAG_BEAT_BLAINE'), 'Volcano Badge')
+
+
+@step
+def blue(e):
+    EG.talk_to(e, 'MAP_VIRIDIAN_GYM', 5, 3, log=LOG)
+    check(flag(e, 'FLAG_ENGINE_EARTHBADGE') and flag(e, 'FLAG_BEAT_BLUE'), 'Earth Badge')
+
+
+@step
+def oak(e):
+    EG.talk_to(e, 'MAP_OAKS_LAB', 4, 2, log=LOG)
+    check(flag(e, 'FLAG_OPENED_MT_SILVER'), 'Oak opened Mt. Silver for 16 badges')
+
+
+@step
+def mt_silver(e):
+    """Victory Road Gate -> Route 28 -> Mt. Silver -> Red -> credits -> save -> Continue."""
+    warp(e, 'MAP_VICTORY_ROAD_GATE', 9, 16)
+    EG.go(e, 2, 7, 'DOWN')
+    check(EG.mapname(e) != 'VictoryRoadGate', 'the gate lets you through to Route 28')
+    EG.edge(e, 'LEFT')
+    EG.go(e, 23, 19)
+    EG.go(e, 4, 7, 'DOWN')
+    EG.go(e, 18, 11)
+    EG.go(e, 15, 1); EG.go(e, 11, 5)
+    EG.go(e, 9, 11); face(e, 'UP')
+    check(EG.mapname(e) == 'SilverCaveRoom3', 'walked to Red')
+    e.press('A'); e.f(10)
+    msgs, out = EG.finish_script(e, log=LOG)
+    check(out == 1, 'beat Red')
+    EG.credits_to_field(e, log=LOG)
+    where = EG.mapname(e), tuple(v - 7 for v in EG.player_pos(e))
+    check(where == ('SilverCaveOutside', (23, 20)), 'back outside Mt. Silver after the credits (%s)' % (where,))
+    check(EG.save_and_continue(e), 'save, reset and Continue')
 
 
 STEP_NAMES = [f.__name__ for f in STEPS]

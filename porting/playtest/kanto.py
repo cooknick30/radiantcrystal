@@ -224,6 +224,7 @@ def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, ch
         e.press('A')
     fr = 0
     idle = 0
+    pending = None
     while fr < maxf:
         s = decode(e.r(sv4, 400))
         if s != last:
@@ -249,10 +250,20 @@ def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, ch
             fr += 20
             continue
         if multichoice_open(e) and choose is not None:
-            c = choose.pop(0) if isinstance(choose, list) else choose
-            for _ in range(c):
-                e.press('DOWN', 2, 6)
+            if pending is None:            # a new menu: take the next answer
+                pending = choose.pop(0) if isinstance(choose, list) else choose
+                if log: log('  MULTICHOICE -> %d' % pending)
+            cur = e.sym['sMenu'] + 2
+            for _ in range(12):            # set the cursor absolutely (an A can be eaten)
+                if e.r8(cur) == pending:
+                    break
+                e.press('DOWN' if e.r8(cur) < pending else 'UP', 2, 6)
             e.press('A', 2, 10)
+            for _ in range(30):
+                if not multichoice_open(e):
+                    pending = None
+                    break
+                e.f(2)
             continue
         if not busy(e):
             idle += 1

@@ -96,3 +96,7 @@ RULES.setdefault(0x2AE, J.RULES[0x2B2])        # tileset's gym variants keep the
 ground_variants(VARIANTS, RULES, {0x2AA, 0x2AE, 0x2BC, 0x2BD, 0x2C3, 0x303, 0x28B, 0x28F,
                                   0x2AB, 0x2AC, 0x2AF, 0x2B3, 0x2B7, 0x2A3, 0x2A6},   # gym front
                 [('dirt', _MDIRTY, J.DIRT)], grass=G(0x001), grassy=_MGRASSY, pred=is_sheet_grass)
+
+
+# ---- ledges: Johto's ledge kit (rounded ends) -------------------------------------
+J.ledge_kit(VARIANTS, RULES, {0x2F2: 'H', 0x2DA: 'H'}, {0x2F2: G(0x001), 0x2DA: G(0x001)})

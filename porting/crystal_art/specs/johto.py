@@ -442,34 +442,22 @@ ground_variants(VARIANTS, RULES, BOULDER, [('sea', WATERY, SEA), ('dirt', DIRTY,
 ground_variants(VARIANTS, RULES, ROOF_CORNERS, [('dirt', DIRTY, DIRT)], grass=GRASS, grassy=GRASSY, pred=is_sheet_grass)
 
 
-# ---- thin vertical ledges: a rounded top end where the face starts ----------------
-RIGHT_LIPS = {0x2E6, 0x2EA, 0x2EF, 0x2F3}
-
-
-def _lip_top(cell):
-    return 'top' if cell.outside(0, -1) is False and cell.at(0, -1) not in RIGHT_LIPS else None
-
-
-for _q, _g in ((0x2E6, PATH), (0x2EA, GRASS)):
-    _old = VARIANTS.get(_q)
-    if _old is None:
-        VARIANTS[_q] = (_lip_top, {'top': over(_g, LIP_RIGHT_TOP)})
-
 # Shores: every water square gets FireRed's rim on each side that meets land.
 from art import shore_variants  # noqa: E402
 SHORE_WATER = {0x28B, 0x2DF, 0x2F4, 0x2F5, 0x2F6, 0x2F7, 0x2F8, 0x308, 0x309}
 shore_variants(VARIANTS, RULES, SHORE_WATER, SHORE_WATER | {0x28A, 0x289, 0x292, 0x293, 0x294, 0x295})
 
 
-# ---- ledges: FireRed's ledge lip with rounded ends ----------------------------
-# A Crystal ledge row stops wherever the ledge does (often at the edges of a
-# path), and drawn with one lip piece it ended in a flat cut. Each lip square
-# now takes the left/right halves of FireRed's ledge-end pieces where the
-# ledge ends (0xC0/0xC1 on a path, 0xB0/0xB1 in grass), and a path ledge keeps
-# the path's grass fringe above its lip.
+# ---- ledges: FireRed's ledge lip, joined at corners, rounded at the ends ------
+# Every ledge square is drawn from one band: the lip of FireRed's ledge 0x87
+# (rows 9-15). Side ledges are the same band turned on its side, so the rock
+# reads the same all round; an L corner joins the two with a rounded outer
+# corner, and wherever a ledge stops (no ledge square continues it) the band
+# ends in a rounded, outlined cap instead of FireRed's upturned horn.
 from art import _chain, is_sheet_grass  # noqa: E402
 
-LEDGE_LIPS = {0x2E2: False, 0x2ED: True}       # quad -> on a path
+LEDGE_OUTLINE = (88, 56, 64)
+_CAP = {9: 2, 10: 1, 14: 1, 15: 2}          # band row -> pixels cut at a rounded end
 
 
 def _flat(rule, ctx):
@@ -480,57 +468,113 @@ def _flat(rule, ctx):
     return im
 
 
-def _lip_rule(path, n, w, e, wend, eend):
+def ledge_band(kind, bg, caps=()):
+    """kind 'H' (lip along the bottom), 'R'/'L' (side ledge with its face on
+    the right/left), 'RD'/'LD' (corner: side ledge turning into the bottom
+    lip); caps: the ends that stop here ('w', 'e' for the bottom lip, 'n',
+    's' for a side ledge)."""
+    caps = set(caps)
+
     def f(ctx):
-        base = _flat(dirt(bool(n), False, bool(w), bool(e)) if path else GRASS, ctx)
-        grass = _flat(GRASS, ctx).load()
-        out = base.copy()
-        p, bp = out.load(), base.load()
-        ends = ((0xC0, 0xC1) if path else (0xB0, 0xB1))
-        mids = (0x87, 0x87)
-        for half, x0 in ((0, 0), (1, 8)):
-            src = G(ends[half] if (wend, eend)[half] else mids[half])
-            s = _flat(src, ctx).load()
-            for y in range(8, 16):
-                for x in range(x0, x0 + 8):
-                    r, g, b, a = s[x, y]
-                    if r > g + 15 or r + g + b < 260:          # rock and outline
-                        p[x, y] = (r, g, b, a)
-                    elif is_sheet_grass((r, g, b)):            # past the rounded end
-                        p[x, y] = grass[x, y] if not path else bp[x, y]
-                    else:                                      # path above the lip
-                        p[x, y] = bp[x, y]
+        out = _flat(bg, ctx)
+        p = out.load()
+        S = _flat(G(0x087), ctx).load()
+        pix = {}
+        cap_edge = set()
+        for y in range(16):
+            for x in range(16):
+                srcs = []
+                if 'D' in kind or kind == 'H':
+                    if 9 <= y <= 15:
+                        c = _CAP.get(y, 0)
+                        cut = ('w' in caps and x < c) or ('e' in caps and x > 15 - c)
+                        if not cut:
+                            srcs.append(('h', S[x, y]))
+                            if ('w' in caps and x == c) or ('e' in caps and x == 15 - c):
+                                cap_edge.add((x, y))
+                if kind[0] in 'RL':
+                    k = x if kind[0] == 'R' else 15 - x          # band row across the face
+                    if 9 <= k <= 15:
+                        c = _CAP.get(k, 0)
+                        cut = ('n' in caps and y < c) or ('s' in caps and y > 15 - c)
+                        if not cut:
+                            srcs.append(('v', S[y, k]))
+                            if ('n' in caps and y == c) or ('s' in caps and y == 15 - c):
+                                cap_edge.add((x, y))
+                if not srcs:
+                    continue
+                if len(srcs) == 2:                       # the corner square both bands cover
+                    k = x if kind[0] == 'R' else 15 - x
+                    ox = 15 - x if kind[0] == 'R' else x    # distance from the outer corner
+                    d = ox + (15 - y)
+                    if d <= 2:
+                        continue
+                    if d == 3:
+                        cap_edge.add((x, y))
+                    pix[(x, y)] = srcs[0][1] if y >= k else srcs[1][1]
+                else:
+                    pix[(x, y)] = srcs[0][1]
+        for (x, y), c in pix.items():
+            p[x, y] = LEDGE_OUTLINE + (255,) if (x, y) in cap_edge else c
         return out, None
     return f
 
 
-def _lip_chooser(path):
-    def f(cell):
-        def at(dx, dy):
-            return None if cell.outside(dx, dy) else cell.at(dx, dy)
-        L, R = at(-1, 0), at(1, 0)
-        wend, eend = L not in LEDGE_LIPS, R not in LEDGE_LIPS
-        if path:
-            n = at(0, -1) in GRASSY
-            w = L in GRASSY or L == 0x2E2
-            e = R in GRASSY or R == 0x2E2
-        else:
-            n = w = e = False
-        if not (wend or eend or n or w or e):
-            return None
-        return 'lip%d%d%d%d%d' % (n, w, e, wend, eend)
-    return f
+def ledge_kit(variants, rules, kinds, bgs, path_lips=()):
+    """Ledge squares {quad: kind} with backgrounds {quad: rule}. Each one
+    caps the ends no ledge square continues; path_lips are bottom lips on a
+    path, which also take the path's grass fringe (dirt chooser)."""
+    H = {q for q, k in kinds.items() if k == 'H'}
+    RD = {q for q, k in kinds.items() if k == 'RD'}
+    LD = {q for q, k in kinds.items() if k == 'LD'}
+    R = {q for q, k in kinds.items() if k == 'R'}
+    L = {q for q, k in kinds.items() if k == 'L'}
+    join = {   # side of a square -> what continues the band through it
+        'H': {'w': H | LD, 'e': H | RD},
+        'RD': {'w': H | LD, 'n': R},
+        'LD': {'e': H | RD, 'n': L},
+        'R': {'n': R | H, 's': R | RD},     # a side ledge may hang from a bottom lip
+        'L': {'n': L | H, 's': L | LD},
+    }
+    step = {'w': (-1, 0), 'e': (1, 0), 'n': (0, -1), 's': (0, 1)}
+    for q, kind in kinds.items():
+        sides = join[kind]
+        path = q in path_lips
+        rules[q] = ledge_band(kind, bgs[q])
+
+        def choose(cell, sides=sides, path=path):
+            caps = ''.join(sd for sd, ok in sides.items()
+                           if not cell.outside(*step[sd]) and cell.at(*step[sd]) not in ok)
+            fr = ''
+            if path:
+                fr = '%d%d%d' % (cell.at(0, -1) in GRASSY if not cell.outside(0, -1) else 0,
+                                 (cell.at(-1, 0) in GRASSY or cell.at(-1, 0) in H - set(path_lips))
+                                 if not cell.outside(-1, 0) else 0,
+                                 (cell.at(1, 0) in GRASSY or cell.at(1, 0) in H - set(path_lips))
+                                 if not cell.outside(1, 0) else 0)
+                if fr == '000':
+                    fr = ''
+            if not caps and not fr:
+                return None
+            return 'lg' + caps + ('/' + fr if fr else '')
+        ch, names = _chain(variants, q)
+        ch.choosers.append(choose)
+        capsets = sorted({''.join(sd for i, sd in enumerate(sides) if m >> i & 1) for m in range(1 << len(sides))})
+        for caps in capsets:
+            for fr in ([''] + ['%d%d%d' % (n, w, e) for n in (0, 1) for w in (0, 1) for e in (0, 1)][1:]
+                       if path else ['']):
+                if not caps and not fr:
+                    continue
+                bg = dirt(fr[0] == '1', False, fr[1] == '1', fr[2] == '1') if fr else bgs[q]
+                names['lg' + caps + ('/' + fr if fr else '')] = ledge_band(kind, bg, caps)
 
 
-for _q, _path in LEDGE_LIPS.items():
-    _ch, _names = _chain(VARIANTS, _q)
-    _ch.choosers.append(_lip_chooser(_path))
-    for _n in (0, 1):
-        for _w in (0, 1):
-            for _e in (0, 1):
-                for _we in (0, 1):
-                    for _ee in (0, 1):
-                        _names['lip%d%d%d%d%d' % (_n, _w, _e, _we, _ee)] = _lip_rule(_path, _n, _w, _e, _we, _ee)
+ledge_kit(VARIANTS, RULES,
+          {0x2E2: 'H', 0x2ED: 'H', 0x2E7: 'L', 0x2E3: 'L', 0x2EA: 'R', 0x2E6: 'R',
+           0x2F1: 'LD', 0x2EC: 'LD', 0x2F3: 'RD', 0x2EF: 'RD'},
+          {0x2E2: GRASS, 0x2ED: PATH, 0x2E7: GRASS, 0x2E3: PATH, 0x2EA: GRASS, 0x2E6: PATH,
+           0x2F1: GRASS, 0x2EC: PATH, 0x2F3: GRASS, 0x2EF: PATH},
+          path_lips={0x2ED})
 
 # the other path squares (beside hops and ledges) get the path's grass fringe too
 for _q in (0x296, 0x298, 0x299, 0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x307):

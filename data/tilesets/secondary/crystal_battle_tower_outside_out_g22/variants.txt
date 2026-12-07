@@ -1,9 +1,9 @@
 # metatile -> Crystal quadrant metatile, variant or base, Crystal tileset if not this one
-280 28E tower_7_3
+280 28E tower_7_6
 281 282 g01|tipL|tipL
 282 282 g11|tipR|tipR
-283 28D tower_1_5
-284 299 tower_8_6
+283 28D tower_1_3
+284 299 tower_8_7
 285 281 base
 286 288 base
 287 289 base

@@ -831,8 +831,12 @@ class TilesetBuilder:
         # no connection ties to another tileset and no script pins, so a slot
         # never has to show two different pictures, and only within one
         # quadrant, so map.bin still reads back to the right Crystal square.
+        # Outdoor tilesets only: they are the ones near the 384 limit, and the
+        # interiors keep their slots (and so their files) as they were.
         pinned_sq = {(l, ('b', self.base_of(l), i)) for l, ids in pins.items() for i in ids}
         for label, items in need.items():
+            if 'Out' not in str(label):
+                continue
             seen = {}
             for q in sorted(items, key=lambda q: tuple(str(v) for v in q)):
                 if q[0] != 'v' or (label, q) in parent or (label, q) in pinned_sq:

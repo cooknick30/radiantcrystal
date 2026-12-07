@@ -4,6 +4,7 @@ Indices are metatile ids in the crystal_johto_* secondary tilesets
 (render them with porting/crystal_art/sheet.py). G(n) is a General
 primary-tileset metatile (FireRed art).
 """
+import os
 from PIL import Image
 from art import SMALL_TREE, G, A, over, flat, roof, region, hflip, toponly, piece, template_variants, dirt, DIRT_ART, dirt_chooser, sign_on_ground
 
@@ -753,7 +754,8 @@ def water_tips(variants, rules, water, wet, trees, chooser, side_of=None):
         art = dict(oart)
         for m in range(256):
             for sd in 'LR':
-                art['wtip%02X%s' % (m, sd)] = above(over(shore_rule(m), tip[sd]))
+                # (rim flattened into the water: the tip needs the top layer's one palette)
+                art['wtip%02X%s' % (m, sd)] = above(over(flat(shore_rule(m)), tip[sd]))
         variants[q] = (choose, art)
 
 
@@ -896,7 +898,7 @@ overhang(VARIANTS, RULES, MART_PC_TEMPLATE, MART_PC, 'pc', PC_ROOF_TOP)
 # behind the trees), the tip still goes on that square's top layer, in front of
 # it, as the tree stands nearer the viewer; a rounded-off crown read as a tree
 # cut off. Signs keep their square so they stay readable.
-def tips_over(variants, rules, tops, trees, skip=(), side_of=None):
+def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), ground=None):
     tip = {'L': toponly(G(0x00E)), 'R': toponly(G(0x00F))}
     extra = (set(rules) | set(variants)) - set(trees) - set(tops) - set(skip)
 
@@ -927,8 +929,32 @@ def tips_over(variants, rules, tops, trees, skip=(), side_of=None):
         art = dict(oart)
         for n, r in ([(None, rules[q])] if q in rules else []) + list(oart.items()):
             for sd in 'LR':
-                art['%s|tip%s' % (n or '', sd)] = above(over(r, tip[sd]))
+                # a flower under a tip is all but hidden, and its tile is animated:
+                # the tip stands on plain ground there instead
+                art['%s|tip%s' % (n or '', sd)] = _tip_on(ground if q in hidden else r, tip[sd], q)
         variants[q] = (choose, art)
 
 
-tips_over(VARIANTS, RULES, TOPS, TREES, skip=set(SHORE_WATER) | {0x2E0})
+def _tip_on(rule, tip, q=None):
+    """rule with a tree tip on its top layer, over the player. A tile has one
+    palette, so the tip must have the top layer to itself: whatever the rule
+    drew there is moved down onto its bottom layer."""
+    def f(ctx):
+        b, t = rule(ctx)
+        if t is not None and t.getbbox() is not None:
+            b = b.convert('RGBA').copy()
+            b.alpha_composite(t.convert('RGBA'))
+        tb, tt = tip(ctx)
+        top = tb.convert('RGBA').copy()
+        if tt is not None:
+            top.alpha_composite(tt.convert('RGBA'))
+        top.info['above'] = True
+        return b, top
+    return f
+
+
+# squares that already draw on their top layer (big rocks, boulders, ledges,
+# the cut tree): a tip there would share tiles with them and cost the tileset
+# colours, so a forest under them keeps its rounded crown
+_TIP_SKIP = {0x301, 0x302, 0x303, 0x297, 0x294, 0x295, 0x2FC, 0x2DC}
+tips_over(VARIANTS, RULES, TOPS, TREES, skip=set(SHORE_WATER) | {0x2E0} | _TIP_SKIP, hidden={0x284, 0x285}, ground=GRASS)

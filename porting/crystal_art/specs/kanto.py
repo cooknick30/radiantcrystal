@@ -252,4 +252,5 @@ J.overhang(VARIANTS, RULES, [[0x2B1, 0x2B2, 0x2B2, 0x2B5],
            {'mart': (0x300, 0), 'pc': (0x2FE, 4)}, 'pc', J.PC_ROOF_TOP)
 
 
-J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292})
+# (not squares that already draw on their top layer: see johto.py)
+J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292, 0x28E, 0x2AB, 0x2A5, 0x2BF, 0x28C, 0x2CA})

@@ -1816,3 +1816,27 @@ gTileset_CrystalKantoOutG15::
 	.4byte gMetatileAttributes_CrystalKantoOutG15
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgCondominiums::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgCondominiums
+	.4byte gTilesetPalettes_FrlgCondominiums
+	.4byte gMetatiles_FrlgCondominiums
+	.4byte gMetatileAttributes_FrlgCondominiums
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgSchool::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgSchool
+	.4byte gTilesetPalettes_FrlgSchool
+	.4byte gMetatiles_FrlgSchool
+	.4byte gMetatileAttributes_FrlgSchool
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides

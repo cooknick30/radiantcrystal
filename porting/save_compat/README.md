@@ -40,6 +40,11 @@ shows how; `map=MAP_X at=X,Y` does it for any room) and an entry in
 `rebuilt_rooms` in `savetool.py`, which tells the check where such a save has
 to continue.
 
+The check does not depend on the date: when a day has passed on the clock
+since a fixture was made, the game's own new-day step resets the daily flags
+and a few vars on CONTINUE (not inside a Pokémon Center), and the check
+leaves those out (`NEW_DAY_FLAGS`, `NEW_DAY_VARS`).
+
 ## For each release
 
 Build the release commit and add a fixture from it, so later builds keep

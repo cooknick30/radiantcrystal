@@ -92,7 +92,34 @@ static void MigrateFromFormat0(void)
 
 }
 
-// Format 1 -> 2. The 21 Pokémon Centers that shared Crystal's 10x8 room, the
+// Format 1 -> 2. The Celadon Mansion now uses FireRed's floor plans, so a
+// position saved inside it names another square (maybe a wall, maybe in a
+// room cut off from the stairs) and its people's saved places are stale.
+// CONTINUE enters the floor afresh by one of its warps instead.
+static void MigrateFromFormat1(void)
+{
+    static const struct { u16 map; s8 warpId; } sRebuilt[] = {
+        {MAP_CELADON_MANSION_1F, 0},            // the front door mat
+        {MAP_CELADON_MANSION_2F, 3},            // by the right-hand staircases
+        {MAP_CELADON_MANSION_3F, 2},
+        {MAP_CELADON_MANSION_ROOF, 1},
+        {MAP_CELADON_MANSION_ROOF_HOUSE, 0},    // the doormat
+    };
+    u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuilt); i++)
+    {
+        if (sRebuilt[i].map == here)
+        {
+            SetContinueGameWarp(sRebuilt[i].map >> 8, sRebuilt[i].map & 0xFF, sRebuilt[i].warpId, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 2 -> 3. The 21 Pokémon Centers that shared Crystal's 10x8 room, the
 // floor upstairs they share and the Indigo Plateau's Center were rebuilt on
 // FireRed's floor plans (porting/crystal_art/frlg_pokecenter.py). A position saved in the old room
 // does not name the same square of the new one (some are inside the new
@@ -102,7 +129,7 @@ static void MigrateFromFormat0(void)
 // fresh walk in: CB2_ContinueSavedGame takes the continue-game warp, which
 // builds the map and everyone in it from the ROM. The way back down from
 // upstairs (the dynamic warp) is saved separately and stays as it was.
-static void MigrateFromFormat1(void)
+static void MigrateFromFormat2(void)
 {
     static const u16 sRebuiltCenters[] = {
         MAP_POKECENTER_2F, MAP_INDIGO_PLATEAU_POKECENTER_1F,
@@ -130,11 +157,11 @@ static void MigrateFromFormat1(void)
     }
 }
 
-// Format 2 -> 3. The 13 Poké Marts that shared Crystal's 12x8 room were
+// Format 3 -> 4. The 13 Poké Marts that shared Crystal's 12x8 room were
 // rebuilt on FireRed's Mart (porting/crystal_art/frlg_mart.py). As in format
-// 2, a save made inside one continues on the entrance mat as a fresh walk in:
+// 3, a save made inside one continues on the entrance mat as a fresh walk in:
 // warp 1, the mat's middle square, where every town's door leads.
-static void MigrateFromFormat2(void)
+static void MigrateFromFormat3(void)
 {
     static const u16 sRebuiltMarts[] = {
         MAP_AZALEA_TOWN_MART, MAP_BLACKTHORN_MART, MAP_CERULEAN_MART, MAP_CHERRYGROVE_CITY_MART,
@@ -176,6 +203,9 @@ void MigrateSaveData(void)
             break;
         case 2:
             MigrateFromFormat2();
+            break;
+        case 3:
+            MigrateFromFormat3();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

@@ -3278,3 +3278,43 @@ gTilesetPalettes_CrystalKantoOutG15::
 	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/palettes/10.gbapal"
 	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/palettes/11.gbapal"
 	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgCondominiums::
+	.incbin "data/tilesets/secondary/frlg_condominiums/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgCondominiums::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_condominiums/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_condominiums/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_condominiums/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_condominiums/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_condominiums/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_condominiums/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgSchool::
+	.incbin "data/tilesets/secondary/frlg_school/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgSchool::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_school/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_school/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_school/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_school/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_school/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_school/palettes/12.gbapal"

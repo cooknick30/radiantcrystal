@@ -20,6 +20,13 @@ One module per gym in johto_gyms/ says how. It has:
     CRYSTAL  (width, height) of Crystal's room, for moving the events once
     OFFSET   (dx, dy) of Crystal's square (0, 0) in the new layout
     room(S)  -> (rows of squares, border rows of squares); S(...) makes a square
+    events(m)        optional: further changes to the map.json once its events moved
+    script_tiles(S)  optional: [(x, y in Crystal, square)], one for each
+                     setmetatile line of the map's scripts, in the scripts'
+                     order: the lines are rewritten (scripts.inc and .pory)
+                     with the square's place in the new layout, its number
+                     in the tileset and whether it is solid
+    DIFFERENT        optional: {(x, y in Crystal): why} squares meant to differ
 
 A square is S(art, behaviour, solid, elevation): art is one piece or a list
 of pieces drawn over each other, a piece is 'L123' (metatile 0x123 of source
@@ -185,7 +192,9 @@ def build(repo, a, name, ours, primary, after):
         bad = same_as_crystal(a.crystal, gym, rows)
         if bad:
             raise SystemExit('%s is not Crystal\'s floor plan:\n  ' % gym.MAP + '\n  '.join(bad))
-    squares = sorted({sq for r in rows + border for sq in r}, key=lambda s: (s.art, s.beh, s.layer or 0))
+    scripted = gym.script_tiles(S) if hasattr(gym, 'script_tiles') else []
+    squares = sorted({sq for r in rows + border for sq in r} | {sq for _, _, sq in scripted},
+                     key=lambda s: (s.art, s.beh, s.layer or 0))
     kinds, art, behs, layers = {}, [], [], []
     for sq in squares:          # collision and height are the layout's, not the metatile's
         key = (sq.art, sq.beh, sq.layer)
@@ -220,6 +229,18 @@ def build(repo, a, name, ours, primary, after):
     with open(lj, 'w') as f:
         json.dump(layouts, f, indent=2)
         f.write('\n')
+    if scripted:
+        dx, dy = gym.OFFSET
+        lines = ['setmetatile %d, %d, %d, %s' % (x + dx, y + dy, kinds[(sq.art, sq.beh, sq.layer)],
+                                                'TRUE' if sq.solid else 'FALSE') for x, y, sq in scripted]
+        for fname in ('scripts.inc', 'scripts.pory'):
+            sp = os.path.join(repo, 'data/maps', gym.MAP, fname)
+            text = open(sp).read()
+            found = re.findall(r'setmetatile [^\n]*', text)
+            if len(found) != len(lines):
+                raise SystemExit('%s: %d setmetatile lines, script_tiles has %d' % (sp, len(found), len(lines)))
+            it = iter(lines)
+            open(sp, 'w').write(re.sub(r'setmetatile [^\n]*', lambda m: next(it), text))
     return camel
 
 
@@ -234,7 +255,7 @@ def main():
     ours = ff.consts(os.path.join(a.repo, 'include/constants/metatile_behaviors.h'))
     primary = gba.Primary(os.path.join(a.repo, 'data/tilesets/primary/general'))
     after = 'EmeraldBattleTower'
-    for name in GYMS:
+    for name in GYMS + [g for g in a.gyms if g not in GYMS]:      # (a module not listed yet can be tried by name)
         gym = importlib.import_module('johto_gyms.' + name)
         if not a.gyms or name in a.gyms:
             build(a.repo, a, name, ours, primary, after)

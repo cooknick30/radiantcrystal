@@ -775,6 +775,14 @@ gMetatileAttributes_EmeraldStation::
 	.incbin "data/tilesets/secondary/emerald_station/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/metatiles.bin"
 

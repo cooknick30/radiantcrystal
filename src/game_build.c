@@ -562,6 +562,55 @@ static void MigrateFromFormat13(void)
     }
 }
 
+// Format 11 -> 12. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
+// rebuilt with Emerald's Weather Institute
+// (porting/crystal_art/emerald_radio_tower.py). The plans are Crystal's, one
+// row further down (the back wall is two squares high now), so a save made
+// inside continues on the same square one row down. The few squares where
+// something solid stands now move one step aside:
+// - both receptions: the row above Crystal's counter is the wall behind the
+//   clerks now, so that row continues one row up, behind the wall;
+// - Goldenrod 1F: a bookshelf in the top left corner;
+// - 2F and 4F: the pillar at the studio booth's doorway;
+// - 3F: the partition that the card key barrier stands in.
+static void MigrateFromFormat11(void)
+{
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y + 1;
+
+    switch (map)
+    {
+    case MAP_RADIO_TOWER_1F:
+        if (x >= 4 && x <= 13 && y >= 5)
+            y = 4;
+        if (x <= 1 && y == 2)
+            x = 2;
+        break;
+    case MAP_LAV_RADIO_TOWER_1F:
+        if (x >= 4 && x <= 9 && y >= 5)
+            y = 4;
+        break;
+    case MAP_RADIO_TOWER_2F:
+    case MAP_RADIO_TOWER_4F:
+        if (x == 13 && (y == 4 || y == 5))
+            x = 12;
+        break;
+    case MAP_RADIO_TOWER_3F:
+        if (x == 14 && y >= 4 && y <= 6)
+            x = 13;
+        break;
+    case MAP_RADIO_TOWER_5F:
+        break;
+    default:
+        return;
+    }
+    SetContinueGameWarp(mapGroup, mapNum, -1, x, y);
+    SetContinueGameWarpStatus();
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())

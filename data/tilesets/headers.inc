@@ -1278,6 +1278,18 @@ gTileset_EmeraldStation::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_EmeraldRadioTower::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldRadioTower
+	.4byte gTilesetPalettes_EmeraldRadioTower
+	.4byte gMetatiles_EmeraldRadioTower
+	.4byte gMetatileAttributes_EmeraldRadioTower
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_EmeraldBattleTower::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

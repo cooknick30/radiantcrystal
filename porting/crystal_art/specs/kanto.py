@@ -312,7 +312,9 @@ def _kforest(cell, f=J.forest({0x29D}, _KCANOPY, tops=_KTOPS)):
 
 
 VARIANTS[0x29D] = (_kforest, _KFOREST)
-J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308}, tops=_KTOPS)
+_KTIP_WATER = set()      # the water that carries a tip (filled in below)
+J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308}, tops=_KTOPS,
+             water=_KTIP_WATER)
 
 
 # ---- posts, cliffs and roof corners on the ground around them (see johto.py) ----
@@ -545,7 +547,8 @@ J.overhang(VARIANTS, RULES, [[0x2B1, 0x2B2, 0x2B2, 0x2B5],
            {'mart': (0x300, 0), 'pc': (0x2FE, 4)}, 'pc', J.PC_ROOF_TOP)
 
 
-J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292})
+_KTIP_WATER.update(_KWATER)
+J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292}, water=_KWATER)
 
 
 # ---- FireRed's Mart and Center at their own size (art.footprint) ---------------

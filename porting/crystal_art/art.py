@@ -1486,10 +1486,13 @@ def _shore_kind(h, v, d):
 
 
 def shore_mask(cell, wet):
-    """8 bits, land around the square: N NE E SE S SW W NW (1 = land)."""
+    """8 bits, land around the square: N NE E SE S SW W NW (1 = land).
+    wet: a set of squares, or a function (cell, dx, dy) -> bool where a
+    square is wet or dry by what stands around it (a boulder in the sea)."""
     out = 0
+    is_wet = wet if callable(wet) else (lambda c, dx, dy: c.at(dx, dy) in wet)
     for i, (dx, dy) in enumerate(((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))):
-        if cell.at(dx, dy) not in wet:
+        if not is_wet(cell, dx, dy):
             out |= 1 << i
     for d, a, b in ((1, 0, 2), (3, 2, 4), (5, 4, 6), (7, 6, 0)):
         if out >> a & 1 or out >> b & 1:     # a corner beside land shows no inner corner
@@ -1569,13 +1572,14 @@ def shore_rule(mask):
     return f
 
 
-def shore_variants(variants, rules, water, wet):
+def shore_variants(variants, rules, water, wet, wet_at=None):
     """Every square in water gets FireRed rims on each side that meets land
-    (any square not in wet). Squares with water all around keep their rule."""
+    (any square not in wet, or for which wet_at(cell, dx, dy) is false).
+    Squares with water all around keep their rule."""
     for q in water:
         assert q not in variants, hex(q)
         def choose(cell):
-            m = shore_mask(cell, wet)
+            m = shore_mask(cell, wet_at or wet)
             return 'shore%02X' % m if m else None
         art = {'shore%02X' % m: shore_rule(m) for m in range(1, 256)}
         rules[q] = shore_rule(0)

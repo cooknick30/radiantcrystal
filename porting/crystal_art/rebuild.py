@@ -38,6 +38,8 @@ FROZEN = {'crystal_mart_in'}
 # cannot be built at all).
 FROZEN |= {'crystal_gate_in', 'crystal_tower_in', 'crystal_port_in', 'crystal_game_corner_in',
            'crystal_train_station_in', 'crystal_lab_in', 'crystal_underground_in'}
+# The same for the League's rooms (frlg_league.py).
+FROZEN |= {'crystal_elite_four_room_in', 'crystal_champions_room_in', 'crystal_ice_path_in'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

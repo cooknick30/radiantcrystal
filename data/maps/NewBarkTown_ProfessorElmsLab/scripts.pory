@@ -39,6 +39,7 @@ ElmsLabMeetElmScene::
 	goto ElmsLabWalkUpToElmScript
 
 ElmsLabWalkUpToElmScript::
+	turnobject 1, DIR_NORTH
 	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_WalkUpToElmMovement
 	waitmovement 0
 	applymovement 1, Crystal_Movement_EmoteShock
@@ -56,6 +57,11 @@ ElmsLab_WalkUpToElmMovement:
 	walk_up
 	walk_up
 	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
 	face_left
 	step_end
 
@@ -80,7 +86,7 @@ ElmsLabWalkUpToElmScript_ElmGetsEmail::
 	delay 60
 	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
-	turnobject 1, DIR_SOUTH
+	turnobject 1, DIR_NORTH
 	message ElmsLab_ElmText_GotAnEmail
 	waitmessage
 	waitbuttonpress
@@ -92,7 +98,7 @@ ElmsLabWalkUpToElmScript_ElmGetsEmail::
 	closemessage
 	applymovement 1, ElmsLab_ElmToDefaultPositionMovement1
 	waitmovement 0
-	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	applymovement 1, ElmsLab_ElmToDefaultPositionMovement2
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
@@ -110,13 +116,13 @@ ElmsLabWalkUpToElmScript_ElmGetsEmail::
 
 
 ElmsLab_ElmToDefaultPositionMovement1:
-	walk_up
+	walk_down
 	step_end
 
 ElmsLab_ElmToDefaultPositionMovement2:
 	walk_right
 	walk_right
-	walk_up
+	walk_right
 	face_down
 	step_end
 
@@ -125,7 +131,7 @@ ElmsLabMoveElmCallback_Callback::
 	copyvar VAR_RESULT, VAR_SCENE_ELMS_LAB
 	compare VAR_RESULT, FALSE
 	goto_if_ne ElmsLabMoveElmCallback_Skip_Callback
-	setobjectxyperm 1, 3, 4
+	setobjectxyperm 1, 3, 2
 	goto ElmsLabMoveElmCallback_Skip_Callback
 
 ElmsLabMoveElmCallback_Skip_Callback::
@@ -498,11 +504,7 @@ ElmsLab_CyndaquilPokeBallScript::
 	setvar VAR_0x8004, SPECIES_CYNDAQUIL
 	call Crystal_EventScript_GivePokeResult
 	closemessage
-	specialvar VAR_RESULT, Crystal_GetPlayerFacing
-	compare VAR_RESULT, 3
-	goto_if_eq ElmsLab_ElmDirectionsScript
-	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterCyndaquilMovement
-	waitmovement 0
+	call ElmsLab_WalkToElm_Call
 	goto ElmsLab_ElmDirectionsScript
 
 ElmsLab_LookAtElmPokeBallScript::
@@ -554,9 +556,71 @@ ElmsLab_ElmDirectionsScript::
 	releaseall
 	end
 
-ElmsLab_AfterCyndaquilMovement:
+ElmsLab_WalkToElm_Call::
+	@ from wherever the player took the ball (below FireRed's table, above it
+	@ or at an end of it) to the square in front of Elm (6,4), facing him
+	getplayerxy VAR_0x8004, VAR_0x8005
+	compare VAR_0x8005, 4
+	goto_if_lt ElmsLab_WalkToElm_Above
+	goto_if_eq ElmsLab_WalkToElm_End
+	goto ElmsLab_WalkToElm_Below
+
+ElmsLab_WalkToElm_End::
+	@ beside the table: its left end is one step from Elm's front, its right end goes round below
+	compare VAR_0x8004, 7
+	goto_if_eq ElmsLab_WalkToElm_LastStepLeft
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_StepDownMovement
+	waitmovement 0
+	goto ElmsLab_WalkToElm_Below
+
+ElmsLab_WalkToElm_Below::
+	@ the row below the table: left along it to Elm's column, then up
+	compare VAR_0x8004, 6
+	goto_if_eq ElmsLab_WalkToElm_Up
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_StepLeftMovement
+	waitmovement 0
+	subvar VAR_0x8004, 1
+	goto ElmsLab_WalkToElm_Below
+
+ElmsLab_WalkToElm_Up::
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_StepUpMovement
+	waitmovement 0
+	return
+
+ElmsLab_WalkToElm_Above::
+	@ the row above the table (Elm's own): left to the square beside him, down, left
+	compare VAR_0x8004, 7
+	goto_if_eq ElmsLab_WalkToElm_Round
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_StepLeftMovement
+	waitmovement 0
+	subvar VAR_0x8004, 1
+	goto ElmsLab_WalkToElm_Above
+
+ElmsLab_WalkToElm_Round::
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_StepDownMovement
+	waitmovement 0
+	goto ElmsLab_WalkToElm_LastStepLeft
+
+ElmsLab_WalkToElm_LastStepLeft::
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_LastStepLeftMovement
+	waitmovement 0
+	return
+
+ElmsLab_StepLeftMovement:
 	walk_left
+	step_end
+
+ElmsLab_StepDownMovement:
+	walk_down
+	step_end
+
+ElmsLab_StepUpMovement:
 	walk_up
+	face_up
+	step_end
+
+ElmsLab_LastStepLeftMovement:
+	walk_left
 	face_up
 	step_end
 
@@ -594,17 +658,9 @@ ElmsLab_TotodilePokeBallScript::
 	setvar VAR_0x8004, SPECIES_TOTODILE
 	call Crystal_EventScript_GivePokeResult
 	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterTotodileMovement
-	waitmovement 0
+	call ElmsLab_WalkToElm_Call
 	goto ElmsLab_ElmDirectionsScript
 
-
-ElmsLab_AfterTotodileMovement:
-	walk_left
-	walk_left
-	walk_up
-	face_up
-	step_end
 
 ElmsLab_ChikoritaPokeBallScript::
 	lock
@@ -634,18 +690,9 @@ ElmsLab_ChikoritaPokeBallScript::
 	setvar VAR_0x8004, SPECIES_CHIKORITA
 	call Crystal_EventScript_GivePokeResult
 	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_AfterChikoritaMovement
-	waitmovement 0
+	call ElmsLab_WalkToElm_Call
 	goto ElmsLab_ElmDirectionsScript
 
-
-ElmsLab_AfterChikoritaMovement:
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	face_up
-	step_end
 
 ElmsLab_CopScript::
 	lock
@@ -670,6 +717,9 @@ ElmsLab_CopScript::
 
 
 ElmsLab_OfficerLeavesMovement:
+	walk_down
+	walk_down
+	walk_down
 	walk_down
 	walk_down
 	walk_down
@@ -703,6 +753,7 @@ ElmsLab_MeetCopScript::
 ElmsLab_MeetCopScript_WalkUp:
 	walk_up
 	walk_up
+	walk_up
 	face_right
 	step_end
 
@@ -716,6 +767,12 @@ ElmsLab_MeetCopScript2_StepLeft:
 	walk_left
 	step_end
 
+ElmsLab_MeetCopScript3::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, ElmsLab_MeetCopScript2_StepLeft
+	waitmovement 0
+	goto ElmsLab_MeetCopScript2
+
 ElmsLab_AideScript_WalkPotion1::
 	lockall
 	applymovement 2, ElmsLab_AideWalksRight1
@@ -728,6 +785,7 @@ ElmsLab_AideScript_WalkPotion1::
 	end
 
 ElmsLab_AideWalksRight1:
+	walk_right
 	walk_right
 	walk_right
 	face_up
@@ -748,6 +806,7 @@ ElmsLab_AideScript_GivePotion_Call::
 ElmsLab_AideWalksLeft1:
 	walk_left
 	walk_left
+	walk_left
 	face_down
 	step_end
 
@@ -763,7 +822,19 @@ ElmsLab_AideScript_WalkPotion2::
 	releaseall
 	end
 
+ElmsLab_AideScript_WalkPotion3::
+	lockall
+	applymovement 2, ElmsLab_AideWalksRight3
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call ElmsLab_AideScript_GivePotion_Call
+	applymovement 2, ElmsLab_AideWalksLeft3
+	waitmovement 0
+	releaseall
+	end
+
 ElmsLab_AideWalksRight2:
+	walk_right
 	walk_right
 	walk_right
 	walk_right
@@ -771,6 +842,25 @@ ElmsLab_AideWalksRight2:
 	step_end
 
 ElmsLab_AideWalksLeft2:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_down
+	step_end
+
+ElmsLab_AideWalksRight3:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_up
+	step_end
+
+ElmsLab_AideWalksLeft3:
+	walk_left
+	walk_left
 	walk_left
 	walk_left
 	walk_left
@@ -815,6 +905,17 @@ ElmsLab_AideScript_WalkBalls2::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	call ElmsLab_AideScript_GiveYouBalls_Call
 	applymovement 2, ElmsLab_AideWalksLeft2
+	waitmovement 0
+	releaseall
+	end
+
+ElmsLab_AideScript_WalkBalls3::
+	lockall
+	applymovement 2, ElmsLab_AideWalksRight3
+	waitmovement 0
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	call ElmsLab_AideScript_GiveYouBalls_Call
+	applymovement 2, ElmsLab_AideWalksLeft3
 	waitmovement 0
 	releaseall
 	end

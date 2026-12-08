@@ -36,7 +36,7 @@ def ship(e):
     johto = os.path.join(OUT, 'johto_hall_of_fame.ss')
     if os.path.exists(johto):
         e.ls(johto); e.f(5)
-        warp(e, 'MAP_NEW_BARK_TOWN_PROFESSOR_ELMS_LAB', 5, 4)
+        warp(e, 'MAP_NEW_BARK_TOWN_PROFESSOR_ELMS_LAB', 6, 5)
         talk_to(e, 1, log=LOG)
         check(has_item(e, 'ITEM_S_S_TICKET'), 'Elm gave the S.S. Ticket after the Hall of Fame')
     else:
@@ -241,7 +241,7 @@ def blue(e):
 
 @step
 def oak(e):
-    EG.talk_to(e, 'MAP_OAKS_LAB', 4, 2, log=LOG)
+    EG.talk_to(e, 'MAP_OAKS_LAB', 6, 3, log=LOG)
     check(flag(e, 'FLAG_OPENED_MT_SILVER'), 'Oak opened Mt. Silver for 16 badges')
 
 

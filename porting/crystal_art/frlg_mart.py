@@ -16,8 +16,8 @@ colours over palette 11, so the room's art keeps out of it (keep_free).
 
 Crystal's clerk and shoppers move into the matching spots of FireRed's room,
 once (a layout that already has FireRed's width is left alone): place() below.
-Warp numbers stay Crystal's; every town's door leads to warp 1, which is
-FireRed's middle mat square, the one that leaves.
+Warp numbers stay Crystal's; both of Crystal's exit warps stand on FireRed's
+middle mat square, the one that leaves.
 
 rebuild.py leaves these layouts alone. Run this after changing anything here:
 
@@ -87,9 +87,9 @@ def place(o):
 def move(m):
     for o in m['object_events']:
         o['x'], o['y'] = place(o)
-    # Crystal's mat (2,7) (3,7): FireRed's left and middle squares
+    # Crystal's mat (2,7) (3,7): both on FireRed's middle square, the one that leaves
     for w in m['warp_events']:
-        w['x'], w['y'] = w['x'] + 1, 7
+        w['x'], w['y'] = 4, 7
     assert not m.get('coord_events') and not m.get('bg_events')
 
 

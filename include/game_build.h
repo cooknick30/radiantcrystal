@@ -43,12 +43,16 @@
 //      player stood on
 //   7: Kanto's gyms (all but Seafoam's) and the Fighting Dojo moved to
 //      FireRed's gyms; a save made inside one continues on its entrance mat
+//   8: the Elite Four's rooms and Lance's moved to FireRed's League rooms; a
+//      save made inside one continues in front of its shut entry
+//      Professor Elm's and Professor Oak's labs moved to FireRed's lab; a
+//      save made inside one continues just inside its door
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 7
+#define SAVE_FORMAT_VERSION 8
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

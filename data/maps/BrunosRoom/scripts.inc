@@ -22,10 +22,12 @@ BrunosRoomDoorLocksBehindYouScript::
 	setvar VAR_0x8007, 4
 	special ShakeCamera
 	waitstate
-	setmetatile 4, 14, 655, TRUE
-	setmetatile 5, 14, 654, TRUE
-	setmetatile 4, 15, 656, TRUE
-	setmetatile 5, 15, 656, TRUE
+	setmetatile 5, 11, METATILE_FrlgLeague_Entry_TopLeft_Closed, TRUE
+	setmetatile 6, 11, METATILE_FrlgLeague_Entry_TopMid_Closed, TRUE
+	setmetatile 7, 11, METATILE_FrlgLeague_Entry_TopRight_Closed, TRUE
+	setmetatile 5, 12, METATILE_FrlgLeague_Entry_BottomLeft_Closed, TRUE
+	setmetatile 6, 12, METATILE_FrlgLeague_Entry_BottomMid_Closed, TRUE
+	setmetatile 7, 12, METATILE_FrlgLeague_Entry_BottomRight_Closed, TRUE
 	special DrawWholeMapView
 	closemessage
 	setvar VAR_SCENE_BRUNOS_ROOM, SCENE_BRUNOSROOM_NOOP
@@ -43,18 +45,18 @@ BrunosRoom_EnterMovement:
 
 BrunosRoomDoorsCallback_Callback::
 	goto_if_unset FLAG_BRUNOS_ROOM_ENTRANCE_CLOSED, BrunosRoomDoorsCallback_KeepEntranceOpen_Callback
-	setmetatile 4, 14, 655, TRUE
-	setmetatile 5, 14, 654, TRUE
-	setmetatile 4, 15, 656, TRUE
-	setmetatile 5, 15, 656, TRUE
+	setmetatile 5, 11, METATILE_FrlgLeague_Entry_TopLeft_Closed, TRUE
+	setmetatile 6, 11, METATILE_FrlgLeague_Entry_TopMid_Closed, TRUE
+	setmetatile 7, 11, METATILE_FrlgLeague_Entry_TopRight_Closed, TRUE
+	setmetatile 5, 12, METATILE_FrlgLeague_Entry_BottomLeft_Closed, TRUE
+	setmetatile 6, 12, METATILE_FrlgLeague_Entry_BottomMid_Closed, TRUE
+	setmetatile 7, 12, METATILE_FrlgLeague_Entry_BottomRight_Closed, TRUE
 	goto BrunosRoomDoorsCallback_KeepEntranceOpen_Callback
 
 BrunosRoomDoorsCallback_KeepEntranceOpen_Callback::
 	goto_if_unset FLAG_BRUNOS_ROOM_EXIT_OPEN, BrunosRoomDoorsCallback_KeepExitClosed_Callback
-	setmetatile 4, 2, 658, FALSE
-	setmetatile 5, 2, 658, FALSE
-	setmetatile 4, 3, 647, FALSE
-	setmetatile 5, 3, 647, FALSE
+	setmetatile 6, 1, METATILE_FrlgLeague_Door_Top_Open, TRUE
+	setmetatile 6, 2, METATILE_FrlgLeague_Door_Mid_Open, FALSE
 	goto BrunosRoomDoorsCallback_KeepExitClosed_Callback
 
 BrunosRoomDoorsCallback_KeepExitClosed_Callback::
@@ -75,10 +77,8 @@ BrunosRoom_BrunoScript_Battle::
 	waitbuttonpress
 	closemessage
 	playse SE_DOOR
-	setmetatile 4, 2, 658, FALSE
-	setmetatile 5, 2, 658, FALSE
-	setmetatile 4, 3, 647, FALSE
-	setmetatile 5, 3, 647, FALSE
+	setmetatile 6, 1, METATILE_FrlgLeague_Door_Top_Open, TRUE
+	setmetatile 6, 2, METATILE_FrlgLeague_Door_Mid_Open, FALSE
 	special DrawWholeMapView
 	closemessage
 	setflag FLAG_BRUNOS_ROOM_EXIT_OPEN

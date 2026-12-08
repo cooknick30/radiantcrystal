@@ -276,7 +276,7 @@ def scene_viridian(e):
 
 def scene_oak(e, badges=8):
     setup(e, kanto_badges=badges)
-    msgs, out = talk_to(e, 'MAP_OAKS_LAB', 4, 2)
+    msgs, out = talk_to(e, 'MAP_OAKS_LAB', 6, 3)
     opened = flag(e, 'FLAG_OPENED_MT_SILVER')
     return report('oak with %d kanto badges' % badges, opened == (badges == 8), 'opened=%d' % opened)
 

@@ -188,7 +188,8 @@ def make(name, options=()):
               whose floor plan an update replaced, see rebuilt_rooms)
       upstairs=X,Y  stand at X,Y on the Pokémon Centers' floor upstairs
               instead, having come up from Cherrygrove's
-      map=MAP_X  with at=X,Y: stand at X,Y in that map instead"""
+      map=MAP_X  with at=X,Y: stand at X,Y in that map instead
+      var=VAR_X:N  set a variable first (a room's scene already played, say)"""
     os.makedirs(FIXTURES, exist_ok=True)
     sav = os.path.join(OUT, 'fixture_%s.sav' % name)
     if os.path.exists(sav):
@@ -235,6 +236,9 @@ def make(name, options=()):
         where = 'MAP_POKECENTER_2F'
         # the stairs down lead back by the dynamic warp, set on the way up (warp 2 of the Center)
         script(e, '\tsetdynamicwarp MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F, 2, 0, 7')
+    for o in options:
+        if o.startswith('var='):       # a scene of the room already over, say
+            script(e, '\tsetvar %s, %s' % tuple(o[4:].split(':')))
     run_script(e, '\twarp %s, 255, %d, %d\n\twaitstate\n\tend\n' % (where, wx, wy))
     for i in range(60):
         e.f(10)
@@ -376,6 +380,17 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # format 7: Kanto's gyms and the Fighting Dojo continue at their warp 0
         rooms.update(maps_on(tuple('gTileset_FrlgGym' + g for g in
                                    ('Pewter', 'Cerulean', 'Vermilion', 'Celadon', 'Fuchsia', 'Saffron', 'Viridian')), 0))
+    if fmt < 8:
+        # format 8: the League's rooms continue in front of their shut entry
+        # and the two labs just inside their door
+        # (MigrateFromFormat7's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sRebuiltRooms[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
     return rooms
 
 

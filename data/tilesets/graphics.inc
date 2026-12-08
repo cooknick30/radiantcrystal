@@ -2100,6 +2100,146 @@ gTilesetPalettes_FrlgGymViridian::
 	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgLeagueWill::
+	.incbin "data/tilesets/secondary/frlg_league_will/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgLeagueWill::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_will/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_will/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_will/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_will/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_will/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_will/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgLeagueKoga::
+	.incbin "data/tilesets/secondary/frlg_league_koga/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgLeagueKoga::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_koga/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_koga/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_koga/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_koga/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_koga/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_koga/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgLeagueBruno::
+	.incbin "data/tilesets/secondary/frlg_league_bruno/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgLeagueBruno::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_bruno/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_bruno/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_bruno/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_bruno/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_bruno/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_bruno/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgLeagueKaren::
+	.incbin "data/tilesets/secondary/frlg_league_karen/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgLeagueKaren::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_karen/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_karen/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_karen/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_karen/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_karen/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_karen/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgLeagueLance::
+	.incbin "data/tilesets/secondary/frlg_league_lance/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgLeagueLance::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_lance/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_lance/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_lance/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_lance/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_lance/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_league_lance/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgHallOfFame::
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgHallOfFame::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgLab::
+	.incbin "data/tilesets/secondary/frlg_lab/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgLab::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_lab/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_lab/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_lab/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_lab/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_lab/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_lab/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/tiles.4bpp.lz"
 

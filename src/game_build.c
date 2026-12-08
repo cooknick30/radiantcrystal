@@ -410,6 +410,46 @@ static void MigrateFromFormat9(void)
     }
 }
 
+// Format 10 -> 11. Seven work rooms were rebuilt on FireRed's and Emerald's
+// rooms (porting/crystal_art/frlg_facility.py). A save made inside one
+// continues just inside its way in; in the Underground Path, beside the
+// stairs of the half it was made in.
+static void MigrateFromFormat10(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sFacilityRooms[] = {
+        {MAP_ROUTE30_MR_POKEMONS_HOUSE, 7, 9},
+        {MAP_RUINS_OF_ALPH_RESEARCH_CENTER, 7, 9},
+        {MAP_VIOLET_CITY_EARLS_ACADEMY, 5, 10},
+        {MAP_TRAINER_HOUSE_B1F, 3, 2},
+        {MAP_SILPH_CO_1F, 8, 20},
+        {MAP_POWER_PLANT, 7, 9},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    if (map == MAP_UNDERGROUND_PATH)
+    {
+        // Crystal's tunnel: 28 rows, the stairs at its two ends
+        if (gSaveBlock1Ptr->pos.y < 14)
+            SetContinueGameWarp(mapGroup, mapNum, -1, 3, 3);
+        else
+            SetContinueGameWarp(mapGroup, mapNum, -1, 4, 25);
+        SetContinueGameWarpStatus();
+        return;
+    }
+    for (i = 0; i < ARRAY_COUNT(sFacilityRooms); i++)
+    {
+        if (sFacilityRooms[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sFacilityRooms[i].x, sFacilityRooms[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -447,6 +487,9 @@ void MigrateSaveData(void)
             break;
         case 9:
             MigrateFromFormat9();
+            break;
+        case 10:
+            MigrateFromFormat10();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

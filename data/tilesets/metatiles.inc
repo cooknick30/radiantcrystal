@@ -767,6 +767,62 @@ gMetatileAttributes_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgSeaCottage::
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSeaCottage::
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgResearchRoom::
+	.incbin "data/tilesets/secondary/frlg_research_room/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgResearchRoom::
+	.incbin "data/tilesets/secondary/frlg_research_room/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgUndergroundPath::
+	.incbin "data/tilesets/secondary/frlg_underground_path/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgUndergroundPath::
+	.incbin "data/tilesets/secondary/frlg_underground_path/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgSilphCo::
+	.incbin "data/tilesets/secondary/frlg_silph_co/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSilphCo::
+	.incbin "data/tilesets/secondary/frlg_silph_co/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldSchool::
+	.incbin "data/tilesets/secondary/emerald_school/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldSchool::
+	.incbin "data/tilesets/secondary/emerald_school/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldEventsHouse::
+	.incbin "data/tilesets/secondary/emerald_events_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldEventsHouse::
+	.incbin "data/tilesets/secondary/emerald_events_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldSpaceCenter::
+	.incbin "data/tilesets/secondary/emerald_space_center/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldSpaceCenter::
+	.incbin "data/tilesets/secondary/emerald_space_center/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

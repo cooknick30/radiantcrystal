@@ -211,38 +211,35 @@ PowerPlantGuardPhoneScript::
 	applymovement 1, PowerPlantOfficer1ApproachGymGuide2Movement
 	waitmovement 0
 	turnobject 2, DIR_SOUTH
-	turnobject 3, DIR_SOUTH
+	turnobject 3, DIR_WEST
 	message PowerPlantOfficer1CeruleanShadyCharacterText
 	waitmessage
 	waitbuttonpress
 	closemessage
-	turnobject 1, DIR_WEST
+	applymovement 1, PowerPlantOfficer1ReturnToPostMovement
+	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	message PowerPlantOfficer1CouldIAskForYourCooperationText
 	waitmessage
 	waitbuttonpress
 	closemessage
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
-	applymovement 1, PowerPlantOfficer1ReturnToPostMovement
-	waitmovement 0
+	turnobject 1, DIR_SOUTH
 	setvar VAR_SCENE_POWER_PLANT, SCENE_POWERPLANT_NOOP
 	releaseall
 	end
 
 PowerPlantOfficer1ApproachGymGuide2Movement:
-	walk_right
-	walk_right
 	walk_up
 	walk_up
+	face_right
 	step_end
 
 
 PowerPlantOfficer1ReturnToPostMovement:
 	walk_down
 	walk_down
-	walk_left
-	walk_left
-	face_down
+	face_left
 	step_end
 
 PowerPlantBookshelf::

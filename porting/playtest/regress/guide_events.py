@@ -243,8 +243,14 @@ def underground(e):
 
 def rooftop(e):
     script(e, '\tsetflag FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON\n')
-    warp(e, 'MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP', 13, 2)
-    goto(e, 2, 4)
+    R = 'MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP'
+    for _ in range(4):
+        warp(e, R, 13, 2)
+        goto(e, 2, 4)
+        if map_name(e) == R and pos(e) == (2, 4):
+            break       # (a walk round somebody in the way can end on the stairs down to 6F)
+        e.f(45)
+    check('rooftop: at the sale counter', map_name(e) == R and pos(e) == (2, 4), (map_name(e), pos(e)))
     check('rooftop sale: the clerk is there', any(o[0] == 1 for o in objects(e)), objects(e))
     face(e, 'LEFT')
     e.press('A')

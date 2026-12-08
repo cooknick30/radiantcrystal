@@ -386,6 +386,31 @@ static void MigrateFromFormat8(void)
     }
 }
 
+// Format 9 -> 10: Johto's gyms were redrawn with Emerald's gym art and got
+// its two-square walls round Crystal's floor plan, which moved every square
+// of the room (porting/crystal_art/johto_gym.py). A save made inside one
+// continues on its entrance mat.
+static void MigrateFromFormat9(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_MAHOGANY_GYM,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -420,6 +445,9 @@ void MigrateSaveData(void)
             break;
         case 8:
             MigrateFromFormat8();
+            break;
+        case 9:
+            MigrateFromFormat9();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

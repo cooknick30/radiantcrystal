@@ -663,6 +663,14 @@ gMetatileAttributes_FrlgGymViridian::
 	.incbin "data/tilesets/secondary/frlg_gym_viridian/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_JohtoGymMahogany::
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymMahogany::
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_FrlgLeagueWill::
 	.incbin "data/tilesets/secondary/frlg_league_will/metatiles.bin"
 

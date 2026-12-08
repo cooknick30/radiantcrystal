@@ -1110,6 +1110,18 @@ gTileset_FrlgGymViridian::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_JohtoGymMahogany::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoGymMahogany
+	.4byte gTilesetPalettes_JohtoGymMahogany
+	.4byte gMetatiles_JohtoGymMahogany
+	.4byte gMetatileAttributes_JohtoGymMahogany
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_FrlgLeagueWill::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

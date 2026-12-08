@@ -2100,6 +2100,26 @@ gTilesetPalettes_FrlgGymViridian::
 	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_JohtoGymMahogany::
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymMahogany::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_FrlgLeagueWill::
 	.incbin "data/tilesets/secondary/frlg_league_will/tiles.4bpp.lz"
 

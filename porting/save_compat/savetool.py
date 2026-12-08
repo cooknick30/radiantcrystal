@@ -396,6 +396,12 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # and the Safari Zone's office continue at their warp 0
         rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
                                    ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
+    if fmt < 10:
+        # format 10: Johto's gyms inside Emerald's walls continue at their warp 0
+        repo = os.path.join(HERE, '..', '..')
+        lays = json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
+        rooms.update(maps_on(tuple(sorted({l['secondary_tileset'] for l in lays if l and
+                                           l.get('secondary_tileset', '').startswith('gTileset_JohtoGym')})), 0))
     return rooms
 
 

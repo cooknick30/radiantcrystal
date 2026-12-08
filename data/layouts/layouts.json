@@ -6628,12 +6628,12 @@
     {
       "id": "LAYOUT_MAHOGANY_GYM",
       "name": "MahoganyGym_Layout",
-      "width": 10,
+      "width": 14,
       "height": 18,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalEliteFourRoomIn",
+      "secondary_tileset": "gTileset_JohtoGymMahogany",
       "border_filepath": "data/layouts/MahoganyGym/border.bin",
       "blockdata_filepath": "data/layouts/MahoganyGym/map.bin"
     },

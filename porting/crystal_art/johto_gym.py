@@ -30,7 +30,9 @@ One module per gym in johto_gyms/ says how. It has:
 
 A square is S(art, behaviour, solid, elevation): art is one piece or a list
 of pieces drawn over each other, a piece is 'L123' (metatile 0x123 of source
-L); the square's layer type is its last piece's unless given.
+L); the square's layer type is its last piece's unless given. 'L123^' is that
+metatile's top layer alone: FireRed's caves draw a rock or a ladder on the
+top layer over their own floor, and so it can stand on another floor.
 
 rebuild.py leaves these layouts alone (their tileset is not a converted
 one). Run this after changing anything here or in johto_gyms/:
@@ -63,7 +65,7 @@ import frlg_floors as ff  # noqa: E402
 import emerald_floors as ef  # noqa: E402
 import frlg_pokecenter as pc  # noqa: E402
 
-GYMS = ['mahogany']
+GYMS = ['mahogany', 'ecruteak', 'cianwood', 'olivine', 'blackthorn_1f', 'blackthorn_2f']
 NPM = 640               # this game's primary metatiles
 
 Square = collections.namedtuple('Square', 'art beh solid elev layer')
@@ -112,7 +114,9 @@ def draw(sources, sq):
     bottom = Image.new('RGBA', (16, 16), (0, 0, 0, 255))
     top, layer = None, 0
     for k, p in enumerate(sq.art):
-        b, t, layer = sources[p[0]].piece(int(p[1:], 16))
+        b, t, layer = sources[p[0]].piece(int(p[1:].rstrip('^'), 16))
+        if p.endswith('^'):             # 'L123^': the piece's top layer alone (a rock, a ladder) on what is under it
+            b = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
         if k < len(sq.art) - 1:         # something stands on this piece: all of it is under
             b = b.copy()
             b.alpha_composite(t)

@@ -52,9 +52,11 @@
 //      a save made inside one continues on its entrance mat
 //  10: the Battle Tower moved to Emerald's Battle Tower rooms; a save made
 //      in its lobby continues in front of the receptionist
-//  11: Johto's gyms were redrawn with Emerald's gym art inside two-square
-//      walls, which moved every square of their rooms; a save made inside
-//      one continues on its entrance mat
+//  11: Johto's gyms were redrawn (Emerald's and FireRed's gym art round
+//      Crystal's floor plans; CrystalDust's rooms for Violet, Azalea and
+//      Goldenrod), which moved the squares of every room but Olivine's; a
+//      save made inside one continues at its warp 0 (the entrance mat;
+//      Blackthorn's upper floor: its first ladder)
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside

@@ -79,3 +79,34 @@ these layouts):
     `field_specials.c` puts back whatever was there when the PC is switched off.
   - Nothing uses the tileset `crystal_pokecenter_in` any more. `rebuild.py` still builds it;
     it can go together with its spec.
+
+## Johto gyms
+
+The eight Johto gyms keep Crystal's puzzles, so they are not put on another game's floor plan:
+
+- `johto_gym.py` draws Ecruteak, Cianwood, Olivine, Mahogany and both floors of Blackthorn
+  from pieces of Emerald's and FireRed's gym tilesets **on Crystal's own floor plan**, square
+  for square, with the two-square walls of a GBA room round it. One module per room in
+  `johto_gyms/` names the map, the tilesets it takes pieces from (`SOURCES`), where Crystal's
+  top-left square went (`OFFSET`, events move by it) and the room itself as rows of squares
+  (`room(S)`). `--crystal <pokecrystal>` fails the run if any square is open, solid, ice,
+  a hole or a ledge where Crystal's is not; a square that differs on purpose is listed in
+  the module's `DIFFERENT` with the reason. `script_tiles` rewrites the `setmetatile` lines
+  of a room's scripts (Blackthorn's stepping stones). Each room gets its own tileset,
+  `johto_gym_<name>`.
+
+      python3 -I porting/crystal_art/johto_gym.py --emerald <pokeemerald> --firered <pokefirered> \
+          --crystal <pokecrystal>
+
+- `crystaldust_gym.py` takes Violet, Azalea and Goldenrod from CrystalDust, whose tilesets
+  for them were already here (`violet_gym`, `azalea_gym`, `goldenrod_gym` on the `Building`
+  primary). Their plans differ a little from Crystal's (a row or a column more, one mat
+  instead of two door squares); people and signs are moved by script name.
+
+      python3 -I porting/crystal_art/crystaldust_gym.py --crystaldust <CrystalDust> --repo . --plain-statues
+
+`rebuild.py` leaves all nine layouts alone. `porting/playtest/regress/johto_gym.py` walks
+every square of every room against the floor plan (ice slides, ladders and holes included),
+talks to everyone, reads the statues, checks each trainer's line of sight, pushes the
+boulders of Cianwood and Blackthorn, crosses Blackthorn's lava on the fallen boulders and
+saves and continues in each room, on mGBA and on VBA-M.

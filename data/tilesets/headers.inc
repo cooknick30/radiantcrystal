@@ -1122,6 +1122,66 @@ gTileset_JohtoGymMahogany::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_JohtoGymEcruteak::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoGymEcruteak
+	.4byte gTilesetPalettes_JohtoGymEcruteak
+	.4byte gMetatiles_JohtoGymEcruteak
+	.4byte gMetatileAttributes_JohtoGymEcruteak
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_JohtoGymCianwood::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoGymCianwood
+	.4byte gTilesetPalettes_JohtoGymCianwood
+	.4byte gMetatiles_JohtoGymCianwood
+	.4byte gMetatileAttributes_JohtoGymCianwood
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_JohtoGymOlivine::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoGymOlivine
+	.4byte gTilesetPalettes_JohtoGymOlivine
+	.4byte gMetatiles_JohtoGymOlivine
+	.4byte gMetatileAttributes_JohtoGymOlivine
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_JohtoGymBlackthorn1f::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoGymBlackthorn1f
+	.4byte gTilesetPalettes_JohtoGymBlackthorn1f
+	.4byte gMetatiles_JohtoGymBlackthorn1f
+	.4byte gMetatileAttributes_JohtoGymBlackthorn1f
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_JohtoGymBlackthorn2f::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoGymBlackthorn2f
+	.4byte gTilesetPalettes_JohtoGymBlackthorn2f
+	.4byte gMetatiles_JohtoGymBlackthorn2f
+	.4byte gMetatileAttributes_JohtoGymBlackthorn2f
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_FrlgLeagueWill::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

@@ -37,27 +37,39 @@ def hide_player(e, on=True):
     e.w8(a, (b | 0x20) if on else (b & ~0x20))
 
 
-def size(mapc):
+def info(mapc):
+    """(width, height, squares the picture's player must not stand on: warps and triggers)."""
     for f in glob.glob(ROMDIR + '/data/maps/*/map.json'):
         m = json.load(open(f))
         if m['id'] == mapc:
             lay = next(l for l in json.load(open(ROMDIR + '/data/layouts/layouts.json'))['layouts']
                        if l and l['id'] == m['layout'])
-            return lay['width'], lay['height']
+            avoid = {(v['x'], v['y']) for key in ('warp_events', 'coord_events') for v in m.get(key, [])}
+            return lay['width'], lay['height'], avoid
     raise KeyError(mapc)
 
 
 def room(e, mapc, pad=0):
-    """The screen shows 15x10 squares with the player on column 7, row 5."""
-    w, h = size(mapc)
+    """The screen shows 15x10 squares with the player on column 7, row 5.
+    Screens overlap where a stop has to move off a pit or a trigger."""
+    w, h, avoid = info(mapc)
     out = Image.new('RGB', ((w + 2 * pad) * 16, (h + 2 * pad) * 16))
-    for cy in range(5 - pad, h + pad + 5, 10):
-        for cx in range(7 - pad, w + pad + 7, 15):
-            warp(e, mapc, cx, cy)
+    y0 = -pad
+    while y0 < h + pad:
+        cy = y0 + 5
+        x0 = -pad
+        while x0 < w + pad:
+            cx = x0 + 7
+            # the nearest stop up and to the left that still shows (x0, y0) and is safe to stand on
+            cx, cy2 = min(((x, y) for y in range(cy, cy - 10, -1) for x in range(cx, cx - 15, -1)
+                           if (x, y) not in avoid), key=lambda s: (cx - s[0]) + (cy - s[1]) * 15)
+            warp(e, mapc, cx, cy2)
             hide_player(e)
             e.f(4)
-            out.paste(_screen(e), ((cx - 7 + pad) * 16, (cy - 5 + pad) * 16))
+            out.paste(_screen(e), ((cx - 7 + pad) * 16, (cy2 - 5 + pad) * 16))
             hide_player(e, False)
+            x0 = cx + 8
+        y0 = cy + 5
     return out
 
 

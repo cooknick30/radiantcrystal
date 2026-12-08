@@ -44,6 +44,8 @@ FROZEN |= {'crystal_elite_four_room_in', 'crystal_champions_room_in', 'crystal_i
 FROZEN |= {'crystal_battle_tower_inside_in'}
 # And the facility art (frlg_facility.py took its five rooms).
 FROZEN |= {'crystal_facility_in'}
+# (the old Johto houses moved to Emerald's rooms: johto_house.py)
+FROZEN |= {'crystal_traditional_house_in'}
 # The Fast Ship's rooms left crystal_lighthouse_in for FireRed's S.S. Anne
 # (frlg_ship.py); no room uses it now.
 FROZEN |= {'crystal_lighthouse_in'}

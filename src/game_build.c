@@ -450,7 +450,66 @@ static void MigrateFromFormat10(void)
     }
 }
 
-// Format 11 -> 12. The Fast Ship (both decks, the cabins) was rebuilt from
+// Format 11 -> 12: nine old Johto rooms took Emerald's and FireRed's rooms
+// (porting/crystal_art/johto_house.py). A save made inside one of them
+// continues on its door mat.
+static void MigrateFromFormat11(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sJohtoHouses[] = {
+        {MAP_VIOLET_CITY_HOUSE1, 4, 8},
+        {MAP_VIOLET_CITY_HOUSE2, 4, 8},
+        {MAP_ECRUTEAK_ITEMFINDER_HOUSE, 4, 8},
+        {MAP_ECRUTEAK_LUGIA_SPEECH_HOUSE, 4, 8},
+        {MAP_AZALEA_TOWN_KURTS_HOUSE, 7, 7},
+        {MAP_MAHOGANY_MART_1F, 3, 7},
+        {MAP_MOUNT_MOON_GIFT_SHOP, 3, 7},
+        {MAP_ROUTE_39_BARN, 4, 7},
+        {MAP_DANCE_THEATER, 7, 13},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJohtoHouses); i++)
+    {
+        if (sJohtoHouses[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sJohtoHouses[i].x, sJohtoHouses[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 12 -> 13: Ecruteak's Tin Tower entrance, the Wise Trio's room and
+// the Dragon Shrine took the rooms of Emerald's Battle Arena
+// (porting/crystal_art/johto_house.py). A save made inside one of them
+// continues just inside its way in.
+static void MigrateFromFormat12(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sArenaRooms[] = {
+        {MAP_ECRUTEAK_TIN_TOWER_ENTRANCE, 9, 13},
+        {MAP_WISE_TRIOS_ROOM, 0, 6},
+        {MAP_DRAGON_SHRINE, 7, 12},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sArenaRooms); i++)
+    {
+        if (sArenaRooms[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sArenaRooms[i].x, sArenaRooms[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 13 -> 14. The Fast Ship (both decks, the cabins) was rebuilt from
 // FireRed's S.S. Anne (porting/crystal_art/frlg_ship.py) and both Magnet
 // Train stations moved to Emerald's Cable Car station (emerald_station.py).
 // A save made inside one continues in the same part of it: the first row
@@ -464,7 +523,7 @@ static void MigrateFromFormat10(void)
 // - The cabins, three to a map one above the other: just inside the door or
 //   on the mat of the cabin the player stood in.
 // - The stations: in the hall, above the mat.
-static void MigrateFromFormat11(void)
+static void MigrateFromFormat13(void)
 {
     static const struct { u16 map; s8 fromX; s8 fromY; s8 x; s8 y; } sRebuiltShip[] = {
         {MAP_FAST_SHIP_1F, 8, 0, 27, 3},
@@ -546,6 +605,12 @@ void MigrateSaveData(void)
             break;
         case 11:
             MigrateFromFormat11();
+            break;
+        case 12:
+            MigrateFromFormat12();
+            break;
+        case 13:
+            MigrateFromFormat13();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

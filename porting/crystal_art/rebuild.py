@@ -19,6 +19,11 @@ sys.path.insert(0, os.path.join(HERE, '..', 'crystal_port'))
 import convert_maps as cm  # noqa: E402
 from crystal import Crystal  # noqa: E402
 import art as crystal_art  # noqa: E402
+sys.path.insert(0, HERE)
+from frlg_floors import TILESETS as FRLG_FLOORS  # noqa: E402
+
+# maps drawn on FireRed's own floor plans (frlg_floors.py), not converted
+FRLG_MAPS = {ours for _, maps in FRLG_FLOORS.values() for ours, _ in maps}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)
@@ -125,6 +130,8 @@ def main():
     lays = {l['id']: l for l in repo.layouts['layouts'] if l}
     bits_of, restored = {}, 0
     for m in maps:
+        if m in FRLG_MAPS:      # drawn on FireRed's floor plan, not Crystal's
+            continue
         f = repo.p('data/maps', conv.dest(m), 'map.json')
         if not os.path.exists(f):
             continue
@@ -151,6 +158,8 @@ def main():
         # the colour too are built again, until all of them agree
         again = False
         for m in maps:
+            if m in FRLG_MAPS:
+                continue
             info = c.maps[m]
             roof = c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
             name = tb._name(info, roof)

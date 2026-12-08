@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "in_connection": false,
-      "x": 7,
-      "y": 5,
+      "x": 9,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
       "movement_range_x": 0,
@@ -34,22 +34,22 @@
   ],
   "warp_events": [
     {
-      "x": 1,
-      "y": 1,
+      "x": 4,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_CELADON_MANSION_3F",
       "dest_warp_id": 0
     },
     {
-      "x": 6,
-      "y": 1,
+      "x": 10,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_CELADON_MANSION_3F",
       "dest_warp_id": 3
     },
     {
       "x": 2,
-      "y": 5,
+      "y": 12,
       "elevation": 0,
       "dest_map": "MAP_CELADON_MANSION_ROOF_HOUSE",
       "dest_warp_id": 0
@@ -59,8 +59,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 6,
-      "y": 1,
+      "x": 7,
+      "y": 4,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
       "script": "CeladonMansionRoofGraffiti"

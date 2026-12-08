@@ -179,7 +179,8 @@ def make(name, options=()):
     Options set up states a migration has to handle:
       run   the start menu RUN toggle is on (flag 0x21 before format 1)
       wade  Wade is registered in the phone (also flag 0x21 before format 1)
-      at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead"""
+      at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead
+      map=MAP_X  with at=X,Y: save on that map instead of Cherrygrove"""
     os.makedirs(FIXTURES, exist_ok=True)
     sav = os.path.join(OUT, 'fixture_%s.sav' % name)
     if os.path.exists(sav):
@@ -213,7 +214,8 @@ def make(name, options=()):
         ]))
     at = [o for o in options if o.startswith('at=')]
     wx, wy = map(int, at[0][3:].split(',')) if at else (17, 7)
-    run_script(e, '\twarp MAP_CHERRYGROVE_CITY, 255, %d, %d\n\twaitstate\n\tend\n' % (wx, wy))
+    wmap = ([o[4:] for o in options if o.startswith('map=')] or ['MAP_CHERRYGROVE_CITY'])[0]
+    run_script(e, '\twarp %s, 255, %d, %d\n\twaitstate\n\tend\n' % (wmap, wx, wy))
     for i in range(60):
         e.f(10)
         if i > 5 and e.cb2() == e.sym['CB2_Overworld'] and not e.r8(e.sym['sScriptContext2Enabled']):
@@ -314,6 +316,16 @@ def expected_migrations(state, fmt):
     return want
 
 
+def rebuilt_rooms(fmt):
+    """Maps whose floor plan changed after format fmt: a save made in one
+    continues at the warp MigrateSaveData picks. {[group, num]: [x, y]}."""
+    out = {}
+    if fmt < 2:     # Celadon Mansion on FireRed's floor plans
+        out.update({(35, 63): (12, 18), (35, 62): (12, 2), (35, 61): (11, 2),
+                    (35, 60): (10, 2), (35, 59): (4, 7)})
+    return out
+
+
 def diff_bytes(label, old, new, unit, skip):
     old, new = bytes.fromhex(old), bytes.fromhex(new)
     bad = []
@@ -350,7 +362,12 @@ def check_one(path):
     want_fmt = current_format()
     if fmt != want_fmt:
         errors.append('save format after CONTINUE is %s, expected %s' % (fmt, want_fmt))
+    moved = rebuilt_rooms(meta.get('save_format', 0)).get(tuple(want['map']))
     for k in ('name', 'gender', 'trainer_id', 'map', 'pos', 'money', 'party', 'bag'):
+        if k == 'pos' and moved:
+            if tuple(got['pos']) != moved:
+                errors.append('pos: a save in a rebuilt room should re-enter at %r, loaded %r' % (moved, got['pos']))
+            continue
         if got[k] != want[k]:
             errors.append('%s: saved %r, loaded %r' % (k, want[k], got[k]))
     if got['play_time'] < want['play_time']:

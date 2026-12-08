@@ -386,6 +386,59 @@ static void MigrateFromFormat8(void)
     }
 }
 
+// Format 9 -> 10. The Fast Ship (both decks, the cabins) was rebuilt from
+// FireRed's S.S. Anne (porting/crystal_art/frlg_ship.py) and both Magnet
+// Train stations moved to Emerald's Cable Car station (emerald_station.py).
+// A save made inside one continues in the same part of it: the first row
+// whose corner the saved square is at or beyond (x >= fromX, y >= fromY).
+// - 1F: the main deck below the sailor at the gangway door; the captain's
+//   corridor (Crystal's bottom left corner, reached through B1F only) below
+//   the captain's door.
+// - B1F: the right leg below the sailor on duty, where a player who has not
+//   found his lazy mate yet is kept, beside the right stairs above him; the
+//   left leg beside the left stairs; the rest in the corridor.
+// - The cabins, three to a map one above the other: just inside the door or
+//   on the mat of the cabin the player stood in.
+// - The stations: in the hall, above the mat.
+static void MigrateFromFormat9(void)
+{
+    static const struct { u16 map; s8 fromX; s8 fromY; s8 x; s8 y; } sRebuiltShip[] = {
+        {MAP_FAST_SHIP_1F, 8, 0, 27, 3},
+        {MAP_FAST_SHIP_1F, 0, 10, 3, 18},
+        {MAP_FAST_SHIP_1F, 0, 0, 27, 3},
+        {MAP_FAST_SHIP_B1F, 30, 7, 35, 5},
+        {MAP_FAST_SHIP_B1F, 6, 0, 20, 14},
+        {MAP_FAST_SHIP_B1F, 0, 0, 4, 14},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 22, 2, 28},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 10, 2, 15},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 0, 2, 2},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 22, 4, 34},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 10, 4, 20},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 0, 2, 2},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 22, 4, 36},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 10, 4, 21},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 0, 4, 7},
+        {MAP_GOLDENROD_CITY_MAGNET_TRAIN_STATION, 0, 0, 8, 10},
+        {MAP_SAFFRON_MAGNET_TRAIN_STATION, 0, 0, 8, 10},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y;
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltShip); i++)
+    {
+        if (sRebuiltShip[i].map == map && x >= sRebuiltShip[i].fromX && y >= sRebuiltShip[i].fromY)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sRebuiltShip[i].x, sRebuiltShip[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -420,6 +473,9 @@ void MigrateSaveData(void)
             break;
         case 8:
             MigrateFromFormat8();
+            break;
+        case 9:
+            MigrateFromFormat9();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

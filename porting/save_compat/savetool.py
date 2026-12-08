@@ -396,6 +396,28 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # and the Safari Zone's office continue at their warp 0
         rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
                                    ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
+    if fmt < 10:
+        # format 10: the Fast Ship and the Magnet Train stations continue in
+        # the part of the room the save stood in (MigrateFromFormat9's table)
+        rooms.update(ship(pos))
+    return rooms
+
+
+def ship(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
+    Fast Ship rooms and stations continues, from MigrateFromFormat9's table
+    (the first row of a map whose corner pos is at or beyond)."""
+    repo = os.path.join(HERE, '..', '..')
+    src = open(os.path.join(repo, 'src/game_build.c')).read()
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    table = src[src.index('sRebuiltShip[] = {'):]
+    rooms = {}
+    for mid, x0, y0, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+), (\d+), (\d+)\},', table[:table.index('};')]):
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        key = (int(group), int(num))
+        if key not in rooms and pos[0] >= int(x0) and pos[1] >= int(y0):
+            rooms[key] = (int(x), int(y))
+    assert len(rooms) == 7
     return rooms
 
 

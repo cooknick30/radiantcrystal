@@ -40,6 +40,9 @@ FROZEN |= {'crystal_gate_in', 'crystal_tower_in', 'crystal_port_in', 'crystal_ga
            'crystal_train_station_in', 'crystal_lab_in', 'crystal_underground_in'}
 # The same for the League's rooms (frlg_league.py).
 FROZEN |= {'crystal_elite_four_room_in', 'crystal_champions_room_in', 'crystal_ice_path_in'}
+# The Fast Ship's rooms left crystal_lighthouse_in for FireRed's S.S. Anne
+# (frlg_ship.py); no room uses it now.
+FROZEN |= {'crystal_lighthouse_in'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

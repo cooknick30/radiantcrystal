@@ -450,6 +450,38 @@ static void MigrateFromFormat10(void)
     }
 }
 
+// Format 11 -> 12: nine old Johto rooms took Emerald's and FireRed's rooms
+// (porting/crystal_art/johto_house.py). A save made inside one of them
+// continues on its door mat.
+static void MigrateFromFormat11(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sJohtoHouses[] = {
+        {MAP_VIOLET_CITY_HOUSE1, 4, 8},
+        {MAP_VIOLET_CITY_HOUSE2, 4, 8},
+        {MAP_ECRUTEAK_ITEMFINDER_HOUSE, 4, 8},
+        {MAP_ECRUTEAK_LUGIA_SPEECH_HOUSE, 4, 8},
+        {MAP_AZALEA_TOWN_KURTS_HOUSE, 7, 7},
+        {MAP_MAHOGANY_MART_1F, 3, 7},
+        {MAP_MOUNT_MOON_GIFT_SHOP, 3, 7},
+        {MAP_ROUTE_39_BARN, 4, 7},
+        {MAP_DANCE_THEATER, 7, 13},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJohtoHouses); i++)
+    {
+        if (sJohtoHouses[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sJohtoHouses[i].x, sJohtoHouses[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -490,6 +522,9 @@ void MigrateSaveData(void)
             break;
         case 10:
             MigrateFromFormat10();
+            break;
+        case 11:
+            MigrateFromFormat11();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

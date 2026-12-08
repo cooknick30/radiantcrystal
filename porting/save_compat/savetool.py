@@ -336,7 +336,7 @@ def expected_migrations(state, fmt):
     return want
 
 
-def rebuilt_rooms(fmt):
+def rebuilt_rooms(fmt, pos=(0, 0)):
     """{(map group, map num): (x, y)} for a save of format fmt: maps whose
     floor plan a later format replaced, and where a save made inside one
     continues (MigrateSaveData re-enters them by a warp)."""
@@ -365,6 +365,41 @@ def rebuilt_rooms(fmt):
         # format 4: the Marts on FireRed's floor plan continue at their warp 1
         # (the mat's middle square)
         rooms.update(maps_on(('gTileset_FrlgMart',), 1))
+    if fmt < 5:
+        # format 5: the route gates on FireRed's floor plans continue on the mat
+        # of the side of Crystal's room the save stood on (MigrateFromFormat4)
+        rooms.update(gates(pos))
+    return rooms
+
+
+def gates(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
+    room of each rebuilt gate continues, from MigrateFromFormat4's table."""
+    repo = os.path.join(HERE, '..', '..')
+    src = open(os.path.join(repo, 'src/game_build.c')).read()
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    by_id = {}
+    for d in sorted(os.listdir(os.path.join(repo, 'data/maps'))):
+        f = os.path.join(repo, 'data/maps', d, 'map.json')
+        if os.path.exists(f):
+            m = json.load(open(f))
+            by_id[m['id']] = m
+    x, y = pos
+    rooms = {}
+    for mid, kind, low, high in re.findall(r'\{(MAP_\w+), (GATE_\w+), (\d+), (\d+)\},', src):
+        if kind == 'GATE_EAST_WEST':
+            warp = low if x < 5 else high
+        elif kind == 'GATE_NORTH_SOUTH':
+            warp = low if y < 4 else high
+        elif kind == 'GATE_VICTORY_ROAD':
+            warp = 6 if x <= 6 else 0 if x >= 13 else 4 if y <= 10 else 2
+        else:
+            warp = low
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        w = by_id[mid]['warp_events'][int(warp)]
+        # a door in the back wall (row 1) lets the player out onto the square below it
+        rooms[(int(group), int(num))] = (w['x'], w['y'] + (w['y'] == 1))
+    assert len(rooms) == 25
     return rooms
 
 
@@ -425,7 +460,7 @@ def check_one(path):
     if fmt != want_fmt:
         errors.append('save format after CONTINUE is %s, expected %s' % (fmt, want_fmt))
     old_fmt = meta.get('save_format', 0)
-    moved = rebuilt_rooms(old_fmt).get(tuple(want['map']))
+    moved = rebuilt_rooms(old_fmt, want['pos']).get(tuple(want['map']))
     for k in ('name', 'gender', 'trainer_id', 'map', 'pos', 'money', 'party', 'bag'):
         if k == 'pos' and moved:
             if tuple(got['pos']) != moved:

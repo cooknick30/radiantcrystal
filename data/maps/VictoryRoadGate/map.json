@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OFFICER",
       "in_connection": false,
-      "x": 8,
-      "y": 11,
+      "x": 6,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -35,8 +35,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "in_connection": false,
-      "x": 7,
-      "y": 5,
+      "x": 4,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -50,8 +50,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "in_connection": false,
-      "x": 12,
-      "y": 5,
+      "x": 10,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -64,57 +64,57 @@
   ],
   "warp_events": [
     {
-      "x": 17,
-      "y": 7,
+      "x": 10,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_22",
       "dest_warp_id": 0
     },
     {
-      "x": 18,
-      "y": 7,
+      "x": 10,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_22",
       "dest_warp_id": 0
     },
     {
-      "x": 9,
-      "y": 17,
+      "x": 7,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_26",
       "dest_warp_id": 0
     },
     {
-      "x": 10,
-      "y": 17,
+      "x": 7,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_26",
       "dest_warp_id": 0
     },
     {
-      "x": 9,
-      "y": 0,
+      "x": 7,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_VICTORY_ROAD",
       "dest_warp_id": 0
     },
     {
-      "x": 10,
-      "y": 0,
+      "x": 7,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_VICTORY_ROAD",
       "dest_warp_id": 0
     },
     {
-      "x": 1,
-      "y": 7,
+      "x": 4,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_28",
       "dest_warp_id": 1
     },
     {
-      "x": 2,
-      "y": 7,
+      "x": 4,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_28",
       "dest_warp_id": 1
@@ -123,8 +123,8 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 10,
-      "y": 11,
+      "x": 7,
+      "y": 2,
       "elevation": 0,
       "var": "VAR_SCENE_VICTORY_ROAD_GATE",
       "var_value": "SCENE_VICTORYROADGATE_BADGE_CHECK",

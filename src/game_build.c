@@ -184,6 +184,89 @@ static void MigrateFromFormat3(void)
     }
 }
 
+// Format 4 -> 5. 25 route gates were rebuilt on FireRed's gates
+// (porting/crystal_art/frlg_gate.py). As in formats 3 and 4, a save made
+// inside one continues on a mat as a fresh walk in. A gate has two sides and
+// some keep the player on one of them (the bicycle checks, the black belts in
+// the Victory Road gate), so the mat is the one on the side of Crystal's room
+// the player stood on: left or right of the guard in a gate crossed east to
+// west (x < 5), above or below him in one crossed north to south (y < 4).
+enum { GATE_EAST_WEST, GATE_NORTH_SOUTH, GATE_ONE_MAT, GATE_VICTORY_ROAD };
+
+static void MigrateFromFormat4(void)
+{
+    static const struct { u16 map; u8 kind; s8 lowWarp; s8 highWarp; } sRebuiltGates[] = {
+        {MAP_ROUTE_15_FUCHSIA_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_16_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_17_ROUTE_18_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE31_GATEHOUSE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE32_GATEHOUSE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE34_ILEX_EAST_GATEHOUSE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_38_ECRUTEAK_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_42_ECRUTEAK_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_7_SAFFRON_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_8_SAFFRON_GATE, GATE_EAST_WEST, 0, 2},
+        {MAP_ROUTE_19_FUCHSIA_GATE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_29_ROUTE_46_GATE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_2_GATE, GATE_NORTH_SOUTH, 0, 2},
+        // always the Route 34 side: the woman who keeps the player out of a
+        // restless Ilex Forest stops him on the forest side's mat
+        {MAP_ROUTE34_ILEX_NORTH_GATEHOUSE, GATE_ONE_MAT, 0, 0},
+        {MAP_ROUTE35_GOLDENROD_GATEHOUSE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE36_RUINS_OF_ALPH_GATEHOUSE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_40_BATTLE_TOWER_GATE, GATE_NORTH_SOUTH, 2, 0},
+        {MAP_ROUTE_43_GATE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_43_MAHOGANY_GATE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_5_SAFFRON_GATE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_6_SAFFRON_GATE, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_SAFARI_ZONE_FUCHSIA_GATE_BETA, GATE_NORTH_SOUTH, 0, 2},
+        {MAP_ROUTE_5_UNDERGROUND_PATH_ENTRANCE, GATE_ONE_MAT, 0, 0},
+        {MAP_ROUTE_6_UNDERGROUND_PATH_ENTRANCE, GATE_ONE_MAT, 0, 0},
+        {MAP_VICTORY_ROAD_GATE, GATE_VICTORY_ROAD, 0, 0},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y;
+    s8 warpId;
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltGates); i++)
+    {
+        if (sRebuiltGates[i].map != map)
+            continue;
+        switch (sRebuiltGates[i].kind)
+        {
+        case GATE_EAST_WEST:
+            warpId = x < 5 ? sRebuiltGates[i].lowWarp : sRebuiltGates[i].highWarp;
+            break;
+        case GATE_NORTH_SOUTH:
+            warpId = y < 4 ? sRebuiltGates[i].lowWarp : sRebuiltGates[i].highWarp;
+            break;
+        case GATE_VICTORY_ROAD:
+            // Crystal's cross: the west arm (Route 28, warp 6), the east arm
+            // (Route 22, warp 0), the way north past the badge check (Victory
+            // Road, warp 4), the south arm (Route 26, warp 2)
+            if (x <= 6)
+                warpId = 6;
+            else if (x >= 13)
+                warpId = 0;
+            else if (y <= 10)
+                warpId = 4;
+            else
+                warpId = 2;
+            break;
+        default:
+            warpId = sRebuiltGates[i].lowWarp;
+            break;
+        }
+        SetContinueGameWarp(mapGroup, mapNum, warpId, -1, -1);
+        SetContinueGameWarpStatus();
+        return;
+    }
+}
+
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
 // on CONTINUE before the game uses any saved data; the result is written the
 // next time the player saves.
@@ -206,6 +289,9 @@ void MigrateSaveData(void)
             break;
         case 3:
             MigrateFromFormat3();
+            break;
+        case 4:
+            MigrateFromFormat4();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

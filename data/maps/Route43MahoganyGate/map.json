@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OFFICER",
       "in_connection": false,
-      "x": 0,
-      "y": 4,
+      "x": 1,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -35,28 +35,28 @@
   "warp_events": [
     {
       "x": 4,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_43",
       "dest_warp_id": 0
     },
     {
-      "x": 5,
-      "y": 0,
+      "x": 4,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_43",
       "dest_warp_id": 1
     },
     {
       "x": 4,
-      "y": 7,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_MAHOGANY_TOWN",
       "dest_warp_id": 4
     },
     {
-      "x": 5,
-      "y": 7,
+      "x": 4,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_MAHOGANY_TOWN",
       "dest_warp_id": 4

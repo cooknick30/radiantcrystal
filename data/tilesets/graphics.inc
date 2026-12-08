@@ -1940,6 +1940,26 @@ gTilesetPalettes_CrystalGateIn::
 	.incbin "data/tilesets/secondary/crystal_gate_in/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgGate::
+	.incbin "data/tilesets/secondary/frlg_gate/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGate::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gate/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gate/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gate/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gate/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gate/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gate/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/tiles.4bpp.lz"
 

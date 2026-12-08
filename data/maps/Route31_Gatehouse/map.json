@@ -20,7 +20,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OFFICER",
       "in_connection": false,
-      "x": 5,
+      "x": 6,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -36,7 +36,7 @@
       "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
       "in_connection": false,
       "x": 1,
-      "y": 2,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -49,28 +49,28 @@
   ],
   "warp_events": [
     {
-      "x": 0,
-      "y": 4,
+      "x": 1,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_VIOLET_CITY",
       "dest_warp_id": 7
     },
     {
-      "x": 0,
+      "x": 1,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_VIOLET_CITY",
       "dest_warp_id": 8
     },
     {
-      "x": 9,
-      "y": 4,
+      "x": 11,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ROUTE31",
       "dest_warp_id": 0
     },
     {
-      "x": 9,
+      "x": 11,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ROUTE31",

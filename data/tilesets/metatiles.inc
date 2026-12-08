@@ -967,6 +967,14 @@ gMetatileAttributes_CdPagodaBurned::
 	.incbin "data/tilesets/secondary/cd_pagoda_burned/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_EmSkyLighthouse::
+	.incbin "data/tilesets/secondary/em_sky_lighthouse/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmSkyLighthouse::
+	.incbin "data/tilesets/secondary/em_sky_lighthouse/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

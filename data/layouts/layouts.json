@@ -5769,7 +5769,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseCave",
+      "secondary_tileset": "gTileset_EmSkyLighthouse",
       "border_filepath": "data/layouts/OlivineLighthouse1F/border.bin",
       "blockdata_filepath": "data/layouts/OlivineLighthouse1F/map.bin"
     },
@@ -5781,7 +5781,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseCave",
+      "secondary_tileset": "gTileset_EmSkyLighthouse",
       "border_filepath": "data/layouts/OlivineLighthouse2F/border.bin",
       "blockdata_filepath": "data/layouts/OlivineLighthouse2F/map.bin"
     },
@@ -5793,7 +5793,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseCave",
+      "secondary_tileset": "gTileset_EmSkyLighthouse",
       "border_filepath": "data/layouts/OlivineLighthouse3F/border.bin",
       "blockdata_filepath": "data/layouts/OlivineLighthouse3F/map.bin"
     },
@@ -5805,7 +5805,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseCave",
+      "secondary_tileset": "gTileset_EmSkyLighthouse",
       "border_filepath": "data/layouts/OlivineLighthouse4F/border.bin",
       "blockdata_filepath": "data/layouts/OlivineLighthouse4F/map.bin"
     },
@@ -5817,7 +5817,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseCave",
+      "secondary_tileset": "gTileset_EmSkyLighthouse",
       "border_filepath": "data/layouts/OlivineLighthouse5F/border.bin",
       "blockdata_filepath": "data/layouts/OlivineLighthouse5F/map.bin"
     },
@@ -5829,7 +5829,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseCave",
+      "secondary_tileset": "gTileset_EmSkyLighthouse",
       "border_filepath": "data/layouts/OlivineLighthouse6F/border.bin",
       "blockdata_filepath": "data/layouts/OlivineLighthouse6F/map.bin"
     },

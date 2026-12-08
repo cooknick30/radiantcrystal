@@ -1566,6 +1566,18 @@ gTileset_CdPagodaBurned::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_EmSkyLighthouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmSkyLighthouse
+	.4byte gTilesetPalettes_EmSkyLighthouse
+	.4byte gMetatiles_EmSkyLighthouse
+	.4byte gMetatileAttributes_EmSkyLighthouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

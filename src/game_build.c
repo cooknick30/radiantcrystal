@@ -386,12 +386,36 @@ static void MigrateFromFormat8(void)
     }
 }
 
-// Format 9 -> 10. The player's house was rebuilt on FireRed's house
+// Format 9 -> 10. The Battle Tower's four rooms were rebuilt on Emerald's
+// Battle Tower (porting/crystal_art/emerald_battle_tower.py). A save made in
+// the lobby (the only room that can be saved in; a challenge put on hold is
+// saved there too, in front of the receptionist) continues in front of the
+// receptionist, where the lobby's scene picks a held challenge up again.
+static void MigrateFromFormat9(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_BATTLE_TOWER_1F, MAP_BATTLE_TOWER_ELEVATOR, MAP_BATTLE_TOWER_HALLWAY, MAP_BATTLE_TOWER_BATTLE_ROOM,
+    };
+    u16 map = (u8)gSaveBlock1Ptr->location.mapNum | ((u8)gSaveBlock1Ptr->location.mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(MAP_GROUP(BATTLE_TOWER_1F), MAP_NUM(BATTLE_TOWER_1F), -1, 6, 6);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 10 -> 11. The player's house was rebuilt on FireRed's house
 // (porting/crystal_art/frlg_house.py). A save made inside it continues at
 // the floor's warp 0, as a fresh walk in: downstairs the door mat, in the
 // bedroom the top of the stairs (as if just come up them). The bedroom's
 // decorations are drawn from their vars on every load, wherever they are.
-static void MigrateFromFormat9(void)
+static void MigrateFromFormat10(void)
 {
     static const u16 sRebuiltRooms[] = {
         MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F, MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F,
@@ -449,6 +473,9 @@ void MigrateSaveData(void)
             break;
         case 9:
             MigrateFromFormat9();
+            break;
+        case 10:
+            MigrateFromFormat10();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

@@ -775,6 +775,14 @@ gMetatileAttributes_FrlgPlayersRoom::
 	.incbin "data/tilesets/secondary/frlg_players_room/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_EmeraldBattleTower::
+	.incbin "data/tilesets/secondary/emerald_battle_tower/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldBattleTower::
+	.incbin "data/tilesets/secondary/emerald_battle_tower/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

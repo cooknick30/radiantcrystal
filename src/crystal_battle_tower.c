@@ -392,7 +392,14 @@ void Crystal_BattleTowerLevelMenu(void)
     tWindowId = AddWindow(&sLevelMenuWindow);
     DrawStdWindowFrame(tWindowId, FALSE);
     menu.windowId = tWindowId;
-    tListTaskId = ListMenuInit(&menu, 0, LevelGroup() - 1);
+    // the list shows six of its lines: scroll down to the level chosen last
+    // (a cursor on a row past the sixth was drawn outside the window)
+    {
+        u16 chosen = LevelGroup() - 1;
+        u16 scroll = chosen < menu.maxShowed ? 0 : chosen - (menu.maxShowed - 1);
+
+        tListTaskId = ListMenuInit(&menu, scroll, chosen - scroll);
+    }
     CopyWindowToVram(tWindowId, 3);
 }
 
@@ -579,7 +586,7 @@ void Crystal_BattleTowerSaveAndReset(void)
 {
     VarSet(VAR_SCENE_BATTLE_TOWER_1F, 0); // SCENE_BATTLETOWER1F_CHECKSTATE
     SetContinueGameWarpStatus();
-    SetContinueGameWarp(MAP_GROUP(BATTLE_TOWER_1F), MAP_NUM(BATTLE_TOWER_1F), -1, 7, 7);
+    SetContinueGameWarp(MAP_GROUP(BATTLE_TOWER_1F), MAP_NUM(BATTLE_TOWER_1F), -1, 6, 6);
     TrySavingData(SAVE_NORMAL);
     DoSoftReset();
 }

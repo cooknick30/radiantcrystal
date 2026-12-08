@@ -398,7 +398,11 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
                                    ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
     if fmt < 10:
-        # format 10: the player's house continues at its warp 0 (downstairs the
+        # format 10: the Battle Tower's lobby continues in front of the receptionist
+        for room in maps_on(('gTileset_EmeraldBattleTower',), 0):
+            rooms[room] = (6, 6)
+    if fmt < 11:
+        # format 11: the player's house continues at its warp 0 (downstairs the
         # door mat, in the bedroom the top of the stairs)
         rooms.update(maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0))
     return rooms

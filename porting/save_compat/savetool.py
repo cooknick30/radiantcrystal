@@ -372,6 +372,10 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # format 6: the route gates on FireRed's floor plans continue on the mat
         # of the side of Crystal's room the save stood on (MigrateFromFormat5)
         rooms.update(gates(pos))
+    if fmt < 7:
+        # format 7: Kanto's gyms and the Fighting Dojo continue at their warp 0
+        rooms.update(maps_on(tuple('gTileset_FrlgGym' + g for g in
+                                   ('Pewter', 'Cerulean', 'Vermilion', 'Celadon', 'Fuchsia', 'Saffron', 'Viridian')), 0))
     return rooms
 
 

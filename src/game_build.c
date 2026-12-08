@@ -509,10 +509,138 @@ static void MigrateFromFormat12(void)
     }
 }
 
-// Format 13 -> 14: the National Park's two gates took FireRed's gate rooms
+// Format 13 -> 14. The player's house was rebuilt on FireRed's house
+// (porting/crystal_art/frlg_house.py). A save made inside it continues at
+// the floor's warp 0, as a fresh walk in: downstairs the door mat, in the
+// bedroom the top of the stairs (as if just come up them). The bedroom's
+// decorations are drawn from their vars on every load, wherever they are.
+static void MigrateFromFormat13(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F, MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 14 -> 15. The Fast Ship (both decks, the cabins) was rebuilt from
+// FireRed's S.S. Anne (porting/crystal_art/frlg_ship.py) and both Magnet
+// Train stations moved to Emerald's Cable Car station (emerald_station.py).
+// A save made inside one continues in the same part of it: the first row
+// whose corner the saved square is at or beyond (x >= fromX, y >= fromY).
+// - 1F: the main deck below the sailor at the gangway door; the captain's
+//   corridor (Crystal's bottom left corner, reached through B1F only) below
+//   the captain's door.
+// - B1F: the right leg below the sailor on duty, where a player who has not
+//   found his lazy mate yet is kept, beside the right stairs above him; the
+//   left leg beside the left stairs; the rest in the corridor.
+// - The cabins, three to a map one above the other: just inside the door or
+//   on the mat of the cabin the player stood in.
+// - The stations: in the hall, above the mat.
+static void MigrateFromFormat14(void)
+{
+    static const struct { u16 map; s8 fromX; s8 fromY; s8 x; s8 y; } sRebuiltShip[] = {
+        {MAP_FAST_SHIP_1F, 8, 0, 27, 3},
+        {MAP_FAST_SHIP_1F, 0, 10, 3, 18},
+        {MAP_FAST_SHIP_1F, 0, 0, 27, 3},
+        {MAP_FAST_SHIP_B1F, 30, 7, 35, 5},
+        {MAP_FAST_SHIP_B1F, 6, 0, 20, 14},
+        {MAP_FAST_SHIP_B1F, 0, 0, 4, 14},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 22, 2, 28},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 10, 2, 15},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 0, 2, 2},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 22, 4, 34},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 10, 4, 20},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 0, 2, 2},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 22, 4, 36},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 10, 4, 21},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 0, 4, 7},
+        {MAP_GOLDENROD_CITY_MAGNET_TRAIN_STATION, 0, 0, 8, 10},
+        {MAP_SAFFRON_MAGNET_TRAIN_STATION, 0, 0, 8, 10},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y;
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltShip); i++)
+    {
+        if (sRebuiltShip[i].map == map && x >= sRebuiltShip[i].fromX && y >= sRebuiltShip[i].fromY)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sRebuiltShip[i].x, sRebuiltShip[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 15 -> 16. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
+// rebuilt with Emerald's Weather Institute
+// (porting/crystal_art/emerald_radio_tower.py). The plans are Crystal's, one
+// row further down (the back wall is two squares high now), so a save made
+// inside continues on the same square one row down. The few squares where
+// something solid stands now move one step aside:
+// - both receptions: the row above Crystal's counter is the wall behind the
+//   clerks now, so that row continues one row up, behind the wall;
+// - Goldenrod 1F: a bookshelf in the top left corner;
+// - 2F and 4F: the pillar at the studio booth's doorway;
+// - 3F: the partition that the card key barrier stands in.
+static void MigrateFromFormat15(void)
+{
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y + 1;
+
+    switch (map)
+    {
+    case MAP_RADIO_TOWER_1F:
+        if (x >= 4 && x <= 13 && y >= 5)
+            y = 4;
+        if (x <= 1 && y == 2)
+            x = 2;
+        break;
+    case MAP_LAV_RADIO_TOWER_1F:
+        if (x >= 4 && x <= 9 && y >= 5)
+            y = 4;
+        break;
+    case MAP_RADIO_TOWER_2F:
+    case MAP_RADIO_TOWER_4F:
+        if (x == 13 && (y == 4 || y == 5))
+            x = 12;
+        break;
+    case MAP_RADIO_TOWER_3F:
+        if (x == 14 && y >= 4 && y <= 6)
+            x = 13;
+        break;
+    case MAP_RADIO_TOWER_5F:
+        break;
+    default:
+        return;
+    }
+    SetContinueGameWarp(mapGroup, mapNum, -1, x, y);
+    SetContinueGameWarpStatus();
+}
+
+// Format 16 -> 17: the National Park's two gates took FireRed's gate rooms
 // (porting/crystal_art/frlg_gate.py). A save made inside one continues on its
 // mat to the route.
-static void MigrateFromFormat13(void)
+static void MigrateFromFormat16(void)
 {
     static const struct { u16 map; s8 x; s8 y; } sParkGates[] = {
         {MAP_ROUTE35_NATIONAL_PARK_GATEHOUSE, 4, 9},
@@ -583,6 +711,15 @@ void MigrateSaveData(void)
             break;
         case 13:
             MigrateFromFormat13();
+            break;
+        case 14:
+            MigrateFromFormat14();
+            break;
+        case 15:
+            MigrateFromFormat15();
+            break;
+        case 16:
+            MigrateFromFormat16();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

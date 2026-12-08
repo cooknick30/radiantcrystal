@@ -46,6 +46,14 @@ FROZEN |= {'crystal_battle_tower_inside_in'}
 FROZEN |= {'crystal_facility_in'}
 # (the old Johto houses moved to Emerald's rooms: johto_house.py)
 FROZEN |= {'crystal_traditional_house_in'}
+# And for the player's house (frlg_house.py): its two floors left these.
+FROZEN |= {'crystal_players_house_in', 'crystal_players_room_in'}
+# The Fast Ship's rooms left crystal_lighthouse_in for FireRed's S.S. Anne
+# (frlg_ship.py); no room uses it now.
+FROZEN |= {'crystal_lighthouse_in'}
+# Both Radio Towers left crystal_radio_tower_in for Emerald's Weather
+# Institute (emerald_radio_tower.py), whose wall signs are still its plaque.
+FROZEN |= {'crystal_radio_tower_in'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

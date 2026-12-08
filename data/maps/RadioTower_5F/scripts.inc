@@ -143,7 +143,7 @@ RadioTower5FRocketBossScript::
 	clearflag FLAG_BLACKTHORN_CITY_SUPER_NERD_DOES_NOT_BLOCK_GYM
 	fadedefaultbgm
 	removeobject 1
-	setobjectxyperm 1, 12, 0
+	setobjectxyperm 1, 12, 1
 	addobject 1
 	applymovement 1, RadioTower5FDirectorWalksIn
 	waitmovement 0

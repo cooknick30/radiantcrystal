@@ -759,6 +759,46 @@ gMetatileAttributes_FrlgSafariOffice::
 	.incbin "data/tilesets/secondary/frlg_safari_office/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/metatiles.bin"
 

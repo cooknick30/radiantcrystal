@@ -20,7 +20,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "in_connection": false,
-      "x": 25,
+      "x": 27,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -35,8 +35,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "in_connection": false,
-      "x": 14,
-      "y": 7,
+      "x": 12,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -50,8 +50,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "in_connection": false,
-      "x": 22,
-      "y": 17,
+      "x": 23,
+      "y": 21,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
@@ -65,8 +65,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
       "in_connection": false,
-      "x": 19,
-      "y": 6,
+      "x": 21,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -79,84 +79,84 @@
   ],
   "warp_events": [
     {
-      "x": 25,
+      "x": 27,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_NONE",
       "dest_warp_id": 127
     },
     {
-      "x": 27,
-      "y": 8,
+      "x": 31,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_NNW_NNE_NE",
       "dest_warp_id": 0
     },
     {
-      "x": 23,
-      "y": 8,
+      "x": 25,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_NNW_NNE_NE",
       "dest_warp_id": 1
     },
     {
       "x": 19,
-      "y": 8,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_NNW_NNE_NE",
       "dest_warp_id": 2
     },
     {
-      "x": 15,
-      "y": 8,
+      "x": 13,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_SW_SSW_NW",
       "dest_warp_id": 0
     },
     {
-      "x": 15,
-      "y": 15,
+      "x": 13,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_SW_SSW_NW",
       "dest_warp_id": 1
     },
     {
       "x": 19,
-      "y": 15,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_SW_SSW_NW",
       "dest_warp_id": 3
     },
     {
-      "x": 23,
-      "y": 15,
+      "x": 25,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN",
       "dest_warp_id": 0
     },
     {
-      "x": 27,
-      "y": 15,
+      "x": 31,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN",
       "dest_warp_id": 2
     },
     {
       "x": 3,
-      "y": 13,
+      "y": 17,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN",
       "dest_warp_id": 4
     },
     {
-      "x": 6,
-      "y": 12,
+      "x": 4,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_B1F",
       "dest_warp_id": 0
     },
     {
-      "x": 30,
+      "x": 36,
       "y": 14,
       "elevation": 0,
       "dest_map": "MAP_FAST_SHIP_B1F",
@@ -166,8 +166,8 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 24,
-      "y": 6,
+      "x": 26,
+      "y": 8,
       "elevation": 0,
       "var": "VAR_SCENE_FAST_SHIP_1F",
       "var_value": "SCENE_FASTSHIP1F_MEET_GRANDPA",
@@ -175,8 +175,17 @@
     },
     {
       "type": "trigger",
-      "x": 25,
-      "y": 6,
+      "x": 27,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_SCENE_FAST_SHIP_1F",
+      "var_value": "SCENE_FASTSHIP1F_MEET_GRANDPA",
+      "script": "FastShip1F_WorriedGrandpaSceneMiddle"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 8,
       "elevation": 0,
       "var": "VAR_SCENE_FAST_SHIP_1F",
       "var_value": "SCENE_FASTSHIP1F_MEET_GRANDPA",

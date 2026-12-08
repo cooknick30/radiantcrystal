@@ -119,7 +119,7 @@ RadioTower1FLuckyNumberManGoToPCMovement:
 
 RadioTower1FLuckyNumberManReturnToPlayerMovement:
 	walk_left
-	face_up
+	face_down
 	step_end
 
 RadioTower1FLuckyNumberManScript_FirstPlace::

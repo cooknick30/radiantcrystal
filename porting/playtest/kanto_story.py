@@ -48,11 +48,11 @@ def ship(e):
     check(last_heal(e)[0] == 'MAP_FAST_SHIP_CABINS_SW_SSW_NW', 'blackoutmod FAST_SHIP_CABINS_SW_SSW_NW')
     # The first trip's lost-granddaughter errand is Johto content: skip it.
     script(e, '\tsetflag FLAG_FAST_SHIP_FOUND_GIRL\n\tsetvar VAR_SCENE_FAST_SHIP_1F, SCENE_FASTSHIP1F_NOOP\n')
-    warp(e, 'MAP_FAST_SHIP_CABINS_SW_SSW_NW', 6, 2)
+    warp(e, 'MAP_FAST_SHIP_CABINS_SW_SSW_NW', 3, 5)
     face(e, 'RIGHT')
     t = talk(e, log=LOG)
     check(flag(e, 'FLAG_FAST_SHIP_HAS_ARRIVED'), 'ship arrived after resting')
-    warp(e, 'MAP_FAST_SHIP_1F', 25, 4)
+    warp(e, 'MAP_FAST_SHIP_1F', 27, 4)
     walk(e, 'UP')
     face(e, 'UP')
     t = talk(e, log=LOG)
@@ -164,14 +164,14 @@ def copycat(e):
 
 @step
 def magnet_train(e):
-    warp(e, 'MAP_SAFFRON_MAGNET_TRAIN_STATION', 9, 12)
-    goto(e, 9, 10, log=LOG)
+    warp(e, 'MAP_SAFFRON_MAGNET_TRAIN_STATION', 8, 9)
+    goto(e, 8, 7, log=LOG)
     face(e, 'UP')
     talk(e, log=LOG)
-    check(map_name(e) == 'MAP_GOLDENROD_CITY_MAGNET_TRAIN_STATION' and pos(e) == (9, 10), 'rode to Goldenrod')
+    check(map_name(e) == 'MAP_GOLDENROD_CITY_MAGNET_TRAIN_STATION' and pos(e) == (8, 7), 'rode to Goldenrod')
     face(e, 'UP')
     talk(e, log=LOG)
-    check(map_name(e) == 'MAP_SAFFRON_MAGNET_TRAIN_STATION' and pos(e) == (9, 10), 'rode back to Saffron')
+    check(map_name(e) == 'MAP_SAFFRON_MAGNET_TRAIN_STATION' and pos(e) == (8, 7), 'rode back to Saffron')
 
 
 def gym(e, mapc, x, y, leader, badge, tm=None, trainers=()):

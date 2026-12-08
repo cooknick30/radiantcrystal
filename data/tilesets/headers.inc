@@ -1254,6 +1254,42 @@ gTileset_FrlgSafariOffice::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgShip::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgShip
+	.4byte gTilesetPalettes_FrlgShip
+	.4byte gMetatiles_FrlgShip
+	.4byte gMetatileAttributes_FrlgShip
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldStation::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldStation
+	.4byte gTilesetPalettes_EmeraldStation
+	.4byte gMetatiles_EmeraldStation
+	.4byte gMetatileAttributes_EmeraldStation
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldRadioTower::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldRadioTower
+	.4byte gTilesetPalettes_EmeraldRadioTower
+	.4byte gMetatiles_EmeraldRadioTower
+	.4byte gMetatileAttributes_EmeraldRadioTower
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_FrlgPlayersHouse::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

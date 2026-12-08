@@ -440,6 +440,53 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # format 14: the player's house continues at its warp 0 (downstairs the
         # door mat, in the bedroom the top of the stairs)
         rooms.update(maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0))
+    if fmt < 15:
+        # format 15: the Fast Ship and the Magnet Train stations continue in
+        # the part of the room the save stood in (MigrateFromFormat14's table)
+        rooms.update(ship(pos))
+    if fmt < 16:
+        # format 16: the Radio Towers continue on the same square one row down
+        rooms.update(radio(pos))
+    return rooms
+
+
+def radio(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
+    Radio Tower floors continues (MigrateFromFormat15: one row down, and one
+    step aside where something solid stands now)."""
+    repo = os.path.join(HERE, '..', '..')
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    rooms = {}
+    for mid in ['MAP_RADIO_TOWER_%dF' % n for n in range(1, 6)] + ['MAP_LAV_RADIO_TOWER_1F']:
+        x, y = pos[0], pos[1] + 1
+        if mid.endswith('TOWER_1F') and 4 <= x <= (9 if 'LAV' in mid else 13) and y >= 5:
+            y = 4
+        if mid == 'MAP_RADIO_TOWER_1F' and x <= 1 and y == 2:
+            x = 2
+        if mid in ('MAP_RADIO_TOWER_2F', 'MAP_RADIO_TOWER_4F') and x == 13 and y in (4, 5):
+            x = 12
+        if mid == 'MAP_RADIO_TOWER_3F' and x == 14 and 4 <= y <= 6:
+            x = 13
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        rooms[(int(group), int(num))] = (x, y)
+    return rooms
+
+
+def ship(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
+    Fast Ship rooms and stations continues, from MigrateFromFormat14's table
+    (the first row of a map whose corner pos is at or beyond)."""
+    repo = os.path.join(HERE, '..', '..')
+    src = open(os.path.join(repo, 'src/game_build.c')).read()
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    table = src[src.index('sRebuiltShip[] = {'):]
+    rooms = {}
+    for mid, x0, y0, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+), (\d+), (\d+)\},', table[:table.index('};')]):
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        key = (int(group), int(num))
+        if key not in rooms and pos[0] >= int(x0) and pos[1] >= int(y0):
+            rooms[key] = (int(x), int(y))
+    assert len(rooms) == 7
     return rooms
 
 

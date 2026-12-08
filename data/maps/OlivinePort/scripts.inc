@@ -81,7 +81,7 @@ OlivinePortSailorAtGangwayScript_FirstTime::
 	clearflag FLAG_OLIVINE_PORT_SAILOR_AT_GANGWAY
 	addobject 1
 	setvar VAR_SCENE_FAST_SHIP_1F, SCENE_FASTSHIP1F_ENTER_SHIP
-	warp MAP_FAST_SHIP_1F, 255, 25, 1
+	warp MAP_FAST_SHIP_1F, 255, 27, 1
 	waitstate
 	releaseall
 	end

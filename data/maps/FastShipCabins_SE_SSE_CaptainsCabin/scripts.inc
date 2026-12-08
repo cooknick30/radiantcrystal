@@ -75,7 +75,7 @@ FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterAfter::
 
 FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore::
 	lock
-	turnobject 4, DIR_EAST
+	turnobject 4, DIR_WEST
 	message FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterCaptainPlayWithMeText
 	waitmessage
 	waitbuttonpress
@@ -89,7 +89,7 @@ FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore::
 	removeobject 4
 	applymovement OBJ_EVENT_ID_PLAYER, FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptainsCabinWarpsToGrandpasCabinMovement
 	waitmovement 0
-	setobjectxyperm 3, 3, 19
+	setobjectxyperm 3, 5, 21
 	clearflag FLAG_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
 	addobject 3
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
@@ -113,7 +113,9 @@ FastShipCabins_SE_SSE_CaptainsCabin_SSAquaGranddaughterBefore::
 
 
 FastShipCabins_SE_SSE_CaptainsCabin_SSAquaCaptainsCabinWarpsToGrandpasCabinMovement:
-	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up

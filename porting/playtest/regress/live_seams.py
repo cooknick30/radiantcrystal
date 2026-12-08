@@ -1,6 +1,6 @@
 """Check every map connection as the running game draws it.
 
-    python3 porting/playtest/regress/live_seams.py [MAP_X,MAP_Y] [--night]
+    python3 porting/playtest/regress/live_seams.py [MAP_X,MAP_Y] [--night] [--outside]
     EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 ...   (VBA-M)
 
 For each connection A -> B, stand on A's edge tile and screenshot, then stand
@@ -10,6 +10,10 @@ exactly one tile, so the two screens must show the same picture shifted by
 differently depending on which side the player is on: typically B's strip
 seen from A is drawn with A's tileset or palettes, or the reverse. These are
 the "patchwork at the map edge" bugs that offline map renders cannot show.
+
+With --outside the squares that lie in neither map count too (marked N): the
+scenery past the maps' edges, which the game fills in from the nearest map
+(fieldmap.c, FillBordersOfNearestMaps), must not change at a crossing either.
 
 Results: out/regress/<emu>/live_seams[_night].json and one picture per bad
 spot in out/regress/<emu>/live_seams[_night]/ (left: from A, right: from B,
@@ -24,6 +28,7 @@ from PIL import Image, ImageDraw
 EMU_NAME = 'vbam' if os.environ.get('EMU_HOST') == 'hr' else 'mgba'
 NIGHT = '--night' in sys.argv
 MORNING = '--morning' in sys.argv
+OUTSIDE = '--outside' in sys.argv
 TAG = '_night' if NIGHT else '_morning' if MORNING else ''
 REG = os.path.join(os.environ.get('PLAYTEST_OUT', os.path.join(os.path.dirname(HERE), 'out')), 'regress', EMU_NAME)
 OUTD = os.path.join(REG, 'live_seams' + TAG)
@@ -106,7 +111,7 @@ def owner(c, A, B, ax, ay, sx, sy):
     bx, by = a_to_b(c, A, B, tx, ty)
     if 0 <= bx < B.w and 0 <= by < B.h:
         return 'B'
-    return None
+    return 'N' if OUTSIDE else None
 
 
 def compare(c, A, B, ax, ay, sa, sb):

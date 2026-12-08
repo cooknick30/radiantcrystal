@@ -265,9 +265,19 @@ def region(rules, name, col, row, grid, under=None):
 # writer swaps it in wherever chooser(cell) returns that name. Scripts that
 # set a metatile by Crystal block still get the plain index.
 
+class Field(list):
+    """A map's grid with `pad` squares of what lies around it on every side."""
+    pad = 0
+
+
 class Cell:
     def __init__(self, grid, W, H, x, y):
         self.grid, self.W, self.H, self.x, self.y = grid, W, H, x, y
+
+    def own(self, dx, dy):
+        """Is the neighbour a square of the map itself (not of what lies around it)?"""
+        pad = getattr(self.grid, 'pad', 0)
+        return pad <= self.x + dx < self.W - pad and pad <= self.y + dy < self.H - pad
 
     def at(self, dx, dy):
         """Base metatile index of a neighbour (clamped at the map edge)."""
@@ -354,6 +364,9 @@ def load_spec(base, crystal=None):
             for m in back.get(pi, []):
                 if m not in variants:
                     variants[m] = (_translated(base, chooser), names)
+        # the spec's own finishing touches, with the parent's art in place
+        if hasattr(mod, 'after_inherit'):
+            mod.after_inherit(rules, variants, mapping)
     if crystal is not None:
         ledge_jumps(variants, quad_keys(crystal, base), getattr(mod, 'JUMP_ART', None) if mod else None)
     _spec_cache[base] = rules
@@ -431,7 +444,8 @@ def _translated(base, chooser):
     """Run a parent tileset's chooser on this tileset's grid, seen as parent ids."""
     def f(cell):
         mapping = _inherit[base][1]
-        grid = [[mapping.get(v, -1) for v in row] for row in cell.grid]
+        grid = Field([mapping.get(v, -1) for v in row] for row in cell.grid)
+        grid.pad = getattr(cell.grid, 'pad', 0)
         return chooser(Cell(grid, cell.W, cell.H, cell.x, cell.y))
     return f
 
@@ -554,16 +568,10 @@ def apply_variants(base, grid, first_id, used=None):
     return out
 
 
-def template_variants(variants, template, kinds, sheet_name):
-    """Whole-building art for a fixed Crystal block pattern.
-
-    template: rows of quadrant indices, None where the building's sign goes.
-    kinds: {name: (sign index, first column in sheet_name)}. Wherever the map
-    has exactly this pattern with one of the signs, each square gets the
-    matching 16x16 cell of the building's picture in sheet_name.
-    """
+def template_chooser(template, kinds):
+    """Chooser for template_variants: '<kind><tx><ty>' where the square sits
+    at (tx, ty) of a full match of the template with one of the signs."""
     h, w = len(template), len(template[0])
-    members = {q for row in template for q in row if q is not None} | {k[0] for k in kinds.values()}
 
     def choose(cell):
         # try every placement of the template that puts this square on a matching cell
@@ -592,7 +600,19 @@ def template_variants(variants, template, kinds, sheet_name):
                 if ok and kind:
                     return '%s%d%d' % (kind, tx, ty)
         return None
+    return choose
 
+
+def template_variants(variants, template, kinds, sheet_name):
+    """Whole-building art for a fixed Crystal block pattern.
+
+    template: rows of quadrant indices, None where the building's sign goes.
+    kinds: {name: (sign index, first column in sheet_name)}. Wherever the map
+    has exactly this pattern with one of the signs, each square gets the
+    matching 16x16 cell of the building's picture in sheet_name.
+    """
+    members = {q for row in template for q in row if q is not None} | {k[0] for k in kinds.values()}
+    choose = template_chooser(template, kinds)
     for ty, row in enumerate(template):
         for tx, q in enumerate(row):
             for kind, (sign, col0) in kinds.items():
@@ -603,6 +623,33 @@ def template_variants(variants, template, kinds, sheet_name):
                     variants[quad] = entry
                 entry[1]['%s%d%d' % (kind, tx, ty)] = A(sheet_name, col0 + tx, ty)
     return members
+
+
+def overhang(variants, rules, template, kinds, kind, strip, skip=()):
+    """A building taller than its Crystal footprint (FireRed's Pokemon Center
+    roof) draws its top on the square above, over whatever is there and over
+    the player, as FireRed does. strip(tx) is the art for the square above
+    column tx (top layer only). Every quad of the tileset gets a
+    '<name>|<kind>top<tx>' variant for when the square below it is the top
+    row of a match of template (see template_variants) of that kind."""
+    tchoose = template_chooser(template, kinds)
+    w = len(template[0])
+    for q in (set(rules) | set(variants)) - set(skip):
+        oc, oart = variants.get(q, (None, {}))
+
+        def choose(cell, oc=oc):
+            name = oc(cell) if oc else None
+            if cell.outside(0, 1):
+                return name
+            n = tchoose(Cell(cell.grid, cell.W, cell.H, cell.x, cell.y + 1))
+            if not n or n[:-2] != kind or n[-1] != '0':
+                return name
+            return '%s|%stop%s' % (name or '', kind, n[-2])
+        art = dict(oart)
+        for n, r in ([(None, rules[q])] if q in rules else []) + list(oart.items()):
+            for tx in range(w):
+                art['%s|%stop%d' % (n or '', kind, tx)] = above(over(r, strip(tx)))
+        variants[q] = (choose, art)
 
 
 def _grid(text):
@@ -739,24 +786,109 @@ _D = {k: G(0xD0 + k) for k in range(3)}
 _E = {k: G(0xE0 + k) for k in range(3)}
 
 
-def dirt(n=False, s=False, w=False, e=False):
-    tl = (_D[0], 0, 0) if n and w else (_D[1], 0, 0) if n else (_E[0], 0, 0) if w else (_E[1], 0, 0)
-    tr = (_D[2], 1, 0) if n and e else (_D[1], 1, 0) if n else (_E[2], 1, 0) if e else (_E[1], 1, 0)
-    bl = (_E[0], 0, 1) if s and w else (_E[1], 0, 1) if s else (_D[0], 0, 1) if w else (_D[1], 0, 1)
-    br = (_E[2], 1, 1) if s and e else (_E[1], 1, 1) if s else (_D[2], 1, 1) if e else (_D[1], 1, 1)
+def _inner(corner):
+    """A plain dirt square with a small rounded grass corner poking in at
+    `corner` ('nw', 'ne', 'sw', 'se'): where grass touches the dirt only
+    diagonally. Shape from FireRed's own inner corners of its sand path
+    (0x102-0x105), in this dirt's colours (FireRed's dirt patch has none)."""
+    src = {'nw': 0x102, 'ne': 0x103, 'sw': 0x104, 'se': 0x105}[corner]
+    sand_cols = {(112, 200, 160): (112, 200, 160),      # grass
+                 (184, 224, 160): (168, 216, 160),      # the light rim
+                 (216, 192, 136): (192, 168, 104)}      # the fringe line
+
+    def f(ctx):
+        plain = quads((_E[1], 0, 0), (_E[1], 1, 0), (_E[1], 0, 0), (_E[1], 1, 0))(ctx)[0]
+        out = plain.convert('RGBA').copy()
+        o = out.load()
+        b, t = ctx.primary.metatile_layers(src)
+        im = b.convert('RGBA')
+        if t is not None:
+            im = Image.alpha_composite(im, t.convert('RGBA'))
+        p = im.load()
+        x0 = 0 if corner[1] == 'w' else 8
+        y0 = 0 if corner[0] == 'n' else 8
+        for y in range(y0, y0 + 8):
+            for x in range(x0, x0 + 8):
+                c = sand_cols.get(p[x, y][:3])
+                if c:
+                    o[x, y] = c + (255,)
+        return out, None
+    return f
+
+
+_INNER = {k: _inner(k) for k in ('nw', 'ne', 'sw', 'se')}
+
+
+def dirt(n=False, s=False, w=False, e=False, diag=''):
+    """diag: corners ('nw', 'ne', 'sw', 'se', space separated) where grass
+    touches only diagonally; they get a small rounded grass corner."""
+    d = set(diag.split())
+    tl = (_D[0], 0, 0) if n and w else (_D[1], 0, 0) if n else (_E[0], 0, 0) if w else \
+        (_INNER['nw'], 0, 0) if 'nw' in d else (_E[1], 0, 0)
+    tr = (_D[2], 1, 0) if n and e else (_D[1], 1, 0) if n else (_E[2], 1, 0) if e else \
+        (_INNER['ne'], 1, 0) if 'ne' in d else (_E[1], 1, 0)
+    bl = (_E[0], 0, 1) if s and w else (_E[1], 0, 1) if s else (_D[0], 0, 1) if w else \
+        (_INNER['sw'], 0, 1) if 'sw' in d else (_D[1], 0, 1)
+    br = (_E[2], 1, 1) if s and e else (_E[1], 1, 1) if s else (_D[2], 1, 1) if e else \
+        (_INNER['se'], 1, 1) if 'se' in d else (_D[1], 1, 1)
     return quads(tl, tr, bl, br)
 
 
-DIRT_ART = {'%d%d%d%d' % (n, s, w, e): dirt(n, s, w, e)
-            for n in (0, 1) for s in (0, 1) for w in (0, 1) for e in (0, 1) if n or s or w or e}
+def _dirt_name(n, s, w, e, diag):
+    return '%d%d%d%d' % (n, s, w, e) + ('/' + diag.replace(' ', '') if diag else '')
 
 
-def dirt_chooser(grassy):
-    """Variant name for a dirt cell: rims where the neighbour is in `grassy`."""
+_DIAGS = ['nw', 'ne', 'sw', 'se']
+
+
+def _diag_sets(n, s, w, e):
+    """The inner corners that can show beside these sides."""
+    free = [c for c in _DIAGS if not ((c[0] == 'n' and n) or (c[0] == 's' and s) or
+                                      (c[1] == 'w' and w) or (c[1] == 'e' and e))]
+    return [' '.join(c for i, c in enumerate(free) if m >> i & 1) for m in range(1 << len(free))]
+
+
+DIRT_ART = {_dirt_name(n, s, w, e, dg): dirt(n, s, w, e, dg)
+            for n in (0, 1) for s in (0, 1) for w in (0, 1) for e in (0, 1)
+            for dg in _diag_sets(n, s, w, e) if n or s or w or e or dg}
+
+
+def sign_on_ground(grassy, dirty, grass, sign):
+    """(chooser, art) for a sign: on grass when both sides are grass, else on
+    the same rimmed dirt a path square there would get, so a sign at the
+    edge of a path keeps the path's grass rim instead of a sand box."""
+    dch = dirt_chooser(grassy, dirty)
+
     def f(cell):
-        bits = tuple(int(not cell.outside(dx, dy) and cell.at(dx, dy) in grassy)
-                     for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)))
-        return '%d%d%d%d' % bits if any(bits) else None
+        side = [cell.at(dx, 0) for dx in (-1, 1) if not cell.outside(dx, 0)]
+        if side and all(v in grassy for v in side):
+            return 'grass'
+        n = dch(cell)
+        return n if n in DIRT_ART else None
+    art = {k: over(v, sign) for k, v in DIRT_ART.items()}
+    art['grass'] = over(grass, sign)
+    return f, art
+
+
+def dirt_chooser(grassy, dirty=None):
+    """Variant name for a dirt cell: rims where the neighbour is in `grassy`,
+    and a rounded grass corner where grass touches it only diagonally and
+    the two squares beside that corner are path too (in `dirty`), so the
+    notch never sits against a building's or a rock's corner."""
+    def g(cell, dx, dy):
+        return int(not cell.outside(dx, dy) and cell.at(dx, dy) in grassy)
+
+    def d(cell, dx, dy):
+        return dirty is None or cell.outside(dx, dy) or cell.at(dx, dy) in dirty
+
+    def f(cell):
+        n, s, w, e = g(cell, 0, -1), g(cell, 0, 1), g(cell, -1, 0), g(cell, 1, 0)
+        diag = ' '.join(c for c, (dx, dy) in zip(_DIAGS, ((-1, -1), (1, -1), (-1, 1), (1, 1)))
+                        if g(cell, dx, dy) and not ((dy < 0 and n) or (dy > 0 and s) or (dx < 0 and w) or (dx > 0 and e))
+                        and d(cell, dx, 0) and d(cell, 0, dy))
+        if not (n or s or w or e or diag):
+            return None
+        return _dirt_name(n, s, w, e, diag)
     return f
 
 
@@ -891,7 +1023,14 @@ def ground_variants(variants, rules, quads, grounds, grass=None, pred=is_grass, 
                       if (dx or dy) and not cell.outside(dx, dy)]
             for gname, gset, _ in grounds:
                 if gname == 'sea':
-                    hit = any(v in gset for v in around)
+                    # water beside it; or only at a corner, when no ground lies
+                    # along the two sides of that corner (a hill's corner on a
+                    # sand island keeps the sand, not the sea a step away)
+                    orth = [cell.at(dx, dy) for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))
+                            if not cell.outside(dx, dy)]
+                    land = set(grassy).union(*(g for n2, g, _ in grounds if n2 != 'sea'))
+                    hit = any(v in gset for v in orth) or (
+                        any(v in gset for v in around) and not any(v in land for v in orth))
                 else:
                     nd, ng = sum(v in gset for v in around), sum(v in grassy for v in around)
                     hit = nd > ng or (grassy and ng == 0)    # no grass around at all: not grass
@@ -1045,11 +1184,19 @@ def shore_rule(mask):
                     if flip:
                         q = q.transpose(Image.FLIP_TOP_BOTTOM)
                     dst.paste(q, (qx * 8, qy * 8))
-        # one layer: the rim on the bottom layer, so the player's reflection
-        # shows over it as in FireRed instead of being cut off under it
-        bot = bot.convert('RGBA')
-        bot.alpha_composite(top)
-        return unshade(lambda _c: (bot, None))(ctx)
+        # two layers as in FireRed: the water (animated General tiles) below,
+        # the rim on the middle layer, so a reflection shows on the water only
+        # and the rim covers it, instead of the reflection starting on the rocks
+        if top.getbbox() is None:
+            return unshade(lambda _c: (bot, None))(ctx)
+        bot, _ = unshade(lambda _c: (bot, None))(ctx)
+        top = top.convert('RGBA').copy()
+        p = top.load()
+        for y in range(16):
+            for x in range(16):
+                if p[x, y][3] and p[x, y][:3] in SHADE:
+                    p[x, y] = (0, 0, 0, 0)
+        return bot, (top if top.getbbox() else None)
     return f
 
 

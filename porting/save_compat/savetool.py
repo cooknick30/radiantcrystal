@@ -13,7 +13,7 @@
 #
 # Both run on mGBA by default; EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so
 # runs them on VBA-M (Delta's core). Fixtures live in porting/save_compat/fixtures.
-import os, sys, json, struct, shutil, subprocess
+import os, re, sys, json, struct, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'playtest'))
@@ -36,6 +36,10 @@ CRYSTAL_FLAG_BYTES, CRYSTAL_VARS_COUNT = 0xB0, 0x68
 # (temporary flags and vars are cleared on every map load, daily flags reset).
 TEMP_FLAG_BYTES = set(range(0, 4))   # FLAG_TEMP_* 0x00-0x1F
 TEMP_VARS = range(0, 0x10)           # VAR_TEMP_0-F
+# What a new day changes (UpdatePerDay): the daily flags, FLAG_SYS_SHOAL_ITEM,
+# VAR_DAYS, VAR_MIRAGE_RND_L/H, the Frontier maniac and gambler, the phone gifts
+NEW_DAY_FLAGS = set(range(0x900, 0x960)) | {0x8BF}
+NEW_DAY_VARS = {v - 0x4000 for v in (0x4040, 0x4024, 0x4025, 0x402F, 0x4030, 0x40BB)}
 
 
 def fail(msg, e=None, shot='fail'):
@@ -180,7 +184,11 @@ def make(name, options=()):
       run   the start menu RUN toggle is on (flag 0x21 before format 1)
       wade  Wade is registered in the phone (also flag 0x21 before format 1)
       at=X,Y  stand at X,Y in Cherrygrove (map coordinates) instead
-      map=MAP_X  with at=X,Y: save on that map instead of Cherrygrove"""
+      center=X,Y  stand at X,Y in Cherrygrove's Pokémon Center instead (a room
+              whose floor plan an update replaced, see rebuilt_rooms)
+      upstairs=X,Y  stand at X,Y on the Pokémon Centers' floor upstairs
+              instead, having come up from Cherrygrove's
+      map=MAP_X  with at=X,Y: stand at X,Y in that map instead"""
     os.makedirs(FIXTURES, exist_ok=True)
     sav = os.path.join(OUT, 'fixture_%s.sav' % name)
     if os.path.exists(sav):
@@ -213,9 +221,21 @@ def make(name, options=()):
             '\tsetflag 0x21',
         ]))
     at = [o for o in options if o.startswith('at=')]
+    center = [o for o in options if o.startswith('center=')]
     wx, wy = map(int, at[0][3:].split(',')) if at else (17, 7)
-    wmap = ([o[4:] for o in options if o.startswith('map=')] or ['MAP_CHERRYGROVE_CITY'])[0]
-    run_script(e, '\twarp %s, 255, %d, %d\n\twaitstate\n\tend\n' % (wmap, wx, wy))
+    where = ([o[4:] for o in options if o.startswith('map=')] or ['MAP_CHERRYGROVE_CITY'])[0]
+    upstairs = [o for o in options if o.startswith('upstairs=')]
+    if center:
+        at = center
+        wx, wy = map(int, center[0][7:].split(','))
+        where = 'MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F'
+    if upstairs:
+        at = upstairs
+        wx, wy = map(int, upstairs[0][9:].split(','))
+        where = 'MAP_POKECENTER_2F'
+        # the stairs down lead back by the dynamic warp, set on the way up (warp 2 of the Center)
+        script(e, '\tsetdynamicwarp MAP_CHERRYGROVE_CITY_POKEMON_CENTER_1F, 2, 0, 7')
+    run_script(e, '\twarp %s, 255, %d, %d\n\twaitstate\n\tend\n' % (where, wx, wy))
     for i in range(60):
         e.f(10)
         if i > 5 and e.cb2() == e.sym['CB2_Overworld'] and not e.r8(e.sym['sScriptContext2Enabled']):
@@ -317,13 +337,31 @@ def expected_migrations(state, fmt):
 
 
 def rebuilt_rooms(fmt):
-    """Maps whose floor plan changed after format fmt: a save made in one
-    continues at the warp MigrateSaveData picks. {[group, num]: [x, y]}."""
-    out = {}
-    if fmt < 2:     # Celadon Mansion on FireRed's floor plans
-        out.update({(35, 63): (12, 18), (35, 62): (12, 2), (35, 61): (11, 2),
-                    (35, 60): (10, 2), (35, 59): (4, 7)})
-    return out
+    """{(map group, map num): (x, y)} for a save of format fmt: maps whose
+    floor plan a later format replaced, and where a save made inside one
+    continues (MigrateSaveData re-enters them by a warp)."""
+    rooms = {}
+    if fmt < 2:     # format 2: the Celadon Mansion on FireRed's floor plans
+        rooms.update({(35, 63): (12, 18), (35, 62): (12, 2), (35, 61): (11, 2),
+                      (35, 60): (10, 2), (35, 59): (4, 7)})
+    if fmt < 3:
+        # format 3: the Pokémon Centers on FireRed's floor plans continue at their
+        # warp 0 (the entrance mat; upstairs, the top of the escalator)
+        repo = os.path.join(HERE, '..', '..')
+        lays = json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
+        ids = {l['id'] for l in lays if l and l.get('secondary_tileset') in
+               ('gTileset_FrlgPokemonCenter', 'gTileset_FrlgPokemonCenter2F')}
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        for d in sorted(os.listdir(os.path.join(repo, 'data/maps'))):
+            f = os.path.join(repo, 'data/maps', d, 'map.json')
+            if not os.path.exists(f):
+                continue
+            m = json.load(open(f))
+            if m.get('layout') in ids:
+                num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % m['id'], groups).groups()
+                w = m['warp_events'][0]
+                rooms[(int(group), int(num))] = (w['x'], w['y'])
+    return rooms
 
 
 def diff_bytes(label, old, new, unit, skip):
@@ -362,7 +400,8 @@ def check_one(path):
     want_fmt = current_format()
     if fmt != want_fmt:
         errors.append('save format after CONTINUE is %s, expected %s' % (fmt, want_fmt))
-    moved = rebuilt_rooms(meta.get('save_format', 0)).get(tuple(want['map']))
+    old_fmt = meta.get('save_format', 0)
+    moved = rebuilt_rooms(old_fmt).get(tuple(want['map']))
     for k in ('name', 'gender', 'trainer_id', 'map', 'pos', 'money', 'party', 'bag'):
         if k == 'pos' and moved:
             if tuple(got['pos']) != moved:
@@ -373,8 +412,15 @@ def check_one(path):
     if got['play_time'] < want['play_time']:
         errors.append('play time went back: %r -> %r' % (want['play_time'], got['play_time']))
     mflags, mvars = migrated_ids()
+    # A day that has passed on the clock since the fixture was made is not a
+    # migration: the game's own new-day step (UpdatePerDay in src/clock.c)
+    # resets the daily flags and rerolls a few vars. It does not run inside a
+    # Pokémon Center, so only some fixtures show it.
+    days = lambda st: bytes.fromhex(st['vars'])[0x40 * 2:0x40 * 2 + 2]
+    if days(got) != days(want):
+        mflags = set(mflags) | NEW_DAY_FLAGS
+        mvars = set(mvars) | NEW_DAY_VARS
     errors += diff_flags('flag byte', want['flags'], got['flags'], set(TEMP_FLAG_BYTES), mflags)
-    old_fmt = meta.get('save_format', 0)
     migrated = expected_migrations(want, old_fmt)
     for n, v in sorted(migrated.items()):
         if flag(got['flags'], n) != v:

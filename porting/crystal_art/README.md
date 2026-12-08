@@ -50,3 +50,32 @@ Crystal's drawing repainted in FireRed greys (FireRed has no train), like the S.
 `em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.
+
+## Rooms on FireRed's own floor plans
+
+Where FireRed has the same building, its floor plan is used square for square instead of
+Crystal's, with Crystal's people, warps and scripts moved into it (`rebuild.py` does not touch
+these layouts):
+
+- `frlg_pokecenter.py`: every Pokémon Center.
+  - The 21 that shared Crystal's room use FireRed's `PokemonCenter_1F`, and the Indigo
+    Plateau's uses FireRed's own `IndigoPlateau_PokemonCenter_1F`, both on the tileset
+    `frlg_pokemon_center`. It keeps FireRed's metatile numbers, so the engine's escalator
+    animation works as it is. The heal machine and monitor use FireRed's positions and
+    monitor flash (`field_effect.c`). `PLACE` says where each square of Crystal's standard
+    room went, `INDIGO` where each person of the Plateau's stands; the rival's ambush there
+    is redrawn by hand in the map's scripts.
+  - The floor upstairs they all share uses FireRed's `PokemonCenter_2F` on its own tileset,
+    `frlg_pokemon_center_2f` (one tileset for both floors has to merge colours). The
+    attendants stand behind FireRed's counter; the walks into and out of the link rooms go
+    through the counter's gates, which open and shut with the engine's
+    `METATILE_PokemonCenter_*` numbers.
+  - Two opt-in arguments of `gba.build` exist for these rooms and leave every other tileset
+    as it packs today: `pack_tries` (try other packing orders before merging any colours;
+    upstairs fits without a merge, but not in the usual order) and `keep_free` (palette
+    slots the art must stay out of: the shop's buy menu shows the room beside its list and
+    loads its own colours over palette 11, so a room with a clerk keeps that slot empty).
+  - A PC in these rooms is the room's own metatile, not General's `METATILE_Building_PC_Off`;
+    `field_specials.c` puts back whatever was there when the PC is switched off.
+  - Nothing uses the tileset `crystal_pokecenter_in` any more. `rebuild.py` still builds it;
+    it can go together with its spec.

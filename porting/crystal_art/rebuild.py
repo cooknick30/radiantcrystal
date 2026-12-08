@@ -31,6 +31,13 @@ FRLG_MAPS = {ours for _, maps in FRLG_FLOORS.values() for ours, _ in maps}
 # Goldenrod rooftop alone would renumber the metatiles that the rooftop's
 # sale callback sets by number (setmetatile 720..723, 660..663).
 FROZEN = {'crystal_mart_in'}
+# The tilesets the route gates and Kanto's gyms were drawn with before they
+# moved to FireRed's rooms (frlg_gate.py, frlg_gym.py). The rooms still on
+# them keep their metatile numbers: building one again without the rooms that
+# left would renumber them (and crystal_port_in, which no room uses now,
+# cannot be built at all).
+FROZEN |= {'crystal_gate_in', 'crystal_tower_in', 'crystal_port_in', 'crystal_game_corner_in',
+           'crystal_train_station_in', 'crystal_lab_in', 'crystal_underground_in'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

@@ -62,7 +62,7 @@ def ship(e):
 
 @step
 def surge(e):
-    warp(e, 'MAP_VERMILION_GYM', 4, 16)
+    warp(e, 'MAP_VERMILION_GYM', 5, 18)
     talk_to(e, 1, log=LOG)
     check(flag(e, 'FLAG_ENGINE_THUNDERBADGE') and flag(e, 'FLAG_BEAT_LTSURGE'), 'Thunder Badge')
     for i in (2, 3, 4):
@@ -85,15 +85,15 @@ def power_plant(e):
     warp(e, 'MAP_ROUTE_24', 8, 10)
     talk_to(e, 1, log=LOG)
     check(beaten(e, 'TRAINER_GRUNT_M_31') and flag(e, 'FLAG_ROUTE_24_ROCKET'), 'beat the Route 24 Rocket, who left')
-    warp(e, 'MAP_CERULEAN_GYM', 4, 14)
-    goto(e, 3, 7, log=LOG)
-    face(e, 'DOWN')
+    warp(e, 'MAP_CERULEAN_GYM', 8, 17)
+    goto(e, 4, 10, log=LOG)
+    face(e, 'LEFT')
     e.f(8)
     talk(e, log=LOG)
     check(has_item(e, 'ITEM_MACHINE_PART'), 'found the Machine Part in the gym pool')
     check(flag(e, 'FLAG_FOUND_MACHINE_PART_IN_CERULEAN_GYM'), 'hidden-item flag set')
-    warp(e, 'MAP_CERULEAN_GYM', 3, 7)
-    face(e, 'DOWN')
+    warp(e, 'MAP_CERULEAN_GYM', 4, 10)
+    face(e, 'LEFT')
     e.f(8)
     t = talk(e)
     check(not any('MACHINE PART' in x for x in t), 'the Machine Part is gone after re-entering')
@@ -110,7 +110,7 @@ def misty(e):
     goto(e, 42, 6, log=LOG)
     talk(e, press=False, log=LOG)
     check(not flag(e, 'FLAG_TRAINERS_IN_CERULEAN_GYM'), 'Misty and her trainers are back in the gym')
-    warp(e, 'MAP_CERULEAN_GYM', 4, 14)
+    warp(e, 'MAP_CERULEAN_GYM', 8, 17)
     talk_to(e, 2, log=LOG)
     check(flag(e, 'FLAG_ENGINE_CASCADEBADGE') and flag(e, 'FLAG_BEAT_MISTY'), 'Cascade Badge')
     for i in (3, 4, 5):
@@ -186,23 +186,23 @@ def gym(e, mapc, x, y, leader, badge, tm=None, trainers=()):
 
 @step
 def sabrina(e):
-    gym(e, 'MAP_SAFFRON_GYM', 8, 16, 1, 'FLAG_ENGINE_MARSHBADGE')
+    gym(e, 'MAP_SAFFRON_GYM', 14, 22, 1, 'FLAG_ENGINE_MARSHBADGE')
 
 
 @step
 def erika(e):
-    gym(e, 'MAP_CELADON_GYM', 4, 16, 1, 'FLAG_ENGINE_RAINBOWBADGE', 'ITEM_TM19', trainers=(5, 3, 2, 4))
+    gym(e, 'MAP_CELADON_GYM', 6, 17, 1, 'FLAG_ENGINE_RAINBOWBADGE', 'ITEM_TM19', trainers=(5, 3, 2, 4))
 
 
 @step
 def janine(e):
     gfx = lambda n: const('OBJ_EVENT_GFX_' + n)
     looks = lambda: {o[0]: o[3] for o in objects(e)}
-    warp(e, 'MAP_FUCHSIA_GYM', 4, 16)
+    warp(e, 'MAP_FUCHSIA_GYM', 9, 12)      # Linda (object 3) in view
     VARS = ['VAR_OBJ_GFX_ID_2', 'VAR_OBJ_GFX_ID_4', 'VAR_OBJ_GFX_ID_5', 'VAR_OBJ_GFX_ID_A']
     check([var(e, v) for v in VARS] == [gfx('JANINE')] * 4 and looks()[3] == gfx('JANINE'),
           'every trainer is disguised as Janine')
-    gym(e, 'MAP_FUCHSIA_GYM', 4, 16, 1, 'FLAG_ENGINE_SOULBADGE', 'ITEM_TM06', trainers=(3, 2))
+    gym(e, 'MAP_FUCHSIA_GYM', 7, 20, 1, 'FLAG_ENGINE_SOULBADGE', 'ITEM_TM06', trainers=(3, 2))
     # Beating Janine unmasks everyone (variablesprite + LoadUsedSpritesGFX)
     check([var(e, v) for v in VARS] == [gfx('LASS')] * 3 + [gfx('YOUNGSTER')]
           and all(g == gfx('LASS') for i, g in looks().items() if i in (2, 3, 4)),
@@ -211,7 +211,7 @@ def janine(e):
 
 @step
 def brock(e):
-    gym(e, 'MAP_PEWTER_GYM', 4, 12, 1, 'FLAG_ENGINE_BOULDERBADGE', trainers=(2,))
+    gym(e, 'MAP_PEWTER_GYM', 6, 13, 1, 'FLAG_ENGINE_BOULDERBADGE', trainers=(2,))
 
 
 # ---------------------------------------------------------------- Kanto end and Red
@@ -235,7 +235,7 @@ def blaine(e):
 
 @step
 def blue(e):
-    EG.talk_to(e, 'MAP_VIRIDIAN_GYM', 5, 3, log=LOG)
+    EG.talk_to(e, 'MAP_VIRIDIAN_GYM', 2, 2, log=LOG)
     check(flag(e, 'FLAG_ENGINE_EARTHBADGE') and flag(e, 'FLAG_BEAT_BLUE'), 'Earth Badge')
 
 

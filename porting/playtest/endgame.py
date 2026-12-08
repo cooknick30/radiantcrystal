@@ -269,7 +269,7 @@ def scene_blaine(e):
 
 def scene_viridian(e):
     setup(e, kanto_badges=7, clear=['FLAG_VIRIDIAN_GYM_BLUE'], flags=['FLAG_BLUE_IN_CINNABAR'])
-    msgs, out = talk_to(e, 'MAP_VIRIDIAN_GYM', 5, 3)
+    msgs, out = talk_to(e, 'MAP_VIRIDIAN_GYM', 2, 2)
     print_enemy(msgs)
     return report('viridian blue earth badge', out == 1 and flag(e, 'FLAG_ENGINE_EARTHBADGE') and flag(e, 'FLAG_BEAT_BLUE'))
 

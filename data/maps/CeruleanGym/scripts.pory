@@ -57,21 +57,21 @@ CeruleanGymGruntRunsOutScript::
 	end
 
 CeruleanGymGruntRunsDownMovement:
+	@ FireRed's walkway: down it, round its bend, to the door
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
+	walk_fast_left
 	walk_fast_down
 	step_end
 
 CeruleanGymGruntRunsIntoYouMovement:
 	lock_facing_direction
-	@ set_sliding: no walking animation in Crystal; Emerald walks normally
-	jump_2_up
-	@ remove_sliding: no walking animation in Crystal; Emerald walks normally
+	@ one square back (two would land him in the pool)
+	jump_up
 	unlock_facing_direction
 	delay_8
 	delay_8
-	walk_down
 	walk_down
 	step_end
 

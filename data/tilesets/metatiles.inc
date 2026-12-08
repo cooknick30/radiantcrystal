@@ -607,6 +607,62 @@ gMetatileAttributes_FrlgGate::
 	.incbin "data/tilesets/secondary/frlg_gate/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgGymPewter::
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymPewter::
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgGymCerulean::
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymCerulean::
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgGymVermilion::
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymVermilion::
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgGymCeladon::
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymCeladon::
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgGymFuchsia::
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymFuchsia::
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgGymSaffron::
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymSaffron::
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgGymViridian::
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGymViridian::
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

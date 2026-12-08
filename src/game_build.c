@@ -562,7 +562,7 @@ static void MigrateFromFormat13(void)
     }
 }
 
-// Format 11 -> 12. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
+// Format 14 -> 15. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
 // rebuilt with Emerald's Weather Institute
 // (porting/crystal_art/emerald_radio_tower.py). The plans are Crystal's, one
 // row further down (the back wall is two squares high now), so a save made
@@ -573,7 +573,7 @@ static void MigrateFromFormat13(void)
 // - Goldenrod 1F: a bookshelf in the top left corner;
 // - 2F and 4F: the pillar at the studio booth's doorway;
 // - 3F: the partition that the card key barrier stands in.
-static void MigrateFromFormat11(void)
+static void MigrateFromFormat14(void)
 {
     s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
     s8 mapNum = gSaveBlock1Ptr->location.mapNum;
@@ -660,6 +660,9 @@ void MigrateSaveData(void)
             break;
         case 13:
             MigrateFromFormat13();
+            break;
+        case 14:
+            MigrateFromFormat14();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

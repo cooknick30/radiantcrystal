@@ -439,15 +439,15 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # format 14: the Fast Ship and the Magnet Train stations continue in
         # the part of the room the save stood in (MigrateFromFormat13's table)
         rooms.update(ship(pos))
-    if fmt < 12:
-        # format 12: the Radio Towers continue on the same square one row down
+    if fmt < 15:
+        # format 15: the Radio Towers continue on the same square one row down
         rooms.update(radio(pos))
     return rooms
 
 
 def radio(pos):
     """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
-    Radio Tower floors continues (MigrateFromFormat11: one row down, and one
+    Radio Tower floors continues (MigrateFromFormat14: one row down, and one
     step aside where something solid stands now)."""
     repo = os.path.join(HERE, '..', '..')
     groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()

@@ -66,7 +66,7 @@
 //  14: the Fast Ship (both decks and the cabins) was rebuilt from FireRed's
 //      S.S. Anne and both Magnet Train stations moved to Emerald's Cable Car
 //      station; a save made inside one continues in the same part of it
-//  12: Goldenrod's Radio Tower (1F to 5F) and Lavender's were rebuilt with
+//  15: Goldenrod's Radio Tower (1F to 5F) and Lavender's were rebuilt with
 //      Emerald's Weather Institute, every square one row further down; a
 //      save made inside one continues on the same square of the new floor
 // Map art may change freely: CONTINUE never restores the saved map view
@@ -74,7 +74,7 @@
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 14
+#define SAVE_FORMAT_VERSION 15
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

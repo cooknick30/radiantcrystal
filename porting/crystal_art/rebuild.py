@@ -124,6 +124,27 @@ def write_frame_table(repo):
         os.remove(old)
 
 
+def move_doors(map_json, info, src, around=None):
+    """Where FireRed's Mart or Center has its door one square right of
+    Crystal's (art.footprint), the warp on the old door square goes with it, and the text of
+    its sign goes to where FireRed's building shows the sign. Returns how many moved."""
+    base = info.tileset[len('TILESET_'):].lower()
+    doors = cm.crystal_art.footprint_edits(base, cm.footprint_grid(src, around))[1]
+    if not doors:
+        return 0
+    text = open(map_json).read()
+    j = json.loads(text)
+    n = 0
+    for what, (x, y), (x2, y2) in doors:
+        for w in j.get('warp_events' if what == 'warp' else 'bg_events') or []:
+            if (w['x'], w['y']) == (x, y) and (what == 'warp' or w.get('type') == 'sign'):
+                w['x'], w['y'] = x2, y2
+                n += 1
+    if n:
+        open(map_json, 'w').write(json.dumps(j, indent=2) + '\n')
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--crystal', default='../pokecrystal')
@@ -140,9 +161,12 @@ def main():
     # again, so a square that was ever written wrongly would stay wrong. The
     # maps converted from Crystal are put right from its own block data first.
     edges = tb.edges()
+    # what lies around each map as the files have it now, for a Mart or Center
+    # that lies across two maps (art.footprint); a copy: edges is being put right
+    seen = cm.EdgeContext(repo)
     conv = cm.MapConverter(c, repo, [])
     lays = {l['id']: l for l in repo.layouts['layouts'] if l}
-    bits_of, restored = {}, 0
+    bits_of, restored, moved = {}, 0, 0
     for m in maps:
         if m in FRLG_MAPS:      # drawn on FireRed's floor plan, not Crystal's
             continue
@@ -150,7 +174,12 @@ def main():
         if not os.path.exists(f):
             continue
         lid = json.load(open(f)).get('layout')
-        src = cm.source_squares(c, c.maps[m])
+        base = c.maps[m].tileset[len('TILESET_'):].lower()
+        cm.crystal_art.load_spec(base, c)
+        around = seen.padded(lid, tb.base_of) if base in cm.crystal_art._footprints \
+            and lid in seen.grids and seen.grids[lid][0] else None
+        src = cm.source_squares(c, c.maps[m], around)
+        moved += move_doors(f, c.maps[m], src, around)
         lay = lays.get(lid)
         if lid in bits_of or lid not in edges.grids or not edges.grids[lid][0] or not lay \
                 or (lay['width'], lay['height']) != (len(src[0]), len(src)):
@@ -220,6 +249,7 @@ def main():
               f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges'
               + (f' (largest {st["worst"]:.0f})' if st.get('worst') else ''))
     print(f'{restored} squares restored from Crystal')
+    print(f'{moved} doors and signs moved')
     print(f'{changed} layout files updated')
 
 

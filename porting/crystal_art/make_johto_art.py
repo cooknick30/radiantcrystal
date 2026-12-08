@@ -159,6 +159,28 @@ def mart_and_center(fr):
     return out
 
 
+def frlg_mart_and_center(fr):
+    """FireRed's Poke Mart and Pokemon Center exactly as Viridian City has
+    them (art/frlg_mart_center.png): the Mart four squares wide with its door
+    in the third column (cols 0-3), the Center five wide with its door in the
+    middle (cols 4-8), and the top of the Center's roof, which stands on the
+    square above, in row 4. art.footprint puts them one square left of
+    Crystal's four-square fronts, so the doors stay where Crystal has them."""
+    city = render_frlg(fr, 'ViridianCity_Layout')
+    out = Image.new('RGBA', (144, 80), (0, 0, 0, 0))
+    out.paste(city.crop((34 * 16, 16 * 16, 38 * 16, 20 * 16)).convert('RGBA'), (0, 0))
+    tall = city.crop((24 * 16, 22 * 16, 29 * 16, 27 * 16))
+    out.paste(tall.crop((0, 16, 80, 80)).convert('RGBA'), (64, 0))
+    top = tall.crop((0, 0, 80, 16)).convert('RGBA')
+    p = top.load()
+    for y in range(16):
+        for x in range(80):
+            if y < 10 or _is_path(p[x, y][:3]):
+                p[x, y] = (0, 0, 0, 0)
+    out.paste(top, (64, 64))
+    return out
+
+
 # Viridian's paving around the Center (cut away from its roof top)
 _PATH = {(222, 230, 230), (197, 205, 213), (172, 189, 205), (148, 164, 180)}
 
@@ -291,6 +313,7 @@ def main():
     fr = sys.argv[1] if len(sys.argv) > 1 else '../pokefirered'
     house_kit(fr).save(os.path.join(HERE, 'art', 'johto_house.png'))
     mart_and_center(fr).save(os.path.join(HERE, 'art', 'johto_mart_center.png'))
+    frlg_mart_and_center(fr).save(os.path.join(HERE, 'art', 'frlg_mart_center.png'))
     pc_stairs(fr).save(os.path.join(HERE, 'art', 'pc_stairs.png'))
     cut_tree(fr).save(os.path.join(HERE, 'art', 'cut_tree.png'))
     tatami().save(os.path.join(HERE, 'art', 'tatami.png'))

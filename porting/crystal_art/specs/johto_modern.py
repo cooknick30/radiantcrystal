@@ -113,3 +113,7 @@ ground_variants(VARIANTS, RULES, {0x2AA, 0x2AE, 0x2BC, 0x2BD, 0x2C3, 0x303, 0x28
 
 # ---- ledges: Johto's ledge kit (rounded ends) -------------------------------------
 J.ledge_kit(VARIANTS, RULES, {0x2F2: 'H', 0x2DA: 'H'}, {0x2F2: G(0x001), 0x2DA: G(0x001)})
+
+
+# plain paving and the pink sidewalk: ground a Mart's or Center's wing may cover (art.footprint)
+FOOTPRINT_ALLOWED = {0x280, 0x289, 0x28A, 0x288, 0x286, 0x287}   # and its trees

@@ -2340,6 +2340,46 @@ gTilesetPalettes_FrlgSafariOffice::
 	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPlayersHouse::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPlayersRoom::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/tiles.4bpp.lz"
 

@@ -509,6 +509,32 @@ static void MigrateFromFormat12(void)
     }
 }
 
+// Format 13 -> 14. The player's house was rebuilt on FireRed's house
+// (porting/crystal_art/frlg_house.py). A save made inside it continues at
+// the floor's warp 0, as a fresh walk in: downstairs the door mat, in the
+// bedroom the top of the stairs (as if just come up them). The bedroom's
+// decorations are drawn from their vars on every load, wherever they are.
+static void MigrateFromFormat13(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F, MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -555,6 +581,9 @@ void MigrateSaveData(void)
             break;
         case 12:
             MigrateFromFormat12();
+            break;
+        case 13:
+            MigrateFromFormat13();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

@@ -46,6 +46,8 @@ FROZEN |= {'crystal_battle_tower_inside_in'}
 FROZEN |= {'crystal_facility_in'}
 # (the old Johto houses moved to Emerald's rooms: johto_house.py)
 FROZEN |= {'crystal_traditional_house_in'}
+# And for the player's house (frlg_house.py): its two floors left these.
+FROZEN |= {'crystal_players_house_in', 'crystal_players_room_in'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

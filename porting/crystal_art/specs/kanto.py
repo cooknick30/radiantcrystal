@@ -370,6 +370,35 @@ def _steps_ground(cell):
 
 VARIANTS[0x2C8] = (_steps_ground, {'stpath': J.ledge_steps(PATH)})
 
+# The same pair on a path (Route 10, Route 9, Cerulean, Route 17): 0x2EE is the
+# walk-through ramp, 0x2E1 the ledge's end beside it (a jump square). They were
+# a piece of ledge and a cliff corner; now steps and a ledge end.
+RULES[0x2EE] = J.ledge_steps(PATH)
+RULES[0x2E1] = J.ledge_band('H', PATH)
+
+
+def _on_grass(cell):
+    """grass above and below (Route 28): the pair stands on grass there."""
+    return all(not cell.outside(0, dy) and cell.at(0, dy) in GRASSY for dy in (-1, 1))
+
+
+def _path_steps(cell):
+    return 'stgrass' if _on_grass(cell) else None
+
+
+def _path_ledge_end(cell):
+    caps = ''.join(sd for sd, dx in (('w', -1), ('e', 1))
+                   if not cell.outside(dx, 0) and cell.at(dx, 0) not in (0x2AA, 0x2E1, 0x290, 0x2C7))
+    n = ('g' if _on_grass(cell) else '') + ('lg' + caps if caps else '')
+    return n or None
+
+
+VARIANTS[0x2EE] = (_path_steps, {'stgrass': J.ledge_steps(GRASS)})
+_ch, _names = J._chain(VARIANTS, 0x2E1)
+_ch.choosers.append(_path_ledge_end)
+_names.update({g + ('lg' + c if c else ''): J.ledge_band('H', GRASS if g else PATH, c)
+               for g in ('', 'g') for c in ('', 'w', 'e', 'we') if g or c})
+
 
 # tree tops at the water's edge (see johto.py)
 _KWET = _KWATER
@@ -403,6 +432,7 @@ FOOTPRINT = dict(template=[[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                  sheet='frlg_mart_center.png', grass=GRASS, dirt=PATH, dirty=_KDIRTY, grassy=GRASSY,
                  # a tree a wing cuts in half: what is left of it becomes small trees
                  trees={0x29D}, bush=SMALL_TREE, grass_quad=0x295,
+                 narrow='johto_mart_center.png',      # the four-square Center, for tight spots
                  # what a wing may cover: ground, trees, a ledge's end, a bollard
                  allowed=(GRASSY | _KPATHS | _KDIRTY | {0x29D, 0x2AA, 0x290, 0x2A5}) - {0x292},
                  # as a last resort: a cliff, or the end of the building next door

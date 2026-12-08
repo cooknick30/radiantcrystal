@@ -102,14 +102,14 @@
 2E4 2A7 dirt
 2E5 2BE base johto @gTileset_CrystalJohtoVioletOutG4
 2E6 2C0 base johto @gTileset_CrystalJohtoVioletOutG4
-2E7 2A8 martx13|dirt
-2E8 2C1 base johto @gTileset_CrystalJohtoVioletOutG4
-2E9 2AE dirt
-2EA 2B0 dirt
-2EB 2B1 dirt
-2EC 2A3 dirt johto @gTileset_CrystalJohtoVioletOutG4
-2ED 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
-2EE 2A9 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2E7 2C1 base johto @gTileset_CrystalJohtoVioletOutG4
+2E8 2A8 martx13|dirt
+2E9 2A3 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EA 2AE dirt
+2EB 2B0 dirt
+2EC 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2ED 2A9 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EE 2B1 dirt
 2EF 2BA dirt johto @gTileset_CrystalJohtoVioletOutG4
 2F0 2BF dirt johto @gTileset_CrystalJohtoVioletOutG4
 2F1 281 0000/nwne

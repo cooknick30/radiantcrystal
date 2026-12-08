@@ -29,7 +29,7 @@ for l in L:
 
     def nm(x, y):
         n = vt.get(struct.unpack_from('<H', g, (y * W + x) * 2)[0] & 0x3FF, '')
-        n = re.sub(r'\|pcx?top\d$', '', n)        # a Center's roof top drawn over it
+        n = re.sub(r'\|pc[xrn]?top\d$', '', n)        # a Center's roof top drawn over it
         if WING.search(n):                       # a Mart's or Center's wing stands in front of the tree
             return '*'
         return n if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
@@ -71,7 +71,7 @@ def load(l):
 
 
 def role(n):
-    n = re.sub(r'\|pcx?top\d$', '', n or '')
+    n = re.sub(r'\|pc[xrn]?top\d$', '', n or '')
     if WING.search(n):
         return '*'
     return n[0] if re.fullmatch(r'[TULBRW][LR]E?', n) else ''

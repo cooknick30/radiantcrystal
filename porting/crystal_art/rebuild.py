@@ -9,6 +9,7 @@ editing a spec or an art sheet.
     python3 porting/crystal_art/rebuild.py --crystal ../pokecrystal [tileset prefix ...]
 """
 import argparse
+import re
 import json
 import os
 import struct
@@ -151,21 +152,27 @@ def write_frame_table(repo):
 
 
 def move_doors(map_json, info, src, around=None):
-    """Where FireRed's Mart or Center has its door one square right of
-    Crystal's (art.footprint), the warp on the old door square goes with it, and the text of
-    its sign goes to where FireRed's building shows the sign. Returns how many moved."""
+    """The warp on a Mart's or Center's door and the text of its sign go where
+    the building as placed now (art.footprint) has its door and sign: one
+    square right of Crystal's door for 'R' and 'M', back on Crystal's squares
+    for a Center that keeps its four squares. Returns how many moved."""
     base = info.tileset[len('TILESET_'):].lower()
-    doors = cm.crystal_art.footprint_edits(base, cm.footprint_grid(src, around))[1]
-    if not doors:
+    homes = cm.crystal_art.footprint_homes(base, cm.footprint_grid(src, around))
+    if not homes:
         return 0
-    text = open(map_json).read()
-    j = json.loads(text)
+    j = json.loads(open(map_json).read())
     n = 0
-    for what, (x, y), (x2, y2) in doors:
+    for what, cands, home in homes:
         for w in j.get('warp_events' if what == 'warp' else 'bg_events') or []:
-            if (w['x'], w['y']) == (x, y) and (what == 'warp' or w.get('type') == 'sign'):
-                w['x'], w['y'] = x2, y2
-                n += 1
+            if (w['x'], w['y']) not in cands or (w['x'], w['y']) == home:
+                continue
+            # (a sign beside the building may be someone else's: only the
+            # building's own MART / POKeMON CENTER sign goes with it)
+            if what == 'sign' and (w.get('type') != 'sign'
+                                   or not re.search(r'(?i)mart|pokecenter|pokemoncenter', w.get('script', ''))):
+                continue
+            w['x'], w['y'] = home
+            n += 1
     if n:
         open(map_json, 'w').write(json.dumps(j, indent=2) + '\n')
     return n

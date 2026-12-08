@@ -90,18 +90,24 @@ def _fence(cell):
         if b(1, dy) != b(-1, dy):
             side = 'L' if b(1, dy) else 'R'
             break
+    # FireRed's pieces stand the rail on one post of a pair. The pair's other
+    # post belongs to the row going off on its side; with no row there, the
+    # piece with the rail's post alone (a row leaving the far way still joins
+    # it), so no post is left standing past the corner.
+    paired = w if side == 'R' else e
     if up and down:
         # a row that ends at the column: the rail runs through a pair of posts
         # there, so the row joins it (not where two columns stand side by side)
         tee = (e and not b(1, -1) and not b(1, 1)) or (w and not b(-1, -1) and not b(-1, 1))
-        return ('tee' if tee else 'rail') + side
-    return ('top' if down else 'bottom') + ('' if e or w else 'end') + side
+        return ('tee' + ('' if paired else 'end') if tee else 'rail') + side
+    return ('top' if down else 'bottom') + ('' if paired else 'end') + side
 
 
 VARIANTS[0x2A5] = (_fence, {
     'in': GRASS,
     'railL': G(0x0F4), 'railR': G(0x0F5),
     'teeL': over(G(0x0EC), toponly(G(0x0FC))), 'teeR': over(G(0x0ED), toponly(G(0x0FD))),
+    'teeendL': over(G(0x0EF), toponly(G(0x0F7))), 'teeendR': over(G(0x0EE), toponly(G(0x0F6))),
     'topL': G(0x0EC), 'topR': G(0x0ED), 'topendL': G(0x0EF), 'topendR': G(0x0EE),
     'bottomL': G(0x0FC), 'bottomR': G(0x0FD), 'bottomendL': G(0x0F7), 'bottomendR': G(0x0F6),
 })
@@ -166,25 +172,7 @@ RULES.update({
     0x2EB: over(GRASS, J.LIP_LEFT, J.LIP_DOWN), 0x2ED: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
     0x2D9: G(0x068), 0x2D2: G(0x06A),      # a rock's top corners, left and right
     0x2C3: G(0x0B3), 0x2BD: G(0x0B2),
-    # bridges (Routes 12, 20, 21, 24, 25): FireRed's Silence Bridge planks
-    0x28B: F(LAV, 0x2FC),
 })
-
-
-def _bridge(cell):
-    """Planks run across a bridge: compare the bridge's run in each direction."""
-    def run(dx, dy):
-        n = 1
-        for sgn in (1, -1):
-            k = 1
-            while k < 12 and not cell.outside(sgn * k * dx, sgn * k * dy) and cell.at(sgn * k * dx, sgn * k * dy) == 0x28B:
-                n += 1
-                k += 1
-        return n
-    return 'across' if run(1, 0) > run(0, 1) else None
-
-
-VARIANTS[0x28B] = (_bridge, {'across': F(LAV, 0x2F4)})
 
 RULES.update({
     0x28A: PATH, 0x2A7: PATH, 0x2A8: PATH,                  # entrance mats
@@ -364,7 +352,7 @@ _rail_grounds()
 # Shores: every water square gets FireRed's rim on each side that meets land.
 from art import shore_variants  # noqa: E402
 _KWATER = {0x2A6, 0x2AC, 0x2AD, 0x2AE, 0x2AF, 0x2B0, 0x2C5, 0x2C6, 0x307}
-shore_variants(VARIANTS, RULES, _KWATER, _KWATER)
+shore_variants(VARIANTS, RULES, _KWATER, _KWATER | {0x28B})    # a pier is no shore
 
 
 # ---- ledges: Johto's ledge kit (joined corners, rounded ends) -------------------
@@ -453,3 +441,213 @@ FOOTPRINT = dict(template=[[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                  # as a last resort: a cliff, or the end of the building next door
                  relaxed=_ROCKY | {0x2B5, 0x2B6, 0x2FA, 0x2FB, 0x2FF, 0x2B1, 0x2B3, 0x2CB, 0x2CD, 0x2F6,
                                    0x287, 0x289})
+
+
+# ---- bridges and piers (Crystal's brick planks, 0x28B) --------------------------
+# Crystal lays one plank square everywhere. FireRed has two wooden kits, and
+# each square takes its piece from the planks around it:
+# - between bollards (Nugget Bridge, Routes 24/25 and Cerulean): Cerulean's
+#   bridge. The bollards beside it become the bridge's own rails and posts.
+# - on or beside water (Routes 12, 13, 25, the rafts of Routes 20/21, Celadon's
+#   jetty): Lavender's pier. Planks lie across the way the pier runs, a square
+#   deck is a plate, and the water square under a pier's lower edge shows its
+#   posts. The walk up to Seafoam on Route 20 ends at the water too.
+# Every square stays as open or as solid as Crystal has it.
+from PIL import Image  # noqa: E402
+
+PIER = 0x28B
+CER = 'frlg_cerulean_city.png'
+_PIER_WET = _KWATER | {PIER}
+_PIER_SHADE = {(49, 98, 180), (65, 123, 189)}     # the water FireRed draws in a pier's gaps
+_PIER_DARK = (123, 90, 24)
+
+
+def _pier(cell, dx, dy):
+    return cell.at(dx, dy) == PIER
+
+
+def _pier_run(cell, dx, dy, x=0, y=0):
+    """Plank squares in a row through (x, y), and what ends the row each way."""
+    n, ends = 1, []
+    for sgn in (-1, 1):
+        k = 1
+        while k < 24 and not cell.outside(x + sgn * k * dx, y + sgn * k * dy) and _pier(cell, x + sgn * k * dx, y + sgn * k * dy):
+            n += 1
+            k += 1
+        ends.append(None if cell.outside(x + sgn * k * dx, y + sgn * k * dy) else cell.at(x + sgn * k * dx, y + sgn * k * dy))
+    return n, ends
+
+
+def _pier_kind(cell, x=0, y=0):
+    """'bridge', or the pier's lie: 'NS', 'EW' or 'PL' (a square deck)."""
+    if cell.outside(x, y) or not _pier(cell, x, y):
+        return None
+    h, hends = _pier_run(cell, 1, 0, x, y)
+    v, vends = _pier_run(cell, 0, 1, x, y)
+    # bollards along it, on both sides or with land on the other
+    if any(e in BOLLARD for e in hends) and not any(e in _KWATER for e in hends):
+        return 'bridge'
+    if h != v:
+        return 'EW' if h > v else 'NS'
+    # as wide as long: it runs between the two sides where it meets land
+    land = lambda ends: sum(e is not None and e not in _KWATER for e in ends)    # noqa: E731
+    if land(vends) != land(hends):
+        return 'NS' if land(vends) > land(hends) else 'EW'
+    return 'PL'
+
+
+def _pier_choose(cell):
+    kind = _pier_kind(cell)
+    near = {d: (cell.at(dx, dy), _pier_kind(cell, dx, dy))
+            for d, (dx, dy) in (('n', (0, -1)), ('s', (0, 1)), ('w', (-1, 0)), ('e', (1, 0)))}
+    if kind == 'bridge':
+        col = ('L' if near['w'][1] != 'bridge' else '') + ('R' if near['e'][1] != 'bridge' else '')
+        end = 'T' if near['n'][0] != PIER and not cell.outside(0, -1) else 'B' if near['s'][0] != PIER and not cell.outside(0, 1) else ''
+        return 'bridge' + (col or 'M') + end
+    # an edge where the planks stop, or (planks only) where another lie begins
+    edge = ''.join(d for d in 'nswe' if near[d][0] != PIER or (kind != 'PL' and near[d][1] != kind))
+    if kind == 'NS':
+        edge = edge.replace('n', '').replace('s', '')      # its planks run on to the end
+    if kind == 'EW':
+        edge = ''.join(d for d in edge if d in 'ns' or near[d][0] in _KWATER)   # end caps over water only
+    land = ''.join(d.upper() for d in edge if near[d][0] not in _PIER_WET)
+    return '%s_%s_%s' % (kind, edge, land)
+
+
+def _halves(a, b, upright):
+    """a's left half beside b's right half (upright), or a's top over b's bottom."""
+    out = a.copy()
+    out.paste(b.crop((8, 0, 16, 16) if upright else (0, 8, 16, 16)), (8, 0) if upright else (0, 8))
+    return out
+
+
+def _pier_piece(kind, edge, land):
+    def f(ctx):
+        t = lambda n: F(LAV, n)(ctx)[0].convert('RGBA')    # noqa: E731
+        n, s, w, e = ('n' in edge), ('s' in edge), ('w' in edge), ('e' in edge)
+
+        def col(left, mid, right):
+            return _halves(t(left), t(right), True) if w and e else t(left) if w else t(right) if e else t(mid)
+        if kind == 'NS':
+            im = col(0x2F3, 0x2F4, 0x2F5)
+        else:
+            a, b, c = (0x2FB, 0x2FC, 0x2FD) if kind == 'EW' else (0x2F0, 0x2F1, 0x2F2)
+            top, bottom = col(a, b, c), col(a + 0x10 - (kind == 'EW') * 8, b + 0x10 - (kind == 'EW') * 8, c + 0x10 - (kind == 'EW') * 8)
+            if n and s:
+                im = _halves(top, bottom, False)
+            elif n:
+                im = top
+            elif s:
+                im = bottom
+            else:                                   # the middle of a tall deck
+                im = top.copy()
+                im.paste(top.crop((0, 8, 16, 16)), (0, 0))
+                im.paste(bottom.crop((0, 0, 16, 8)), (0, 8))
+        # against land, no water shows along that edge
+        p = im.load()
+        for d in land.lower():
+            for y in range(16):
+                for x in range(16):
+                    near = {'n': y < 3, 's': y > 12, 'w': x < 3, 'e': x > 12}[d]
+                    if near and p[x, y][:3] in _PIER_SHADE:
+                        p[x, y] = _PIER_DARK + (255,)
+        return im, None
+    return f
+
+
+def _bridge_piece(col, end):
+    def f(ctx):
+        t = lambda n: F(CER, n)(ctx)[0].convert('RGBA')    # noqa: E731
+        ids = {'': (0x2CE, 0x2E5, 0x2E6), 'T': (0x2C6, 0x2DD, 0x2DE), 'B': (0x2D6, 0x2ED, 0x2ED)}[end]
+        if col == 'LR':
+            return _halves(t(ids[0]), t(ids[2]), True), None
+        return t(ids['LMR'.index(col)]), None
+    return f
+
+
+_PIER_ART = {}
+for _col in ('L', 'M', 'R', 'LR'):
+    for _end in ('', 'T', 'B'):
+        _PIER_ART['bridge' + _col + _end] = _bridge_piece(_col, _end)
+for _kind in ('NS', 'EW', 'PL'):
+    for _m in range(16):
+        _edge = ''.join(d for i, d in enumerate('nswe') if _m >> i & 1)
+        for _l in range(16):
+            if _l & ~_m:
+                continue
+            _land = ''.join(d.upper() for i, d in enumerate('nswe') if _l >> i & 1)
+            _PIER_ART['%s_%s_%s' % (_kind, _edge, _land)] = _pier_piece(_kind, _edge, _land)
+
+RULES[PIER] = F(LAV, 0x2F4)
+VARIANTS[PIER] = (_pier_choose, _PIER_ART)
+
+
+# the posts under a pier's lower edge, on the water square below it
+def _posts(variants):
+    def add(q):
+        oc, oart = variants[q]
+
+        def choose(cell):
+            name = oc(cell)
+            if cell.outside(0, -1) or _pier_kind(cell, 0, -1) not in ('NS', 'EW', 'PL'):
+                return name
+            side = ('L' if not _pier(cell, -1, -1) else '') + ('R' if not _pier(cell, 1, -1) else '')
+            return 'posts%s|%s' % (side or 'M', name or '')
+
+        def posted(side, rule):
+            def f(ctx):
+                b, t = rule(ctx)
+                b = b.convert('RGBA').copy()
+                tl = lambda n: F(LAV, n)(ctx)[0].convert('RGBA')    # noqa: E731
+                post = {'L': tl(0x308), 'M': tl(0x309), 'R': tl(0x30A)}.get(side) or _halves(tl(0x308), tl(0x30A), True)
+                p, s = b.load(), post.load()
+                for y in range(8):
+                    for x in range(16):
+                        if y < 3 or s[x, y][:3] not in _PIER_UNDER:
+                            p[x, y] = s[x, y]
+                return b, t
+            return f
+        art = dict(oart)
+        for side in ('L', 'M', 'R', 'LR'):
+            art['posts%s|' % side] = posted(side, RULES[q])
+            for n, r in oart.items():
+                art['posts%s|%s' % (side, n)] = posted(side, r)
+        variants[q] = (choose, art)
+    for q in _KWATER:
+        add(q)
+
+
+_PIER_UNDER = {(74, 123, 222), (49, 98, 180), (74, 148, 222), (65, 123, 189)}    # water in the post pieces
+_posts(VARIANTS)
+
+
+# Nugget Bridge's rails: the bollards right beside a bridge's planks
+def _bridge_rails():
+    oc, oart = VARIANTS[0x2A5]
+
+    def choose(cell):
+        for side, dx in (('L', 1), ('R', -1)):
+            if not cell.outside(dx, 0) and _pier_kind(cell, dx, 0) == 'bridge':
+                out = cell.at(-dx, 0)
+                ground = 'd' if out in _KDIRTY else 'g'      # grass too between the rail and a pond's rim
+                # a post where the planks or the rail itself begin and end
+                def stops(dy):
+                    return not cell.outside(dx, dy) and not (_pier(cell, dx, dy) and cell.at(0, dy) in BOLLARD)
+                end = 'T' if stops(-1) else 'B' if stops(1) else str(cell.y % 2)
+                return 'bridge%s%s%s' % (side, end, ground)
+        return oc(cell)
+
+    def rail(side, end, ground):
+        n = {'L': {'T': 0x2C5, 'B': 0x2D5, '0': 0x2EE, '1': 0x2CD}, 'R': {'T': 0x2C7, 'B': 0x2D7, '0': 0x2EF, '1': 0x2CF}}[side][end]
+        rule = F(CER, n)
+        return reground(rule, PATH if ground == 'd' else GRASS)     # FireRed's sheet grass is a shade off ours
+    art = dict(oart)
+    for side in 'LR':
+        for end in 'TB01':
+            for ground in 'gd':
+                art['bridge%s%s%s' % (side, end, ground)] = rail(side, end, ground)
+    VARIANTS[0x2A5] = (choose, art)
+
+
+from art import reground  # noqa: E402
+_bridge_rails()

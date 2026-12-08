@@ -767,6 +767,14 @@ gMetatileAttributes_FrlgShip::
 	.incbin "data/tilesets/secondary/frlg_ship/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

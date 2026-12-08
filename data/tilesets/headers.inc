@@ -1266,6 +1266,18 @@ gTileset_FrlgShip::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_EmeraldStation::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldStation
+	.4byte gTilesetPalettes_EmeraldStation
+	.4byte gMetatiles_EmeraldStation
+	.4byte gMetatileAttributes_EmeraldStation
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

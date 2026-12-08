@@ -1,4 +1,5 @@
 GoldenrodCity_MagnetTrainStation_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodMagnetTrainStation_OnTransition
 	.byte 0
 
 
@@ -6,6 +7,17 @@ GoldenrodMagnetTrainStationGentlemanScript::
 	msgbox GoldenrodMagnetTrainStation_Text_GoldenrodMagnetTrainStationGentlemanText, MSGBOX_NPC
 	return
 
+
+@ The train's one door is the square above the passage. A passenger coming in
+@ finds the officer waiting beside it: the other station's officer has set
+@ this station's scene before the train left.
+GoldenrodMagnetTrainStation_OnTransition::
+	compare VAR_SCENE_GOLDENROD_MAGNET_TRAIN_STATION, SCENE_GOLDENRODMAGNETTRAINSTATION_ARRIVING
+	goto_if_ne GoldenrodMagnetTrainStation_OnTransition_End
+	setobjectxyperm 1, 9, 4
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_LEFT
+GoldenrodMagnetTrainStation_OnTransition_End::
+	end
 
 GoldenrodMagnetTrainStationOfficerScript::
 	lock
@@ -35,6 +47,7 @@ GoldenrodMagnetTrainStationOfficerScript_MagnetTrainToSaffron::
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodMagnetTrainStationPlayerApproachAndEnterTrainMovement
 	waitmovement 0
+	setvar VAR_SCENE_SAFFRON_MAGNET_TRAIN_STATION, SCENE_SAFFRONMAGNETTRAINSTATION_ARRIVING
 	setvar VAR_RESULT, 0
 	call Crystal_EventScript_MagnetTrain
 	call Crystal_EventScript_WarpCheck
@@ -75,10 +88,6 @@ GoldenrodMagnetTrainStationPlayerApproachAndEnterTrainMovement:
 	walk_up
 	walk_up
 	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_up
 	walk_up
 	step_end
 
@@ -90,12 +99,13 @@ GoldenrodMagnetTrainStationOfficerScript_MovementBoardTheTrain:
 
 GoldenrodMagnetTrainStation_Script_ArriveFromSaffron::
 	lockall
-	applymovement 1, GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement
-	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, GoldenrodMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement
 	waitmovement 0
 	applymovement 1, GoldenrodMagnetTrainStationOfficerReturnToBoardingGateMovement
 	waitmovement 0
+	setvar VAR_SCENE_GOLDENROD_MAGNET_TRAIN_STATION, SCENE_GOLDENRODMAGNETTRAINSTATION_ARRIVE_FROM_SAFFRON
+	setobjectxyperm 1, 8, 6
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_DOWN
 	message GoldenrodMagnetTrainStationOfficerArrivedInGoldenrodText
 	waitmessage
 	waitbuttonpress
@@ -104,9 +114,6 @@ GoldenrodMagnetTrainStation_Script_ArriveFromSaffron::
 	end
 
 GoldenrodMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement:
-	walk_left
-	walk_left
-	walk_down
 	walk_down
 	walk_down
 	walk_down

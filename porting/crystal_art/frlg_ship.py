@@ -51,6 +51,7 @@ BEHAVIOURS = {
     'MB_DOWN_RIGHT_STAIR_WARP': 'MB_STAIRCASE_DOWN_EAST', 'MB_DOWN_LEFT_STAIR_WARP': 'MB_STAIRCASE_DOWN_WEST',
     'MB_PORTHOLE': 'MB_NORMAL', 'MB_TRASH_BIN': 'MB_NORMAL', 'MB_CUP': 'MB_NORMAL',
     'MB_REGION_MAP': 'MB_NORMAL', 'MB_BOOKSHELF': 'MB_NORMAL',
+    'MB_KITCHEN': 'MB_NORMAL', 'MB_FOOD_SMELLS_TASTY': 'MB_NORMAL',
 }
 
 BLACK = 0x288
@@ -61,6 +62,9 @@ RIM_BOTTOM, RIM_BOTTOM_LEFT, RIM_BOTTOM_RIGHT = 0x284, 0x2BE, 0x2B6
 RIM_INNER_LEFT, RIM_INNER_RIGHT = 0x28B, 0x28D      # where a wall begins on the cabins' block or under a rim
 WALL, WALL_LEFT_END, WALL_RIGHT_END, PORTHOLE, DOOR = 0x294, 0x293, 0x295, 0x282, 0x281
 DOORWAY, DOORWAY_NOTCH = 0x395, 0x2AD               # the way down into a cabin: the square that leaves, the gap below it
+
+
+UNSHOWN = {0x325: 0x324, 0x326: 0x324}      # carpet under a wall: as plain carpet
 
 
 class Pieces:
@@ -82,7 +86,8 @@ class Pieces:
         return self.g
 
     def put(self, x, y, n, solid=None):
-        v = self.usual[n]
+        # (a square no layout of FireRed's shows: walked on like the square it is a variant of)
+        v = self.usual[n] if n in self.usual else (self.usual[UNSHOWN[n]] & ~0x3FF) | n
         if solid is not None:
             v = (v & ~0xC00) | (0x400 if solid else 0)
         self.g[y][x] = v
@@ -202,8 +207,280 @@ def events_1f(m):
     assert not m.get('bg_events')
 
 
+# ---- B1F -----------------------------------------------------------------------------
+# Crystal (32x16): an upside-down U of corridor, the dining room and the bunk
+# room hanging off its top side, stairs up at the foot of each leg (5,11)
+# (31,13), and in the right leg the sailor who slides across its two squares
+# to bar the way until his lazy mate is found.
+# Here (39x18): FireRed's 2F corridor, which is a U the right way up: the
+# corridor along the bottom (rows 13..16), FireRed's stairs up at its left end
+# (stepped onto at (3,14), to the captain's corridor) and at the top of its
+# right wing ((35,4), to the deck), the two rooms above the corridor in place
+# of FireRed's six cabin doors, each entered through a gap two squares wide.
+# The dining room is FireRed's kitchen (its floor, its tables laid with
+# plates), the bunk room one of FireRed's cabins made wider (its wall, carpet
+# and beds). The sailor bars the right wing between the stairs and the
+# corridor, beside a bin that leaves two squares to cross: (35,7) (36,7).
+# FireRed's left wing stays as a dead end without its stairs down.
+W_B1F, H_B1F = 39, 18
+DY_B1F, DX_B1F = 2, 5                   # FireRed's rows are two lower; its columns from 27 on, five further right
+STAIRS_B1F = ((3, 14), (35, 4))         # to 1F's captain's corridor, to 1F's right wing
+SAILOR_SQUARES = ((35, 7), (36, 7))
+SAILOR_BIN = (37, 7)
+DINING = (7, 14, (10, 11))              # floor columns first..last, the gap's two columns
+BUNKS = (17, 29, (23, 24))
+ROOM_FLOOR_ROWS = range(2, 10)
+BIN_B1F = (26, 16)                      # Crystal's trash can stood in the bunk room: FireRed's bin stands on planks
+CURTAIN_LEFT, CURTAIN_RIGHT, PLANKS_UNDER_WALL = 0x2E6, 0x2E7, 0x29B
+PLANKS_UNDER_CURTAIN_LEFT, PLANKS_UNDER_CURTAIN_RIGHT = 0x2EE, 0x2EF
+ROOF_TOP_LEFT, ROOF_TOP_RIGHT = 0x283, 0x285        # where a strip of roof ends at a gap
+RIM_TOP_RIGHT = 0x287
+CABIN_WALL, CABIN_PORTHOLE = 0x292, 0x33B
+CARPET, CARPET_CORNER, CARPET_UNDER_WALL, CARPET_LEFT = 0x324, 0x325, 0x326, 0x327
+BED = ((0x308, 0x309, 0x30A), (0x310, 0x311, 0x312))
+PLANT_ON_CARPET = (0x30B, 0x313)
+TABLE = ((0x2C8, 0x2C9), (0x2D4, 0x2D1), (0x2D4, 0x2D1), (0x2D0, 0x2D1), (0x2D4, 0x2D1), (0x2D8, 0x2D9))
+BIN_ON_PLANKS, BIN_ON_FLOOR = 0x28A, 0x289
+
+
+def room_shell(p, first, last, gap, wall):
+    """A room above B1F's corridor: rims, back wall, and the gap through the
+    corridor's wall (rows 10..12) down to the corridor."""
+    left, right = first - 1, last + 1
+    p.row(left, 0, RIM_TOP_LEFT, *[RIM_TOP] * (last - first + 1) + [RIM_TOP_RIGHT])
+    p.row(left, 1, RIM_LEFT, *wall + [RIM_RIGHT])
+    for y in ROOM_FLOOR_ROWS:
+        p.put(left, y, RIM_LEFT)
+        p.put(right, y, RIM_RIGHT)
+    p.row(left, 10, RIM_BOTTOM_LEFT, *[RIM_BOTTOM] * (last - first + 1) + [RIM_BOTTOM_RIGHT])
+    g0, g1 = gap
+    p.put(g0 - 1, 10, ROOF_TOP_RIGHT)
+    p.put(g1 + 1, 10, ROOF_TOP_LEFT)
+    p.put(g0 - 1, 11, RIM_INNER_RIGHT)
+    p.put(g1 + 1, 11, RIM_INNER_LEFT)
+    p.put(g0 - 1, 12, WALL_RIGHT_END)
+    p.put(g1 + 1, 12, WALL_LEFT_END)
+    for y in (10, 11, 12):
+        p.row(g0, y, PLANKS_LEFT, PLANKS)
+    p.row(g0, 13, FLOOR_UNDER_WALL_END, FLOOR)
+
+
+def ship_b1f(fr):
+    p = Pieces(fr, 'SSAnne_2F_Corridor', 'SSAnne_1F_Corridor', 'SSAnne_B1F_Corridor', 'SSAnne_Kitchen',
+               'SSAnne_Room2', 'SSAnne_CaptainsOffice')
+    b = p.grids['SSAnne_2F_Corridor']
+    g = p.new(W_B1F, H_B1F)
+    for y in range(16):
+        for x in range(34):
+            if x <= 5 or x >= 27:
+                g[y + DY_B1F][x if x <= 5 else x + DX_B1F] = b[y][x]
+    # FireRed's stairs down at the top of the left wing: plain floor
+    p.row(1, 4, PLANKS_UNDER_CURTAIN_LEFT, PLANKS_UNDER_WALL, PLANKS_UNDER_WALL, PLANKS_UNDER_WALL)
+    p.row(1, 5, PLANKS_LEFT, PLANKS, PLANKS, PLANKS)
+    # the corridor and its wall between the wings
+    for x in range(6, 32):
+        p.put(x, 11, RIM_TOP)
+        p.put(x, 12, PORTHOLE if x % 4 == 0 else WALL)
+        p.put(x, 13, FLOOR_UNDER_WALL)
+        for y in (14, 15, 16):
+            p.put(x, y, FLOOR)
+        p.put(x, 17, RIM_BOTTOM)
+    # the dining room: FireRed's kitchen
+    first, last, gap = DINING
+    n = last - first + 1
+    room_shell(p, first, last, gap, [CURTAIN_LEFT] + [PORTHOLE if k % 3 == 0 else WALL for k in range(n - 2)]
+               + [CURTAIN_RIGHT])
+    p.row(first, 2, PLANKS_UNDER_CURTAIN_LEFT, *[PLANKS_UNDER_WALL] * (n - 2) + [PLANKS_UNDER_CURTAIN_RIGHT])
+    for y in ROOM_FLOOR_ROWS[1:]:
+        p.row(first, y, PLANKS_LEFT, *[PLANKS] * (n - 1))
+    for x in (first + 1, last - 2):
+        for dy, pair in enumerate(TABLE):
+            p.row(x, 3 + dy, *pair)
+    # the bunk room: a cabin of FireRed's, wider
+    first, last, gap = BUNKS
+    n = last - first + 1
+    room_shell(p, first, last, gap, [CABIN_PORTHOLE if k % 3 == 2 else CABIN_WALL for k in range(n)])
+    p.row(first, 2, CARPET_CORNER, *[CARPET_UNDER_WALL] * (n - 1))
+    for y in ROOM_FLOOR_ROWS[1:]:
+        p.row(first, y, CARPET_LEFT, *[CARPET] * (n - 1))
+    for x in range(first + 1, last, 3):
+        for dy, three in enumerate(BED):
+            p.row(x, 2 + dy, *three)
+    for dy, n_ in enumerate(PLANT_ON_CARPET):
+        p.put(first, 8 + dy, n_)
+    # the bins: one narrows the right wing to the sailor's two squares, one is Crystal's trash can
+    assert p.n(*SAILOR_BIN) == PLANKS and all(p.n(x, y) in (PLANKS, PLANKS_LEFT) for x, y in SAILOR_SQUARES)
+    p.put(*SAILOR_BIN, BIN_ON_PLANKS)
+    p.put(*BIN_B1F, BIN_ON_FLOOR)
+    assert fr.metatile(p.n(*STAIRS_B1F[0]))[1] == 'MB_UP_LEFT_STAIR_WARP'
+    assert fr.metatile(p.n(*STAIRS_B1F[1]))[1] == 'MB_UP_RIGHT_STAIR_WARP'
+    return {'width': W_B1F, 'height': H_B1F}, g, p.border
+
+
+def face(d):
+    return {'movement_type': 'MOVEMENT_TYPE_FACE_' + d}
+
+
+def events_b1f(m):
+    spots = {
+        # the sailor on duty: one of the two shows, on the wing's left or right square
+        'FastShipB1FSailorScript': None,
+        'FastShipB1F_TrainerPicnickerDebra': (2, 7),            # the top left of Crystal's corridor: the left wing
+        'FastShipB1F_TrainerSailorJeff': (7, 8, face('UP')),    # in the dining room, left of the tables
+        'FastShipB1F_TrainerTeacherShirley': (7, 8, face('UP')),
+        'FastShipB1F_TrainerBlackbeltWai': (14, 9),             # ... and right of them
+        'FastShipB1F_TrainerSchoolboyNate': (10, 5),            # ... and between them
+        'FastShipB1F_TrainerSchoolboyRicky': (11, 7),
+        'FastShipB1F_TrainerJugglerFritz': (26, 5, face('RIGHT')),      # in the bunk room, as in Crystal
+        'FastShipB1F_TrainerFisherJonah': (25, 6, face('UP')),
+        'FastShipB1F_TrainerSailorGarrett': (16, 14, face('RIGHT')),    # along the corridor between the rooms
+        'FastShipB1F_TrainerSailorKenneth': (20, 15, face('RIGHT')),
+    }
+    sailors = iter(SAILOR_SQUARES)
+    for o in m['object_events']:
+        spot = spots[o['script']] or next(sailors) + (face('UP'),)
+        o['x'], o['y'] = spot[0], spot[1]
+        o.update(spot[2] if len(spot) > 2 else {})
+    for w, (x, y) in zip(m['warp_events'], STAIRS_B1F):
+        w['x'], w['y'] = x, y
+    assert len(m['warp_events']) == 2
+    # the sailor slides across as the player comes down from the stairs
+    for e, (x, y) in zip(m['coord_events'], SAILOR_SQUARES):
+        e['x'], e['y'] = x, y - 1
+    (bin_,) = m['bg_events']
+    m['bg_events'] = [dict(bin_, x=x, y=y, player_facing_dir='BG_EVENT_PLAYER_FACING_ANY')
+                      for x, y in (BIN_B1F, SAILOR_BIN)]
+
+
+# ---- the cabins ----------------------------------------------------------------------
+# Crystal keeps three cabins in a map, one above the other with unseen rows
+# between them. Its north cabins are entered through a door at the top (from
+# 1F's doorways down), its south cabins and the captain's cabin over a mat at
+# the bottom (from 1F's doors up). FireRed's S.S. Anne has a cabin of each
+# kind: Room1 (the door in its back wall) and Room2 (the mat that leaves on
+# its bottom row), and the captain's office. The office has stairs down where
+# Crystal's cabin has its way out, so the stairs make way for floor and a
+# doorway like 1F's opens in the bottom rim. The captain sits in FireRed's
+# chair behind the desk, the girl beside him (on his right: FireRed's desk
+# stands against the left wall), the bin beyond her.
+CABIN_GAP = 5                           # unseen rows between two cabins
+NORTH_CABIN, SOUTH_CABIN, OFFICE = 'SSAnne_Room1', 'SSAnne_Room2', 'SSAnne_CaptainsOffice'
+NORTH_DOOR, SOUTH_MAT, OFFICE_EXIT = (2, 1), (4, 7), (4, 8)
+NORTH_BED = ((4, 5), (4, 6))
+OFFICE_BIN = (5, 3)
+CAPTAINS_CHAIR, CHAIR = (2, 2), 0x30C
+
+
+def office(p):
+    rows = [list(r) for r in p.grids[OFFICE]]
+    p.g = rows
+    assert p.n(*OFFICE_BIN) == BIN_ON_FLOOR and p.n(*CAPTAINS_CHAIR) == CHAIR
+    for y in (6, 7, 8):
+        p.row(1, y, FLOOR_LEFT, FLOOR, FLOOR)
+    p.put(*OFFICE_EXIT, DOORWAY)
+    p.put(OFFICE_EXIT[0], OFFICE_EXIT[1] + 1, DOORWAY_NOTCH)
+    return rows
+
+
+def cabins(*kinds):
+    """A map of cabins one above the other; .tops lists each cabin's first row."""
+    heights = {NORTH_CABIN: 8, SOUTH_CABIN: 9, OFFICE: 10}
+    tops, y = [], 0
+    for kind in kinds:
+        tops.append(y)
+        y += heights[kind] + CABIN_GAP
+    width, height = (9 if OFFICE in kinds else 6), y - CABIN_GAP
+
+    def make(fr):
+        p = Pieces(fr, NORTH_CABIN, SOUTH_CABIN, OFFICE, 'SSAnne_1F_Corridor', 'SSAnne_2F_Corridor')
+        g = p.new(width, height)
+        for kind, top in zip(kinds, tops):
+            rows = office(p) if kind == OFFICE else p.grids[kind]
+            for dy, row in enumerate(rows):
+                g[top + dy][:len(row)] = row
+            if kind == NORTH_CABIN:         # a door is stepped onto
+                x, y = NORTH_DOOR
+                assert g[top + y][x] & 0x3FF == DOOR
+                g[top + y][x] &= ~0xC00
+        p.g = g
+        return {'width': width, 'height': height}, g, p.border
+    make.tops = tops
+    return make
+
+
+CABINS_N = cabins(NORTH_CABIN, NORTH_CABIN, NORTH_CABIN)        # NE, NNE, NNW
+CABINS_W = cabins(NORTH_CABIN, SOUTH_CABIN, SOUTH_CABIN)        # NW, SW, SSW
+CABINS_E = cabins(SOUTH_CABIN, SOUTH_CABIN, OFFICE)             # SSE, SE, the captain's
+
+
+def place(m, tops, spots, doors, signs):
+    """spots: script -> (cabin, x, y[, changes]); doors: (cabin, x, y) per warp;
+    signs: script -> [(cabin, x, y)] (a script not listed loses its signs)."""
+    for o in m['object_events']:
+        spot = spots[o['script']]
+        o['x'], o['y'] = spot[1], tops[spot[0]] + spot[2]
+        o.update(spot[3] if len(spot) > 3 else {})
+    assert len(m['warp_events']) == len(doors)
+    for w, (c, x, y) in zip(m['warp_events'], doors):
+        w['x'], w['y'] = x, tops[c] + y
+    kept = []
+    for script, where in signs.items():
+        first = next(b for b in m['bg_events'] if b['script'] == script)
+        kept += [dict(first, x=x, y=tops[c] + y, player_facing_dir='BG_EVENT_PLAYER_FACING_ANY') for c, x, y in where]
+    m['bg_events'] = kept
+    assert not m.get('coord_events')
+
+
+def events_n(m):
+    pre = 'FastShipCabins_NNW_NNE_NE_'
+    place(m, CABINS_N.tops, {
+        pre + 'TrainerCooltrainermSean': (0, 3, 3),                 # mid room, looking around
+        pre + 'TrainerCooltrainerfCarol': (0, 1, 4, face('UP')),    # by the left wall, facing the back
+        pre + 'TrainerPokemaniacEthan': (0, 1, 4, face('UP')),
+        pre + 'TrainerHikerNoland': (1, 3, 5, face('UP')),          # at the foot of the room, facing the back
+        pre + 'FastShipLazySailorScript': (2, 4, 3),                # two right of the door: his way out is Crystal's
+        pre + 'TrainerGentlemanEdward': (2, 5, 6),                  # bottom right
+        pre + 'TrainerBurglarCorey': (2, 3, 6, face('UP')),         # bottom, facing the back
+    }, [(c,) + NORTH_DOOR for c in (0, 1, 2)],
+        {})     # FireRed's cabins have no bin
+
+
+def events_w(m):
+    pre = 'FastShipCabins_SW_SSW_NW_'
+    place(m, CABINS_W.tops, {
+        pre + 'TrainerFirebreatherLyle': (1, 1, 5),
+        pre + 'TrainerBugCatcherKen': (1, 5, 4),
+        pre + 'TrainerBeautyCassie': (2, 1, 4),
+        pre + 'TrainerGuitaristClyde': (2, 3, 5),
+    }, [(0,) + NORTH_DOOR] + [(c,) + SOUTH_MAT for c in (1, 1, 2, 2)],
+        {pre + 'FastShipBed': [(0,) + xy for xy in NORTH_BED]})
+
+
+def events_e(m):
+    pre = 'FastShipCabins_SE_SSE_CaptainsCabin_'
+    place(m, CABINS_E.tops, {
+        pre + 'TrainerPokefanmColin': (0, 5, 6, face('LEFT')),      # watches the row above the mat, as in Crystal
+        pre + 'TrainerTwinsMegandpeg1': (0, 2, 4, face('DOWN')),
+        pre + 'TrainerTwinsMegandpeg2': (0, 3, 4, face('DOWN')),
+        pre + 'TrainerPsychicRodney': (0, 5, 5, face('LEFT')),
+        pre + 'TrainerPokefanmJeremy': (0, 3, 3, face('DOWN')),     # between the table and the bed
+        pre + 'TrainerPokefanfGeorgia': (0, 5, 5, face('RIGHT')),
+        pre + 'SSAquaGrandpa': (1, 4, 5, face('RIGHT')),            # two above the mat, the girl on his right
+        pre + 'SSAquaGranddaughterAfter': (1, 5, 5),
+        pre + 'TrainerSupernerdShawn': (1, 1, 4),
+        pre + 'SSAquaCaptain': (2,) + CAPTAINS_CHAIR + (face('DOWN'),),     # in his chair behind the desk
+        pre + 'SSAquaGranddaughterBefore': (2, 3, 2),               # beside him: talked to from (4,2) only
+    }, [(c,) + xy for c, xy in ((0, SOUTH_MAT), (0, SOUTH_MAT), (1, SOUTH_MAT), (1, SOUTH_MAT),
+                                (2, OFFICE_EXIT), (2, OFFICE_EXIT))],
+        {pre + 'FastShipCaptainsCabinTrashcan': [(2,) + OFFICE_BIN]})
+
+
 #        FireRed layout name (or a made one), map folder, events mover, layout maker
-ROOMS = [('FastShip1F', 'FastShip1F', events_1f, ship_1f)]
+ROOMS = [('FastShip1F', 'FastShip1F', events_1f, ship_1f),
+         ('FastShipB1F', 'FastShipB1F', events_b1f, ship_b1f),
+         ('FastShipCabins_NNW_NNE_NE', 'FastShipCabins_NNW_NNE_NE', events_n, CABINS_N),
+         ('FastShipCabins_SW_SSW_NW', 'FastShipCabins_SW_SSW_NW', events_w, CABINS_W),
+         ('FastShipCabins_SE_SSE_CaptainsCabin', 'FastShipCabins_SE_SSE_CaptainsCabin', events_e, CABINS_E)]
 
 
 def main():
@@ -220,6 +497,8 @@ def main():
     pc.FR_SECONDARY_METATILES, pc.EXTRA = FR_METATILES, ff.NPM + FR_METATILES + 1
     fr = ff.FireRed(a.firered, FR_SECONDARY)
     plain = ff.FireRed(a.firered, FR_SECONDARY)
+    # FireRed draws the ship over its outdoor primary set, not the indoor one
+    fr.pri = plain.pri = ff.FRTileset(os.path.join(a.firered, 'data/tilesets/primary/general'))
     made = {name: make for name, _, _, make in ROOMS if make}
     fr.layout = lambda n: made[n](plain) if n in made else plain.layout(n)
     pc.build(repo, fr, ours, primary, TILESET, CAMEL, 'FrlgSafariOffice',

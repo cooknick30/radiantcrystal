@@ -215,7 +215,7 @@ FastShipB1FSailorBlocksLeft::
 	goto_if_set FLAG_FAST_SHIP_B1F_SAILOR_RIGHT, FastShipB1FAlreadyBlocked
 	applymovement 2, FastShipB1FSailorBlocksLeftMovement
 	waitmovement 0
-	setobjectxyperm 1, 30, 6
+	setobjectxyperm 1, 35, 7
 	clearflag FLAG_FAST_SHIP_B1F_SAILOR_LEFT
 	addobject 1
 	delay 10
@@ -231,7 +231,7 @@ FastShipB1FSailorBlocksLeftMovement:
 	lock_facing_direction
 	walk_fast_left
 	unlock_facing_direction
-	face_down
+	face_up
 	step_end
 
 FastShipB1FSailorBlocksRight::
@@ -239,7 +239,7 @@ FastShipB1FSailorBlocksRight::
 	goto_if_set FLAG_FAST_SHIP_B1F_SAILOR_LEFT, FastShipB1FAlreadyBlocked
 	applymovement 1, FastShipB1FSailorBlocksRightMovement
 	waitmovement 0
-	setobjectxyperm 2, 31, 6
+	setobjectxyperm 2, 36, 7
 	clearflag FLAG_FAST_SHIP_B1F_SAILOR_RIGHT
 	addobject 2
 	delay 10
@@ -251,7 +251,7 @@ FastShipB1FSailorBlocksRightMovement:
 	lock_facing_direction
 	walk_fast_right
 	unlock_facing_direction
-	face_down
+	face_up
 	step_end
 
 FastShipB1FTrashcan::

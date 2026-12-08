@@ -655,6 +655,30 @@ gMetatileAttributes_CrystalMartIn::
 	.incbin "data/tilesets/secondary/crystal_mart_in/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgDeptStore::
+	.incbin "data/tilesets/secondary/frlg_dept_store/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgDeptStore::
+	.incbin "data/tilesets/secondary/frlg_dept_store/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgDeptRoof::
+	.incbin "data/tilesets/secondary/frlg_dept_roof/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgDeptRoof::
+	.incbin "data/tilesets/secondary/frlg_dept_roof/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgDeptElevator::
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgDeptElevator::
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_FrlgMart::
 	.incbin "data/tilesets/secondary/frlg_mart/metatiles.bin"
 

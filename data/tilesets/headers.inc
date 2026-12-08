@@ -1098,6 +1098,42 @@ gTileset_CrystalMartIn::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgDeptStore::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgDeptStore
+	.4byte gTilesetPalettes_FrlgDeptStore
+	.4byte gMetatiles_FrlgDeptStore
+	.4byte gMetatileAttributes_FrlgDeptStore
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgDeptRoof::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgDeptRoof
+	.4byte gTilesetPalettes_FrlgDeptRoof
+	.4byte gMetatiles_FrlgDeptRoof
+	.4byte gMetatileAttributes_FrlgDeptRoof
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgDeptElevator::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgDeptElevator
+	.4byte gTilesetPalettes_FrlgDeptElevator
+	.4byte gMetatiles_FrlgDeptElevator
+	.4byte gMetatileAttributes_FrlgDeptElevator
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_FrlgMart::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

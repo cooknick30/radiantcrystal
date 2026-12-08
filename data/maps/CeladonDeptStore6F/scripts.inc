@@ -1,5 +1,4 @@
 CeladonDeptStore6F_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, CeladonDeptStore6FHideRooftopStairsCallback_Callback
 	.byte 0
 
 
@@ -17,13 +16,6 @@ CeladonDeptStore6FDirectory::
 	msgbox CeladonDeptStore6F_Text_CeladonDeptStore6FDirectoryText, MSGBOX_SIGN
 	return
 
-
-CeladonDeptStore6FHideRooftopStairsCallback_Callback::
-	setmetatile 12, 0, 642, TRUE
-	setmetatile 13, 0, 642, TRUE
-	setmetatile 12, 1, 643, FALSE
-	setmetatile 13, 1, 643, FALSE
-	end
 
 CeladonDeptStore6F_CeladonDeptStore1FElevatorButton::
 	lockall

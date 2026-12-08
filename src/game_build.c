@@ -184,8 +184,37 @@ static void MigrateFromFormat3(void)
     }
 }
 
-// Format 4 -> 5. 25 route gates were rebuilt on FireRed's gates
-// (porting/crystal_art/frlg_gate.py). As in formats 3 and 4, a save made
+// Format 4 -> 5. The Dept Stores' floors and elevators were rebuilt on
+// FireRed's Department Store (porting/crystal_art/frlg_deptstore.py). A save
+// made inside one continues at its warp 0, as a fresh walk in.
+static void MigrateFromFormat4(void)
+{
+    static const u16 sRebuiltFloors[] = {
+        MAP_GOLDENROD_CITY_DEPT_STORE_1F, MAP_GOLDENROD_CITY_DEPT_STORE_2F, MAP_GOLDENROD_CITY_DEPT_STORE_3F,
+        MAP_GOLDENROD_CITY_DEPT_STORE_4F, MAP_GOLDENROD_CITY_DEPT_STORE_5F, MAP_GOLDENROD_CITY_DEPT_STORE_6F,
+        MAP_GOLDENROD_CITY_DEPT_STORE_ELEVATOR,
+        MAP_CELADON_DEPT_STORE_1F, MAP_CELADON_DEPT_STORE_2F, MAP_CELADON_DEPT_STORE_3F,
+        MAP_CELADON_DEPT_STORE_4F, MAP_CELADON_DEPT_STORE_5F, MAP_CELADON_DEPT_STORE_6F,
+        MAP_CELADON_DEPT_STORE_ELEVATOR,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltFloors); i++)
+    {
+        if (sRebuiltFloors[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 5 -> 6. 25 route gates were rebuilt on FireRed's gates
+// (porting/crystal_art/frlg_gate.py). As in formats 3 to 5, a save made
 // inside one continues on a mat as a fresh walk in. A gate has two sides and
 // some keep the player on one of them (the bicycle checks, the black belts in
 // the Victory Road gate), so the mat is the one on the side of Crystal's room
@@ -193,7 +222,7 @@ static void MigrateFromFormat3(void)
 // west (x < 5), above or below him in one crossed north to south (y < 4).
 enum { GATE_EAST_WEST, GATE_NORTH_SOUTH, GATE_ONE_MAT, GATE_VICTORY_ROAD };
 
-static void MigrateFromFormat4(void)
+static void MigrateFromFormat5(void)
 {
     static const struct { u16 map; u8 kind; s8 lowWarp; s8 highWarp; } sRebuiltGates[] = {
         {MAP_ROUTE_15_FUCHSIA_GATE, GATE_EAST_WEST, 0, 2},
@@ -292,6 +321,9 @@ void MigrateSaveData(void)
             break;
         case 4:
             MigrateFromFormat4();
+            break;
+        case 5:
+            MigrateFromFormat5();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

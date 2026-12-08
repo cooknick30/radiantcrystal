@@ -2080,6 +2080,66 @@ gTilesetPalettes_CrystalMartIn::
 	.incbin "data/tilesets/secondary/crystal_mart_in/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgDeptStore::
+	.incbin "data/tilesets/secondary/frlg_dept_store/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgDeptStore::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_store/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_store/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_store/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_store/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_store/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_store/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgDeptRoof::
+	.incbin "data/tilesets/secondary/frlg_dept_roof/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgDeptRoof::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_roof/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_roof/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_roof/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_roof/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_roof/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_roof/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgDeptElevator::
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgDeptElevator::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_FrlgMart::
 	.incbin "data/tilesets/secondary/frlg_mart/tiles.4bpp.lz"
 

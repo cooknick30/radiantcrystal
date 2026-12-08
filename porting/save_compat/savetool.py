@@ -366,15 +366,18 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # (the mat's middle square)
         rooms.update(maps_on(('gTileset_FrlgMart',), 1))
     if fmt < 5:
-        # format 5: the route gates on FireRed's floor plans continue on the mat
-        # of the side of Crystal's room the save stood on (MigrateFromFormat4)
+        # format 5: the Dept Stores' floors and elevators continue at their warp 0
+        rooms.update(maps_on(('gTileset_FrlgDeptStore', 'gTileset_FrlgDeptRoof', 'gTileset_FrlgDeptElevator'), 0))
+    if fmt < 6:
+        # format 6: the route gates on FireRed's floor plans continue on the mat
+        # of the side of Crystal's room the save stood on (MigrateFromFormat5)
         rooms.update(gates(pos))
     return rooms
 
 
 def gates(pos):
     """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
-    room of each rebuilt gate continues, from MigrateFromFormat4's table."""
+    room of each rebuilt gate continues, from MigrateFromFormat5's table."""
     repo = os.path.join(HERE, '..', '..')
     src = open(os.path.join(repo, 'src/game_build.c')).read()
     groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()

@@ -2,8 +2,9 @@
 // The raw block is translated command by command; "@ TODO" lines keep the
 // Crystal commands that have no equivalent yet.
 
+// FireRed's roof (porting/crystal_art/frlg_deptstore.py): no stairs up to
+// hide, so Crystal's callback that hid them is gone.
 mapscripts CeladonDeptStore6F_MapScripts {
-    MAP_SCRIPT_ON_LOAD: CeladonDeptStore6FHideRooftopStairsCallback_Callback
 }
 
 script CeladonDeptStore6FSuperNerdScript {
@@ -19,13 +20,6 @@ script CeladonDeptStore6FDirectory {
 }
 
 raw `
-CeladonDeptStore6FHideRooftopStairsCallback_Callback::
-	setmetatile 12, 0, 642, TRUE
-	setmetatile 13, 0, 642, TRUE
-	setmetatile 12, 1, 643, FALSE
-	setmetatile 13, 1, 643, FALSE
-	end
-
 CeladonDeptStore6F_CeladonDeptStore1FElevatorButton::
 	lockall
 	goto Crystal_Std_ElevatorButtonScript

@@ -18,15 +18,15 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 1,
-      "y": 3,
+      "x": 2,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_NONE",
       "dest_warp_id": 127
     },
     {
       "x": 2,
-      "y": 3,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_NONE",
       "dest_warp_id": 127
@@ -36,8 +36,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
-      "y": 0,
+      "x": 0,
+      "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "GoldenrodDeptStoreElevatorScript"

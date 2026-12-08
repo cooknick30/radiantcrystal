@@ -176,10 +176,10 @@ def mom(e):
 
 def happiness(e):
     check('clock: Sunday', clock(e, [0]))
-    warp(e, 'MAP_GOLDENROD_CITY_DEPT_STORE_5F', 12, 1)
+    warp(e, 'MAP_GOLDENROD_CITY_DEPT_STORE_5F', 6, 6)      # FireRed's 5F: she is behind the counter's foot at (1,7)
     check('Sunday: the TM lady is on 5F', any(o[0] == 6 for o in objects(e)))
-    goto(e, 7, 3)
-    face(e, 'DOWN')
+    goto(e, 1, 9)
+    face(e, 'UP')
     t = talk(e)                            # the first Pokémon is a freshly given Mewtwo: friendship 0
     check('she gives TM21 Frustration to an unhappy Pokémon', has_item(e, 'ITEM_TM21') and not has_item(e, 'ITEM_TM27'), t[-1:])
     warp(e, 'MAP_GOLDENROD_CITY_HOUSE1', 2, 6)

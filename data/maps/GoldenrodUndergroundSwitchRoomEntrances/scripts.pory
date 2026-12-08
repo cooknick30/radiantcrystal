@@ -24,13 +24,114 @@ script GoldenrodUndergroundSwitchRoomEntrancesFullHeal {
 
 raw `
 GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_Callback::
-	@ TODO: for n, 1, ugdoor_n + 1
-	@ TODO: changeugdoor n, OPEN
-	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door__Callback
+	goto_if_unset FLAG_DOOR_1_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_1_closed_Callback
+	setmetatile 16, 6, 647, FALSE
+	setmetatile 17, 6, 647, FALSE
+	setmetatile 16, 7, 647, FALSE
+	setmetatile 17, 7, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_1_closed_Callback
 
-GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door__Callback::
-	@ TODO: {d:n}_closed
-	@ TODO: endr
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_1_closed_Callback::
+	goto_if_unset FLAG_DOOR_2_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_2_closed_Callback
+	setmetatile 10, 6, 647, FALSE
+	setmetatile 11, 6, 647, FALSE
+	setmetatile 10, 7, 647, FALSE
+	setmetatile 11, 7, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_2_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_2_closed_Callback::
+	goto_if_unset FLAG_DOOR_3_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_3_closed_Callback
+	setmetatile 2, 6, 647, FALSE
+	setmetatile 3, 6, 647, FALSE
+	setmetatile 2, 7, 647, FALSE
+	setmetatile 3, 7, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_3_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_3_closed_Callback::
+	goto_if_unset FLAG_DOOR_4_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_4_closed_Callback
+	setmetatile 2, 10, 647, FALSE
+	setmetatile 3, 10, 647, FALSE
+	setmetatile 2, 11, 647, FALSE
+	setmetatile 3, 11, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_4_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_4_closed_Callback::
+	goto_if_unset FLAG_DOOR_5_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_5_closed_Callback
+	setmetatile 10, 10, 647, FALSE
+	setmetatile 11, 10, 647, FALSE
+	setmetatile 10, 11, 647, FALSE
+	setmetatile 11, 11, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_5_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_5_closed_Callback::
+	goto_if_unset FLAG_DOOR_6_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_6_closed_Callback
+	setmetatile 16, 10, 647, FALSE
+	setmetatile 17, 10, 647, FALSE
+	setmetatile 16, 11, 647, FALSE
+	setmetatile 17, 11, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_6_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_6_closed_Callback::
+	goto_if_unset FLAG_DOOR_7_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_7_closed_Callback
+	setmetatile 12, 6, 655, TRUE
+	setmetatile 13, 6, 654, TRUE
+	setmetatile 12, 7, 656, TRUE
+	setmetatile 13, 7, 656, TRUE
+	setmetatile 12, 8, 647, FALSE
+	setmetatile 13, 8, 647, FALSE
+	setmetatile 12, 9, 647, FALSE
+	setmetatile 13, 9, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_7_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_7_closed_Callback::
+	goto_if_unset FLAG_DOOR_8_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_8_closed_Callback
+	setmetatile 6, 6, 655, TRUE
+	setmetatile 7, 6, 654, TRUE
+	setmetatile 6, 7, 656, TRUE
+	setmetatile 7, 7, 656, TRUE
+	setmetatile 6, 8, 647, FALSE
+	setmetatile 7, 8, 647, FALSE
+	setmetatile 6, 9, 647, FALSE
+	setmetatile 7, 9, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_8_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_8_closed_Callback::
+	goto_if_unset FLAG_DOOR_9_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_9_closed_Callback
+	setmetatile 12, 10, 655, TRUE
+	setmetatile 13, 10, 654, TRUE
+	setmetatile 12, 11, 656, TRUE
+	setmetatile 13, 11, 656, TRUE
+	setmetatile 12, 12, 647, FALSE
+	setmetatile 13, 12, 647, FALSE
+	setmetatile 12, 13, 647, FALSE
+	setmetatile 13, 13, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_9_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_9_closed_Callback::
+	goto_if_unset FLAG_DOOR_10_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_10_closed_Callback
+	setmetatile 6, 10, 655, TRUE
+	setmetatile 7, 10, 654, TRUE
+	setmetatile 6, 11, 656, TRUE
+	setmetatile 7, 11, 656, TRUE
+	setmetatile 6, 12, 647, FALSE
+	setmetatile 7, 12, 647, FALSE
+	setmetatile 6, 13, 647, FALSE
+	setmetatile 7, 13, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_10_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_10_closed_Callback::
+	goto_if_unset FLAG_DOOR_11_OPEN, GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_11_closed_Callback
+	setmetatile 18, 10, 655, TRUE
+	setmetatile 19, 10, 654, TRUE
+	setmetatile 18, 11, 656, TRUE
+	setmetatile 19, 11, 656, TRUE
+	setmetatile 18, 12, 647, FALSE
+	setmetatile 19, 12, 647, FALSE
+	setmetatile 18, 13, 647, FALSE
+	setmetatile 19, 13, 647, FALSE
+	goto GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_11_closed_Callback
+
+GoldenrodUndergroundSwitchRoomEntrancesUpdateDoorPositionsCallback_door_11_closed_Callback::
 	end
 
 GoldenrodUndergroundSwitchRoomEntrances_TrainerBurglarDuncan::
@@ -316,6 +417,17 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position0::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor1_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor2_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor3_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor4_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor5_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor6_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -323,6 +435,13 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position0::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position1::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor1_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor6_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -330,6 +449,13 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position1::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position2::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor2_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor5_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -337,6 +463,13 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position2::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position3::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor3_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor4_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -344,6 +477,13 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position3::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position4::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor4_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor3_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -351,6 +491,13 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position4::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position5::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor5_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor2_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -358,6 +505,13 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position5::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position6::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor6_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor11_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor1_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor10_Call
 	special DrawWholeMapView
 	closemessage
 	releaseall
@@ -365,12 +519,239 @@ GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_Position6::
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_EmergencyPosition::
 	playse SE_DOOR
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor1_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor2_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor3_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor4_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor5_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor6_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor7_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor8_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor9_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor10_Call
+	call GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor11_Call
 	special DrawWholeMapView
 	closemessage
 	setvar VAR_RESULT, 6
 	copyvar VAR_CRYSTAL_UNDERGROUND_SWITCH_POSITIONS, VAR_RESULT
 	releaseall
 	end
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor1_Call::
+	setmetatile 16, 6, 655, TRUE
+	setmetatile 17, 6, 654, TRUE
+	setmetatile 16, 7, 697, TRUE
+	setmetatile 17, 7, 697, TRUE
+	clearflag FLAG_DOOR_1_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor2_Call::
+	setmetatile 10, 6, 655, TRUE
+	setmetatile 11, 6, 654, TRUE
+	setmetatile 10, 7, 697, TRUE
+	setmetatile 11, 7, 697, TRUE
+	clearflag FLAG_DOOR_2_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor3_Call::
+	setmetatile 2, 6, 655, TRUE
+	setmetatile 3, 6, 654, TRUE
+	setmetatile 2, 7, 697, TRUE
+	setmetatile 3, 7, 697, TRUE
+	clearflag FLAG_DOOR_3_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor4_Call::
+	setmetatile 2, 10, 655, TRUE
+	setmetatile 3, 10, 654, TRUE
+	setmetatile 2, 11, 697, TRUE
+	setmetatile 3, 11, 697, TRUE
+	clearflag FLAG_DOOR_4_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor5_Call::
+	setmetatile 10, 10, 655, TRUE
+	setmetatile 11, 10, 654, TRUE
+	setmetatile 10, 11, 697, TRUE
+	setmetatile 11, 11, 697, TRUE
+	clearflag FLAG_DOOR_5_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor6_Call::
+	setmetatile 16, 10, 655, TRUE
+	setmetatile 17, 10, 654, TRUE
+	setmetatile 16, 11, 697, TRUE
+	setmetatile 17, 11, 697, TRUE
+	clearflag FLAG_DOOR_6_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor7_Call::
+	setmetatile 12, 6, 655, TRUE
+	setmetatile 13, 6, 654, TRUE
+	setmetatile 12, 7, 696, TRUE
+	setmetatile 13, 7, 656, TRUE
+	setmetatile 12, 8, 696, TRUE
+	setmetatile 13, 8, 647, FALSE
+	setmetatile 12, 9, 696, TRUE
+	setmetatile 13, 9, 647, FALSE
+	clearflag FLAG_DOOR_7_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor8_Call::
+	setmetatile 6, 6, 655, TRUE
+	setmetatile 7, 6, 654, TRUE
+	setmetatile 6, 7, 696, TRUE
+	setmetatile 7, 7, 656, TRUE
+	setmetatile 6, 8, 696, TRUE
+	setmetatile 7, 8, 647, FALSE
+	setmetatile 6, 9, 696, TRUE
+	setmetatile 7, 9, 647, FALSE
+	clearflag FLAG_DOOR_8_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor9_Call::
+	setmetatile 12, 10, 655, TRUE
+	setmetatile 13, 10, 654, TRUE
+	setmetatile 12, 11, 696, TRUE
+	setmetatile 13, 11, 656, TRUE
+	setmetatile 12, 12, 696, TRUE
+	setmetatile 13, 12, 647, FALSE
+	setmetatile 12, 13, 696, TRUE
+	setmetatile 13, 13, 647, FALSE
+	clearflag FLAG_DOOR_9_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor10_Call::
+	setmetatile 6, 10, 655, TRUE
+	setmetatile 7, 10, 654, TRUE
+	setmetatile 6, 11, 696, TRUE
+	setmetatile 7, 11, 656, TRUE
+	setmetatile 6, 12, 696, TRUE
+	setmetatile 7, 12, 647, FALSE
+	setmetatile 6, 13, 696, TRUE
+	setmetatile 7, 13, 647, FALSE
+	clearflag FLAG_DOOR_10_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_CloseDoor11_Call::
+	setmetatile 18, 10, 655, TRUE
+	setmetatile 19, 10, 654, TRUE
+	setmetatile 18, 11, 696, TRUE
+	setmetatile 19, 11, 656, TRUE
+	setmetatile 18, 12, 696, TRUE
+	setmetatile 19, 12, 647, FALSE
+	setmetatile 18, 13, 696, TRUE
+	setmetatile 19, 13, 647, FALSE
+	clearflag FLAG_DOOR_11_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor1_Call::
+	setmetatile 16, 6, 647, FALSE
+	setmetatile 17, 6, 647, FALSE
+	setmetatile 16, 7, 647, FALSE
+	setmetatile 17, 7, 647, FALSE
+	setflag FLAG_DOOR_1_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor7_Call::
+	setmetatile 12, 6, 655, TRUE
+	setmetatile 13, 6, 654, TRUE
+	setmetatile 12, 7, 656, TRUE
+	setmetatile 13, 7, 656, TRUE
+	setmetatile 12, 8, 647, FALSE
+	setmetatile 13, 8, 647, FALSE
+	setmetatile 12, 9, 647, FALSE
+	setmetatile 13, 9, 647, FALSE
+	setflag FLAG_DOOR_7_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor10_Call::
+	setmetatile 6, 10, 655, TRUE
+	setmetatile 7, 10, 654, TRUE
+	setmetatile 6, 11, 656, TRUE
+	setmetatile 7, 11, 656, TRUE
+	setmetatile 6, 12, 647, FALSE
+	setmetatile 7, 12, 647, FALSE
+	setmetatile 6, 13, 647, FALSE
+	setmetatile 7, 13, 647, FALSE
+	setflag FLAG_DOOR_10_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor2_Call::
+	setmetatile 10, 6, 647, FALSE
+	setmetatile 11, 6, 647, FALSE
+	setmetatile 10, 7, 647, FALSE
+	setmetatile 11, 7, 647, FALSE
+	setflag FLAG_DOOR_2_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor8_Call::
+	setmetatile 6, 6, 655, TRUE
+	setmetatile 7, 6, 654, TRUE
+	setmetatile 6, 7, 656, TRUE
+	setmetatile 7, 7, 656, TRUE
+	setmetatile 6, 8, 647, FALSE
+	setmetatile 7, 8, 647, FALSE
+	setmetatile 6, 9, 647, FALSE
+	setmetatile 7, 9, 647, FALSE
+	setflag FLAG_DOOR_8_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor9_Call::
+	setmetatile 12, 10, 655, TRUE
+	setmetatile 13, 10, 654, TRUE
+	setmetatile 12, 11, 656, TRUE
+	setmetatile 13, 11, 656, TRUE
+	setmetatile 12, 12, 647, FALSE
+	setmetatile 13, 12, 647, FALSE
+	setmetatile 12, 13, 647, FALSE
+	setmetatile 13, 13, 647, FALSE
+	setflag FLAG_DOOR_9_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor3_Call::
+	setmetatile 2, 6, 647, FALSE
+	setmetatile 3, 6, 647, FALSE
+	setmetatile 2, 7, 647, FALSE
+	setmetatile 3, 7, 647, FALSE
+	setflag FLAG_DOOR_3_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor4_Call::
+	setmetatile 2, 10, 647, FALSE
+	setmetatile 3, 10, 647, FALSE
+	setmetatile 2, 11, 647, FALSE
+	setmetatile 3, 11, 647, FALSE
+	setflag FLAG_DOOR_4_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor5_Call::
+	setmetatile 10, 10, 647, FALSE
+	setmetatile 11, 10, 647, FALSE
+	setmetatile 10, 11, 647, FALSE
+	setmetatile 11, 11, 647, FALSE
+	setflag FLAG_DOOR_5_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor6_Call::
+	setmetatile 16, 10, 647, FALSE
+	setmetatile 17, 10, 647, FALSE
+	setmetatile 16, 11, 647, FALSE
+	setmetatile 17, 11, 647, FALSE
+	setflag FLAG_DOOR_6_OPEN
+	return
+
+GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors_OpenDoor11_Call::
+	setmetatile 18, 10, 655, TRUE
+	setmetatile 19, 10, 654, TRUE
+	setmetatile 18, 11, 656, TRUE
+	setmetatile 19, 11, 656, TRUE
+	setmetatile 18, 12, 647, FALSE
+	setmetatile 19, 12, 647, FALSE
+	setmetatile 18, 13, 647, FALSE
+	setmetatile 19, 13, 647, FALSE
+	setflag FLAG_DOOR_11_OPEN
+	return
 
 GoldenrodUndergroundSwitchRoomEntrances_Switch2Script::
 	lockall

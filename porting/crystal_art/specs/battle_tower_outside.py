@@ -43,7 +43,7 @@ def _tree(cell):
 for _q in TREES:
     RULES[_q] = SMALL_TREE
 VARIANTS = {q: (J.forest(TREES, {0x281, 0x289, 0x28A, 0x296, 0x282}), J.FOREST_ART) for q in TREES}
-VARIANTS[0x282] = J.VARIANTS[0x282]
+VARIANTS[0x282] = J.GRASS_TUFTS
 
 
 # The tower: Emerald's Battle Tower (Battle Frontier east), columns and rows

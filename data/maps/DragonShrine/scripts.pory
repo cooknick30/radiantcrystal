@@ -348,7 +348,7 @@ DragonShrineElder1Script_GiveDratini::
 	givemon SPECIES_DRATINI, 15, ITEM_NONE
 	setvar VAR_0x8004, SPECIES_DRATINI
 	call Crystal_EventScript_GivePokeResult
-	@ TODO: special GiveDratini
+	special Crystal_GiveDratiniMoves
 	setflag FLAG_GOT_DRATINI
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_7
 	message DragonShrineSymbolicDragonText

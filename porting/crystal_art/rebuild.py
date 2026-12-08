@@ -129,20 +129,57 @@ def main():
     maps = [m for line in open(repo.p('porting/crystal_port/chapters.txt'))
             if not line.startswith('#') for m in line.split()]
     by_label = {}
-    for m in maps:
-        if m in FRLG_MAPS:
-            continue
-        info = c.maps[m]
-        roof = c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
-        name = tb._name(info, roof)
-        if name in FROZEN:
-            continue
-        if a.only and not any(name.startswith(o) for o in a.only):
-            continue
-        ts = tb.get(info)
-        by_label[ts['label']] = ts
-    changed = 0
+    # Every map.bin is read back into Crystal quadrants before it is drawn
+    # again, so a square that was ever written wrongly would stay wrong. The
+    # maps converted from Crystal are put right from its own block data first.
     edges = tb.edges()
+    conv = cm.MapConverter(c, repo, [])
+    lays = {l['id']: l for l in repo.layouts['layouts'] if l}
+    bits_of, restored = {}, 0
+    for m in maps:
+        if m in FRLG_MAPS:      # drawn on FireRed's floor plan, not Crystal's
+            continue
+        f = repo.p('data/maps', conv.dest(m), 'map.json')
+        if not os.path.exists(f):
+            continue
+        lid = json.load(open(f)).get('layout')
+        src = cm.source_squares(c, c.maps[m])
+        lay = lays.get(lid)
+        if lid in bits_of or lid not in edges.grids or not edges.grids[lid][0] or not lay \
+                or (lay['width'], lay['height']) != (len(src[0]), len(src)):
+            continue
+        grid = edges.grids[lid][0]
+        data = open(repo.p(lay['blockdata_filepath']), 'rb').read()
+        old = struct.unpack('<%dH' % (len(data) // 2), data)
+        for y, row in enumerate(src):
+            for x, (q, bits) in enumerate(row):
+                if grid[y][x] != q or old[y * lay['width'] + x] & ~0x3FF != bits:
+                    restored += 1
+                    print(f'{lay["name"]} ({x},{y}): square {grid[y][x]:X} restored to Crystal\'s {q:X}')
+                grid[y][x] = q
+        bits_of[lid] = [[bits for _, bits in row] for row in src]
+    again = True
+    while again:
+        # a tileset that had to merge a colour it shows at a map edge notes it
+        # in tb.link (gba._pack_tight); the tilesets built before it that show
+        # the colour too are built again, until all of them agree
+        again = False
+        for m in maps:
+            if m in FRLG_MAPS:
+                continue
+            info = c.maps[m]
+            roof = c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
+            name = tb._name(info, roof)
+            if name in FROZEN:
+                continue
+            if a.only and not any(name.startswith(o) for o in a.only):
+                continue
+            if tb.key(info) in tb.built and any(col in tb.link for col in tb.stats[name]['edge']):
+                del tb.built[tb.key(info)]
+            again = again or tb.key(info) not in tb.built    # a build: look at all of them once more
+            ts = tb.get(info)
+            by_label[ts['label']] = ts
+    changed = 0
     for lay in repo.layouts['layouts']:
         if not lay or lay.get('secondary_tileset') not in by_label:
             continue
@@ -160,7 +197,9 @@ def main():
             vals = struct.unpack('<%dH' % (w * h), data)
             grid = [list(vals[y * w:(y + 1) * w]) for y in range(h)]
             if ids is not None:
-                new = [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, ids[k])]
+                bits = bits_of[lay['id']] if k == 0 and lay['id'] in bits_of else [[e & ~0x3FF for e in row] for row in grid]
+                new = [[b | n for b, n in zip(brow, nrow)]
+                       for brow, nrow in zip(bits, cm.checked(ids[k], lay['name']))]
             else:
                 new = cm.variant_grid(ts, grid)
             out = struct.pack('<%dH' % (w * h), *[v for row in new for v in row])
@@ -171,7 +210,9 @@ def main():
     write_frame_table(repo)
     for name, st in sorted(tb.stats.items()):
         print(f'{name}: {st["metatiles"]} metatiles ({st["gba_art"]} with GBA art), '
-              f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges')
+              f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges'
+              + (f' (largest {st["worst"]:.0f})' if st.get('worst') else ''))
+    print(f'{restored} squares restored from Crystal')
     print(f'{changed} layout files updated')
 
 

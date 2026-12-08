@@ -23,7 +23,7 @@ OlivinePortLeaveShipScript::
 	addobject 1
 	setvar VAR_SCENE_OLIVINE_PORT, SCENE_OLIVINEPORT_ASK_ENTER_SHIP
 	setflag FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1
-	@ TODO: blackoutmod OLIVINE_CITY
+	setrespawn HEAL_LOCATION_OLIVINE_CITY
 	releaseall
 	end
 

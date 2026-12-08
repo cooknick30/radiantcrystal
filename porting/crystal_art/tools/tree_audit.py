@@ -11,7 +11,8 @@ Prints every break.
 """
 import json, struct, re, collections
 
-NEXT = {'T': 'U', 'U': 'LB', 'R': 'LB', 'L': 'UB'}   # L -> B: body then trunk (map edges)
+NEXT = {'T': 'U', 'U': 'LB', 'R': 'LB', 'L': 'UB', 'W': 'LB'}   # L -> B: body then trunk (map edges)
+# W: the top crown at the water's edge (FireRed 0xFA/0xFB), its tip on the water above
 L = json.load(open('data/layouts/layouts.json'))['layouts']
 bad = collections.Counter(); pairs = 0
 for l in L:
@@ -27,7 +28,8 @@ for l in L:
 
     def nm(x, y):
         n = vt.get(struct.unpack_from('<H', g, (y * W + x) * 2)[0] & 0x3FF, '')
-        return n if re.fullmatch(r'[TULBR][LR]E?', n) else ''
+        n = re.sub(r'\|pctop\d$', '', n)        # a Center's roof top drawn over it
+        return n if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
     for y in range(H):
         for x in range(W):
             a = nm(x, y)
@@ -38,9 +40,10 @@ for l in L:
                 pairs += 1
                 if not b or b[0] != a[0] or b[1] != 'R':
                     bad[(l['name'], 'pair', x, y)] += 1
-            if a[0] in 'UB' and y > 0:
+            if a[0] in 'UBW' and y > 0:
                 above = vt.get(struct.unpack_from('<H', g, ((y - 1) * W + x) * 2)[0] & 0x3FF, '')
-                if not nm(x, y - 1) and not above.endswith('|tip' + a[1]):
+                tipped = above.endswith('|tip' + a[1]) or (above.startswith('wtip') and above.endswith(a[1]))
+                if not nm(x, y - 1) and not tipped:
                     bad[(l['name'], 'flat top ' + a[0], x, y)] += 1
             if y + 1 < H and a[0] in NEXT:
                 below = nm(x, y + 1)
@@ -65,7 +68,8 @@ def load(l):
 
 
 def role(n):
-    return n[0] if re.fullmatch(r'[TULBR][LR]E?', n or '') else ''
+    n = re.sub(r'\|pctop\d$', '', n or '')
+    return n[0] if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
 
 
 lay_by_id = {l['id']: l for l in L if l and l['secondary_tileset'].startswith('gTileset_Crystal')}
@@ -109,8 +113,9 @@ for mid, j in maps.items():
                 bad[(l['name'], 'border', cc, r)] += 1
     for x in range(W):
         top, up = role(g[0][x]), role(above[x])
-        tipped = (above[x] or '').endswith('|tip' + g[0][x][1:2]) if top else False
-        if top and top not in 'TR' and not (top in 'UB' and tipped) and (not up or top not in NEXT.get(up, '')):
+        a = above[x] or ''
+        tipped = (a.endswith('|tip' + g[0][x][1:2]) or (a.startswith('wtip') and a.endswith(g[0][x][1:2]))) if top else False
+        if top and top not in 'TR' and not (top in 'UBW' and tipped) and (not up or top not in NEXT.get(up, '')):
             bad[(l['name'], 'edge top ' + (up or '-') + top, x, 0)] += 1
         bot, dn = role(g[H - 1][x]), role(below[x])
         if bot and bot != 'B' and (not dn or dn not in NEXT.get(bot, '')):

@@ -118,7 +118,7 @@ TinTower1FSuicuneBattleScript_Next2::
 	clearflag FLAG_SET_WHEN_FOUGHT_HO_OH
 	delay 40
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
-	@ TODO: playmusic MUSIC_MYSTICALMAN_ENCOUNTER
+	playbgm MUS_ENCOUNTER_MYSTICALMAN, FALSE
 	playse SE_DOOR
 	setobjectxyperm 4, 10, 15
 	clearflag FLAG_TIN_TOWER_1F_EUSINE

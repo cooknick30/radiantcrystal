@@ -973,6 +973,7 @@ static const struct MatchCallText *const sMatchCallGeneralTopics[] =
 };
 
 static bool8 ReceiveCallWhenOutside(void);
+static bool8 ReceiveCallWhereverYouAre(void);
 
 static const struct ForcedPhoneCall sForcedPhoneCalls[] = {
     {
@@ -1004,6 +1005,24 @@ static const struct ForcedPhoneCall sForcedPhoneCalls[] = {
         .phoneContactId = PHONE_CONTACT_ELM,
         .callCondition = ReceiveCallWhenOutside,
         .script = PhoneScript_ElmSSTicketCall
+    },
+    {
+        .flag = FLAG_FORCED_CALL_ELM_MASTER_BALL,
+        .phoneContactId = PHONE_CONTACT_ELM,
+        .callCondition = ReceiveCallWhenOutside,
+        .script = PhoneScript_ElmSSTicketCall       // Crystal: the same "I have something for you" call
+    },
+    {
+        .flag = FLAG_FORCED_CALL_MOM_WORRIED,
+        .phoneContactId = PHONE_CONTACT_MOM,
+        .callCondition = ReceiveCallWhereverYouAre,
+        .script = PhoneScript_MomLectureCall
+    },
+    {
+        .flag = FLAG_FORCED_CALL_ELM_ROCKETS,
+        .phoneContactId = PHONE_CONTACT_ELM,
+        .callCondition = ReceiveCallWhereverYouAre,
+        .script = PhoneScript_ElmRocketsCall
     },
 };
 
@@ -1103,6 +1122,12 @@ static bool32 SelectForcedPhoneCall(void)
 static bool8 ReceiveCallWhenOutside(void)
 {
     return IsMapTypeOutdoors(gMapHeader.mapType);
+}
+
+// Crystal's SpecialCallWhereverYouAre (the map still has to have phone service)
+static bool8 ReceiveCallWhereverYouAre(void)
+{
+    return TRUE;
 }
 
 

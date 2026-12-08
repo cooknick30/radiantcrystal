@@ -94,6 +94,7 @@ SECTIONS {
         src/crystal_rules.o(.text);
         src/crystal_phone.o(.text);
         src/crystal_script_specials.o(.text);
+        src/crystal_events.o(.text);
         src/crystal_bug_contest_bridge.o(.text);
         src/crystal_ruins_of_alph.o(.text);
         src/crystal_phone_rematch.o(.text);
@@ -519,6 +520,7 @@ SECTIONS {
         src/follower.o(.rodata);
         src/crystal_battle_tower.o(.rodata);
         src/crystal_script_specials.o(.rodata);
+        src/crystal_events.o(.rodata);
         src/trig.o(.rodata);
         src/util.o(.rodata);
         src/daycare.o(.rodata);

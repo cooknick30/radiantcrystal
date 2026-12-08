@@ -389,6 +389,23 @@ PhoneScript_ElmSSTicketCall::
 	phone_stdcall Crystal_PhoneText_ElmGift
 	phone_end
 
+@ Elm's call when the Rockets take over the radio (Crystal's SPECIALCALL_WEIRDBROADCAST)
+PhoneScript_ElmRocketsCall::
+	phone_stdcall Crystal_PhoneText_ElmRockets
+	phone_end
+
+@ Mom's call on Route 31 (Crystal's MomPhoneLectureScript): she starts looking
+@ after your money, and asks whether to save some
+PhoneScript_MomLectureCall::
+	phone_initcall
+	phone_end_if_not_available
+	phone_setflag FLAG_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
+	phone_message Crystal_PhoneText_MomLecture
+	phone_yesnobox
+	phone_compare VAR_RESULT, FALSE
+	phone_goto_if_eq PhoneScript_MomBank_WontSave
+	phone_goto PhoneScript_MomBank_WillSave
+
 PhoneScript_BikeShop::
 	phone_stdcall Text_BikeShopOwnerCall
 	phone_clearflag FLAG_BIKE_SHOP_LOAN_ACTIVE

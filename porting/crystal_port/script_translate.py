@@ -313,6 +313,9 @@ SCRIPT_MUSIC = {
     'MUSIC_POKEMON_LULLABY': 'MUS_POKEMON_LULLABY', 'MUSIC_BUENAS_PASSWORD': 'MUS_BUENAS_THEME',
     'MUSIC_ROCKET_OVERTURE': 'MUS_ROCKET_TAKEOVER', 'MUSIC_DANCING_HALL': 'MUS_ENCOUNTER_KIMONO',
     'MUSIC_BICYCLE': 'MUS_CYCLING', 'MUSIC_SURF': 'MUS_SURF',
+    'MUSIC_MYSTICALMAN_ENCOUNTER': 'MUS_ENCOUNTER_MYSTICALMAN', 'MUSIC_CLAIR': 'MUS_CLAIR',
+    'MUSIC_JOHTO_TRAINER_BATTLE': 'MUS_VS_JOHTO_TRAINER',
+    'MUSIC_POKEMON_TALK': 'MUS_OAKS_LAB',   # what the Pokégear plays for Oak's Pokémon Talk
 }
 # Crystal special -> list of Emerald lines (None: no equivalent yet)
 SPECIALS = {
@@ -431,6 +434,15 @@ SPECIALS = {
     # The Magnet Train ride: a fade (Crystal plays its train animation here), then
     # `warpcheck` takes the player through the warp they stand on.
     'MagnetTrain': ['call Crystal_EventScript_MagnetTrain'],
+    # A radio on a shelf: the station in VAR_RESULT plays in the message box until A or B.
+    'MapRadio': ['call Crystal_EventScript_MapRadio'],
+    # Cianwood's photographer, Cianwood's seer and the Ilex Forest shrine (src/crystal_events.c)
+    'PhotoStudio': ['call Crystal_EventScript_PhotoStudio'],
+    'PokeSeer': ['call Crystal_EventScript_PokeSeer'],
+    'CelebiShrineEvent': ['call Crystal_EventScript_CelebiShrineEvent'],
+    'CheckCaughtCelebi': ['specialvar VAR_RESULT, Crystal_CheckCaughtCelebi'],
+    # The Trainer House's Mystery Gift opponent: there is no Mystery Gift, so it is always Cal.
+    'TrainerHouse': ['setvar VAR_RESULT, FALSE'],
 }
 # Specials whose script helper leaves a result in VAR_RESULT
 SPECIAL_RESULTS = {'BugContestJudging', 'BillsGrandfather', 'DaisysGrooming',
@@ -441,7 +453,7 @@ ITEM_RESULT_SPECIALS = {'SelectApricornForKurt'}
 # Crystal variables that hold an item quantity -> the engine variable that holds it.
 ITEM_QTY_VARS = {'VAR_KURT_APRICORNS': 'VAR_KURT_GIVEN_APRICORN_QTY'}
 # Specials above whose result is left in VAR_RESULT by a support script.
-SPECIALS_RESULT = {'CheckForLuckyNumberWinners', 'MoveTutor', 'OlderHaircutBrother', 'YoungerHaircutBrother',
+SPECIALS_RESULT = {'TrainerHouse', 'CheckForLuckyNumberWinners', 'MoveTutor', 'OlderHaircutBrother', 'YoungerHaircutBrother',
                    'ReturnShuckie', 'CheckMagikarpLength'}
 # Crystal engine flags the converted scripts share with engine code under another name.
 ENGINE_FLAG_ALIASES = {'ENGINE_LUCKY_NUMBER_SHOW': 'FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED'}
@@ -510,7 +522,10 @@ def text_asm(name, t):
 FORCED_CALLS = {'SPECIALCALL_ROBBED': 'FLAG_FORCED_CALL_ELM_STOLEN_MON',
                 'SPECIALCALL_ASSISTANT': 'FLAG_FORCED_CALL_ELM_AIDE_IN_VIOLET',
                 'SPECIALCALL_BIKESHOP': 'FLAG_FORCED_CALL_BIKE_SHOP',
-                'SPECIALCALL_SSTICKET': 'FLAG_FORCED_CALL_ELM_SS_TICKET'}
+                'SPECIALCALL_SSTICKET': 'FLAG_FORCED_CALL_ELM_SS_TICKET',
+                'SPECIALCALL_MASTERBALL': 'FLAG_FORCED_CALL_ELM_MASTER_BALL',
+                'SPECIALCALL_WORRIED': 'FLAG_FORCED_CALL_MOM_WORRIED',
+                'SPECIALCALL_WEIRDBROADCAST': 'FLAG_FORCED_CALL_ELM_ROCKETS'}
 _HEAL = None
 
 
@@ -1548,6 +1563,12 @@ class Translator:
             if cmd == 'checkcellnum':
                 return ['\tspecialvar VAR_RESULT, Crystal_CheckBuenaCellNum'], False
             return ['\tyesnobox 20, 8', '\tspecialvar VAR_RESULT, Crystal_RegisterBuenaCellNum'], False
+        if cmd == 'askforphonenumber' and a and a[0] in PHONE_CARDS:
+            # yes/no, then the number goes on the phone list: 0 registered,
+            # PHONE_CONTACTS_FULL (1), PHONE_CONTACT_REFUSED (2)
+            st['cond'] = ('var',)
+            return ['\tyesnobox 20, 8', f'\tsetvar VAR_0x8008, PHONE_CONTACT_{a[0][6:]}',
+                    '\tspecialvar VAR_RESULT, Crystal_RegisterCellNum'], False
         if cmd in ('addcellnum', 'delcellnum', 'checkcellnum') and a and a[0] in PHONE_CARDS:
             f = PHONE_CARDS[a[0]]
             if cmd == 'addcellnum':

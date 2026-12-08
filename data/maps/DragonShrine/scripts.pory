@@ -94,7 +94,7 @@ DragonShrineTakeTestScript_PassedTheTest::
 	playse SE_DOOR
 	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
 	waitmovement 0
-	@ TODO: playmusic MUSIC_CLAIR
+	playbgm MUS_CLAIR, FALSE
 	clearflag FLAG_DRAGON_SHRINE_CLAIR
 	addobject 4
 	waitse
@@ -144,7 +144,7 @@ DragonShrineTakeTestScript_PassedTheTest::
 	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	fadedefaultbgm
-	@ TODO: specialphonecall SPECIALCALL_MASTERBALL
+	setflag FLAG_FORCED_CALL_ELM_MASTER_BALL
 	setvar VAR_SCENE_DRAGON_SHRINE, SCENE_DRAGONSHRINE_NOOP
 	setvar VAR_SCENE_DRAGONS_DEN_B1F, SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM
 	message DragonShrinePlayerReceivedRisingBadgeText

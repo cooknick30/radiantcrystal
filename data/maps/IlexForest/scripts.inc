@@ -844,12 +844,12 @@ IlexForestShrineScript_CelebiEvent::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
 	delay 40
 	clearflag FLAG_ENGINE_FOREST_IS_RESTLESS
-	@ TODO: special CelebiShrineEvent
+	call Crystal_EventScript_CelebiShrineEvent
 	setwildbattle SPECIES_CELEBI, 30, ITEM_NONE
 	dowildbattle
 	special Crystal_GetBattleResult
 	delay 40
-	@ TODO: special CheckCaughtCelebi
+	specialvar VAR_RESULT, Crystal_CheckCaughtCelebi
 	compare VAR_RESULT, FALSE
 	goto_if_eq IlexForestShrineScript_DidntCatchCelebi
 	clearflag FLAG_ILEX_FOREST_KURT

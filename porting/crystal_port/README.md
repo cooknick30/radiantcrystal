@@ -49,6 +49,6 @@ python3 porting/crystal_port/guide_audit.py --crystal ../pokecrystal
 
 What it still lists is known: phone trainers (their rematches and gifts live in `src/crystal_phone*.c`, not in the map script), Kurt's balls (one script per ball), events that became engine specials (Kenya the Spearow, the rooftop sale, the catching tutorial) and the elevators' floor warps. Anything else is a difference a guide reader would notice.
 
-The events themselves are played in game by `porting/playtest/regress/guide_events.py` (CI, both emulators).
+The events themselves are played in game by `porting/playtest/regress/guide_events.py` and `crystal_events.py` (CI, both emulators).
 
 Scripts are re-translated without touching layouts by converting in a scratch worktree and taking only the `scripts.pory` diffs. Maps edited by hand since their conversion keep their scripts: both Game Corners, MountMoonGiftShop, NewBarkTown, every Pokémon Center. When a newly translated script uses `setmetatile`, run `porting/crystal_art/rebuild.py` so the tileset keeps those squares at Crystal's numbers.

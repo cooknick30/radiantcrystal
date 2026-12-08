@@ -484,3 +484,145 @@ Crystal_EventScript_CheckPokeMail_NoMail::
 Crystal_EventScript_CheckPokeMail_LastMon::
 	setvar VAR_RESULT, 4
 	return
+
+@ ---- Crystal's remaining event specials (src/crystal_events.c)
+
+@ special MapRadio: a radio on a shelf. VAR_RESULT is Crystal's MAPRADIO_ station
+@ (0 the Pokémon channel, 4 the Lucky Channel); it plays in the message box
+@ until A or B, then the map's music comes back.
+Crystal_EventScript_MapRadio::
+	copyvar VAR_0x8004, VAR_RESULT
+	compare VAR_0x8004, 4
+	call_if_eq Crystal_EventScript_MapRadio_Lucky
+	special FieldRadio
+	waitstate
+	special Crystal_RestoreMapMusic
+	return
+
+Crystal_EventScript_MapRadio_Lucky::
+	setvar VAR_0x8004, STATION_LUCKY_CHANNEL
+	return
+
+@ special PhotoStudio (engine/events/print_photo.asm). Crystal prints the photo
+@ on the Game Boy Printer; here the camera flashes and the picture is shown.
+Crystal_EventScript_PhotoStudio::
+	message Crystal_Text_PhotoWhichMon
+	waitmessage
+	waitbuttonpress
+	special ChoosePartyMon
+	waitstate
+	compare VAR_0x8004, 0xFF
+	goto_if_eq Crystal_EventScript_PhotoStudio_Cancel
+	special IsSelectedMonEgg
+	compare VAR_RESULT, FALSE
+	goto_if_ne Crystal_EventScript_PhotoStudio_Egg
+	message Crystal_Text_PhotoHoldStill
+	waitmessage
+	waitbuttonpress
+	closemessage
+	playse SE_CLICK
+	fadescreen FADE_TO_WHITE
+	special Crystal_ShowPartyMonPic
+	fadescreen FADE_FROM_WHITE
+	playmoncry VAR_0x8005, 0
+	waitmoncry
+	waitbuttonpress
+	hidemonpic
+	message Crystal_Text_PhotoPresto
+	waitmessage
+	return
+
+Crystal_EventScript_PhotoStudio_Cancel::
+	message Crystal_Text_PhotoNo
+	waitmessage
+	return
+
+Crystal_EventScript_PhotoStudio_Egg::
+	message Crystal_Text_PhotoEgg
+	waitmessage
+	return
+
+@ special PokeSeer (engine/events/poke_seer.asm): where, when and at what level
+@ a Pokémon was met, then a word on how it has grown since.
+Crystal_EventScript_PokeSeer::
+	message Crystal_Text_SeerSeeAll
+	waitmessage
+	waitbuttonpress
+	special ChoosePartyMon
+	waitstate
+	compare VAR_0x8004, 0xFF
+	goto_if_eq Crystal_EventScript_PokeSeer_Cancel
+	specialvar VAR_RESULT, Crystal_PokeSeer
+	switch VAR_RESULT
+	case 0, Crystal_EventScript_PokeSeer_Met
+	case 1, Crystal_EventScript_PokeSeer_Traded
+	case 3, Crystal_EventScript_PokeSeer_LevelOnly
+	case 4, Crystal_EventScript_PokeSeer_Egg
+	message Crystal_Text_SeerCantTell
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_Cancel::
+	message Crystal_Text_SeerDoNothing
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_Egg::
+	message Crystal_Text_SeerEgg
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_Met::
+	message Crystal_Text_SeerNameLocation
+	goto Crystal_EventScript_PokeSeer_TimeLevel
+
+Crystal_EventScript_PokeSeer_Traded::
+	message Crystal_Text_SeerTrade
+Crystal_EventScript_PokeSeer_TimeLevel::
+	waitmessage
+	waitbuttonpress
+	special Crystal_PokeSeerTimeLevel
+	message Crystal_Text_SeerTimeLevel
+	goto Crystal_EventScript_PokeSeer_Advice
+
+Crystal_EventScript_PokeSeer_LevelOnly::
+	message Crystal_Text_SeerNoLocation
+Crystal_EventScript_PokeSeer_Advice::
+	waitmessage
+	waitbuttonpress
+	specialvar VAR_RESULT, Crystal_PokeSeerAdvice
+	switch VAR_RESULT
+	case 1, Crystal_EventScript_PokeSeer_MoreConfident
+	case 2, Crystal_EventScript_PokeSeer_MuchStrength
+	case 3, Crystal_EventScript_PokeSeer_Mighty
+	case 4, Crystal_EventScript_PokeSeer_Impressed
+	message Crystal_Text_SeerMoreCare
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_MoreConfident::
+	message Crystal_Text_SeerMoreConfident
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_MuchStrength::
+	message Crystal_Text_SeerMuchStrength
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_Mighty::
+	message Crystal_Text_SeerMighty
+	waitmessage
+	return
+
+Crystal_EventScript_PokeSeer_Impressed::
+	message Crystal_Text_SeerImpressed
+	waitmessage
+	return
+
+@ special CelebiShrineEvent (engine/events/celebi.asm): Celebi floats down in
+@ front of the shrine before the battle.
+Crystal_EventScript_CelebiShrineEvent::
+	special Crystal_CelebiShrineEvent
+	waitstate
+	return

@@ -394,6 +394,15 @@ def source_squares(c, info):
                 b = 0
             for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
                 out[by * 2 + dy][bx * 2 + dx] = blocks[b][qi]
+    # FireRed's Mart and Center stand one square left of Crystal's fronts
+    # (art.footprint): the square column they take is wall, the one a Mart
+    # leaves is open ground
+    if hasattr(c, 'maps'):
+        base = info.tileset[len('TILESET_'):].lower()
+        crystal_art.load_spec(base, c)
+        for (x, y), what in crystal_art.footprint_edits(base, [[q for q, _ in row] for row in out]).items():
+            q, bits = out[y][x]
+            out[y][x] = (q, bits | 0x400) if what == 'wall' else (q, out[what[1]][what[0]][1])
     return out
 
 

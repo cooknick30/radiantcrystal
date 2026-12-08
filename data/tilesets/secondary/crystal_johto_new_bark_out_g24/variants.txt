@@ -25,7 +25,7 @@
 297 281 0100|tipL
 298 281 0100|tipR
 299 2AA base
-29A 2A4 dirt johto @gTileset_CrystalJohtoNewBarkOutG26
+29A 294 rockd.d.d.d
 29B 2FC dirt
 29C 28B base
 29D 281 0000/se
@@ -33,7 +33,7 @@
 29F 282 g11|tipR
 2A0 2E0 grass
 2A1 2A8 base
-2A2 294 rockd.d.d.d
+2A2 2A4 dirt johto @gTileset_CrystalJohtoNewBarkOutG26
 2A3 283 base
 2A4 295 rockd.d.d.d
 2A5 2A4 base
@@ -57,12 +57,12 @@
 2B7 2B9 base
 2B8 305 base
 2B9 2A9 base johto @gTileset_CrystalJohtoNewBarkOutG26
-2BA 281 0110
+2BA 286 WL
 2BB 281 1001
 2BC 28C base
 2BD 28D base
 2BE 28E base
-2BF 286 RLE
+2BF 281 0110
 2C0 28F base
 2C1 290 base
 2C2 291 base
@@ -72,30 +72,30 @@
 2C6 29B base
 2C7 2A0 base
 2C8 2A1 base
-2C9 286 RR
+2C9 286 RLE
 2CA 2A2 base
 2CB 2A7 base
-2CC 286 WL
+2CC 286 RR
 2CD 2E8 base
 2CE 286 WR
 2CF 293 rockg.d.d.d
 2D0 295 rockd.d.d.g
-2D1 286 RRE
-2D2 2F6 shore40
-2D3 2F6 shore50
+2D1 304 dirt
+2D2 286 RRE
+2D3 2F6 shore40
 2D4 2E9 base
 2D5 2F2 base
 2D6 2F3 base
 2D7 281 0001/nw
 2D8 281 1010
 2D9 29C dirt
-2DA 304 dirt
-2DB 2E2 lgwe|jumpS
-2DC 2E2 lgw|jumpS
-2DD 2E7 jumpW
-2DE 2E7 lgn|jumpW
-2DF 2EA jumpE
-2E0 2EA lgn|jumpE
+2DA 2E2 lgwe|jumpS
+2DB 2E2 lgw|jumpS
+2DC 2E7 jumpW
+2DD 2E7 lgn|jumpW
+2DE 2EA jumpE
+2DF 2EA lgn|jumpE
+2E0 2F6 shore50
 2E1 284 base
 2E2 285 base
 2E3 288 base

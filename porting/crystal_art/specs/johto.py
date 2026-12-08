@@ -975,3 +975,10 @@ def _tip_on(rule, tip, q=None):
 # while the palettes had no room for a tip beside them; gba._pack_tight has.)
 _TIP_SKIP = {0x2FC, 0x2DC}
 tips_over(VARIANTS, RULES, TOPS, TREES, skip=set(SHORE_WATER) | {0x2E0} | _TIP_SKIP, hidden={0x284, 0x285}, ground=GRASS)
+
+
+# ---- FireRed's Mart and Center at their own size (art.footprint) ---------------
+FOOTPRINT = dict(template=MART_PC_TEMPLATE, signs={'mart': MART_SIGN, 'pc': PC_SIGN},
+                 sheet='frlg_mart_center.png', grass=GRASS, dirt=DIRT, dirty=DIRTY, grassy=GRASSY,
+                 # what a wing may cover: ground, trees, a ledge's end, a fence's end
+                 allowed=(GRASSY | PATHS | DIRTY | TREES | {0x2ED, 0x2E2, 0x297, 0x2DB, 0x2DD}) - {0x2E0})

@@ -410,14 +410,241 @@ static void MigrateFromFormat9(void)
     }
 }
 
-// Format 10 -> 11: Johto's gyms were redrawn. Mahogany, Ecruteak, Cianwood
+// Format 10 -> 11. Seven work rooms were rebuilt on FireRed's and Emerald's
+// rooms (porting/crystal_art/frlg_facility.py). A save made inside one
+// continues just inside its way in; in the Underground Path, beside the
+// stairs of the half it was made in.
+static void MigrateFromFormat10(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sFacilityRooms[] = {
+        {MAP_ROUTE30_MR_POKEMONS_HOUSE, 7, 9},
+        {MAP_RUINS_OF_ALPH_RESEARCH_CENTER, 7, 9},
+        {MAP_VIOLET_CITY_EARLS_ACADEMY, 5, 10},
+        {MAP_TRAINER_HOUSE_B1F, 3, 2},
+        {MAP_SILPH_CO_1F, 8, 20},
+        {MAP_POWER_PLANT, 7, 9},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    if (map == MAP_UNDERGROUND_PATH)
+    {
+        // Crystal's tunnel: 28 rows, the stairs at its two ends
+        if (gSaveBlock1Ptr->pos.y < 14)
+            SetContinueGameWarp(mapGroup, mapNum, -1, 3, 3);
+        else
+            SetContinueGameWarp(mapGroup, mapNum, -1, 4, 25);
+        SetContinueGameWarpStatus();
+        return;
+    }
+    for (i = 0; i < ARRAY_COUNT(sFacilityRooms); i++)
+    {
+        if (sFacilityRooms[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sFacilityRooms[i].x, sFacilityRooms[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 11 -> 12: nine old Johto rooms took Emerald's and FireRed's rooms
+// (porting/crystal_art/johto_house.py). A save made inside one of them
+// continues on its door mat.
+static void MigrateFromFormat11(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sJohtoHouses[] = {
+        {MAP_VIOLET_CITY_HOUSE1, 4, 8},
+        {MAP_VIOLET_CITY_HOUSE2, 4, 8},
+        {MAP_ECRUTEAK_ITEMFINDER_HOUSE, 4, 8},
+        {MAP_ECRUTEAK_LUGIA_SPEECH_HOUSE, 4, 8},
+        {MAP_AZALEA_TOWN_KURTS_HOUSE, 7, 7},
+        {MAP_MAHOGANY_MART_1F, 3, 7},
+        {MAP_MOUNT_MOON_GIFT_SHOP, 3, 7},
+        {MAP_ROUTE_39_BARN, 4, 7},
+        {MAP_DANCE_THEATER, 7, 13},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJohtoHouses); i++)
+    {
+        if (sJohtoHouses[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sJohtoHouses[i].x, sJohtoHouses[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 12 -> 13: Ecruteak's Tin Tower entrance, the Wise Trio's room and
+// the Dragon Shrine took the rooms of Emerald's Battle Arena
+// (porting/crystal_art/johto_house.py). A save made inside one of them
+// continues just inside its way in.
+static void MigrateFromFormat12(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sArenaRooms[] = {
+        {MAP_ECRUTEAK_TIN_TOWER_ENTRANCE, 9, 13},
+        {MAP_WISE_TRIOS_ROOM, 0, 6},
+        {MAP_DRAGON_SHRINE, 7, 12},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sArenaRooms); i++)
+    {
+        if (sArenaRooms[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sArenaRooms[i].x, sArenaRooms[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 13 -> 14. The player's house was rebuilt on FireRed's house
+// (porting/crystal_art/frlg_house.py). A save made inside it continues at
+// the floor's warp 0, as a fresh walk in: downstairs the door mat, in the
+// bedroom the top of the stairs (as if just come up them). The bedroom's
+// decorations are drawn from their vars on every load, wherever they are.
+static void MigrateFromFormat13(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F, MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 14 -> 15. The Fast Ship (both decks, the cabins) was rebuilt from
+// FireRed's S.S. Anne (porting/crystal_art/frlg_ship.py) and both Magnet
+// Train stations moved to Emerald's Cable Car station (emerald_station.py).
+// A save made inside one continues in the same part of it: the first row
+// whose corner the saved square is at or beyond (x >= fromX, y >= fromY).
+// - 1F: the main deck below the sailor at the gangway door; the captain's
+//   corridor (Crystal's bottom left corner, reached through B1F only) below
+//   the captain's door.
+// - B1F: the right leg below the sailor on duty, where a player who has not
+//   found his lazy mate yet is kept, beside the right stairs above him; the
+//   left leg beside the left stairs; the rest in the corridor.
+// - The cabins, three to a map one above the other: just inside the door or
+//   on the mat of the cabin the player stood in.
+// - The stations: in the hall, above the mat.
+static void MigrateFromFormat14(void)
+{
+    static const struct { u16 map; s8 fromX; s8 fromY; s8 x; s8 y; } sRebuiltShip[] = {
+        {MAP_FAST_SHIP_1F, 8, 0, 27, 3},
+        {MAP_FAST_SHIP_1F, 0, 10, 3, 18},
+        {MAP_FAST_SHIP_1F, 0, 0, 27, 3},
+        {MAP_FAST_SHIP_B1F, 30, 7, 35, 5},
+        {MAP_FAST_SHIP_B1F, 6, 0, 20, 14},
+        {MAP_FAST_SHIP_B1F, 0, 0, 4, 14},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 22, 2, 28},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 10, 2, 15},
+        {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, 0, 0, 2, 2},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 22, 4, 34},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 10, 4, 20},
+        {MAP_FAST_SHIP_CABINS_SW_SSW_NW, 0, 0, 2, 2},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 22, 4, 36},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 10, 4, 21},
+        {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, 0, 0, 4, 7},
+        {MAP_GOLDENROD_CITY_MAGNET_TRAIN_STATION, 0, 0, 8, 10},
+        {MAP_SAFFRON_MAGNET_TRAIN_STATION, 0, 0, 8, 10},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y;
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltShip); i++)
+    {
+        if (sRebuiltShip[i].map == map && x >= sRebuiltShip[i].fromX && y >= sRebuiltShip[i].fromY)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sRebuiltShip[i].x, sRebuiltShip[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 15 -> 16. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
+// rebuilt with Emerald's Weather Institute
+// (porting/crystal_art/emerald_radio_tower.py). The plans are Crystal's, one
+// row further down (the back wall is two squares high now), so a save made
+// inside continues on the same square one row down. The few squares where
+// something solid stands now move one step aside:
+// - both receptions: the row above Crystal's counter is the wall behind the
+//   clerks now, so that row continues one row up, behind the wall;
+// - Goldenrod 1F: a bookshelf in the top left corner;
+// - 2F and 4F: the pillar at the studio booth's doorway;
+// - 3F: the partition that the card key barrier stands in.
+static void MigrateFromFormat15(void)
+{
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y + 1;
+
+    switch (map)
+    {
+    case MAP_RADIO_TOWER_1F:
+        if (x >= 4 && x <= 13 && y >= 5)
+            y = 4;
+        if (x <= 1 && y == 2)
+            x = 2;
+        break;
+    case MAP_LAV_RADIO_TOWER_1F:
+        if (x >= 4 && x <= 9 && y >= 5)
+            y = 4;
+        break;
+    case MAP_RADIO_TOWER_2F:
+    case MAP_RADIO_TOWER_4F:
+        if (x == 13 && (y == 4 || y == 5))
+            x = 12;
+        break;
+    case MAP_RADIO_TOWER_3F:
+        if (x == 14 && y >= 4 && y <= 6)
+            x = 13;
+        break;
+    case MAP_RADIO_TOWER_5F:
+        break;
+    default:
+        return;
+    }
+    SetContinueGameWarp(mapGroup, mapNum, -1, x, y);
+    SetContinueGameWarpStatus();
+}
+
+// Format 16 -> 17: Johto's gyms were redrawn. Mahogany, Ecruteak, Cianwood
 // and Blackthorn keep Crystal's floor plan inside Emerald's or FireRed's gym
 // walls, which moved every square of the room (porting/crystal_art/
 // johto_gym.py); Violet, Azalea and Goldenrod use CrystalDust's rooms
 // (crystaldust_gym.py). A save made inside one continues on its entrance
 // mat (Blackthorn's upper floor: at the top of its first ladder). Olivine's
 // room kept its squares and needs nothing.
-static void MigrateFromFormat10(void)
+static void MigrateFromFormat16(void)
 {
     static const u16 sJohtoGyms[] = {
         MAP_VIOLET_CITY_GYM, MAP_AZALEA_TOWN_GYM, MAP_GOLDENROD_CITY_GYM, MAP_ECRUTEAK_GYM,
@@ -479,6 +706,24 @@ void MigrateSaveData(void)
             break;
         case 10:
             MigrateFromFormat10();
+            break;
+        case 11:
+            MigrateFromFormat11();
+            break;
+        case 12:
+            MigrateFromFormat12();
+            break;
+        case 13:
+            MigrateFromFormat13();
+            break;
+        case 14:
+            MigrateFromFormat14();
+            break;
+        case 15:
+            MigrateFromFormat15();
+            break;
+        case 16:
+            MigrateFromFormat16();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

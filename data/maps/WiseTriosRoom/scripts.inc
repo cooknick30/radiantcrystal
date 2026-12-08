@@ -69,7 +69,9 @@ WiseTriosRoom_TrainerSageMasa_Script::
 
 
 WiseTriosRoom_TrainerSageKoji::
-	trainerbattle_single TRAINER_SAGE_KOJI, WiseTriosRoom_SageKojiSeenText, WiseTriosRoom_SageKojiBeatenText
+	@ Crystal runs Koji's script straight after the battle (no endifjustbattled):
+	@ he steps aside there and then, not when he is spoken to again
+	trainerbattle_single TRAINER_SAGE_KOJI, WiseTriosRoom_SageKojiSeenText, WiseTriosRoom_SageKojiBeatenText, WiseTriosRoom_TrainerSageKoji_Script
 	goto WiseTriosRoom_TrainerSageKoji_Script
 
 

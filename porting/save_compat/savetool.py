@@ -259,7 +259,8 @@ def make(name, options=()):
     e.quit()
     if not save_ok(sav):
         fail('no valid save data was written')
-    if state['map'] == [1, 1] or len(state['party']) < 3:
+    # (map 1.1 is the player's room, where a new game starts)
+    if (state['map'] == [1, 1] and where != 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F') or len(state['party']) < 3:
         fail('fixture setup did not take: %s' % state)
     shutil.copy(sav, os.path.join(FIXTURES, name + '.sav'))
     meta = dict(name=name, made_from=git_rev(ROMDIR), emulator=os.environ.get('EMU_HOST', 'h'),
@@ -401,7 +402,53 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         for room in maps_on(('gTileset_EmeraldBattleTower',), 0):
             rooms[room] = (6, 6)
     if fmt < 11:
-        # format 11: Johto's gyms continue at their warp 0 (MigrateFromFormat10's table)
+        # format 11: seven work rooms continue just inside their way in
+        # (MigrateFromFormat10's table); the Underground Path beside the
+        # stairs of the half the save was made in
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+
+        def room(mid):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            return int(group), int(num)
+        table = src[src.index('sFacilityRooms[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            rooms[room(mid)] = (int(x), int(y))
+        rooms[room('MAP_UNDERGROUND_PATH')] = (3, 3) if pos[1] < 14 else (4, 25)
+    if fmt < 12:
+        # format 12: nine old Johto rooms continue on their door mat
+        # (MigrateFromFormat11's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sJohtoHouses[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
+    if fmt < 13:
+        # format 13: the Tin Tower entrance, the Wise Trio's room and the
+        # Dragon Shrine continue just inside their way in (MigrateFromFormat12's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sArenaRooms[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
+    if fmt < 14:
+        # format 14: the player's house continues at its warp 0 (downstairs the
+        # door mat, in the bedroom the top of the stairs)
+        rooms.update(maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0))
+    if fmt < 15:
+        # format 15: the Fast Ship and the Magnet Train stations continue in
+        # the part of the room the save stood in (MigrateFromFormat14's table)
+        rooms.update(ship(pos))
+    if fmt < 16:
+        # format 16: the Radio Towers continue on the same square one row down
+        rooms.update(radio(pos))
+    if fmt < 17:
+        # format 17: Johto's gyms continue at their warp 0 (MigrateFromFormat16's table)
         repo = os.path.join(HERE, '..', '..')
         src = open(os.path.join(repo, 'src/game_build.c')).read()
         groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
@@ -411,6 +458,46 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
             m = next(json.load(open(f)) for f in glob.glob(os.path.join(repo, 'data/maps/*/map.json'))
                      if json.load(open(f))['id'] == mid)
             rooms[(int(group), int(num))] = (m['warp_events'][0]['x'], m['warp_events'][0]['y'])
+    return rooms
+
+
+def radio(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
+    Radio Tower floors continues (MigrateFromFormat15: one row down, and one
+    step aside where something solid stands now)."""
+    repo = os.path.join(HERE, '..', '..')
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    rooms = {}
+    for mid in ['MAP_RADIO_TOWER_%dF' % n for n in range(1, 6)] + ['MAP_LAV_RADIO_TOWER_1F']:
+        x, y = pos[0], pos[1] + 1
+        if mid.endswith('TOWER_1F') and 4 <= x <= (9 if 'LAV' in mid else 13) and y >= 5:
+            y = 4
+        if mid == 'MAP_RADIO_TOWER_1F' and x <= 1 and y == 2:
+            x = 2
+        if mid in ('MAP_RADIO_TOWER_2F', 'MAP_RADIO_TOWER_4F') and x == 13 and y in (4, 5):
+            x = 12
+        if mid == 'MAP_RADIO_TOWER_3F' and x == 14 and 4 <= y <= 6:
+            x = 13
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        rooms[(int(group), int(num))] = (x, y)
+    return rooms
+
+
+def ship(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
+    Fast Ship rooms and stations continues, from MigrateFromFormat14's table
+    (the first row of a map whose corner pos is at or beyond)."""
+    repo = os.path.join(HERE, '..', '..')
+    src = open(os.path.join(repo, 'src/game_build.c')).read()
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+    table = src[src.index('sRebuiltShip[] = {'):]
+    rooms = {}
+    for mid, x0, y0, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+), (\d+), (\d+)\},', table[:table.index('};')]):
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        key = (int(group), int(num))
+        if key not in rooms and pos[0] >= int(x0) and pos[1] >= int(y0):
+            rooms[key] = (int(x), int(y))
+    assert len(rooms) == 7
     return rooms
 
 

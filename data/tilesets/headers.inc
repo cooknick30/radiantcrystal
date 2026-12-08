@@ -1326,6 +1326,66 @@ gTileset_FrlgSafariOffice::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgShip::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgShip
+	.4byte gTilesetPalettes_FrlgShip
+	.4byte gMetatiles_FrlgShip
+	.4byte gMetatileAttributes_FrlgShip
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldStation::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldStation
+	.4byte gTilesetPalettes_EmeraldStation
+	.4byte gMetatiles_EmeraldStation
+	.4byte gMetatileAttributes_EmeraldStation
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldRadioTower::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldRadioTower
+	.4byte gTilesetPalettes_EmeraldRadioTower
+	.4byte gMetatiles_EmeraldRadioTower
+	.4byte gMetatileAttributes_EmeraldRadioTower
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgPlayersHouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPlayersHouse
+	.4byte gTilesetPalettes_FrlgPlayersHouse
+	.4byte gMetatiles_FrlgPlayersHouse
+	.4byte gMetatileAttributes_FrlgPlayersHouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgPlayersRoom::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPlayersRoom
+	.4byte gTilesetPalettes_FrlgPlayersRoom
+	.4byte gMetatiles_FrlgPlayersRoom
+	.4byte gMetatileAttributes_FrlgPlayersRoom
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_EmeraldBattleTower::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset
@@ -1334,6 +1394,138 @@ gTileset_EmeraldBattleTower::
 	.4byte gTilesetPalettes_EmeraldBattleTower
 	.4byte gMetatiles_EmeraldBattleTower
 	.4byte gMetatileAttributes_EmeraldBattleTower
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgSeaCottage::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgSeaCottage
+	.4byte gTilesetPalettes_FrlgSeaCottage
+	.4byte gMetatiles_FrlgSeaCottage
+	.4byte gMetatileAttributes_FrlgSeaCottage
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgResearchRoom::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgResearchRoom
+	.4byte gTilesetPalettes_FrlgResearchRoom
+	.4byte gMetatiles_FrlgResearchRoom
+	.4byte gMetatileAttributes_FrlgResearchRoom
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgUndergroundPath::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgUndergroundPath
+	.4byte gTilesetPalettes_FrlgUndergroundPath
+	.4byte gMetatiles_FrlgUndergroundPath
+	.4byte gMetatileAttributes_FrlgUndergroundPath
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgSilphCo::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgSilphCo
+	.4byte gTilesetPalettes_FrlgSilphCo
+	.4byte gMetatiles_FrlgSilphCo
+	.4byte gMetatileAttributes_FrlgSilphCo
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldSchool::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldSchool
+	.4byte gTilesetPalettes_EmeraldSchool
+	.4byte gMetatiles_EmeraldSchool
+	.4byte gMetatileAttributes_EmeraldSchool
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldEventsHouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldEventsHouse
+	.4byte gTilesetPalettes_EmeraldEventsHouse
+	.4byte gMetatiles_EmeraldEventsHouse
+	.4byte gMetatileAttributes_EmeraldEventsHouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldSpaceCenter::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldSpaceCenter
+	.4byte gTilesetPalettes_EmeraldSpaceCenter
+	.4byte gMetatiles_EmeraldSpaceCenter
+	.4byte gMetatileAttributes_EmeraldSpaceCenter
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldTatamiHouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldTatamiHouse
+	.4byte gTilesetPalettes_EmeraldTatamiHouse
+	.4byte gMetatiles_EmeraldTatamiHouse
+	.4byte gMetatileAttributes_EmeraldTatamiHouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldHerbShop::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldHerbShop
+	.4byte gTilesetPalettes_EmeraldHerbShop
+	.4byte gMetatiles_EmeraldHerbShop
+	.4byte gMetatileAttributes_EmeraldHerbShop
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgDayCare::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgDayCare
+	.4byte gTilesetPalettes_FrlgDayCare
+	.4byte gMetatiles_FrlgDayCare
+	.4byte gMetatileAttributes_FrlgDayCare
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldArena::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldArena
+	.4byte gTilesetPalettes_EmeraldArena
+	.4byte gMetatiles_EmeraldArena
+	.4byte gMetatileAttributes_EmeraldArena
 	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
 

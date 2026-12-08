@@ -53,8 +53,6 @@ RuinsOfAlphResearchCenterGetUnownDexScript::
 
 RuinsOfAlphResearchCenterApproachesComputerMovement:
 	walk_up
-	walk_up
-	walk_left
 	face_up
 	step_end
 
@@ -76,7 +74,7 @@ RuinsOfAlphResearchCenterScientistCallback_Callback::
 	end
 
 RuinsOfAlphResearchCenterScientistCallback_ShowScientist_Callback::
-	setobjectxyperm 3, 3, 7
+	setobjectxyperm 3, 7, 8
 	clearflag FLAG_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
 	end
 

@@ -142,9 +142,9 @@ def newgame(e):
     """Fresh game: the player's room, down to Mom (Pokégear)."""
     e.ls(OW_STATE); e.f(5)
     at(e, 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F')
-    enter(e, 7, 0, 'UP')
+    enter(e, 11, 2, 'LEFT')     # FireRed's room: the stairs are stepped onto from their right
     at(e, 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F')
-    walkto(e, 8, 4)   # Mom's scene
+    walkto(e, 9, 2)   # Mom's scene: the first step off the stairs
     if busy(e):
         scene(e)
     check(flag(e, 'FLAG_SYS_POKEGEAR_GET'), 'Mom gave the Pokégear')
@@ -152,7 +152,7 @@ def newgame(e):
 
 @step
 def starter(e):
-    enter(e, 7, 7, 'DOWN')
+    enter(e, 4, 8, 'DOWN')
     at(e, 'MAP_NEW_BARK_TOWN')
     enter(e, 6, 3, 'UP')
     at(e, 'MAP_NEW_BARK_TOWN_PROFESSOR_ELMS_LAB')

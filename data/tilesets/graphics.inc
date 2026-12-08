@@ -2460,6 +2460,106 @@ gTilesetPalettes_FrlgSafariOffice::
 	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgShip::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_ship/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_ship/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_ship/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_ship/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_ship/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_ship/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldStation::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_station/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_station/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_station/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_station/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_station/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_station/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldRadioTower::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_radio_tower/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_radio_tower/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_radio_tower/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_radio_tower/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_radio_tower/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_radio_tower/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPlayersHouse::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_house/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPlayersRoom::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_players_room/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/tiles.4bpp.lz"
 
@@ -2478,6 +2578,226 @@ gTilesetPalettes_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/palettes/10.gbapal"
 	.incbin "data/tilesets/secondary/emerald_battle_tower/palettes/11.gbapal"
 	.incbin "data/tilesets/secondary/emerald_battle_tower/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgSeaCottage::
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgSeaCottage::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgResearchRoom::
+	.incbin "data/tilesets/secondary/frlg_research_room/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgResearchRoom::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_research_room/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_research_room/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_research_room/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_research_room/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_research_room/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_research_room/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgUndergroundPath::
+	.incbin "data/tilesets/secondary/frlg_underground_path/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgUndergroundPath::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_underground_path/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_underground_path/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_underground_path/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_underground_path/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_underground_path/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_underground_path/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgSilphCo::
+	.incbin "data/tilesets/secondary/frlg_silph_co/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgSilphCo::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_silph_co/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_silph_co/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_silph_co/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_silph_co/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_silph_co/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_silph_co/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldSchool::
+	.incbin "data/tilesets/secondary/emerald_school/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldSchool::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_school/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_school/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_school/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_school/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_school/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_school/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldEventsHouse::
+	.incbin "data/tilesets/secondary/emerald_events_house/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldEventsHouse::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_events_house/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_events_house/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_events_house/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_events_house/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_events_house/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_events_house/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldSpaceCenter::
+	.incbin "data/tilesets/secondary/emerald_space_center/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldSpaceCenter::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_space_center/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_space_center/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_space_center/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_space_center/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_space_center/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_space_center/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldTatamiHouse::
+	.incbin "data/tilesets/secondary/emerald_tatami_house/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldTatamiHouse::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_tatami_house/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_tatami_house/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_tatami_house/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_tatami_house/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_tatami_house/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_tatami_house/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldHerbShop::
+	.incbin "data/tilesets/secondary/emerald_herb_shop/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldHerbShop::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_herb_shop/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_herb_shop/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_herb_shop/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_herb_shop/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_herb_shop/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_herb_shop/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgDayCare::
+	.incbin "data/tilesets/secondary/frlg_day_care/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgDayCare::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_day_care/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_day_care/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_day_care/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_day_care/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_day_care/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_day_care/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_EmeraldArena::
+	.incbin "data/tilesets/secondary/emerald_arena/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_EmeraldArena::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/emerald_arena/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/emerald_arena/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/emerald_arena/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/emerald_arena/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/emerald_arena/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/emerald_arena/palettes/12.gbapal"
 
 	.align 2
 gTilesetTiles_CrystalTraditionalHouseIn::

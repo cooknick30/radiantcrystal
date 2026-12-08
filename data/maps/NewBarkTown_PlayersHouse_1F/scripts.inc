@@ -151,16 +151,17 @@ PlayersHouse1F_MeetMomScript_FinishPhone::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	goto_if_set FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, PlayersHouse1F_MeetMomScript_FromRight
 	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_2, PlayersHouse1F_MeetMomScript_FromLeft
 	goto PlayersHouse1F_MeetMomScript_Finish
 
 
 
+@ FireRed's room: Mom walks from her chair (8,4) to the square below the
+@ foot of the stairs (9,3), where the player stands above her (9,2, the "left"
+@ script) or right of her (10,3), and back again. (Crystal: one step from her
+@ chair to the player beside the table.)
 PlayersHouse1F_MeetMomScript_FromRight::
-	applymovement 1, PlayersHouse1F_MomTurnsBackMovement
-	waitmovement 0
-	goto PlayersHouse1F_MeetMomScript_Finish
+	goto PlayersHouse1F_MeetMomScript_FromLeft
 
 PlayersHouse1F_MeetMomScript_FromLeft::
 	applymovement 1, PlayersHouse1F_MomWalksBackMovement
@@ -173,11 +174,8 @@ PlayersHouse1F_MeetMomScript_Finish::
 	releaseall
 	end
 
-PlayersHouse1F_MomTurnsBackMovement:
-	face_left
-	step_end
-
 PlayersHouse1F_MomWalksBackMovement:
+	walk_slow_down
 	walk_slow_left
 	step_end
 
@@ -235,23 +233,27 @@ PlayersHouse1F_MeetMomRightScript::
 	playbgm MUS_MOMS_THEME, FALSE
 	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
-	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	goto_if_unset FLAG_TEMPORARY_UNTIL_MAP_RELOAD_1, PlayersHouse1F_MeetMomRightScript_OnRight
-	applymovement 1, PlayersHouse1F_MomTurnsTowardPlayerMovement
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_SOUTH
+	applymovement 1, PlayersHouse1F_MomWalksUpToPlayerMovement
 	waitmovement 0
 	goto PlayersHouse1F_MeetMomScript
 
 PlayersHouse1F_MeetMomRightScript_OnRight::
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	applymovement 1, PlayersHouse1F_MomWalksToPlayerMovement
 	waitmovement 0
 	goto PlayersHouse1F_MeetMomScript
 
-PlayersHouse1F_MomTurnsTowardPlayerMovement:
-	face_right
+PlayersHouse1F_MomWalksUpToPlayerMovement:
+	walk_slow_right
+	walk_slow_up
 	step_end
 
 PlayersHouse1F_MomWalksToPlayerMovement:
 	walk_slow_right
+	walk_slow_up
+	face_right
 	step_end
 
 PlayersHouse1F_TimeOfDayObjects::

@@ -23,14 +23,7 @@ RadioTower3FCardKeyShutterCallback_Callback::
 	end
 
 RadioTower3FCardKeyShutterCallback_Change_Callback::
-	setmetatile 14, 2, 687, TRUE
-	setmetatile 15, 2, 642, TRUE
-	setmetatile 14, 3, 689, FALSE
-	setmetatile 15, 3, 641, FALSE
-	setmetatile 14, 4, 641, FALSE
-	setmetatile 15, 4, 641, FALSE
-	setmetatile 14, 5, 641, FALSE
-	setmetatile 15, 5, 641, FALSE
+	setmetatile 14, 5, 685, FALSE
 	end
 
 RadioTower3FGymGuideScript::
@@ -167,11 +160,11 @@ RadioTower3F_TrainerScientistMarc_Script::
 
 
 RadioTower3F_CardKeySlotScript::
+	goto_if_set FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER, RadioTower3F_CardKeySlotScript_Open
 	lockall
 	message RadioTower3FCardKeySlotText
 	waitmessage
 	waitbuttonpress
-	goto_if_set FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER, RadioTower3F_CardKeySlotScript_UsedCardKey
 	checkitem ITEM_CARD_KEY, 1
 	compare VAR_RESULT, FALSE
 	goto_if_ne RadioTower3F_CardKeySlotScript_HaveCardKey
@@ -183,20 +176,16 @@ RadioTower3F_CardKeySlotScript_UsedCardKey::
 	releaseall
 	end
 
+RadioTower3F_CardKeySlotScript_Open::
+	end
+
 RadioTower3F_CardKeySlotScript_HaveCardKey::
 	message RadioTower3F_InsertedTheCardKeyText
 	waitmessage
 	waitbuttonpress
 	setflag FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER
 	playse SE_DOOR
-	setmetatile 14, 2, 687, TRUE
-	setmetatile 15, 2, 642, TRUE
-	setmetatile 14, 3, 689, FALSE
-	setmetatile 15, 3, 641, FALSE
-	setmetatile 14, 4, 641, FALSE
-	setmetatile 15, 4, 641, FALSE
-	setmetatile 14, 5, 641, FALSE
-	setmetatile 15, 5, 641, FALSE
+	setmetatile 14, 5, 685, FALSE
 	special DrawWholeMapView
 	closemessage
 	waitse

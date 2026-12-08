@@ -124,7 +124,7 @@ EcruteakTinTowerEntranceSageBlocksLeft::
 	goto_if_set FLAG_RANG_CLEAR_BELL_2, EcruteakTinTowerEntranceAlreadyBlocked
 	applymovement 2, EcruteakTinTowerEntranceSageBlocksLeftMovement
 	waitmovement 0
-	setobjectxyperm 1, 4, 6
+	setobjectxyperm 1, 4, 3
 	clearflag FLAG_RANG_CLEAR_BELL_1
 	addobject 1
 	delay 10
@@ -138,9 +138,9 @@ EcruteakTinTowerEntranceAlreadyBlocked::
 
 EcruteakTinTowerEntranceSageBlocksLeftMovement:
 	lock_facing_direction
-	walk_fast_left
+	walk_fast_up
 	unlock_facing_direction
-	face_down
+	face_left
 	step_end
 
 EcruteakTinTowerEntranceSageBlocksRight::
@@ -148,7 +148,7 @@ EcruteakTinTowerEntranceSageBlocksRight::
 	goto_if_set FLAG_RANG_CLEAR_BELL_1, EcruteakTinTowerEntranceAlreadyBlocked
 	applymovement 1, EcruteakTinTowerEntranceSageBlocksRightMovement
 	waitmovement 0
-	setobjectxyperm 2, 5, 6
+	setobjectxyperm 2, 4, 4
 	clearflag FLAG_RANG_CLEAR_BELL_2
 	addobject 2
 	delay 10
@@ -158,7 +158,7 @@ EcruteakTinTowerEntranceSageBlocksRight::
 
 EcruteakTinTowerEntranceSageBlocksRightMovement:
 	lock_facing_direction
-	walk_fast_right
+	walk_fast_down
 	unlock_facing_direction
-	face_down
+	face_left
 	step_end

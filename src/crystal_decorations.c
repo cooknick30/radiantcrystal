@@ -1,6 +1,6 @@
 // Crystal's room decorations (engine/overworld/decorations.asm): the PC's DECORATION menu,
 // the player's-room objects (console, two ornaments, big doll) and their descriptions.
-// The bed, carpet, plant and poster tiles are set by the map's generated scripts.
+// The bed, carpet, plant and poster squares are drawn by Crystal_SetUpRoomDecorations.
 #include "global.h"
 #include "crystal_decorations.h"
 #include "event_data.h"
@@ -389,15 +389,104 @@ void Crystal_ToggleDecorationsVisibility(void)
         FlagClear(FLAG_PLAYERS_ROOM_POSTER);
 }
 
-// ON_LOAD of the player's room. The big doll's object sits on the bottom-left of
-// the 2x2 tiles it covers (0,1)-(1,2); make the other two solid so the player
-// can't walk into it. A sign on (1,2) lets it be examined from either tile below.
-void Crystal_BlockBigDollTiles(void)
+// ON_LOAD of the player's room (FireRed's bedroom, porting/crystal_art/frlg_house.py):
+// draws the bed, carpet, plant and poster that are set up. The room as built
+// shows what a new game has: FireRed's bed (the Feathery Bed), FireRed's rug
+// with no carpet over it, the Town Map by the stairs and no plant. The
+// numbers are the ones frlg_house.py gives its decoration metatiles (ROOM).
+#define ROOM_FLOOR        0x300
+#define ROOM_FLOOR_SHADE  0x301   // along the left wall
+#define ROOM_WALL_TOP     0x302
+#define ROOM_WALL         0x303
+#define ROOM_BED          0x310   // + 9 * (pink, polkadot, Pikachu) + square
+#define ROOM_CARPET       0x330   // + 12 * (red, blue, yellow, green) + piece
+#define ROOM_POSTER       0x360   // + 2 * (Town Map, Pikachu, Clefairy, Jigglypuff): upper, lower
+#define ROOM_PLANT        0x368   // + 2 * (Magna, Tropic, Jumbo): top, pot
+
+#define BED_X     1
+#define BED_Y     4
+#define CARPET_X  4
+#define CARPET_Y  4
+#define POSTER_X  11
+#define POSTER_Y  0
+#define PLANT_X   11
+#define PLANT_Y   7
+#define BIG_DOLL_X 9    // its object: the bottom left of the 2x2 squares it covers
+#define BIG_DOLL_Y 6
+
+static void SetRoomMetatile(s16 x, s16 y, u16 metatileId, bool8 solid)
 {
+    MapGridSetMetatileIdAt(x + 7, y + 7, solid ? (metatileId | METATILE_COLLISION_MASK) : metatileId);
+}
+
+void Crystal_SetUpRoomDecorations(void)
+{
+    // the rug's pieces, as FireRed lays them under its TV (9) and the TV's
+    // stand (10), which are solid
+    static const u8 sCarpetPieces[4][5] =
+    {
+        {0, 1, 9, 1, 2},
+        {3, 4, 10, 4, 5},
+        {3, 4, 4, 4, 5},
+        {6, 7, 7, 7, 8},
+    };
+    u16 bed = VarGet(VAR_CRYSTAL_DECO_BED);
+    u16 carpet = VarGet(VAR_CRYSTAL_DECO_CARPET);
+    u16 plant = VarGet(VAR_CRYSTAL_DECO_PLANT);
+    u16 poster = VarGet(VAR_CRYSTAL_DECO_POSTER);
+    u8 x, y;
+
+    if (!FlagGet(FLAG_CRYSTAL_DECO_INITIALIZED))
+    {
+        // (a new game starts in this room before its decorations are set up)
+        if (bed == 0)
+            bed = CRYSTAL_DECO_FEATHERY_BED;
+        if (poster == 0)
+            poster = CRYSTAL_DECO_TOWN_MAP;
+    }
+
+    if (bed != CRYSTAL_DECO_FEATHERY_BED)
+    {
+        for (y = 0; y < 3; y++)
+        {
+            for (x = 0; x < 3; x++)
+            {
+                if (bed >= 3 && bed <= 5)   // only the foot's middle square is solid, as in FireRed
+                    SetRoomMetatile(BED_X + x, BED_Y + y, ROOM_BED + 9 * (bed - 3) + y * 3 + x, x == 1 && y == 2);
+                else
+                    SetRoomMetatile(BED_X + x, BED_Y + y, x == 0 ? ROOM_FLOOR_SHADE : ROOM_FLOOR, FALSE);
+            }
+        }
+    }
+    if (carpet >= 7 && carpet <= 10)
+    {
+        for (y = 0; y < 4; y++)
+            for (x = 0; x < 5; x++)
+                SetRoomMetatile(CARPET_X + x, CARPET_Y + y, ROOM_CARPET + 12 * (carpet - 7) + sCarpetPieces[y][x], sCarpetPieces[y][x] >= 9);
+    }
+    if (plant >= 12 && plant <= 14)
+    {
+        SetRoomMetatile(PLANT_X, PLANT_Y, ROOM_PLANT + 2 * (plant - 12), TRUE);
+        SetRoomMetatile(PLANT_X, PLANT_Y + 1, ROOM_PLANT + 2 * (plant - 12) + 1, TRUE);
+    }
+    if (poster >= 17 && poster <= 19)
+    {
+        SetRoomMetatile(POSTER_X, POSTER_Y, ROOM_POSTER + 2 * (poster - 16), TRUE);
+        SetRoomMetatile(POSTER_X, POSTER_Y + 1, ROOM_POSTER + 2 * (poster - 16) + 1, TRUE);
+    }
+    else if (poster != CRYSTAL_DECO_TOWN_MAP)
+    {
+        SetRoomMetatile(POSTER_X, POSTER_Y, ROOM_WALL_TOP, TRUE);
+        SetRoomMetatile(POSTER_X, POSTER_Y + 1, ROOM_WALL, TRUE);
+    }
+    // The big doll's object sits on the bottom left of the 2x2 squares it
+    // covers; the other three are solid while it is out. A sign on the bottom
+    // right one lets it be examined from either square below.
     if (!FlagGet(FLAG_PLAYERS_HOUSE_2F_BIG_DOLL))
     {
-        MapGridSetMetatileImpassabilityAt(1 + 7, 1 + 7, TRUE);
-        MapGridSetMetatileImpassabilityAt(1 + 7, 2 + 7, TRUE);
+        MapGridSetMetatileImpassabilityAt(BIG_DOLL_X + 7, BIG_DOLL_Y - 1 + 7, TRUE);
+        MapGridSetMetatileImpassabilityAt(BIG_DOLL_X + 1 + 7, BIG_DOLL_Y - 1 + 7, TRUE);
+        MapGridSetMetatileImpassabilityAt(BIG_DOLL_X + 1 + 7, BIG_DOLL_Y + 7, TRUE);
     }
 }
 

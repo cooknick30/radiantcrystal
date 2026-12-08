@@ -807,12 +807,140 @@ gMetatileAttributes_FrlgSafariOffice::
 	.incbin "data/tilesets/secondary/frlg_safari_office/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldStation::
+	.incbin "data/tilesets/secondary/emerald_station/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldRadioTower::
+	.incbin "data/tilesets/secondary/emerald_radio_tower/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/metatiles.bin"
 
 	.align 1
 gMetatileAttributes_EmeraldBattleTower::
 	.incbin "data/tilesets/secondary/emerald_battle_tower/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgSeaCottage::
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSeaCottage::
+	.incbin "data/tilesets/secondary/frlg_sea_cottage/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgResearchRoom::
+	.incbin "data/tilesets/secondary/frlg_research_room/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgResearchRoom::
+	.incbin "data/tilesets/secondary/frlg_research_room/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgUndergroundPath::
+	.incbin "data/tilesets/secondary/frlg_underground_path/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgUndergroundPath::
+	.incbin "data/tilesets/secondary/frlg_underground_path/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgSilphCo::
+	.incbin "data/tilesets/secondary/frlg_silph_co/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSilphCo::
+	.incbin "data/tilesets/secondary/frlg_silph_co/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldSchool::
+	.incbin "data/tilesets/secondary/emerald_school/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldSchool::
+	.incbin "data/tilesets/secondary/emerald_school/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldEventsHouse::
+	.incbin "data/tilesets/secondary/emerald_events_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldEventsHouse::
+	.incbin "data/tilesets/secondary/emerald_events_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldSpaceCenter::
+	.incbin "data/tilesets/secondary/emerald_space_center/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldSpaceCenter::
+	.incbin "data/tilesets/secondary/emerald_space_center/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldTatamiHouse::
+	.incbin "data/tilesets/secondary/emerald_tatami_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldTatamiHouse::
+	.incbin "data/tilesets/secondary/emerald_tatami_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldHerbShop::
+	.incbin "data/tilesets/secondary/emerald_herb_shop/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldHerbShop::
+	.incbin "data/tilesets/secondary/emerald_herb_shop/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgDayCare::
+	.incbin "data/tilesets/secondary/frlg_day_care/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgDayCare::
+	.incbin "data/tilesets/secondary/frlg_day_care/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldArena::
+	.incbin "data/tilesets/secondary/emerald_arena/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldArena::
+	.incbin "data/tilesets/secondary/emerald_arena/metatile_attributes.bin"
 
 	.align 1
 gMetatiles_CrystalTraditionalHouseIn::

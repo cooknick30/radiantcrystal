@@ -24,8 +24,10 @@ warps sit on FireRed's one mat square, as the Marts' do.
 Scenes that walk somebody (the Route 43 toll, the restless forest, the
 badge check, the bicycle checks) are redrawn by hand in each map's scripts.
 
-The two National Park gates stay Crystal's rooms for now (the Bug-Catching
-Contest's scenes are tied to their floor).
+The two National Park gates are FireRed's rooms as well: park_east_west() and
+park_north_south() place the Bug-Catching Contest's officers and the ten
+contestants who wait for the results; the walks of its scenes are in the two
+maps' scripts and in data/scripts (the contest ends on Route 36's park mat).
 
 rebuild.py leaves these layouts alone. Run this after changing anything here:
 
@@ -204,6 +206,80 @@ def victory_road(m):
     check['x'], check['y'] = 7, 2       # the square in front of the door
 
 
+# ---- the National Park's two gates ------------------------------------------------
+# Route 36's (crossed left to right). Crystal: the park's mats (0,4) (0,5) with
+# the contest day's officer above them (0,3), the everyday officer inside the
+# counter (3,2) (he also reads out the results), the ten contestants in rows
+# 5-7 looking up at him, the walkway (row 4) free in front of them, the
+# contest's notice on the back wall (6,0).
+# FireRed: the park's mat (1,5) with the contest day's officer above it (1,4),
+# the everyday officer in the guard's place (6,2), the contestants on rows 5-6
+# in front of his counter, row 4 free between them and the counter (the way
+# from mat to mat, and where the officer is spoken to), the notice on the
+# counter two squares from him (9,3): FireRed's back wall is behind the counter.
+# The player joins the contestants on (2,6): the contest sets him down on the
+# park's mat (1,5), and both of Crystal's walks from there end on that square.
+PARK_36 = 'Route36_NationalParkGatehouse'
+PARK_36_OBJECTS = {     # by script: square, facing
+    'Route36NationalParkGate_Route36OfficerScriptContest': (1, 4),
+    'Route36NationalParkGateOfficerScript': (6, 2),
+    'Route36NationalParkGate_BugCatchingContestant1BScript': (3, 5),
+    'Route36NationalParkGate_BugCatchingContestant2BScript': (5, 5),
+    'Route36NationalParkGate_BugCatchingContestant3BScript': (3, 6),
+    'Route36NationalParkGate_BugCatchingContestant4BScript': (7, 5),
+    'Route36NationalParkGate_BugCatchingContestant5BScript': (9, 5),
+    'Route36NationalParkGate_BugCatchingContestant6BScript': (6, 6),
+    'Route36NationalParkGate_BugCatchingContestant7BScript': (4, 6),
+    'Route36NationalParkGate_BugCatchingContestant8BScript': (9, 6),
+    'Route36NationalParkGate_BugCatchingContestant9BScript': (10, 6),
+    'Route36NationalParkGate_BugCatchingContestant10BScript': (7, 6),
+}
+
+
+def park_east_west(m):
+    assert len(m['object_events']) == len(PARK_36_OBJECTS)
+    for o in m['object_events']:
+        o['x'], o['y'] = PARK_36_OBJECTS[o['script']]
+    for w in m['warp_events']:
+        assert w['x'] in (0, 9) and w['y'] in (4, 5)
+        w['x'], w['y'] = (1 if w['x'] == 0 else 11), 5
+    (sign,) = m['bg_events']
+    assert (sign['x'], sign['y']) == (6, 0)
+    sign['x'], sign['y'] = 9, 3
+    assert not m.get('coord_events')
+
+
+# Route 35's (crossed top to bottom). Crystal: the park's mats (3,0) (4,0) with
+# the contest day's officer beside the square below them (2,1), the everyday
+# officer behind the left counter (0,3), a boy pacing on the floor (6,5), the
+# contest's notice on the back wall right of the mats (5,0).
+# FireRed: the park's door (4,1), with the contest day's officer beside the
+# square below it (3,2): Crystal's walks to and from the mats fit the door
+# unchanged (a contestant who comes back early is met in the doorway and
+# steps down beside the officer); the everyday officer behind
+# the left counter (1,4); the boy in the lane; the notice on the back wall
+# right of the door (5,1).
+PARK_35 = 'Route35_NationalParkGatehouse'
+PARK_35_OBJECTS = {
+    'Route35NationalParkGate_Route35OfficerScriptContest': (3, 2),
+    'Route35NationalParkGateYoungsterScript': (5, 6),
+    'Route35NationalParkGateOfficerScript': (1, 4),
+}
+
+
+def park_north_south(m):
+    assert len(m['object_events']) == len(PARK_35_OBJECTS)
+    for o in m['object_events']:
+        o['x'], o['y'] = PARK_35_OBJECTS[o['script']]
+    for w in m['warp_events']:
+        assert w['x'] in (3, 4) and w['y'] in (0, 7)
+        w['x'], w['y'] = 4, (1 if w['y'] == 0 else 9)
+    (sign,) = m['bg_events']
+    assert (sign['x'], sign['y']) == (5, 0)
+    sign['x'], sign['y'] = 5, 1
+    assert not m.get('coord_events')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--firered', default='../pokefirered')
@@ -220,7 +296,8 @@ def main():
     pc.ESCALATOR, pc.BEHAVIOURS = [], BEHAVIOURS
     pc.build(repo, fr, ours, primary, TILESET, CAMEL, 'CrystalGateIn',
              [(FR_EAST_WEST, EAST_WEST, east_west), (FR_NORTH_SOUTH, NORTH_SOUTH, north_south),
-              (FR_UNDERGROUND, UNDERGROUND, underground), (VICTORY_ROAD, ['VictoryRoadGate'], victory_road)])
+              (FR_UNDERGROUND, UNDERGROUND, underground), (VICTORY_ROAD, ['VictoryRoadGate'], victory_road),
+              (FR_EAST_WEST, [PARK_36], park_east_west), (FR_NORTH_SOUTH, [PARK_35], park_north_south)])
 
 
 if __name__ == '__main__':

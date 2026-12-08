@@ -435,6 +435,16 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
             num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
             rooms[(int(group), int(num))] = (int(x), int(y))
+    if fmt < 14:
+        # format 14: the National Park's two gates continue on their mat to
+        # the route (MigrateFromFormat13's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sParkGates[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
     return rooms
 
 

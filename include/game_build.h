@@ -63,12 +63,15 @@
 //  13: Ecruteak's Tin Tower entrance, the Wise Trio's room and the Dragon
 //      Shrine moved to the rooms of Emerald's Battle Arena; a save made
 //      inside one continues just inside its way in
+//  14: the National Park's two gates moved to FireRed's gate rooms
+//      (frlg_gate.py); a save made inside one continues on its mat to the
+//      route
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 13
+#define SAVE_FORMAT_VERSION 14
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

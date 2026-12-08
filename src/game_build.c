@@ -509,6 +509,31 @@ static void MigrateFromFormat12(void)
     }
 }
 
+// Format 13 -> 14: the National Park's two gates took FireRed's gate rooms
+// (porting/crystal_art/frlg_gate.py). A save made inside one continues on its
+// mat to the route.
+static void MigrateFromFormat13(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sParkGates[] = {
+        {MAP_ROUTE35_NATIONAL_PARK_GATEHOUSE, 4, 9},
+        {MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 11, 5},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sParkGates); i++)
+    {
+        if (sParkGates[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sParkGates[i].x, sParkGates[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -555,6 +580,9 @@ void MigrateSaveData(void)
             break;
         case 12:
             MigrateFromFormat12();
+            break;
+        case 13:
+            MigrateFromFormat13();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

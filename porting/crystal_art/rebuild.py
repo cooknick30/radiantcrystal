@@ -54,6 +54,9 @@ FROZEN |= {'crystal_lighthouse_in'}
 # Both Radio Towers left crystal_radio_tower_in for Emerald's Weather
 # Institute (emerald_radio_tower.py), whose wall signs are still its plaque.
 FROZEN |= {'crystal_radio_tower_in'}
+# The Seafoam Gym and the PokéCom Center's admin room were the last rooms on
+# these two (small_rooms.py took them, and the port passages).
+FROZEN |= {'crystal_cave_in', 'crystal_pokecom_center_in'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

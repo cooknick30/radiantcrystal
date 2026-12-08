@@ -458,7 +458,28 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
             m = next(json.load(open(f)) for f in glob.glob(os.path.join(repo, 'data/maps/*/map.json'))
                      if json.load(open(f))['id'] == mid)
             rooms[(int(group), int(num))] = (m['warp_events'][0]['x'], m['warp_events'][0]['y'])
+    if fmt < 18:
+        # format 18: the Seafoam Gym, the port passages and the PokéCom Center's
+        # admin room (MigrateFromFormat17)
+        rooms.update(small_rooms(pos))
     return rooms
+
+
+def small_rooms(pos):
+    """{(map group, map num): (x, y)}: where a save made at pos in the Seafoam
+    Gym, a port passage or the PokéCom Center's admin room continues
+    (MigrateFromFormat17)."""
+    repo = os.path.join(HERE, '..', '..')
+    groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+
+    def room(mid):
+        num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+        return int(group), int(num)
+    x, y = pos
+    passage = (22, 2) if x >= 12 else (3, 3) if y < 9 else (4, 15)
+    return {room('MAP_SEAFOAM_GYM'): (x + 1, y + 1),
+            room('MAP_OLIVINE_PORT_PASSAGE'): passage, room('MAP_VERMILION_PORT_PASSAGE'): passage,
+            room('MAP_GOLDENROD_CITY_POKECOM_CENTER_ADMIN_ROOM'): (7, 8)}
 
 
 def radio(pos):

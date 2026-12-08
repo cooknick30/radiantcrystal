@@ -666,6 +666,51 @@ static void MigrateFromFormat16(void)
     }
 }
 
+// Format 17 -> 18: the last small rooms moved to FireRed's rooms
+// (porting/crystal_art/small_rooms.py). The Seafoam Gym kept Crystal's floor
+// plan inside FireRed's cave wall, one square further right and down: a save
+// continues on the same square. The two port passages are FireRed's
+// Underground Path rooms: a save continues under the city's door, or beside
+// the stairs of the half of the corridor it was made in. The PokéCom
+// Center's admin room is FireRed's Cinnabar lab room: a save continues just
+// inside its door.
+static void MigrateFromFormat17(void)
+{
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    s16 x = gSaveBlock1Ptr->pos.x;
+    s16 y = gSaveBlock1Ptr->pos.y;
+
+    if (map == MAP_SEAFOAM_GYM)
+    {
+        x += 1;
+        y += 1;
+    }
+    else if (map == MAP_OLIVINE_PORT_PASSAGE || map == MAP_VERMILION_PORT_PASSAGE)
+    {
+        // Crystal's map: the room on the right (x 13..18), the corridor on
+        // the left (x 1..4, y 1..15) with its stairs at (3,2) and (3,14)
+        if (x >= 12)
+            x = 22, y = 2;
+        else if (y < 9)
+            x = 3, y = 3;
+        else
+            x = 4, y = 15;
+    }
+    else if (map == MAP_GOLDENROD_CITY_POKECOM_CENTER_ADMIN_ROOM)
+    {
+        x = 7;
+        y = 8;
+    }
+    else
+    {
+        return;
+    }
+    SetContinueGameWarp(mapGroup, mapNum, -1, x, y);
+    SetContinueGameWarpStatus();
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -724,6 +769,9 @@ void MigrateSaveData(void)
             break;
         case 16:
             MigrateFromFormat16();
+            break;
+        case 17:
+            MigrateFromFormat17();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

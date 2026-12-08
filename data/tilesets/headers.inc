@@ -1182,6 +1182,42 @@ gTileset_JohtoGymBlackthorn2f::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgSeafoamGym::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgSeafoamGym
+	.4byte gTilesetPalettes_FrlgSeafoamGym
+	.4byte gMetatiles_FrlgSeafoamGym
+	.4byte gMetatileAttributes_FrlgSeafoamGym
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgPortPassage::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPortPassage
+	.4byte gTilesetPalettes_FrlgPortPassage
+	.4byte gMetatiles_FrlgPortPassage
+	.4byte gMetatileAttributes_FrlgPortPassage
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgPokecomAdmin::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPokecomAdmin
+	.4byte gTilesetPalettes_FrlgPokecomAdmin
+	.4byte gMetatiles_FrlgPokecomAdmin
+	.4byte gMetatileAttributes_FrlgPokecomAdmin
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_FrlgLeagueWill::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

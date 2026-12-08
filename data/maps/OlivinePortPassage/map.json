@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
-      "x": 17,
-      "y": 1,
+      "x": 25,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -34,36 +34,36 @@
   ],
   "warp_events": [
     {
-      "x": 15,
-      "y": 0,
+      "x": 22,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_OLIVINE_CITY",
       "dest_warp_id": 9
     },
     {
-      "x": 16,
-      "y": 0,
+      "x": 22,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_OLIVINE_CITY",
       "dest_warp_id": 10
     },
     {
-      "x": 15,
+      "x": 23,
       "y": 4,
       "elevation": 0,
       "dest_map": "MAP_OLIVINE_PORT_PASSAGE",
       "dest_warp_id": 3
     },
     {
-      "x": 3,
-      "y": 2,
+      "x": 4,
+      "y": 3,
       "elevation": 0,
       "dest_map": "MAP_OLIVINE_PORT_PASSAGE",
       "dest_warp_id": 2
     },
     {
       "x": 3,
-      "y": 14,
+      "y": 15,
       "elevation": 0,
       "dest_map": "MAP_OLIVINE_PORT",
       "dest_warp_id": 0

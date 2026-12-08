@@ -711,6 +711,30 @@ gMetatileAttributes_JohtoGymBlackthorn2f::
 	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgSeafoamGym::
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSeafoamGym::
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPortPassage::
+	.incbin "data/tilesets/secondary/frlg_port_passage/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPortPassage::
+	.incbin "data/tilesets/secondary/frlg_port_passage/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPokecomAdmin::
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPokecomAdmin::
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_FrlgLeagueWill::
 	.incbin "data/tilesets/secondary/frlg_league_will/metatiles.bin"
 

@@ -1012,12 +1012,12 @@
     {
       "id": "LAYOUT_POKECOM_CENTER_ADMIN_ROOM",
       "name": "GoldenrodCity_PokecomCenterAdminRoom_Layout",
-      "width": 32,
-      "height": 32,
+      "width": 15,
+      "height": 11,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalPokecomCenterIn",
+      "secondary_tileset": "gTileset_FrlgPokecomAdmin",
       "border_filepath": "data/layouts/GoldenrodCity_PokecomCenterAdminRoom/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_PokecomCenterAdminRoom/map.bin"
     },
@@ -5848,12 +5848,12 @@
     {
       "id": "LAYOUT_OLIVINE_PORT_PASSAGE",
       "name": "OlivinePortPassage_Layout",
-      "width": 20,
+      "width": 29,
       "height": 18,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalUndergroundIn",
+      "secondary_tileset": "gTileset_FrlgPortPassage",
       "border_filepath": "data/layouts/OlivinePortPassage/border.bin",
       "blockdata_filepath": "data/layouts/OlivinePortPassage/map.bin"
     },
@@ -7552,12 +7552,12 @@
     {
       "id": "LAYOUT_VERMILION_PORT_PASSAGE",
       "name": "VermilionPortPassage_Layout",
-      "width": 20,
+      "width": 29,
       "height": 18,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalUndergroundIn",
+      "secondary_tileset": "gTileset_FrlgPortPassage",
       "border_filepath": "data/layouts/VermilionPortPassage/border.bin",
       "blockdata_filepath": "data/layouts/VermilionPortPassage/map.bin"
     },
@@ -8632,12 +8632,12 @@
     {
       "id": "LAYOUT_SEAFOAM_GYM",
       "name": "SeafoamGym_Layout",
-      "width": 10,
-      "height": 8,
+      "width": 12,
+      "height": 9,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalCaveIn",
+      "secondary_tileset": "gTileset_FrlgSeafoamGym",
       "border_filepath": "data/layouts/SeafoamGym/border.bin",
       "blockdata_filepath": "data/layouts/SeafoamGym/map.bin"
     },

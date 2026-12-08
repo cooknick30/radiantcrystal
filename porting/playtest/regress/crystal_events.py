@@ -141,7 +141,12 @@ def starters(e):
 def bill(e):
     script(e, '\tclearflag FLAG_PHONE_CARD_BILL\n')
     warp(e, 'MAP_GOLDENROD_CITY_BILLS_FAMILYS_HOUSE', 3, 6)
-    t = talk_to(e, 3, answers=[False])
+    t = []
+    for _ in range(8):      # (she walks about: she can step away as the player turns to her)
+        t = talk_to(e, 3, answers=[False])
+        if t:
+            break
+        e.f(30)
     check('Bill\'s sister offers his number; refused', not flag(e, 'FLAG_PHONE_CARD_BILL') and len(t) >= 2, t[-1:])
     t = talk_to(e, 3, answers=[True])
     script(e, '\tsetvar VAR_0x8008, PHONE_CONTACT_BILL\n\tsetvar VAR_RESULT, TRUE\n'

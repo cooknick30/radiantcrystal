@@ -60,6 +60,10 @@ FROZEN |= {'crystal_tower_cave'}
 # The Lighthouse left crystal_lighthouse_cave for the Sky Pillar's stone
 # (lighthouse.py), which reads its plans in this tileset's numbers.
 FROZEN |= {'crystal_lighthouse_cave'}
+# The Seafoam Gym and the PokéCom Center's admin room were the last rooms on
+# these two (small_rooms.py took them, and the port passages).
+FROZEN |= {'crystal_cave_in', 'crystal_pokecom_center_in'}
+
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

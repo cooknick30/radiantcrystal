@@ -2220,6 +2220,66 @@ gTilesetPalettes_JohtoGymBlackthorn2f::
 	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgSeafoamGym::
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgSeafoamGym::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_seafoam_gym/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgPortPassage::
+	.incbin "data/tilesets/secondary/frlg_port_passage/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPortPassage::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_port_passage/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_port_passage/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_port_passage/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_port_passage/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_port_passage/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_port_passage/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgPokecomAdmin::
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPokecomAdmin::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_pokecom_admin/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_FrlgLeagueWill::
 	.incbin "data/tilesets/secondary/frlg_league_will/tiles.4bpp.lz"
 

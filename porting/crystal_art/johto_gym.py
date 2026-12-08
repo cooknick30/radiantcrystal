@@ -185,11 +185,14 @@ def shift_events(repo, gym):
 
 
 def build(repo, a, name, ours, primary, after):
-    gym = importlib.import_module('johto_gyms.' + name)
+    # (small_rooms.py hands in its own module instead of a gym's name)
+    gym = importlib.import_module('johto_gyms.' + name) if isinstance(name, str) else name
     sources = {}
-    for letter, (game, secondary) in gym.SOURCES.items():
+    for letter, (game, secondary, *fr_primary) in gym.SOURCES.items():
         sources[letter] = (EmeraldPieces(a.emerald, secondary) if game == 'emerald'
                            else FireRedPieces(a.firered, secondary))
+        if fr_primary:                  # FireRed draws its caves over the General primary
+            sources[letter].fr.pri = ff.FRTileset(os.path.join(a.firered, 'data/tilesets/primary', fr_primary[0]))
     rows, border = gym.room(S)
     assert len({len(r) for r in rows}) == 1
     if a.crystal:

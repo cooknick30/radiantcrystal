@@ -20,7 +20,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
       "in_connection": false,
-      "x": 1,
+      "x": 2,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -50,8 +50,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
-      "x": 6,
-      "y": 6,
+      "x": 7,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -64,14 +64,14 @@
   ],
   "warp_events": [
     {
-      "x": 2,
+      "x": 3,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_PEWTER_CITY",
       "dest_warp_id": 2
     },
     {
-      "x": 3,
+      "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_PEWTER_CITY",

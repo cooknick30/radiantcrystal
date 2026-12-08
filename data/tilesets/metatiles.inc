@@ -647,6 +647,14 @@ gMetatileAttributes_CrystalMartIn::
 	.incbin "data/tilesets/secondary/crystal_mart_in/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgMart::
+	.incbin "data/tilesets/secondary/frlg_mart/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgMart::
+	.incbin "data/tilesets/secondary/frlg_mart/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTowerIn::
 	.incbin "data/tilesets/secondary/crystal_tower_in/metatiles.bin"
 

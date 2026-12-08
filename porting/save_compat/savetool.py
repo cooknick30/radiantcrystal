@@ -13,7 +13,7 @@
 #
 # Both run on mGBA by default; EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so
 # runs them on VBA-M (Delta's core). Fixtures live in porting/save_compat/fixtures.
-import os, re, sys, json, struct, shutil, subprocess
+import os, re, sys, glob, json, struct, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'playtest'))
@@ -447,6 +447,17 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
     if fmt < 16:
         # format 16: the Radio Towers continue on the same square one row down
         rooms.update(radio(pos))
+    if fmt < 17:
+        # format 17: Johto's gyms continue at their warp 0 (MigrateFromFormat16's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sJohtoGyms[] = {'):]
+        for mid in re.findall(r'MAP_\w+', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            m = next(json.load(open(f)) for f in glob.glob(os.path.join(repo, 'data/maps/*/map.json'))
+                     if json.load(open(f))['id'] == mid)
+            rooms[(int(group), int(num))] = (m['warp_events'][0]['x'], m['warp_events'][0]['y'])
     return rooms
 
 

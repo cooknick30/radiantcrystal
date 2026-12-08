@@ -2100,6 +2100,126 @@ gTilesetPalettes_FrlgGymViridian::
 	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_JohtoGymMahogany::
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymMahogany::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_JohtoGymEcruteak::
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymEcruteak::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_JohtoGymCianwood::
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymCianwood::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_JohtoGymOlivine::
+	.incbin "data/tilesets/secondary/johto_gym_olivine/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymOlivine::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_olivine/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_olivine/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_olivine/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_olivine/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_olivine/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_olivine/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_JohtoGymBlackthorn1f::
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymBlackthorn1f::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_JohtoGymBlackthorn2f::
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoGymBlackthorn2f::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_FrlgLeagueWill::
 	.incbin "data/tilesets/secondary/frlg_league_will/tiles.4bpp.lz"
 

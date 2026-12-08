@@ -224,7 +224,7 @@ def sprout_tower(e):
 
 @step
 def falkner(e):
-    go(e, 'MAP_VIOLET_CITY_GYM', 4, 14)
+    go(e, 'MAP_VIOLET_CITY_GYM', 6, 14)
     talk_to(e, 1, log=LOG)
     check(flag(e, 'FLAG_BEAT_FALKNER') and flag(e, 'FLAG_BADGE01_GET'), 'Zephyr Badge')
 
@@ -272,7 +272,7 @@ def slowpoke_well(e):
 
 @step
 def bugsy(e):
-    go(e, 'MAP_AZALEA_TOWN_GYM', 4, 14)
+    go(e, 'MAP_AZALEA_TOWN_GYM', 6, 16)
     talk_to(e, 1, log=LOG)
     check(flag(e, 'FLAG_BEAT_BUGSY') and flag(e, 'FLAG_BADGE02_GET'), 'Hive Badge')
 
@@ -309,7 +309,7 @@ def bike(e):
 
 @step
 def whitney(e):
-    go(e, 'MAP_GOLDENROD_CITY_GYM', 8, 4)
+    go(e, 'MAP_GOLDENROD_CITY_GYM', 8, 6)
     npc(e, 1)
     check(flag(e, 'FLAG_BEAT_WHITNEY'), 'beat Whitney')
     talk_to(e, 3, log=LOG)   # the lass: go and talk to her again
@@ -365,7 +365,7 @@ def morty(e):
     go(e, 'MAP_ECRUTEAK_CITY', 6, 28)
     enter(e, 6, 27, 'UP')
     at(e, 'MAP_ECRUTEAK_GYM')
-    go(e, 'MAP_ECRUTEAK_GYM', 5, 2)
+    go(e, 'MAP_ECRUTEAK_GYM', 5, 3)
     npc(e, 1)
     check(flag(e, 'FLAG_BEAT_MORTY') and flag(e, 'FLAG_BADGE04_GET'), 'Fog Badge')
 
@@ -393,7 +393,7 @@ def cianwood(e):
     go(e, 'MAP_CIANWOOD_CITY', 11, 17)
     walkto(e, 11, 16)
     check(flag(e, 'FLAG_SAW_SUICUNE_AT_CIANWOOD_CITY'), 'saw Suicune at Cianwood')
-    go(e, 'MAP_CIANWOOD_GYM', 4, 2)
+    go(e, 'MAP_CIANWOOD_GYM', 4, 4)
     npc(e, 1)
     check(flag(e, 'FLAG_BEAT_CHUCK') and flag(e, 'FLAG_BADGE05_GET'), 'Storm Badge')
     go(e, 'MAP_CIANWOOD_CITY', 10, 45)
@@ -459,7 +459,7 @@ def rocket_hideout(e):
 
 @step
 def pryce(e):
-    go(e, 'MAP_MAHOGANY_GYM', 5, 4)
+    go(e, 'MAP_MAHOGANY_GYM', 7, 4)
     npc(e, 1)
     check(flag(e, 'FLAG_BEAT_PRYCE') and flag(e, 'FLAG_BADGE07_GET'), 'Glacier Badge')
 
@@ -495,7 +495,7 @@ def radio_tower(e):
 
 @step
 def clair(e):
-    go(e, 'MAP_BLACKTHORN_GYM_1F', 5, 4)
+    go(e, 'MAP_BLACKTHORN_GYM_1F', 5, 6)
     npc(e, 1)
     check(flag(e, 'FLAG_BEAT_CLAIR'), 'beat Clair')
     check(not flag(e, 'FLAG_BADGE08_GET'), 'Clair holds the badge until the Dragon Shrine test')

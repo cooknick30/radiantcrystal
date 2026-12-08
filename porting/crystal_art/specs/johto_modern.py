@@ -32,9 +32,22 @@ RULES = {
     0x29D: Y(0, 2), 0x29A: Y(1, 2), 0x2A0: Y(3, 2),
 }
 
-# the forest pieces use the Johto choosers: tree quadrants share their ids
-# (no tip variants here: a column top rounds its crown off instead)
-VARIANTS = {0x286: (J.forest(J.TREES, set()), J.FOREST_ART), 0x287: (J.forest(J.TREES, set()), J.FOREST_ART)}
+# the forest pieces use the Johto choosers: tree quadrants share their ids.
+# TOPS: the squares that can carry the tip of the tree under them, filled in
+# after_inherit below, once Johto's art is in place
+TOPS = set()
+VARIANTS = {q: (J.forest(J.TREES, set(), tops=TOPS), J.FOREST_ART) for q in (0x286, 0x287)}
+
+
+def after_inherit(rules, variants, mapping):
+    """Treetops as in Johto: the tip of a tree column goes on the square above
+    it, whatever stands there, except where Johto keeps a rounded crown
+    (water's edge, squares that draw on their top layer)."""
+    def own(quads):
+        return {m for m, pi in mapping.items() if pi in quads}
+    skip = own(set(J.SHORE_WATER) | {0x2E0} | J._TIP_SKIP)
+    skip |= set(variants) - set(rules)      # no art of its own to put the tip on
+    J.tips_over(variants, rules, TOPS, J.TREES, skip=skip, hidden=own({0x284, 0x285}), ground=J.GRASS)
 
 RULES.update({
     0x295: G(0x16E), 0x297: G(0x16E), 0x298: G(0x16E),      # entrance mats

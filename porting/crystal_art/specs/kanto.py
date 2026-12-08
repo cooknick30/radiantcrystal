@@ -1,5 +1,5 @@
 """Kanto outdoor tileset (pokecrystal gfx/tilesets/kanto.png): FireRed art."""
-from art import SMALL_TREE, G, A, over, roof, recolor, toponly, piece, _module, template_variants, F, dirt, DIRT_ART, dirt_chooser  # noqa: F401
+from art import SMALL_TREE, G, A, over, roof, recolor, toponly, piece, _module, template_variants, F, dirt, DIRT_ART, dirt_chooser, sign_on_ground  # noqa: F401
 
 J = _module('johto')
 PATH, GRASS = dirt(), G(0x001)     # FireRed route dirt
@@ -14,11 +14,11 @@ RULES = {
     # water
     0x2A6: G(0x12B), 0x2AD: G(0x123), 0x2AE: G(0x12A), 0x2B0: G(0x12C),
     # plateau and cliffs
-    0x28C: G(0x071), 0x2BC: G(0x071),
+    0x28C: G(0x071), 0x2BC: G(0x070),      # rock, and its left side (rock lies to the right of it)
     0x28E: G(0x079), 0x2BE: G(0x072), 0x2C4: G(0x078), 0x2BF: G(0x07A), 0x2D1: G(0x069),
     0x290: G(0x087), 0x2AA: over(PATH, J.LIP_DOWN),   # ledges
     # posts and fences
-    0x2A5: G(0x0DF),                        # grey bollards
+    0x2A5: G(0x0E7),                        # grey bollards (see _fence)
     0x2AB: G(0x0DE),                        # wooden posts
     # trees
     0x29D: SMALL_TREE,
@@ -44,8 +44,67 @@ def _forest(cell):
 
 VARIANTS = {
     0x29D: (J.forest({0x29D}, set()), J.FOREST_ART),
-    0x295: J.VARIANTS[0x282],
+    0x295: J.GRASS_TUFTS,
 }
+
+
+# ---- grey bollards: FireRed's grey fence ------------------------------------
+# Crystal stands one round bollard on every square of a row, a column or a
+# whole block. FireRed's fence has posts along a row only; a column is a thin
+# rail at the square's left or right, joined to the rows by corner pieces. So
+# a bollard takes its piece from the bollards around it: rows stay rows,
+# columns become rails with their corners, and a block is fenced around its
+# outline with plain ground inside (it stays a wall, as every bollard is).
+BOLLARD = {0x2A5}
+
+
+def _fence(cell):
+    def b(dx, dy):
+        return not cell.outside(dx, dy) and cell.at(dx, dy) in BOLLARD
+
+    def wide(dy):               # bollards on both sides of the square dy below
+        return b(-1, dy) and b(1, dy)
+    n, s, e, w = b(0, -1), b(0, 1), b(1, 0), b(-1, 0)
+    # a rail joins this square to the one above or below, unless both lie
+    # inside a block's top or bottom edge
+    up = n and not (wide(0) and wide(-1))
+    down = s and not (wide(0) and wide(1))
+    if not up and not down:
+        return 'in' if n and s and e and w else None
+    # the rail's side: the same down the whole column, set by where its rows
+    # go off (a row to the right: rail on the left, the outer side)
+    top = bottom = 0
+    while b(0, top - 1):
+        top -= 1
+    while b(0, bottom + 1):
+        bottom += 1
+    rows = [top, bottom] + list(range(top + 1, bottom))
+    # A column that runs on into the next map: each map sees only the six
+    # rows of the other beside the join, so those twelve rows set the side
+    # (nearest the join first), or the rail would jog at the join.
+    join = next((dy for dy in range(top, bottom) if cell.own(0, dy) != cell.own(0, dy + 1)), None)
+    if join is not None:
+        rows = sorted(range(max(top, join - 5), min(bottom, join + 6) + 1), key=lambda dy: (abs(2 * (dy - join) - 1), dy))
+    side = 'L'
+    for dy in rows:
+        if b(1, dy) != b(-1, dy):
+            side = 'L' if b(1, dy) else 'R'
+            break
+    if up and down:
+        # a row that ends at the column: the rail runs through a pair of posts
+        # there, so the row joins it (not where two columns stand side by side)
+        tee = (e and not b(1, -1) and not b(1, 1)) or (w and not b(-1, -1) and not b(-1, 1))
+        return ('tee' if tee else 'rail') + side
+    return ('top' if down else 'bottom') + ('' if e or w else 'end') + side
+
+
+VARIANTS[0x2A5] = (_fence, {
+    'in': GRASS,
+    'railL': G(0x0F4), 'railR': G(0x0F5),
+    'teeL': over(G(0x0EC), toponly(G(0x0FC))), 'teeR': over(G(0x0ED), toponly(G(0x0FD))),
+    'topL': G(0x0EC), 'topR': G(0x0ED), 'topendL': G(0x0EF), 'topendR': G(0x0EE),
+    'bottomL': G(0x0FC), 'bottomR': G(0x0FD), 'bottomendL': G(0x0F7), 'bottomendR': G(0x0F6),
+})
 
 
 # ---- buildings: the Johto house kit, roofs in each town's Crystal colors ------
@@ -105,7 +164,8 @@ RULES.update({
     # over (2E6 left of a hop-left square, 2E9 right of a hop-right one)
     0x2E6: over(GRASS, J.LIP_LEFT), 0x2E9: over(GRASS, J.LIP_RIGHT),
     0x2EB: over(GRASS, J.LIP_LEFT, J.LIP_DOWN), 0x2ED: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
-    0x2D2: G(0x078), 0x2D9: G(0x07A), 0x2C3: G(0x0B3), 0x2BD: G(0x0B2),
+    0x2D9: G(0x068), 0x2D2: G(0x06A),      # a rock's top corners, left and right
+    0x2C3: G(0x0B3), 0x2BD: G(0x0B2),
     # bridges (Routes 12, 20, 21, 24, 25): FireRed's Silence Bridge planks
     0x28B: F(LAV, 0x2FC),
 })
@@ -180,16 +240,12 @@ RULES.update({
 # ---- dirt rims and signs on grass --------------------------------------------
 GRASSY = {0x295, 0x28F, 0x296, 0x302, 0x301, 0x29D, 0x2CA, 0x2C7, 0x2C8,
           0x2E6, 0x2E7, 0x2E8, 0x2E9, 0x2EA, 0x2EB, 0x2EC, 0x2ED}
+_KPATHS = {0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308, 0x292}
 for _p in (0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308):
-    VARIANTS[_p] = (dirt_chooser(GRASSY), DIRT_ART)
+    VARIANTS[_p] = (dirt_chooser(GRASSY, _KPATHS), DIRT_ART)
 
 
-def _sign_ground(cell):
-    side = [cell.at(dx, 0) for dx in (-1, 1) if not cell.outside(dx, 0)]
-    return 'grass' if side and all(v in GRASSY for v in side) else None
-
-
-VARIANTS[0x292] = (_sign_ground, {'grass': over(GRASS, toponly(G(0x003)))})
+VARIANTS[0x292] = sign_on_ground(GRASSY, _KPATHS, GRASS, toponly(G(0x003)))
 
 
 # FireRed forest grammar (see johto.py): tips on the squares above forests
@@ -197,13 +253,16 @@ _KCANOPY = {0x295, 0x291, 0x296, 0x281, 0x282, 0x302, 0x308}   # what stands abo
 _KFOREST = {k: v for k, v in J.FOREST_ART.items() if k not in ('RLE', 'RRE')}   # metatile budget
 
 
-def _kforest(cell, f=J.forest({0x29D}, _KCANOPY)):
+_KTOPS = set(_KCANOPY)
+
+
+def _kforest(cell, f=J.forest({0x29D}, _KCANOPY, tops=_KTOPS)):
     n = f(cell)
     return n[:2] if n and n[0] == 'R' else n
 
 
 VARIANTS[0x29D] = (_kforest, _KFOREST)
-J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308})
+J.add_canopy(VARIANTS, RULES, _KCANOPY, {0x29D}, plain={0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308}, tops=_KTOPS)
 
 
 # ---- posts, cliffs and roof corners on the ground around them (see johto.py) ----
@@ -211,7 +270,37 @@ from art import is_sheet_grass, ground_variants, not_grass  # noqa: E402
 _KDIRTY = {0x291, 0x2A9, 0x282, 0x281, 0x280, 0x308, 0x2B7, 0x2B8, 0x2B9, 0x2BA, 0x2BB, 0x2C0, 0x2C1,
            0x2C2, 0x2DA, 0x2DB, 0x2EF, 0x2F0, 0x28A, 0x2A7, 0x2A8, 0x2DE, 0x2DF, 0x2F1, 0x2F2, 0x292,
            0x2AA, 0x2EE}
-ground_variants(VARIANTS, RULES, {0x2AB, 0x2A5, 0x28E, 0x2BE, 0x2C4, 0x2BF, 0x2D1, 0x2D2, 0x2D9, 0x2C3, 0x2BD},
+# A rock's left side and top corners show the ground beside them; where more
+# rock lies there (one height of a mountain against the next) they show rock.
+_ROCKY = {0x28C, 0x2D1, 0x2BC, 0x2BE, 0x2D9, 0x2D2, 0x28E, 0x2C4, 0x2BF, 0x2C3, 0x2BD}
+
+
+def _on_rock(*sides):
+    def choose(cell):
+        rock = all(not cell.outside(dx, dy) and cell.at(dx, dy) in _ROCKY for dx, dy in sides)
+        return 'rock' if rock else None
+    return choose
+
+
+def _rock_under(rule):
+    """The piece (FireRed draws it on the top layer) with rock under it."""
+    def f(ctx):
+        from PIL import Image
+        _, t = rule(ctx)
+        rb, rt = G(0x071)(ctx)
+        rock = rb.convert('RGBA').copy()
+        if rt is not None:
+            rock = Image.alpha_composite(rock, rt.convert('RGBA'))
+        return rock, t
+    return f
+
+
+for _q, _sides in ((0x2D9, ((0, -1), (-1, 0))), (0x2D2, ((0, -1), (1, 0))), (0x2BC, ((-1, 0),)),
+                    (0x2D1, ((0, -1),))):
+    assert _q not in VARIANTS
+    VARIANTS[_q] = (_on_rock(*_sides), {'rock': _rock_under(RULES[_q])})
+
+ground_variants(VARIANTS, RULES, {0x2AB, 0x2A5, 0x28E, 0x2BE, 0x2C4, 0x2BF, 0x2D1, 0x2D2, 0x2D9, 0x2C3, 0x2BD, 0x2BC},
                 [('dirt', _KDIRTY, PATH)], pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)
 ground_variants(VARIANTS, RULES, {0x297, 0x29B, 0x283, 0x284, 0x287, 0x303, 0x305,
                                   # the Mart / Center (template variants): grass above the roof
@@ -219,6 +308,56 @@ ground_variants(VARIANTS, RULES, {0x297, 0x29B, 0x283, 0x284, 0x287, 0x303, 0x30
                                   0x2FB, 0x2CD, 0x286, 0x2FF, 0x300, 0x2FE,
                                   0x298, 0x299, 0x29C, 0x29E, 0x2A0, 0x2A3, 0x2A4, 0x288},   # gym front
                 [('dirt', _KDIRTY, PATH)], grass=GRASS, grassy=GRASSY, pred=is_sheet_grass)
+
+# A fence rail between grass and path: each side of the rail gets its own
+# ground, so the line between the two runs under the rail and not beside it.
+from art import Cell  # noqa: E402
+
+
+def _rail_grounds():
+    oc, oart = VARIANTS[0x2A5]
+
+    def kind(cell, dx):
+        """The ground of the square beside a rail: 'd' path, 'g' grass, None as here."""
+        q = cell.at(dx, 0)
+        c2 = Cell(cell.grid, cell.W, cell.H, cell.x + dx, cell.y)
+        if q in BOLLARD:                # two rails side by side: path between them if either has it
+            n = oc(c2)
+            return 'd' if n and 'dirt' in n.split('|') else None
+        if q in _KDIRTY:
+            return 'd'
+        if q in GRASSY:
+            return 'g'
+        v = VARIANTS.get(q)             # a brown bollard row on the path, say
+        n = v[0](c2) if v else None
+        return 'd' if n and 'dirt' in n.split('|') else None
+
+    def choose(cell):
+        name = oc(cell)
+        piece = name.split('|')[0] if name else ''
+        if piece[-1:] in ('L', 'R') and not cell.outside(-1, 0) and not cell.outside(1, 0):
+            own = 'd' if 'dirt' in name.split('|') else 'g'
+            kl, kr = kind(cell, -1) or own, kind(cell, 1) or own
+            if kl != kr:
+                return piece + '|' + kl + kr
+        return name
+
+    def split(piece, left, right):
+        def f(ctx):
+            b = left(ctx)[0].convert('RGBA').copy()
+            x = 4 if piece[-1] == 'L' else 12       # under the rail
+            b.paste(right(ctx)[0].convert('RGBA').crop((x, 0, 16, 16)), (x, 0))
+            return b, oart[piece](ctx)[1]
+        return f
+    art = dict(oart)
+    for piece in oart:
+        if '|' not in piece and piece[-1] in 'LR':
+            art[piece + '|gd'] = split(piece, GRASS, PATH)
+            art[piece + '|dg'] = split(piece, PATH, GRASS)
+    VARIANTS[0x2A5] = (choose, art)
+
+
+_rail_grounds()
 
 # Shores: every water square gets FireRed's rim on each side that meets land.
 from art import shore_variants  # noqa: E402
@@ -233,4 +372,24 @@ J.ledge_kit(VARIANTS, RULES,
 
 
 # tree tops at the water's edge (see johto.py)
-J.add_canopy(VARIANTS, RULES, _KWATER, {0x29D})
+_KWET = _KWATER
+
+
+def _kforest_w(cell, f=J.forest({0x29D}, _KCANOPY, water=_KWATER, tops=_KTOPS)):
+    n = f(cell)
+    return n[:2] if n and n[0] == 'R' else n
+
+
+VARIANTS[0x29D] = (_kforest_w, _KFOREST)
+J.water_tips(VARIANTS, RULES, _KWATER, _KWET, {0x29D}, _kforest_w)
+
+
+# the Pokemon Center's roof top on the square above (see johto.py)
+J.overhang(VARIANTS, RULES, [[0x2B1, 0x2B2, 0x2B2, 0x2B5],
+                             [0x2B3, 0x2B4, 0x2B4, 0x2B6],
+                             [0x2F6, 0x2F9, 0x2CC, 0x2FB],
+                             [0x2CD, 0x286, None, 0x2FF]],
+           {'mart': (0x300, 0), 'pc': (0x2FE, 4)}, 'pc', J.PC_ROOF_TOP)
+
+
+J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292})

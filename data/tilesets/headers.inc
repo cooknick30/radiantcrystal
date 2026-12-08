@@ -1530,6 +1530,54 @@ gTileset_EmeraldArena::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_CdPagodaTower::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CdPagodaTower
+	.4byte gTilesetPalettes_CdPagodaTower
+	.4byte gMetatiles_CdPagodaTower
+	.4byte gMetatileAttributes_CdPagodaTower
+	.4byte InitTilesetAnim_CdPagodaTower @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CdPagodaTin::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CdPagodaTin
+	.4byte gTilesetPalettes_CdPagodaTin
+	.4byte gMetatiles_CdPagodaTin
+	.4byte gMetatileAttributes_CdPagodaTin
+	.4byte InitTilesetAnim_CdPagodaTin @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_CdPagodaBurned::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CdPagodaBurned
+	.4byte gTilesetPalettes_CdPagodaBurned
+	.4byte gMetatiles_CdPagodaBurned
+	.4byte gMetatileAttributes_CdPagodaBurned
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmSkyLighthouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmSkyLighthouse
+	.4byte gTilesetPalettes_EmSkyLighthouse
+	.4byte gMetatiles_EmSkyLighthouse
+	.4byte gMetatileAttributes_EmSkyLighthouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

@@ -29,7 +29,7 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 11,
+      "x": 12,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_10_POKECENTER_1F",
@@ -55,7 +55,7 @@
     },
     {
       "type": "sign",
-      "x": 12,
+      "x": 10,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

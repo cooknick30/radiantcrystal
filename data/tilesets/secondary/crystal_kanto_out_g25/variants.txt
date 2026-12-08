@@ -157,37 +157,37 @@
 31B 2A5 railR|dirt
 31C 2A5 topR|dg
 31D 2A5 topendR
-31E 2B6 |pcxw1|dirt
-31F 2CD dirt|tipL
-320 2CE |tipL
-321 2BD dirt
-322 2CE |tipR
-323 2E1 jumpS
-324 2E5 |pcxtop0
-325 2FF |tipR
-326 29F gym8_1_2
-327 2FB dirt
-328 2A0 gym8_0_3|dirt
-329 2F4 base
-32A 2F5 base
-32B 301 base
-32C 302 base
-32D 283 base kanto @gTileset_CrystalKantoOutG7
-32E 283 dirt kanto @gTileset_CrystalKantoOutG7
-32F 287 dirt kanto @gTileset_CrystalKantoOutG7
-330 281 0001
-331 281 0010
-332 281 0100
-333 281 1000
-334 282 0000/ne
-335 282 0001
-336 282 0010
-337 282 0100
-338 282 1000
-339 286 martm13|dirt
-33A 29D single
-33B 29E dirt
-33C 2A0 dirt
+31E 2BD dirt
+31F 2FB dirt
+320 2B6 |pcxw1|dirt
+321 2CD dirt|tipL
+322 2CE |tipL
+323 2CE |tipR
+324 2E1 jumpS
+325 2E5 |pcxtop0
+326 2FF |tipR
+327 2F4 base
+328 2F5 base
+329 301 base
+32A 302 base
+32B 283 base kanto @gTileset_CrystalKantoOutG7
+32C 283 dirt kanto @gTileset_CrystalKantoOutG7
+32D 287 dirt kanto @gTileset_CrystalKantoOutG7
+32E 281 0001
+32F 281 0010
+330 281 0100
+331 281 1000
+332 282 0000/ne
+333 282 0001
+334 282 0010
+335 282 0100
+336 282 1000
+337 286 martm13|dirt
+338 29D single
+339 29E dirt
+33A 29F gym8_1_2
+33B 2A0 dirt
+33C 2A0 gym8_0_3|dirt
 33D 2A1 gym8_2_2
 33E 2A5 bottomR
 33F 2A5 railL|dg

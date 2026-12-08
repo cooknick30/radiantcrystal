@@ -364,7 +364,7 @@ def square_ids(ts, grid):
 _SOURCE_QUADS = {}
 
 
-def source_squares(c, info):
+def source_squares(c, info, around=None):
     """A map's squares as Crystal has them: rows of (quadrant id, wall and
     elevation bits), the way MapConverter.convert() writes a layout. The
     rebuild reads map.bin back into quadrants, so this is what tells a square
@@ -401,10 +401,24 @@ def source_squares(c, info):
         base = info.tileset[len('TILESET_'):].lower()
         crystal_art.load_spec(base, c)
         was = [row[:] for row in out]
-        for (x, y), what in crystal_art.footprint_edits(base, [[q for q, _ in row] for row in out])[0].items():
+        for (x, y), what in crystal_art.footprint_edits(base, footprint_grid(out, around))[0].items():
             q, bits = was[y][x]
-            out[y][x] = (q, bits | 0x400) if what == 'wall' else (q, was[what[1]][what[0]][1])
+            out[y][x] = (q, bits | 0x400 if what == 'wall' else 3 << 12 if what == 'open' else was[what[1]][what[0]][1])
     return out
+
+
+def footprint_grid(src, around):
+    """The grid art.footprint_edits reads: the map's quadrants, set into
+    around (EdgeContext.padded: what lies around the map) when that is given,
+    so that a front lying across two maps is seen whole."""
+    quads = [[q for q, _ in row] for row in src]
+    if around is None or len(around) != len(quads) + 2 * around.pad:
+        return quads
+    grid = crystal_art.Field(row[:] for row in around)
+    grid.pad = around.pad
+    for y, row in enumerate(quads):
+        grid[y + grid.pad][grid.pad:grid.pad + len(row)] = row
+    return grid
 
 
 def checked(ids, what):

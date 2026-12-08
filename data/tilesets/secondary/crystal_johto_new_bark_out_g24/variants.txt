@@ -25,7 +25,7 @@
 297 281 0100|tipL
 298 281 0100|tipR
 299 2AA base
-29A 294 rockd.d.d.d
+29A 2A4 dirt johto @gTileset_CrystalJohtoNewBarkOutG26
 29B 2FC dirt
 29C 28B base
 29D 281 0000/se
@@ -33,7 +33,7 @@
 29F 282 g11|tipR
 2A0 2E0 grass
 2A1 2A8 base
-2A2 2A4 dirt johto @gTileset_CrystalJohtoNewBarkOutG26
+2A2 294 rockd.d.d.d
 2A3 283 base
 2A4 295 rockd.d.d.d
 2A5 2A4 base

@@ -721,11 +721,22 @@ def _fp_tools(base):
         """Where the building whose Crystal front has its top left at (ox, oy)
         goes: 'L', 'R', 'M' (see above) or None."""
         pad = getattr(c.grid, 'pad', 0)
-        if not (pad <= ox and ox + 4 <= c.W - pad and pad <= oy and oy + 4 <= c.H - pad):
+
+        def side(x):
+            return -1 if x < pad else 1 if x >= c.W - pad else 0
+
+        def real(x):
+            """Column x, beside the front, lies on the same map (or the same
+            one of its neighbours) as the front, and none of it is border."""
+            return 0 <= x < c.W and side(x) == side(ox) and 0 <= oy and oy + 4 <= c.H and not any(
+                getattr(c.grid[oy + ty][x], 'border', False) for ty in range(4))
+        # a front may lie across the map above and the one below it (Route 10's
+        # Center), never across two maps side by side
+        if not (real(ox) and real(ox + 3)):
             return None
 
         def free(x, ok):
-            return pad <= x < c.W - pad and all(
+            return real(x) and all(
                 (c.grid[oy + ty][x] in ok or raw[oy + ty][x] in own_allowed) and not match(c, x, oy + ty)
                 for ty in range(4))
         if free(ox - 1, allowed):
@@ -852,18 +863,34 @@ def footprint(base, rules, variants):
 
 
 def footprint_edits(base, grid):
-    """What a tileset's FOOTPRINT changes about a map's squares (grid: rows of
-    quadrants, the map alone): ({(x, y): 'wall' or (x2, y2)}, event moves). A
-    square given (x2, y2) is open like square (x2, y2) was; an event move is
-    ('warp' or 'sign', (x, y), (x2, y2)): the warp on the building's door,
-    or what one reads on its MART / P.C sign, goes from the first square to
-    the second, where FireRed's building has its door or sign."""
+    """What a tileset's FOOTPRINT changes about a map's squares: ({(x, y):
+    'wall', 'open' or (x2, y2)}, event moves). grid: rows of quadrants, the
+    map alone or (a Field with pad) with what lies around it, which a front
+    lying across two maps needs; coordinates are the map's own. A square given
+    (x2, y2) is open like square (x2, y2) was; an event move is ('warp' or
+    'sign', (x, y), (x2, y2)): the warp on the building's door, or what one
+    reads on its MART / P.C sign, goes from the first square to the second,
+    where FireRed's building has its door or sign."""
     if base not in _footprints or not grid:
         return {}, []
     fp, T, match, place = _fp_tools(base)
     H, W = len(grid), len(grid[0])
-    c = _fp_cell(base, Cell(Field(grid), W, H, 0, 0))
+    pad = getattr(grid, 'pad', 0)
+    c = _fp_cell(base, Cell(grid if isinstance(grid, Field) else Field(grid), W, H, 0, 0))
     out, doors = {}, []
+
+    def own(x, y):
+        return pad <= x < W - pad and pad <= y < H - pad
+
+    def put(x, y, what):
+        if own(x, y):
+            if isinstance(what, tuple):
+                what = (what[0] - pad, what[1] - pad) if own(*what) else 'open'
+            out[(x - pad, y - pad)] = what
+
+    def move(kind, a, b):
+        if own(*a) and own(*b):
+            doors.append((kind, (a[0] - pad, a[1] - pad), (b[0] - pad, b[1] - pad)))
     for y in range(H):
         for x in range(W):
             if c.grid[y][x] != T[0][0]:
@@ -873,19 +900,19 @@ def footprint_edits(base, grid):
                 continue
             mode = place(c, grid, x, y, m[0])
             if mode == 'L':
-                doors.append(('sign', (x + 2, y + 3), (x - 1, y + 3)))
+                move('sign', (x + 2, y + 3), (x - 1, y + 3))
                 for ty in range(4):
-                    out[(x - 1, y + ty)] = 'wall'
+                    put(x - 1, y + ty, 'wall')
                     if m[0] == 'mart':
-                        out[(x + 3, y + ty)] = (x + 1, min(y + 4, H - 1))
+                        put(x + 3, y + ty, (x + 1, y + 4))
             elif mode in ('R', 'M'):
                 if mode == 'R':
                     for ty in range(4):
-                        out[(x + 4, y + ty)] = 'wall'
-                out[(x + 1, y + 3)] = 'wall'
-                out[(x + 2, y + 3)] = (x + 1, y + 3)
-                doors.append(('warp', (x + 1, y + 3), (x + 2, y + 3)))
-                doors.append(('sign', (x + 2, y + 3), (x, y + 3)))
+                        put(x + 4, y + ty, 'wall')
+                put(x + 1, y + 3, 'wall')
+                put(x + 2, y + 3, (x + 1, y + 3))
+                move('warp', (x + 1, y + 3), (x + 2, y + 3))
+                move('sign', (x + 2, y + 3), (x, y + 3))
     return out, doors
 
 def _grid(text):

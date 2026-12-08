@@ -18,7 +18,13 @@ TrainerHouseB1F_TrainerName_CAL2:
 
 TrainerHouseB1F_TrainerHouseReceptionistScript::
 	lockall
-	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	@ from either square beside the stairs' foot: back onto it, facing the receptionist
+	getplayerxy VAR_0x8004, VAR_0x8005
+	compare VAR_0x8004, 2
+	call_if_eq TrainerHouseB1F_BackToStairsFromLeft
+	compare VAR_0x8005, 3
+	call_if_eq TrainerHouseB1F_BackToStairsFromBelow
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	goto_if_set FLAG_ENGINE_FOUGHT_IN_TRAINER_HALL_TODAY, TrainerHouseB1F_TrainerHouseReceptionistScript_FoughtTooManyTimes
 	message TrainerHouseB1FIntroText
 	waitmessage
@@ -77,8 +83,25 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_GotName::
 
 
 TrainerHouseB1F_Movement_TrainerHouseTurnBack:
+	face_down
+	step_end
+
+TrainerHouseB1F_BackToStairsFromLeft::
+	applymovement OBJ_EVENT_ID_PLAYER, TrainerHouseB1F_Movement_StepRight
+	waitmovement 0
+	return
+
+TrainerHouseB1F_BackToStairsFromBelow::
+	applymovement OBJ_EVENT_ID_PLAYER, TrainerHouseB1F_Movement_StepUp
+	waitmovement 0
+	return
+
+TrainerHouseB1F_Movement_StepRight:
 	walk_right
-	face_left
+	step_end
+
+TrainerHouseB1F_Movement_StepUp:
+	walk_up
 	step_end
 
 
@@ -95,18 +118,10 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_Declined::
 
 
 TrainerHouseB1F_Movement_EnterTrainerHouseBattleRoom:
-	walk_left
-	walk_left
-	walk_left
 	walk_down
 	walk_down
 	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
+	walk_right
 	face_right
 	step_end
 
@@ -125,17 +140,8 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_End::
 
 
 TrainerHouseB1F_Movement_ExitTrainerHouseBattleRoom:
+	walk_left
 	walk_up
 	walk_up
 	walk_up
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
 	step_end

@@ -49,15 +49,15 @@
   ],
   "warp_events": [
     {
-      "x": 2,
-      "y": 7,
+      "x": 7,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_ROUTE30",
       "dest_warp_id": 1
     },
     {
-      "x": 3,
-      "y": 7,
+      "x": 7,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_ROUTE30",
       "dest_warp_id": 1
@@ -67,40 +67,40 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 0,
-      "y": 1,
+      "x": 14,
+      "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MrPokemonsHouse_ForeignMagazines"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 1,
+      "x": 14,
+      "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MrPokemonsHouse_ForeignMagazines"
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 1,
+      "x": 4,
+      "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MrPokemonsHouse_BrokenComputer"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 1,
+      "x": 5,
+      "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MrPokemonsHouse_BrokenComputer"
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 4,
+      "x": 8,
+      "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MrPokemonsHouse_StrangeCoins"

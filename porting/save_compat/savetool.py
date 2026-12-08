@@ -402,7 +402,22 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         for room in maps_on(('gTileset_EmeraldBattleTower',), 0):
             rooms[room] = (6, 6)
     if fmt < 11:
-        # format 11: the player's house continues at its warp 0 (downstairs the
+        # format 11: seven work rooms continue just inside their way in
+        # (MigrateFromFormat10's table); the Underground Path beside the
+        # stairs of the half the save was made in
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+
+        def room(mid):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            return int(group), int(num)
+        table = src[src.index('sFacilityRooms[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            rooms[room(mid)] = (int(x), int(y))
+        rooms[room('MAP_UNDERGROUND_PATH')] = (3, 3) if pos[1] < 14 else (4, 25)
+    if fmt < 12:
+        # format 12: the player's house continues at its warp 0 (downstairs the
         # door mat, in the bedroom the top of the stairs)
         rooms.update(maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0))
     return rooms

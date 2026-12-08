@@ -54,9 +54,16 @@ FROZEN |= {'crystal_lighthouse_in'}
 # Both Radio Towers left crystal_radio_tower_in for Emerald's Weather
 # Institute (emerald_radio_tower.py), whose wall signs are still its plaque.
 FROZEN |= {'crystal_radio_tower_in'}
+# Sprout Tower moved to CrystalDust's rooms (johto_tower.py); Tin Tower and the
+# Burned Tower, still on this art, keep their metatile numbers.
+FROZEN |= {'crystal_tower_cave'}
+# The Lighthouse left crystal_lighthouse_cave for the Sky Pillar's stone
+# (lighthouse.py), which reads its plans in this tileset's numbers.
+FROZEN |= {'crystal_lighthouse_cave'}
 # The Seafoam Gym and the PokéCom Center's admin room were the last rooms on
 # these two (small_rooms.py took them, and the port passages).
 FROZEN |= {'crystal_cave_in', 'crystal_pokecom_center_in'}
+
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

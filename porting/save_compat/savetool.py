@@ -469,8 +469,18 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
             num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
             rooms[(int(group), int(num))] = (int(x), int(y))
     if fmt < 19:
-        # format 19: the Seafoam Gym, the port passages and the PokéCom Center's
-        # admin room (MigrateFromFormat18)
+        # format 19: Sprout Tower's floors continue beside the way down
+        # (MigrateFromFormat18's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sSproutTower[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
+    if fmt < 20:
+        # format 20: the Seafoam Gym, the port passages and the PokéCom Center's
+        # admin room (MigrateFromFormat19)
         rooms.update(small_rooms(pos))
     return rooms
 
@@ -478,7 +488,7 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
 def small_rooms(pos):
     """{(map group, map num): (x, y)}: where a save made at pos in the Seafoam
     Gym, a port passage or the PokéCom Center's admin room continues
-    (MigrateFromFormat18)."""
+    (MigrateFromFormat19)."""
     repo = os.path.join(HERE, '..', '..')
     groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
 

@@ -183,6 +183,9 @@ SproutTower3FRivalApproachesElderMovement:
 
 
 SproutTower3FRivalLeavesElderMovement:
+	@ from below the Elder (9,4) to the square above the player (11,6)
+	walk_down
+	walk_right
 	walk_right
 	walk_down
 	step_end

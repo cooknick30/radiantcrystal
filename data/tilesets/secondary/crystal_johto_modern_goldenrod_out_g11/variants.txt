@@ -46,12 +46,12 @@
 2AC 28E base johto_modern @gTileset_CrystalJohtoModernAzaleaOutG8
 2AD 290 base johto_modern @gTileset_CrystalJohtoModernAzaleaOutG8
 2AE 298 base
-2AF 295 base
-2B0 297 base
-2B1 29A base
-2B2 29E base
-2B3 291 rockd.d.d.d
-2B4 292 rockd.d.d.d
+2AF 291 rockd.d.d.d
+2B0 292 rockd.d.d.d
+2B1 295 base
+2B2 297 base
+2B3 29A base
+2B4 29E base
 2B5 29B base
 2B6 287 BR
 2B7 300 dirt
@@ -60,11 +60,11 @@
 2BA 29F base
 2BB 296 base
 2BC 2A8 base
-2BD 2B3 base
-2BE 2A9 base
-2BF 2B4 base
-2C0 2B6 base
-2C1 2B7 base
+2BD 2A9 base
+2BE 2B6 base
+2BF 2B3 base
+2C0 2B7 base
+2C1 2B4 base
 2C2 2D4 base
 2C3 2D6 base
 2C4 301 base

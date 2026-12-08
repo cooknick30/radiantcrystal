@@ -15,7 +15,9 @@ RULES = {
     0x2A6: G(0x12B), 0x2AD: G(0x123), 0x2AE: G(0x12A), 0x2B0: G(0x12C),
     # plateau and cliffs
     0x28C: G(0x071), 0x2BC: G(0x070),      # rock, and its left side (rock lies to the right of it)
-    0x28E: G(0x079), 0x2BE: G(0x072), 0x2C4: G(0x078), 0x2BF: G(0x07A), 0x2D1: G(0x069),
+    0x28E: G(0x079), 0x2BE: G(0x072), 0x2BF: G(0x07A), 0x2D1: G(0x069),
+    # a hollow's top-left corner (rock above and to the left, the face running right)
+    0x2C4: G(0x0B2),
     0x290: G(0x087), 0x2AA: over(PATH, J.LIP_DOWN),   # ledges
     # posts and fences
     0x2A5: G(0x0E7),                        # grey bollards (see _fence)
@@ -171,7 +173,8 @@ RULES.update({
     0x2E6: over(GRASS, J.LIP_LEFT), 0x2E9: over(GRASS, J.LIP_RIGHT),
     0x2EB: over(GRASS, J.LIP_LEFT, J.LIP_DOWN), 0x2ED: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
     0x2D9: G(0x068), 0x2D2: G(0x06A),      # a rock's top corners, left and right
-    0x2C3: G(0x0B3), 0x2BD: G(0x0B2),
+    0x2C3: G(0x0B3),                       # a hollow's top-right corner
+    0x2BD: G(0x078),                       # a rock's bottom-left corner (0x2BF: bottom-right)
 })
 
 RULES.update({
@@ -223,6 +226,65 @@ RULES.update({
     0x300: A(MC, 2, 3, dx=8, dy=-4), 0x2FE: A(MC, 6, 3, dx=9, dy=-4),   # MART / POKé signs
     0x2E1: G(0x0B3),                                       # ledge end on a cliff
 })
+
+
+# ---- the big buildings' roofs on grass and paths -----------------------------------
+# FireRed's Saffron roof pieces carry Saffron's pale paving behind their top
+# corners. That is right in the paved cities (0x2E5 around); a gate house on a
+# route or a building in a grassy town showed a strip of paving behind its roof.
+# There the paving becomes grass (and a path where ground_variants below finds one).
+from art import reground, _chain, is_sheet_grass  # noqa: E402
+_PAVING = {(222, 222, 205), (180, 180, 164), (205, 205, 189)}
+
+
+def _stood_on(ground, rule, pred):
+    """rule's art without the ground it carries (the pixels pred holds for) on
+    the top layer, a General ground square under it. The ground square costs
+    no palette room, and the art keeps to its own colours: drawn as one layer,
+    roof and rock (or roof and grass) would have to share a palette."""
+    def f(ctx):
+        from PIL import Image
+        b, t = rule(ctx)
+        im = b.convert('RGBA').copy()
+        if t is not None:
+            im.alpha_composite(t.convert('RGBA'))
+        px = im.load()
+        for y in range(16):
+            for x in range(16):
+                if pred(px[x, y]):
+                    px[x, y] = (0, 0, 0, 0)
+        gb, gt = ground(ctx)
+        gb = gb.convert('RGBA').copy()
+        if gt is not None:
+            gb.alpha_composite(gt.convert('RGBA'))
+        return gb, im
+    return f
+_PAVED = {0x2E5}
+
+
+def _paved(cell):
+    near = any(not cell.outside(dx, dy) and cell.at(dx, dy) in _PAVED
+               for dy in (-1, 0, 1) for dx in (-2, -1, 0, 1, 2))
+    return 'paved' if near else None
+
+
+for _q in (0x2B1, 0x2B2, 0x2B5):
+    _c, _names = _chain(VARIANTS, _q)
+    _c.choosers.append(_paved)
+    _names['paved'] = RULES[_q]
+    RULES[_q] = _stood_on(GRASS, RULES[_q], lambda c: tuple(c[:3]) in _PAVING)
+
+
+# a house door in a big building's wall (Route 6's gate house): the wall beside
+# it is the building's, not the house kit's blank panel
+def _big_wall(cell):
+    big = {0x2CD, 0x2CE, 0x2FF}
+    return 'big' if cell.at(-1, 0) in big or cell.at(1, 0) in big else None
+
+
+_c, _names = _chain(VARIANTS, 0x288)
+_c.choosers.append(_big_wall)
+_names['big'] = S(0x2A1)
 
 
 # ---- dirt rims and signs on grass --------------------------------------------
@@ -289,6 +351,13 @@ for _q, _sides in ((0x2D9, ((0, -1), (-1, 0))), (0x2D2, ((0, -1), (1, 0))), (0x2
                     (0x2D1, ((0, -1),))):
     assert _q not in VARIANTS
     VARIANTS[_q] = (_on_rock(*_sides), {'rock': _rock_under(RULES[_q])})
+# The same for a rock's right side, its foot and its bottom corners, in the
+# pieces FireRed draws for one height of a mountain against the next. Without
+# them a wedge of grass or sand showed in the corners between two heights.
+for _q, _sides, _art in ((0x2BE, ((1, 0),), 0x075), (0x28E, ((0, 1),), 0x07C),
+                         (0x2BD, ((-1, 0),), 0x07B), (0x2BF, ((1, 0),), 0x07D)):
+    assert _q not in VARIANTS
+    VARIANTS[_q] = (_on_rock(*_sides), {'rock': G(_art)})
 
 ground_variants(VARIANTS, RULES, {0x2AB, 0x2A5, 0x28E, 0x2BE, 0x2C4, 0x2BF, 0x2D1, 0x2D2, 0x2D9, 0x2C3, 0x2BD, 0x2BC},
                 [('dirt', _KDIRTY, PATH)], pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)
@@ -298,6 +367,61 @@ ground_variants(VARIANTS, RULES, {0x297, 0x29B, 0x283, 0x284, 0x287, 0x303, 0x30
                                   0x2FB, 0x2CD, 0x286, 0x2FF, 0x300, 0x2FE,
                                   0x298, 0x299, 0x29C, 0x29E, 0x2A0, 0x2A3, 0x2A4, 0x288},   # gym front
                 [('dirt', _KDIRTY, PATH)], grass=GRASS, grassy=GRASSY, pred=is_sheet_grass)
+
+# ---- roofs in front of a cliff (Fuchsia's Gym, houses and Center) -----------------
+# A roof whose square above is rock stands in front of the cliff: its corners
+# show the rock behind it, not a wedge of grass or path.
+def _cliff_behind(old):
+    def choose(cell):
+        name = old(cell) if old else None
+        if name in (None, 'dirt') and not cell.outside(0, -1) and cell.at(0, -1) in _ROCKY:
+            return 'foot' if cell.at(0, -1) in _FOOT else 'cliff'
+        return name
+    return choose
+
+
+_FOOT = {0x28E, 0x2C4, 0x2BF, 0x2C3, 0x2BD}      # a cliff's bottom row: its dark face
+
+
+for _q in (0x283, 0x284, 0x287, 0x297, 0x298, 0x29B, 0x2B1, 0x2B2, 0x2B5):
+    _old, _names = VARIANTS.get(_q, (None, {}))
+    _names = dict(_names)
+    _names['cliff'] = _stood_on(G(0x071), RULES[_q], is_sheet_grass)
+    _names['foot'] = _stood_on(G(0x07C), RULES[_q], is_sheet_grass)
+    VARIANTS[_q] = (_cliff_behind(_old), _names)
+
+
+# ---- Pewter Museum: FireRed's own museum ----------------------------------------
+# Crystal stacks two roofs on the main hall (0x297.. over 0x303..), which the
+# house kit drew as one roof on top of another. FireRed's museum has the same
+# shape (a hall six squares tall, a lower wing on its right), so its art goes
+# on Crystal's squares: three of the hall's eleven columns and its porch left
+# out (Crystal's museum has no door), the wing a column wider and level with
+# the hall's top. FireRed stands it against trees; here their green is grass.
+# (After ground_variants above: the museum's squares keep that grass.)
+PEW = 'frlg_pewter_city.png'
+
+
+def _museum(n):
+    return _stood_on(GRASS, F(PEW, n), lambda c: c[1] > c[0] + 20 and c[1] > c[2] + 10)
+
+
+room_variants(RULES, VARIANTS, {}, 'museum', '''
+297 298 298 298 298 298 298 29B 2B1 2B2 2B2 2B2 2B2 2B5
+299 29A 29A 29A 29A 29A 29A 29C 2B3 2B4 2B4 2B4 2B4 2B6
+303 2FC 2FC 2FC 2FC 2FC 2FC 305 2CB 2CC 2F8 2CC 2F9 2FA
+304 2FD 2FD 2FD 2FD 2FD 2FD 306 2CD 2CE 2CE 2CE 2CE 2FF
+2CB 2CC 2F8 2CC 2F8 2CC 2F9 2FA  .   .   .   .   .   .
+2CD 2CE 2CE 2CE 2CE 2CE 2CE 2FF  .   .   .   .   .   .
+''', '''
+280 281 282 281 282 281 282 286 28C 28B 28C 28B 28C 285
+288 289 289 289 289 289 289 28E 291 291 291 291 291 28D
+290 291 291 291 291 291 291 296 294 294 294 294 294 295
+298 299 299 299 299 299 299 29E 29C 29B 29C 29B 29C 29D
+2A0 2A1 2A1 2A1 2A5 2A5 2A5 2A6  .   .   .   .   .   .
+2A8 2A9 2A9 2A9 2AD 2AD 2AD 2AE  .   .   .   .   .   .
+''', _museum)
+
 
 # A fence rail between grass and path: each side of the rail gets its own
 # ground, so the line between the two runs under the rail and not beside it.

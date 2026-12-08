@@ -55,11 +55,11 @@
 2B5 2D2 base
 2B6 2D3 base
 2B7 2D4 base
-2B8 2F9 base
-2B9 2FE base
-2BA 2FF base
-2BB 2D5 base
-2BC 2E0 base
+2B8 2D5 base
+2B9 2E0 base
+2BA 2F9 base
+2BB 2FE base
+2BC 2FF base
 2BD 2FA base
 2BE 2FD base
 2BF 300 base
@@ -68,86 +68,91 @@
 2C2 305 base
 2C3 281 0000/nw
 2C4 281 0000/se
-2C5 2A8 base
-2C6 281 0010
-2C7 2B8 dirt
-2C8 2E0 1010
-2C9 2E2 lge|jumpS
-2CA 281 0100|tipL
-2CB 281 0101|tipR
-2CC 2ED lgw|jumpS
-2CD 281 1001
-2CE 2FD dirt
-2CF 300 dirt
-2D0 302 dirt
-2D1 302 |tipL
-2D2 302 |tipR
-2D3 303 dirt
-2D4 297 base
-2D5 298 base
-2D6 29A base
-2D7 29B base
-2D8 2A1 base
-2D9 2A3 base johto @gTileset_CrystalJohtoAzaleaOutG2
-2DA 2A4 base johto @gTileset_CrystalJohtoAzaleaOutG2
-2DB 2A9 base johto @gTileset_CrystalJohtoAzaleaOutG2
-2DC 2AB base
-2DD 2B0 base johto @gTileset_CrystalJohtoAzaleaOutG2
-2DE 2B2 base johto @gTileset_CrystalJohtoAzaleaOutG2
-2DF 2B3 base johto @gTileset_CrystalJohtoAzaleaOutG2
-2E0 281 1010
-2E1 283 |tipL
-2E2 283 |tipR
+2C5 281 0010
+2C6 281 0100|tipL
+2C7 2A8 base
+2C8 281 0101|tipR
+2C9 2B8 dirt
+2CA 2E0 1010
+2CB 2E2 lge|jumpS
+2CC 281 1001
+2CD 281 1010
+2CE 2ED lgw|jumpS
+2CF 283 |tipL
+2D0 2FD dirt
+2D1 300 dirt
+2D2 302 dirt
+2D3 302 |tipL
+2D4 302 |tipR
+2D5 303 dirt
+2D6 283 |tipR
+2D7 297 base
+2D8 298 base
+2D9 29A base
+2DA 29B base
+2DB 2A1 base
+2DC 2A3 base johto @gTileset_CrystalJohtoAzaleaOutG2
+2DD 2A4 base johto @gTileset_CrystalJohtoAzaleaOutG2
+2DE 2A9 base johto @gTileset_CrystalJohtoAzaleaOutG2
+2DF 2AB base
+2E0 2B0 base johto @gTileset_CrystalJohtoAzaleaOutG2
+2E1 2B2 base johto @gTileset_CrystalJohtoAzaleaOutG2
+2E2 2B3 base johto @gTileset_CrystalJohtoAzaleaOutG2
 2E3 286 RL
 2E4 286 RR
-2E5 2F0 base
-2E6 2F1 base
-2E7 286 WL
-2E8 281 0000/nwne
-2E9 281 0100
-2EA 286 WRE
-2EB 28B shore08
-2EC 28B shore10
+2E5 286 WL
+2E6 2F0 base
+2E7 286 WRE
+2E8 28B shore08
+2E9 2F1 base
+2EA 28B shore10
+2EB 281 0000/nwne
+2EC 281 0100
 2ED 28B shore20
 2EE 28B wtip00R
-2EF 282 g01|tipL
-2F0 282 g11|tipR
-2F1 28B wtip08R
-2F2 2A6 |tipL
-2F3 28C dirt
-2F4 2AA |tipR
-2F5 2AE dirt
-2F6 2B0 dirt
-2F7 297 dirt
-2F8 29C dirt
-2F9 2B1 dirt
-2FA 2CF |tipL
-2FB 2CF |tipR
-2FC 2A0 dirt
-2FD 2E0 1110
-2FE 2A6 dirt
-2FF 2E2 lgwe|jumpS
-300 2ED lg/010|jumpS
-301 2F4 shore41
+2EF 28B wtip08R
+2F0 2A6 |tipL
+2F1 2AA |tipR
+2F2 282 g01|tipL
+2F3 282 g11|tipR
+2F4 2AE dirt
+2F5 2B0 dirt
+2F6 28C dirt
+2F7 2B1 dirt
+2F8 2CF |tipL
+2F9 2CF |tipR
+2FA 297 dirt
+2FB 29C dirt
+2FC 2E0 1110
+2FD 2E2 lgwe|jumpS
+2FE 2ED lg/010|jumpS
+2FF 2A0 dirt
+300 2F4 shore41
+301 2A6 dirt
 302 2F5 shore01
-303 2AC dirt
-304 2AE dirt johto @gTileset_CrystalJohtoAzaleaOutG2
-305 2F6 shore40
-306 2F6 shore50
-307 2B1 dirt johto @gTileset_CrystalJohtoAzaleaOutG2
-308 2F6 wtip40L
-309 2F7 shore05
-30A 2F8 shore04
+303 2F6 shore40
+304 2F6 shore50
+305 2F6 wtip40L
+306 2AC dirt
+307 2AE dirt johto @gTileset_CrystalJohtoAzaleaOutG2
+308 2F7 shore05
+309 2F8 shore04
+30A 2B1 dirt johto @gTileset_CrystalJohtoAzaleaOutG2
 30B 2F8 shore14
 30C 308 shore80
-30D 2E0 0001
+30D 286 UL
 30E 286 UL
-30F 2E0 grass
-310 2E2 lgw|jumpS
-311 2E7 lgn|jumpW
-312 286 UL
-313 2ED lge/010|jumpS
-314 2ED lge|jumpS
-315 2F9 0010
-316 286 UL
-317 301 |tipL
+30F 286 UL
+310 2E0 0001
+311 286 UL
+312 2E0 grass
+313 2E2 lgw|jumpS
+314 2E7 lgn|jumpW
+315 286 UL
+316 2ED lge/010|jumpS
+317 2ED lge|jumpS
+318 2F9 0010
+319 286 UL
+31A 286 UL
+31B 286 UL
+31C 301 |tipL

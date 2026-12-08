@@ -46,39 +46,39 @@
 2AC 281 0000/sw
 2AD 281 0110|tipL
 2AE 2AA base
-2AF 28C base
-2B0 292 base
-2B1 293 base
-2B2 294 base
-2B3 295 base
-2B4 2DE base
-2B5 2CA base
-2B6 2CB base
-2B7 2CE base
-2B8 297 dirt
-2B9 2A8 dirt
+2AF 297 dirt
+2B0 2A8 dirt
+2B1 28C base
+2B2 292 base
+2B3 293 base
+2B4 294 base
+2B5 295 base
+2B6 2DE base
+2B7 2CA base
+2B8 2CB base
+2B9 2CE base
 2BA 29A base
-2BB 2E0 base
-2BC 307 base
-2BD 281 1010
-2BE 281 0000/se
-2BF 286 LL
-2C0 29B base
-2C1 296 0100|tipL
-2C2 296 1000
-2C3 299 0100|tipR
-2C4 299 1000
-2C5 29E base
-2C6 29F base
-2C7 286 LLE
-2C8 286 LR
-2C9 2C2 base
-2CA 2EC lgen
-2CB 2ED lgw
-2CC 2C3 base
-2CD 2EF lgn
-2CE 2C6 base
-2CF 2C9 base
+2BB 29B base
+2BC 29E base
+2BD 2E0 base
+2BE 307 base
+2BF 281 1010
+2C0 281 0000/se
+2C1 286 LL
+2C2 29F base
+2C3 296 0100|tipL
+2C4 296 1000
+2C5 299 0100|tipR
+2C6 299 1000
+2C7 2C2 base
+2C8 2C3 base
+2C9 286 LLE
+2CA 286 LR
+2CB 2C6 base
+2CC 2EC lgen
+2CD 2ED lgw
+2CE 2C9 base
+2CF 2EF lgn
 2D0 2D0 base
 2D1 2D2 base
 2D2 2D4 base
@@ -95,21 +95,21 @@
 2DD 2BB base johto @gTileset_CrystalJohtoVioletOutG4
 2DE 2BC base johto @gTileset_CrystalJohtoVioletOutG4
 2DF 2BD base johto @gTileset_CrystalJohtoVioletOutG4
-2E0 286 LRE
-2E1 286 RL
-2E2 286 RLE
-2E3 286 RR
-2E4 286 TL
-2E5 2BE base johto @gTileset_CrystalJohtoVioletOutG4
-2E6 286 TR
-2E7 2C0 base johto @gTileset_CrystalJohtoVioletOutG4
-2E8 2C1 base johto @gTileset_CrystalJohtoVioletOutG4
+2E0 2BE base johto @gTileset_CrystalJohtoVioletOutG4
+2E1 2C0 base johto @gTileset_CrystalJohtoVioletOutG4
+2E2 2C1 base johto @gTileset_CrystalJohtoVioletOutG4
+2E3 286 LRE
+2E4 286 RL
+2E5 286 RLE
+2E6 286 RR
+2E7 286 TL
+2E8 286 TR
 2E9 2A3 dirt johto @gTileset_CrystalJohtoVioletOutG4
-2EA 286 XL
-2EB 286 XR
-2EC 286 XRE
-2ED 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
-2EE 2A9 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EA 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EB 2A9 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EC 286 XL
+2ED 286 XR
+2EE 286 XRE
 2EF 2BA dirt johto @gTileset_CrystalJohtoVioletOutG4
 2F0 2BF dirt johto @gTileset_CrystalJohtoVioletOutG4
 2F1 281 0000/nwne
@@ -124,25 +124,25 @@
 2FA 28B shore41
 2FB 28B shore80
 2FC 292 rockd.d.d.d
-2FD 29C dirt
-2FE 292 rockg.d.g.d
-2FF 2A0 dirt
-300 2A7 dirt
-301 293 rockd.d.d.d
-302 2A8 martx13|dirt
-303 293 rockg.d.g.d
-304 294 rockd.d.d.d
-305 294 rockg.d.g.d|tipL
+2FD 292 rockg.d.g.d
+2FE 293 rockd.d.d.d
+2FF 293 rockg.d.g.d
+300 29C dirt
+301 294 rockd.d.d.d
+302 2A0 dirt
+303 2A7 dirt
+304 294 rockg.d.g.d|tipL
+305 2A8 martx13|dirt
 306 294 rockg.g.g.d
 307 295 rockg.d.g.d|tipR
 308 297 |tipL
 309 297 |tipR
 30A 2A0 |tipL
 30B 2A1 |tipL
-30C 2AE dirt
-30D 2A1 |tipR
-30E 2A2 |tipR
-30F 2A5 gym_0_3|dirt
+30C 2A1 |tipR
+30D 2A2 |tipR
+30E 2A5 gym_0_3|dirt
+30F 2AE dirt
 310 2A6 dirt
 311 2A6 gym_1_3|dirt
 312 2A6 gym_3_3|dirt

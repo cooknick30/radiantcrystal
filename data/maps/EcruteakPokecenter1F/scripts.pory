@@ -47,10 +47,11 @@ EcruteakPokecenter1F_EcruteakPokcenter1FBillActivatesTimeCapsuleScript::
 	goto EcruteakPokecenter1F_EcruteakPokcenter1FBillActivatesTimeCapsuleScript_PointlessJump
 
 EcruteakPokecenter1FBillMovement1:
+	walk_right
 	walk_up
 	walk_up
-	walk_up
-	walk_up
+	walk_right
+	walk_right
 	walk_right
 	walk_right
 	walk_right

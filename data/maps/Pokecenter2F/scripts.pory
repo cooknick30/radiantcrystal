@@ -25,18 +25,64 @@ Pokecenter2F_Script_LeftCableTradeCenter::
 	releaseall
 	end
 
+@ FireRed's room. The attendants stay behind the counter, and the way to a link
+@ room is the gate in the counter left of its attendant: (5,3) for the Trade
+@ Center's door (5,1), (9,3) for the Colosseum's (9,1). The Time Capsule has no
+@ door of its own in this room and uses the Trade Center's. Nobody gets this
+@ far in this version (the attendants find no link partner), so the walks in
+@ and out are kept in step with the room, not played.
+Pokecenter2F_OpenTradeGate_Call::
+	setmetatile 5, 3, METATILE_PokemonCenter_Floor_ShadeLeft, FALSE
+	special DrawWholeMapView
+	return
+
+Pokecenter2F_CloseTradeGate_Call::
+	setmetatile 5, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
+	special DrawWholeMapView
+	return
+
+Pokecenter2F_OpenColosseumGate_Call::
+	setmetatile 9, 3, METATILE_PokemonCenter_Floor_ShadeLeft, FALSE
+	special DrawWholeMapView
+	return
+
+Pokecenter2F_CloseColosseumGate_Call::
+	setmetatile 9, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
+	special DrawWholeMapView
+	return
+
+@ the gate left of the attendant the player spoke to
+Pokecenter2F_OpenGate_Call::
+	compare VAR_LAST_TALKED, 2
+	goto_if_eq Pokecenter2F_OpenColosseumGate_Call
+	goto Pokecenter2F_OpenTradeGate_Call
+
+Pokecenter2FMovementData_AttendantLooksLeft:
+	face_left
+	step_end
+
+Pokecenter2FMovementData_AttendantLooksRight:
+	face_right
+	step_end
+
+Pokecenter2FMovementData_AttendantLooksDown:
+	face_down
+	step_end
+
 Pokecenter2F_Script_WalkOutOfLinkTradeRoom_Call::
+	call Pokecenter2F_OpenTradeGate_Call
 	goto_if_set FLAG_ENGINE_KRIS_IN_CABLE_CLUB, Pokecenter2F_Script_WalkOutOfLinkTradeRoom_Female_Call
-	applymovement 1, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
+	applymovement 1, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
 	waitmovement 0
-	applymovement 1, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
+	call Pokecenter2F_CloseTradeGate_Call
+	applymovement 1, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	return
 
 Pokecenter2F_Script_WalkOutOfLinkTradeRoom_Female_Call::
-	applymovement 1, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
+	applymovement 1, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepDown_2
 	waitmovement 0
@@ -49,25 +95,15 @@ Pokecenter2F_Script_WalkOutOfLinkTradeRoom_Female_Call::
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsDown_2
 	waitmovement 0
-	applymovement 1, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
+	call Pokecenter2F_CloseTradeGate_Call
+	applymovement 1, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	return
-
-Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3:
-	walk_slow_up
-	walk_slow_left
-	face_right
-	step_end
 
 Pokecenter2FMovementData_PlayerTakesThreeStepsDown:
 	walk_down
 	walk_down
 	walk_down
-	step_end
-
-Pokecenter2FMovementData_ReceptionistStepsRightAndDown:
-	walk_slow_right
-	walk_slow_down
 	step_end
 
 Pokecenter2FMovementData_PlayerTakesOneStepDown_2:
@@ -107,17 +143,19 @@ Pokecenter2F_Script_LeftCableColosseum::
 	end
 
 Pokecenter2F_Script_WalkOutOfLinkBattleRoom_Call::
+	call Pokecenter2F_OpenColosseumGate_Call
 	goto_if_set FLAG_ENGINE_KRIS_IN_CABLE_CLUB, Pokecenter2F_Script_WalkOutOfLinkBattleRoom_Female_Call
-	applymovement 2, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
+	applymovement 2, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
 	waitmovement 0
-	applymovement 2, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
+	call Pokecenter2F_CloseColosseumGate_Call
+	applymovement 2, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	return
 
 Pokecenter2F_Script_WalkOutOfLinkBattleRoom_Female_Call::
-	applymovement 2, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_3
+	applymovement 2, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepDown_2
 	waitmovement 0
@@ -130,7 +168,8 @@ Pokecenter2F_Script_WalkOutOfLinkBattleRoom_Female_Call::
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsDown_2
 	waitmovement 0
-	applymovement 2, Pokecenter2FMovementData_ReceptionistStepsRightAndDown
+	call Pokecenter2F_CloseColosseumGate_Call
+	applymovement 2, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	return
 
@@ -140,17 +179,19 @@ Pokecenter2FLeaveTimeCapsuleScene::
 
 Pokecenter2F_Script_LeftTimeCapsule::
 	@ TODO(link): special WaitForOtherPlayerToExit
+	call Pokecenter2F_OpenTradeGate_Call
 	goto_if_set FLAG_ENGINE_KRIS_IN_CABLE_CLUB, Pokecenter2F_Script_LeftTimeCapsule_Female
-	applymovement 3, Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight
+	applymovement 3, Pokecenter2FMovementData_AttendantLooksRight
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsDown
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
 	waitmovement 0
-	applymovement 3, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_2
+	call Pokecenter2F_CloseTradeGate_Call
+	applymovement 3, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	goto Pokecenter2F_Script_LeftTimeCapsule_Done
 
 Pokecenter2F_Script_LeftTimeCapsule_Female::
-	applymovement 3, Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight
+	applymovement 3, Pokecenter2FMovementData_AttendantLooksRight
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepDown
 	waitmovement 0
@@ -161,25 +202,16 @@ Pokecenter2F_Script_LeftTimeCapsule_Female::
 	setvar VAR_RESULT, 144
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerSpinsClockwiseEndsFacingLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepDown
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsDown
 	waitmovement 0
-	applymovement 3, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_2
+	call Pokecenter2F_CloseTradeGate_Call
+	applymovement 3, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	goto Pokecenter2F_Script_LeftTimeCapsule_Done
-
-Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight:
-	walk_slow_left
-	face_right
-	step_end
 
 Pokecenter2FMovementData_PlayerTakesTwoStepsDown:
 	walk_down
 	walk_down
-	step_end
-
-Pokecenter2FMovementData_ReceptionistStepsRightLooksDown_2:
-	walk_slow_right
-	face_down
 	step_end
 
 Pokecenter2F_Script_LeftTimeCapsule_Done::
@@ -205,31 +237,15 @@ Pokecenter2F_Script_LeftMobileTradeRoom::
 	end
 
 Pokecenter2F_Script_WalkOutOfMobileTradeRoom_Call::
-	applymovement 1, Pokecenter2FMobileMovementData_ReceptionistWalksUpAndLeft
+	call Pokecenter2F_OpenTradeGate_Call
+	applymovement 1, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksOutOfMobileRoom
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
 	waitmovement 0
-	applymovement 1, Pokecenter2FMobileMovementData_ReceptionistWalksRightAndDown
+	call Pokecenter2F_CloseTradeGate_Call
+	applymovement 1, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	return
-
-Pokecenter2FMobileMovementData_ReceptionistWalksUpAndLeft:
-	walk_slow_up
-	walk_slow_left
-	face_right
-	step_end
-
-Pokecenter2FMovementData_PlayerWalksOutOfMobileRoom:
-	walk_down
-	walk_left
-	walk_down
-	walk_down
-	step_end
-
-Pokecenter2FMobileMovementData_ReceptionistWalksRightAndDown:
-	walk_slow_right
-	walk_slow_down
-	step_end
 
 Pokecenter2FLeaveMobileBattleRoomScene::
 	lockall
@@ -244,11 +260,13 @@ Pokecenter2F_Script_LeftMobileBattleRoom::
 	end
 
 Pokecenter2F_Script_WalkOutOfMobileBattleRoom_Call::
-	applymovement 2, Pokecenter2FMobileMovementData_ReceptionistWalksUpAndLeft
+	call Pokecenter2F_OpenColosseumGate_Call
+	applymovement 2, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksOutOfMobileRoom
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsDown
 	waitmovement 0
-	applymovement 2, Pokecenter2FMobileMovementData_ReceptionistWalksRightAndDown
+	call Pokecenter2F_CloseColosseumGate_Call
+	applymovement 2, Pokecenter2FMovementData_AttendantLooksDown
 	waitmovement 0
 	return
 
@@ -261,6 +279,7 @@ Pokecenter2F_LinkReceptionistScript_Trade::
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_Trade_Cancel
 	@ TODO(link): special CheckMobileAdapterStatusSpecial
+	setvar VAR_RESULT, FALSE @ this version has no Mobile Adapter
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_Trade_NoMobile
 	message Pokecenter2F_Text_TradeReceptionistMobile
@@ -292,6 +311,8 @@ Pokecenter2F_LinkReceptionistScript_Trade_NoMobile::
 	message Pokecenter2F_Text_PleaseWait
 	waitmessage
 	@ TODO(link): special WaitForLinkedFriend
+	delay 60
+	setvar VAR_RESULT, FALSE @ nobody is on the cable: Crystal's own answer when no friend is linked
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_Trade_FriendNotReady
 	message Pokecenter2F_Text_MustSaveGame
@@ -372,12 +393,13 @@ Pokecenter2F_LinkReceptionistScript_Trade_IncompatibleRooms::
 
 
 Pokecenter2F_CheckGender_Call::
+	call Pokecenter2F_OpenGate_Call
 	checkplayergender
 	compare VAR_RESULT, FALSE
 	goto_if_ne Pokecenter2F_CheckGender_Female_Call
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight
+	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesThreeStepsUp
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksThroughGateIntoRoom
 	waitmovement 0
 	return
 
@@ -403,13 +425,12 @@ Pokecenter2F_LinkReceptionistScript_Trade_Mobile_Abort::
 	end
 
 Pokecenter2F_BattleTradeMobile_WalkIn_Call::
-	applymovement VAR_LAST_TALKED, Pokecenter2FMobileMobileMovementData_ReceptionistWalksUpAndLeft_LookDown
+	call Pokecenter2F_OpenGate_Call
+	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMobileMovementData_PlayerWalksIntoMobileBattleRoom
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksThroughGateIntoRoom
 	waitmovement 0
 	return
-
-
 
 Pokecenter2F_LinkReceptionistScript_Trade_AbortLink::
 	@ TODO(link): special WaitForOtherPlayerToExit
@@ -419,17 +440,15 @@ Pokecenter2F_LinkReceptionistScript_Trade_AbortLink::
 
 
 Pokecenter2F_CheckGender_Female_Call::
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight_2
+	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_AttendantLooksLeft
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsUp
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksThroughGate
 	waitmovement 0
 	message Pokecenter2F_Text_OhPleaseWait
 	waitmessage
 	waitbuttonpress
 	closemessage
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistLooksRight
-	waitmovement 0
-	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	message Pokecenter2F_Text_ChangeTheLook
 	waitmessage
 	waitbuttonpress
@@ -438,7 +457,7 @@ Pokecenter2F_CheckGender_Female_Call::
 	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerSpinsClockwiseEndsFacingRight
 	waitmovement 0
 	setvar VAR_RESULT, 128
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerSpinsClockwiseEndsFacingLeft
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerSpinsClockwiseEndsFacingRight
 	waitmovement 0
 	setflag FLAG_ENGINE_KRIS_IN_CABLE_CLUB
 	message Pokecenter2F_Text_LikeTheLook
@@ -451,14 +470,15 @@ Pokecenter2F_CheckGender_Female_Call::
 	waitmovement 0
 	return
 
-Pokecenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight:
-	walk_slow_up
-	walk_slow_left
-	face_right
+Pokecenter2FMovementData_PlayerWalksThroughGateIntoRoom:
+	walk_left
+	walk_up
+	walk_up
+	walk_up
 	step_end
 
-Pokecenter2FMovementData_PlayerTakesThreeStepsUp:
-	walk_up
+Pokecenter2FMovementData_PlayerWalksThroughGate:
+	walk_left
 	walk_up
 	walk_up
 	step_end
@@ -469,37 +489,6 @@ Pokecenter2F_LinkReceptionistScript_Trade_Mobile_DidNotSave_Call::
 	closemessage
 	setvar VAR_RESULT, 1
 	return
-
-Pokecenter2FMobileMobileMovementData_ReceptionistWalksUpAndLeft_LookDown:
-	walk_slow_up
-	walk_slow_left
-	face_down
-	step_end
-
-Pokecenter2FMobileMovementData_PlayerWalksIntoMobileBattleRoom:
-	walk_up
-	walk_up
-	walk_right
-	walk_up
-	step_end
-
-Pokecenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight_2:
-	walk_slow_up
-	walk_slow_left
-	face_right
-	step_end
-
-Pokecenter2FMovementData_PlayerTakesTwoStepsUp:
-	walk_up
-	walk_up
-	step_end
-
-
-Pokecenter2FMovementData_ReceptionistLooksRight:
-	face_right
-	step_end
-
-
 
 Pokecenter2FMovementData_PlayerTakesOneStepUp:
 	walk_up
@@ -514,6 +503,7 @@ Pokecenter2F_LinkReceptionistScript_Battle::
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_Battle_Cancel
 	@ TODO(link): special CheckMobileAdapterStatusSpecial
+	setvar VAR_RESULT, FALSE @ this version has no Mobile Adapter
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_Battle_NoMobile
 	message Pokecenter2F_Text_BattleReceptionistMobile
@@ -545,6 +535,8 @@ Pokecenter2F_LinkReceptionistScript_Battle_NoMobile::
 	message Pokecenter2F_Text_PleaseWait
 	waitmessage
 	@ TODO(link): special WaitForLinkedFriend
+	delay 60
+	setvar VAR_RESULT, FALSE @ nobody is on the cable: Crystal's own answer when no friend is linked
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_Battle_FriendNotReady
 	message Pokecenter2F_Text_MustSaveGame
@@ -696,6 +688,7 @@ Pokecenter2F_LinkReceptionistScript_TimeCapsule::
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_TimeCapsule_Cancel
 	@ TODO(link): special CheckTimeCapsuleCompatibility
+	setvar VAR_RESULT, 0 @ nothing to check without a link
 	compare VAR_RESULT, 1
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_TimeCapsule_MonTooNew
 	compare VAR_RESULT, 2
@@ -705,6 +698,8 @@ Pokecenter2F_LinkReceptionistScript_TimeCapsule::
 	message Pokecenter2F_Text_PleaseWait
 	waitmessage
 	@ TODO(link): special WaitForLinkedFriend
+	delay 60
+	setvar VAR_RESULT, FALSE @ nobody is on the cable: Crystal's own answer when no friend is linked
 	compare VAR_RESULT, FALSE
 	goto_if_eq Pokecenter2F_LinkReceptionistScript_TimeCapsule_FriendNotReady
 	message Pokecenter2F_Text_MustSaveGame
@@ -802,73 +797,38 @@ Pokecenter2F_LinkReceptionistScript_TimeCapsule_OK::
 
 
 Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_Call::
+	call Pokecenter2F_OpenTradeGate_Call
 	checkplayergender
 	compare VAR_RESULT, FALSE
 	goto_if_ne Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_Female_Call
-	specialvar VAR_RESULT, Crystal_GetPlayerFacing
-	compare VAR_RESULT, 2
-	goto_if_eq Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_MaleFacingLeft_Call
-	compare VAR_RESULT, 3
-	goto_if_eq Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_MaleFacingRight_Call
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistStepsLeftLooksDown
+	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_AttendantLooksRight
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesTwoStepsUp_2
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksAlongCounterIntoRoom
 	waitmovement 0
 	return
 
 Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_Female_Call::
-	specialvar VAR_RESULT, Crystal_GetPlayerFacing
-	compare VAR_RESULT, 3
-	goto_if_eq Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleFacingRight_Call
-	compare VAR_RESULT, 2
-	goto_if_eq Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleFacingLeft_Call
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight_2
+	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_AttendantLooksRight
 	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepUp_2
+	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksAlongCounterThroughGate
 	waitmovement 0
 	goto Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleContinue_Call
 
-Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_MaleFacingLeft_Call::
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistStepsLeftLooksDown
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksLeftAndUp
-	waitmovement 0
-	return
-
-Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_MaleFacingRight_Call::
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistStepsRightLooksDown
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerWalksRightAndUp
-	waitmovement 0
-	return
-
-Pokecenter2FMovementData_ReceptionistStepsLeftLooksDown:
-	walk_slow_left
-	face_down
-	step_end
-
-Pokecenter2FMovementData_PlayerTakesTwoStepsUp_2:
+Pokecenter2FMovementData_PlayerWalksAlongCounterIntoRoom:
+	walk_right
+	walk_right
+	walk_right
+	walk_up
 	walk_up
 	walk_up
 	step_end
 
-Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleFacingRight_Call::
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistStepsRightLooksLeft_2
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepRight
-	waitmovement 0
-	goto Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleContinue_Call
-
-Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleFacingLeft_Call::
-	applymovement VAR_LAST_TALKED, Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight_2
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Pokecenter2FMovementData_PlayerTakesOneStepLeft
-	waitmovement 0
-	goto Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleContinue_Call
-
-Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight_2:
-	walk_slow_left
-	face_right
+Pokecenter2FMovementData_PlayerWalksAlongCounterThroughGate:
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
 	step_end
 
 Pokecenter2FMovementData_PlayerTakesOneStepUp_2:
@@ -880,39 +840,8 @@ Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleContinue_Call::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	specialvar VAR_RESULT, Crystal_GetPlayerFacing
-	compare VAR_RESULT, 1
-	goto_if_ne Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleChangeApperance_Call
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
 	goto Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleChangeApperance_Call
-
-Pokecenter2FMovementData_PlayerWalksLeftAndUp:
-	walk_left
-	walk_up
-	step_end
-
-Pokecenter2FMovementData_ReceptionistStepsRightLooksDown:
-	walk_slow_right
-	face_down
-	step_end
-
-Pokecenter2FMovementData_PlayerWalksRightAndUp:
-	walk_right
-	walk_up
-	step_end
-
-Pokecenter2FMovementData_ReceptionistStepsRightLooksLeft_2:
-	walk_slow_right
-	face_left
-	step_end
-
-Pokecenter2FMovementData_PlayerTakesOneStepRight:
-	walk_right
-	step_end
-
-Pokecenter2FMovementData_PlayerTakesOneStepLeft:
-	walk_left
-	step_end
 
 Pokecenter2F_TimeCapsuleScript_CheckPlayerGender_FemaleChangeApperance_Call::
 	message Pokecenter2F_Text_ChangeTheLook

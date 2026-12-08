@@ -623,6 +623,22 @@ gMetatileAttributes_CrystalPokecenterIn::
 	.incbin "data/tilesets/secondary/crystal_pokecenter_in/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgPokemonCenter::
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPokemonCenter::
+	.incbin "data/tilesets/secondary/frlg_pokemon_center/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPokemonCenter2F::
+	.incbin "data/tilesets/secondary/frlg_pokemon_center_2f/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPokemonCenter2F::
+	.incbin "data/tilesets/secondary/frlg_pokemon_center_2f/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalMartIn::
 	.incbin "data/tilesets/secondary/crystal_mart_in/metatiles.bin"
 

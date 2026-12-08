@@ -8,7 +8,10 @@ real saves from earlier releases.
   position, every flag and var). Some are made on mGBA, some on VBA-M (Delta's
   core), and some set up states a migration has to handle (`run`: RUN toggle
   on; `wade`: Wade registered in the phone; `at=X,Y`: standing where an
-  update redrew a few tiles of Cherrygrove).
+  update redrew a few tiles of Cherrygrove; `center=X,Y`: standing inside
+  Cherrygrove's Pokémon Center as it was before its floor plan was replaced;
+  `upstairs=X,Y`: on the floor above it, having come up its stairs;
+  `map=MAP_X` with `at=X,Y`: standing in any other map).
 - `savetool.py check` loads each one into the current build, presses
   CONTINUE and compares the game it gets back with the record. It fails on a
   new game, a garbled map around the player (compared with the same spot drawn
@@ -28,6 +31,19 @@ resize saved structs (the build fails if their sizes change), put new data in
 a filler field or an audited unused flag/var, and when saved data has to mean
 something new, bump `SAVE_FORMAT_VERSION` and add a step to `MigrateSaveData`
 in `src/game_build.c`, plus its flags/vars to `migrated.txt`.
+
+Redrawing a map is free, replacing its floor plan is not: a position saved in
+the old room can be inside a wall of the new one. A change like that needs a
+format bump and a migration step that re-enters the room by a warp (see
+`MigrateFromFormat1`), a fixture saved inside the old room (`center=X,Y`
+shows how; `map=MAP_X at=X,Y` does it for any room) and an entry in
+`rebuilt_rooms` in `savetool.py`, which tells the check where such a save has
+to continue.
+
+The check does not depend on the date: when a day has passed on the clock
+since a fixture was made, the game's own new-day step resets the daily flags
+and a few vars on CONTINUE (not inside a Pokémon Center), and the check
+leaves those out (`NEW_DAY_FLAGS`, `NEW_DAY_VARS`).
 
 ## For each release
 

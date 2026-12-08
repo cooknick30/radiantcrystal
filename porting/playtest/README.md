@@ -89,3 +89,12 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `reflect_check.py`: the player's reflection beside every outdoor pond.
 - `ui_tour.py`: start menu screens, summary pages, bag, Pokégear, trainer
   card, save, options, Mart, a wild battle and the overworld at night.
+- `pokecenter.py`: every Pokémon Center on FireRed's floor plan played
+  through: door in, everyone talked to, heal, PC, escalator both ways, mat
+  out, the scripted scenes (Bill, Elm's aide, Eusine, the GS Ball
+  receptionist), save + Continue. Upstairs: the attendants, the gates, the
+  PC, and the walks into and out of the link rooms. The Indigo Plateau's
+  Center: both doors, nurse, shop (and the room shown beside its list), PC,
+  wall map, the man who teleports you home, the Elite Four's door and the
+  rival's ambush from every square it can start on (`pokecenter.py indigo`
+  runs that room alone). Exit status 1 on any failure.

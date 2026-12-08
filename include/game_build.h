@@ -27,12 +27,16 @@
 //      FLAG_CRYSTAL_DECO_INITIALIZED moved off the phone's flags 0x20-0x22
 //   2: the Celadon Mansion moved to FireRed's floor plans; a save made inside
 //      it re-enters the floor by a warp on CONTINUE
-// Map art may change freely, a map's floor plan may not: a saved x,y and the
-// saved people would land on different squares, so a migration step sends
-// a save made in a rebuilt map back in through one of its warps.
+//   3: the Pokémon Centers (the 21 standard ones, their floor upstairs and
+//      the Indigo Plateau's) moved to FireRed's floor plans; a save made
+//      inside one continues on its entrance mat (upstairs: at the top of the
+//      escalator)
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
-#define SAVE_FORMAT_VERSION 2
+// A map's floor plan may not: a position saved in the old room can be inside
+// a wall of the new one, and the people saved with it stand where they stood.
+// Give the map a migration step like formats 2 and 3 (re-enter by a warp).
+#define SAVE_FORMAT_VERSION 3
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

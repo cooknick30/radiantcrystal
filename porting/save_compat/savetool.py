@@ -415,6 +415,26 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
             rooms[room(mid)] = (int(x), int(y))
         rooms[room('MAP_UNDERGROUND_PATH')] = (3, 3) if pos[1] < 14 else (4, 25)
+    if fmt < 12:
+        # format 12: nine old Johto rooms continue on their door mat
+        # (MigrateFromFormat11's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sJohtoHouses[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
+    if fmt < 13:
+        # format 13: the Tin Tower entrance, the Wise Trio's room and the
+        # Dragon Shrine continue just inside their way in (MigrateFromFormat12's table)
+        repo = os.path.join(HERE, '..', '..')
+        src = open(os.path.join(repo, 'src/game_build.c')).read()
+        groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
+        table = src[src.index('sArenaRooms[] = {'):]
+        for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
+            num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
+            rooms[(int(group), int(num))] = (int(x), int(y))
     return rooms
 
 

@@ -823,6 +823,38 @@ gMetatileAttributes_EmeraldSpaceCenter::
 	.incbin "data/tilesets/secondary/emerald_space_center/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_EmeraldTatamiHouse::
+	.incbin "data/tilesets/secondary/emerald_tatami_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldTatamiHouse::
+	.incbin "data/tilesets/secondary/emerald_tatami_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldHerbShop::
+	.incbin "data/tilesets/secondary/emerald_herb_shop/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldHerbShop::
+	.incbin "data/tilesets/secondary/emerald_herb_shop/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgDayCare::
+	.incbin "data/tilesets/secondary/frlg_day_care/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgDayCare::
+	.incbin "data/tilesets/secondary/frlg_day_care/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmeraldArena::
+	.incbin "data/tilesets/secondary/emerald_arena/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmeraldArena::
+	.incbin "data/tilesets/secondary/emerald_arena/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

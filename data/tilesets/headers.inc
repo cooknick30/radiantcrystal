@@ -1350,6 +1350,54 @@ gTileset_EmeraldSpaceCenter::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_EmeraldTatamiHouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldTatamiHouse
+	.4byte gTilesetPalettes_EmeraldTatamiHouse
+	.4byte gMetatiles_EmeraldTatamiHouse
+	.4byte gMetatileAttributes_EmeraldTatamiHouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldHerbShop::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldHerbShop
+	.4byte gTilesetPalettes_EmeraldHerbShop
+	.4byte gMetatiles_EmeraldHerbShop
+	.4byte gMetatileAttributes_EmeraldHerbShop
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgDayCare::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgDayCare
+	.4byte gTilesetPalettes_FrlgDayCare
+	.4byte gMetatiles_FrlgDayCare
+	.4byte gMetatileAttributes_FrlgDayCare
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_EmeraldArena::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_EmeraldArena
+	.4byte gTilesetPalettes_EmeraldArena
+	.4byte gMetatiles_EmeraldArena
+	.4byte gMetatileAttributes_EmeraldArena
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

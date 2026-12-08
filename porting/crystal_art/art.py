@@ -375,6 +375,7 @@ def load_spec(base, crystal=None):
             _footprints[base] = (fp, None, set())
         elif parent in _footprints:
             _footprints[base] = (_footprints[parent][0], _inherit[base][1], set(getattr(mod, 'FOOTPRINT_ALLOWED', ())))
+            _fp_own_trees[base] = set(getattr(mod, 'FOOTPRINT_TREES', ()))
         if base in _footprints:
             footprint(base, rules, variants)
     _spec_cache[base] = rules
@@ -682,10 +683,17 @@ def overhang(variants, rules, template, kinds, kind, strip, skip=()):
 #                    last resort, grass=, dirt= (rules), dirty=, grassy= (quad
 #                    sets that decide which ground shows at the corners and
 #                    on the Mart's freed column))
-# A tileset that inherits the spec may add FOOTPRINT_ALLOWED (its own quads).
+# A tileset that inherits the spec may add FOOTPRINT_ALLOWED (its own quads)
+# and FOOTPRINT_TREES (its own tree quads, for the rule below).
+# A wing that takes one column of a two-square tree would leave the other half
+# standing, a tree cut down the middle. With trees= (tree quads), bush= (rule)
+# and grass_quad= in the FOOTPRINT, the rest of such a tree becomes small
+# round trees (still solid), and the forest around it is drawn as if the
+# tree were not there (its neighbours end cleanly, no tip over the bushes).
 DOOR_BEHAVIOR = 'MB_NON_ANIMATED_DOOR'
 _footprints = {}
 _fp_grids = {}
+_fp_own_trees = {}     # base -> tree quads in an inheriting tileset's own numbers (FOOTPRINT_TREES)
 
 
 def _fp_cell(base, cell):
@@ -723,6 +731,11 @@ def _fp_tools(base):
         pad = getattr(c.grid, 'pad', 0)
 
         def side(x):
+            # (a front that stands wholly on the map above or below this one is
+            # on one map whatever its columns: Cherrygrove's Center, seen from
+            # Route 30, reaches past Route 30's own width)
+            if oy + 4 <= pad or oy >= c.H - pad:
+                return 0
             return -1 if x < pad else 1 if x >= c.W - pad else 0
 
         def real(x):
@@ -766,6 +779,8 @@ class _FootprintArt(dict):
         S = fp['sheet']
         if name in ('martxf', 'martxf|dirt'):
             return fp['dirt'] if name.endswith('|dirt') else fp['grass']
+        if name == 'fpbush':
+            return fp.get('bush')
         m = self._top.match(name)
         if m:
             under = self.base_rule if m.group(1) == '' else dict.get(self, m.group(1))
@@ -821,11 +836,58 @@ def footprint(base, rules, variants):
         mode = place(c, raw, x - m[1], y - m[2], m[0])
         return m + (mode,) if mode else None
 
+    trees, tr = set(fp.get('trees', ())), _footprints[base][1]
+    gq = fp.get('grass_quad')
+    if tr is not None and gq is not None:          # the grass quad as this tileset numbers it
+        gq = min([m for m, pi in tr.items() if pi == gq], default=None)
+    own_trees = _fp_own_trees.get(base, set())
+    cut = {}
+
+    def cut_trees(cell, c):
+        """(the grid with every tree a wing cuts into taken out, the squares
+        of those trees that are left standing): see above."""
+        hit = cut.get(base)
+        if hit is not None and hit[0] is cell.grid:
+            return hit[1], hit[2]
+        left, gone = set(), set()
+        if trees and gq is not None and fp.get('bush') is not None:
+            for y in range(c.H):
+                for x in range(c.W):
+                    if c.grid[y][x] != T[0][0]:
+                        continue
+                    m = match(c, x, y)
+                    if not m or m[1:] != (0, 0):
+                        continue
+                    mode = place(c, cell.grid, x, y, m[0])
+                    wx = x - 1 if mode == 'L' else x + 4 if mode == 'R' else None
+                    if wx is None:
+                        continue
+                    wing = {(wx, y + ty) for ty in range(4)}
+                    def tree(tx, ty):
+                        return c.grid[ty][tx] in trees or cell.grid[ty][tx] in own_trees
+                    for _, wy in sorted(wing):
+                        if not tree(wx, wy):
+                            continue
+                        gone.add((wx, wy))
+                        for bx, by in ((wx ^ 1, wy), (wx, wy ^ 1), (wx ^ 1, wy ^ 1)):
+                            if 0 <= bx < c.W and 0 <= by < c.H and tree(bx, by) and (bx, by) not in wing \
+                                    and not getattr(cell.grid[by][bx], 'border', False):
+                                left.add((bx, by))
+        grid = cell.grid
+        if left or gone:
+            grid = Field(list(row) for row in cell.grid)
+            grid.pad = getattr(cell.grid, 'pad', 0)
+            for bx, by in left | gone:
+                grid[by][bx] = gq
+        cut[base] = (cell.grid, grid, left)
+        return grid, left
+
     for q in set(rules) | set(variants):
         oc, oart = variants.get(q, (None, {}))
 
         def choose(cell, oc=oc):
             c, raw = _fp_cell(base, cell), cell.grid
+            pgrid, left = cut_trees(cell, c)
             b = placed(c, raw, c.x, c.y)
             if b:
                 kind, tx, ty, mode = b
@@ -838,6 +900,10 @@ def footprint(base, rules, variants):
             b = placed(c, raw, c.x - 1, c.y)
             if b and b[1] == 3 and b[3] == 'R':
                 return ground('|%srw%d' % (b[0], b[2]), c)
+            if (c.x, c.y) in left:
+                return 'fpbush'
+            if pgrid is not cell.grid:
+                cell = Cell(pgrid, cell.W, cell.H, cell.x, cell.y)
             name = oc(cell) if oc else None
             if isinstance(name, str) and ('|pcxtop' in name or '|pcrtop' in name):
                 return name          # (an inherited chooser has named it already)

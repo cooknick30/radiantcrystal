@@ -355,8 +355,20 @@ shore_variants(VARIANTS, RULES, _KWATER, _KWATER | {0x28B})    # a pier is no sh
 
 # ---- ledges: Johto's ledge kit (joined corners, rounded ends) -------------------
 J.ledge_kit(VARIANTS, RULES,
-            {0x2C7: 'H', 0x2C8: 'H', 0x2E6: 'L', 0x2E9: 'R', 0x2EB: 'LD', 0x2ED: 'RD'},
-            {q: GRASS for q in (0x2C7, 0x2C8, 0x2E6, 0x2E9, 0x2EB, 0x2ED)})
+            {0x2C7: 'H', 0x2E6: 'L', 0x2E9: 'R', 0x2EB: 'LD', 0x2ED: 'RD'},
+            {q: GRASS for q in (0x2C7, 0x2E6, 0x2E9, 0x2EB, 0x2ED)})
+# 0x2C8: the walkable ramp through a ledge (Silver Cave's Center): steps, as in Azalea
+RULES[0x2C8] = J.ledge_steps(GRASS)
+
+
+def _steps_ground(cell):
+    """steps a path runs through stand on the path."""
+    if all(not cell.outside(0, dy) and cell.at(0, dy) in _KPATHS for dy in (-1, 1)):
+        return 'stpath'
+    return None
+
+
+VARIANTS[0x2C8] = (_steps_ground, {'stpath': J.ledge_steps(PATH)})
 
 
 # tree tops at the water's edge (see johto.py)
@@ -389,6 +401,8 @@ FOOTPRINT = dict(template=[[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                            [0x2F6, 0x2F9, 0x2CC, 0x2FB],
                            [0x2CD, 0x286, None, 0x2FF]], signs={'mart': 0x300, 'pc': 0x2FE},
                  sheet='frlg_mart_center.png', grass=GRASS, dirt=PATH, dirty=_KDIRTY, grassy=GRASSY,
+                 # a tree a wing cuts in half: what is left of it becomes small trees
+                 trees={0x29D}, bush=SMALL_TREE, grass_quad=0x295,
                  # what a wing may cover: ground, trees, a ledge's end, a bollard
                  allowed=(GRASSY | _KPATHS | _KDIRTY | {0x29D, 0x2AA, 0x290, 0x2A5}) - {0x292},
                  # as a last resort: a cliff, or the end of the building next door

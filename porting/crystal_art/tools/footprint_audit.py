@@ -11,6 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import render_map  # noqa: E402
 
 
+BRIDGE = {(172, 148, 74), (197, 172, 106)}      # Nugget Bridge's plank edges: it runs on into the next map
+
+
 def ground(p):
     r, g, b = p[:3]
     grass = g > r + 25 and g > b - 10 and g > 140
@@ -22,7 +25,7 @@ def ground(p):
 def fill(p):
     r, g, b = p[:3]
     water = b - r > 70
-    return max(r, g, b) - min(r, g, b) > 50 and r + g + b > 330 and not ground(p) and not water
+    return max(r, g, b) - min(r, g, b) > 50 and r + g + b > 330 and not ground(p) and not water and tuple(p[:3]) not in BRIDGE
 
 
 def run(pxs):

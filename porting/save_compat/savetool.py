@@ -259,7 +259,8 @@ def make(name, options=()):
     e.quit()
     if not save_ok(sav):
         fail('no valid save data was written')
-    if state['map'] == [1, 1] or len(state['party']) < 3:
+    # (map 1.1 is the player's room, where a new game starts)
+    if (state['map'] == [1, 1] and where != 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F') or len(state['party']) < 3:
         fail('fixture setup did not take: %s' % state)
     shutil.copy(sav, os.path.join(FIXTURES, name + '.sav'))
     meta = dict(name=name, made_from=git_rev(ROMDIR), emulator=os.environ.get('EMU_HOST', 'h'),
@@ -396,6 +397,10 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # and the Safari Zone's office continue at their warp 0
         rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
                                    ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
+    if fmt < 10:
+        # format 10: the player's house continues at its warp 0 (downstairs the
+        # door mat, in the bedroom the top of the stairs)
+        rooms.update(maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0))
     return rooms
 
 

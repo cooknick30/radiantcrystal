@@ -759,6 +759,22 @@ gMetatileAttributes_FrlgSafariOffice::
 	.incbin "data/tilesets/secondary/frlg_safari_office/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPlayersHouse::
+	.incbin "data/tilesets/secondary/frlg_players_house/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPlayersRoom::
+	.incbin "data/tilesets/secondary/frlg_players_room/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

@@ -1254,6 +1254,30 @@ gTileset_FrlgSafariOffice::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgPlayersHouse::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPlayersHouse
+	.4byte gTilesetPalettes_FrlgPlayersHouse
+	.4byte gMetatiles_FrlgPlayersHouse
+	.4byte gMetatileAttributes_FrlgPlayersHouse
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgPlayersRoom::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPlayersRoom
+	.4byte gTilesetPalettes_FrlgPlayersRoom
+	.4byte gMetatiles_FrlgPlayersRoom
+	.4byte gMetatileAttributes_FrlgPlayersRoom
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

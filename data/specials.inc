@@ -659,3 +659,10 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_ReloadMapAtPlayerPosition
 	def_special UseRepelFromField
 	def_special Follower_Interact
+	def_special Crystal_FindPartyMonThatSpecies
+	def_special Crystal_FindPartyMonThatSpeciesYourTrainerID
+	def_special Crystal_GiveShuckle
+	def_special Crystal_ReturnShuckie
+	def_special Crystal_GiveDratiniMoves
+	def_special Crystal_CheckMagikarpLength
+	def_special Crystal_MagikarpHouseSign

@@ -69,11 +69,15 @@ Route31MailRecipientScript_TryGiveKenya::
 	message Route31_Text_Route31SleepyManGotMail
 	waitmessage
 	waitbuttonpress
-	@ TODO: checkpokemail ReceivedSpearowMailText
-	goto_if_unset FLAG_GOT_KENYA, Route31MailRecipientScript_WrongMail
-	goto_if_unset FLAG_GOT_KENYA, Route31MailRecipientScript_Refused
-	goto_if_unset FLAG_GOT_KENYA, Route31MailRecipientScript_NoMail
-	goto_if_unset FLAG_GOT_KENYA, Route31MailRecipientScript_LastMon
+	call Crystal_EventScript_CheckPokeMail
+	compare VAR_RESULT, 0
+	goto_if_eq Route31MailRecipientScript_WrongMail
+	compare VAR_RESULT, 2
+	goto_if_eq Route31MailRecipientScript_Refused
+	compare VAR_RESULT, 3
+	goto_if_eq Route31MailRecipientScript_NoMail
+	compare VAR_RESULT, 4
+	goto_if_eq Route31MailRecipientScript_LastMon
 	message Route31_Text_Route31HandOverMailMon
 	waitmessage
 	waitbuttonpress

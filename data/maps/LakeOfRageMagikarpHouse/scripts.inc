@@ -34,13 +34,13 @@ LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_GetReward::
 
 LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_AskedForMagikarp::
 	setvar VAR_RESULT, 129
-	@ TODO: special FindPartyMonThatSpecies
+	specialvar VAR_RESULT, Crystal_FindPartyMonThatSpecies
 	compare VAR_RESULT, FALSE
 	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_ClearedRocketHideout
 	message LakeOfRageMagikarpHouse_MagikarpLengthRaterText_YouHaveAMagikarp
 	waitmessage
 	waitbuttonpress
-	@ TODO: special CheckMagikarpLength
+	call Crystal_EventScript_CheckMagikarpLength
 	compare VAR_RESULT, 0
 	goto_if_eq LakeOfRageMagikarpHouse_MagikarpLengthRaterScript_NotMagikarp
 	compare VAR_RESULT, 1

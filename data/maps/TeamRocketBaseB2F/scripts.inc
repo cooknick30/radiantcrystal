@@ -248,7 +248,6 @@ TeamRocketBaseB2F_LanceHealsCommon::
 	waitbuttonpress
 	closemessage
 	fadescreen FADE_TO_WHITE
-	@ TODO: special StubbedTrainerRankings_Healings
 	playse SE_USE_ITEM
 	special HealPlayerParty
 	fadescreen FADE_FROM_WHITE

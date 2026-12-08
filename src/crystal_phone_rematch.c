@@ -7,6 +7,7 @@
 #include "crystal_phone.h"
 #include "data.h"
 #include "event_data.h"
+#include "item.h"
 #include "phone_contact.h"
 #include "pokemon.h"
 #include "random.h"
@@ -14,6 +15,7 @@
 #include "trainer_see.h"
 #include "constants/battle_setup.h"
 #include "constants/flags.h"
+#include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/opponents.h"
 #include "constants/trainers.h"
@@ -31,6 +33,84 @@ struct CrystalPhoneRematchContact
 };
 
 #include "data/crystal_phone_rematches.h"
+
+// Gifts, as in the original phone and map scripts.
+//  - Found items (Jose, Alan, Dana, Tully, Tiffany, Wilton): a call says they
+//    picked something up; talking to them hands it over.
+//  - Rematch prizes (Huey, Vance, Parry, Erin): once, after winning their last
+//    rematch; kept for the next talk if the bag is full.
+struct CrystalPhoneRematchGift
+{
+    u16 item;       // ITEM_NONE: no gift. Wilton's is drawn when he finds it.
+    u16 hasFlag;    // waiting to be handed over
+    u16 gaveFlag;   // given at least once (found items get rarer; prizes stop)
+    bool8 prize;
+};
+
+static const struct CrystalPhoneRematchGift sGifts[CRYSTAL_PHONE_EXT_COUNT] = {
+    [CRYSTAL_PHONE_EXT_HUEY]    = {ITEM_PROTEIN,      FLAG_HUEY_PROTEIN,                 FLAG_GOT_PROTEIN_FROM_HUEY, TRUE},
+    [CRYSTAL_PHONE_EXT_VANCE]   = {ITEM_CARBOS,       FLAG_VANCE_CARBOS,                 FLAG_GOT_CARBOS_FROM_VANCE, TRUE},
+    [CRYSTAL_PHONE_EXT_PARRY]   = {ITEM_IRON,         FLAG_PARRY_IRON,                   FLAG_GOT_IRON_FROM_PARRY, TRUE},
+    [CRYSTAL_PHONE_EXT_ERIN]    = {ITEM_CALCIUM,      FLAG_ERIN_CALCIUM,                 FLAG_GOT_CALCIUM_FROM_ERIN, TRUE},
+    [CRYSTAL_PHONE_EXT_JOSE]    = {ITEM_STAR_PIECE,   FLAG_ENGINE_JOSE_HAS_STAR_PIECE,   0, FALSE},
+    [CRYSTAL_PHONE_EXT_ALAN]    = {ITEM_FIRE_STONE,   FLAG_ENGINE_ALAN_HAS_FIRE_STONE,   FLAG_ALAN_GAVE_FIRE_STONE, FALSE},
+    [CRYSTAL_PHONE_EXT_DANA]    = {ITEM_THUNDERSTONE, FLAG_ENGINE_DANA_HAS_THUNDERSTONE, FLAG_DANA_GAVE_THUNDERSTONE, FALSE},
+    [CRYSTAL_PHONE_EXT_TULLY]   = {ITEM_WATER_STONE,  FLAG_ENGINE_TULLY_HAS_WATER_STONE, FLAG_TULLY_GAVE_WATER_STONE, FALSE},
+    [CRYSTAL_PHONE_EXT_TIFFANY] = {ITEM_PINK_BOW,     FLAG_ENGINE_TIFFANY_HAS_PINK_BOW,  FLAG_TIFFANY_GAVE_PINK_BOW, FALSE},
+    [CRYSTAL_PHONE_EXT_WILTON]  = {ITEM_POKE_BALL,    FLAG_ENGINE_WILTON_HAS_ITEM,       0, FALSE},
+};
+
+static const u8 sText_FoundItem[] = _("I found something you might like.\nCome and get it on {STR_VAR_3}!");
+static const u8 sText_ComeGetItem[] = _("I still have that item for you.\nCome see me on {STR_VAR_3}!");
+static const u8 sText_NpcGift[] = _("Here's the item I told you about.\nTake it!");
+static const u8 sText_NpcPrize[] = _("You beat me again! I want you\nto have this.");
+static const u8 sText_NpcGiftBagFull[] = _("Oh, your BAG is full. I'll hold\non to it for you.");
+
+static bool8 HasGiftWaiting(u8 i)
+{
+    return sGifts[i].item != ITEM_NONE && FlagGet(sGifts[i].hasFlag);
+}
+
+// Which item is waiting. Wilton's ball was drawn when he found it.
+static u16 WaitingGiftItem(u8 i)
+{
+    if (i == CRYSTAL_PHONE_EXT_WILTON)
+    {
+        if (FlagGet(FLAG_WILTON_HAS_ULTRA_BALL))
+            return ITEM_ULTRA_BALL;
+        if (FlagGet(FLAG_WILTON_HAS_GREAT_BALL))
+            return ITEM_GREAT_BALL;
+        return ITEM_POKE_BALL;
+    }
+    return sGifts[i].item;
+}
+
+// An incoming call when no rematch was arranged: Crystal rolls 1 in 2 for a found
+// item the first time and 1 in 11 once the trainer has given it before; Jose and
+// Wilton always 1 in 2. Wilton's ball: 1 in 5 Ultra, else 1 in 3 Great, else Poké.
+static bool8 TryFindGift(u8 i)
+{
+    const struct CrystalPhoneRematchGift *g = &sGifts[i];
+
+    if (g->item == ITEM_NONE || g->prize || FlagGet(g->hasFlag))
+        return FALSE;
+    if ((Random() % ((g->gaveFlag != 0 && FlagGet(g->gaveFlag)) ? 11 : 2)) != 0)
+        return FALSE;
+    FlagSet(g->hasFlag);
+    if (i == CRYSTAL_PHONE_EXT_WILTON)
+    {
+        FlagClear(FLAG_WILTON_HAS_ULTRA_BALL);
+        FlagClear(FLAG_WILTON_HAS_GREAT_BALL);
+        FlagClear(FLAG_WILTON_HAS_POKE_BALL);
+        if ((Random() % 5) == 0)
+            FlagSet(FLAG_WILTON_HAS_ULTRA_BALL);
+        else if ((Random() % 3) == 0)
+            FlagSet(FLAG_WILTON_HAS_GREAT_BALL);
+        else
+            FlagSet(FLAG_WILTON_HAS_POKE_BALL);
+    }
+    return TRUE;
+}
 
 // Arnie's calls start the Route 35 Yanma swarm. The swarm itself lives with
 // the wild-encounter port (crystal_phone.c there); these weak stand-ins keep
@@ -204,6 +284,15 @@ bool8 CrystalPhoneRematchStartCall(const struct PhoneContact *contact, bool8 inc
     {
         sCallLines[n++] = sText_Reminder;
     }
+    else if (HasGiftWaiting(i) && !sGifts[i].prize)
+    {
+        sCallLines[n++] = sText_ComeGetItem;
+    }
+    else if (incoming && (Random() % 3) != 0 && TryFindGift(i))
+    {
+        // Crystal: 1 in 3 calls ask for a battle first; the rest may find an item.
+        sCallLines[n++] = sText_FoundItem;
+    }
     else if (incoming && (Random() % 2) == 0)
     {
         SetReady(i, TRUE);
@@ -269,6 +358,11 @@ void CrystalPhoneRematchNpcPrepare(void)
     {
         NpcText(sText_NpcRematch);
         gSpecialVar_Result = 1;
+    }
+    else if (HasGiftWaiting(i))
+    {
+        NpcText(sGifts[i].prize ? sText_NpcPrize : sText_NpcGift);
+        gSpecialVar_Result = 3;
     }
     else if (CrystalPhoneHasContact(sCrystalPhoneRematchContacts[i].contact))
     {
@@ -341,4 +435,30 @@ void CrystalPhoneRematchFinishBattle(void)
     c = &sCrystalPhoneRematchContacts[sNpc];
     // The original stores the tier just fought plus one and clears ready.
     SetState(sNpc, sNpcTier + 1 < c->tiers ? sNpcTier + 1 : c->tiers - 1);
+    // The last rematch earns the trainer's prize, once.
+    if (sGifts[sNpc].prize && sNpcTier == c->tiers - 1 && !FlagGet(sGifts[sNpc].gaveFlag))
+    {
+        FlagSet(sGifts[sNpc].hasFlag);
+        NpcText(sText_NpcPrize);
+        gSpecialVar_Result = 3;
+    }
+}
+
+// Hands over the waiting item: VAR_0x8009 = the item, VAR_RESULT = TRUE if it fit
+// in the bag. The script shows the item fanfare or the bag-full line.
+void CrystalPhoneRematchGiveGift(void)
+{
+    const struct CrystalPhoneRematchGift *g = &sGifts[sNpc];
+
+    gSpecialVar_0x8009 = WaitingGiftItem(sNpc);
+    gSpecialVar_Result = FALSE;
+    if (!CheckBagHasSpace(gSpecialVar_0x8009, 1))
+    {
+        NpcText(sText_NpcGiftBagFull);
+        return;
+    }
+    FlagClear(g->hasFlag);
+    if (g->gaveFlag != 0)
+        FlagSet(g->gaveFlag);
+    gSpecialVar_Result = TRUE;
 }

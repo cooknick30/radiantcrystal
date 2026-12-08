@@ -218,7 +218,8 @@ GoldenrodUnderground_BargainMerchantScript_CheckMorn::
 	specialvar VAR_RESULT, Crystal_GetTimeOfDay
 	compare VAR_RESULT, TIME_MORNING
 	goto_if_ne GoldenrodUndergroundScript_ShopClosed
-	@ TODO: pokemart MARTTYPE_BARGAIN, 0
+	special BargainShop
+	waitstate
 	closemessage
 	releaseall
 	end
@@ -249,7 +250,7 @@ GoldenrodUnderground_OlderHaircutBrotherScript_DoHaircut::
 	message GoldenrodUndergroundOlderHaircutBrotherAskWhichMonText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special OlderHaircutBrother
+	call Crystal_EventScript_OlderHaircut
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodUnderground_OlderHaircutBrotherScript_Refused
 	compare VAR_RESULT, 1
@@ -388,7 +389,7 @@ GoldenrodUnderground_YoungerHaircutBrotherScript_DoHaircut::
 	message GoldenrodUndergroundYoungerHaircutBrotherAskWhichMonText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special YoungerHaircutBrother
+	call Crystal_EventScript_YoungerHaircut
 	compare VAR_RESULT, 0
 	goto_if_eq GoldenrodUnderground_YoungerHaircutBrotherScript_Refused
 	compare VAR_RESULT, 1

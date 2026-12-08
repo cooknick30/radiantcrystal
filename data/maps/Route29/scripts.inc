@@ -68,7 +68,8 @@ Route29_CatchingTutorialDudeScript::
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route29_CatchingTutorialDudeScript_Declined
 	closemessage
-	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
+	special StartDudeTutorialBattle
+	waitstate
 	message Route29_CatchingTutorialDebriefText
 	waitmessage
 	waitbuttonpress
@@ -200,7 +201,8 @@ Route29Tutorial1::
 	applymovement 1, Route29_DudeMovementData1b
 	waitmovement 0
 	special Crystal_StopFollow
-	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
+	special StartDudeTutorialBattle
+	waitstate
 	turnobject 1, DIR_NORTH
 	message Route29_CatchingTutorialDebriefText
 	waitmessage
@@ -262,7 +264,8 @@ Route29Tutorial2::
 	applymovement 1, Route29_DudeMovementData2b
 	waitmovement 0
 	special Crystal_StopFollow
-	@ TODO: catchtutorial BATTLETYPE_TUTORIAL
+	special StartDudeTutorialBattle
+	waitstate
 	turnobject 1, DIR_NORTH
 	message Route29_CatchingTutorialDebriefText
 	waitmessage

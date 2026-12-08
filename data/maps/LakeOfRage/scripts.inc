@@ -104,7 +104,24 @@ LakeOfRageLanceScript_AgreedToHelp::
 
 
 LakeOfRageLanceTeleportIntoSkyMovement:
-	@ TODO: teleport_from
+	@ teleport_from: spin, then rise out of sight
+	face_down
+	delay_2
+	face_right
+	delay_2
+	face_up
+	delay_2
+	face_left
+	delay_2
+	face_down
+	delay_2
+	face_right
+	delay_2
+	face_up
+	delay_2
+	face_left
+	delay_2
+	fly_up
 	step_end
 
 LakeOfRageGrampsScript::
@@ -288,7 +305,7 @@ LakeOfRage_MagikarpHouseSignScript::
 
 LakeOfRage_MagikarpHouseSignScript_MagikarpLengthRecord::
 	waitbuttonpress
-	@ TODO: special MagikarpHouseSign
+	call Crystal_EventScript_MagikarpHouseSign
 	closemessage
 	releaseall
 	end

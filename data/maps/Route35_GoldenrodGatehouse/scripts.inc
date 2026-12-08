@@ -29,10 +29,8 @@ Route35GoldenrodGate_RandyScript::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
-	givemon SPECIES_SPEAROW, 10, ITEM_NONE
-	setvar VAR_0x8004, SPECIES_SPEAROW
-	call Crystal_EventScript_GivePokeResult
-	@ TODO: givepokemail GiftSpearowMail
+	setvar VAR_0x8004, INGAME_TRADE_GIFT_SPEAROW
+	special GivePlayerSpecialGiftMon
 	setflag FLAG_GOT_KENYA
 	goto Route35GoldenrodGate_RandyScript_alreadyhavekenya
 

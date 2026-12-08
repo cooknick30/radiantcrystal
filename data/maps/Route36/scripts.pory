@@ -128,6 +128,7 @@ Route36_DidntCatchSudowoodo::
 	waitmovement 0
 	removeobject 3
 	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_LITTLE_GIRL
+	special Crystal_LoadUsedSpritesGFX
 	releaseall
 	end
 

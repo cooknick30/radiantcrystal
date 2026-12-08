@@ -70,6 +70,46 @@ def split_args(s):
     return out
 
 
+def expand_ugdoors(lines):
+    """Goldenrod Underground's switch-room doors are written with assembler loops
+    (`ugdoor_def`, `for n, 1, ugdoor_n + 1` ... `endr`, `changeugdoor n, OPEN`).
+    Unroll them into plain labels and changeblock commands."""
+    if not any(l.lstrip().startswith('ugdoor_def') for l in lines):
+        return lines
+    doors, out, body, in_macro = [], [], None, False
+    for raw in lines:
+        c = strip_comment(raw)
+        if c.startswith('MACRO'):
+            in_macro = True
+        if in_macro:
+            in_macro = c != 'ENDM'
+            continue
+        if c.startswith('ugdoor_def'):
+            v = [x.strip() for x in c[len('ugdoor_def'):].split(',')]
+            doors.append([v[i:i + 4] for i in range(0, len(v), 4)])
+            continue
+        if re.fullmatch(r'for n, 1, ugdoor_n \+ 1', c):
+            body = []
+            continue
+        if body is not None and c == 'endr':
+            for n in range(1, len(doors) + 1):
+                for b in body:
+                    m = re.match(r'\s*changeugdoor n, (OPEN|CLOSED)', b)
+                    if m:
+                        for x, y, closed, opened in doors[n - 1]:
+                            out.append(f'\tchangeblock {x}, {y}, {opened if m.group(1) == "OPEN" else closed}\n')
+                    else:
+                        b = b.replace('{d:n}', str(n))
+                        # rgbds local labels in a loop have no colon
+                        if re.fullmatch(r'\.\w+\s*', b):
+                            b = b.rstrip() + ':\n'
+                        out.append(b)
+            body = None
+            continue
+        (out if body is None else body).append(raw)
+    return out
+
+
 class Source:
     """Every label block in pokecrystal's script, text and map files."""
 
@@ -101,7 +141,7 @@ class Source:
         names = self.files.setdefault(rel, [])
         parent = cur = None
         au = None  # inside `if DEF(_CRYSTAL_AU)`: 'au' branch (skipped) or 'else' branch (kept)
-        for raw in open(path, errors='ignore'):
+        for raw in expand_ugdoors(open(path, errors='ignore').read().splitlines(True)):
             c = strip_comment(raw)
             if re.fullmatch(r'if\s+DEF\(_CRYSTAL_AU\)', c):
                 au = 'au'
@@ -315,6 +355,22 @@ SPECIALS = {
     'MonCheck': ['specialvar VAR_RESULT, Crystal_MonCheck'],
     'BeastsCheck': ['specialvar VAR_RESULT, Crystal_BeastsCheck'],
     'GetFirstPokemonHappiness': ['specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness'],
+    # Events a Crystal guide sends the player to (data/scripts/crystal_script_support.inc,
+    # src/crystal_script_specials.c, and the engine's own early-game specials)
+    'OlderHaircutBrother': ['call Crystal_EventScript_OlderHaircut'],
+    'YoungerHaircutBrother': ['call Crystal_EventScript_YoungerHaircut'],
+    'GiveShuckle': ['specialvar VAR_RESULT, Crystal_GiveShuckle'],
+    'ReturnShuckie': ['call Crystal_EventScript_ReturnShuckie'],
+    'FindPartyMonThatSpecies': ['specialvar VAR_RESULT, Crystal_FindPartyMonThatSpecies'],
+    'FindPartyMonThatSpeciesYourTrainerID': ['specialvar VAR_RESULT, Crystal_FindPartyMonThatSpeciesYourTrainerID'],
+    'CheckMagikarpLength': ['call Crystal_EventScript_CheckMagikarpLength'],
+    'MagikarpHouseSign': ['call Crystal_EventScript_MagikarpHouseSign'],
+    'GiveDratini': ['special Crystal_GiveDratiniMoves'],
+    # Emerald's Move Deleter, whole (the room's only person is object 1 in both games)
+    'MoveDeletion': ['goto LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter'],
+    # the engine's Bank of Mom menu; it ends the conversation itself
+    'BankOfMom': ['call NewBarkTown_PlayersHouse_1F_EventScript_MomBank', 'closemessage', 'releaseall', 'end'],
+    'NameRival': ['fadescreen FADE_TO_BLACK', 'special SetRivalNickname', 'waitstate'],
     # Crystal's trainer rankings are stubbed out: nothing to do
     'StubbedTrainerRankings_Healings': [],
     # The engine's Pokédex rating (Prof. Oak's PC) and diploma. There is no Game Boy
@@ -385,7 +441,8 @@ ITEM_RESULT_SPECIALS = {'SelectApricornForKurt'}
 # Crystal variables that hold an item quantity -> the engine variable that holds it.
 ITEM_QTY_VARS = {'VAR_KURT_APRICORNS': 'VAR_KURT_GIVEN_APRICORN_QTY'}
 # Specials above whose result is left in VAR_RESULT by a support script.
-SPECIALS_RESULT = {'CheckForLuckyNumberWinners', 'MoveTutor'}
+SPECIALS_RESULT = {'CheckForLuckyNumberWinners', 'MoveTutor', 'OlderHaircutBrother', 'YoungerHaircutBrother',
+                   'ReturnShuckie', 'CheckMagikarpLength'}
 # Crystal engine flags the converted scripts share with engine code under another name.
 ENGINE_FLAG_ALIASES = {'ENGINE_LUCKY_NUMBER_SHOW': 'FLAG_CRYSTAL_WEEKLY_LOTTERY_CLAIMED'}
 
@@ -1146,6 +1203,18 @@ class Translator:
             # Crystal caps givecoins at MAX_COINS, and takecoins takes nothing if short;
             # the engine's addcoins and removecoins do the same.
             return [f'\t{"addcoins" if cmd == "givecoins" else "removecoins"} {self.num(a[0])}'], False
+        if cmd == 'pokemart' and a[0] == 'MARTTYPE_BARGAIN':
+            return ['\tspecial BargainShop', '\twaitstate'], False   # src/field_specials.c: Crystal's stock and prices
+        if cmd == 'pokemart' and a[0] == 'MARTTYPE_ROOFTOP':
+            return ['\tspecial GoldenrodRooftopSale', '\twaitstate'], False
+        if cmd == 'catchtutorial':
+            st.pop('wild', None)   # the Dude's Lv.5 Rattata is built into the tutorial battle
+            return ['\tspecial StartDudeTutorialBattle', '\twaitstate'], False
+        if cmd == 'givepokemail':
+            return [], False   # the letter comes with Kenya (GivePlayerSpecialGiftMon)
+        if cmd == 'checkpokemail':
+            st['cond'] = ('var',)
+            return ['\tcall Crystal_EventScript_CheckPokeMail'], False
         if cmd == 'pokemart':
             mart = self.mart(a[1])
             if not mart:
@@ -1355,6 +1424,10 @@ class Translator:
             # Crystal checks the party size itself before giveegg; the engine's giveegg
             # sets VAR_RESULT like givemon does.
             return [f'\tgiveegg {species(a[0])}'], False
+        if cmd == 'givepoke' and len(a) > 3 and a[0] == 'SPEAROW':
+            # Kenya: Randy's Spearow with its name, OT and letter (src/trade.c)
+            st['cond'] = ('var',)
+            return ['\tsetvar VAR_0x8004, INGAME_TRADE_GIFT_SPEAROW', '\tspecial GivePlayerSpecialGiftMon'], False
         if cmd == 'givepoke':
             it = self.item_name(a[2]) if len(a) > 2 and a[2] not in ('0', 'NO_ITEM') else None
             st['cond'] = ('var',)

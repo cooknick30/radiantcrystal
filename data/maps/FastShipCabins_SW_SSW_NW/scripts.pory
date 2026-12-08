@@ -85,7 +85,6 @@ FastShipCabins_SW_SSW_NW_FastShipBed::
 	waitbuttonpress
 	closemessage
 	fadescreen FADE_TO_BLACK
-	@ TODO: special StubbedTrainerRankings_Healings
 	special HealPlayerParty
 	playbgm MUS_HEAL, FALSE
 	delay 120

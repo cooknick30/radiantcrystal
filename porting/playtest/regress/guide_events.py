@@ -190,7 +190,7 @@ def happiness(e):
 def kenya(e):
     keep(e, 3)
     warp(e, 'MAP_ROUTE35_GOLDENROD_GATEHOUSE', 4, 2)
-    goto(e, 2, 4)
+    goto(e, 3, 5)                          # across the counter from the guard (FireRed's gate)
     face(e, 'LEFT')
     talk(e)
     mons = party(e)

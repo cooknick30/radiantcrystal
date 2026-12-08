@@ -20,7 +20,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OFFICER",
       "in_connection": false,
-      "x": 5,
+      "x": 6,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -34,28 +34,28 @@
   ],
   "warp_events": [
     {
-      "x": 0,
-      "y": 4,
+      "x": 1,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_17",
       "dest_warp_id": 0
     },
     {
-      "x": 0,
+      "x": 1,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_17",
       "dest_warp_id": 1
     },
     {
-      "x": 9,
-      "y": 4,
+      "x": 11,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_18",
       "dest_warp_id": 0
     },
     {
-      "x": 9,
+      "x": 11,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ROUTE_18",
@@ -65,7 +65,7 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 5,
+      "x": 6,
       "y": 4,
       "elevation": 0,
       "var": "VAR_SCENE_ROUTE_17_ROUTE_18_GATE",
@@ -74,8 +74,17 @@
     },
     {
       "type": "trigger",
-      "x": 5,
+      "x": 6,
       "y": 5,
+      "elevation": 0,
+      "var": "VAR_SCENE_ROUTE_17_ROUTE_18_GATE",
+      "var_value": "SCENE_ROUTE17ROUTE18GATE_BICYCLE_CHECK",
+      "script": "Route17Route18GateBicycleCheck"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 6,
       "elevation": 0,
       "var": "VAR_SCENE_ROUTE_17_ROUTE_18_GATE",
       "var_value": "SCENE_ROUTE17ROUTE18GATE_BICYCLE_CHECK",

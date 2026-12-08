@@ -299,8 +299,8 @@ def go(e, x, y, then=None):
 def scene_gate(e, opened=True):
     """Route 26 -> Victory Road Gate -> Route 28 -> Mt. Silver -> Silver Cave Room 3."""
     setup(e, kanto_badges=8, flags=['FLAG_OPENED_MT_SILVER'] if opened else [])
-    warp(e, 'MAP_VICTORY_ROAD_GATE', 9, 16)
-    go(e, 2, 7, 'DOWN')
+    warp(e, 'MAP_VICTORY_ROAD_GATE', 7, 9)
+    go(e, 4, 10, 'DOWN')       # Route 28's mat (the black belt stands on it until Mt. Silver opens)
     return mapname(e)
 
 
@@ -374,7 +374,7 @@ def scene_mtsilver(e):
     script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')   # skip wild battles on the way
     edge(e, 'LEFT')
     go(e, 23, 19)            # Pokemon Center
-    go(e, 4, 7, 'DOWN')
+    go(e, 7, 8, 'DOWN')   # the Center's mat (FireRed's room)
     go(e, 18, 11)            # Silver Cave
     go(e, 15, 1); go(e, 11, 5)
     go(e, 9, 11); face(e, 'UP')

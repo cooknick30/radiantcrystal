@@ -37,12 +37,16 @@
 //      rooftop and basement, and both elevators) moved to FireRed's Department
 //      Store floors; a save made inside one continues at its warp 0 (1F: the
 //      door; the floors above: their first staircase; the elevator: its mat)
+//   6: 25 route gates (the east-west and north-south gates, the Underground
+//      Path's entrances and the Victory Road gate) moved to FireRed's floor
+//      plans; a save made inside one continues on the mat of the side the
+//      player stood on
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 5
+#define SAVE_FORMAT_VERSION 6
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

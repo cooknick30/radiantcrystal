@@ -463,7 +463,7 @@ def main():
         check('%s is CrystalDust\'s room' % ROOMS[name][0], lay['primary_tileset'] == 'gTileset_Building'
               and lay['secondary_tileset'] == 'gTileset_%sGym' % name.capitalize(), lay['secondary_tileset'])
 
-    e = Emu(save=OUT + '/johto_gym_save.sav')
+    e = Emu(save=OUT + '/johto_gym_save_%s.sav' % EMU)      # (one each: the two emulators' runs may overlap)
     base(e)
     settle(e)
     for name in ORDER:

@@ -261,7 +261,7 @@ def scene_cinnabar(e):
 
 def scene_blaine(e):
     setup(e, kanto_badges=6)
-    msgs, out = talk_to(e, 'MAP_SEAFOAM_GYM', 5, 2)
+    msgs, out = talk_to(e, 'MAP_SEAFOAM_GYM', 6, 3)
     print_enemy(msgs)
     return report('blaine volcano badge', out == 1 and flag(e, 'FLAG_ENGINE_VOLCANOBADGE') and flag(e, 'FLAG_BEAT_BLAINE')
                   and not flag(e, 'FLAG_SEAFOAM_GYM_GYM_GUIDE'))

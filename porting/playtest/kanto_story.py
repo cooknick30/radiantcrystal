@@ -74,10 +74,10 @@ def surge(e):
 @step
 def power_plant(e):
     """Manager -> Cerulean Gym grunt -> Route 24 Rocket -> Machine Part -> power restored."""
-    warp(e, 'MAP_POWER_PLANT', 2, 16)
+    warp(e, 'MAP_POWER_PLANT', 7, 6)
     talk_to(e, 6, log=LOG)
     check(flag(e, 'FLAG_MET_MANAGER_AT_POWER_PLANT'), 'met the manager')
-    goto(e, 5, 12, log=LOG)   # the guard gets the call from Cerulean
+    goto(e, 7, 8, log=LOG)   # the guard gets the call from Cerulean
     warp(e, 'MAP_CERULEAN_CITY', 30, 24)
     walk(e, 'UP')
     talk(e, press=False, log=LOG)
@@ -97,7 +97,7 @@ def power_plant(e):
     e.f(8)
     t = talk(e)
     check(not any('MACHINE PART' in x for x in t), 'the Machine Part is gone after re-entering')
-    warp(e, 'MAP_POWER_PLANT', 2, 16)
+    warp(e, 'MAP_POWER_PLANT', 7, 6)
     talk_to(e, 6, log=LOG)
     check(flag(e, 'FLAG_RESTORED_POWER_TO_KANTO'), 'power restored')
     check(has_item(e, 'ITEM_TM07'), 'TM07 Zap Cannon')
@@ -229,7 +229,7 @@ def cinnabar(e):
 
 @step
 def blaine(e):
-    EG.talk_to(e, 'MAP_SEAFOAM_GYM', 5, 2, log=LOG)
+    EG.talk_to(e, 'MAP_SEAFOAM_GYM', 6, 3, log=LOG)
     check(flag(e, 'FLAG_ENGINE_VOLCANOBADGE') and flag(e, 'FLAG_BEAT_BLAINE'), 'Volcano Badge')
 
 

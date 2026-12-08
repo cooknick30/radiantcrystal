@@ -180,7 +180,10 @@ def doors(e):
 def sailors(e):
     e.ls(state('met')); e.f(5)
     for lid in (2, 3):
-        t = talk_to(e, lid)
+        for _ in range(4):          # sailor 3 walks about: he may step away as the player turns to him
+            t = talk_to(e, lid)
+            if t:
+                break
         check('1F: sailor %d talks' % lid, bool(t) and not busy(e), t[:1])
 
 
@@ -298,7 +301,10 @@ def story(e):
           and flag(e, 'FLAG_FAST_SHIP_FOUND_GIRL'), t[-2:])
     e.shot(os.path.join(SHOTS, 'grandfather.png'))
     for lid in (2, 3):
-        t = talk_to(e, lid)
+        for _ in range(4):          # sailor 3 walks about: he may step away as the player turns to him
+            t = talk_to(e, lid)
+            if t:
+                break
         check('grandfather\'s cabin: object %d talks afterwards' % lid, bool(t) and not busy(e), t[:1])
     # the captain, now that the girl no longer stands between him and the room
     warp(e, CE, out['x'], out['y'])

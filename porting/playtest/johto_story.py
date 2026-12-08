@@ -473,17 +473,17 @@ def radio_tower(e):
     go(e, 'MAP_GOLDENROD_CITY', 5, 16)
     enter(e, 5, 15, 'UP')
     at(e, 'MAP_RADIO_TOWER_1F')
-    go(e, 'MAP_RADIO_TOWER_5F', 1, 3)
-    walkto(e, 0, 3)
+    go(e, 'MAP_RADIO_TOWER_5F', 1, 4)
+    walkto(e, 0, 4)
     check(has_item(e, 'ITEM_BASEMENT_KEY'), 'got the Basement Key')
     meet(e, 'MAP_GOLDENROD_UNDERGROUND_WAREHOUSE', 4)
     check(has_item(e, 'ITEM_CARD_KEY'), 'got the Card Key')
-    go(e, 'MAP_RADIO_TOWER_3F', 14, 3)
+    go(e, 'MAP_RADIO_TOWER_3F', 14, 6)
     face(e, 'UP')
     talk(e, log=LOG)
     check(flag(e, 'FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER'), 'opened the shutter with the Card Key')
-    go(e, 'MAP_RADIO_TOWER_5F', 15, 5)
-    walkto(e, 16, 5)
+    go(e, 'MAP_RADIO_TOWER_5F', 15, 6)
+    walkto(e, 16, 6)
     for _ in range(5):
         if flag(e, 'FLAG_CLEARED_RADIO_TOWER'):
             break
@@ -514,7 +514,7 @@ def dragon_den(e):
     for _ in range(3):
         if map_name(e) != 'MAP_DRAGON_SHRINE':
             break
-        enter(e, 4, 9, 'DOWN')
+        enter(e, 7, 12, 'DOWN')
     at(e, 'MAP_DRAGONS_DEN_B1F')
     if busy(e):
         scene(e)
@@ -545,16 +545,16 @@ def e4_room(e, room, beat, nxt):
             break
         npc(e, 1)
     check(flag(e, beat), beat)
-    walkto(e, 5, 3)
-    enter(e, 5, 2, 'UP')
+    walkto(e, 6, 3)
+    enter(e, 6, 2, 'UP')
     at(e, nxt)
 
 
 @step
 def elite_four(e):
     """Walk the League from the Indigo Plateau Pokémon Center to the Hall of Fame."""
-    go(e, 'MAP_INDIGO_PLATEAU_POKECENTER_1F', 14, 4)
-    enter(e, 14, 3, 'UP')
+    go(e, 'MAP_INDIGO_PLATEAU_POKECENTER_1F', 4, 4)
+    enter(e, 4, 1, 'UP')
     e4_room(e, 'MAP_WILLS_ROOM', 'FLAG_BEAT_ELITE_4_WILL', 'MAP_KOGAS_ROOM')
     e4_room(e, 'MAP_KOGAS_ROOM', 'FLAG_BEAT_ELITE_4_KOGA', 'MAP_BRUNOS_ROOM')
     e4_room(e, 'MAP_BRUNOS_ROOM', 'FLAG_BEAT_ELITE_4_BRUNO', 'MAP_KARENS_ROOM')
@@ -562,7 +562,7 @@ def elite_four(e):
     heal(e)
     if busy(e):
         scene(e)
-    walkto(e, 5, 5)
+    walkto(e, 6, 10)
     for _ in range(3):
         if flag(e, 'FLAG_BEAT_CHAMPION_LANCE'):
             break

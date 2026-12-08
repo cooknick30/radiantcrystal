@@ -13,6 +13,7 @@ import json, struct, re, collections
 
 NEXT = {'T': 'U', 'U': 'LB', 'R': 'LB', 'L': 'UB', 'W': 'LB'}   # L -> B: body then trunk (map edges)
 # W: the top crown at the water's edge (FireRed 0xFA/0xFB), its tip on the water above
+WING = re.compile(r'\|(mart|pc)xw\d')
 L = json.load(open('data/layouts/layouts.json'))['layouts']
 bad = collections.Counter(); pairs = 0
 for l in L:
@@ -28,17 +29,19 @@ for l in L:
 
     def nm(x, y):
         n = vt.get(struct.unpack_from('<H', g, (y * W + x) * 2)[0] & 0x3FF, '')
-        n = re.sub(r'\|pctop\d$', '', n)        # a Center's roof top drawn over it
+        n = re.sub(r'\|pcx?top\d$', '', n)        # a Center's roof top drawn over it
+        if WING.search(n):                       # a Mart's or Center's wing stands in front of the tree
+            return '*'
         return n if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
     for y in range(H):
         for x in range(W):
             a = nm(x, y)
-            if not a:
+            if not a or a == '*':
                 continue
             if a[1] == 'L':
                 b = nm(x + 1, y) if x + 1 < W else ''
                 pairs += 1
-                if not b or b[0] != a[0] or b[1] != 'R':
+                if b != '*' and (not b or b[0] != a[0] or b[1] != 'R'):
                     bad[(l['name'], 'pair', x, y)] += 1
             if a[0] in 'UBW' and y > 0:
                 above = vt.get(struct.unpack_from('<H', g, ((y - 1) * W + x) * 2)[0] & 0x3FF, '')
@@ -47,7 +50,7 @@ for l in L:
                     bad[(l['name'], 'flat top ' + a[0], x, y)] += 1
             if y + 1 < H and a[0] in NEXT:
                 below = nm(x, y + 1)
-                if not below or below[0] not in NEXT[a[0]]:
+                if below != '*' and (not below or below[0] not in NEXT[a[0]]):
                     bad[(l['name'], 'column', x, y)] += 1
 # map edges: the border blocks and connected maps around each map
 import os
@@ -68,7 +71,9 @@ def load(l):
 
 
 def role(n):
-    n = re.sub(r'\|pctop\d$', '', n or '')
+    n = re.sub(r'\|pcx?top\d$', '', n or '')
+    if WING.search(n):
+        return '*'
     return n[0] if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
 
 
@@ -115,10 +120,10 @@ for mid, j in maps.items():
         top, up = role(g[0][x]), role(above[x])
         a = above[x] or ''
         tipped = (a.endswith('|tip' + g[0][x][1:2]) or (a.startswith('wtip') and a.endswith(g[0][x][1:2]))) if top else False
-        if top and top not in 'TR' and not (top in 'UBW' and tipped) and (not up or top not in NEXT.get(up, '')):
+        if top and top not in 'TR*' and up != '*' and not (top in 'UBW' and tipped) and (not up or top not in NEXT.get(up, '')):
             bad[(l['name'], 'edge top ' + (up or '-') + top, x, 0)] += 1
         bot, dn = role(g[H - 1][x]), role(below[x])
-        if bot and bot != 'B' and (not dn or dn not in NEXT.get(bot, '')):
+        if bot and bot not in 'B*' and dn != '*' and (not dn or dn not in NEXT.get(bot, '')):
             bad[(l['name'], 'edge bottom ' + bot + (dn or '-'), x, H - 1)] += 1
 
 # small trees: any metatile still built exactly like FireRed's hedge piece

@@ -21,6 +21,8 @@ from crystal import Crystal  # noqa: E402
 c = Crystal(os.environ.get('POKECRYSTAL', '.deps/pokecrystal'))
 repo = cm.Repo('.')
 conv = cm.MapConverter(c, repo, [])
+tb = cm.TilesetBuilder(c, repo)
+edges = cm.EdgeContext(repo)     # what lies around each map: a Mart or Center may lie across two (art.footprint)
 lays = {l['id']: l for l in repo.layouts['layouts'] if l}
 maps = [m for line in open(repo.p('porting/crystal_port/chapters.txt'))
         if not line.startswith('#') for m in line.split()]
@@ -35,7 +37,7 @@ for m in maps:
     if not lay or not lay.get('secondary_tileset', '').startswith('gTileset_Crystal') or lay['id'] in seen:
         continue
     seen.add(lay['id'])
-    src = cm.source_squares(c, info)
+    src = cm.source_squares(c, info, edges.padded(lay['id'], tb.base_of) if lay['id'] in edges.grids and edges.grids[lay['id']][0] else None)
     W, H = len(src[0]), len(src)
     if (lay['width'], lay['height']) != (W, H):
         print('%-40s size %dx%d, Crystal %dx%d' % (lay['name'], lay['width'], lay['height'], W, H))

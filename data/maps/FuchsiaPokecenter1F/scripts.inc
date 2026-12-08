@@ -27,6 +27,7 @@ FuchsiaPokecenter1FJanineImpersonatorScript::
 	waitmovement 0
 	faceplayer
 	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_JANINE: this variable sprite keeps its first look for now
+	special Crystal_LoadUsedSpritesGFX
 	message FuchsiaPokecenter1FJanineImpersonatorText2
 	waitmessage
 	waitbuttonpress
@@ -35,6 +36,7 @@ FuchsiaPokecenter1FJanineImpersonatorScript::
 	waitmovement 0
 	faceplayer
 	@ variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS: this variable sprite keeps its first look for now
+	special Crystal_LoadUsedSpritesGFX
 	releaseall
 	end
 

@@ -76,7 +76,10 @@ void PrintMoneyAmountInMoneyBox(u8 windowId, int amount, u8 speed)
 {
     u8 *txtPtr;
     s32 strLength;
+    u8 saved[32];
 
+    // scripts keep a name in STR_VAR_1 across a money box (the haircut brothers)
+    memcpy(saved, gStringVar1, sizeof(saved));
     ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 6);
 
     strLength = 6 - StringLength(gStringVar1);
@@ -87,13 +90,17 @@ void PrintMoneyAmountInMoneyBox(u8 windowId, int amount, u8 speed)
 
     StringExpandPlaceholders(txtPtr, gText_PokedollarVar1);
     AddTextPrinterParameterized(windowId, 0, gStringVar4, 64 - GetStringWidth(0, gStringVar4, 0), 0xC, speed, NULL);
+    memcpy(gStringVar1, saved, sizeof(saved));
 }
 
 void PrintMoneyAmount(u8 windowId, u8 x, u8 y, int amount, u8 speed)
 {
     u8 *txtPtr;
     s32 strLength;
+    u8 saved[32];
 
+    // scripts keep a name in STR_VAR_1 across a money box (the haircut brothers)
+    memcpy(saved, gStringVar1, sizeof(saved));
     ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 6);
 
     strLength = 6 - StringLength(gStringVar1);
@@ -104,6 +111,7 @@ void PrintMoneyAmount(u8 windowId, u8 x, u8 y, int amount, u8 speed)
 
     StringExpandPlaceholders(txtPtr, gText_PokedollarVar1);
     AddTextPrinterParameterized(windowId, 0, gStringVar4, x, y, speed, NULL);
+    memcpy(gStringVar1, saved, sizeof(saved));
 }
 
 void PrintMoneyAmountInMoneyBoxWithBorder(u8 windowId, u16 tileStart, u8 palette, int amount)

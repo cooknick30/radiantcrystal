@@ -77,7 +77,8 @@ GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_ChangeClerk_Callback::
 
 GoldenrodDeptStoreRoofClerkScript::
 	lock
-	@ TODO: pokemart MARTTYPE_ROOFTOP, 0
+	special GoldenrodRooftopSale
+	waitstate
 	closemessage
 	releaseall
 	end

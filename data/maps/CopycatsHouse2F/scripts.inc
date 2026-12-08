@@ -85,6 +85,7 @@ CopycatsHouse2F_CopycatSpinAroundMovementData:
 	step_end
 
 CopycatsHouse2F_Copycat_Default_Merge_1::
+	special Crystal_LoadUsedSpritesGFX
 	goto_if_set FLAG_RETURNED_MACHINE_PART, CopycatsHouse2F_Copycat_TalkAboutLostItem
 	checkplayergender
 	compare VAR_RESULT, FALSE
@@ -101,6 +102,7 @@ CopycatsHouse2F_Copycat_GotPass_Female_1::
 	goto CopycatsHouse2F_Copycat_GotPass_Merge_1
 
 CopycatsHouse2F_Copycat_GotPass_Merge_1::
+	special Crystal_LoadUsedSpritesGFX
 	checkplayergender
 	compare VAR_RESULT, FALSE
 	goto_if_ne CopycatsHouse2F_Copycat_GotPass_Female_2
@@ -196,6 +198,7 @@ CopycatsHouse2F_Copycat_Default_Female_3a::
 CopycatsHouse2F_Copycat_Default_Merge_3a::
 	faceplayer
 	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
+	special Crystal_LoadUsedSpritesGFX
 	message CopycatsHouse2F_CopycatText_QuickMimicking
 	waitmessage
 	waitbuttonpress
@@ -212,6 +215,7 @@ CopycatsHouse2F_Copycat_GotPass_Female_3::
 CopycatsHouse2F_Copycat_GotPass_Merge_3::
 	faceplayer
 	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
+	special Crystal_LoadUsedSpritesGFX
 	message CopycatsHouse2F_CopycatText_ItsAScream
 	waitmessage
 	waitbuttonpress
@@ -226,6 +230,7 @@ CopycatsHouse2F_Copycat_Default_Female_3b::
 CopycatsHouse2F_Copycat_Default_Merge_3b::
 	faceplayer
 	@ variablesprite SPRITE_COPYCAT, SPRITE_LASS: this variable sprite keeps its first look for now
+	special Crystal_LoadUsedSpritesGFX
 	message CopycatsHouse2F_CopycatText_Worried
 	waitmessage
 	waitbuttonpress

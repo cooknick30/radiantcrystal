@@ -15,7 +15,7 @@ GoldenrodHappinessRaterTwinScript::
 GoldenrodHappinessRaterTeacherScript::
 	lock
 	faceplayer
-	@ TODO: special GetFirstPokemonHappiness
+	specialvar VAR_RESULT, Crystal_GetFirstPokemonHappiness
 	message GoldenrodHappinessRaterTeacherText
 	waitmessage
 	waitbuttonpress

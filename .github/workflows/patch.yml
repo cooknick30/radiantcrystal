@@ -80,6 +80,15 @@ jobs:
       - name: Fruit trees look picked and regrow next day (mGBA)
         run: python3 porting/playtest/regress/fruit_trees.py
 
+      # Events a Crystal guide relies on: the Underground's switch doors (and
+      # save + Continue behind them), Shuckie, Kenya's mail, haircuts, sales,
+      # phone gifts, Dratini.
+      - name: Crystal guide events (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/guide_events.py
+
+      - name: Crystal guide events (mGBA)
+        run: python3 porting/playtest/regress/guide_events.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

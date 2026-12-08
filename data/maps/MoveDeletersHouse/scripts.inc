@@ -5,7 +5,7 @@ MoveDeletersHouse_MapScripts::
 MoveDeletersHouse_MoveDeleter::
 	lock
 	faceplayer
-	@ TODO: special MoveDeletion
+	goto LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter
 	waitbuttonpress
 	closemessage
 	releaseall

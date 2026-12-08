@@ -55,7 +55,10 @@ PlayersHouse1F_MomScript_FirstTimeBanking::
 
 PlayersHouse1F_MomScript_BankOfMom::
 	setflag FLAG_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
-	@ TODO: special BankOfMom
+	call NewBarkTown_PlayersHouse_1F_EventScript_MomBank
+	closemessage
+	releaseall
+	end
 	waitbuttonpress
 	closemessage
 	releaseall

@@ -16,7 +16,7 @@ ManiasHouse_ManiaScript::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq ManiasHouse_ManiaScript_refusetotakeshuckie
-	@ TODO: special GiveShuckle
+	specialvar VAR_RESULT, Crystal_GiveShuckle
 	compare VAR_RESULT, FALSE
 	goto_if_eq ManiasHouse_ManiaScript_partyfull
 	message ManiasHouse_ManiaText_TakeCareOfShuckle
@@ -75,7 +75,7 @@ ManiasHouse_ManiaScript_returnshuckie::
 	yesnobox 20, 8
 	compare VAR_RESULT, FALSE
 	goto_if_eq ManiasHouse_ManiaScript_refused
-	@ TODO: special ReturnShuckie
+	call Crystal_EventScript_ReturnShuckie
 	compare VAR_RESULT, 0
 	goto_if_eq ManiasHouse_ManiaScript_wrong
 	compare VAR_RESULT, 1

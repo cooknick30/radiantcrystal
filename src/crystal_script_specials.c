@@ -23,6 +23,7 @@
 #include "constants/species.h"
 #include "constants/trade.h"
 #include "constants/items.h"
+#include "constants/moves.h"
 #include "crystal_phone.h"
 #include "phone_contact.h"
 
@@ -411,4 +412,123 @@ u16 Crystal_SnorlaxAwake(void)
             return TRUE;
     }
     return FALSE;
+}
+
+// ---- Specials for events a Crystal guide sends the player to ----------------
+
+// special FindPartyMonThatSpecies: is the species in VAR_RESULT in the party?
+u16 Crystal_FindPartyMonThatSpecies(void)
+{
+    u8 i;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES2) == gSpecialVar_Result)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// special FindPartyMonThatSpeciesYourTrainerID: the same, and it must be the
+// player's own (Elm asks to see the Togepi that hatched from his Egg).
+u16 Crystal_FindPartyMonThatSpeciesYourTrainerID(void)
+{
+    u8 i;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES2) == gSpecialVar_Result
+         && (GetMonData(&gPlayerParty[i], MON_DATA_OT_ID) & 0xFFFF) == (GetPlayerIDAsU32() & 0xFFFF))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Mania's Shuckle (engine/events/shuckle.asm): SHUCKIE, Lv.15, holding a Berry,
+// OT MANIA, ID 00518.
+#define SHUCKIE_OT_ID 518
+static const u8 sShuckieNickname[] = _("SHUCKIE");
+static const u8 sShuckieOTName[] = _("MANIA");
+
+// special GiveShuckle: FALSE if the party is full.
+u16 Crystal_GiveShuckle(void)
+{
+    struct Pokemon *mon;
+    u16 item = ITEM_BERRY;
+    u8 gender = MALE;
+    u8 count = CalculatePlayerPartyCount();
+    u16 natNum;
+
+    if (count >= PARTY_SIZE)
+        return FALSE;
+    mon = &gPlayerParty[count];
+    CreateMon(mon, SPECIES_SHUCKLE, 15, 32, FALSE, 0, OT_ID_PRESET, SHUCKIE_OT_ID);
+    SetMonData(mon, MON_DATA_NICKNAME, sShuckieNickname);
+    SetMonData(mon, MON_DATA_OT_NAME, sShuckieOTName);
+    SetMonData(mon, MON_DATA_OT_GENDER, &gender);
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+    CalculatePlayerPartyCount();
+    natNum = SpeciesToNationalPokedexNum(SPECIES_SHUCKLE);
+    GetSetPokedexFlag(natNum, FLAG_SET_SEEN);
+    GetSetPokedexFlag(natNum, FLAG_SET_CAUGHT);
+    FlagSet(FLAG_ENGINE_GOT_SHUCKIE_TODAY);
+    return TRUE;
+}
+
+// special ReturnShuckie, after the party menu (slot in VAR_0x8004, 0xFF = cancelled).
+// Crystal's values: 0 wrong Pokémon, 1 refused, 2 returned, 3 too happy to take
+// back, 4 it is the player's last Pokémon able to battle.
+u16 Crystal_ReturnShuckie(void)
+{
+    struct Pokemon *mon;
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+    u8 slot = gSpecialVar_0x8004;
+
+    if (slot >= CalculatePlayerPartyCount())
+        return 1;
+    mon = &gPlayerParty[slot];
+    if (GetMonData(mon, MON_DATA_SPECIES2) != SPECIES_SHUCKLE
+     || (GetMonData(mon, MON_DATA_OT_ID) & 0xFFFF) != SHUCKIE_OT_ID)
+        return 0;
+    GetMonData(mon, MON_DATA_OT_NAME, otName);
+    if (StringCompareN(otName, sShuckieOTName, PLAYER_NAME_LENGTH) != 0)
+        return 0;
+    if (GetMonData(mon, MON_DATA_FRIENDSHIP) >= 150)
+        return 3;
+    if (CountPartyAliveNonEggMonsExcept(slot) == 0)
+        return 4;
+    ZeroMonData(mon);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    return 2;
+}
+
+// special GiveDratini: the Dratini just given (last in the party) knows Wrap,
+// Thunder Wave, Twister and ExtremeSpeed, or Leer instead of ExtremeSpeed if a
+// question of the Dragon Master's quiz was answered wrong.
+void Crystal_GiveDratiniMoves(void)
+{
+    u8 count = CalculatePlayerPartyCount();
+    struct Pokemon *mon;
+
+    if (count == 0)
+        return;
+    mon = &gPlayerParty[count - 1];
+    if (GetMonData(mon, MON_DATA_SPECIES2) != SPECIES_DRATINI)
+        return;
+    if (FlagGet(FLAG_ANSWERED_DRAGON_MASTER_QUIZ_WRONG))
+    {
+        // the normal moves of a Lv.15 Dratini
+        SetMonMoveSlot(mon, MOVE_WRAP, 0);
+        SetMonMoveSlot(mon, MOVE_LEER, 1);
+        SetMonMoveSlot(mon, MOVE_THUNDER_WAVE, 2);
+        SetMonMoveSlot(mon, MOVE_TWISTER, 3);
+    }
+    else
+    {
+        SetMonMoveSlot(mon, MOVE_WRAP, 0);
+        SetMonMoveSlot(mon, MOVE_THUNDER_WAVE, 1);
+        SetMonMoveSlot(mon, MOVE_TWISTER, 2);
+        SetMonMoveSlot(mon, MOVE_EXTREME_SPEED, 3);
+    }
 }

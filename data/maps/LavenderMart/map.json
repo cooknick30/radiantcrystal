@@ -20,7 +20,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
       "in_connection": false,
-      "x": 1,
+      "x": 2,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -35,8 +35,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
-      "x": 6,
-      "y": 6,
+      "x": 7,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
@@ -64,14 +64,14 @@
   ],
   "warp_events": [
     {
-      "x": 2,
+      "x": 3,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_LAVENDER_TOWN",
       "dest_warp_id": 4
     },
     {
-      "x": 3,
+      "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_LAVENDER_TOWN",

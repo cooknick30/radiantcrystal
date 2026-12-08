@@ -157,6 +157,33 @@ static void MigrateFromFormat2(void)
     }
 }
 
+// Format 3 -> 4. The 13 Poké Marts that shared Crystal's 12x8 room were
+// rebuilt on FireRed's Mart (porting/crystal_art/frlg_mart.py). As in format
+// 3, a save made inside one continues on the entrance mat as a fresh walk in:
+// warp 1, the mat's middle square, where every town's door leads.
+static void MigrateFromFormat3(void)
+{
+    static const u16 sRebuiltMarts[] = {
+        MAP_AZALEA_TOWN_MART, MAP_BLACKTHORN_MART, MAP_CERULEAN_MART, MAP_CHERRYGROVE_CITY_MART,
+        MAP_ECRUTEAK_MART, MAP_FUCHSIA_MART, MAP_LAVENDER_MART, MAP_OLIVINE_MART, MAP_PEWTER_MART,
+        MAP_SAFFRON_MART, MAP_VERMILION_MART, MAP_VIOLET_CITY_MART, MAP_VIRIDIAN_MART,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltMarts); i++)
+    {
+        if (sRebuiltMarts[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 1, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
 // on CONTINUE before the game uses any saved data; the result is written the
 // next time the player saves.
@@ -176,6 +203,9 @@ void MigrateSaveData(void)
             break;
         case 2:
             MigrateFromFormat2();
+            break;
+        case 3:
+            MigrateFromFormat3();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

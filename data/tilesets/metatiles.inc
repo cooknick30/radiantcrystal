@@ -1125,3 +1125,19 @@ gMetatiles_CrystalKantoOutG15::
 	.align 1
 gMetatileAttributes_CrystalKantoOutG15::
 	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgCondominiums::
+	.incbin "data/tilesets/secondary/frlg_condominiums/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgCondominiums::
+	.incbin "data/tilesets/secondary/frlg_condominiums/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgSchool::
+	.incbin "data/tilesets/secondary/frlg_school/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSchool::
+	.incbin "data/tilesets/secondary/frlg_school/metatile_attributes.bin"

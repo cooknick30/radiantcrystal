@@ -36,6 +36,10 @@ CRYSTAL_FLAG_BYTES, CRYSTAL_VARS_COUNT = 0xB0, 0x68
 # (temporary flags and vars are cleared on every map load, daily flags reset).
 TEMP_FLAG_BYTES = set(range(0, 4))   # FLAG_TEMP_* 0x00-0x1F
 TEMP_VARS = range(0, 0x10)           # VAR_TEMP_0-F
+# What a new day changes (UpdatePerDay): the daily flags, FLAG_SYS_SHOAL_ITEM,
+# VAR_DAYS, VAR_MIRAGE_RND_L/H, the Frontier maniac and gambler, the phone gifts
+NEW_DAY_FLAGS = set(range(0x900, 0x960)) | {0x8BF}
+NEW_DAY_VARS = {v - 0x4000 for v in (0x4040, 0x4024, 0x4025, 0x402F, 0x4030, 0x40BB)}
 
 
 def fail(msg, e=None, shot='fail'):
@@ -333,12 +337,15 @@ def expected_migrations(state, fmt):
 
 
 def rebuilt_rooms(fmt):
-    """{(map group, map num): [x, y]} for a save of format fmt: maps whose
+    """{(map group, map num): (x, y)} for a save of format fmt: maps whose
     floor plan a later format replaced, and where a save made inside one
     continues (MigrateSaveData re-enters them by a warp)."""
     rooms = {}
-    if fmt < 2:
-        # format 2: the Pokémon Centers on FireRed's floor plans continue at their
+    if fmt < 2:     # format 2: the Celadon Mansion on FireRed's floor plans
+        rooms.update({(35, 63): (12, 18), (35, 62): (12, 2), (35, 61): (11, 2),
+                      (35, 60): (10, 2), (35, 59): (4, 7)})
+    if fmt < 3:
+        # format 3: the Pokémon Centers on FireRed's floor plans continue at their
         # warp 0 (the entrance mat; upstairs, the top of the escalator)
         repo = os.path.join(HERE, '..', '..')
         lays = json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
@@ -353,7 +360,7 @@ def rebuilt_rooms(fmt):
             if m.get('layout') in ids:
                 num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % m['id'], groups).groups()
                 w = m['warp_events'][0]
-                rooms[(int(group), int(num))] = [w['x'], w['y']]
+                rooms[(int(group), int(num))] = (w['x'], w['y'])
     return rooms
 
 
@@ -397,14 +404,22 @@ def check_one(path):
     moved = rebuilt_rooms(old_fmt).get(tuple(want['map']))
     for k in ('name', 'gender', 'trainer_id', 'map', 'pos', 'money', 'party', 'bag'):
         if k == 'pos' and moved:
-            if got[k] != moved:
-                errors.append('pos: saved %r in a room that was rebuilt, expected to continue at %r, loaded %r'
-                              % (want[k], moved, got[k]))
-        elif got[k] != want[k]:
+            if tuple(got['pos']) != moved:
+                errors.append('pos: a save in a rebuilt room should re-enter at %r, loaded %r' % (moved, got['pos']))
+            continue
+        if got[k] != want[k]:
             errors.append('%s: saved %r, loaded %r' % (k, want[k], got[k]))
     if got['play_time'] < want['play_time']:
         errors.append('play time went back: %r -> %r' % (want['play_time'], got['play_time']))
     mflags, mvars = migrated_ids()
+    # A day that has passed on the clock since the fixture was made is not a
+    # migration: the game's own new-day step (UpdatePerDay in src/clock.c)
+    # resets the daily flags and rerolls a few vars. It does not run inside a
+    # Pokémon Center, so only some fixtures show it.
+    days = lambda st: bytes.fromhex(st['vars'])[0x40 * 2:0x40 * 2 + 2]
+    if days(got) != days(want):
+        mflags = set(mflags) | NEW_DAY_FLAGS
+        mvars = set(mvars) | NEW_DAY_VARS
     errors += diff_flags('flag byte', want['flags'], got['flags'], set(TEMP_FLAG_BYTES), mflags)
     migrated = expected_migrations(want, old_fmt)
     for n, v in sorted(migrated.items()):

@@ -806,4 +806,15 @@
 #define METATILE_Violet_Door_Lab          0x323
 #define METATILE_Violet_Door_SproutTower  0x294
 
+// FireRed's League rooms (data/tilesets/secondary/frlg_league_*, FireRed's own numbers)
+#define METATILE_FrlgLeague_Door_Top_Open            0x28E
+#define METATILE_FrlgLeague_Door_Mid_Open            0x296
+#define METATILE_FrlgLeague_Entry_TopLeft_Closed     0x29D
+#define METATILE_FrlgLeague_Entry_TopMid_Closed      0x29E
+#define METATILE_FrlgLeague_Entry_TopRight_Closed    0x29F
+#define METATILE_FrlgLeague_Entry_BottomLeft_Closed  0x2A5
+#define METATILE_FrlgLeague_Entry_BottomMid_Closed   0x2A6
+#define METATILE_FrlgLeague_Entry_BottomRight_Closed 0x2A7
+#define METATILE_FrlgLeague_Floor_ShadeFull_Lance    0x311
+
 #endif // GUARD_METATILE_LABELS_H

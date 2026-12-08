@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_KOGA",
       "in_connection": false,
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -34,28 +34,28 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 17,
+      "x": 6,
+      "y": 12,
       "elevation": 0,
       "dest_map": "MAP_WILLS_ROOM",
       "dest_warp_id": 1
     },
     {
-      "x": 5,
-      "y": 17,
+      "x": 6,
+      "y": 12,
       "elevation": 0,
       "dest_map": "MAP_WILLS_ROOM",
       "dest_warp_id": 2
     },
     {
-      "x": 4,
+      "x": 6,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_BRUNOS_ROOM",
       "dest_warp_id": 0
     },
     {
-      "x": 5,
+      "x": 6,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_BRUNOS_ROOM",

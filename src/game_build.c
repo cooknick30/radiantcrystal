@@ -326,6 +326,40 @@ static void MigrateFromFormat6(void)
     }
 }
 
+// Format 7 -> 8. The Elite Four's rooms and Lance's were rebuilt on FireRed's
+// League rooms (porting/crystal_art/frlg_league.py). A save made inside one
+// was made with its entry shut behind the player (the walk in runs the moment
+// he arrives), so it continues inside, where that walk ends: in front of the
+// shut entry. The room's own flags then draw its doors as they were.
+// Professor Elm's and Professor Oak's labs moved to FireRed's lab
+// (frlg_lab.py): a save made inside one continues just inside its door.
+static void MigrateFromFormat7(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sRebuiltRooms[] = {
+        {MAP_WILLS_ROOM, 6, 8},
+        {MAP_KOGAS_ROOM, 6, 8},
+        {MAP_BRUNOS_ROOM, 6, 8},
+        {MAP_KARENS_ROOM, 6, 8},
+        {MAP_LANCES_ROOM, 6, 11},
+        {MAP_NEW_BARK_TOWN_PROFESSOR_ELMS_LAB, 6, 11},
+        {MAP_OAKS_LAB, 6, 11},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sRebuiltRooms[i].x, sRebuiltRooms[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -354,6 +388,9 @@ void MigrateSaveData(void)
             break;
         case 6:
             MigrateFromFormat6();
+            break;
+        case 7:
+            MigrateFromFormat7();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

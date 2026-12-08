@@ -164,13 +164,13 @@ def starter(e):
     talk_to(e, 3, answers=(True, False), log=LOG)   # Cyndaquil, no nickname
     check(flag(e, 'FLAG_SYS_POKEMON_GET'), 'got the starter')
     talk_to(e, 1, log=LOG)
-    walkto(e, 4, 8)            # aide's Potion
+    walkto(e, 6, 9)            # aide's Potion
     if busy(e):
         scene(e)
     check(var(e, 'VAR_SCENE_ELMS_LAB') != 0, 'Elm\'s lab scene advanced (%d)' % var(e, 'VAR_SCENE_ELMS_LAB'))
     strong_party(e)
     # leave town to the west: Mom runs out with the Running Shoes
-    enter(e, 4, 11, 'DOWN')
+    enter(e, 6, 12, 'DOWN')
     at(e, 'MAP_NEW_BARK_TOWN')
     walkto(e, 2, 8)
     walkto(e, 1, 8)
@@ -207,9 +207,9 @@ def elm_balls(e):
     if busy(e):
         scene(e)
     at(e, 'MAP_NEW_BARK_TOWN_PROFESSOR_ELMS_LAB')
-    walkto(e, 4, 5)   # the officer
+    walkto(e, 6, 7)   # the officer
     talk_to(e, 1, log=LOG)
-    walkto(e, 4, 8)
+    walkto(e, 6, 9)
     check(has_item(e, 'ITEM_POKE_BALL'), 'got Poké Balls')
 
 

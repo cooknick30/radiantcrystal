@@ -49,8 +49,6 @@ HallOfFame_WalkUpWithLance:
 	walk_up
 	walk_up
 	walk_up
-	walk_up
-	walk_up
 	walk_right
 	face_left
 	step_end

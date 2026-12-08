@@ -1110,6 +1110,90 @@ gTileset_FrlgGymViridian::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgLeagueWill::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgLeagueWill
+	.4byte gTilesetPalettes_FrlgLeagueWill
+	.4byte gMetatiles_FrlgLeagueWill
+	.4byte gMetatileAttributes_FrlgLeagueWill
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgLeagueKoga::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgLeagueKoga
+	.4byte gTilesetPalettes_FrlgLeagueKoga
+	.4byte gMetatiles_FrlgLeagueKoga
+	.4byte gMetatileAttributes_FrlgLeagueKoga
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgLeagueBruno::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgLeagueBruno
+	.4byte gTilesetPalettes_FrlgLeagueBruno
+	.4byte gMetatiles_FrlgLeagueBruno
+	.4byte gMetatileAttributes_FrlgLeagueBruno
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgLeagueKaren::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgLeagueKaren
+	.4byte gTilesetPalettes_FrlgLeagueKaren
+	.4byte gMetatiles_FrlgLeagueKaren
+	.4byte gMetatileAttributes_FrlgLeagueKaren
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgLeagueLance::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgLeagueLance
+	.4byte gTilesetPalettes_FrlgLeagueLance
+	.4byte gMetatiles_FrlgLeagueLance
+	.4byte gMetatileAttributes_FrlgLeagueLance
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgHallOfFame::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgHallOfFame
+	.4byte gTilesetPalettes_FrlgHallOfFame
+	.4byte gMetatiles_FrlgHallOfFame
+	.4byte gMetatileAttributes_FrlgHallOfFame
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgLab::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgLab
+	.4byte gTilesetPalettes_FrlgLab
+	.4byte gMetatiles_FrlgLab
+	.4byte gMetatileAttributes_FrlgLab
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

@@ -663,6 +663,62 @@ gMetatileAttributes_FrlgGymViridian::
 	.incbin "data/tilesets/secondary/frlg_gym_viridian/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgLeagueWill::
+	.incbin "data/tilesets/secondary/frlg_league_will/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgLeagueWill::
+	.incbin "data/tilesets/secondary/frlg_league_will/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgLeagueKoga::
+	.incbin "data/tilesets/secondary/frlg_league_koga/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgLeagueKoga::
+	.incbin "data/tilesets/secondary/frlg_league_koga/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgLeagueBruno::
+	.incbin "data/tilesets/secondary/frlg_league_bruno/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgLeagueBruno::
+	.incbin "data/tilesets/secondary/frlg_league_bruno/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgLeagueKaren::
+	.incbin "data/tilesets/secondary/frlg_league_karen/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgLeagueKaren::
+	.incbin "data/tilesets/secondary/frlg_league_karen/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgLeagueLance::
+	.incbin "data/tilesets/secondary/frlg_league_lance/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgLeagueLance::
+	.incbin "data/tilesets/secondary/frlg_league_lance/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgHallOfFame::
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgHallOfFame::
+	.incbin "data/tilesets/secondary/frlg_hall_of_fame/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgLab::
+	.incbin "data/tilesets/secondary/frlg_lab/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgLab::
+	.incbin "data/tilesets/secondary/frlg_lab/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

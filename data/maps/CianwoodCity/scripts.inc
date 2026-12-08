@@ -138,7 +138,7 @@ CianwoodCitySuicuneAndEusine::
 	setvar VAR_SCENE_ROUTE_42, SCENE_ROUTE42_SUICUNE
 	goto_if_set FLAG_FOUGHT_EUSINE, CianwoodCitySuicuneAndEusine_Done
 	setflag FLAG_FOUGHT_EUSINE
-	@ TODO: playmusic MUSIC_MYSTICALMAN_ENCOUNTER
+	playbgm MUS_ENCOUNTER_MYSTICALMAN, FALSE
 	clearflag FLAG_CIANWOOD_CITY_EUSINE
 	addobject 11
 	applymovement 11, CianwoodCityEusineApproachMovement
@@ -149,7 +149,7 @@ CianwoodCitySuicuneAndEusine::
 	closemessage
 	setvar VAR_LAST_TALKED, 11
 	trainerbattle_no_intro TRAINER_MYSTICALMAN_EUSINE, CianwoodCity_EusineBeatenText
-	@ TODO: playmusic MUSIC_MYSTICALMAN_ENCOUNTER
+	playbgm MUS_ENCOUNTER_MYSTICALMAN, FALSE
 	message CianwoodCity_EusineAfterText
 	waitmessage
 	waitbuttonpress

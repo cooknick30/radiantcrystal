@@ -174,7 +174,7 @@ DragonsDenB1F_ClairScene::
 	applymovement OBJ_EVENT_ID_PLAYER, Crystal_Movement_EmoteShock
 	waitmovement 0
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_WEST
-	@ TODO: playmusic MUSIC_CLAIR
+	playbgm MUS_CLAIR, FALSE
 	applymovement 2, DragonsDenB1F_MovementDragonsDen_ClairWalksToYou
 	waitmovement 0
 	message DragonsDenB1F_ClairText_GiveDragonbreathDragonDen

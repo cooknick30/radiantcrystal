@@ -206,6 +206,11 @@ def multichoice_open(e):
     return f is not None and (f & ~1) in tasks(e)
 
 
+def grid_open(e):
+    f = e.sym.get('Task_HandleMultichoiceGridInput')
+    return f is not None and (f & ~1) in tasks(e)
+
+
 def BATTLE_CB2(e):
     return {e.sym[n] & ~1 for n in ('BattleMainCB2', 'CB2_InitBattle', 'CB2_HandleStartBattle',
                                      'CB2_InitBattleInternal', 'CB2_PreInitMultiBattle') if n in e.sym}
@@ -247,6 +252,11 @@ def talk(e, answers=(), maxf=60 * 120, log=None, press=True, battle_log=None, ch
             if not a:
                 e.press('DOWN', 2, 6)
             e.press('A', 2, 10)
+            fr += 20
+            continue
+        if grid_open(e):                   # a grid menu (Earl's blackboard): B leaves it
+            e.f(10)
+            e.press('B', 2, 10)
             fr += 20
             continue
         if multichoice_open(e) and choose is not None:

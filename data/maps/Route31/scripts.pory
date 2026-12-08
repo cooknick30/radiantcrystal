@@ -41,7 +41,7 @@ Route31CheckMomCallCallback_Callback::
 	end
 
 Route31CheckMomCallCallback_DoMomCall_Callback::
-	@ TODO: specialphonecall SPECIALCALL_WORRIED
+	setflag FLAG_FORCED_CALL_MOM_WORRIED
 	end
 
 Route31MailRecipientScript::

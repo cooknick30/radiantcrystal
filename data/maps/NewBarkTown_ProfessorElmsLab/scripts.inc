@@ -484,9 +484,10 @@ ElmsLab_CyndaquilPokeBallScript::
 	lock
 	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_LookAtElmPokeBallScript
 	turnobject 1, DIR_SOUTH
-	@ TODO: pokepic CYNDAQUIL
+	showmonpic SPECIES_CYNDAQUIL, 10, 3
 	playmoncry SPECIES_CYNDAQUIL, 0
 	waitbuttonpress
+	hidemonpic
 	message ElmsLab_TakeCyndaquilText
 	waitmessage
 	yesnobox 20, 8
@@ -638,9 +639,10 @@ ElmsLab_TotodilePokeBallScript::
 	lock
 	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_LookAtElmPokeBallScript
 	turnobject 1, DIR_SOUTH
-	@ TODO: pokepic TOTODILE
+	showmonpic SPECIES_TOTODILE, 10, 3
 	playmoncry SPECIES_TOTODILE, 0
 	waitbuttonpress
+	hidemonpic
 	message ElmsLab_TakeTotodileText
 	waitmessage
 	yesnobox 20, 8
@@ -670,9 +672,10 @@ ElmsLab_ChikoritaPokeBallScript::
 	lock
 	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, ElmsLab_LookAtElmPokeBallScript
 	turnobject 1, DIR_SOUTH
-	@ TODO: pokepic CHIKORITA
+	showmonpic SPECIES_CHIKORITA, 10, 3
 	playmoncry SPECIES_CHIKORITA, 0
 	waitbuttonpress
+	hidemonpic
 	message ElmsLab_TakeChikoritaText
 	waitmessage
 	yesnobox 20, 8

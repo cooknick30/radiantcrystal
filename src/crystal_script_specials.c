@@ -390,6 +390,20 @@ u16 Crystal_RegisterBuenaCellNum(void)
     return 1;
 }
 
+// askforphonenumber for a number a story character gives (VAR_0x8008: Bill's),
+// after the yes/no in VAR_RESULT: 0 = registered, PHONE_CONTACTS_FULL (1),
+// PHONE_CONTACT_REFUSED (2)
+u16 Crystal_RegisterCellNum(void)
+{
+    u16 contact = gSpecialVar_0x8008;
+
+    if (!gSpecialVar_Result)
+        return 2;
+    if (CrystalPhoneHasContact(contact) || CrystalPhoneAddContact(contact))
+        return 0;
+    return 1;
+}
+
 // special SnorlaxAwake (engine/events/specials.asm): TRUE if the Poké Flute channel is
 // playing (the Pokégear radio keeps its music after the Pokégear closes) and the player
 // stands next to Vermilion's Snorlax.

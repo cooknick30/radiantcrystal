@@ -666,3 +666,11 @@ gSpecials:: @ 81DBA64
 	def_special Crystal_GiveDratiniMoves
 	def_special Crystal_CheckMagikarpLength
 	def_special Crystal_MagikarpHouseSign
+	def_special Crystal_RegisterCellNum
+	def_special Crystal_RestoreMapMusic
+	def_special Crystal_ShowPartyMonPic
+	def_special Crystal_PokeSeer
+	def_special Crystal_PokeSeerTimeLevel
+	def_special Crystal_PokeSeerAdvice
+	def_special Crystal_CelebiShrineEvent
+	def_special Crystal_CheckCaughtCelebi

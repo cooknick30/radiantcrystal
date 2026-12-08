@@ -156,27 +156,27 @@ Crystal_Std_HomepageScript_Call::
 
 Crystal_Std_Radio1Script::
 	setvar VAR_RESULT, 0
-	@ TODO: special MapRadio
+	call Crystal_EventScript_MapRadio
 	closemessage
 	releaseall
 	end
 
 Crystal_Std_Radio1Script_Call::
 	setvar VAR_RESULT, 0
-	@ TODO: special MapRadio
+	call Crystal_EventScript_MapRadio
 	closemessage
 	return
 
 Crystal_Std_Radio2Script::
 	setvar VAR_RESULT, 4
-	@ TODO: special MapRadio
+	call Crystal_EventScript_MapRadio
 	closemessage
 	releaseall
 	end
 
 Crystal_Std_Radio2Script_Call::
 	setvar VAR_RESULT, 4
-	@ TODO: special MapRadio
+	call Crystal_EventScript_MapRadio
 	closemessage
 	return
 
@@ -241,7 +241,7 @@ Crystal_Std_RadioTowerRocketsScript::
 	clearflag FLAG_RADIO_TOWER_ROCKET_TAKEOVER
 	clearflag FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER
 	setflag FLAG_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
-	@ TODO: specialphonecall SPECIALCALL_WEIRDBROADCAST
+	setflag FLAG_FORCED_CALL_ELM_ROCKETS
 	setvar VAR_SCENE_MAHOGANY_TOWN, SCENE_MAHOGANYTOWN_NOOP
 	releaseall
 	end
@@ -253,7 +253,7 @@ Crystal_Std_RadioTowerRocketsScript_Call::
 	clearflag FLAG_RADIO_TOWER_ROCKET_TAKEOVER
 	clearflag FLAG_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER
 	setflag FLAG_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
-	@ TODO: specialphonecall SPECIALCALL_WEIRDBROADCAST
+	setflag FLAG_FORCED_CALL_ELM_ROCKETS
 	setvar VAR_SCENE_MAHOGANY_TOWN, SCENE_MAHOGANYTOWN_NOOP
 	return
 

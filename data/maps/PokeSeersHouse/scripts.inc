@@ -5,7 +5,7 @@ PokeSeersHouse_MapScripts::
 PokeSeersHouse_SeerScript::
 	lock
 	faceplayer
-	@ TODO: special PokeSeer
+	call Crystal_EventScript_PokeSeer
 	waitbuttonpress
 	closemessage
 	releaseall

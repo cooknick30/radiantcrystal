@@ -30,7 +30,9 @@ SlowpokeWellB1F_TrainerGruntM29_Script::
 
 
 SlowpokeWellB1F_TrainerGruntM1::
-	trainerbattle_single TRAINER_ROCKET_SLOWPOKE_WELL_BOSS, SlowpokeWellB1F_GruntM1SeenText, SlowpokeWellB1F_GruntM1BeatenText
+	@ Crystal runs his script straight after the battle (no endifjustbattled):
+	@ the Rockets leave and Kurt comes down there and then
+	trainerbattle_single TRAINER_ROCKET_SLOWPOKE_WELL_BOSS, SlowpokeWellB1F_GruntM1SeenText, SlowpokeWellB1F_GruntM1BeatenText, SlowpokeWellB1F_TrainerGruntM1_Script
 	goto SlowpokeWellB1F_TrainerGruntM1_Script
 
 

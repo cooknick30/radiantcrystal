@@ -124,7 +124,12 @@ CeladonCafeTrashcan::
 	end
 
 CeladonCafeTrashcan_TrashEmpty::
-	goto Crystal_Std_TrashCanScript
+	message CeladonCafe_PlateEmptyText
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
 
 CeladonCafeTrashcan_PackFull::
 	bufferitemname 0, ITEM_LEFTOVERS
@@ -137,3 +142,7 @@ CeladonCafeTrashcan_PackFull::
 	closemessage
 	releaseall
 	end
+
+@ FireRed's restaurant has no trash can: the LEFTOVERS lie on the plate on the counter
+CeladonCafe_PlateEmptyText:
+	.string "Only an empty plate is left.$"

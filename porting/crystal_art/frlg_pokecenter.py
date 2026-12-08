@@ -158,6 +158,8 @@ def downstairs(m):
         place_object(o)
     for w in m['warp_events']:
         w['x'], w['y'] = place(w['x'], w['y'])
+        if (w['x'], w['y']) == (8, 8):      # Crystal's second exit square: on the mat square that leaves
+            w['x'] = 7
     for key in ('coord_events', 'bg_events'):
         for e in m.get(key, []):
             e['x'], e['y'] = place(e['x'], e['y'])

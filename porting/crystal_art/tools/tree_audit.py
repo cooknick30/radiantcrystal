@@ -11,7 +11,8 @@ Prints every break.
 """
 import json, struct, re, collections
 
-NEXT = {'T': 'U', 'U': 'LB', 'R': 'LB', 'L': 'UB', 'W': 'LB'}   # L -> B: body then trunk (map edges)
+NEXT = {'T': 'U', 'U': 'LBX', 'R': 'LB', 'L': 'UB', 'W': 'LB', 'X': 'S'}   # L -> B: body then trunk (map edges)
+# S: the foot of a short tree (one row and its tip); X: a trunk with the tip of the short tree below over it
 # W: the top crown at the water's edge (FireRed 0xFA/0xFB), its tip on the water above
 WING = re.compile(r'\|(mart|pc)xw\d')
 L = json.load(open('data/layouts/layouts.json'))['layouts']
@@ -32,7 +33,7 @@ for l in L:
         n = re.sub(r'\|pcx?top\d$', '', n)        # a Center's roof top drawn over it
         if WING.search(n):                       # a Mart's or Center's wing stands in front of the tree
             return '*'
-        return n if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
+        return n if re.fullmatch(r'[TULBRWSX][LR]E?', n) else ''
     for y in range(H):
         for x in range(W):
             a = nm(x, y)
@@ -43,7 +44,7 @@ for l in L:
                 pairs += 1
                 if b != '*' and (not b or b[0] != a[0] or b[1] != 'R'):
                     bad[(l['name'], 'pair', x, y)] += 1
-            if a[0] in 'UBW' and y > 0:
+            if a[0] in 'UBWS' and y > 0:
                 above = vt.get(struct.unpack_from('<H', g, ((y - 1) * W + x) * 2)[0] & 0x3FF, '')
                 tipped = above.endswith('|tip' + a[1]) or (above.startswith('wtip') and above.endswith(a[1]))
                 if not nm(x, y - 1) and not tipped:
@@ -74,7 +75,7 @@ def role(n):
     n = re.sub(r'\|pcx?top\d$', '', n or '')
     if WING.search(n):
         return '*'
-    return n[0] if re.fullmatch(r'[TULBRW][LR]E?', n) else ''
+    return n[0] if re.fullmatch(r'[TULBRWSX][LR]E?', n) else ''
 
 
 lay_by_id = {l['id']: l for l in L if l and l['secondary_tileset'].startswith('gTileset_Crystal')}

@@ -6,7 +6,7 @@ the Johto art (INHERIT); RULES below cover what only this tileset has.
 import os
 import sys
 
-from art import G, A, F, over, roof, recolor, toponly, piece, _module  # noqa: F401
+from art import G, A, F, over, roof, recolor, toponly, piece, _module, Field, Cell  # noqa: F401
 
 INHERIT = 'johto'
 J = _module('johto')
@@ -36,7 +36,8 @@ RULES = {
 # TOPS: the squares that can carry the tip of the tree under them, filled in
 # after_inherit below, once Johto's art is in place
 TOPS = set()
-VARIANTS = {q: (J.forest(J.TREES, set(), tops=TOPS), J.FOREST_ART) for q in (0x286, 0x287)}
+TIP_WATER = set()       # (and the water that can, as Johto's)
+VARIANTS = {q: (J.forest(J.TREES, set(), tops=TOPS, water=TIP_WATER), J.FOREST_ART) for q in (0x286, 0x287)}
 
 
 def after_inherit(rules, variants, mapping):
@@ -45,9 +46,21 @@ def after_inherit(rules, variants, mapping):
     (water's edge, squares that draw on their top layer)."""
     def own(quads):
         return {m for m, pi in mapping.items() if pi in quads}
-    skip = own(set(J.SHORE_WATER) | {0x2E0} | J._TIP_SKIP)
+    TIP_WATER.update(own(J.TIP_WATER))
+    skip = own(set(J.TIP_WATER) | {0x2E0} | J._TIP_SKIP)
     skip |= set(variants) - set(rules)      # no art of its own to put the tip on
-    J.tips_over(variants, rules, TOPS, J.TREES, skip=skip, hidden=own({0x284, 0x285}), ground=J.GRASS)
+    J.tips_over(variants, rules, TOPS, J.TREES, skip=skip, hidden=own({0x284, 0x285}), ground=J.GRASS,
+                water=TIP_WATER)
+
+    # the tips over the water above this tileset's own trees (Johto's rule sees
+    # only the squares the two tilesets draw alike, and these trees are not)
+    def wet_at(cell, dx, dy):
+        grid = Field([mapping.get(v, -1) for v in row] for row in cell.grid)
+        grid.pad = getattr(cell.grid, 'pad', 0)
+        return J._wet_at(Cell(grid, cell.W, cell.H, cell.x, cell.y), dx, dy)
+    J.water_tips(variants, rules, TIP_WATER, wet_at, J.TREES,
+                 J.forest(J.TREES, set(), tops=TOPS, water=TIP_WATER),
+                 on={m: J._buoy_rock for m in own({0x28A})})
 
 RULES.update({
     0x295: G(0x16E), 0x297: G(0x16E), 0x298: G(0x16E),      # entrance mats

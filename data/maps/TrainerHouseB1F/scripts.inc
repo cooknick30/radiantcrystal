@@ -29,8 +29,9 @@ TrainerHouseB1F_TrainerHouseReceptionistScript::
 	message TrainerHouseB1FIntroText
 	waitmessage
 	waitbuttonpress
-	@ TODO: special TrainerHouse
-	goto_if_unset FLAG_ENGINE_FOUGHT_IN_TRAINER_HALL_TODAY, TrainerHouseB1F_TrainerHouseReceptionistScript_GetCal3Name
+	setvar VAR_RESULT, FALSE
+	compare VAR_RESULT, FALSE
+	goto_if_eq TrainerHouseB1F_TrainerHouseReceptionistScript_GetCal3Name
 	bufferstring 0, TrainerHouseB1F_TrainerName_CAL2
 	goto TrainerHouseB1F_TrainerHouseReceptionistScript_GotName
 
@@ -72,7 +73,7 @@ TrainerHouseB1F_TrainerHouseReceptionistScript_GotName::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	@ TODO: special TrainerHouse
+	setvar VAR_RESULT, FALSE
 	compare VAR_RESULT, FALSE
 	goto_if_eq TrainerHouseB1F_TrainerHouseReceptionistScript_NoSpecialBattle
 	setvar VAR_LAST_TALKED, 2

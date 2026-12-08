@@ -138,9 +138,9 @@ EarlsPokemonAcademy_AcademyBlackboard::
 
 
 EarlsPokemonAcademy_AcademyBlackboard_Loop::
-	@ TODO: loadmenu .BlackboardMenuHeader
-	@ TODO: _2dmenu
-	@ TODO: closewindow
+	@ Crystal's 3 x 2 menu: PSN PAR / SLP BRN / FRZ QUIT, answers 1 to 5 (QUIT and B fall through)
+	multichoicegrid 0, 0, MULTI_STATUS_INFO, 2, FALSE
+	addvar VAR_RESULT, 1
 	compare VAR_RESULT, 1
 	goto_if_eq EarlsPokemonAcademy_AcademyBlackboard_Poison
 	compare VAR_RESULT, 2

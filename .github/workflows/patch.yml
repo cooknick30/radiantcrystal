@@ -89,6 +89,16 @@ jobs:
       - name: Crystal guide events (mGBA)
         run: python3 porting/playtest/regress/guide_events.py
 
+      # Crystal's smaller events: the trainers whose script follows the battle,
+      # Earl's blackboard, starter pictures, Bill's number, Elm's and Mom's
+      # special calls (and one kept by save + Continue), shelf radios, the
+      # Photo Studio, the Poké Seer, the Trainer House, the GS Ball and Celebi.
+      - name: Crystal events (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/crystal_events.py
+
+      - name: Crystal events (mGBA)
+        run: python3 porting/playtest/regress/crystal_events.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

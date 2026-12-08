@@ -47,7 +47,7 @@ Route30TrainerTips::
 Route30_YoungsterJoey_ImportantBattleScript::
 	lock
 	waitse
-	@ TODO: playmusic MUSIC_JOHTO_TRAINER_BATTLE
+	playbgm MUS_VS_JOHTO_TRAINER, FALSE
 	message Route30_Text_UseTackle
 	waitmessage
 	delay 60

@@ -13,7 +13,7 @@ CianwoodPhotoStudioFishingGuruScript::
 	message CianwoodPhotoStudioFishingGuruText_Yes
 	waitmessage
 	waitbuttonpress
-	@ TODO: special PhotoStudio
+	call Crystal_EventScript_PhotoStudio
 	waitbuttonpress
 	closemessage
 	releaseall

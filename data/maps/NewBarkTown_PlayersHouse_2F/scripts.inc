@@ -64,7 +64,7 @@ PlayersHouse2F_PlayersHouseRadioScript::
 	lockall
 	goto_if_set FLAG_GOT_A_POKEMON_FROM_ELM, PlayersHouse2F_PlayersHouseRadioScript_NormalRadio
 	goto_if_set FLAG_LISTENED_TO_INITIAL_RADIO, PlayersHouse2F_PlayersHouseRadioScript_AbbreviatedRadio
-	@ TODO: playmusic MUSIC_POKEMON_TALK
+	playbgm MUS_OAKS_LAB, FALSE
 	message PlayersHouse2F_PlayersRadioText1
 	waitmessage
 	delay 90
@@ -74,7 +74,7 @@ PlayersHouse2F_PlayersHouseRadioScript::
 	message PlayersHouse2F_PlayersRadioText3
 	waitmessage
 	delay 90
-	fadeoutbgm 0
+	fadedefaultbgm
 	message PlayersHouse2F_PlayersRadioText4
 	waitmessage
 	delay 90

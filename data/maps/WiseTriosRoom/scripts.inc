@@ -39,7 +39,8 @@ WiseTriosRoomWiseTrioCallback_WiseTrio2_Callback::
 	end
 
 WiseTriosRoom_TrainerSageGaku::
-	trainerbattle_single TRAINER_SAGE_GAKU, WiseTriosRoom_SageGakuSeenText, WiseTriosRoom_SageGakuBeatenText
+	@ Crystal: his after-battle line follows the battle at once (no endifjustbattled)
+	trainerbattle_single TRAINER_SAGE_GAKU, WiseTriosRoom_SageGakuSeenText, WiseTriosRoom_SageGakuBeatenText, WiseTriosRoom_TrainerSageGaku_Script
 	goto WiseTriosRoom_TrainerSageGaku_Script
 
 
@@ -54,7 +55,8 @@ WiseTriosRoom_TrainerSageGaku_Script::
 
 
 WiseTriosRoom_TrainerSageMasa::
-	trainerbattle_single TRAINER_SAGE_MASA, WiseTriosRoom_SageMasaSeenText, WiseTriosRoom_SageMasaBeatenText
+	@ Crystal: his after-battle line follows the battle at once (no endifjustbattled)
+	trainerbattle_single TRAINER_SAGE_MASA, WiseTriosRoom_SageMasaSeenText, WiseTriosRoom_SageMasaBeatenText, WiseTriosRoom_TrainerSageMasa_Script
 	goto WiseTriosRoom_TrainerSageMasa_Script
 
 

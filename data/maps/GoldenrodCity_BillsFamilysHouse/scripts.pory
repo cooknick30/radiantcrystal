@@ -95,9 +95,13 @@ BillsFamilysHouse_BillsYoungerSisterScript::
 	goto_if_set FLAG_PHONE_CARD_BILL, BillsFamilysHouse_BillsYoungerSisterScript_GotBillsNumber
 	message BillsFamilysHouse_BillsYoungerSisterUsefulNumberText
 	waitmessage
-	@ TODO: askforphonenumber PHONE_BILL
-	goto_if_set FLAG_PHONE_CARD_BILL, BillsFamilysHouse_BillsYoungerSisterScript_NoRoom
-	goto_if_unset FLAG_PHONE_CARD_BILL, BillsFamilysHouse_BillsYoungerSisterScript_Refused
+	yesnobox 20, 8
+	setvar VAR_0x8008, PHONE_CONTACT_BILL
+	specialvar VAR_RESULT, Crystal_RegisterCellNum
+	compare VAR_RESULT, 1
+	goto_if_eq BillsFamilysHouse_BillsYoungerSisterScript_NoRoom
+	compare VAR_RESULT, 2
+	goto_if_eq BillsFamilysHouse_BillsYoungerSisterScript_Refused
 	waitse
 	setflag FLAG_PHONE_CARD_BILL
 	message BillsFamilysHouse_RecordedBillsNumberText

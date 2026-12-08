@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_LINK_RECEPTIONIST",
       "in_connection": false,
-      "x": 10,
-      "y": 1,
+      "x": 6,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -36,7 +36,7 @@
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
       "in_connection": false,
       "x": 11,
-      "y": 4,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -50,8 +50,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_TEACHER",
       "in_connection": false,
-      "x": 5,
-      "y": 3,
+      "x": 6,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
@@ -64,29 +64,29 @@
   ],
   "warp_events": [
     {
-      "x": 7,
-      "y": 7,
+      "x": 2,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY",
       "dest_warp_id": 0
     },
     {
-      "x": 8,
-      "y": 7,
+      "x": 10,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY",
       "dest_warp_id": 0
     },
     {
-      "x": 15,
-      "y": 0,
+      "x": 4,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_CELADON_DEPT_STORE_2F",
       "dest_warp_id": 1
     },
     {
-      "x": 2,
-      "y": 0,
+      "x": 6,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_CELADON_DEPT_STORE_ELEVATOR",
       "dest_warp_id": 0
@@ -96,16 +96,16 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 14,
-      "y": 0,
+      "x": 9,
+      "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CeladonDeptStore1FDirectory"
     },
     {
       "type": "sign",
-      "x": 3,
-      "y": 0,
+      "x": 7,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CeladonDeptStore1FElevatorButton"

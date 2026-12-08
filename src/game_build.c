@@ -184,6 +184,35 @@ static void MigrateFromFormat3(void)
     }
 }
 
+// Format 4 -> 5. The Dept Stores' floors and elevators were rebuilt on
+// FireRed's Department Store (porting/crystal_art/frlg_deptstore.py). A save
+// made inside one continues at its warp 0, as a fresh walk in.
+static void MigrateFromFormat4(void)
+{
+    static const u16 sRebuiltFloors[] = {
+        MAP_GOLDENROD_CITY_DEPT_STORE_1F, MAP_GOLDENROD_CITY_DEPT_STORE_2F, MAP_GOLDENROD_CITY_DEPT_STORE_3F,
+        MAP_GOLDENROD_CITY_DEPT_STORE_4F, MAP_GOLDENROD_CITY_DEPT_STORE_5F, MAP_GOLDENROD_CITY_DEPT_STORE_6F,
+        MAP_GOLDENROD_CITY_DEPT_STORE_ELEVATOR,
+        MAP_CELADON_DEPT_STORE_1F, MAP_CELADON_DEPT_STORE_2F, MAP_CELADON_DEPT_STORE_3F,
+        MAP_CELADON_DEPT_STORE_4F, MAP_CELADON_DEPT_STORE_5F, MAP_CELADON_DEPT_STORE_6F,
+        MAP_CELADON_DEPT_STORE_ELEVATOR,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltFloors); i++)
+    {
+        if (sRebuiltFloors[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
 // on CONTINUE before the game uses any saved data; the result is written the
 // next time the player saves.
@@ -206,6 +235,9 @@ void MigrateSaveData(void)
             break;
         case 3:
             MigrateFromFormat3();
+            break;
+        case 4:
+            MigrateFromFormat4();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

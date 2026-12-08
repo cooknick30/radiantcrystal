@@ -599,6 +599,14 @@ gMetatileAttributes_CrystalGateIn::
 	.incbin "data/tilesets/secondary/crystal_gate_in/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgGate::
+	.incbin "data/tilesets/secondary/frlg_gate/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGate::
+	.incbin "data/tilesets/secondary/frlg_gate/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

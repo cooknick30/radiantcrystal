@@ -19,28 +19,28 @@
   "warp_events": [
     {
       "x": 4,
-      "y": 0,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_SAFARI_ZONE_FUCHSIA_GATE_BETA",
       "dest_warp_id": 0
     },
     {
-      "x": 5,
-      "y": 0,
+      "x": 4,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_SAFARI_ZONE_FUCHSIA_GATE_BETA",
       "dest_warp_id": 1
     },
     {
       "x": 4,
-      "y": 7,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_FUCHSIA_CITY",
       "dest_warp_id": 6
     },
     {
-      "x": 5,
-      "y": 7,
+      "x": 4,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_FUCHSIA_CITY",
       "dest_warp_id": 6

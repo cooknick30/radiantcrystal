@@ -74,15 +74,12 @@ Route43Gate_Rocket2Script_BlocksYouSouth:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_left
-	walk_fast_left
 	face_up
 	step_end
 
 Route43Gate_Rocket1Script_BlocksYouSouth:
 	walk_fast_up
 	walk_fast_up
-	walk_fast_right
-	walk_fast_right
 	face_up
 	step_end
 
@@ -102,15 +99,14 @@ Route43Gate_RocketScript_YoureBrokeSouth::
 Route43Gate_Rocket1Script_BlocksYouNorth:
 	walk_fast_down
 	walk_fast_down
-	walk_fast_right
-	walk_fast_right
+	walk_fast_down
 	face_down
 	step_end
 
 Route43Gate_Rocket2Script_BlocksYouNorth:
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
+	walk_fast_down
 	walk_fast_left
 	face_down
 	step_end
@@ -154,14 +150,11 @@ Route43Gate_RocketScript_ShakeDownNorth::
 	end
 
 Route43Gate_Rocket1Script_LetsYouPassSouth:
-	walk_fast_left
-	walk_fast_left
 	walk_fast_down
 	walk_fast_down
 	step_end
 
 Route43Gate_Rocket2Script_LetsYouPassSouth:
-	walk_fast_right
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
@@ -170,14 +163,13 @@ Route43Gate_Rocket2Script_LetsYouPassSouth:
 
 Route43Gate_Rocket2Script_LetsYouPassNorth:
 	walk_fast_right
-	walk_fast_right
+	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	step_end
 
 Route43Gate_Rocket1Script_LetsYouPassNorth:
-	walk_fast_left
-	walk_fast_left
+	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	face_down

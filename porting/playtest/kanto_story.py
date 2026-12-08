@@ -248,12 +248,12 @@ def oak(e):
 @step
 def mt_silver(e):
     """Victory Road Gate -> Route 28 -> Mt. Silver -> Red -> credits -> save -> Continue."""
-    warp(e, 'MAP_VICTORY_ROAD_GATE', 9, 16)
-    EG.go(e, 2, 7, 'DOWN')
+    warp(e, 'MAP_VICTORY_ROAD_GATE', 7, 9)
+    EG.go(e, 4, 10, 'DOWN')
     check(EG.mapname(e) != 'VictoryRoadGate', 'the gate lets you through to Route 28')
     EG.edge(e, 'LEFT')
     EG.go(e, 23, 19)
-    EG.go(e, 4, 7, 'DOWN')
+    EG.go(e, 7, 8, 'DOWN')
     EG.go(e, 18, 11)
     EG.go(e, 15, 1); EG.go(e, 11, 5)
     EG.go(e, 9, 11); face(e, 'UP')

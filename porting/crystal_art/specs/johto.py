@@ -558,6 +558,23 @@ def ledge_band(kind, bg, caps=()):
     return f
 
 
+# The steps Crystal draws where one walks through a ledge: the ground, with
+# stone steps in the ledge's own colours where its lip would run.
+def ledge_steps(bg):
+    def f(ctx):
+        out = _flat(bg, ctx)
+        p = out.load()
+        S = _flat(G(0x087), ctx).load()
+        band = sorted({S[x, y] for y in range(10, 15) for x in range(16)}, key=lambda c: sum(c[:3]))
+        dark, light = band[0], band[-1]
+        mid = band[len(band) // 2]
+        for y in range(9, 16):
+            for x in range(16):
+                p[x, y] = LEDGE_OUTLINE + (255,) if x in (0, 15) else (dark if y in (9, 12, 15) else light if y in (10, 13) else mid)
+        return out, None
+    return f
+
+
 def ledge_kit(variants, rules, kinds, bgs, path_lips=()):
     """Ledge squares {quad: kind} with backgrounds {quad: rule}. Each one
     caps the ends no ledge square continues; path_lips are bottom lips on a

@@ -114,24 +114,9 @@ ground_variants(VARIANTS, RULES, {0x2AA, 0x2AE, 0x2BC, 0x2BD, 0x2C3, 0x303, 0x28
 # Crystal draws white steps where one walks through a ledge: 0x2DA on grass,
 # 0x2F2 on a path. Drawn as a ledge piece they read as wall, and the way out
 # of the hollow in front of Union Cave was hidden. Here: the ground, and
-# three stone steps in the ledge's own colours where its lip would run.
-def ledge_steps(bg):
-    def f(ctx):
-        out = J._flat(bg, ctx)
-        p = out.load()
-        S = J._flat(G(0x087), ctx).load()
-        band = sorted({S[x, y] for y in range(10, 15) for x in range(16)}, key=lambda c: sum(c[:3]))
-        dark, light = band[0], band[-1]
-        mid = band[len(band) // 2]
-        for y in range(9, 16):
-            for x in range(16):
-                p[x, y] = J.LEDGE_OUTLINE + (255,) if x in (0, 15) else (dark if y in (9, 12, 15) else light if y in (10, 13) else mid)
-        return out, None
-    return f
-
-
-RULES[0x2DA] = ledge_steps(G(0x001))
-RULES[0x2F2] = ledge_steps(J.DIRT)
+# stone steps in the ledge's own colours where its lip would run (johto.ledge_steps).
+RULES[0x2DA] = J.ledge_steps(G(0x001))
+RULES[0x2F2] = J.ledge_steps(J.DIRT)
 
 
 def _path_steps(cell):
@@ -140,7 +125,7 @@ def _path_steps(cell):
     return None if fr == '00' else 'st' + fr
 
 
-VARIANTS[0x2F2] = (_path_steps, {'st%d%d' % (w, e): ledge_steps(J.dirt(False, False, bool(w), bool(e)))
+VARIANTS[0x2F2] = (_path_steps, {'st%d%d' % (w, e): J.ledge_steps(J.dirt(False, False, bool(w), bool(e)))
                                  for w in (0, 1) for e in (0, 1) if w or e})
 
 

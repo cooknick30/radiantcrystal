@@ -367,8 +367,20 @@ shore_variants(VARIANTS, RULES, _KWATER, _KWATER)
 
 # ---- ledges: Johto's ledge kit (joined corners, rounded ends) -------------------
 J.ledge_kit(VARIANTS, RULES,
-            {0x2C7: 'H', 0x2C8: 'H', 0x2E6: 'L', 0x2E9: 'R', 0x2EB: 'LD', 0x2ED: 'RD'},
-            {q: GRASS for q in (0x2C7, 0x2C8, 0x2E6, 0x2E9, 0x2EB, 0x2ED)})
+            {0x2C7: 'H', 0x2E6: 'L', 0x2E9: 'R', 0x2EB: 'LD', 0x2ED: 'RD'},
+            {q: GRASS for q in (0x2C7, 0x2E6, 0x2E9, 0x2EB, 0x2ED)})
+# 0x2C8: the walkable ramp through a ledge (Silver Cave's Center): steps, as in Azalea
+RULES[0x2C8] = J.ledge_steps(GRASS)
+
+
+def _steps_ground(cell):
+    """steps a path runs through stand on the path."""
+    if all(not cell.outside(0, dy) and cell.at(0, dy) in _KPATHS for dy in (-1, 1)):
+        return 'stpath'
+    return None
+
+
+VARIANTS[0x2C8] = (_steps_ground, {'stpath': J.ledge_steps(PATH)})
 
 
 # tree tops at the water's edge (see johto.py)

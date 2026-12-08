@@ -131,8 +131,8 @@
 301 2A5 bottomendR
 302 2A5 railR|dg
 303 2A5 teeR
-304 29D WL
-305 2A5 topL|dirt
+304 2A5 topL|dirt
+305 29D WL
 306 2A5 topR
 307 2A5 topR|dirt
 308 2A5 topR|gd

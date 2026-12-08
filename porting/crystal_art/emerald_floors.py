@@ -29,6 +29,8 @@ import frlg_floors as ff  # noqa: E402
 
 E_NPT = E_NPM = 512     # Emerald primary tiles / metatiles
 E_PRIMARY_PALS = 6
+CD_NPT = CD_NPM = 640   # CrystalDust's (FireRed's sizes in Emerald's file formats)
+CD_PRIMARY_PALS = 7
 
 
 def behaviours(path):
@@ -59,6 +61,8 @@ class EmeraldTileset:
 
 
 class Emerald:
+    NPT, NPM, PRIMARY_PALS = E_NPT, E_NPM, E_PRIMARY_PALS
+
     def __init__(self, root, secondary, primary='building'):
         self.root = root
         self.pri = EmeraldTileset(os.path.join(root, 'data/tilesets/primary', primary))
@@ -69,8 +73,8 @@ class Emerald:
 
     def _tile(self, e):
         t, p = e & 0x3FF, e >> 12
-        ts, ti = (self.pri, t) if t < E_NPT else (self.sec, t - E_NPT)
-        pal = (self.pri if p < E_PRIMARY_PALS else self.sec).pals[p]
+        ts, ti = (self.pri, t) if t < self.NPT else (self.sec, t - self.NPT)
+        pal = (self.pri if p < self.PRIMARY_PALS else self.sec).pals[p]
         w = ts.tiles.width // 8
         idx = list(ts.tiles.crop(((ti % w) * 8, (ti // w) * 8, (ti % w) * 8 + 8, (ti // w) * 8 + 8)).getdata())
         im = Image.new('RGBA', (8, 8))
@@ -105,7 +109,7 @@ class Emerald:
 
     def _number(self, v):
         n = v & 0x3FF
-        return (v & ~0x3FF) | (n if n < E_NPM else self.number(n - E_NPM))
+        return (v & ~0x3FF) | (n if n < self.NPM else self.number(n - self.NPM))
 
     def layout(self, name):
         lays = json.load(open(os.path.join(self.root, 'data/layouts/layouts.json')))['layouts']
@@ -115,3 +119,15 @@ class Emerald:
             v = [self._number(x) for x in ff.u(os.path.join(self.root, lay[key]), 'H')]
             return [list(v[y * w:(y + 1) * w]) for y in range(h)]
         return lay, grid('blockdata_filepath', lay['width'], lay['height']), grid('border_filepath', 2, 2)
+
+
+class CrystalDust(Emerald):
+    """A CrystalDust checkout (github.com/Sierraffinity/CrystalDust): Crystal's
+    own places drawn for the GBA. Emerald's file formats with FireRed's sizes."""
+    NPT, NPM, PRIMARY_PALS = CD_NPT, CD_NPM, CD_PRIMARY_PALS
+
+    def __init__(self, root, secondary, primary='building'):
+        super().__init__(root, secondary, primary)
+        # (its behaviours are #defines, not Emerald's enum)
+        text = open(os.path.join(root, 'include/constants/metatile_behaviors.h')).read()
+        self.names = {int(v, 0): k for k, v in re.findall(r'^#define (MB_\w+)\s+(0x[0-9A-Fa-f]+|\d+)\s*$', text, re.M)}

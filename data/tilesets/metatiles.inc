@@ -943,6 +943,38 @@ gMetatileAttributes_EmeraldArena::
 	.incbin "data/tilesets/secondary/emerald_arena/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_CdPagodaTower::
+	.incbin "data/tilesets/secondary/cd_pagoda_tower/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CdPagodaTower::
+	.incbin "data/tilesets/secondary/cd_pagoda_tower/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CdPagodaTin::
+	.incbin "data/tilesets/secondary/cd_pagoda_tin/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CdPagodaTin::
+	.incbin "data/tilesets/secondary/cd_pagoda_tin/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_CdPagodaBurned::
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CdPagodaBurned::
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_EmSkyLighthouse::
+	.incbin "data/tilesets/secondary/em_sky_lighthouse/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_EmSkyLighthouse::
+	.incbin "data/tilesets/secondary/em_sky_lighthouse/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

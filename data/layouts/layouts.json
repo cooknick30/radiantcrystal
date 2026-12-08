@@ -7276,12 +7276,12 @@
     {
       "id": "LAYOUT_FAST_SHIP_1F",
       "name": "FastShip1F_Layout",
-      "width": 32,
-      "height": 18,
+      "width": 39,
+      "height": 23,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalLighthouseIn",
+      "secondary_tileset": "gTileset_FrlgShip",
       "border_filepath": "data/layouts/FastShip1F/border.bin",
       "blockdata_filepath": "data/layouts/FastShip1F/map.bin"
     },

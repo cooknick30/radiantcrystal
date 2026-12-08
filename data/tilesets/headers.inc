@@ -1254,6 +1254,18 @@ gTileset_FrlgSafariOffice::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgShip::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgShip
+	.4byte gTilesetPalettes_FrlgShip
+	.4byte gMetatiles_FrlgShip
+	.4byte gMetatileAttributes_FrlgShip
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

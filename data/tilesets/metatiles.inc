@@ -759,6 +759,14 @@ gMetatileAttributes_FrlgSafariOffice::
 	.incbin "data/tilesets/secondary/frlg_safari_office/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgShip::
+	.incbin "data/tilesets/secondary/frlg_ship/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

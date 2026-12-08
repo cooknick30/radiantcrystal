@@ -128,7 +128,7 @@ Crystal_EventScript_BugContestJudging::
 @ menu): Crystal's BugContestResultsWarpScript, split around the warp.
 Crystal_EventScript_BugContestWarpToResults::
 	setvar VAR_BUG_CATCHING_CONTEST_STATE, 2
-	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4
+	warp MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 1, 5
 	waitstate
 	end
 

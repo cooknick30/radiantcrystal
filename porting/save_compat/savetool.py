@@ -259,7 +259,8 @@ def make(name, options=()):
     e.quit()
     if not save_ok(sav):
         fail('no valid save data was written')
-    if state['map'] == [1, 1] or len(state['party']) < 3:
+    # (map 1.1 is the player's room, where a new game starts)
+    if (state['map'] == [1, 1] and where != 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F') or len(state['party']) < 3:
         fail('fixture setup did not take: %s' % state)
     shutil.copy(sav, os.path.join(FIXTURES, name + '.sav'))
     meta = dict(name=name, made_from=git_rev(ROMDIR), emulator=os.environ.get('EMU_HOST', 'h'),
@@ -436,18 +437,22 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
             num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
             rooms[(int(group), int(num))] = (int(x), int(y))
     if fmt < 14:
-        # format 14: the Fast Ship and the Magnet Train stations continue in
-        # the part of the room the save stood in (MigrateFromFormat13's table)
-        rooms.update(ship(pos))
+        # format 14: the player's house continues at its warp 0 (downstairs the
+        # door mat, in the bedroom the top of the stairs)
+        rooms.update(maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0))
     if fmt < 15:
-        # format 15: the Radio Towers continue on the same square one row down
+        # format 15: the Fast Ship and the Magnet Train stations continue in
+        # the part of the room the save stood in (MigrateFromFormat14's table)
+        rooms.update(ship(pos))
+    if fmt < 16:
+        # format 16: the Radio Towers continue on the same square one row down
         rooms.update(radio(pos))
     return rooms
 
 
 def radio(pos):
     """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
-    Radio Tower floors continues (MigrateFromFormat14: one row down, and one
+    Radio Tower floors continues (MigrateFromFormat15: one row down, and one
     step aside where something solid stands now)."""
     repo = os.path.join(HERE, '..', '..')
     groups = open(os.path.join(repo, 'include/constants/map_groups.h')).read()
@@ -469,7 +474,7 @@ def radio(pos):
 
 def ship(pos):
     """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
-    Fast Ship rooms and stations continues, from MigrateFromFormat13's table
+    Fast Ship rooms and stations continues, from MigrateFromFormat14's table
     (the first row of a map whose corner pos is at or beyond)."""
     repo = os.path.join(HERE, '..', '..')
     src = open(os.path.join(repo, 'src/game_build.c')).read()

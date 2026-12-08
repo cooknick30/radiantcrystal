@@ -509,7 +509,33 @@ static void MigrateFromFormat12(void)
     }
 }
 
-// Format 13 -> 14. The Fast Ship (both decks, the cabins) was rebuilt from
+// Format 13 -> 14. The player's house was rebuilt on FireRed's house
+// (porting/crystal_art/frlg_house.py). A save made inside it continues at
+// the floor's warp 0, as a fresh walk in: downstairs the door mat, in the
+// bedroom the top of the stairs (as if just come up them). The bedroom's
+// decorations are drawn from their vars on every load, wherever they are.
+static void MigrateFromFormat13(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F, MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 14 -> 15. The Fast Ship (both decks, the cabins) was rebuilt from
 // FireRed's S.S. Anne (porting/crystal_art/frlg_ship.py) and both Magnet
 // Train stations moved to Emerald's Cable Car station (emerald_station.py).
 // A save made inside one continues in the same part of it: the first row
@@ -523,7 +549,7 @@ static void MigrateFromFormat12(void)
 // - The cabins, three to a map one above the other: just inside the door or
 //   on the mat of the cabin the player stood in.
 // - The stations: in the hall, above the mat.
-static void MigrateFromFormat13(void)
+static void MigrateFromFormat14(void)
 {
     static const struct { u16 map; s8 fromX; s8 fromY; s8 x; s8 y; } sRebuiltShip[] = {
         {MAP_FAST_SHIP_1F, 8, 0, 27, 3},
@@ -562,7 +588,7 @@ static void MigrateFromFormat13(void)
     }
 }
 
-// Format 14 -> 15. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
+// Format 15 -> 16. Goldenrod's Radio Tower (1F to 5F) and Lavender's were
 // rebuilt with Emerald's Weather Institute
 // (porting/crystal_art/emerald_radio_tower.py). The plans are Crystal's, one
 // row further down (the back wall is two squares high now), so a save made
@@ -573,7 +599,7 @@ static void MigrateFromFormat13(void)
 // - Goldenrod 1F: a bookshelf in the top left corner;
 // - 2F and 4F: the pillar at the studio booth's doorway;
 // - 3F: the partition that the card key barrier stands in.
-static void MigrateFromFormat14(void)
+static void MigrateFromFormat15(void)
 {
     s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
     s8 mapNum = gSaveBlock1Ptr->location.mapNum;
@@ -663,6 +689,9 @@ void MigrateSaveData(void)
             break;
         case 14:
             MigrateFromFormat14();
+            break;
+        case 15:
+            MigrateFromFormat15();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

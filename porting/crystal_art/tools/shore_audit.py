@@ -14,6 +14,13 @@ from render import render_map  # noqa: E402
 REPO = '.'
 
 
+PLANKS = ((222, 205, 131), (189, 164, 90), (238, 230, 156))      # FireRed's pier
+
+
+def plank(p):
+    return any(max(abs(a - b) for a, b in zip(p[:3], c)) <= 12 for c in PLANKS)
+
+
 def blue(p):
     r, g, b = p[:3]
     return b - r > 70
@@ -37,6 +44,9 @@ def audit(name):
             corners = sum(frac(px, x * 16 + cx, y * 16 + cy, 2, 2) > 0.5 for cx in (0, 14) for cy in (0, 14))
             if kind[x, y] in ('l', '?') and corners >= 1:
                 kind[x, y] = 'rock'
+            # a wooden pier stands in the water on posts: no rim beside it
+            if sum(plank(px[x * 16 + i, y * 16 + j]) for j in range(16) for i in range(16)) >= 64:
+                kind[x, y] = 'pier'
     bad = []
     for (x, y), k in kind.items():
         if k != 'w':

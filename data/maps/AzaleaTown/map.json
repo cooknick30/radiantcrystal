@@ -338,7 +338,7 @@
     },
     {
       "type": "sign",
-      "x": 13,
+      "x": 16,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

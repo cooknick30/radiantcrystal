@@ -821,4 +821,12 @@
 #define METATILE_EmeraldBattleTower_CorridorOpenDoor_Top    0x280
 #define METATILE_EmeraldBattleTower_CorridorOpenDoor_Bottom 0x281
 
+// gTileset_EmeraldHerbShop: the stairway that Lance uncovers in the Mahogany Mart
+#define METATILE_EmeraldHerbShop_StairsWallLeft_Top     0x280
+#define METATILE_EmeraldHerbShop_StairsWallLeft_Bottom  0x281
+#define METATILE_EmeraldHerbShop_Stairs_Top             0x282
+#define METATILE_EmeraldHerbShop_Stairs_Bottom          0x283
+#define METATILE_EmeraldHerbShop_StairsWallRight_Top    0x284
+#define METATILE_EmeraldHerbShop_StairsWallRight_Bottom 0x285
+
 #endif // GUARD_METATILE_LABELS_H

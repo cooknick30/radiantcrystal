@@ -25,9 +25,9 @@ DragonShrinePlayerWalkInMovement:
 	walk_slow_up
 	walk_slow_up
 	walk_slow_up
+	walk_slow_up
+	walk_slow_up
 	walk_slow_right
-	walk_slow_up
-	walk_slow_up
 	walk_slow_up
 	step_end
 

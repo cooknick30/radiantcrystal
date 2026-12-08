@@ -56,7 +56,14 @@
 //      Academy, the Trainer House's basement, the Underground Path, Silph
 //      Co.'s lobby and the Power Plant moved to FireRed's and Emerald's
 //      rooms; a save made inside one continues just inside its way in
-//  12: the player's house (both floors) moved to FireRed's house; a save
+//  12: Violet's and Ecruteak's old houses, Kurt's house, the Mahogany Mart,
+//      the Mt. Moon gift shop, Route 39's barn and the Dance Theater moved
+//      to Emerald's and FireRed's rooms; a save made inside one continues
+//      on its door mat
+//  13: Ecruteak's Tin Tower entrance, the Wise Trio's room and the Dragon
+//      Shrine moved to the rooms of Emerald's Battle Arena; a save made
+//      inside one continues just inside its way in
+//  14: the player's house (both floors) moved to FireRed's house; a save
 //      made downstairs continues on the door mat, one made in the bedroom
 //      at the top of the stairs
 // Map art may change freely: CONTINUE never restores the saved map view
@@ -64,7 +71,7 @@
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 12
+#define SAVE_FORMAT_VERSION 14
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

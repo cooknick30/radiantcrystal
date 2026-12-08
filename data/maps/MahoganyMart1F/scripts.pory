@@ -50,10 +50,12 @@ MahoganyMart1FLanceUncoversStaircaseScript::
 	applymovement 1, Crystal_Movement_EmoteShock
 	waitmovement 0
 	playse SE_SELECT
-	setmetatile 6, 2, 676, FALSE
-	setmetatile 7, 2, 649, FALSE
-	setmetatile 6, 3, 649, FALSE
-	setmetatile 7, 3, 677, FALSE
+	setmetatile 7, 0, METATILE_EmeraldHerbShop_StairsWallLeft_Top, TRUE
+	setmetatile 7, 1, METATILE_EmeraldHerbShop_StairsWallLeft_Bottom, TRUE
+	setmetatile 8, 0, METATILE_EmeraldHerbShop_Stairs_Top, TRUE
+	setmetatile 8, 1, METATILE_EmeraldHerbShop_Stairs_Bottom, FALSE
+	setmetatile 9, 0, METATILE_EmeraldHerbShop_StairsWallRight_Top, TRUE
+	setmetatile 9, 1, METATILE_EmeraldHerbShop_StairsWallRight_Bottom, TRUE
 	special DrawWholeMapView
 	closemessage
 	setflag FLAG_UNCOVERED_STAIRCASE_IN_MAHOGANY_MART
@@ -91,12 +93,17 @@ MahoganyMart1FBlackBeltKnockedBackMovement:
 
 MahoganyMart1FLanceApproachPlayerMovement:
 	walk_slow_left
+	walk_slow_down
 	face_down
 	step_end
 
 
 MahoganyMart1FLanceApproachPharmacistMovement:
 	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_up
 	walk_slow_up
 	walk_slow_up
 	step_end
@@ -110,13 +117,13 @@ MahoganyMart1FPharmacistShovedAsideMovement:
 MahoganyMart1FLanceApproachHiddenStairsMovement:
 	walk_slow_up
 	walk_slow_right
-	walk_slow_right
+	face_up
 	step_end
 
 
 
 MahoganyMart1FLanceGoDownStairsMovement:
-	walk_slow_right
+	walk_slow_up
 	step_end
 
 MahoganyMart1FStaircaseCallback_Callback::
@@ -124,10 +131,12 @@ MahoganyMart1FStaircaseCallback_Callback::
 	end
 
 MahoganyMart1FStaircaseCallback_ShowStairs_Callback::
-	setmetatile 6, 2, 676, FALSE
-	setmetatile 7, 2, 649, FALSE
-	setmetatile 6, 3, 649, FALSE
-	setmetatile 7, 3, 677, FALSE
+	setmetatile 7, 0, METATILE_EmeraldHerbShop_StairsWallLeft_Top, TRUE
+	setmetatile 7, 1, METATILE_EmeraldHerbShop_StairsWallLeft_Bottom, TRUE
+	setmetatile 8, 0, METATILE_EmeraldHerbShop_Stairs_Top, TRUE
+	setmetatile 8, 1, METATILE_EmeraldHerbShop_Stairs_Bottom, FALSE
+	setmetatile 9, 0, METATILE_EmeraldHerbShop_StairsWallRight_Top, TRUE
+	setmetatile 9, 1, METATILE_EmeraldHerbShop_StairsWallRight_Bottom, TRUE
 	end
 
 	.align 2

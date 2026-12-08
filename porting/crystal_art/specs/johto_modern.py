@@ -91,7 +91,6 @@ RULES.update({
     0x28D: roof(A(H, 3, 0)), 0x28E: roof(A(H, 4, 0)), 0x290: roof(A(H, 5, 0)),
     # Slowpoke Well and cave mouths
     0x2F3: G(0x0B3), 0x2F5: G(0x0B2), 0x2F4: G(0x0A9), 0x30B: G(0x0A9),
-    0x2F2: over(G(0x001), J.LIP_DOWN), 0x2DA: over(G(0x001), J.LIP_DOWN),
     0x2F6: G(0x0B3), 0x2F8: G(0x0B2), 0x2F7: F('frlg_cave.png', 0x284),
     0x303: G(0x078), 0x305: G(0x07A),                       # cliff corners
     # Goldenrod flower-shop planters
@@ -111,9 +110,40 @@ ground_variants(VARIANTS, RULES, {0x2AA, 0x2AE, 0x2BC, 0x2BD, 0x2C3, 0x303, 0x28
                 [('dirt', _MDIRTY, J.DIRT)], grass=G(0x001), grassy=_MGRASSY, pred=is_sheet_grass)
 
 
-# ---- ledges: Johto's ledge kit (rounded ends) -------------------------------------
-J.ledge_kit(VARIANTS, RULES, {0x2F2: 'H', 0x2DA: 'H'}, {0x2F2: G(0x001), 0x2DA: G(0x001)})
+# ---- the steps through a ledge (Azalea, Route 33) ----------------------------------
+# Crystal draws white steps where one walks through a ledge: 0x2DA on grass,
+# 0x2F2 on a path. Drawn as a ledge piece they read as wall, and the way out
+# of the hollow in front of Union Cave was hidden. Here: the ground, and
+# three stone steps in the ledge's own colours where its lip would run.
+def ledge_steps(bg):
+    def f(ctx):
+        out = J._flat(bg, ctx)
+        p = out.load()
+        S = J._flat(G(0x087), ctx).load()
+        band = sorted({S[x, y] for y in range(10, 15) for x in range(16)}, key=lambda c: sum(c[:3]))
+        dark, light = band[0], band[-1]
+        mid = band[len(band) // 2]
+        for y in range(9, 16):
+            for x in range(16):
+                p[x, y] = J.LEDGE_OUTLINE + (255,) if x in (0, 15) else (dark if y in (9, 12, 15) else light if y in (10, 13) else mid)
+        return out, None
+    return f
+
+
+RULES[0x2DA] = ledge_steps(G(0x001))
+RULES[0x2F2] = ledge_steps(J.DIRT)
+
+
+def _path_steps(cell):
+    """the path's grass fringe beside the steps (west, east)."""
+    fr = '%d%d' % tuple(not cell.outside(dx, 0) and cell.at(dx, 0) in _MGRASSY for dx in (-1, 1))
+    return None if fr == '00' else 'st' + fr
+
+
+VARIANTS[0x2F2] = (_path_steps, {'st%d%d' % (w, e): ledge_steps(J.dirt(False, False, bool(w), bool(e)))
+                                 for w in (0, 1) for e in (0, 1) if w or e})
 
 
 # plain paving and the pink sidewalk: ground a Mart's or Center's wing may cover (art.footprint)
 FOOTPRINT_ALLOWED = {0x280, 0x289, 0x28A, 0x288, 0x286, 0x287}   # and its trees
+FOOTPRINT_TREES = {0x286, 0x287}

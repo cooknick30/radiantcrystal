@@ -673,18 +673,23 @@ def overhang(variants, rules, template, kinds, kind, strip, skip=()):
 #   'R'  (Center) on Crystal's four squares and the column on their right; the
 #        door moves one square right.
 #   'M'  (Mart) on Crystal's four squares; the door moves one square right.
-#   'L', then 'R', again for a Center, its wing now also over the end of the
-#        building or the cliff next to it (fp['relaxed']).
+#   'N'  (Center) on Crystal's four squares, drawn from the narrow Center of
+#        fp['narrow'] (sheet with the four-square Center in columns 4-7, its
+#        roof top in row 4): between a house, a cliff or trees.
 # Where none fits (a building that lies across two maps), the old
 # four-square front stays.
 #   FOOTPRINT = dict(template=rows of quads (None: the sign), signs={'mart': q, 'pc': q},
 #                    sheet=art sheet (make_johto_art.frlg_mart_and_center),
-#                    allowed=quads a wing may cover, relaxed=more of them, as a
-#                    last resort, grass=, dirt= (rules), dirty=, grassy= (quad
+#                    allowed=quads a wing may cover,
+#                    grass=, dirt= (rules), dirty=, grassy= (quad
 #                    sets that decide which ground shows at the corners and
 #                    on the Mart's freed column))
 # A tileset that inherits the spec may add FOOTPRINT_ALLOWED (its own quads)
 # and FOOTPRINT_TREES (its own tree quads, for the rule below).
+# A Center keeps Crystal's four squares (the old front, 'None' below) where
+# FireRed's fifth column would take a tree, the end of the house next door
+# or a cliff: Nick found the full building too big for those spots
+# (2026-12-08) and chose the narrow one there. A Mart is four wide either way.
 # A wing that takes one column of a two-square tree would leave the other half
 # standing, a tree cut down the middle. With trees= (tree quads), bush= (rule)
 # and grass_quad= in the FOOTPRINT, the rest of such a tree becomes small
@@ -716,7 +721,7 @@ def _fp_tools(base):
     tchoose = template_chooser(T, kinds)
     members = {q for row in T for q in row if q is not None} | set(fp['signs'].values())
     allowed = set(fp['allowed'])
-    relaxed = allowed | set(fp.get('relaxed', ()))
+    trees, own_trees = set(fp.get('trees', ())), _fp_own_trees.get(base, set())
 
     def match(c, x, y):
         """(kind, tx, ty) of the template match that square (x, y) is part of."""
@@ -752,25 +757,24 @@ def _fp_tools(base):
             return real(x) and all(
                 (c.grid[oy + ty][x] in ok or raw[oy + ty][x] in own_allowed) and not match(c, x, oy + ty)
                 for ty in range(4))
-        if free(ox - 1, allowed):
-            return 'L'
+        def treeless(x):
+            return not any(c.grid[oy + ty][x] in trees or raw[oy + ty][x] in own_trees for ty in range(4))
         if kind == 'mart':
-            return 'M'
-        if free(ox + 4, allowed):
-            return 'R'
-        if free(ox - 1, relaxed):
+            return 'L' if free(ox - 1, allowed) else 'M'
+        # a Center: its fifth column only on open ground, a ledge's or a fence's end
+        if free(ox - 1, allowed) and treeless(ox - 1):
             return 'L'
-        if free(ox + 4, relaxed):
+        if free(ox + 4, allowed) and treeless(ox + 4):
             return 'R'
-        return None
+        return 'N' if fp.get('narrow') else None
     return fp, T, match, place
 
 
 class _FootprintArt(dict):
     """A quadrant's variants plus the footprint's own, which are made when
     asked for (every name times every piece would not fit in memory)."""
-    _top = re.compile(r'^(.*)\|pc([xr])top(\d)$')
-    _piece = re.compile(r'^(\|?)(mart|pc)([xrm])(w?)(\d)(\d?)(\|dirt)?$')
+    _top = re.compile(r'^(.*)\|pc([xrn])top(\d)$')
+    _piece = re.compile(r'^(\|?)(mart|pc)([xrmn])(w?)(\d)(\d?)(\|dirt)?$')
 
     def _make(self, name):
         if not isinstance(name, str):
@@ -784,7 +788,8 @@ class _FootprintArt(dict):
         m = self._top.match(name)
         if m:
             under = self.base_rule if m.group(1) == '' else dict.get(self, m.group(1))
-            return None if under is None else above(over(under, A(S, 4 + int(m.group(3)), 4)))
+            sheet = fp['narrow'] if m.group(2) == 'n' else S
+            return None if under is None else above(over(under, A(sheet, 4 + int(m.group(3)), 4)))
         m = self._piece.match(name)
         if not m:
             return None
@@ -796,7 +801,7 @@ class _FootprintArt(dict):
             behavior = 'MB_NORMAL'
         else:                   # '<kind><mode><tx><ty>'
             tx, ty = int(m.group(5)), int(m.group(6))
-            rule = A(S, c0 + tx + (1 if mode == 'x' else 0), ty)
+            rule = A(fp['narrow'], 4 + tx, ty) if mode == 'n' else A(S, c0 + tx + (1 if mode == 'x' else 0), ty)
             if mode in 'rm' and ty == 3 and tx in (1, 2):
                 # the door has moved from Crystal's door square onto its sign square
                 behavior = DOOR_BEHAVIOR if tx == 2 else 'MB_NORMAL'
@@ -819,8 +824,8 @@ def footprint(base, rules, variants):
     """Wrap every quadrant's chooser for the tileset's FOOTPRINT (see above)."""
     fp, T, match, place = _fp_tools(base)
     dirty, grassy = set(fp['dirty']), set(fp['grassy'])
-    top_re = re.compile(r'\|pctop\d$')
-    LETTER = {'L': 'x', 'R': 'r', 'M': 'm'}
+    top_re = re.compile(r'\|pc[xrn]?top\d$')
+    LETTER = {'L': 'x', 'R': 'r', 'M': 'm', 'N': 'n'}
 
     def ground(name, c):
         around = [c.at(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx or dy) and not c.outside(dx, dy)]
@@ -905,12 +910,14 @@ def footprint(base, rules, variants):
             if pgrid is not cell.grid:
                 cell = Cell(pgrid, cell.W, cell.H, cell.x, cell.y)
             name = oc(cell) if oc else None
-            if isinstance(name, str) and ('|pcxtop' in name or '|pcrtop' in name):
-                return name          # (an inherited chooser has named it already)
+            # (a roof top an inherited chooser named goes by that tileset's
+            # view of the ground; this one's own placing decides)
+            if isinstance(name, str):
+                name = top_re.sub('', name)
             top = None
             b = placed(c, raw, c.x, c.y + 1, (None, 0))
             if b and b[0] == 'pc':
-                top = ('x', b[1] + 1) if b[3] == 'L' else ('r', b[1])
+                top = ('x', b[1] + 1) if b[3] == 'L' else ('n', b[1]) if b[3] == 'N' else ('r', b[1])
             if top is None:
                 b = placed(c, raw, c.x + 1, c.y + 1, (0, 0))
                 if b and b[0] == 'pc' and b[3] == 'L':
@@ -920,7 +927,7 @@ def footprint(base, rules, variants):
                 if b and b[0] == 'pc' and b[3] == 'R':
                     top = ('r', 4)
             if top is not None:
-                return '%s|pc%stop%d' % (top_re.sub('', name or ''), top[0], top[1])
+                return '%s|pc%stop%d' % (name or '', top[0], top[1])
             return name
 
         art = _FootprintArt(oart)
@@ -980,6 +987,39 @@ def footprint_edits(base, grid):
                 move('warp', (x + 1, y + 3), (x + 2, y + 3))
                 move('sign', (x + 2, y + 3), (x, y + 3))
     return out, doors
+
+def footprint_homes(base, grid):
+    """Where each Mart's and Center's door warp and sign text belong, however
+    the building was placed before: [('warp' or 'sign', squares it may be on
+    now, the square it belongs on)], in the map's own coordinates. A building
+    whose placing changes (a Center gone back to Crystal's four squares)
+    takes its door and sign with it both ways."""
+    if base not in _footprints or not grid:
+        return []
+    fp, T, match, place = _fp_tools(base)
+    H, W = len(grid), len(grid[0])
+    pad = getattr(grid, 'pad', 0)
+    c = _fp_cell(base, Cell(grid if isinstance(grid, Field) else Field(grid), W, H, 0, 0))
+    out = []
+
+    def own(x, y):
+        return pad <= x < W - pad and pad <= y < H - pad
+    for y in range(H):
+        for x in range(W):
+            if c.grid[y][x] != T[0][0]:
+                continue
+            m = match(c, x, y)
+            if not m or m[1:] != (0, 0):
+                continue
+            mode = place(c, grid, x, y, m[0])
+            door = (x + 2, y + 3) if mode in ('R', 'M') else (x + 1, y + 3)
+            sign = (x - 1, y + 3) if mode == 'L' else (x, y + 3) if mode in ('R', 'M') else (x + 2, y + 3)
+            for what, cands, home in (('warp', [(x + 1, y + 3), (x + 2, y + 3)], door),
+                                      ('sign', [(x - 1, y + 3), (x, y + 3), (x + 2, y + 3)], sign)):
+                if own(*home) and all(own(*p) for p in cands):
+                    out.append((what, [(px - pad, py - pad) for px, py in cands], (home[0] - pad, home[1] - pad)))
+    return out
+
 
 def _grid(text):
     return [[None if t == '.' else int(t, 16) for t in line.split()]

@@ -104,12 +104,12 @@
 2E6 2A6 dirt
 2E7 2A6 gym_1_3|dirt
 2E8 2A6 gym_3_3|dirt
-2E9 2AE dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2EA 2B0 dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2EB 2B1 dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2EC 2A6 gym_4_3|dirt
-2ED 2A7 pcx02|dirt
-2EE 2A8 gym_2_3|dirt
+2E9 2A6 gym_4_3|dirt
+2EA 2AE dirt johto @gTileset_CrystalJohtoOlivineOutG1
+2EB 2B0 dirt johto @gTileset_CrystalJohtoOlivineOutG1
+2EC 2A7 pcx02|dirt
+2ED 2A8 gym_2_3|dirt
+2EE 2B1 dirt johto @gTileset_CrystalJohtoOlivineOutG1
 2EF 2A8 pcx13|dirt
 2F0 2A9 dirt
 2F1 2AA dirt

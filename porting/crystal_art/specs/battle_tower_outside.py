@@ -14,7 +14,10 @@ RULES = {
     0x2C3: over(PATH, toponly(G(0x003))),                    # sign
     0x297: G(0x0E7),                                         # white fence
     # the hill on the left
-    0x2BC: G(0x071), 0x2BD: G(0x079), 0x2C6: G(0x069), 0x2BB: G(0x078),
+    # (0x2C6 top edge, 0x2BB top right corner, 0x2BD right side: the right side
+    # was drawn with the rock's front face and the corner with a bottom corner,
+    # so the face repeated down two columns)
+    0x2BC: G(0x071), 0x2BD: G(0x072), 0x2C6: G(0x069), 0x2BB: G(0x06A),
     0x290: G(0x068), 0x291: G(0x06A), 0x292: G(0x078), 0x293: G(0x07A),
     # the gate house to Route 40
     0x2CE: roof(A(H, 0, 0)), 0x2B9: roof(A(H, 1, 0)), 0x2D0: roof(A(H, 2, 0)),
@@ -44,6 +47,36 @@ for _q in TREES:
     RULES[_q] = SMALL_TREE
 VARIANTS = {q: (J.forest(TREES, {0x281, 0x289, 0x28A, 0x296, 0x282}), J.FOREST_ART) for q in TREES}
 VARIANTS[0x282] = J.GRASS_TUFTS
+
+# the hill's upper tier stands on the lower one: its top edge and corner show
+# rock above them, not a strip of grass
+from art import is_grass  # noqa: E402
+
+
+def _rock_under(rule):
+    """rule (both layers, flattened) with rock top where it shows grass."""
+    def f(ctx):
+        im, rock = J._flat(rule, ctx), J._flat(G(0x071), ctx).load()
+        p = im.load()
+        for y in range(16):
+            for x in range(16):
+                if is_grass(p[x, y]):
+                    p[x, y] = rock[x, y]
+        return im, None
+    return f
+
+
+_ROCK = {0x2BC, 0x2BD, 0x2C6, 0x2BB}
+
+
+def _on_rock(dx, dy):
+    def f(cell):
+        return 'onrock' if not cell.outside(dx, dy) and cell.at(dx, dy) in _ROCK else None
+    return f
+
+
+for _q, _d in ((0x2C6, (0, -1)), (0x2BB, (0, -1)), (0x2BD, (1, 0))):
+    VARIANTS[_q] = (_on_rock(*_d), {'onrock': _rock_under(RULES[_q])})
 
 
 # The tower: Emerald's Battle Tower (Battle Frontier east), columns and rows

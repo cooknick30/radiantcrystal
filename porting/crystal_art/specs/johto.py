@@ -1189,5 +1189,6 @@ FOOTPRINT = dict(template=MART_PC_TEMPLATE, signs={'mart': MART_SIGN, 'pc': PC_S
                  sheet='frlg_mart_center.png', grass=GRASS, dirt=DIRT, dirty=DIRTY, grassy=GRASSY,
                  # a tree a wing cuts in half: what is left of it becomes small trees
                  trees=TREES, bush=SMALL_TREE, grass_quad=0x282,
+                 narrow='johto_mart_center.png',      # the four-square Center, for tight spots
                  # what a wing may cover: ground, trees, a ledge's end, a fence's end
                  allowed=(GRASSY | PATHS | DIRTY | TREES | {0x2ED, 0x2E2, 0x297, 0x2DB, 0x2DD}) - {0x2E0})

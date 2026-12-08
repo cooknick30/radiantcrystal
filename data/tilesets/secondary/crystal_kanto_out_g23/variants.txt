@@ -219,7 +219,7 @@
 359 2CD martx03|dirt
 35A 2CD pcx03|dirt
 35B 2D2 dirt
-35C 2E1 jumpS
+35C 2E1 lgwe|jumpS
 35D 2F6 martx02
 35E 2F6 pcx02|dirt
 35F 2F9 dirt

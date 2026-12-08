@@ -691,6 +691,33 @@ static void MigrateFromFormat17(void)
     }
 }
 
+
+// Format 18 -> 19: Sprout Tower's three floors took CrystalDust's rooms
+// (porting/crystal_art/johto_tower.py). A save made inside continues on the
+// same floor, beside the way down.
+static void MigrateFromFormat18(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sSproutTower[] = {
+        {MAP_SPROUT_TOWER_1F, 9, 16},
+        {MAP_SPROUT_TOWER_2F, 16, 4},
+        {MAP_SPROUT_TOWER_3F, 9, 16},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sSproutTower); i++)
+    {
+        if (sSproutTower[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sSproutTower[i].x, sSproutTower[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -752,6 +779,9 @@ void MigrateSaveData(void)
             break;
         case 17:
             MigrateFromFormat17();
+            break;
+        case 18:
+            MigrateFromFormat18();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

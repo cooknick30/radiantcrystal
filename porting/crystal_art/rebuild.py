@@ -54,6 +54,9 @@ FROZEN |= {'crystal_lighthouse_in'}
 # Both Radio Towers left crystal_radio_tower_in for Emerald's Weather
 # Institute (emerald_radio_tower.py), whose wall signs are still its plaque.
 FROZEN |= {'crystal_radio_tower_in'}
+# Sprout Tower moved to CrystalDust's rooms (johto_tower.py); Tin Tower and the
+# Burned Tower, still on this art, keep their metatile numbers.
+FROZEN |= {'crystal_tower_cave'}
 
 
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)

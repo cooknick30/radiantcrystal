@@ -1530,6 +1530,18 @@ gTileset_EmeraldArena::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_CdPagodaTower::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CdPagodaTower
+	.4byte gTilesetPalettes_CdPagodaTower
+	.4byte gMetatiles_CdPagodaTower
+	.4byte gMetatileAttributes_CdPagodaTower
+	.4byte InitTilesetAnim_CdPagodaTower @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

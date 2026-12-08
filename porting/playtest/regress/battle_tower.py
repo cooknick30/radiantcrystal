@@ -79,12 +79,14 @@ class Seen:
         return out
 
 
-def drive(e, seen, answers, level=None, maxf=60 * 60 * 12, shots=None):
+def drive(e, seen, answers, level=None, maxf=60 * 60 * 12, shots=None, choices=()):
     """Follow the scripts from here: yes/no boxes take `answers` in turn, the
-    first menu entry is chosen, the level list takes `level` (1..10), battles
-    are won. Returns the texts, when the player is free again or right after
-    the last answer is given."""
+    first menu entry is chosen (or the entries `choices` name in turn, from
+    0), the level list takes `level` (1..10), battles are won. Returns the
+    texts, when the player is free again or right after the last answer is
+    given."""
     answers = list(answers)
+    choices = list(choices)
     texts, last, fr, idle, asked = [], None, 0, 0, None
     sv4 = e.sym['gStringVar4']
     level_task = e.sym['Task_BattleTowerLevelMenu'] & ~1
@@ -126,6 +128,8 @@ def drive(e, seen, answers, level=None, maxf=60 * 60 * 12, shots=None):
             continue
         if multichoice_open(e):
             e.f(10)
+            for _ in range(choices.pop(0) if choices else 0):
+                e.press('DOWN', 2, 6)
             e.press('A', 2, 10)
             fr += 20
             continue

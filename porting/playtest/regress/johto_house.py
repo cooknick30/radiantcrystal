@@ -1,6 +1,7 @@
-"""Nine old Johto rooms on Emerald's and FireRed's rooms (johto_house.py):
+"""Twelve old Johto rooms on Emerald's and FireRed's rooms (johto_house.py):
 Violet's two houses, Ecruteak's two houses, Kurt's house, the Mahogany Mart,
-the Mt. Moon gift shop, Route 39's barn, the Dance Theater.
+the Mt. Moon gift shop, Route 39's barn, the Dance Theater, Ecruteak's Tin
+Tower entrance, the Wise Trio's room, the Dragon Shrine.
 
 Each room: in by the town's door, every person (next to him, or across the
 counter he stands behind), every sign (read, and solid), save + continue
@@ -16,6 +17,14 @@ inside, out by the mat. And each room's scenes, played from the start:
   over the till.
 - Dance Theater: nobody walks onto the stage; each Kimono Girl is fought from
   the floor below her; all five beaten, the gentleman hands over SURF.
+- Tin Tower entrance: the sage steps up or down to stay between the player
+  and the door; once he lets the player by, the door leads to the Wise
+  Trio's room and back.
+- Wise Trio's room: without the Clear Bell the sage at the way out walks the
+  player back in; with it, the three sages fight whoever crosses the arena,
+  Koji steps aside, and the way out leads to the tower's path and back.
+- Dragon Shrine: the Master's test from the door (a wrong answer is asked
+  again), Clair's walk in and out, the Rising Badge.
 Screenshots go to out/regress/<emu>/johto_house/.
 Exit status 1 on any failure.
 
@@ -30,7 +39,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from emu import *  # noqa: E402,F401
 from enc import warp  # noqa: E402
-from kanto import (base, pos, map_name, goto, talk, busy, script, flag, var, face, has_item, path_to,
+from kanto import (base, const, pos, map_name, goto, talk, busy, script, flag, var, face, has_item, path_to,
                    wait_idle)  # noqa: E402
 import endgame as EG  # noqa: E402
 import lab as L  # noqa: E402
@@ -42,6 +51,7 @@ SHOTS = os.path.join(OUT, 'regress', L.EMU, 'johto_house')
 os.makedirs(SHOTS, exist_ok=True)
 KURT, MART, GIFT, BARN, THEATER = ('MAP_AZALEA_TOWN_KURTS_HOUSE', 'MAP_MAHOGANY_MART_1F', 'MAP_MOUNT_MOON_GIFT_SHOP',
                                    'MAP_ROUTE_39_BARN', 'MAP_DANCE_THEATER')
+GATE, TRIO, SHRINE = 'MAP_ECRUTEAK_TIN_TOWER_ENTRANCE', 'MAP_WISE_TRIOS_ROOM', 'MAP_DRAGON_SHRINE'
 TATAMI = ['MAP_VIOLET_CITY_HOUSE1', 'MAP_VIOLET_CITY_HOUSE2', 'MAP_ECRUTEAK_ITEMFINDER_HOUSE',
           'MAP_ECRUTEAK_LUGIA_SPEECH_HOUSE']
 STAIRS = 0x283      # METATILE_EmeraldHerbShop_Stairs_Bottom
@@ -271,7 +281,188 @@ def dance_theater(e):
     leave(e, THEATER)
 
 
-STEPS = [tatami, kurt, mahogany_mart, gift_shop, barn, dance_theater]
+def tin_tower_entrance(e):
+    door, _, _, _, trio = MAPS[GATE]['warp_events'][:5]
+    back = MAPS[TRIO]['warp_events'][2]
+    # the sage bars the door (a new game's state: the lower one of the two stands there)
+    run(e, '\tsetvar VAR_SCENE_ECRUTEAK_TIN_TOWER_ENTRANCE, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS\n'
+           '\tsetflag FLAG_RANG_CLEAR_BELL_1\n\tclearflag FLAG_RANG_CLEAR_BELL_2\n'
+           '\tclearflag FLAG_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER\n\tclearflag FLAG_FOUGHT_SUICUNE\n'
+           '\tclearflag FLAG_CLEARED_RADIO_TOWER\n\tclearflag FLAG_ECRUTEAK_TIN_TOWER_ENTRANCE_WANDERING_SAGE\n')
+    arrives(e, GATE, ((8, 13), (9, 13), (10, 13)))
+    e.shot(os.path.join(SHOTS, 'EcruteakTinTowerEntrance.png'))
+    people = lambda: {o[0]: (o[1], o[2]) for o in T.objects(e)}     # noqa: E731
+    goto(e, 2, 4)
+    check('Tin Tower entrance: one sage stands in front of the door', people().get(2) == (4, 4) and 1 not in people(),
+          people())
+    e.f(16, 'RIGHT')
+    scene(e)
+    push(e, 'RIGHT')
+    check('Tin Tower entrance: on the lower square the sage stays in front of the player', where(e) == (GATE, (3, 4))
+          and (4, 4) in people().values() and not busy(e), (where(e), people()))
+    e.f(16, 'UP')
+    scene(e)
+    push(e, 'RIGHT')
+    check('Tin Tower entrance: on the upper square he steps up and bars it', where(e) == (GATE, (3, 3)) and
+          (4, 3) in people().values() and (4, 4) not in people().values() and not busy(e), (where(e), people()))
+    e.f(16, 'DOWN')
+    scene(e)
+    push(e, 'RIGHT')
+    check('Tin Tower entrance: back on the lower square he steps down again', where(e) == (GATE, (3, 4)) and
+          (4, 4) in people().values() and (4, 3) not in people().values() and not busy(e), (where(e), people()))
+    usual(e, GATE, (1, 6), None, way_out=False)
+    for x in (8, 9, 10):
+        goto(e, x, 13)
+        push(e, 'DOWN')
+        check('Tin Tower entrance: the mat square (%d,13) leads out to %s' % (x, door['dest_map']),
+              map_name(e) == door['dest_map'], where(e))
+        enter(e, GATE)
+    # he has heard the Clear Bell: the lower square is free
+    run(e, '\tsetvar VAR_SCENE_ECRUTEAK_TIN_TOWER_ENTRANCE, SCENE_ECRUTEAKTINTOWERENTRANCE_NOOP\n'
+           '\tsetflag FLAG_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER\n')
+    leave(e, GATE)
+    run(e, '\tclearflag FLAG_RANG_CLEAR_BELL_1\n\tsetflag FLAG_RANG_CLEAR_BELL_2\n')
+    enter(e, GATE)
+    goto(e, 4, 4)
+    check('Tin Tower entrance: let by, the sage stands on the upper square', people().get(1) == (4, 3) and
+          2 not in people(), people())
+    e.f(16, 'RIGHT')
+    check('Tin Tower entrance: the lower square of the door\'s mat is reached', where(e) == (GATE, (5, 4)), where(e))
+    e.f(16, 'RIGHT')
+    wait_idle(e)
+    e.f(30)
+    check('Tin Tower entrance: the door leads to the Wise Trio\'s room, onto its left walkway',
+          where(e) == (TRIO, (back['x'], back['y'])) and not busy(e), where(e))
+    e.f(16, 'LEFT')
+    wait_idle(e)
+    e.f(30)
+    check('Tin Tower entrance: and back: on the door\'s mat, free', where(e) == (GATE, (trio['x'], trio['y'])) and
+          not busy(e), where(e))
+    goto(e, 1, 6)
+    ok = EG.save_and_continue(e)
+    check('Tin Tower entrance: save + continue inside', ok and where(e) == (GATE, (1, 6)), where(e))
+
+
+def wise_trio(e):
+    out = MAPS[TRIO]['warp_events'][0]
+    people = lambda: {o[0]: (o[1], o[2]) for o in T.objects(e)}     # noqa: E731
+    # without the Clear Bell: the sage at the way out walks the player back in
+    run(e, '\tsetvar VAR_SCENE_WISE_TRIOS_ROOM, SCENE_WISETRIOSROOM_SAGE_BLOCKS\n\tremoveitem ITEM_CLEAR_BELL, 1\n'
+           '\tclearflag FLAG_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER\n\tclearflag FLAG_FOUGHT_SUICUNE\n')
+    warp(e, TRIO, 1, 6)
+    e.f(40)
+    e.shot(os.path.join(SHOTS, 'WiseTriosRoom.png'))
+    goto(e, 9, 6)
+    check('Wise Trio: without the Clear Bell the three stand about, one on the way out', people().get(3) == (15, 6) and
+          1 in people() and 2 in people() and 4 not in people(), people())
+    T.people(e, TRIO)
+    goto(e, 14, 5)
+    e.f(16, 'RIGHT')
+    texts, seen = scene(e)
+    check('Wise Trio: on the way out the sage walks the player back in and returns to his post',
+          seen.has(TRIO, (15, 5), _3=(15, 6)) and seen.has(TRIO, (13, 5), _3=(14, 5)) and people().get(3) == (15, 6)
+          and where(e) == (TRIO, (13, 5)) and not busy(e) and bool(texts), (where(e), people(), texts[-1:]))
+    goto(e, 14, 6)
+    push(e, 'RIGHT')
+    check('Wise Trio: he stands on the other square that leads out', where(e) == (TRIO, (14, 6)), where(e))
+    # with the Clear Bell: the three fight
+    run(e, '\tadditem ITEM_CLEAR_BELL, 1\n' + ''.join('\tcleartrainerflag TRAINER_SAGE_%s\n' % n
+                                                      for n in ('GAKU', 'MASA', 'KOJI')))
+    warp(e, TRIO, 1, 6)
+    e.f(40)
+    goto(e, 5, 6)
+    here = people()
+    check('Wise Trio: with the Clear Bell two stand on the arena, Koji on the walkway that leads out',
+          here.get(4) == (7, 4) and here.get(5) == (7, 8) and here.get(6) == (13, 5) and 3 not in here, here)
+    ok = T._passable(e)
+    check('Wise Trio: the arena is crossed only through the three squares between Gaku and Masa',
+          [y for y in range(11) if ok(7, y)] == [5, 6, 7] and [y for y in range(11) if ok(0, y)] == [5, 6],
+          [y for y in range(11) if ok(7, y)])
+    check('Wise Trio: nobody walks out unseen by Koji: one square beside him, the one he looks at',
+          [y for y in range(11) if ok(13, y)] == [6] and [y for y in range(11) if ok(15, y)] == [5, 6],
+          [y for y in range(11) if ok(13, y)])
+    beaten = lambda: [n for n in ('GAKU', 'MASA', 'KOJI')       # noqa: E731
+                      if flag(e, const('TRAINER_FLAGS_START') + const('TRAINER_SAGE_' + n))]
+    goto(e, 6, 6)
+    e.f(16, 'RIGHT')
+    texts, seen = scene(e)
+    check('Wise Trio: Gaku and Masa step up to whoever walks between them and fight him together',
+          texts.count('<BATTLE outcome=1>') == 1 and beaten() == ['GAKU', 'MASA'] and people().get(4) == (7, 5) and
+          people().get(5) == (7, 7) and where(e) == (TRIO, (7, 6)) and not busy(e),
+          ([t for t in texts if 'BATTLE' in t], beaten(), people(), where(e)))
+    goto(e, 12, 6)
+    e.f(16, 'RIGHT')
+    texts, seen = scene(e)
+    check('Wise Trio: Koji fights on the walkway, then steps aside and lets the player by',
+          texts.count('<BATTLE outcome=1>') == 1 and flag(e, 'FLAG_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER') and
+          beaten() == ['GAKU', 'MASA', 'KOJI'] and where(e) == (TRIO, (13, 6)) and people().get(6) == (14, 6) and
+          var(e, 'VAR_SCENE_WISE_TRIOS_ROOM') == const('SCENE_WISETRIOSROOM_NOOP') and not busy(e),
+          ([t for t in texts if 'BATTLE' in t], beaten(), people(), where(e)))
+    goto(e, 15, 5)
+    ok = EG.save_and_continue(e)
+    check('Wise Trio: save + continue on the way out', ok and where(e) == (TRIO, (15, 5)), where(e))
+    for (x, y), w in (((15, 5), MAPS[TRIO]['warp_events'][0]), ((15, 6), MAPS[TRIO]['warp_events'][1])):
+        if map_name(e) != TRIO:
+            warp(e, TRIO, 13, 5)
+            e.f(40)
+        goto(e, x, y)
+        push(e, 'RIGHT')
+        wait_idle(e)
+        e.f(30)
+        there = MAPS[w['dest_map']]['warp_events'][int(w['dest_warp_id'])]
+        check('Wise Trio: (%d,%d) leads out to the tower\'s path' % (x, y), map_name(e) == out['dest_map'] and
+              abs(pos(e)[0] - there['x']) + abs(pos(e)[1] - there['y']) <= 1, where(e))
+        push(e, 'LEFT')
+        wait_idle(e)
+        e.f(30)
+        check('Wise Trio: and back in from there: onto (%d,%d)' % (x, y), where(e) == (TRIO, (x, y)) and not busy(e),
+              where(e))
+
+
+def dragon_shrine(e):
+    run(e, '\tsetvar VAR_SCENE_DRAGON_SHRINE, SCENE_DRAGONSHRINE_TAKE_TEST\n\tsetflag FLAG_DRAGON_SHRINE_CLAIR\n'
+           '\tclearflag FLAG_BADGE08_GET\n\tclearflag FLAG_ANSWERED_DRAGON_MASTER_QUIZ_WRONG\n')
+    warp(e, SHRINE, 7, 12)
+    seen = BT.Seen()
+    for _ in range(40):
+        if busy(e):
+            break
+        e.f(2)
+    # (the third question's first answer is the wrong one: it is asked again)
+    texts = BT.drive(e, seen, [None], choices=[0, 0, 0, 1, 0, 1])
+    e.shot(os.path.join(SHOTS, 'DragonShrine.png'))
+    check('Dragon Shrine: the player walks up the steps to the Master, who steps down to him',
+          seen.has(SHRINE, (8, 6), _1=(8, 5), _2=(4, 4), _3=(11, 4)), where(e))
+    check('Dragon Shrine: a wrong answer is asked again, the test is passed',
+          flag(e, 'FLAG_ANSWERED_DRAGON_MASTER_QUIZ_WRONG') and len(texts) > 8, len(texts))
+    check('Dragon Shrine: Clair comes up beside the player, backs away from the Master, comes back',
+          seen.has(SHRINE, (8, 6), _4=(7, 11)) and seen.has(SHRINE, (8, 6), _4=(7, 6), _1=(8, 5)) and
+          seen.has(SHRINE, (8, 6), _4=(5, 6), _1=(5, 5)) and seen.has(SHRINE, (8, 6), _4=(7, 6), _1=(8, 5)))
+    check('Dragon Shrine: the Rising Badge is handed over, Clair leaves by the door, the player is free',
+          flag(e, 'FLAG_BADGE08_GET') and seen.has(SHRINE, (8, 6), _4=(7, 12)) and
+          not any(o[0] == 4 for o in seen.at[-1][2]) and where(e) == (SHRINE, (8, 6)) and not busy(e) and
+          var(e, 'VAR_SCENE_DRAGON_SHRINE') == 1, (where(e), texts[-1:]))
+    usual(e, SHRINE, (5, 4), None, way_out=False)
+    warp(e, SHRINE, 8, 10)
+    e.f(40)
+    here = {o[0]: (o[1], o[2]) for o in T.objects(e)}
+    check('Dragon Shrine: on the next visit the Master sits at the back, the elders at his sides',
+          here.get(1) == (8, 4) and here.get(2) == (4, 4) and here.get(3) == (11, 4) and 4 not in here, here)
+    T.people(e, SHRINE)
+    stuck = []
+    for (x, y), d in (((9, 6), 'DOWN'), ((5, 6), 'DOWN'), ((9, 8), 'UP'), ((9, 5), 'RIGHT'), ((7, 4), 'UP')):
+        goto(e, x, y)
+        push(e, d)
+        stuck.append(where(e) == (SHRINE, (x, y)))
+    check('Dragon Shrine: the platform is left only by the steps', all(stuck), stuck)
+    w = MAPS[SHRINE]['warp_events'][0]
+    goto(e, 7, 12)
+    push(e, 'DOWN')
+    wait_idle(e)
+    check('Dragon Shrine: the mat leads out to %s' % w['dest_map'], map_name(e) == w['dest_map'], where(e))
+
+
+STEPS = [tatami, kurt, mahogany_mart, gift_shop, barn, dance_theater, tin_tower_entrance, wise_trio, dragon_shrine]
 
 
 def main():

@@ -666,7 +666,32 @@ static void MigrateFromFormat16(void)
     }
 }
 
-// Format 17 -> 18: the last small rooms moved to FireRed's rooms
+// Format 17 -> 18: the National Park's two gates took FireRed's gate rooms
+// (porting/crystal_art/frlg_gate.py). A save made inside one continues on its
+// mat to the route.
+static void MigrateFromFormat17(void)
+{
+    static const struct { u16 map; s8 x; s8 y; } sParkGates[] = {
+        {MAP_ROUTE35_NATIONAL_PARK_GATEHOUSE, 4, 9},
+        {MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 11, 5},
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sParkGates); i++)
+    {
+        if (sParkGates[i].map == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, -1, sParkGates[i].x, sParkGates[i].y);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 18 -> 19: the last small rooms moved to FireRed's rooms
 // (porting/crystal_art/small_rooms.py). The Seafoam Gym kept Crystal's floor
 // plan inside FireRed's cave wall, one square further right and down: a save
 // continues on the same square. The two port passages are FireRed's
@@ -674,7 +699,7 @@ static void MigrateFromFormat16(void)
 // the stairs of the half of the corridor it was made in. The PokéCom
 // Center's admin room is FireRed's Cinnabar lab room: a save continues just
 // inside its door.
-static void MigrateFromFormat17(void)
+static void MigrateFromFormat18(void)
 {
     s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
     s8 mapNum = gSaveBlock1Ptr->location.mapNum;
@@ -772,6 +797,9 @@ void MigrateSaveData(void)
             break;
         case 17:
             MigrateFromFormat17();
+            break;
+        case 18:
+            MigrateFromFormat18();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

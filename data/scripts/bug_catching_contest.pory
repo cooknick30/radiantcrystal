@@ -5,7 +5,7 @@ script EventScript_BugContest_WhiteOut {
 
 script EventScript_RanOutOfParkBalls {
     setvar(VAR_BUG_CATCHING_CONTEST_STATE, 2)
-    setwarp(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4)
+    setwarp(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 1, 5)
 }
 
 script EventScript_CaughtButRanOutOfParkBalls {
@@ -27,7 +27,7 @@ script EventScript_BugCatchingContestTimeExpired {
 script EventScript_WarpOutOfBugCatchingContestHeal {
     special(HealPlayerParty)
     setvar(VAR_BUG_CATCHING_CONTEST_STATE, 2)
-    warpsilent(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 0, 4)
+    warpsilent(MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE, 255, 1, 5)
     waitstate
 }
 

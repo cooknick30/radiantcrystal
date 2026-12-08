@@ -3,7 +3,9 @@ its mats or doors and entered again from outside, its guard and everybody
 else talked to, the counters solid; then the scenes that walk somebody (the
 bicycle checks, Route 43's toll both ways, the restless forest, the badge
 check and the black belts in the Victory Road gate), the Underground Path's
-stairs, and save + Continue in one gate.
+stairs, the Bug-Catching Contest through the National Park's two gates
+(joined at each, left early at each, time up, the results), and save +
+Continue in one gate.
 Screenshots go to out/regress/<emu>/gate/.
 Exit status 1 on any failure.
 
@@ -22,6 +24,8 @@ from enc import warp  # noqa: E402
 from kanto import (objects, base, pos, map_name, goto, face, talk, talk_to, templates, wait_idle, busy,  # noqa: E402
                    script, var, flag, const, walk)
 import endgame as EG  # noqa: E402
+import battle_tower as BT  # noqa: E402
+from pokecenter import weekday  # noqa: E402
 
 EMU = 'vbam' if os.environ.get('EMU_HOST') == 'hr' else 'mgba'
 SHOTS = os.path.join(OUT, 'regress', EMU, 'gate')
@@ -323,13 +327,154 @@ def underground(e, mapc):
     shot(e, m['name'] + '_stairs')
 
 
+def scene(e, answers=(), press=False):
+    """Follow a scene that starts by itself (or by A): (texts, where everybody stood)."""
+    seen = BT.Seen()
+    if press:
+        e.press('A', 2, 4)
+    for _ in range(40):         # (it starts a moment after the player arrives)
+        if busy(e):
+            break
+        e.f(2)
+    texts = BT.drive(e, seen, list(answers) + [None])
+    wait_idle(e)
+    e.f(60)
+    return texts, seen
+
+
+G35, G36 = 'MAP_ROUTE35_NATIONAL_PARK_GATEHOUSE', 'MAP_ROUTE36_NATIONAL_PARK_GATEHOUSE'
+CONTEST = 'MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST'
+CONTESTANTS = {2: (3, 5), 3: (5, 5), 4: (3, 6), 5: (7, 5), 6: (9, 5), 7: (6, 6), 8: (4, 6), 9: (9, 6), 10: (10, 6),
+               11: (7, 6)}
+
+
+def sign(e, mapc, at, d='UP'):
+    goto(e, *at)
+    face(e, d)
+    texts = talk(e)
+    wait_idle(e)
+    check('%s: the contest\'s notice is read from %s' % (MAPS[mapc]['name'], at), bool(texts) and
+          'Contest' in ' '.join(texts) and not busy(e), texts[:1])
+
+
+def results(e, tag, texts):
+    """The ceremony in Route 36's gate: the player among the contestants, the
+    way from mat to mat free."""
+    who = {o[0]: o[1:3] for o in objects(e)}
+    there = {i: sq for i, sq in who.items() if i in CONTESTANTS}
+    party = e.r8(e.sym['gPlayerPartyCount'])
+    check('%s: the results are read out with the player beside the contestants' % tag,
+          where(e) == (G36, (2, 6)) and not busy(e) and who.get(12) == (6, 2) and 1 not in who and
+          len(there) >= 3 and all(CONTESTANTS[i] == sq for i, sq in there.items()) and
+          any('winner' in t for t in texts) and not flag(e, 'FLAG_ENGINE_BUG_CONTEST_TIMER') and party == 6,
+          (where(e), who, party, texts[-1:]))
+    shot(e, 'park_gate_results_' + tag.split(':')[0].replace(' ', '_'))
+
+
+def park(e):
+    """The Bug-Catching Contest through the National Park's two gates."""
+    reset = '\tclearflag FLAG_ENGINE_DAILY_BUG_CONTEST\n\tclearflag FLAG_ENGINE_BUG_CONTEST_TIMER\n\treleaseall\n\tend\n'
+    people_at = lambda: {o[0]: o[1:3] for o in objects(e)}      # noqa: E731
+
+    # a day without a contest: the everyday officers, the notices
+    day = weekday(e, (0, 1, 3, 5))
+    script(e, reset)
+    warp(e, G36, 8, 5)
+    who = people_at()
+    check('park gates, no contest today (weekday %s): Route 36\'s officer behind the counter' % day,
+          who.get(12) == (6, 2) and 1 not in who and not set(who) & set(CONTESTANTS), who)
+    sign(e, G36, (9, 4))
+    warp(e, G35, 4, 6)
+    who = people_at()
+    check('park gates, no contest today: Route 35\'s officer behind the counter, the boy in the lane',
+          who.get(3) == (1, 4) and 2 in who and 1 not in who, who)
+    sign(e, G35, (5, 2))
+
+    # a contest day, joined at Route 35's gate from below the officer
+    day = weekday(e, (2, 4, 6))
+    script(e, reset)
+    warp(e, G35, 4, 6)
+    who = people_at()
+    check('contest day (weekday %s): Route 35\'s contest officer beside the door' % day,
+          who.get(1) == (3, 2) and 2 not in who and 3 not in who, who)
+    shot(e, 'park_gate_35_contest_day')
+    goto(e, 3, 3)
+    face(e, 'UP')
+    texts, seen = scene(e, [True, True], press=True)
+    check('Route 35 gate: joined from below the officer: round him and out by the door into the contest',
+          seen.has(G35, (4, 3), _1=(3, 2)) and seen.has(G35, (4, 2)) and seen.has(G35, (4, 1)) and
+          where(e) == (CONTEST, (10, 47)) and flag(e, 'FLAG_ENGINE_BUG_CONTEST_TIMER') and not busy(e) and
+          e.r8(e.sym['gPlayerPartyCount']) == 1, (where(e), texts[-1:]))
+    # back in early: met in the doorway, steps down beside the officer; "no" sends him out again
+    goto(e, 10, 47)
+    e.f(30, 'DOWN')
+    texts, seen = scene(e, [False])
+    check('Route 35 gate: back early, not finished: beside the officer, then out by the door again',
+          seen.has(G35, (4, 2), _1=(3, 2)) and not seen.has(G35, (4, 3)) and where(e) == (CONTEST, (10, 47)) and
+          flag(e, 'FLAG_ENGINE_BUG_CONTEST_TIMER') and not busy(e), (where(e), texts[-1:]))
+    # "yes": on to Route 36's gate for the results
+    goto(e, 11, 47)
+    e.f(30, 'DOWN')
+    texts, seen = scene(e, [True])
+    check('Route 35 gate: back early, finished: taken to Route 36\'s gate, onto the park\'s mat and beside the others',
+          seen.has(G35, (4, 2), _1=(3, 2)) and seen.has(G36, (1, 5)) and seen.has(G36, (2, 5)), where(e))
+    results(e, 'left at Route 35', texts)
+    ok = leave(e, 'RIGHT', (10, 5), (11, 5))
+    check('after the results: past the contestants and out to Route 36', ok and map_name(e) == 'MAP_ROUTE36',
+          where(e))
+
+    # joined at Route 36's gate
+    script(e, reset)
+    warp(e, G36, 8, 5)
+    who = people_at()
+    check('contest day: Route 36\'s contest officer above the park\'s mat', who.get(1) == (1, 4) and 12 not in who and
+          not set(who) & set(CONTESTANTS), who)
+    shot(e, 'park_gate_36_contest_day')
+    goto(e, 2, 4)
+    face(e, 'LEFT')
+    texts, seen = scene(e, [True, True], press=True)
+    check('Route 36 gate: joined: into the contest', where(e) == (CONTEST, (33, 18)) and
+          flag(e, 'FLAG_ENGINE_BUG_CONTEST_TIMER') and not busy(e), (where(e), texts[-1:]))
+    goto(e, 33, 18)
+    e.f(30, 'RIGHT')
+    texts, seen = scene(e, [False])
+    check('Route 36 gate: back early, not finished: asked on the mat below the officer, then out again',
+          seen.has(G36, (1, 5), _1=(1, 4)) and where(e) == (CONTEST, (33, 18)) and not busy(e),
+          (where(e), texts[-1:]))
+    goto(e, 33, 19)
+    e.f(30, 'RIGHT')
+    texts, seen = scene(e, [True])
+    check('Route 36 gate: back early, finished: down and across to the others',
+          seen.has(G36, (1, 5), _1=(1, 4)) and seen.has(G36, (1, 6)), where(e))
+    results(e, 'left at Route 36', texts)
+    ok = EG.save_and_continue(e)
+    check('park gate: save + continue among the contestants', ok and where(e) == (G36, (2, 6)), where(e))
+    ok = leave(e, 'LEFT', (2, 5), (1, 5))
+    check('after the results: out by the park\'s mat', ok and map_name(e) == 'MAP_NATIONAL_PARK', where(e))
+
+    # joined at Route 35's gate from beside the officer; the contest's time runs out
+    script(e, reset)
+    warp(e, G35, 4, 6)
+    goto(e, 4, 2)
+    face(e, 'LEFT')
+    texts, seen = scene(e, [True, True], press=True)
+    check('Route 35 gate: joined from beside the officer: straight out by the door',
+          seen.has(G35, (4, 1)) and not seen.has(G35, (4, 3)) and where(e) == (CONTEST, (10, 47)) and not busy(e),
+          (where(e), texts[-1:]))
+    script(e, '\tgoto Crystal_EventScript_BugContestWarpToResults\n', frames=2)
+    texts, seen = scene(e)
+    results(e, 'time up', texts)
+    script(e, reset)
+
+
 def main():
     e = Emu(save=OUT + '/gate_save.sav')
     base(e)
     # no wild Pokémon on the routes and in the forest outside the doors
     script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n\treleaseall\n\tend\n')
     todo = gates()
-    check('25 gates on FireRed\'s plans', len(todo) == 25, len(todo))
+    check('27 gates on FireRed\'s plans', len(todo) == 27, len(todo))
+    weekday(e, (0, 1, 3, 5))        # no Bug-Catching Contest today (it has its own part: park)
     only = sys.argv[1:]
 
     for mapc, size in sorted(todo.items()):
@@ -370,6 +515,8 @@ def main():
         restless_forest(e)
     if not only or 'league' in only:
         victory_road(e)
+    if not only or 'park' in only:
+        park(e)
 
     if not only or 'save' in only:
         C = 'MAP_ROUTE_7_SAFFRON_GATE'

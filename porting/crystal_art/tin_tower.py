@@ -37,9 +37,22 @@ import frlg_floors as ff  # noqa: E402
 import frlg_pokecenter as pc  # noqa: E402
 import emerald_floors as ef  # noqa: E402
 
-TILESET, CAMEL, AFTER = 'cd_pagoda_tin', 'CdPagodaTin', 'CdPagodaTower'
-FLOORS = ['TinTower%dF' % n for n in range(1, 10)]
 OLD = 'crystal_tower_cave'           # the tileset the plans' numbers belong to
+# Each tower's tileset and floors. pins: metatile numbers its map scripts set
+# with setmetatile, kept as Crystal's tileset had them (art key, behaviour).
+# tint: what the fire did to the Burned Tower's wood (see scorch()).
+TOWERS = {
+    'tin': dict(tileset='cd_pagoda_tin', camel='CdPagodaTin', after='CdPagodaTower',
+                floors=['TinTower%dF' % n for n in range(1, 10)], tint=False,
+                # TinTower1F hides the stairs to 2F until the player holds the Rainbow Wing
+                pins={640: ('black', 'MB_NORMAL'), 641: ('floor', 'MB_NORMAL'), 642: ('hole', 'MB_LADDER'),
+                      643: ('steps', 'MB_LADDER')}),
+    'burned': dict(tileset='cd_pagoda_burned', camel='CdPagodaBurned', after='CdPagodaTin',
+                   floors=['BurnedTower1F'], tint=True,
+                   # BurnedTower1F covers the hole with rubble until the rival's battle, and
+                   # the ladder with floor until the beasts are released
+                   pins={640: ('black', 'MB_NORMAL'), 641: ('floor', 'MB_NORMAL'), 671: ('rubble', 'MB_NORMAL')}),
+}
 
 # what the plans' metatiles are (crystal_tower_cave); the rest is wall where
 # solid and floor where not
@@ -47,12 +60,13 @@ VOID = {0x280}
 CLASS = {}
 for _k, _ids in (('up', (0x283,)), ('down', (0x282,)), ('statue', (0x295,)), ('panel', (0x296,)),
                  ('grid', (0x291,)), ('mat', (0x293, 0x294)), ('plaque', (0x292,)), ('screen', (0x2A3,)),
-                 ('ledge_w', (0x2A8,)), ('ledge_e', (0x2A9,)), ('ledge_s', (0x2AA,))):
+                 ('ledge_w', (0x2A8,)), ('ledge_e', (0x2A9,)), ('ledge_s', (0x2AA,)),
+                 ('rock', (0x29F,)), ('pit', (0x2A0,)), ('pit_ladder', (0x2A2,))):
     for _i in _ids:
         CLASS[_i] = _k
 BEAM = {0x286, 0x28F, 0x290}
 WALLS = ('wall', 'plaque', 'ledge_s')   # what a row of posts joins up with
-TALL = WALLS + ('ledge_e', 'ledge_w', 'statue')
+TALL = WALLS + ('ledge_e', 'ledge_w', 'statue', 'rock')
 
 # CrystalDust's pagoda_tower metatiles
 FLOOR, FLOOR_SHADE, BLACK = 0x01, 0x03, 0x00
@@ -61,10 +75,14 @@ WOOD_WALL = 0x20
 LATTICE = {(True, True): 0x26, (True, False): 0x27, (False, True): 0x36, (False, False): 0x37}  # (top, left)
 PILLAR = ((0x05, 0x06, 0xA1), (0x0D, 0x0E, 0xA2), (0x15, 0x16, 0xA3))
 PILLAR_FOOT = (0x0A, 0x03, 0x03)
-STEPS, HOLE, STATUE, CUSHION = 0x73, 0x31, 0x60, 0x8A
+STEPS, HOLE, STATUE, CUSHION, PIT = 0x73, 0x31, 0x60, 0x8A, 0x45
 SCREEN = {'left': 0x53, 'mid': 0x54, 'right': 0x55}
 MAT = (0x1E, 0x1F, 0x25)
 EDGE = ((213, 197, 106), (172, 148, 65), (82, 82, 106), (82, 82, 106))    # a step's lip and its shadow
+NAMED = {'black': ('cd', BLACK), 'floor': ('cd', FLOOR), 'hole': ('cd', HOLE), 'steps': ('cd', STEPS),
+         'rubble': ('rubble', 1)}
+# FireRed's Pokémon Mansion: its heaps of rubble (a small and a large one) and the bare ground they lie on
+FR_RUBBLE, FR_GROUND = (0x4B, 0x4C), 0x42
 
 
 def read_plan(path, w):
@@ -136,8 +154,13 @@ def plan(g):
                 p = ('cd', POSTS if side or not (wallish(x, y - 1) or wallish(x, y + 1)) else POST)
             elif c == 'up':
                 p = ('cd', STEPS)
-            elif c == 'down':
+            elif c in ('down', 'pit_ladder'):
                 p = ('cd', HOLE)
+            elif c == 'pit':
+                p = ('cd', PIT)
+            elif c == 'rock':
+                # (a heap where rubble lies on both sides or above and below, a lone piece elsewhere)
+                p = ('rubble', int(k(x - 1, y) == 'rock' or k(x + 1, y) == 'rock'))
             elif c == 'statue':
                 p = ('cd', STATUE)
             elif c == 'panel':
@@ -157,22 +180,21 @@ class Tower(ef.CrystalDust):
     """CrystalDust's pagoda pieces, handed out as metatiles that keep this
     game's own behaviour for the square they are drawn on."""
 
-    def __init__(self, root, repo, ours):
+    def __init__(self, root, repo, ours, tower, firered=None):
         super().__init__(root, 'pagoda_tower', 'building')
         self.repo = repo
+        self.tint = tower['tint']
+        self.fr = ff.FireRed(firered, 'pokemon_mansion') if firered else None
         self.name_of = {}
         for name, n in sorted(ours.items()):
             self.name_of.setdefault(n, name)
         self.old_attr = ff.u(os.path.join(repo, 'data/tilesets/secondary', OLD, 'metatile_attributes.bin'), 'H')
         self.layouts = {l['id']: l for l in json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
                         if l}
-        # TinTower1F's scripts take the stairs to 2F away until the player holds
-        # the Rainbow Wing (setmetatile 641 = floor, 643 = the stairs up): these
-        # four keep the numbers Crystal's tileset gave them
-        plain, ladder = self.name_of[ours['MB_NORMAL']], self.name_of[ours['MB_LADDER']]
-        pinned = [self.piece(('cd', BLACK), plain), self.piece(('cd', FLOOR), plain),
-                  self.piece(('cd', HOLE), ladder), self.piece(('cd', STEPS), ladder)]
-        assert pinned == [640, 641, 642, 643]
+        for n, (name, behaviour) in sorted(tower['pins'].items()):
+            while ff.NPM + len(self.slot) < n:          # (numbers nothing is drawn with)
+                self.slot[('unused', len(self.slot))] = ff.NPM + len(self.slot)
+            assert self.piece(NAMED[name], self.name_of[ours[behaviour]]) == n
 
     def raw(self, k):
         """CrystalDust's metatile k as it is (no number is handed out for it)."""
@@ -185,6 +207,27 @@ class Tower(ef.CrystalDust):
 
     def art(self, key):
         """((bottom, top), layer type) of an art key."""
+        (bottom, top), lt = self.clean(key)
+        if self.tint and key != ('cd', BLACK):
+            bottom, top = scorch(bottom), scorch(top) if top else None
+        return (bottom, top), lt
+
+    def clean(self, key):
+        if key[0] == 'rubble':          # FireRed's rubble, lifted off its ground, on this floor
+            heap = self.fr.metatile(ff.NPM + FR_RUBBLE[key[1]])[0][0]
+            ground = set(self.fr.metatile(ff.NPM + FR_GROUND)[0][0].getdata())
+            keep = [[heap.getpixel((x, y)) not in ground for x in range(16)] for y in range(16)]
+            for y in range(16):         # (ground showing between the stones stays ground-coloured)
+                for x in range(16):
+                    if not keep[y][x] and any(keep[y][:x]) and any(keep[y][x + 1:]) and any(
+                            keep[j][x] for j in range(y)) and any(keep[j][x] for j in range(y + 1, 16)):
+                        keep[y][x] = True
+            top = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+            for y in range(16):
+                for x in range(16):
+                    if keep[y][x]:
+                        top.putpixel((x, y), heap.getpixel((x, y)))
+            return (self.raw(FLOOR)[0][0], top), 1
         if key[0] == 'cd':
             img, _, lt = self.raw(key[1])
             # (CrystalDust draws the pillar's edge over whoever stands beside its
@@ -218,7 +261,9 @@ class Tower(ef.CrystalDust):
         return self.slot[k]
 
     def metatile(self, n):
-        k = self.back[n]
+        k = self.back.get(n, ('unused',))
+        if k[0] == 'unused':
+            return (Image.new('RGBA', (16, 16), (0, 0, 0, 255)), None), self.name_of[0], 1
         if isinstance(k, tuple):
             img, lt = self.art(k[1])
             return img, k[2], lt
@@ -234,6 +279,18 @@ class Tower(ef.CrystalDust):
                  for x, v in enumerate(row)] for y, row in enumerate(g)]
         black = self.piece(('cd', BLACK), self.name_of[0])
         return {'width': lay['width'], 'height': lay['height']}, grid, [[black | 0x400] * 2] * 2
+
+
+def scorch(im):
+    """Burnt wood: every colour darker and greyer."""
+    out = im.copy()
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = px[x, y]
+            grey = (r * 3 + g * 4 + b) // 8
+            px[x, y] = tuple(int((c * 0.55 + grey * 0.45) * f) for c, f in zip((r, g, b), (0.76, 0.68, 0.62))) + (a,)
+    return out
 
 
 def preview(cd, names, out):
@@ -260,19 +317,26 @@ def preview(cd, names, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--crystaldust', default='../CrystalDust')
+    ap.add_argument('--firered', default='../pokefirered')
     ap.add_argument('--repo', default='.')
-    ap.add_argument('--preview', nargs='+', metavar=('OUT.png', 'FLOOR'))
+    ap.add_argument('--preview', nargs='+', metavar=('OUT.png', 'TOWER'))
     a = ap.parse_args()
     repo = a.repo
     ours = ff.consts(os.path.join(repo, 'include/constants/metatile_behaviors.h'))
-    cd = Tower(a.crystaldust, repo, ours)
     if a.preview:
-        return preview(cd, a.preview[1:] or FLOORS, a.preview[0])
+        for name in a.preview[1:] or TOWERS:
+            t = TOWERS[name]
+            preview(Tower(a.crystaldust, repo, ours, t, a.firered), t['floors'], a.preview[0].replace('.png', '_%s.png' % name))
+        return
     import johto_tower
     primary = gba.Primary(os.path.join(repo, 'data/tilesets/primary/general'))
     pc.ESCALATOR, pc.BEHAVIOURS = [], {name: name for name in ours}
-    pc.build(repo, cd, ours, primary, TILESET, CAMEL, AFTER, [(name, [name], None) for name in FLOORS], pack_tries=400)
-    johto_tower.sway(repo, cd, TILESET, CAMEL)
+    for t in TOWERS.values():
+        cd = Tower(a.crystaldust, repo, ours, t, a.firered)
+        pc.build(repo, cd, ours, primary, t['tileset'], t['camel'], t['after'],
+                 [(name, [name], None) for name in t['floors']], pack_tries=400)
+        if any(isinstance(k, tuple) and k[0] == 'piece' and k[1] == ('cd', PILLAR[0][0]) for k in cd.slot):
+            johto_tower.sway(repo, cd, t['tileset'], t['camel'])
 
 
 if __name__ == '__main__':

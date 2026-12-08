@@ -1554,6 +1554,18 @@ gTileset_CdPagodaTin::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_CdPagodaBurned::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_CdPagodaBurned
+	.4byte gTilesetPalettes_CdPagodaBurned
+	.4byte gMetatiles_CdPagodaBurned
+	.4byte gMetatileAttributes_CdPagodaBurned
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

@@ -5637,7 +5637,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaBurned",
       "border_filepath": "data/layouts/BurnedTower1F/border.bin",
       "blockdata_filepath": "data/layouts/BurnedTower1F/map.bin"
     },

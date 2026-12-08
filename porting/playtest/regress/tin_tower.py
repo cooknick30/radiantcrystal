@@ -1,5 +1,6 @@
-"""The Tin Tower in the pagoda's art (porting/crystal_art/tin_tower.py), which
-keeps Crystal's floor plan square for square:
+"""The Tin Tower and the Burned Tower's 1F in the pagoda's art
+(porting/crystal_art/tin_tower.py), which keeps Crystal's floor plan square
+for square:
 
 - plans: every square of every floor has the collision and the behaviour it
   had in Crystal's layout (read from the files, no game needed);
@@ -10,7 +11,8 @@ keeps Crystal's floor plan square for square:
   its low side;
 - items: every item ball and hidden item, a sage on 1F;
 - saves: save + Continue on every floor;
-- pillar: the pillar sways on every floor.
+- pillar: the pillar sways on every floor;
+- burned: the Burned Tower's item, a save there, its way out.
 Exit status 1 on any failure.
 
     python3 porting/playtest/regress/tin_tower.py
@@ -95,12 +97,40 @@ def settle(e):
 
 
 def plans(e):
-    for n in range(1, 10):
-        a, b = floor_file(n)
-        bad = [(x, y) for y in range(18) for x in range(20)
-               if a[y][x] & 0xFC00 != b[y][x] & 0xFC00
-               or OLD[(a[y][x] & 0x3FF) - 640] & 0x1FF != NEW[(b[y][x] & 0x3FF) - 640] & 0x1FF]
-        check('%dF: every square keeps Crystal\'s collision and behaviour' % n, not bad, bad[:6])
+    burned = u16s('data/tilesets/secondary/cd_pagoda_burned/metatile_attributes.bin')
+    for name, new in [('TinTower%dF' % n, NEW) for n in range(1, 10)] + [('BurnedTower1F', burned)]:
+        a = u16s('porting/crystal_art/tower_plans/%s.bin' % name)
+        b = u16s('data/layouts/%s/map.bin' % name)
+        bad = [(i % 20, i // 20) for i in range(360)
+               if a[i] & 0xFC00 != b[i] & 0xFC00
+               or OLD[(a[i] & 0x3FF) - 640] & 0x1FF != new[(b[i] & 0x3FF) - 640] & 0x1FF]
+        check('%s: every square keeps Crystal\'s collision and behaviour' % name, not bad, bad[:6])
+
+
+def burned(e):
+    """The Burned Tower's 1F (the hole and the ladder have their own test, burned_tower.py)."""
+    mapc = 'MAP_BURNED_TOWER_1F'
+    run(e, '\tsetvar VAR_SCENE_BURNED_TOWER_1F, SCENE_BURNEDTOWER1F_NOOP\n\tsetflag FLAG_HOLE_IN_BURNED_TOWER\n')
+    for o in MAPS[mapc]['object_events']:
+        if o['script'] == 'BurnedTower1FHPUp':
+            run(e, '\tclearflag %s\n' % o['flag'])
+            g = u16s('data/layouts/BurnedTower1F/map.bin')
+            d = next(d for d, (dx, dy) in STEP.items()
+                     if not (g[(o['y'] - dy) * 20 + o['x'] - dx] >> 10) & 3)
+            place(e, mapc, o['x'] - STEP[d][0], o['y'] - STEP[d][1])
+            face(e, d)
+            texts = talk(e)
+            check('Burned Tower 1F: the HP Up at (%d,%d) is picked up' % (o['x'], o['y']),
+                  bool(texts) and flag(e, o['flag']) and not busy(e), texts[:1])
+    place(e, mapc, 9, 13)
+    ok = EG.save_and_continue(e)
+    quiet(e)
+    check('Burned Tower 1F: save + continue at (9,13)', ok and where(e) == (mapc, (9, 13)), where(e))
+    place(e, mapc, 9, 14)
+    e.f(16, 'DOWN')
+    e.f(30, 'DOWN')
+    settle(e)
+    check('Burned Tower 1F: the mat at (9,15) leads out to Ecruteak', map_name(e) == 'MAP_ECRUTEAK_CITY', where(e))
 
 
 def stairs(e):
@@ -216,7 +246,7 @@ def pillar(e):
               len(set(seen)) == 5 and seen[:8] == seen[8:], len(set(seen)))
 
 
-STEPS = [plans, stairs, ledges, items, saves, pillar]
+STEPS = [plans, stairs, ledges, items, saves, pillar, burned]
 
 
 def main():

@@ -2840,6 +2840,26 @@ gTilesetPalettes_CdPagodaTin::
 	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_CdPagodaBurned::
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_CdPagodaBurned::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/cd_pagoda_burned/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/tiles.4bpp.lz"
 

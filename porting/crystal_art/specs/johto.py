@@ -474,6 +474,27 @@ ROOF_CORNERS = {0x2D1, 0x2D2, 0x28C, 0x290, 0x2AE, 0x2B2, 0x2A3, 0x2A9, 0x2BA, 0
                 0x2AF, 0x2B0, 0x2B1, 0x2B3, 0x2A7, 0x29C, 0x29D, 0x2A0, 0x2A8, 0x2A2, 0x2AD, 0x2B4,
                 0x2A4,                                        # one-row roof middle
                 0x2A5, 0x2A6, 0x2AA, 0x2B5, 0x2B6, 0x2B7, 0x2B8, 0x2B9, 0x2AC}   # gym front
+# One height of a mountain against the next: the edge pieces above carry the
+# ground beside the rock, and between two heights that ground showed as a wedge
+# of grass or sand in every corner. Where rock lies on a piece's outer side it
+# is FireRed's piece for an edge on rock (General metatiles: no palette room needed).
+CLIFFS = {0x2FC, 0x2FB, 0x2FD, 0x302, 0x2FF, 0x2FE, 0x300, 0x301, 0x303, 0x305, 0x304}
+
+
+def _on_rock(old, *sides):
+    def choose(cell):
+        if all(not cell.outside(dx, dy) and cell.at(dx, dy) in CLIFFS for dx, dy in sides):
+            return 'rock'
+        return old(cell) if old else None
+    return choose
+
+
+for _q, _sides, _art in ((0x2FB, ((-1, 0),), 0x073), (0x2FD, ((1, 0),), 0x075),
+                         (0x2FF, ((0, -1),), 0x06C), (0x302, ((0, 1),), 0x07C),
+                         (0x2FE, ((0, -1), (-1, 0)), 0x06B), (0x300, ((0, -1), (1, 0)), 0x06D),
+                         (0x301, ((-1, 0),), 0x07B), (0x303, ((1, 0),), 0x07D)):
+    _old, _names = VARIANTS.get(_q, (None, {}))
+    VARIANTS[_q] = (_on_rock(_old, *_sides), dict(_names, rock=G(_art)))
 BOULDER |= {0x297, 0x2DB, 0x2DD}                                      # white fences
 ground_variants(VARIANTS, RULES, BOULDER, [('sea', WATERY, SEA), ('dirt', DIRTY, DIRT)],
                 pred=lambda c: not not_grass(c[:3]), grassy=GRASSY)

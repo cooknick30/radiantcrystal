@@ -386,11 +386,35 @@ static void MigrateFromFormat8(void)
     }
 }
 
-// Format 9 -> 10: Johto's gyms were redrawn with Emerald's gym art and got
+// Format 9 -> 10. The Battle Tower's four rooms were rebuilt on Emerald's
+// Battle Tower (porting/crystal_art/emerald_battle_tower.py). A save made in
+// the lobby (the only room that can be saved in; a challenge put on hold is
+// saved there too, in front of the receptionist) continues in front of the
+// receptionist, where the lobby's scene picks a held challenge up again.
+static void MigrateFromFormat9(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_BATTLE_TOWER_1F, MAP_BATTLE_TOWER_ELEVATOR, MAP_BATTLE_TOWER_HALLWAY, MAP_BATTLE_TOWER_BATTLE_ROOM,
+    };
+    u16 map = (u8)gSaveBlock1Ptr->location.mapNum | ((u8)gSaveBlock1Ptr->location.mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(MAP_GROUP(BATTLE_TOWER_1F), MAP_NUM(BATTLE_TOWER_1F), -1, 6, 6);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 10 -> 11: Johto's gyms were redrawn with Emerald's gym art and got
 // its two-square walls round Crystal's floor plan, which moved every square
 // of the room (porting/crystal_art/johto_gym.py). A save made inside one
 // continues on its entrance mat.
-static void MigrateFromFormat9(void)
+static void MigrateFromFormat10(void)
 {
     static const u16 sRebuiltRooms[] = {
         MAP_MAHOGANY_GYM,
@@ -448,6 +472,9 @@ void MigrateSaveData(void)
             break;
         case 9:
             MigrateFromFormat9();
+            break;
+        case 10:
+            MigrateFromFormat10();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

@@ -107,8 +107,6 @@ BattleTower1F_MovementData_BattleTower1FWalkToElevator:
 	walk_up
 	walk_up
 	walk_up
-	walk_up
-	walk_up
 	step_end
 
 BattleTower1F_MovementData_BattleTowerHallwayPlayerEntersBattleRoom:

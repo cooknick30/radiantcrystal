@@ -53,12 +53,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gba  # noqa: E402
 import frlg_floors as ff  # noqa: E402
+import emerald_floors as ef  # noqa: E402
 import frlg_pokecenter as pc  # noqa: E402
 
 GYMS = ['mahogany']
 NPM = 640               # this game's primary metatiles
-EM_PRIMARY = 512        # Emerald's primary tiles and metatiles
-EM_PRIMARY_PALS = 6
 
 Square = collections.namedtuple('Square', 'art beh solid elev layer')
 
@@ -67,45 +66,27 @@ def S(art, beh='MB_NORMAL', solid=False, elev=3, layer=None):
     return Square(tuple([art] if isinstance(art, str) else art), beh, bool(solid), elev, layer)
 
 
-class EmTileset:
-    def __init__(self, d):
-        self.mt = ff.u(os.path.join(d, 'metatiles.bin'), 'H')
-        self.attr = ff.u(os.path.join(d, 'metatile_attributes.bin'), 'H')
-        self.tiles = Image.open(os.path.join(d, 'tiles.png'))
-        self.pals = [gba.read_jasc(os.path.join(d, 'palettes', '%02d.pal' % i)) for i in range(16)]
+def _layers(reader, ts, i):
+    out = []
+    for k in range(2):
+        im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        for j in range(4):
+            im.alpha_composite(reader._tile(ts.mt[i * 8 + k * 4 + j]), ((j % 2) * 8, (j // 2) * 8))
+        out.append(im)
+    return out
 
 
-class Emerald:
-    """Metatiles of a pret/pokeemerald checkout: the Building primary and one secondary."""
-    def __init__(self, root, secondary, primary='building'):
-        self.pri = EmTileset(os.path.join(root, 'data/tilesets/primary', primary))
-        self.sec = EmTileset(os.path.join(root, 'data/tilesets/secondary', secondary))
-
-    def _tile(self, e):
-        t, p = e & 0x3FF, e >> 12
-        ts, ti = (self.pri, t) if t < EM_PRIMARY else (self.sec, t - EM_PRIMARY)
-        pal = (self.pri if p < EM_PRIMARY_PALS else self.sec).pals[p]
-        w = ts.tiles.width // 8
-        box = ((ti % w) * 8, (ti // w) * 8, (ti % w) * 8 + 8, (ti // w) * 8 + 8)
-        idx = list(ts.tiles.crop(box).tobytes())
-        im = Image.new('RGBA', (8, 8))
-        im.putdata([(0, 0, 0, 0) if c == 0 else tuple(pal[c]) + (255,) for c in idx])
-        if e & 0x400:
-            im = im.transpose(Image.FLIP_LEFT_RIGHT)
-        if e & 0x800:
-            im = im.transpose(Image.FLIP_TOP_BOTTOM)
-        return im
+class EmeraldPieces:
+    """Metatiles of a pret/pokeemerald checkout by Emerald's own numbers
+    (emerald_floors.Emerald reads them): the Building primary and one secondary."""
+    def __init__(self, root, secondary):
+        self.em = ef.Emerald(root, secondary)
 
     def piece(self, n):
         """(bottom, top) RGBA and the layer type of metatile n."""
-        ts, i = (self.pri, n) if n < EM_PRIMARY else (self.sec, n - EM_PRIMARY)
-        ent, out = ts.mt[i * 8:i * 8 + 8], []
-        for k in range(2):
-            im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-            for j in range(4):
-                im.alpha_composite(self._tile(ent[k * 4 + j]), ((j % 2) * 8, (j // 2) * 8))
-            out.append(im)
-        return out[0], out[1], ts.attr[i] >> 12
+        ts, i = (self.em.pri, n) if n < ef.E_NPM else (self.em.sec, n - ef.E_NPM)
+        bottom, top = _layers(self.em, ts, i)
+        return bottom, top, (ts.attr[i] >> 12) & 3
 
 
 class FireRedPieces:
@@ -115,13 +96,8 @@ class FireRedPieces:
 
     def piece(self, n):
         ts, i = (self.fr.pri, n) if n < ff.NPM else (self.fr.sec, n - ff.NPM)
-        ent, out = ts.mt[i * 8:i * 8 + 8], []
-        for k in range(2):
-            im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-            for j in range(4):
-                im.alpha_composite(self.fr._tile(ent[k * 4 + j]), ((j % 2) * 8, (j // 2) * 8))
-            out.append(im)
-        return out[0], out[1], (ts.attr[i] >> 29) & 3
+        bottom, top = _layers(self.fr, ts, i)
+        return bottom, top, (ts.attr[i] >> 29) & 3
 
 
 def draw(sources, sq):
@@ -201,7 +177,8 @@ def build(repo, a, name, ours, primary, after):
     gym = importlib.import_module('johto_gyms.' + name)
     sources = {}
     for letter, (game, secondary) in gym.SOURCES.items():
-        sources[letter] = Emerald(a.emerald, secondary) if game == 'emerald' else FireRedPieces(a.firered, secondary)
+        sources[letter] = (EmeraldPieces(a.emerald, secondary) if game == 'emerald'
+                           else FireRedPieces(a.firered, secondary))
     rows, border = gym.room(S)
     assert len({len(r) for r in rows}) == 1
     if a.crystal:
@@ -256,7 +233,7 @@ def main():
     a = ap.parse_args()
     ours = ff.consts(os.path.join(a.repo, 'include/constants/metatile_behaviors.h'))
     primary = gba.Primary(os.path.join(a.repo, 'data/tilesets/primary/general'))
-    after = 'FrlgGymViridian'
+    after = 'EmeraldBattleTower'
     for name in GYMS:
         gym = importlib.import_module('johto_gyms.' + name)
         if not a.gyms or name in a.gyms:

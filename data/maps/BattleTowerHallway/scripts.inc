@@ -1,4 +1,5 @@
 BattleTowerHallway_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, BattleTowerHallwayOpenDoorCallback
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleTowerHallway_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
@@ -6,6 +7,21 @@ BattleTowerHallway_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 	map_script_2 VAR_SCENE_BATTLE_TOWER_HALLWAY, SCENE_BATTLETOWERHALLWAY_ENTER, BattleTowerHallwayEnterScene
 	.2byte 0
 
+
+BattleTowerHallwayOpenDoorCallback::
+	@ Emerald's corridor has two battle rooms: levels 10 to 40 go to the
+	@ near one, 50 to 100 to the far one. Its door stands open on arrival.
+	specialvar VAR_RESULT, Crystal_GetBattleTowerLevelGroup
+	compare VAR_RESULT, 5
+	goto_if_ge BattleTowerHallwayOpenDoorCallback_Far
+	setmetatile 12, 0, METATILE_EmeraldBattleTower_CorridorOpenDoor_Top, 1
+	setmetatile 12, 1, METATILE_EmeraldBattleTower_CorridorOpenDoor_Bottom, 0
+	end
+
+BattleTowerHallwayOpenDoorCallback_Far::
+	setmetatile 15, 0, METATILE_EmeraldBattleTower_CorridorOpenDoor_Top, 1
+	setmetatile 15, 1, METATILE_EmeraldBattleTower_CorridorOpenDoor_Bottom, 0
+	end
 
 BattleTowerHallwayEnterScene::
 	lockall
@@ -65,8 +81,6 @@ BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo1020Room:
 	walk_right
 	walk_right
 	walk_right
-	walk_up
-	walk_right
 	face_left
 	step_end
 
@@ -88,39 +102,42 @@ BattleTowerHallwayChooseBattleRoomScript_EnterBattleRoom::
 BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo3040Room:
 	walk_right
 	walk_right
-	walk_up
+	walk_right
 	walk_right
 	face_left
 	step_end
 
 BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo5060Room:
-	walk_left
-	walk_left
-	walk_up
-	walk_left
-	face_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_left
 	step_end
 
 BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo7080Room:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	walk_left
-	face_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_left
 	step_end
 
 BattleTowerHallway_MovementData_BattleTowerHallwayWalkTo90100Room:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	walk_left
-	face_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_left
 	step_end
 
 

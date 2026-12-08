@@ -38,13 +38,14 @@ BattleTowerElevatorRideElevatorScript::
 	special Crystal_StopFollow
 	playse SE_EXIT
 	removeobject 1
-	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerElevator_MovementData_BattleTowerElevatorExitElevator
+	applymovement OBJ_EVENT_ID_PLAYER, BattleTowerElevator_MovementData_BattleTowerElevatorPlayerExitsElevator
 	waitmovement 0
 	call Crystal_EventScript_WarpCheck
 	releaseall
 	end
 
 BattleTowerElevator_MovementData_BattleTowerElevatorReceptionistWalksIn:
+	walk_up
 	walk_right
 	face_down
 	step_end
@@ -54,5 +55,10 @@ BattleTowerElevator_MovementData_BattleTowerElevatorPlayerWalksIn:
 	step_end
 
 BattleTowerElevator_MovementData_BattleTowerElevatorExitElevator:
+	walk_down
+	walk_down
+	step_end
+
+BattleTowerElevator_MovementData_BattleTowerElevatorPlayerExitsElevator:
 	walk_down
 	step_end

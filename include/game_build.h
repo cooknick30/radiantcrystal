@@ -25,9 +25,14 @@
 //   0: saves made before versioning (up to v0.1.4 builds of 2026-12-06)
 //   1: FLAG_FORCED_CALL_ELM_SS_TICKET, FLAG_AUTO_RUN and
 //      FLAG_CRYSTAL_DECO_INITIALIZED moved off the phone's flags 0x20-0x22
+//   2: the Celadon Mansion moved to FireRed's floor plans; a save made inside
+//      it re-enters the floor by a warp on CONTINUE
+// Map art may change freely, a map's floor plan may not: a saved x,y and the
+// saved people would land on different squares, so a migration step sends
+// a save made in a rebuilt map back in through one of its warps.
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
-#define SAVE_FORMAT_VERSION 1
+#define SAVE_FORMAT_VERSION 2
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

@@ -39,6 +39,9 @@ National Park, the Battle Tower grounds, the Rocket Base, Power Plant and Traine
 (FireRed Power Plant walls and tanks, Silph Co. art cut by `make_johto_art.silph_co`),
 the cafés (FireRed restaurant tables), Vermilion Gym (FireRed Vermilion Gym), and Kanto's big buildings (FireRed Saffron
 art), streets, bridges (Silence Bridge planks), ledges and water edges.
+The Celadon Mansion (1F to the roof room) is the exception to Crystal's layouts: it uses FireRed's
+own Celadon Condominiums floor plans square for square (`frlg_floors.py`, which `rebuild.py` skips),
+with Crystal's people, signs and stair links placed in the matching rooms; its carpet is one plain colour.
 Radio Towers and the Pokécom admin office use FireRed's Silph Co. art (art/frlg_silph_co.png;
 `office.py` squeezes its two-square desks and counters into Crystal's one-square ones). Only the
 admin office corner of the Pokécom layout is drawn; the rest of that layout (Crystal's unused

@@ -230,7 +230,7 @@
     },
     {
       "type": "sign",
-      "x": 14,
+      "x": 11,
       "y": 21,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -238,7 +238,7 @@
     },
     {
       "type": "sign",
-      "x": 20,
+      "x": 17,
       "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

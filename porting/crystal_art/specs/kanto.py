@@ -402,4 +402,7 @@ FOOTPRINT = dict(template=[[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                            [0x2CD, 0x286, None, 0x2FF]], signs={'mart': 0x300, 'pc': 0x2FE},
                  sheet='frlg_mart_center.png', grass=GRASS, dirt=PATH, dirty=_KDIRTY, grassy=GRASSY,
                  # what a wing may cover: ground, trees, a ledge's end, a bollard
-                 allowed=(GRASSY | _KPATHS | _KDIRTY | {0x29D, 0x2AA, 0x2A5}) - {0x292})
+                 allowed=(GRASSY | _KPATHS | _KDIRTY | {0x29D, 0x2AA, 0x290, 0x2A5}) - {0x292},
+                 # as a last resort: a cliff, or the end of the building next door
+                 relaxed=_ROCKY | {0x2B5, 0x2B6, 0x2FA, 0x2FB, 0x2FF, 0x2B1, 0x2B3, 0x2CB, 0x2CD, 0x2F6,
+                                   0x287, 0x289})

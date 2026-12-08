@@ -400,9 +400,10 @@ def source_squares(c, info):
     if hasattr(c, 'maps'):
         base = info.tileset[len('TILESET_'):].lower()
         crystal_art.load_spec(base, c)
-        for (x, y), what in crystal_art.footprint_edits(base, [[q for q, _ in row] for row in out]).items():
-            q, bits = out[y][x]
-            out[y][x] = (q, bits | 0x400) if what == 'wall' else (q, out[what[1]][what[0]][1])
+        was = [row[:] for row in out]
+        for (x, y), what in crystal_art.footprint_edits(base, [[q for q, _ in row] for row in out])[0].items():
+            q, bits = was[y][x]
+            out[y][x] = (q, bits | 0x400) if what == 'wall' else (q, was[what[1]][what[0]][1])
     return out
 
 

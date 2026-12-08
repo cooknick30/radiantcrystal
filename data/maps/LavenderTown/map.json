@@ -95,7 +95,7 @@
   ],
   "warp_events": [
     {
-      "x": 5,
+      "x": 6,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_LAVENDER_POKECENTER_1F",
@@ -123,7 +123,7 @@
       "dest_warp_id": 0
     },
     {
-      "x": 1,
+      "x": 2,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_LAVENDER_MART",
@@ -180,7 +180,7 @@
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 4,
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -188,7 +188,7 @@
     },
     {
       "type": "sign",
-      "x": 2,
+      "x": 0,
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

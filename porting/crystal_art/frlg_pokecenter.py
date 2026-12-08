@@ -325,14 +325,18 @@ def build(repo, fr, ours, primary, tileset, camel, after, rooms, also=(), pack_t
     moved = n = 0
     for (frl, grid, border), maps, move in rooms:
         for name in maps:
-            lay = next(l for l in layouts['layouts']
-                       if l and l.get('blockdata_filepath', '').split('/')[-2:-1] == [name])
+            # (a leftover layout of the base game can name the same files: every
+            # layout that reads them takes the room's size and tileset)
+            lays = [l for l in layouts['layouts']
+                    if l and l.get('blockdata_filepath', '').split('/')[-2:-1] == [name]]
+            lay = lays[-1]
             if lay['width'] != frl['width']:        # still Crystal's room: its events move once
                 move_events(repo, name, move)
                 moved += 1
-            lay.update(width=frl['width'], height=frl['height'], border_width=len(border[0]),
-                       border_height=len(border), primary_tileset='gTileset_General',
-                       secondary_tileset='gTileset_' + camel)
+            for l in lays:
+                l.update(width=frl['width'], height=frl['height'], border_width=len(border[0]),
+                         border_height=len(border), primary_tileset='gTileset_General',
+                         secondary_tileset='gTileset_' + camel)
             for key, gr in (('blockdata_filepath', grid), ('border_filepath', border)):
                 vals = [(v & 0xFC00) | slot.get(v & 0x3FF, v & 0x3FF) for row in gr for v in row]
                 open(os.path.join(repo, lay[key]), 'wb').write(struct.pack('<%dH' % len(vals), *vals))

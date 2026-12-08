@@ -66,8 +66,14 @@ MrPokemonsHouseMrPokemonEventScript::
 
 
 MrPokemonsHouse_PlayerWalksToMrPokemon:
-	walk_right
 	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_up
 	step_end
 
 
@@ -143,7 +149,11 @@ MrPokemonsHouse_OakWalksToPlayer:
 
 MrPokemonsHouse_OakExits:
 	walk_down
-	walk_left
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_down
 	face_down
 	delay_2
 	step_end

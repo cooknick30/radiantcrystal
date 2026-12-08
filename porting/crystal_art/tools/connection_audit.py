@@ -2,10 +2,13 @@
 """connection_audit.py [-v]: the game draws a connected map's squares with the
 CURRENT map's tilesets. For every connection, read the neighbour's squares
 within STRIP of the shared edge and check each metatile id means the same
-square in both maps' tilesets (same Crystal quadrant and variant, from each
-tileset's variants.txt). Prints the breaks per connection and a total.
-Run from the repo root."""
+square in both maps' tilesets: the same Crystal quadrant and variant by each
+tileset's variants.txt, or (squares drawn alike share a slot, and the slot
+has one name) the same picture and behaviour. Prints the breaks per
+connection and a total. Run from the repo root."""
 import glob, json, os, re, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render import render_map, mdir  # noqa: E402
 
 STRIP = 8
 NUM_PRIMARY = 640
@@ -81,6 +84,16 @@ def meaning(label, i):
     return (b, idx, name)
 
 
+_attrs = {}
+
+
+def behaviour(label, i):
+    if label not in _attrs:
+        _attrs[label] = open(os.path.join(mdir('.', label), 'metatile_attributes.bin'), 'rb').read()
+    k = i - NUM_PRIMARY
+    return _attrs[label][k * 2:k * 2 + 2] if k >= 0 else i
+
+
 def main():
     verbose = '-v' in sys.argv
     L = {l['id']: l for l in json.load(open('data/layouts/layouts.json'))['layouts'] if l}
@@ -107,6 +120,16 @@ def main():
             ys = range(h - STRIP, h) if d == 'up' else range(STRIP) if d == 'down' else range(h)
             xs = range(w - STRIP, w) if d == 'left' else range(STRIP) if d == 'right' else range(w)
             bad = []
+            pics = []
+
+            def alike(x, y, i):
+                if not pics:
+                    raw = open(ol['blockdata_filepath'], 'rb').read()
+                    pics.extend([render_map('.', lay['name'], raw=(raw, w, h)).convert('RGB'),
+                                 render_map('.', ol['name']).convert('RGB')])
+                box = (x * 16, y * 16, x * 16 + 16, y * 16 + 16)
+                return (pics[0].crop(box).tobytes() == pics[1].crop(box).tobytes()
+                        and behaviour(lay['secondary_tileset'], i) == behaviour(ol['secondary_tileset'], i))
             for y in ys:
                 for x in xs:
                     if not (0 <= y < h and 0 <= x < w):
@@ -114,7 +137,7 @@ def main():
                     i = g[y * w + x] & 0x3FF
                     a = meaning(lay['secondary_tileset'], i)
                     b = meaning(ol['secondary_tileset'], i)
-                    if a != b:
+                    if a != b and not alike(x, y, i):
                         bad.append((x, y, a, b))
             if bad:
                 total += len(bad)

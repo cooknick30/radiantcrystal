@@ -165,11 +165,11 @@ ElmsLab_ElmCheckEverstone::
 	goto_if_set FLAG_SHOWED_TOGEPI_TO_ELM, ElmsLab_ElmGiveEverstoneScript
 	goto_if_unset FLAG_TOLD_ELM_ABOUT_TOGEPI_OVER_THE_PHONE, ElmsLab_ElmCheckTogepiEgg
 	setvar VAR_RESULT, 175
-	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	specialvar VAR_RESULT, Crystal_FindPartyMonThatSpeciesYourTrainerID
 	compare VAR_RESULT, FALSE
 	goto_if_ne ElmsLab_ShowElmTogepiScript
 	setvar VAR_RESULT, 176
-	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	specialvar VAR_RESULT, Crystal_FindPartyMonThatSpeciesYourTrainerID
 	compare VAR_RESULT, FALSE
 	goto_if_ne ElmsLab_ShowElmTogepiScript
 	message ElmsLab_ElmThoughtEggHatchedText
@@ -267,11 +267,11 @@ ElmsLab_ElmCheckGotEggAgain::
 
 ElmsLab_ElmEggHatchedScript::
 	setvar VAR_RESULT, 175
-	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	specialvar VAR_RESULT, Crystal_FindPartyMonThatSpeciesYourTrainerID
 	compare VAR_RESULT, FALSE
 	goto_if_ne ElmsLab_ShowElmTogepiScript
 	setvar VAR_RESULT, 176
-	@ TODO: special FindPartyMonThatSpeciesYourTrainerID
+	specialvar VAR_RESULT, Crystal_FindPartyMonThatSpeciesYourTrainerID
 	compare VAR_RESULT, FALSE
 	goto_if_ne ElmsLab_ShowElmTogepiScript
 	goto ElmsLab_ElmCheckGotEggAgain
@@ -657,7 +657,9 @@ ElmsLab_CopScript::
 	message ElmsLabOfficerText1
 	waitmessage
 	waitbuttonpress
-	@ TODO: special NameRival
+	fadescreen FADE_TO_BLACK
+	special SetRivalNickname
+	waitstate
 	message ElmsLabOfficerText2
 	waitmessage
 	waitbuttonpress
@@ -844,7 +846,6 @@ ElmsLabHealingMachine_CanHeal::
 
 
 ElmsLabHealingMachine_HealParty::
-	@ TODO: special StubbedTrainerRankings_Healings
 	special HealPlayerParty
 	playbgm MUS_NONE, FALSE
 	setvar VAR_RESULT, 1

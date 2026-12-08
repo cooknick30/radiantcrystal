@@ -798,6 +798,8 @@ CrystalPhoneRematchNpcScript::
 	callnative CrystalPhoneRematchNpcPrepare
 	compare VAR_RESULT, 1
 	goto_if_eq CrystalPhoneRematchNpc_Battle
+	compare VAR_RESULT, 3
+	goto_if_eq CrystalPhoneRematchNpc_Gift
 	compare VAR_RESULT, 4
 	goto_if_eq CrystalPhoneRematchNpc_Ask
 	msgbox gStringVar4, MSGBOX_DEFAULT
@@ -826,7 +828,19 @@ CrystalPhoneRematchNpc_Battle:
 	goto_if_ne CrystalPhoneRematchNpc_Return
 	waitstate
 	callnative CrystalPhoneRematchFinishBattle
+	compare VAR_RESULT, 3
+	goto_if_eq CrystalPhoneRematchNpc_Gift
 CrystalPhoneRematchNpc_Return:
+	return
+CrystalPhoneRematchNpc_Gift:
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	callnative CrystalPhoneRematchGiveGift
+	compare VAR_RESULT, TRUE
+	goto_if_ne CrystalPhoneRematchNpc_GiftBagFull
+	giveitem VAR_0x8009, 1
+	return
+CrystalPhoneRematchNpc_GiftBagFull:
+	msgbox gStringVar4, MSGBOX_DEFAULT
 	return
 
 @ Talk script for Beverly, Irwin, Derek and Kenji. VAR_0x8008 = CRYSTAL_PHONE_GIFT_*.

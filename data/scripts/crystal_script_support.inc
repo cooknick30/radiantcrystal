@@ -385,3 +385,102 @@ Crystal_UnownWord_Water:
 @ The Unown font has no hyphen.
 Crystal_UnownWord_HoOh:
 	.unown "HO OH$"
+
+@ ---- Events a Crystal guide sends the player to (porting/crystal_port/guide_audit.py)
+
+@ special OlderHaircutBrother / YoungerHaircutBrother: pick a Pokémon, then the
+@ engine's haircut. VAR_RESULT as in Crystal: 0 cancelled, 1 an Egg, 2 to 4 how
+@ much happier it became.
+Crystal_EventScript_OlderHaircut::
+	call Crystal_EventScript_HaircutChooseMon
+	compare VAR_RESULT, 2
+	goto_if_ne Crystal_EventScript_HaircutDone
+	special OlderHaircutBrother
+	addvar VAR_RESULT, 2
+	return
+
+Crystal_EventScript_YoungerHaircut::
+	call Crystal_EventScript_HaircutChooseMon
+	compare VAR_RESULT, 2
+	goto_if_ne Crystal_EventScript_HaircutDone
+	special YoungerHaircutBrother
+	addvar VAR_RESULT, 2
+	return
+
+Crystal_EventScript_HaircutChooseMon::
+	special ChoosePartyMon
+	waitstate
+	setvar VAR_RESULT, 0
+	compare VAR_0x8004, 0xFF
+	goto_if_eq Crystal_EventScript_HaircutDone
+	special IsSelectedMonEgg
+	compare VAR_RESULT, FALSE
+	goto_if_ne Crystal_EventScript_HaircutEgg
+	bufferpartymonnick 0, VAR_0x8004
+	setvar VAR_RESULT, 2
+	return
+
+Crystal_EventScript_HaircutEgg::
+	setvar VAR_RESULT, 1
+Crystal_EventScript_HaircutDone::
+	return
+
+@ special ReturnShuckie (Cianwood's Mania)
+Crystal_EventScript_ReturnShuckie::
+	special ChoosePartyMon
+	waitstate
+	specialvar VAR_RESULT, Crystal_ReturnShuckie
+	return
+
+@ special CheckMagikarpLength (Lake of Rage)
+Crystal_EventScript_CheckMagikarpLength::
+	special ChoosePartyMon
+	waitstate
+	specialvar VAR_RESULT, Crystal_CheckMagikarpLength
+	compare VAR_RESULT, 2
+	goto_if_lt Crystal_EventScript_HaircutDone
+	copyvar VAR_0x8005, VAR_RESULT
+	msgbox Crystal_Text_MagikarpLength, MSGBOX_DEFAULT
+	copyvar VAR_RESULT, VAR_0x8005
+	return
+
+Crystal_Text_MagikarpLength:
+	.string "This one measures {STR_VAR_2} inches.$"
+
+@ special MagikarpHouseSign: the current record
+Crystal_EventScript_MagikarpHouseSign::
+	special Crystal_MagikarpHouseSign
+	msgbox Crystal_Text_MagikarpRecord, MSGBOX_DEFAULT
+	return
+
+Crystal_Text_MagikarpRecord:
+	.string "Current record:\n{STR_VAR_3} inches, caught by {STR_VAR_2}$"
+
+@ checkpokemail (Route 31): pick the Pokémon holding Randy's letter. VAR_RESULT as
+@ in Crystal: 0 wrong mail, 1 correct, 2 refused, 3 no mail, 4 the last Pokémon.
+Crystal_EventScript_CheckPokeMail::
+	special ChoosePartyMon
+	waitstate
+	setvar VAR_RESULT, 2
+	compare VAR_0x8004, 0xFF
+	goto_if_eq Crystal_EventScript_HaircutDone
+	setvar VAR_0x8005, INGAME_TRADE_GIFT_SPEAROW
+	special CheckForGiftMonAndTakeMail
+	switch VAR_RESULT
+	case GIFTMON_MATCH, Crystal_EventScript_CheckPokeMail_Correct
+	case GIFTMON_NO_MAIL, Crystal_EventScript_CheckPokeMail_NoMail
+	case GIFTMON_LAST_MON, Crystal_EventScript_CheckPokeMail_LastMon
+	setvar VAR_RESULT, 0
+	return
+
+Crystal_EventScript_CheckPokeMail_Correct::
+	setvar VAR_RESULT, 1
+	return
+
+Crystal_EventScript_CheckPokeMail_NoMail::
+	setvar VAR_RESULT, 3
+	return
+
+Crystal_EventScript_CheckPokeMail_LastMon::
+	setvar VAR_RESULT, 4
+	return

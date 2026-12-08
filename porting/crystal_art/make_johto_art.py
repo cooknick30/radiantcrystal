@@ -113,42 +113,58 @@ def house_kit(fr):
 
 
 def mart_and_center(fr):
-    """FireRed's Poke Mart and Pokemon Center, mirrored so the door is in the
-    second column like Crystal's, with their signs put back the right way round.
-    The Center loses one middle column to be four wide."""
+    """FireRed's Poke Mart and Pokemon Center at full size, cut to Crystal's
+    four-square fronts with the door in the second column.
+
+    Mart (cols 0-3): FireRed's Mart is four squares wide with its door in the
+    third column; mirrored, the door lands in the second. Only the sign plate
+    itself (x 8-24 of the lower wall, between the wall edge and the pillar)
+    is put back unmirrored, into the same slot on the other side, so no
+    sliver of the wall edge or pillar comes with it.
+
+    Center (cols 4-7): FireRed's Center is five squares wide, symmetric about
+    its door, with the left wing (windows over the P.C sign, x 8-24) and the
+    right wing (windows over plain wall, x 56-72) alike. Dropping the left
+    wing's 16px puts the door in the second column under the emblem; the P.C
+    sign plate moves onto the plain wall of the right wing, the slot it fills
+    on the left in FireRed. The roof is kept at full height: its top 6px
+    stand on the square above, as in FireRed, and are stored in row 4
+    (cols 4-7, transparent elsewhere) for that square's top layer.
+    """
     city = render_frlg(fr, 'ViridianCity_Layout')
     mart = city.crop((34 * 16, 16 * 16, 38 * 16, 20 * 16))
-    sign = mart.crop((4, 48, 28, 64))
+    sign = mart.crop((8, 48, 24, 64))
     mart = mart.transpose(Image.FLIP_LEFT_RIGHT)
-    mart.paste(sign, (36, 48))
-    # The Center's roof starts 6px above its four-square footprint, so take
-    # 72 rows from 2px above the roof and drop 8 rows (two periods of the
-    # roof's 4px grid) from the middle of the roof to make it fit.
-    tall = city.crop((24 * 16, 22 * 16 + 8, 29 * 16, 27 * 16))
-    pc5 = Image.new('RGB', (80, 64))
-    pc5.paste(tall.crop((0, 0, 80, 16)), (0, 0))
-    pc5.paste(tall.crop((0, 24, 80, 72)), (0, 16))
-    # the strip above the roof is Viridian's path: make it grass like the Mart's
-    px = pc5.load()
-    path = {(222, 230, 230), (197, 205, 213), (172, 189, 205), (148, 164, 180)}
-    todo = [(x, y) for x in range(80) for y in (0, 1)]
-    while todo:
-        x, y = todo.pop()
-        if 0 <= x < 80 and 0 <= y < 64 and px[x, y] in path:
-            px[x, y] = (115, 205, 164)
-            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-    # Four squares from five without mirroring: drop x 8-24 (the left window),
-    # so the door lands in the second column with the emblem right above it,
-    # and the sign moves from the cut left side onto the right-hand wall
-    psign = pc5.crop((4, 48, 28, 64))
-    pc = Image.new('RGB', (64, 64))
-    pc.paste(pc5.crop((0, 0, 8, 64)), (0, 0))
-    pc.paste(pc5.crop((24, 0, 80, 64)), (8, 0))
-    pc.paste(psign, (36, 48))
-    out = Image.new('RGBA', (128, 64))
+    mart.paste(sign, (40, 48))
+    # rows 22-26 of Viridian: the Center (rows 23-26) and its roof top on row 22
+    tall = city.crop((24 * 16, 22 * 16, 29 * 16, 27 * 16))
+    psign = tall.crop((8, 64, 24, 80))
+    tall.paste(psign, (56, 64))
+    pc = Image.new('RGB', (64, 80))
+    pc.paste(tall.crop((0, 0, 8, 80)), (0, 0))
+    pc.paste(tall.crop((24, 0, 80, 80)), (8, 0))
+    out = Image.new('RGBA', (128, 80), (0, 0, 0, 0))
     out.paste(mart.convert('RGBA'), (0, 0))
-    out.paste(pc.convert('RGBA'), (64, 0))
+    out.paste(pc.crop((0, 16, 64, 80)).convert('RGBA'), (64, 0))
+    # the roof top above the Center: only the roof's own pixels (outline and
+    # tiles), the path around it left transparent
+    top = pc.crop((0, 0, 64, 16)).convert('RGBA')
+    p = top.load()
+    roof_rows = 6
+    for y in range(16):
+        for x in range(64):
+            if y < 16 - roof_rows or _is_path(p[x, y][:3]):
+                p[x, y] = (0, 0, 0, 0)
+    out.paste(top, (64, 64))
     return out
+
+
+# Viridian's paving around the Center (cut away from its roof top)
+_PATH = {(222, 230, 230), (197, 205, 213), (172, 189, 205), (148, 164, 180)}
+
+
+def _is_path(c):
+    return tuple(c) in _PATH
 
 
 def pc_stairs(fr):

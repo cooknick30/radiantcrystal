@@ -361,6 +361,52 @@ def square_ids(ts, grid):
     return out
 
 
+_SOURCE_QUADS = {}
+
+
+def source_squares(c, info):
+    """A map's squares as Crystal has them: rows of (quadrant id, wall and
+    elevation bits), the way MapConverter.convert() writes a layout. The
+    rebuild reads map.bin back into quadrants, so this is what tells a square
+    that was once written wrongly from a right one."""
+    if info.tileset not in _SOURCE_QUADS:
+        ts = c.tileset(info.tileset)
+        meta, coll = ts['metatiles'], ts['collision']
+        index, blocks = {}, []
+        for b in range(len(meta) // 16):
+            blk = meta[b * 16:b * 16 + 16]
+            cl = coll[b] if b < len(coll) else ['WALL'] * 4
+            quads = []
+            for qi, (qx, qy) in enumerate(((0, 0), (2, 0), (0, 2), (2, 2))):
+                key = (tuple(blk[(qy + dy) * 4 + qx + dx] for dy in (0, 1) for dx in (0, 1)), cl[qi])
+                _, solid, elev = collision(cl[qi])
+                quads.append((NUM_METATILES_IN_PRIMARY + index.setdefault(key, len(index)),
+                              ((1 if solid else 0) << 10) | (elev << 12)))
+            blocks.append(quads)
+        _SOURCE_QUADS[info.tileset] = blocks
+    blocks = _SOURCE_QUADS[info.tileset]
+    data = c.blocks(info)
+    out = [[None] * (info.width * 2) for _ in range(info.height * 2)]
+    for by in range(info.height):
+        for bx in range(info.width):
+            b = data[by * info.width + bx]
+            if b >= len(blocks):
+                b = 0
+            for qi, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
+                out[by * 2 + dy][bx * 2 + dx] = blocks[b][qi]
+    return out
+
+
+def checked(ids, what):
+    """ids, after making sure each fits the 10 bits a map square has for it:
+    a larger one would run into the wall bit and draw a primary metatile."""
+    for row in ids:
+        for n in row:
+            if not 0 <= n < NUM_METATILES_IN_PRIMARY + MAX_SECONDARY:
+                raise SystemExit(f'{what}: metatile id {n:#x} does not fit a map square')
+    return ids
+
+
 def variant_grid_in_context(ts, lay, edges, base_of):
     """Metatile ids for a whole layout, choosing variants with the border
     blocks and connected maps around it in view. Returns (map grid, border)."""
@@ -378,11 +424,21 @@ def variant_grid(ts, grid):
     into Crystal quadrants with the tileset's variants.txt as last built."""
     to_base = ts.get('old_variants', {})
     ids = [[to_base.get(e & 0x3FF, e & 0x3FF) for e in row] for row in grid]
-    new = square_ids(ts, ids)
+    new = checked(square_ids(ts, ids), ts['label'])
     return [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, new)]
 
 
 PAD = 6   # even, so row and column parity are kept
+FAR_X, FAR_Y = 7, 6   # how far past a map's edge the screen can show (fieldmap.c: FillBordersOfNearestMaps)
+
+
+class BorderQuad(int):
+    """A border-block square in a padded grid. It compares and hashes as its
+    quadrant index; choosers can tell it from a real map square (art drawn on
+    it, like a tree tip, would not show: every border square is the same)."""
+    border = True
+    real = None     # where another map on another tileset lies there: its square, as one of
+    #                 this tileset's (None when this tileset has no such square)
 
 
 class EdgeContext:
@@ -393,6 +449,7 @@ class EdgeContext:
 
     def __init__(self, repo):
         self.repo = repo
+        self.same = None
         self.grids = {}          # layout label -> (base grid, border 2x2, secondary tileset)
         for lay in repo.layouts['layouts']:
             if not lay or not lay.get('secondary_tileset', '').startswith('gTileset_Crystal'):
@@ -430,14 +487,20 @@ class EdgeContext:
     def padded(self, lay_id, base_of):
         """The layout's base grid with PAD cells of surroundings on every side.
         base_of(secondary tileset label) is that tileset's Crystal base name;
-        a connected map on another Crystal tileset counts as border."""
+        a connected map on another Crystal tileset counts as border, with the
+        map's own square noted on it (BorderQuad.real) when self.same, a
+        function (from base, to base, square) -> square or None, is set."""
         g, border, ts = self.grids[lay_id]
         H, W = len(g), len(g[0])
-        out = [[border[(y + 8) & 1][(x + 8) & 1] if border else 0 for x in range(-PAD, W + PAD)]
-               for y in range(-PAD, H + PAD)]
+        out = crystal_art.Field([BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0
+                                 for x in range(-PAD, W + PAD)] for y in range(-PAD, H + PAD))
+        out.pad = PAD
         for d, off, other in self.conns.get(lay_id, []):
             og, _, ots = self.grids.get(other, (None, None, None))
-            if not og or base_of(ots) != base_of(ts):
+            if not og:
+                continue
+            foreign = base_of(ots) != base_of(ts)
+            if foreign and not self.same:
                 continue
             oh, ow = len(og), len(og[0])
             for y in range(-PAD, H + PAD):
@@ -453,7 +516,14 @@ class EdgeContext:
                     else:
                         continue
                     if 0 <= oy < oh and 0 <= ox < ow:
-                        out[y + PAD][x + PAD] = og[oy][ox]
+                        if foreign:
+                            # still drawn as border (the art of this map goes by its
+                            # border blocks there), but choosers can ask what is real
+                            q = BorderQuad(out[y + PAD][x + PAD])
+                            q.real = self.same(base_of(ots), base_of(ts), og[oy][ox])
+                            out[y + PAD][x + PAD] = q
+                        else:
+                            out[y + PAD][x + PAD] = og[oy][ox]
         for y in range(H):
             out[y + PAD][PAD:PAD + W] = g[y]
         # interiors whose art has a frame (art.CEIL): the ring of squares
@@ -488,6 +558,7 @@ class TilesetBuilder:
         self.repo = repo
         self.built = {}
         self.stats = {}
+        self.link = {}      # colour merges the outdoor tilesets make alike (gba._pack_tight)
 
     def key(self, info):
         roof = self.c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
@@ -611,7 +682,13 @@ class TilesetBuilder:
         if len(art) > MAX_SECONDARY:
             raise SystemExit(f'{name}: {len(art)} metatiles exceed {MAX_SECONDARY}')
         behaviors = self._behavior_values()
-        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs])
+        # outdoor tilesets are the crowded ones: pack their colours with the
+        # slower packer, and merge the colours of squares that show on both
+        # sides of a map edge last (the interiors keep their files as they were)
+        tied = getattr(self, '_shared', {}).get(label, ())
+        shared = {k for k, q in enumerate(order) if q in tied}
+        stats = gba.build(out, ctx.primary, art, [behaviors[b] for b in attrs],
+                          shared=shared, tight='Out' in str(label), link=self.link)
         # variants.txt: the Crystal quadrant (and variant) each metatile stands
         # for, so maps can be re-pointed after a rebuild
         with open(vfile, 'w') as f:
@@ -758,6 +835,7 @@ class TilesetBuilder:
         for base in {self.base_of(label) for label in label_of.values()} & set(self._known_bases()):
             crystal_art.load_spec(base, self.c)     # inherited variants need crystal
         names = {}      # layout id -> grid of squares (None for primary ids), map cells only
+        border_of = {}  # layout id -> the four squares of its border block
         need = {}       # tileset label -> set of squares
         for lay in lays:
             lid, label = lay['id'], lay['secondary_tileset']
@@ -776,6 +854,8 @@ class TilesetBuilder:
                 if keep:
                     g = edges.grids[lid][0]
                     names[lid] = [row[PAD:PAD + len(g[0])] for row in sq[PAD:PAD + len(g)]]
+                else:
+                    border_of[lid] = [sq[PAD + r][PAD + c] for r in range(2) for c in range(2)]
 
         def strip(lid, d):
             g = names[lid]
@@ -807,25 +887,60 @@ class TilesetBuilder:
             i = index_of[base].get(key)
             return ('b', base, i) if i is not None else None
 
+        def tie(label, base, olabel, q):
+            # square q of the tileset olabel, shown by a map on tileset label
+            mine = in_base(base, q) or q
+            if not self._same_art(label, mine, olabel, q):
+                # drawn differently here (another roof or palettes):
+                # carry the neighbour's own art for its strip
+                mine = ('o', olabel, q)
+            need[label].add(mine)
+            a, b = find((label, mine)), find((olabel, q))
+            parent[a] = b
+
+        def place(lid, x, y, d, off, other):
+            """Top left square of the map connected to lid, lid's being at (x, y)."""
+            g, og = names[lid], names[other]
+            return {'up': (x + off, y - len(og)), 'down': (x + off, y + len(g)),
+                    'left': (x - len(og[0]), y + off), 'right': (x + len(g[0]), y + off)}[d]
+
         for lay in lays:
             lid, label = lay['id'], lay['secondary_tileset']
             base = self.base_of(label)
-            for d, _off, other in edges.conns.get(lid, []):
-                if other not in names or label_of[other] == label:
+            h, w = len(names[lid]), len(names[lid][0])
+            first = {lid} | {c[2] for c in edges.conns.get(lid, [])}
+            near = {lid}
+            for d, off, other in edges.conns.get(lid, []):
+                if other not in names:
                     continue
-                olabel = label_of[other]
-                for x, y in strip(other, d):
-                    q = names[other][y][x]
-                    if q is None:
+                # the neighbour's squares in sight of the edge
+                if label_of[other] != label:
+                    for x, y in strip(other, d):
+                        if names[other][y][x] is not None:
+                            tie(label, base, label_of[other], names[other][y][x])
+                # past the maps' own squares the game draws the border block
+                # of the nearest map, out to the neighbours' neighbours
+                # (fieldmap.c, FillBordersOfNearestMaps)
+                ox, oy = place(lid, 0, 0, d, off, other)
+                for d2, off2, o2 in [(None, 0, other)] + list(edges.conns.get(other, [])):
+                    if o2 not in names:
                         continue
-                    mine = in_base(base, q) or q
-                    if not self._same_art(label, mine, olabel, q):
-                        # drawn differently here (another roof or palettes):
-                        # carry the neighbour's own art for its strip
-                        mine = ('o', olabel, q)
-                    need[label].add(mine)
-                    a, b = find((label, mine)), find((olabel, q))
-                    parent[a] = b
+                    if o2 not in near:
+                        near.add(o2)
+                        if label_of[o2] != label:
+                            for q in border_of.get(o2, []):
+                                if q is not None:
+                                    tie(label, base, label_of[o2], q)
+                    # and a neighbour's neighbour itself, where it lies in the
+                    # part of the world the game keeps around this map
+                    if o2 in first or label_of[o2] == label:
+                        continue
+                    x2, y2 = place(other, ox, oy, d2, off2, o2)
+                    g2 = names[o2]
+                    for y in range(max(0, -FAR_Y - y2), min(len(g2), h + FAR_Y - y2)):
+                        for x in range(max(0, -FAR_X - x2), min(len(g2[0]), w + FAR_X - x2)):
+                            if g2[y][x] is not None:
+                                tie(label, base, label_of[o2], g2[y][x])
         # map scripts (Crystal's changeblock) put plain quadrant q at metatile
         # id q: pin those squares to that slot, packed even if no map shows them
         pins = self._script_pins(lays)
@@ -833,10 +948,77 @@ class TilesetBuilder:
             base = self.base_of(label)
             for i in ids:
                 need.setdefault(label, set()).add(('b', base, i))
+        # squares of one tileset that come out drawn the same share one slot:
+        # variants of a Crystal quadrant (a dirt rim hidden under a roof top,
+        # say), a variant that looks like the plain quadrant, and a
+        # neighbour's square that this tileset draws just like its own. Two
+        # groups of tied squares are joined only if no tileset then has to
+        # show two different pictures in the slot, no two script pins meet,
+        # and a tileset's own squares in it are of one Crystal quadrant, so
+        # map.bin still reads back to the right Crystal square.
+        # Outdoor tilesets only: they are the ones near the 384 limit, and the
+        # interiors keep their slots (and so their files) as they were.
+        pin_id = {(l, ('b', self.base_of(l), i)): i for l, ids in pins.items() for i in ids}
+
+        def picture(label, q):
+            (b, t), beh = self._art(label, q)
+            return (beh, b.convert('RGBA').tobytes(),
+                    None if t is None else (t.convert('RGBA').tobytes(), bool(t.info.get('above'))))
+
+        def facts(label, q):
+            """(picture, own Crystal quadrant or None, script pin or None)"""
+            cache = self.__dict__.setdefault('_factc', {})
+            if (label, q) not in cache:
+                own = (q[1], q[2]) if q[0] != 'o' and q[1] == self.base_of(label) else None
+                cache[(label, q)] = (picture(label, q), own, pin_id.get((label, q)))
+            return cache[(label, q)]
+
+        members = {}
+        for label, items in need.items():
+            for q in items:
+                members.setdefault(find((label, q)), []).append((label, q))
+        outdoor = {r: all('Out' in str(l) for l, _ in g) for r, g in members.items()}
+
+        def joinable(ga, gb):
+            pic, own, pin = {}, {}, set()
+            for l, q in ga + gb:
+                p, o, k = facts(l, q)
+                if pic.setdefault(l, p) != p:
+                    return False
+                if o is not None and own.setdefault(l, o) != o:
+                    return False
+                if k is not None:
+                    pin.add(k)
+            return len(pin) <= 1
+
+        for label in sorted(need, key=str):
+            if 'Out' not in str(label):
+                continue
+            kept = {}       # picture -> roots of the groups that show it here
+            for q in sorted(need[label], key=lambda q: tuple(str(v) for v in q)):
+                r = find((label, q))
+                if not outdoor[r]:
+                    continue
+                roots = kept.setdefault(facts(label, q)[0], [])
+                if r in roots:
+                    continue
+                for o in roots:
+                    if joinable(members[o], members[r]):
+                        parent[r] = o
+                        members[o] += members.pop(r)
+                        break
+                else:
+                    roots.append(r)
         groups = {}
         for label, items in need.items():
             for q in items:
                 groups.setdefault(find((label, q)), []).append((label, q))
+        # squares that two tilesets show (gba.build merges their colours last)
+        self._shared = {}
+        for g in groups.values():
+            if len({l for l, _ in g}) > 1:
+                for l, q in g:
+                    self._shared.setdefault(l, set()).add(q)
         taken = {label: set() for label in need}
         slot = {}
         order_key = lambda g: (-len(g), sorted((l,) + tuple(str(v) for v in q) for l, q in g))  # noqa: E731
@@ -866,7 +1048,11 @@ class TilesetBuilder:
             if n > MAX_SECONDARY:
                 raise SystemExit(f'{label}: {n} metatiles with shared squares exceed {MAX_SECONDARY}')
             order = [None] * n
-            for q in items:
+            # squares that share a slot: always the same one names it (variants.txt)
+            # (one of the tileset's own squares if it has any there, so map.bin reads back)
+            base = self.base_of(label)
+            for q in sorted(items, key=lambda q: (q[0] == 'o' or q[1] != base, tuple(str(v) for v in q)),
+                            reverse=True):
                 order[slot[(label, q)]] = q
             first = next((q for q in order if q), None)
             plans[label] = ([q or first for q in order],
@@ -895,7 +1081,20 @@ class TilesetBuilder:
     def edges(self):
         if not hasattr(self, '_edges'):
             self._edges = EdgeContext(self.repo)
+            self._edges.same = self.same_square
         return self._edges
+
+    def same_square(self, src, dst, i):
+        """Square i of Crystal tileset src as tileset dst's own (the same
+        tiles and collision), or None."""
+        if not hasattr(self, '_same'):
+            self._same = {}
+        if (src, dst) not in self._same:
+            index = {k: NUM_METATILES_IN_PRIMARY + n for n, k in enumerate(self._keys_of(dst)[0])}
+            self._same[(src, dst)] = [index.get(k) for k in self._keys_of(src)[0]]
+        table = self._same[(src, dst)]
+        n = i - NUM_METATILES_IN_PRIMARY
+        return table[n] if 0 <= n < len(table) else None
 
     def base_of(self, label):
         """Crystal tileset base name ('johto', ...) of a converted secondary label."""
@@ -1102,7 +1301,7 @@ class MapConverter:
                                 'Cut is wired up')
 
         # grid holds Crystal quadrant ids here, not a built map's metatile ids
-        quads = square_ids(ts, [[e & 0x3FF for e in row] for row in grid])
+        quads = checked(square_ids(ts, [[e & 0x3FF for e in row] for row in grid]), label)
         grid = [[(e & ~0x3FF) | n for e, n in zip(row, nrow)] for row, nrow in zip(grid, quads)]
 
         layout_dir = r.p('data/layouts', dest)
@@ -1112,7 +1311,7 @@ class MapConverter:
                 f.write(struct.pack('<%dH' % W, *row))
         with open(os.path.join(layout_dir, 'border.bin'), 'wb') as f:
             bq = [entry(info.border_block, qi) for qi in range(4)]
-            bn = square_ids(ts, [[e & 0x3FF for e in bq]])[0]
+            bn = checked(square_ids(ts, [[e & 0x3FF for e in bq]]), label)[0]
             f.write(struct.pack('<4H', *((e & ~0x3FF) | n for e, n in zip(bq, bn))))
 
         layout_id = 'LAYOUT_' + info.const

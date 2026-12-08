@@ -113,6 +113,7 @@ OlivineCityRivalSceneTop::
 	removeobject 4
 	fadedefaultbgm
 	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_SWIMMER_M
+	special Crystal_LoadUsedSpritesGFX
 	releaseall
 	end
 
@@ -170,6 +171,7 @@ OlivineCityRivalSceneBottom::
 	setvar VAR_SCENE_OLIVINE_CITY, SCENE_OLIVINECITY_NOOP
 	fadedefaultbgm
 	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_SWIMMER_M
+	special Crystal_LoadUsedSpritesGFX
 	releaseall
 	end
 

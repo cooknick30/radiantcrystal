@@ -25,7 +25,7 @@ def const(name):
     if name in _C:
         return _C[name]
     hdrs = ['constants/flags.h', 'constants/vars.h', 'constants/items.h', 'constants/maps.h',
-            'constants/species.h', 'constants/songs.h', 'constants/opponents.h', 'constants/heal_locations.h', 'constants/event_objects.h']
+            'constants/species.h', 'constants/songs.h', 'constants/opponents.h', 'constants/heal_locations.h', 'constants/event_objects.h', 'constants/moves.h', 'constants/day_night.h']
     src = ''.join('#include "%s"\n' % h for h in hdrs) + '@@ %s\n' % name
     out = subprocess.run(['cpp', '-P', '-I', ROMDIR + '/include', '-I', ROMDIR], input=src,
                          capture_output=True, text=True).stdout

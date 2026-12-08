@@ -174,6 +174,25 @@ void CompareSeedotSize(void)
     gSpecialVar_Result = CompareMonSize(SPECIES_SEEDOT, sizeRecord);
 }
 
+// Lake of Rage's Magikarp measurer keeps his record where Hoenn kept Seedot's
+// (nothing else in this game uses it). Takes the party slot in VAR_0x8004
+// (0xFF = cancelled) and answers with Crystal's values: 0 not a Magikarp,
+// 1 refused, 2 too short, 3 beat the record. The length goes to STR_VAR_2.
+u16 Crystal_CheckMagikarpLength(void)
+{
+    static const u8 sCrystalLength[] = {1, 0, 2, 3};
+    u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
+
+    gSpecialVar_Result = gSpecialVar_0x8004;
+    return sCrystalLength[CompareMonSize(SPECIES_MAGIKARP, sizeRecord)];
+}
+
+// The sign outside: species to STR_VAR_1, record holder to STR_VAR_2, length to STR_VAR_3.
+void Crystal_MagikarpHouseSign(void)
+{
+    GetMonSizeRecordInfo(SPECIES_MAGIKARP, GetVarPointer(VAR_SEEDOT_SIZE_RECORD));
+}
+
 void InitLotadSizeRecord(void)
 {
     VarSet(VAR_LOTAD_SIZE_RECORD, DEFAULT_MAX_SIZE);

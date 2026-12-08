@@ -360,6 +360,32 @@ static void MigrateFromFormat7(void)
     }
 }
 
+// Format 8 -> 9. Both Game Corners, Celadon's prize room, the two cafés,
+// Goldenrod's Bike Shop and the Safari Zone's main office were rebuilt on
+// FireRed's rooms (porting/crystal_art/frlg_town.py). A save made inside one
+// continues on its entrance mat (warp 0), as a fresh walk in.
+static void MigrateFromFormat8(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_CELADON_GAME_CORNER, MAP_GOLDENROD_CITY_GAME_CORNER, MAP_CELADON_GAME_CORNER_PRIZE_ROOM,
+        MAP_CELADON_CAFE, MAP_OLIVINE_CAFE, MAP_GOLDENROD_CITY_BIKE_SHOP, MAP_SAFARI_ZONE_MAIN_OFFICE,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -391,6 +417,9 @@ void MigrateSaveData(void)
             break;
         case 7:
             MigrateFromFormat7();
+            break;
+        case 8:
+            MigrateFromFormat8();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

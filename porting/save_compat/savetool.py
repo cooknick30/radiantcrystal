@@ -391,6 +391,11 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         for mid, x, y in re.findall(r'\{(MAP_\w+), (\d+), (\d+)\},', table[:table.index('};')]):
             num, group = re.search(r'#define %s\s+\((\d+) \| \((\d+) << 8\)\)' % mid, groups).groups()
             rooms[(int(group), int(num))] = (int(x), int(y))
+    if fmt < 9:
+        # format 9: the Game Corners, the prize room, the cafés, the Bike Shop
+        # and the Safari Zone's office continue at their warp 0
+        rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
+                                   ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
     return rooms
 
 

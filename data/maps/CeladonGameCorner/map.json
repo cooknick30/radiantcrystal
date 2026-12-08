@@ -20,7 +20,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
       "in_connection": false,
-      "x": 5,
+      "x": 6,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -35,7 +35,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_LINK_RECEPTIONIST",
       "in_connection": false,
-      "x": 3,
+      "x": 4,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -50,7 +50,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "in_connection": false,
-      "x": 14,
+      "x": 13,
       "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -65,7 +65,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_TEACHER",
       "in_connection": false,
-      "x": 17,
+      "x": 16,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -80,7 +80,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FISHING_GURU",
       "in_connection": false,
-      "x": 11,
+      "x": 10,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -95,7 +95,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "in_connection": false,
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -110,7 +110,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "in_connection": false,
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -140,7 +140,7 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
       "in_connection": false,
-      "x": 2,
+      "x": 1,
       "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -154,14 +154,14 @@
   ],
   "warp_events": [
     {
-      "x": 14,
+      "x": 9,
       "y": 13,
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY",
       "dest_warp_id": 5
     },
     {
-      "x": 15,
+      "x": 9,
       "y": 13,
       "elevation": 0,
       "dest_map": "MAP_CELADON_CITY",
@@ -172,7 +172,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 1,
+      "x": 0,
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -180,7 +180,7 @@
     },
     {
       "type": "sign",
-      "x": 1,
+      "x": 0,
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -188,7 +188,7 @@
     },
     {
       "type": "sign",
-      "x": 1,
+      "x": 0,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -196,7 +196,7 @@
     },
     {
       "type": "sign",
-      "x": 1,
+      "x": 0,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -204,7 +204,7 @@
     },
     {
       "type": "sign",
-      "x": 1,
+      "x": 0,
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -212,15 +212,7 @@
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 11,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
-      "script": "CeladonGameCornerCardFlipScript"
-    },
-    {
-      "type": "sign",
-      "x": 6,
+      "x": 5,
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -228,7 +220,7 @@
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 5,
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -236,7 +228,7 @@
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 5,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -244,7 +236,15 @@
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerCardFlipScript"
+    },
+    {
+      "type": "sign",
+      "x": 5,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -253,22 +253,6 @@
     {
       "type": "sign",
       "x": 6,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerCardFlipScript"
-    },
-    {
-      "type": "sign",
-      "x": 6,
-      "y": 11,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "CeladonGameCornerCardFlipScript"
-    },
-    {
-      "type": "sign",
-      "x": 7,
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -276,7 +260,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 6,
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -284,7 +268,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 6,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -292,7 +276,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 6,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -300,7 +284,119 @@
     },
     {
       "type": "sign",
-      "x": 7,
+      "x": 11,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerLuckySlotMachineScript"
+    },
+    {
+      "type": "sign",
+      "x": 6,
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -308,127 +404,7 @@
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 11,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 6,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 8,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 9,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 11,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 6,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 8,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 9,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 11,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 18,
-      "y": 6,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 18,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 18,
+      "x": 17,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -436,43 +412,19 @@
     },
     {
       "type": "sign",
-      "x": 18,
-      "y": 9,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 18,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 18,
-      "y": 11,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "CeladonGameCornerLuckySlotMachineScript"
-    },
-    {
-      "type": "sign",
-      "x": 15,
-      "y": 0,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "CeladonGameCornerPoster1Script"
-    },
-    {
-      "type": "sign",
-      "x": 9,
-      "y": 0,
+      "x": 11,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CeladonGameCornerPoster2Script"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CeladonGameCornerPoster1Script"
     }
   ]
 }

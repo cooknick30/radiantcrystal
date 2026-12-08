@@ -1194,6 +1194,66 @@ gTileset_FrlgLab::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgGameCorner::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGameCorner
+	.4byte gTilesetPalettes_FrlgGameCorner
+	.4byte gMetatiles_FrlgGameCorner
+	.4byte gMetatileAttributes_FrlgGameCorner
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgPrizeRoom::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgPrizeRoom
+	.4byte gTilesetPalettes_FrlgPrizeRoom
+	.4byte gMetatiles_FrlgPrizeRoom
+	.4byte gMetatileAttributes_FrlgPrizeRoom
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgRestaurant::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgRestaurant
+	.4byte gTilesetPalettes_FrlgRestaurant
+	.4byte gMetatiles_FrlgRestaurant
+	.4byte gMetatileAttributes_FrlgRestaurant
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgBikeShop::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgBikeShop
+	.4byte gTilesetPalettes_FrlgBikeShop
+	.4byte gMetatiles_FrlgBikeShop
+	.4byte gMetatileAttributes_FrlgBikeShop
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgSafariOffice::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgSafariOffice
+	.4byte gTilesetPalettes_FrlgSafariOffice
+	.4byte gMetatiles_FrlgSafariOffice
+	.4byte gMetatileAttributes_FrlgSafariOffice
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

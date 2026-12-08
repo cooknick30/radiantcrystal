@@ -2240,6 +2240,106 @@ gTilesetPalettes_FrlgLab::
 	.incbin "data/tilesets/secondary/frlg_lab/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgGameCorner::
+	.incbin "data/tilesets/secondary/frlg_game_corner/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGameCorner::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_game_corner/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_game_corner/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_game_corner/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_game_corner/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_game_corner/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_game_corner/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgPrizeRoom::
+	.incbin "data/tilesets/secondary/frlg_prize_room/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgPrizeRoom::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_prize_room/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_prize_room/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_prize_room/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_prize_room/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_prize_room/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_prize_room/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgRestaurant::
+	.incbin "data/tilesets/secondary/frlg_restaurant/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgRestaurant::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_restaurant/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_restaurant/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_restaurant/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_restaurant/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_restaurant/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_restaurant/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgBikeShop::
+	.incbin "data/tilesets/secondary/frlg_bike_shop/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgBikeShop::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_bike_shop/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_bike_shop/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_bike_shop/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_bike_shop/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_bike_shop/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_bike_shop/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgSafariOffice::
+	.incbin "data/tilesets/secondary/frlg_safari_office/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgSafariOffice::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_safari_office/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/tiles.4bpp.lz"
 

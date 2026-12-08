@@ -719,6 +719,46 @@ gMetatileAttributes_FrlgLab::
 	.incbin "data/tilesets/secondary/frlg_lab/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_FrlgGameCorner::
+	.incbin "data/tilesets/secondary/frlg_game_corner/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGameCorner::
+	.incbin "data/tilesets/secondary/frlg_game_corner/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgPrizeRoom::
+	.incbin "data/tilesets/secondary/frlg_prize_room/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgPrizeRoom::
+	.incbin "data/tilesets/secondary/frlg_prize_room/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgRestaurant::
+	.incbin "data/tilesets/secondary/frlg_restaurant/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgRestaurant::
+	.incbin "data/tilesets/secondary/frlg_restaurant/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgBikeShop::
+	.incbin "data/tilesets/secondary/frlg_bike_shop/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgBikeShop::
+	.incbin "data/tilesets/secondary/frlg_bike_shop/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_FrlgSafariOffice::
+	.incbin "data/tilesets/secondary/frlg_safari_office/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgSafariOffice::
+	.incbin "data/tilesets/secondary/frlg_safari_office/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

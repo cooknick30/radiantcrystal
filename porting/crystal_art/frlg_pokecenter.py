@@ -285,7 +285,8 @@ OPEN_GATE = 0x2C5
 SHOP_PALETTE = 11           # the buy menu's own colours go over this palette (and over 6)
 
 
-def build(repo, fr, ours, primary, tileset, camel, after, rooms, also=(), pack_tries=0, keep_free=()):
+def build(repo, fr, ours, primary, tileset, camel, after, rooms, also=(), pack_tries=0, keep_free=(),
+          tight=False):
     """One tileset and the layouts drawn with it. rooms: [(FireRed layout, map
     folders, events mover)]; also: metatiles drawn though no layout shows them."""
     rooms = [(fr.layout(name), maps, move) for name, maps, move in rooms]
@@ -309,7 +310,8 @@ def build(repo, fr, ours, primary, tileset, camel, after, rooms, also=(), pack_t
         behs.append(ours[BEHAVIOURS[name]])
         layer.append(lt)
     out = os.path.join(repo, 'data/tilesets/secondary', tileset)
-    st = gba.build(out, primary, art, behs, pack_tries=pack_tries, keep_free=keep_free)
+    # tight: gba's thorough packer, for a room whose colours fit only just
+    st = gba.build(out, primary, art, behs, pack_tries=pack_tries, keep_free=keep_free, tight=tight)
     # FireRed's own layer types: what draws over the player stays over him
     ap_ = os.path.join(out, 'metatile_attributes.bin')
     attrs = ff.u(ap_, 'H')

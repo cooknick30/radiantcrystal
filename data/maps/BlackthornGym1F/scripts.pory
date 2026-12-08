@@ -9,26 +9,26 @@ mapscripts BlackthornGym1F_MapScripts {
 raw `
 BlackthornGym1FBouldersCallback_Callback::
 	goto_if_unset FLAG_BOULDER_IN_BLACKTHORN_GYM_1, BlackthornGym1FBouldersCallback_skip1_Callback
-	setmetatile 8, 2, 686, TRUE
-	setmetatile 9, 2, 647, FALSE
-	setmetatile 8, 3, 694, FALSE
-	setmetatile 9, 3, 647, FALSE
+	setmetatile 8, 4, 642, TRUE
+	setmetatile 9, 4, 654, FALSE
+	setmetatile 8, 5, 643, FALSE
+	setmetatile 9, 5, 654, FALSE
 	goto BlackthornGym1FBouldersCallback_skip1_Callback
 
 BlackthornGym1FBouldersCallback_skip1_Callback::
 	goto_if_unset FLAG_BOULDER_IN_BLACKTHORN_GYM_2, BlackthornGym1FBouldersCallback_skip2_Callback
-	setmetatile 2, 4, 662, TRUE
-	setmetatile 3, 4, 647, FALSE
-	setmetatile 2, 5, 694, FALSE
-	setmetatile 3, 5, 660, TRUE
+	setmetatile 2, 6, 642, TRUE
+	setmetatile 3, 6, 654, FALSE
+	setmetatile 2, 7, 643, FALSE
+	setmetatile 3, 7, 642, TRUE
 	goto BlackthornGym1FBouldersCallback_skip2_Callback
 
 BlackthornGym1FBouldersCallback_skip2_Callback::
 	goto_if_unset FLAG_BOULDER_IN_BLACKTHORN_GYM_3, BlackthornGym1FBouldersCallback_skip3_Callback
-	setmetatile 8, 6, 686, TRUE
-	setmetatile 9, 6, 647, FALSE
-	setmetatile 8, 7, 694, FALSE
-	setmetatile 9, 7, 647, FALSE
+	setmetatile 8, 8, 642, TRUE
+	setmetatile 9, 8, 654, FALSE
+	setmetatile 8, 9, 643, FALSE
+	setmetatile 9, 9, 654, FALSE
 	goto BlackthornGym1FBouldersCallback_skip3_Callback
 
 BlackthornGym1FBouldersCallback_skip3_Callback::

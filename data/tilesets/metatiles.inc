@@ -663,6 +663,54 @@ gMetatileAttributes_FrlgGymViridian::
 	.incbin "data/tilesets/secondary/frlg_gym_viridian/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_JohtoGymMahogany::
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymMahogany::
+	.incbin "data/tilesets/secondary/johto_gym_mahogany/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_JohtoGymEcruteak::
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymEcruteak::
+	.incbin "data/tilesets/secondary/johto_gym_ecruteak/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_JohtoGymCianwood::
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymCianwood::
+	.incbin "data/tilesets/secondary/johto_gym_cianwood/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_JohtoGymOlivine::
+	.incbin "data/tilesets/secondary/johto_gym_olivine/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymOlivine::
+	.incbin "data/tilesets/secondary/johto_gym_olivine/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_JohtoGymBlackthorn1f::
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymBlackthorn1f::
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_1f/metatile_attributes.bin"
+
+	.align 1
+gMetatiles_JohtoGymBlackthorn2f::
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoGymBlackthorn2f::
+	.incbin "data/tilesets/secondary/johto_gym_blackthorn_2f/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_FrlgLeagueWill::
 	.incbin "data/tilesets/secondary/frlg_league_will/metatiles.bin"
 

@@ -637,10 +637,39 @@ static void MigrateFromFormat15(void)
     SetContinueGameWarpStatus();
 }
 
-// Format 16 -> 17: the National Park's two gates took FireRed's gate rooms
+// Format 16 -> 17: Johto's gyms were redrawn. Mahogany, Ecruteak, Cianwood
+// and Blackthorn keep Crystal's floor plan inside Emerald's or FireRed's gym
+// walls, which moved every square of the room (porting/crystal_art/
+// johto_gym.py); Violet, Azalea and Goldenrod use CrystalDust's rooms
+// (crystaldust_gym.py). A save made inside one continues on its entrance
+// mat (Blackthorn's upper floor: at the top of its first ladder). Olivine's
+// room kept its squares and needs nothing.
+static void MigrateFromFormat16(void)
+{
+    static const u16 sJohtoGyms[] = {
+        MAP_VIOLET_CITY_GYM, MAP_AZALEA_TOWN_GYM, MAP_GOLDENROD_CITY_GYM, MAP_ECRUTEAK_GYM,
+        MAP_CIANWOOD_GYM, MAP_MAHOGANY_GYM, MAP_BLACKTHORN_GYM_1F, MAP_BLACKTHORN_GYM_2F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sJohtoGyms); i++)
+    {
+        if (sJohtoGyms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 17 -> 18: the National Park's two gates took FireRed's gate rooms
 // (porting/crystal_art/frlg_gate.py). A save made inside one continues on its
 // mat to the route.
-static void MigrateFromFormat16(void)
+static void MigrateFromFormat17(void)
 {
     static const struct { u16 map; s8 x; s8 y; } sParkGates[] = {
         {MAP_ROUTE35_NATIONAL_PARK_GATEHOUSE, 4, 9},
@@ -720,6 +749,9 @@ void MigrateSaveData(void)
             break;
         case 16:
             MigrateFromFormat16();
+            break;
+        case 17:
+            MigrateFromFormat17();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

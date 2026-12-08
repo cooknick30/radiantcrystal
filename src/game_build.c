@@ -386,7 +386,31 @@ static void MigrateFromFormat8(void)
     }
 }
 
-// Format 9 -> 10. The Fast Ship (both decks, the cabins) was rebuilt from
+// Format 9 -> 10. The Battle Tower's four rooms were rebuilt on Emerald's
+// Battle Tower (porting/crystal_art/emerald_battle_tower.py). A save made in
+// the lobby (the only room that can be saved in; a challenge put on hold is
+// saved there too, in front of the receptionist) continues in front of the
+// receptionist, where the lobby's scene picks a held challenge up again.
+static void MigrateFromFormat9(void)
+{
+    static const u16 sRebuiltRooms[] = {
+        MAP_BATTLE_TOWER_1F, MAP_BATTLE_TOWER_ELEVATOR, MAP_BATTLE_TOWER_HALLWAY, MAP_BATTLE_TOWER_BATTLE_ROOM,
+    };
+    u16 map = (u8)gSaveBlock1Ptr->location.mapNum | ((u8)gSaveBlock1Ptr->location.mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltRooms); i++)
+    {
+        if (sRebuiltRooms[i] == map)
+        {
+            SetContinueGameWarp(MAP_GROUP(BATTLE_TOWER_1F), MAP_NUM(BATTLE_TOWER_1F), -1, 6, 6);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
+// Format 10 -> 11. The Fast Ship (both decks, the cabins) was rebuilt from
 // FireRed's S.S. Anne (porting/crystal_art/frlg_ship.py) and both Magnet
 // Train stations moved to Emerald's Cable Car station (emerald_station.py).
 // A save made inside one continues in the same part of it: the first row
@@ -400,7 +424,7 @@ static void MigrateFromFormat8(void)
 // - The cabins, three to a map one above the other: just inside the door or
 //   on the mat of the cabin the player stood in.
 // - The stations: in the hall, above the mat.
-static void MigrateFromFormat9(void)
+static void MigrateFromFormat10(void)
 {
     static const struct { u16 map; s8 fromX; s8 fromY; s8 x; s8 y; } sRebuiltShip[] = {
         {MAP_FAST_SHIP_1F, 8, 0, 27, 3},
@@ -476,6 +500,9 @@ void MigrateSaveData(void)
             break;
         case 9:
             MigrateFromFormat9();
+            break;
+        case 10:
+            MigrateFromFormat10();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

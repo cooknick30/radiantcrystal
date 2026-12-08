@@ -397,15 +397,19 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
                                    ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
     if fmt < 10:
-        # format 10: the Fast Ship and the Magnet Train stations continue in
-        # the part of the room the save stood in (MigrateFromFormat9's table)
+        # format 10: the Battle Tower's lobby continues in front of the receptionist
+        for room in maps_on(('gTileset_EmeraldBattleTower',), 0):
+            rooms[room] = (6, 6)
+    if fmt < 11:
+        # format 11: the Fast Ship and the Magnet Train stations continue in
+        # the part of the room the save stood in (MigrateFromFormat10's table)
         rooms.update(ship(pos))
     return rooms
 
 
 def ship(pos):
     """{(map group, map num): (x, y)}: where a save made at pos in Crystal's
-    Fast Ship rooms and stations continues, from MigrateFromFormat9's table
+    Fast Ship rooms and stations continues, from MigrateFromFormat10's table
     (the first row of a map whose corner pos is at or beyond)."""
     repo = os.path.join(HERE, '..', '..')
     src = open(os.path.join(repo, 'src/game_build.c')).read()

@@ -517,6 +517,24 @@ static const u16 *const sTilesetAnims_CdPagodaTower_Pillar[] = {
     sTilesetAnims_CdPagodaTower_Pillar_Frame7,
 };
 
+// The same for the Tin Tower's tileset (tin_tower.py).
+static const u16 sTilesetAnims_CdPagodaTin_Pillar_Frame0[] = INCBIN_U16("data/tilesets/secondary/cd_pagoda_tin/anim/pillar/0.4bpp");
+static const u16 sTilesetAnims_CdPagodaTin_Pillar_Frame1[] = INCBIN_U16("data/tilesets/secondary/cd_pagoda_tin/anim/pillar/1.4bpp");
+static const u16 sTilesetAnims_CdPagodaTin_Pillar_Frame2[] = INCBIN_U16("data/tilesets/secondary/cd_pagoda_tin/anim/pillar/2.4bpp");
+static const u16 sTilesetAnims_CdPagodaTin_Pillar_Frame3[] = INCBIN_U16("data/tilesets/secondary/cd_pagoda_tin/anim/pillar/3.4bpp");
+static const u16 sTilesetAnims_CdPagodaTin_Pillar_Frame7[] = INCBIN_U16("data/tilesets/secondary/cd_pagoda_tin/anim/pillar/7.4bpp");
+
+static const u16 *const sTilesetAnims_CdPagodaTin_Pillar[] = {
+    sTilesetAnims_CdPagodaTin_Pillar_Frame0,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame1,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame2,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame3,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame2,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame1,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame0,
+    sTilesetAnims_CdPagodaTin_Pillar_Frame7,
+};
+
 const u16 gTilesetAnims_PokemonDayCare_RedFlower_Frame0[] = INCBIN_U16("data/tilesets/secondary/pokemon_day_care/anim/red_flower/0.4bpp");
 const u16 gTilesetAnims_PokemonDayCare_RedFlower_Frame1[] = INCBIN_U16("data/tilesets/secondary/pokemon_day_care/anim/red_flower/1.4bpp");
 const u16 gTilesetAnims_PokemonDayCare_RedFlower_Frame2[] = INCBIN_U16("data/tilesets/secondary/pokemon_day_care/anim/red_flower/2.4bpp");
@@ -1193,6 +1211,22 @@ void InitTilesetAnim_CdPagodaTower(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
     sSecondaryTilesetAnimCallback = TilesetAnim_CdPagodaTower;
+}
+
+static void TilesetAnim_CdPagodaTin(u16 timer)
+{
+    if (timer % 16 == 0)
+    {
+        u16 i = (timer >> 4) % NELEMS(sTilesetAnims_CdPagodaTin_Pillar);
+        AppendTilesetAnimToBuffer(sTilesetAnims_CdPagodaTin_Pillar[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sTilesetAnims_CdPagodaTin_Pillar_Frame0));
+    }
+}
+
+void InitTilesetAnim_CdPagodaTin(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_CdPagodaTin;
 }
 
 static void TilesetAnim_PokemonDayCare(u16 timer)

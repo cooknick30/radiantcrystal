@@ -6957,7 +6957,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower1F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower1F/map.bin"
     },
@@ -6969,7 +6969,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower2F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower2F/map.bin"
     },
@@ -6981,7 +6981,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower3F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower3F/map.bin"
     },
@@ -6993,7 +6993,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower4F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower4F/map.bin"
     },
@@ -7005,7 +7005,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower5F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower5F/map.bin"
     },
@@ -7017,7 +7017,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower6F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower6F/map.bin"
     },
@@ -7029,7 +7029,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower7F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower7F/map.bin"
     },
@@ -7041,7 +7041,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower8F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower8F/map.bin"
     },
@@ -7053,7 +7053,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalTowerCave",
+      "secondary_tileset": "gTileset_CdPagodaTin",
       "border_filepath": "data/layouts/TinTower9F/border.bin",
       "blockdata_filepath": "data/layouts/TinTower9F/map.bin"
     },

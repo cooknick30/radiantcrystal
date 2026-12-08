@@ -116,8 +116,9 @@ PILLAR_FRAMES = (0, 1, 2, 3, 7)          # its frame files (the others repeat th
 ANIM_AT = 1                              # where the swaying tiles go in the built tileset
 
 
-def sway(repo, cd):
-    """The swaying pillar: see the top of this file."""
+def sway(repo, cd, TILESET=TILESET, CAMEL=CAMEL):
+    """The swaying pillar: see the top of this file. (tin_tower.py calls this for
+    its tileset too.)"""
     out = os.path.join(repo, 'data/tilesets/secondary', TILESET)
     src = os.path.join(cd.root, 'data/tilesets/secondary/pagoda_tower/anim/sprout_tower_pillar')
     still = cd.sec.tiles

@@ -951,6 +951,14 @@ gMetatileAttributes_CdPagodaTower::
 	.incbin "data/tilesets/secondary/cd_pagoda_tower/metatile_attributes.bin"
 
 	.align 1
+gMetatiles_CdPagodaTin::
+	.incbin "data/tilesets/secondary/cd_pagoda_tin/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_CdPagodaTin::
+	.incbin "data/tilesets/secondary/cd_pagoda_tin/metatile_attributes.bin"
+
+	.align 1
 gMetatiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/metatiles.bin"
 

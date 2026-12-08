@@ -365,6 +365,9 @@ def rebuilt_rooms(fmt):
         # format 4: the Marts on FireRed's floor plan continue at their warp 1
         # (the mat's middle square)
         rooms.update(maps_on(('gTileset_FrlgMart',), 1))
+    if fmt < 5:
+        # format 5: the Dept Stores' floors and elevators continue at their warp 0
+        rooms.update(maps_on(('gTileset_FrlgDeptStore', 'gTileset_FrlgDeptRoof', 'gTileset_FrlgDeptElevator'), 0))
     return rooms
 
 

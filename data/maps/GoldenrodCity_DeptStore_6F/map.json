@@ -20,8 +20,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "in_connection": false,
-      "x": 10,
-      "y": 2,
+      "x": 6,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
@@ -35,8 +35,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
-      "x": 8,
-      "y": 2,
+      "x": 11,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -49,22 +49,22 @@
   ],
   "warp_events": [
     {
-      "x": 15,
-      "y": 0,
+      "x": 9,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_5F",
       "dest_warp_id": 1
     },
     {
-      "x": 2,
-      "y": 0,
+      "x": 6,
+      "y": 1,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_ELEVATOR",
       "dest_warp_id": 0
     },
     {
-      "x": 13,
-      "y": 0,
+      "x": 3,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP",
       "dest_warp_id": 0
@@ -74,40 +74,24 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 14,
-      "y": 0,
+      "x": 8,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "GoldenrodDeptStore6FDirectory"
     },
     {
       "type": "sign",
-      "x": 3,
-      "y": 0,
+      "x": 7,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "GoldenrodDeptStore6FElevatorButton"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
-    },
-    {
-      "type": "sign",
-      "x": 9,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
-    },
-    {
-      "type": "sign",
       "x": 10,
-      "y": 1,
+      "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
@@ -115,7 +99,15 @@
     {
       "type": "sign",
       "x": 11,
-      "y": 1,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "GoldenrodDeptStore6F_GoldenrodVendingMachine"

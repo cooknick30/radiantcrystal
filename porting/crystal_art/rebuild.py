@@ -26,6 +26,13 @@ from frlg_floors import TILESETS as FRLG_FLOORS  # noqa: E402
 FRLG_MAPS = {ours for _, maps in FRLG_FLOORS.values() for ours, _ in maps}
 
 
+# Converted tilesets left as they are. crystal_mart_in: its other rooms now
+# use FireRed's (frlg_mart.py, frlg_deptstore.py), and rebuilding it for the
+# Goldenrod rooftop alone would renumber the metatiles that the rooftop's
+# sale callback sets by number (setmetatile 720..723, 660..663).
+FROZEN = {'crystal_mart_in'}
+
+
 FRAME_KEEP = 0x3FF     # a frame square that keeps the border (fieldmap.c)
 
 
@@ -128,6 +135,8 @@ def main():
         info = c.maps[m]
         roof = c.roof_for_group(info.group) if info.tileset in ('TILESET_JOHTO', 'TILESET_JOHTO_MODERN') else None
         name = tb._name(info, roof)
+        if name in FROZEN:
+            continue
         if a.only and not any(name.startswith(o) for o in a.only):
             continue
         ts = tb.get(info)

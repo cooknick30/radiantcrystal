@@ -817,4 +817,8 @@
 #define METATILE_FrlgLeague_Entry_BottomRight_Closed 0x2A7
 #define METATILE_FrlgLeague_Floor_ShadeFull_Lance    0x311
 
+// gTileset_EmeraldBattleTower (porting/crystal_art/emerald_battle_tower.py)
+#define METATILE_EmeraldBattleTower_CorridorOpenDoor_Top    0x280
+#define METATILE_EmeraldBattleTower_CorridorOpenDoor_Bottom 0x281
+
 #endif // GUARD_METATILE_LABELS_H

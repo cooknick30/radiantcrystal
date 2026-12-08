@@ -396,6 +396,10 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # and the Safari Zone's office continue at their warp 0
         rooms.update(maps_on(tuple('gTileset_Frlg' + t for t in
                                    ('GameCorner', 'PrizeRoom', 'Restaurant', 'BikeShop', 'SafariOffice')), 0))
+    if fmt < 10:
+        # format 10: the Battle Tower's lobby continues in front of the receptionist
+        for room in maps_on(('gTileset_EmeraldBattleTower',), 0):
+            rooms[room] = (6, 6)
     return rooms
 
 

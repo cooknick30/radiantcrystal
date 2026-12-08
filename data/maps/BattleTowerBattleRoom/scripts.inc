@@ -22,7 +22,6 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomPlayerWalksIn:
 	walk_up
 	walk_up
 	walk_up
-	walk_up
 	face_right
 	step_end
 
@@ -75,6 +74,7 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomOpponentWalksIn:
 	walk_slow_down
 	walk_slow_down
 	walk_slow_down
+	walk_slow_down
 	face_left
 	step_end
 
@@ -83,7 +83,7 @@ BattleTowerBattleRoom_Script_FailedBattleTowerChallenge::
 	fadescreen FADE_TO_WHITE
 	loadword 0, BattleTowerBattleRoom_Script_FailedBattleTowerChallenge_AfterWarp1
 	callnative Crystal_SetWarpContinuation
-	warp MAP_BATTLE_TOWER_1F, 255, 7, 7
+	warp MAP_BATTLE_TOWER_1F, 255, 6, 6
 	waitstate
 BattleTowerBattleRoom_Script_FailedBattleTowerChallenge_AfterWarp1:
 	lockall
@@ -102,7 +102,7 @@ BattleTowerBattleRoom_Script_BeatenAllTrainers::
 	fadescreen FADE_TO_WHITE
 	loadword 0, BattleTowerBattleRoom_Script_BeatenAllTrainers_AfterWarp2
 	callnative Crystal_SetWarpContinuation
-	warp MAP_BATTLE_TOWER_1F, 255, 7, 7
+	warp MAP_BATTLE_TOWER_1F, 255, 6, 6
 	waitstate
 BattleTowerBattleRoom_Script_BeatenAllTrainers_AfterWarp2:
 	lockall
@@ -114,12 +114,13 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomOpponentWalksOut:
 	walk_slow_up
 	walk_slow_up
 	walk_slow_up
+	walk_slow_up
 	step_end
 
 BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomReceptionistWalksToPlayer:
 	walk_slow_right
 	walk_slow_right
-	walk_slow_up
+	walk_slow_right
 	walk_slow_up
 	step_end
 
@@ -176,7 +177,7 @@ BattleTowerBattleRoom_Script_DontSaveAndEndTheSession::
 	fadescreen FADE_TO_WHITE
 	loadword 0, BattleTowerBattleRoom_Script_DontSaveAndEndTheSession_AfterWarp3
 	callnative Crystal_SetWarpContinuation
-	warp MAP_BATTLE_TOWER_1F, 255, 7, 7
+	warp MAP_BATTLE_TOWER_1F, 255, 6, 6
 	waitstate
 BattleTowerBattleRoom_Script_DontSaveAndEndTheSession_AfterWarp3:
 	lockall
@@ -189,7 +190,7 @@ BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomPlayerTurnsToFaceNextOpp
 
 BattleTowerBattleRoom_MovementData_BattleTowerBattleRoomReceptionistWalksAway:
 	walk_slow_down
-	walk_slow_down
+	walk_slow_left
 	walk_slow_left
 	walk_slow_left
 	face_right

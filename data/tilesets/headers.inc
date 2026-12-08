@@ -1026,6 +1026,90 @@ gTileset_FrlgGate::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgGymPewter::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymPewter
+	.4byte gTilesetPalettes_FrlgGymPewter
+	.4byte gMetatiles_FrlgGymPewter
+	.4byte gMetatileAttributes_FrlgGymPewter
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgGymCerulean::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymCerulean
+	.4byte gTilesetPalettes_FrlgGymCerulean
+	.4byte gMetatiles_FrlgGymCerulean
+	.4byte gMetatileAttributes_FrlgGymCerulean
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgGymVermilion::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymVermilion
+	.4byte gTilesetPalettes_FrlgGymVermilion
+	.4byte gMetatiles_FrlgGymVermilion
+	.4byte gMetatileAttributes_FrlgGymVermilion
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgGymCeladon::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymCeladon
+	.4byte gTilesetPalettes_FrlgGymCeladon
+	.4byte gMetatiles_FrlgGymCeladon
+	.4byte gMetatileAttributes_FrlgGymCeladon
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgGymFuchsia::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymFuchsia
+	.4byte gTilesetPalettes_FrlgGymFuchsia
+	.4byte gMetatiles_FrlgGymFuchsia
+	.4byte gMetatileAttributes_FrlgGymFuchsia
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgGymSaffron::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymSaffron
+	.4byte gTilesetPalettes_FrlgGymSaffron
+	.4byte gMetatiles_FrlgGymSaffron
+	.4byte gMetatileAttributes_FrlgGymSaffron
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_FrlgGymViridian::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGymViridian
+	.4byte gTilesetPalettes_FrlgGymViridian
+	.4byte gMetatiles_FrlgGymViridian
+	.4byte gMetatileAttributes_FrlgGymViridian
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_CrystalTraditionalHouseIn::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

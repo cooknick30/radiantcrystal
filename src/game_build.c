@@ -299,6 +299,33 @@ static void MigrateFromFormat5(void)
 // Brings a loaded save up to SAVE_FORMAT_VERSION, one format at a time. Runs
 // on CONTINUE before the game uses any saved data; the result is written the
 // next time the player saves.
+// Format 6 -> 7. Kanto's gyms and the Fighting Dojo were rebuilt on FireRed's
+// gyms (porting/crystal_art/frlg_gym.py). A save made inside one continues
+// on its entrance mat (warp 0), as a fresh walk in. That holds for Saffron's
+// too: wherever its warp panels had taken the player, the way back in is the
+// same panels.
+static void MigrateFromFormat6(void)
+{
+    static const u16 sRebuiltGyms[] = {
+        MAP_PEWTER_GYM, MAP_CERULEAN_GYM, MAP_VERMILION_GYM, MAP_CELADON_GYM, MAP_FUCHSIA_GYM,
+        MAP_SAFFRON_GYM, MAP_VIRIDIAN_GYM, MAP_FIGHTING_DOJO,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuiltGyms); i++)
+    {
+        if (sRebuiltGyms[i] == map)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -324,6 +351,9 @@ void MigrateSaveData(void)
             break;
         case 5:
             MigrateFromFormat5();
+            break;
+        case 6:
+            MigrateFromFormat6();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

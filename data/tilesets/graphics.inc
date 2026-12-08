@@ -1960,6 +1960,146 @@ gTilesetPalettes_FrlgGate::
 	.incbin "data/tilesets/secondary/frlg_gate/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgGymPewter::
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymPewter::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_pewter/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgGymCerulean::
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymCerulean::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_cerulean/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgGymVermilion::
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymVermilion::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_vermilion/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgGymCeladon::
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymCeladon::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_celadon/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgGymFuchsia::
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymFuchsia::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_fuchsia/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgGymSaffron::
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymSaffron::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_saffron/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_FrlgGymViridian::
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGymViridian::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_gym_viridian/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_CrystalTraditionalHouseIn::
 	.incbin "data/tilesets/secondary/crystal_traditional_house_in/tiles.4bpp.lz"
 

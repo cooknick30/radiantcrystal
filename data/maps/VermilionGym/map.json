@@ -36,7 +36,7 @@
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
       "in_connection": false,
       "x": 8,
-      "y": 8,
+      "y": 11,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -51,7 +51,7 @@
       "graphics_id": "OBJ_EVENT_GFX_ROCKER",
       "in_connection": false,
       "x": 4,
-      "y": 7,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 3,
@@ -66,7 +66,7 @@
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
       "in_connection": false,
       "x": 0,
-      "y": 10,
+      "y": 13,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -80,8 +80,8 @@
       "type": "original",
       "graphics_id": "OBJ_EVENT_GFX_GYM_GUIDE",
       "in_connection": false,
-      "x": 7,
-      "y": 15,
+      "x": 8,
+      "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -94,15 +94,15 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 17,
+      "x": 5,
+      "y": 19,
       "elevation": 0,
       "dest_map": "MAP_VERMILION_CITY",
       "dest_warp_id": 6
     },
     {
       "x": 5,
-      "y": 17,
+      "y": 19,
       "elevation": 0,
       "dest_map": "MAP_VERMILION_CITY",
       "dest_warp_id": 6
@@ -113,7 +113,7 @@
     {
       "type": "sign",
       "x": 1,
-      "y": 7,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -121,7 +121,7 @@
     {
       "type": "sign",
       "x": 3,
-      "y": 7,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -129,7 +129,7 @@
     {
       "type": "sign",
       "x": 5,
-      "y": 7,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -137,7 +137,7 @@
     {
       "type": "sign",
       "x": 7,
-      "y": 7,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -145,7 +145,7 @@
     {
       "type": "sign",
       "x": 9,
-      "y": 7,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -153,7 +153,7 @@
     {
       "type": "sign",
       "x": 1,
-      "y": 9,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -161,7 +161,7 @@
     {
       "type": "sign",
       "x": 3,
-      "y": 9,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -169,7 +169,7 @@
     {
       "type": "sign",
       "x": 5,
-      "y": 9,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -177,7 +177,7 @@
     {
       "type": "sign",
       "x": 7,
-      "y": 9,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -185,7 +185,7 @@
     {
       "type": "sign",
       "x": 9,
-      "y": 9,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -193,7 +193,7 @@
     {
       "type": "sign",
       "x": 1,
-      "y": 11,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -201,7 +201,7 @@
     {
       "type": "sign",
       "x": 3,
-      "y": 11,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -209,7 +209,7 @@
     {
       "type": "sign",
       "x": 5,
-      "y": 11,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -217,7 +217,7 @@
     {
       "type": "sign",
       "x": 7,
-      "y": 11,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -225,7 +225,7 @@
     {
       "type": "sign",
       "x": 9,
-      "y": 11,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymTrashCan"
@@ -233,15 +233,15 @@
     {
       "type": "sign",
       "x": 3,
-      "y": 15,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymStatue"
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 15,
+      "x": 7,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionGymStatue"

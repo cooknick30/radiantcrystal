@@ -118,7 +118,7 @@ def decode_mon(raw):
     ivs=struct.unpack('<I',sub['M'][4:8])[0]
     iv=[(ivs>>(5*k))&31 for k in range(6)]
     level=raw[84]; hp,maxhp=struct.unpack('<HH',raw[86:90])
-    return dict(species=species,item=item,moves=moves,level=level,hp=hp,maxhp=maxhp,iv=iv,pid=pid)
+    return dict(species=species,item=item,moves=moves,level=level,hp=hp,maxhp=maxhp,iv=iv,pid=pid,egg=bool(ivs>>30&1))
 
 _CONSTS={}
 def consts(path,prefix):

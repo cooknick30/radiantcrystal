@@ -233,6 +233,36 @@ struct BorderOwner
     s16 x, y;               // where its top left square lies in the backup grid
 };
 
+// A town whose border block is sea, with a route coming in from the north that
+// is narrower than the town: straight above the town's corners the town's sea
+// lay behind its own trees and houses and squared off against the route's
+// forest. Above a map listed here those squares show the route's border block
+// instead (laid out from the town's corner; the same from whichever map they
+// are seen). The converter draws the town's top row to match
+// (convert_maps.py, FILLER_ABOVE: keep the two lists the same).
+static const u16 sFillerAbove[][2] =
+{
+    // above this map,        the border block of
+    {LAYOUT_CHERRYGROVE_CITY, LAYOUT_ROUTE30},
+    {LAYOUT_GOLDENROD_CITY,   LAYOUT_ROUTE35},
+    {LAYOUT_OLIVINE_CITY,     LAYOUT_ROUTE_39},
+    {LAYOUT_VERMILION_CITY,   LAYOUT_ROUTE_6},
+};
+
+extern const struct MapLayout *const gMapLayouts[];
+
+static const struct MapLayout *FillerAbove(const struct MapLayout *layout)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFillerAbove); i++)
+    {
+        if (gMapLayouts[sFillerAbove[i][0] - 1] == layout)
+            return gMapLayouts[sFillerAbove[i][1] - 1];
+    }
+    return NULL;
+}
+
 static int AddBorderOwner(struct BorderOwner *owners, int count, const struct MapLayout *layout, int x, int y)
 {
     int i;
@@ -294,6 +324,7 @@ static int AddConnectedBorderOwners(struct BorderOwner *owners, int count, struc
 static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader)
 {
     struct BorderOwner owners[MAX_BORDER_OWNERS];
+    const struct MapLayout *above[MAX_BORDER_OWNERS];
     int count, i, n, x, y;
     struct MapConnection *connection;
     u16 *dest;
@@ -330,6 +361,8 @@ static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader)
     }
     if (count == 1)
         return;
+    for (i = 0; i < count; i++)
+        above[i] = FillerAbove(owners[i].layout);
 
     // Row by row. The answer for one square holds for a run of squares, up
     // to where a map starts, ends, or comes in or goes out of reach, so the
@@ -430,12 +463,15 @@ static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader)
             // distances change with every square.
             if (bestDist >= 0x200 || (bestDist >= 0x100 && numLevel != 1))
                 until = x + 1;
-            if (best == 0)
+            layout = owners[best].layout;
+            // straight above a town of sFillerAbove: the route's border block
+            if (bestDist > 0 && bestDist < 0x100 && y < owners[best].y && above[best] != NULL)
+                layout = above[best];
+            else if (best == 0)
             {
                 x = until;      // this map's own border block: drawn as ever
                 continue;
             }
-            layout = owners[best].layout;
             for (; x < until; x++)
             {
                 if (dest[x] != METATILE_ID_UNDEFINED)

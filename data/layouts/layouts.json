@@ -268,7 +268,7 @@
     {
       "id": "LAYOUT_ROUTE35",
       "name": "Route35_Layout",
-      "width": 20,
+      "width": 30,
       "height": 36,
       "border_width": 2,
       "border_height": 2,
@@ -7576,7 +7576,7 @@
     {
       "id": "LAYOUT_ROUTE_6",
       "name": "Route6_Layout",
-      "width": 20,
+      "width": 30,
       "height": 18,
       "border_width": 2,
       "border_height": 2,

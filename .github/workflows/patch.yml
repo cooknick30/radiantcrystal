@@ -108,6 +108,11 @@ jobs:
       - name: Cut trees in Ilex Forest (mGBA)
         run: python3 porting/playtest/regress/cut_trees.py ilex
 
+      # Stepping onto the next map: the new tile art, colours and redrawn
+      # squares must reach the screen in one frame, or the view flickers.
+      - name: No flicker at map joins (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/seam_flicker.py MAP_ROUTE29,MAP_CHERRYGROVE_CITY,MAP_ROUTE30,MAP_VIOLET_CITY,MAP_ROUTE32,MAP_GOLDENROD_CITY,MAP_ECRUTEAK_CITY,MAP_OLIVINE_CITY,MAP_VERMILION_CITY,MAP_CERULEAN_CITY
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -48,6 +48,7 @@ extern const u8 RomHeaderSoftwareVersion;
 extern u16 gKeyRepeatStartDelay;
 extern bool8 gLinkTransferringData;
 extern struct Main gMain;
+extern bool8 gHoldVBlankTransfers;
 extern u16 gKeyRepeatContinueDelay;
 extern bool8 gSoftResetDisabled;
 extern IntrFunc gIntrTable[];

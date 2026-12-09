@@ -31,6 +31,12 @@ static void VCountIntr(void);
 static void SerialIntr(void);
 static void IntrDummy(void);
 
+// Set while a frame's screen changes are only partly made (stepping across a
+// map connection: new tile art, colours and redrawn squares). While set, the
+// V-blank handler keeps the screen as it is, so that the parts are not shown
+// one or two frames apart. WaitForVBlank clears it at the end of the frame.
+EWRAM_DATA bool8 gHoldVBlankTransfers = FALSE;
+
 const u8 gGameVersion = GAME_VERSION;
 
 const u8 gGameLanguage = GAME_LANGUAGE;
@@ -357,13 +363,18 @@ static void VBlankIntr(void)
     if (gTrainerHillVBlankCounter && *gTrainerHillVBlankCounter < 0xFFFFFFFF)
         (*gTrainerHillVBlankCounter)++;
 
-    if (gMain.vblankCallback)
+    // A step onto the next map takes longer than one frame: nothing is sent
+    // to the screen until all of it is ready (see gHoldVBlankTransfers).
+    if (!gHoldVBlankTransfers && gMain.vblankCallback)
         gMain.vblankCallback();
 
     gMain.vblankCounter2++;
 
-    CopyBufferedValuesToGpuRegs();
-    ProcessDma3Requests();
+    if (!gHoldVBlankTransfers)
+    {
+        CopyBufferedValuesToGpuRegs();
+        ProcessDma3Requests();
+    }
 
     gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
 
@@ -420,6 +431,8 @@ static void WaitForVBlank(void)
     // Emerald's loop is way less efficient than Ruby's, so why not replace it?
     // TODO: Find out if this breaks anything or if GF just hated batteries.
     gMain.intrCheck &= ~INTR_FLAG_VBLANK;
+    // The frame's work is done and queued: let this V-blank show it.
+    gHoldVBlankTransfers = FALSE;
 
     /*while (!(gMain.intrCheck & INTR_FLAG_VBLANK))
         ;*/

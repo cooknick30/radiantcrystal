@@ -1107,6 +1107,10 @@ bool8 CameraMove(int x, int y)
     }
     else
     {
+        // The new map's tile art, colours and the redrawn view must reach the
+        // screen in the same V-blank, or the squares in view are scrambled
+        // for a few frames (this step takes several frames).
+        gHoldVBlankTransfers = TRUE;
         save_serialize_map();
         ForgetFilledSquaresInSavedView();
         ClearMirageTowerPulseBlendEffect();

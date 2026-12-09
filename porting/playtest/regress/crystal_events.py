@@ -342,6 +342,9 @@ def trainer_house(e):
 def shrine(e, caught):
     """Use the GS Ball at the shrine; the wild Celebi is knocked out by the
     test's battle player, so `caught` writes the outcome a caught one leaves."""
+    # a Repel: Ilex's floor has wild Pokemon on every square, and one met on the
+    # two steps to the shrine would take the A meant for it (seen in CI on VBA-M)
+    script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     warp(e, 'MAP_ILEX_FOREST', 8, 25)
     goto(e, 8, 23)
     face(e, 'UP')
@@ -380,7 +383,8 @@ def celebi(e):
     K = 'MAP_AZALEA_TOWN_KURTS_HOUSE'
     script(e, '\tsetflag FLAG_CLEARED_SLOWPOKE_WELL\n\tsetflag FLAG_CAN_GIVE_GS_BALL_TO_KURT\n\tadditem ITEM_GS_BALL\n'
               '\tclearflag FLAG_GAVE_GS_BALL_TO_KURT\n\tclearflag FLAG_FOREST_IS_RESTLESS\n'
-              '\tclearflag FLAG_ENGINE_KURT_MAKING_BALLS\n\tsetflag FLAG_AZALEA_TOWN_KURT\n\tsetflag FLAG_ILEX_FOREST_KURT\n')
+              '\tclearflag FLAG_ENGINE_KURT_MAKING_BALLS\n\tsetflag FLAG_AZALEA_TOWN_KURT\n\tsetflag FLAG_ILEX_FOREST_KURT\n'
+              '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     warp(e, 'MAP_ILEX_FOREST', 8, 25)
     goto(e, 8, 23)
     face(e, 'UP')

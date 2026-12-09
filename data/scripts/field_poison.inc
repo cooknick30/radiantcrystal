@@ -26,16 +26,7 @@ EventScript_FrontierFieldWhiteOut:: @ 82736F8
 
 	@ fallthrough
 EventScript_FieldWhiteOut:: @ 82736D9
-	checkmoney 1, 0
-	compare VAR_RESULT, TRUE
-	goto_if_eq EventScript_FieldWhiteOutHasMoney
 	msgbox gText_PlayerWhitedOut
-	goto EventScript_FieldWhiteOutFade
-
-EventScript_FieldWhiteOutHasMoney::
-	special OverworldWhiteOutGetMoneyLoss
-	msgbox gText_WhitedOutLostMoney
-EventScript_FieldWhiteOutFade::
 	special Script_FadeOutMapMusic
 	waitstate
 	fadescreen FADE_TO_BLACK

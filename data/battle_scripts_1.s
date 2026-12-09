@@ -2970,17 +2970,15 @@ BattleScript_LocalBattleLostPrintWhiteOut::
     jumpifbattletype BATTLE_TYPE_TRAINER, BattleScript_LocalBattleLostEnd
 	printstring STRINGID_PLAYERWHITEOUT
 	waitmessage 0x40
-	getmoneyreward BattleScript_LocalBattleLostPrintWhiteOutNoMonetaryLoss
-	printstring STRINGID_PLAYERWHITEOUT2
+	printstring STRINGID_PLAYERWHITEDOUT
 	waitmessage 0x40
-	goto BattleScript_EReaderOrSecretBaseTrainerEnd
+	end2
 
 BattleScript_LocalBattleLostEnd::
     printstring STRINGID_PLAYERWHITEOUTTRAINER
     waitmessage 0x40
-	getmoneyreward BattleScript_LocalBattleLostPrintWhiteOutNoMonetaryLoss
-    printstring STRINGID_PLAYERWHITEOUTTRAINER2
-    waitmessage 0x40
+	printstring STRINGID_PLAYERWHITEDOUT
+	waitmessage 0x40
 BattleScript_EReaderOrSecretBaseTrainerEnd::
 	end2
 

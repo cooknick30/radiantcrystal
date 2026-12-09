@@ -79,6 +79,9 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `live_seams.py [--night]`: for every map connection, the same view from both
   sides of the edge; tiles that change colour by side are outlined (neighbour
   strip drawn with the current map's palettes).
+- `seam_flicker.py`: walks across one edge tile of every connection and
+  checks that the next map's tiles, colours and redrawn squares reach video
+  memory in the same frame (apart, the view flickers for a few frames).
 - `walk_shots.py [--all]`: walks each map to waypoints spread over it, one
   contact sheet per map, and on every tile walked draws the player visible
   and hidden to list tiles that cover the standing player (tree tips, walls).

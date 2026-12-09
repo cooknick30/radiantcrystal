@@ -94,7 +94,6 @@
 extern const struct MapLayout *const gMapLayouts[];
 extern const struct MapHeader *const *const gMapGroups[];
 
-static u8 CountBadgesForWhiteOutLossCalculation(void);
 static void Overworld_ResetStateAfterWhiteOut(void);
 static void CB2_ReturnToFieldLocal(void);
 static void CB2_ReturnToFieldLink(void);
@@ -363,80 +362,14 @@ static void (*const gMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
     MovementStatusHandler_TryAdvanceScript,
 };
 
-static const u8 sWhiteOutMoneyLossMultipliers[] = {
-     2,
-     4,
-     6,
-     9,
-    12,
-    16,
-    20,
-    25,
-    30
-};
-
-static const u16 sWhiteOutMoneyLossBadgeFlagIDs[] = {
-    FLAG_BADGE01_GET,
-    FLAG_BADGE02_GET,
-    FLAG_BADGE03_GET,
-    FLAG_BADGE04_GET,
-    FLAG_BADGE05_GET,
-    FLAG_BADGE06_GET,
-    FLAG_BADGE07_GET,
-    FLAG_BADGE08_GET
-};
-
 // code
 void DoWhiteOut(void)
 {
     ScriptContext2_RunNewScript(EventScript_WhiteOut);
-    RemoveMoney(&gSaveBlock1Ptr->money, ComputeWhiteOutMoneyLoss());
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
     WarpIntoMap();
-}
-
-u32 ComputeWhiteOutMoneyLoss(void)
-{
-    u8 nbadges;
-    u8 toplevel;
-    u32 losings;
-    u32 money;
-
-    if (CheckSaveBlockMagic())
-    {
-        /* Crystal HalveMoney keeps floor(wallet/2), including odd wallets.
-         * Return the amount removed; the caller uses encrypted RemoveMoney. */
-        money = GetMoney(&gSaveBlock1Ptr->money);
-        return money - money / 2;
-    }
-
-    nbadges = CountBadgesForWhiteOutLossCalculation();
-    toplevel = GetPlayerPartyHighestLevel();
-    losings = toplevel * 4 * sWhiteOutMoneyLossMultipliers[nbadges];
-    money = GetMoney(&gSaveBlock1Ptr->money);
-    if (losings > money)
-        losings = money;
-    return losings;
-}
-
-void OverworldWhiteOutGetMoneyLoss(void)
-{
-    u32 losings = ComputeWhiteOutMoneyLoss();
-    ConvertIntToDecimalStringN(gStringVar1, losings, STR_CONV_MODE_LEFT_ALIGN, CountDigits(losings));
-}
-
-static u8 CountBadgesForWhiteOutLossCalculation(void)
-{
-    int i;
-    u8 nbadges = 0;
-    for (i = 0; i < NELEMS(sWhiteOutMoneyLossBadgeFlagIDs); i++)
-    {
-        if (FlagGet(sWhiteOutMoneyLossBadgeFlagIDs[i]))
-            nbadges++;
-    }
-    return nbadges;
 }
 
 void Overworld_ResetStateAfterFly(void)

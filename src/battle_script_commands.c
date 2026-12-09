@@ -5893,10 +5893,8 @@ static void Cmd_getmoneyreward(void)
             AddMoney(&gSaveBlock1Ptr->money, moneyReward);
         }
     }
-    else
-    {
-        moneyReward = ComputeWhiteOutMoneyLoss();
-    }
+    // Losing a battle costs nothing: the reward stays 0 and the script
+    // takes its "no money" branch.
 
     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 5, moneyReward);
     if (moneyReward != 0 && momBankMoney == 0)  // reuse pointer in case mom bank is enabled

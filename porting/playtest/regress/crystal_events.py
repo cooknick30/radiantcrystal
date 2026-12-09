@@ -346,6 +346,9 @@ def shrine(e, caught):
     # two steps to the shrine would take the A meant for it (seen in CI on VBA-M)
     script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     warp(e, 'MAP_ILEX_FOREST', 8, 25)
+    # Every square of the forest floor has wild Pokemon: without a Repel the
+    # two steps to the shrine now and then start a battle and nothing follows.
+    script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     goto(e, 8, 23)
     face(e, 'UP')
     e.w8(e.sym['gStringVar4'], 0xFF)

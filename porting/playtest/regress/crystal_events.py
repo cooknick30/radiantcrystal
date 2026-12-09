@@ -342,9 +342,6 @@ def trainer_house(e):
 def shrine(e, caught):
     """Use the GS Ball at the shrine; the wild Celebi is knocked out by the
     test's battle player, so `caught` writes the outcome a caught one leaves."""
-    # a Repel: Ilex's floor has wild Pokemon on every square, and one met on the
-    # two steps to the shrine would take the A meant for it (seen in CI on VBA-M)
-    script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     warp(e, 'MAP_ILEX_FOREST', 8, 25)
     # Every square of the forest floor has wild Pokemon: without a Repel the
     # two steps to the shrine now and then start a battle and nothing follows.

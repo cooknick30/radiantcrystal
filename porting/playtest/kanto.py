@@ -121,6 +121,13 @@ def base(e, path=None, flags=(), clear=()):
     body += ''.join('\tclearflag %s\n' % f for f in list(POST_E4_CLEAR) + list(clear) if f in known)
     body += '\taddmoney 500000, 0\n\treleaseall\n\tend\n'
     run_script(e, body); e.f(60)
+    # The script above can take longer than that (VBA-M): a caller that starts
+    # its own script at once would cut it off before the flags are set.
+    for _ in range(300):
+        if not e.r8(e.sym['sScriptContext2Enabled']):
+            break
+        e.f(4)
+    e.f(10)
     # options: fast text, SET battle style (no switch prompt), battle animations off
     sb2 = e.r32('gSaveBlock2Ptr')
     o = e.r16(sb2 + 0x14)

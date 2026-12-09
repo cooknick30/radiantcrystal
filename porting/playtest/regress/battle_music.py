@@ -94,8 +94,8 @@ def static(crystal):
     sec = {k: int(v, 0) for k, v in re.findall(r'#define (MAPSEC_\w+)\s+(0x[0-9A-Fa-f]+)', open(ROMDIR + '/include/constants/region_map_sections.h').read())}
     src = open(ROMDIR + '/src/radio.c').read()
     check('Radio_GetRegion still reads as this test models it',
-          'mapsec >= MAPSEC_PALLET_TOWN && mapsec <= MAPSEC_POWER_PLANT' in src and 'MAP_NUM(TOHJO_FALLS)' in src
-          and 'MAP_NUM(LAV_RADIO_TOWER_1F)' in src)
+          'mapsec >= MAPSEC_PALLET_TOWN && mapsec <= MAPSEC_POWER_PLANT' in src
+          and 'PlayerIsOnMap(MAP_LAV_RADIO_TOWER_1F) || PlayerIsOnMap(MAP_TOHJO_FALLS)' in src)
     n, wrong = 0, []
     for f in sorted(glob.glob(ROMDIR + '/data/maps/*/map.json')):
         m = json.load(open(f))

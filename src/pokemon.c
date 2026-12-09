@@ -30,7 +30,6 @@
 #include "pokemon_animation.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
-#include "radio.h"
 #include "random.h"
 #include "recorded_battle.h"
 #include "region_map.h"
@@ -6907,16 +6906,6 @@ void ClearBattleMonForms(void)
         gBattleMonForms[i] = 0;
 }
 
-// engine/pokegear/pokegear.asm RegionCheck, as PlayBattleMusic uses it: Kanto
-// from Pallet Town on in Crystal's landmark list (Routes 26-28, Tohjo Falls,
-// Victory Road and Indigo Plateau included), Johto for Silver Cave and the
-// Fast Ship. GetCurrentRegion() only picks the town map and says Johto for
-// every map section, so it cannot be used here.
-static u8 GetBattleMusicRegion(void)
-{
-    return Radio_GetRegion();
-}
-
 // engine/battle/start_battle.asm PlayBattleMusic, trainer part. Returns 0 for
 // trainers that are not from Crystal.
 static u16 GetCrystalTrainerBattleBGM(u16 trainerId)
@@ -6947,7 +6936,7 @@ static u16 GetCrystalTrainerBattleBGM(u16 trainerId)
         return MUS_VS_KANTO_LEADER;
     if (IsCrystalGymLeaderClass(crystalClass))
         return MUS_VS_JOHTO_LEADER;
-    if (GetBattleMusicRegion() == REGION_KANTO)
+    if (GetCurrentRegion() == REGION_KANTO)
         return MUS_VS_KANTO_TRAINER;
     return MUS_VS_JOHTO_TRAINER;
 }
@@ -7012,7 +7001,7 @@ u16 GetBattleBGM(void)
     else if ((gBattleTypeFlags & BATTLE_TYPE_ROAMER)
           || GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL) == SPECIES_SUICUNE)
         return MUS_VS_SUICUNE;
-    else if (GetBattleMusicRegion() == REGION_KANTO)
+    else if (GetCurrentRegion() == REGION_KANTO)
         return MUS_VS_KANTO_WILD;
     else if (GetCurrentTimeOfDay() == TIME_NIGHT)
         return MUS_VS_JOHTO_WILD_NIGHT;

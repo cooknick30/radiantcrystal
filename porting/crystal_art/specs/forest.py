@@ -31,9 +31,14 @@ RULES = {
     0x292: G(0x087), 0x296: G(0x087), 0x295: G(0x087),      # ledges
 }
 _SIDE = lambda cell: 'L' if cell.at(0, 0) in (0x280, 0x282) else 'R'  # noqa: E731
-VARIANTS = {q: (J.forest(TREES, {0x284, 0x287}, _SIDE), J.FOREST_ART) for q in TREES}
+# What the tip of a tree can stand in front of: grass, and also the bushes, the
+# tall grass and the foot of the gatehouse wall, so that a tree below one of
+# those keeps its pointed top instead of a crown rounded off (which read as a
+# tree cut off).
+_OPEN = {0x284, 0x287}
+_TOPS = _OPEN | {0x28C, 0x288, 0x289, 0x2AB, 0x2AC, 0x2AD, 0x2AE, 0x2AF}
+VARIANTS = {q: (J.forest(TREES, _OPEN, _SIDE, tops=_TOPS), J.FOREST_ART) for q in TREES}
 VARIANTS[0x284] = J.GRASS_TUFTS
-J.add_canopy(VARIANTS, RULES, {0x284, 0x287}, TREES, _SIDE)
 
 # ---- the Route 34 gatehouse at the forest's north end: Johto house kit ------
 from art import A, roof  # noqa: E402
@@ -66,3 +71,6 @@ RULES.update({
 from art import shore_variants  # noqa: E402
 _POND = {0x285, 0x286, 0x28A, 0x28B, 0x28D, 0x28E}
 shore_variants(VARIANTS, RULES, _POND, _POND)
+
+# after every rule above exists: the tip variants of the squares in _TOPS
+J.add_canopy(VARIANTS, RULES, _TOPS, TREES, _SIDE, tops=_TOPS)

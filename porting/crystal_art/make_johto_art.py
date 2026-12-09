@@ -234,6 +234,18 @@ def brick_paving():
     return im
 
 
+def gate_windows(fr):
+    """The window row of FireRed's gate house (General 0x1B6, 0x1B5, 0x1B7).
+    FireRed paints its glass with palette 7, the first palette of whichever
+    town tileset is loaded, so art.G cannot take it from General alone: here
+    it is drawn with Celadon's, as on Route 7."""
+    import struct
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    from render import render_map
+    raw = b''.join(struct.pack('<H', i) for i in (0x1B6, 0x1B5, 0x1B7))
+    return render_map(fr, 'Route7_Layout', raw=(raw, 3, 1)).convert('RGBA')
+
+
 def read_jasc(path):
     v = open(path).read().split()
     return [tuple(map(int, v[3 + i * 3:6 + i * 3])) for i in range(int(v[2]))]
@@ -320,6 +332,7 @@ def main():
     gym(fr).save(os.path.join(HERE, 'art', 'frlg_gym.png'))
     silph_co(fr).save(os.path.join(HERE, 'art', 'frlg_silph_co.png'))
     brick_paving().save(os.path.join(HERE, 'art', 'brick_paving.png'))
+    gate_windows(fr).save(os.path.join(HERE, 'art', 'frlg_gate_windows.png'))
     frlg_sheet(os.path.join(os.path.dirname(os.path.abspath(fr)), 'pokeemerald'), None, 'building', 512, 6).save(
         os.path.join(HERE, 'art', 'em_building.png'))
     for name in ('cave',):

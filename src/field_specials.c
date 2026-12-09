@@ -1069,6 +1069,38 @@ static u16 GetPCOffMetatileId(void)
     return sPCOffMetatileId != 0 ? sPCOffMetatileId : METATILE_Building_PC_Off;
 }
 
+extern const struct Tileset gTileset_FrlgPokemonCenter;
+extern const struct Tileset gTileset_FrlgPokemonCenter2F;
+
+// The switched-on PC that goes with the room's own PC. The primary tileset's
+// METATILE_Building_PC_On goes only with METATILE_Building_PC_Off: on a
+// FireRed-plan Center's wall it left a sliver of the wrong colours beside the
+// screen. A room PC with no lit art of its own (Crystal's houses) stays as
+// it is.
+static u16 GetPCOnMetatileId(void)
+{
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
+    u16 off = GetPCOffMetatileId();
+
+    if (off == METATILE_Building_PC_Off)
+        return METATILE_Building_PC_On;
+    if (secondary == &gTileset_FrlgPokemonCenter && off == METATILE_FrlgPokemonCenter_PC_Off)
+        return METATILE_FrlgPokemonCenter_PC_On;
+    if (secondary == &gTileset_FrlgPokemonCenter2F && off == METATILE_FrlgPokemonCenter2F_PC_Off)
+        return METATILE_FrlgPokemonCenter2F_PC_On;
+    return off;
+}
+
+// A PC left lit on the map (the flicker task of an earlier go still running)
+static bool8 IsPCOnMetatileId(u16 metatileId)
+{
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
+
+    return metatileId == METATILE_Building_PC_On
+        || (secondary == &gTileset_FrlgPokemonCenter && metatileId == METATILE_FrlgPokemonCenter_PC_On)
+        || (secondary == &gTileset_FrlgPokemonCenter2F && metatileId == METATILE_FrlgPokemonCenter2F_PC_On);
+}
+
 void DoPCTurnOnEffect(void)
 {
     if (FuncIsActiveTask(Task_PCTurnOnEffect) != TRUE)
@@ -1079,7 +1111,7 @@ void DoPCTurnOnEffect(void)
 
         GetPCSquare(&x, &y);
         metatileId = MapGridGetMetatileIdAt(x, y);
-        if (metatileId != METATILE_Building_PC_On)
+        if (!IsPCOnMetatileId(metatileId))
             sPCOffMetatileId = metatileId;
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].data[1] = taskId;
@@ -1151,7 +1183,7 @@ static void PCTurnOnEffect_1(s16 isPcTurnedOn, s8 dx, s8 dy)
     {
         if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
         {
-            tileId = METATILE_Building_PC_On;
+            tileId = GetPCOnMetatileId();
         }
         else if (gSpecialVar_0x8004 == PC_LOCATION_PLAYERS_HOUSE)
         {

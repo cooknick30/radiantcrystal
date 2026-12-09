@@ -83,6 +83,14 @@
 #define METATILE_Building_PC_Off  0x062
 #define METATILE_Building_PC_On   0x063
 
+// gTileset_FrlgPokemonCenter and gTileset_FrlgPokemonCenter2F
+// (porting/crystal_art/frlg_pokecenter.py numbers these and stops if the
+// numbers here are not the ones it gives)
+#define METATILE_FrlgPokemonCenter_PC_Off    0x384
+#define METATILE_FrlgPokemonCenter_PC_On     0x385
+#define METATILE_FrlgPokemonCenter2F_PC_Off  0x381
+#define METATILE_FrlgPokemonCenter2F_PC_On   0x382
+
 // gTileset_Cave
 #define METATILE_Cave_EntranceCover                      0x280
 #define METATILE_Cave_SealedChamberBraille_Mid           0x281

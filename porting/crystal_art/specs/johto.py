@@ -480,8 +480,6 @@ def add_canopy(variants, rules, quads, trees, side_of=None, plain=(), tops=None,
                     or (cell.at(px, 0) not in (quads_set if tops is None else tops) and cell.at(px, 0) not in water
                         and cell.at(px, 0) not in trees)):      # (half a tree there, a bush, takes its half)
                 return name
-            if getattr(c2.at(0, 0), 'border', False) and cell.at(px, 0) not in quads:
-                return name                         # tips_over() gives its half no tip over a border tree
             k, d, _ = _column(c2, trees, -px)
             if c2.outside(0, d + 1):                # runs off the map bottom: row parity
                 if c2.y % 2:
@@ -1138,7 +1136,8 @@ overhang(VARIANTS, RULES, MART_PC_TEMPLATE, MART_PC, 'pc', PC_ROOF_TOP)
 # behind the trees), the tip still goes on that square's top layer, in front of
 # it, as the tree stands nearer the viewer; a rounded-off crown read as a tree
 # cut off. Signs keep their square so they stay readable.
-def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), ground=None, water=()):
+def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), ground=None, water=(),
+              border_keep=()):
     tip = {'L': toponly(G(0x00E)), 'R': toponly(G(0x00F))}
     extra = (set(rules) | set(variants)) - set(trees) - set(tops) - set(skip)
 
@@ -1158,8 +1157,11 @@ def tips_over(variants, rules, tops, trees, skip=(), side_of=None, hidden=(), gr
             if (not _tree(c2.at(0, 0), trees) or not _tree(c2.at(px, 0), trees)
                     or (cell.at(px, 0) not in tops and cell.at(px, 0) not in water and cell.at(px, 0) not in trees)):
                 return name
-            if getattr(c2.at(0, 0), 'border', False):
-                return name                         # border trees: fixed blocks, drawn as they are
+            # (border trees, the fixed blocks past the map's bottom edge, start with a
+            # crown on even rows: their tip goes on the map's last row like any other)
+            if (getattr(c2.at(0, 0), 'border', False)
+                    and (cell.at(0, 0) in border_keep or cell.at(px, 0) in border_keep)):
+                return name                         # ... but not across a door or a cut tree
             k, d, _ = _column(c2, trees, -px)
             if c2.outside(0, d + 1):
                 if c2.y % 2:
@@ -1201,8 +1203,9 @@ FOREST_ART.update({'single|tip' + sd: _tip_on(SMALL_TREE, toponly(G(n))) for sd,
 # under them keeps its rounded crown. (Rocks, ledges and fences were here too
 # while the palettes had no room for a tip beside them; gba._pack_tight has.)
 _TIP_SKIP = {0x2FC, 0x2DC}
+# a house front on a map's last row (Route 36) keeps clear of the border trees' tips
 tips_over(VARIANTS, RULES, TOPS, TREES, skip=set(TIP_WATER) | {0x2E0} | _TIP_SKIP, hidden={0x284, 0x285}, ground=GRASS,
-          water=TIP_WATER)
+          water=TIP_WATER, border_keep={0x2A0, 0x2A8, 0x2A1, 0x2A2})
 
 
 # ---- FireRed's Mart and Center at their own size (art.footprint) ---------------

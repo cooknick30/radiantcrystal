@@ -58,73 +58,73 @@
 2B8 307 dirt|tipR johto_modern
 2B9 2A2 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
 2BA 2AF pcx20
-2BB 297 base
-2BC 2AB base
-2BD 2AC base
-2BE 2B8 base
+2BB 300 base
+2BC 297 base
+2BD 2AB base
+2BE 2AC base
 2BF 281 0000/ne
-2C0 2B9 base
+2C0 2B8 base
 2C1 281 0101|tipR
-2C2 2DC base
-2C3 2DE base
-2C4 2FC base
-2C5 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2C6 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2C7 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2C8 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2C9 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2CA 2FF dirt
-2CB 303 |tipR
-2CC 302 dirt
-2CD 28D base
-2CE 28E base
-2CF 28F base
-2D0 291 base
-2D1 284 base
-2D2 2A5 base
-2D3 2A6 base
-2D4 2DB dirt
-2D5 2DD dirt
-2D6 2F6 shore40
-2D7 292 sea00
-2D8 293 sea04
-2D9 294 sea00
-2DA 295 sea00
-2DB 295 sea04
-2DC 2A5 gym_0_3|dirt
-2DD 2AA gym_5_3|dirt
-2DE 2A8 gym_2_3|dirt
-2DF 2AC gym_3_2|dirt
-2E0 2AE gym_0_0|dirt
-2E1 2B3 gym_5_1|dirt
-2E2 2B6 gym_1_2|dirt
-2E3 2B7 gym_2_2|dirt
-2E4 2B8 gym_4_2|dirt
-2E5 2B9 gym_5_2|dirt
-2E6 2E1 base
-2E7 29C pcx22|dirt
-2E8 29D pcx32
-2E9 2B1 pcx21|dirt
-2EA 2B2 pcx30
-2EB 2B3 pcx31
-2EC 2E2 lgw|jumpS
-2ED 300 base
-2EE 292 base
-2EF 293 base
-2F0 2FD base
-2F1 2FF base
-2F2 302 base
-2F3 28C base
-2F4 290 base
-2F5 29A base
-2F6 29B base
-2F7 29E base
-2F8 29F base
-2F9 2C3 base
-2FA 2C6 base
-2FB 2D0 base
-2FC 2D2 base
-2FD 293 |tipL johto_modern
+2C2 2B9 base
+2C3 2DC base
+2C4 2DE base
+2C5 2FC base
+2C6 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C7 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C8 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C9 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2CA 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2CB 2FF dirt
+2CC 294 |tipL
+2CD 295 |tipR
+2CE 302 dirt
+2CF 28D base
+2D0 28E base
+2D1 28F base
+2D2 291 base
+2D3 284 base
+2D4 2A5 base
+2D5 2A6 base
+2D6 2DB dirt
+2D7 2DD dirt
+2D8 2F6 shore40
+2D9 292 sea00
+2DA 293 sea04
+2DB 294 sea00
+2DC 295 sea00
+2DD 295 sea04
+2DE 2A5 gym_0_3|dirt
+2DF 2AA gym_5_3|dirt
+2E0 2A8 gym_2_3|dirt
+2E1 2AC gym_3_2|dirt
+2E2 2AE gym_0_0|dirt
+2E3 2B3 gym_5_1|dirt
+2E4 2B6 gym_1_2|dirt
+2E5 2B7 gym_2_2|dirt
+2E6 2B8 gym_4_2|dirt
+2E7 2B9 gym_5_2|dirt
+2E8 2E1 base
+2E9 29C pcx22|dirt
+2EA 29D pcx32
+2EB 2B1 pcx21|dirt
+2EC 2B2 pcx30
+2ED 2B3 pcx31
+2EE 2E2 lgw|jumpS
+2EF 292 base
+2F0 293 base
+2F1 2FD base
+2F2 2FF base
+2F3 302 base
+2F4 28C base
+2F5 290 base
+2F6 29A base
+2F7 29B base
+2F8 29E base
+2F9 29F base
+2FA 2C3 base
+2FB 2C6 base
+2FC 2D0 base
+2FD 2D2 base
 2FE 2D4 base
 2FF 2D5 base
 300 2FA base
@@ -330,5 +330,6 @@
 3C8 300 dirt
 3C9 301 dirt
 3CA 303 dirt
-3CB 308 shore40
-3CC 308 shore80
+3CB 303 |tipR
+3CC 308 shore40
+3CD 308 shore80

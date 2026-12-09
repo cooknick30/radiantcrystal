@@ -41,6 +41,17 @@ def render_full(lay, pad=6, mbl=None, lays=None):
         for x in range(-pad - 8, W + pad + 8, bw):
             # border blocks repeat on the map's own grid
             out.paste(border, ((x - x % bw + pad) * 16, (y - y % bh + pad) * 16))
+    # straight above some towns the game draws the border block of the route
+    # that comes in from the north (fieldmap.c, sFillerAbove)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'crystal_port'))
+    from convert_maps import FILLER_ABOVE
+    lender = lays.get(FILLER_ABOVE.get(lay['id']))
+    if lender:
+        ldata = open(lender['border_filepath'], 'rb').read()
+        lb = render_map('.', lay['name'], raw=(ldata, 2, 2)).convert('RGB')
+        for y in range(-pad - pad % 2, 0, 2):
+            for x in range(0, W, 2):
+                out.paste(lb, ((x + pad) * 16, (y + pad) * 16))
     by_name = {}
     for f in glob.glob('data/maps/*/map.json'):
         m = json.load(open(f))

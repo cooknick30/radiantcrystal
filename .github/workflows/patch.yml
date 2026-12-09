@@ -132,6 +132,15 @@ jobs:
       - name: Shiny rate 1 in 500 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shiny_rate.py 20000
 
+      # Kanto's wild and trainer themes in Kanto, Johto's in Johto (Crystal's
+      # RegionCheck, every map against pokecrystal's landmarks), leaders,
+      # Rockets, rival and champion themes anywhere, and after save + Continue.
+      - name: Battle music by region (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/battle_music.py
+
+      - name: Battle music by region (mGBA)
+        run: python3 porting/playtest/regress/battle_music.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

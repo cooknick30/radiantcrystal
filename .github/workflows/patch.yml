@@ -126,6 +126,12 @@ jobs:
       - name: No flicker at map joins (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/seam_flicker.py MAP_ROUTE29,MAP_CHERRYGROVE_CITY,MAP_ROUTE30,MAP_VIOLET_CITY,MAP_ROUTE32,MAP_GOLDENROD_CITY,MAP_ECRUTEAK_CITY,MAP_OLIVINE_CITY,MAP_VERMILION_CITY,MAP_CERULEAN_CITY
 
+      # Shiny odds: about 1 in 500 for wild, static and gift Pokémon made by
+      # the game's own code (20,000 each), never for trainers, unchanged for
+      # trades; a shiny and a plain one survive save + Continue as they were.
+      - name: Shiny rate 1 in 500 (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shiny_rate.py 20000
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

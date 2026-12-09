@@ -2300,6 +2300,29 @@ static void SynchronizeCrystalPersonality(struct BoxPokemon *boxMon)
         *GetSubstruct(boxMon, personality, i) = saved[i];
 }
 
+bool8 RollEncounterShiny(void)
+{
+    return Random() < SHINY_ENCOUNTER_ROLL;
+}
+
+/* Gives an already created Crystal species the shiny DV pattern, for the wild
+ * paths that create with a fixed personality (Unown letters, Cute Charm). One
+ * MON_DATA_IVS write keeps the DVs, HP DV and personality in step. */
+void MakeMonCrystalShiny(struct Pokemon *mon)
+{
+    u32 ivs;
+    u16 hp;
+
+    if (!IsCrystalSpecies(GetMonData(mon, MON_DATA_SPECIES, NULL)))
+        return;
+    ivs = ((GetMonData(mon, MON_DATA_ATK_IV, NULL) & 13) | 2) << 5;
+    ivs |= (10 << 10) | (10 << 15) | (10 << 20);
+    SetMonData(mon, MON_DATA_IVS, &ivs);
+    CalculateMonStats(mon);
+    hp = GetMonData(mon, MON_DATA_MAX_HP, NULL);
+    SetMonData(mon, MON_DATA_HP, &hp);
+}
+
 void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, u8 personalityType, u32 fixedPersonality, u8 otIdType, u32 fixedOtId)
 {
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
@@ -2326,6 +2349,12 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
             value = Random() & 0xFF;
             crystalDVs[2] = value >> 4;
             crystalDVs[3] = value & 15;
+            /* The player's own freshly rolled Pokemon (wild, static, gift,
+             * gift egg) get the extra 1-in-500 roll. Fixed DVs, preset OTs
+             * (trades, Shuckie, the Odd Egg) and trainers' Pokemon do not. */
+            if (personalityType == PERSONALITY_RANDOM && otIdType == OT_ID_PLAYER_ID
+             && RollEncounterShiny())
+                personalityType = PERSONALITY_SHINY;
         }
         if (personalityType == PERSONALITY_SHINY && otIdType != OT_ID_RANDOM_NO_SHINY)
         {

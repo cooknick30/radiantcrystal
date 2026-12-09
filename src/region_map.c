@@ -23,6 +23,7 @@
 #include "field_specials.h"
 #include "fldeff.h"
 #include "region_map.h"
+#include "radio.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
 #include "constants/field_specials.h"
@@ -91,6 +92,7 @@ static void InitMapBasedOnPlayerLocation(void);
 static void InitMapBasedOnPlayerLocation_(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
 static u8 GetMapsecType(u16 mapSecId);
+static u8 GetCrystalFlyRegion(void);
 static u16 CorrectSpecialMapSecId_Internal(u16 mapSecId);
 static u16 GetTerraOrMarineCaveMapSecId(void);
 static void GetMarineCaveCoords(u16 *x, u16 *y);
@@ -523,8 +525,8 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
     gRegionMap = regionMap;
     gRegionMap->initStep = 0;
     gRegionMap->xOffset = xOffset;
-    gRegionMap->currentRegion = GetCurrentRegion();
     gRegionMap->mapMode = mapMode;
+    gRegionMap->currentRegion = mapMode == MAPMODE_FLY ? GetCrystalFlyRegion() : GetCurrentRegion();
     gRegionMap->inputCallback = ProcessRegionMapInput_Full;
 
     for (i = 0; i < 4; i++)
@@ -1083,6 +1085,35 @@ static void InitMapBasedOnPlayerLocation(void)
         }
     }
 
+    // Kanto's sections have no squares in gRegionMapEntries: find the
+    // player's section on the map shown, else start on the Indigo Plateau.
+    if (gRegionMap->currentRegion == REGION_KANTO)
+    {
+        u16 mapSecId = GetCurrentRegionMapSectionId();
+        s16 x, y;
+        bool8 found = FALSE;
+
+        if (GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, REGION_KANTO, FALSE) != mapSecId)
+        {
+            for (i = 0; i < 2 && !found; i++)
+            {
+                for (y = 0; y < MAP_HEIGHT && !found; y++)
+                {
+                    for (x = 0; x < MAP_WIDTH && !found; x++)
+                    {
+                        if (GetMapSecIdAt(x, y, REGION_KANTO, FALSE) == mapSecId)
+                        {
+                            gRegionMap->cursorPosX = x;
+                            gRegionMap->cursorPosY = y;
+                            found = TRUE;
+                        }
+                    }
+                }
+                mapSecId = MAPSEC_INDIGO_PLATEAU;
+            }
+        }
+    }
+
     gRegionMap->primaryMapSecId = GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, gRegionMap->currentRegion, FALSE);
     gRegionMap->secondaryMapSecId = GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, gRegionMap->currentRegion, TRUE);
 }
@@ -1262,9 +1293,74 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     gRegionMap->cursorPosY = gRegionMapEntries[gRegionMap->primaryMapSecId].y + y;
 }
 
+
+// Crystal's fly points (data/maps/flypoints.asm): the town map square, the
+// flag its map's callback sets on arrival (ENGINE_FLYPOINT_*; the first five
+// share Emerald's FLAG_VISITED_* numbers, see porting/crystal_port/gen_flags.py)
+// and where the player lands (Crystal's spawn point). Crystal's Rock Tunnel
+// fly point is left out: no script in Crystal ever sets its flag.
+static const struct {
+    u8 mapSecId;
+    u8 healLocation;
+    u16 flag;
+} sCrystalFlyPoints[] = {
+    {MAPSEC_NEW_BARK_TOWN,    HEAL_LOCATION_NEW_BARK_TOWN,       FLAG_VISITED_NEW_BARK_TOWN},
+    {MAPSEC_CHERRYGROVE_CITY, HEAL_LOCATION_CHERRYGROVE_CITY,    FLAG_VISITED_CHERRYGROVE_CITY},
+    {MAPSEC_VIOLET_CITY,      HEAL_LOCATION_VIOLET_CITY,         FLAG_VISITED_VIOLET_CITY},
+    {MAPSEC_AZALEA_TOWN,      HEAL_LOCATION_AZALEA_TOWN,         FLAG_VISITED_AZALEA_TOWN},
+    {MAPSEC_GOLDENROD_CITY,   HEAL_LOCATION_GOLDENROD_CITY,      FLAG_VISITED_GOLDENROD_CITY},
+    {MAPSEC_ECRUTEAK_CITY,    HEAL_LOCATION_ECRUTEAK_CITY,       FLAG_ENGINE_FLYPOINT_ECRUTEAK},
+    {MAPSEC_OLIVINE_CITY,     HEAL_LOCATION_OLIVINE_CITY,        FLAG_ENGINE_FLYPOINT_OLIVINE},
+    {MAPSEC_CIANWOOD_CITY,    HEAL_LOCATION_CIANWOOD_CITY,       FLAG_ENGINE_FLYPOINT_CIANWOOD},
+    {MAPSEC_MAHOGANY_TOWN,    HEAL_LOCATION_MAHOGANY_TOWN,       FLAG_ENGINE_FLYPOINT_MAHOGANY},
+    {MAPSEC_LAKE_OF_RAGE,     HEAL_LOCATION_LAKE_OF_RAGE,        FLAG_ENGINE_FLYPOINT_LAKE_OF_RAGE},
+    {MAPSEC_BLACKTHORN_CITY,  HEAL_LOCATION_BLACKTHORN_CITY,     FLAG_ENGINE_FLYPOINT_BLACKTHORN},
+    {MAPSEC_SILVER_CAVE,      HEAL_LOCATION_SILVER_CAVE_OUTSIDE, FLAG_ENGINE_FLYPOINT_SILVER_CAVE},
+    {MAPSEC_PALLET_TOWN,      HEAL_LOCATION_PALLET_TOWN,         FLAG_ENGINE_FLYPOINT_PALLET},
+    {MAPSEC_VIRIDIAN_CITY,    HEAL_LOCATION_VIRIDIAN_CITY,       FLAG_ENGINE_FLYPOINT_VIRIDIAN},
+    {MAPSEC_PEWTER_CITY,      HEAL_LOCATION_PEWTER_CITY,         FLAG_ENGINE_FLYPOINT_PEWTER},
+    {MAPSEC_CERULEAN_CITY,    HEAL_LOCATION_CERULEAN_CITY,       FLAG_ENGINE_FLYPOINT_CERULEAN},
+    {MAPSEC_VERMILION_CITY,   HEAL_LOCATION_VERMILION_CITY,      FLAG_ENGINE_FLYPOINT_VERMILION},
+    {MAPSEC_LAVENDER_TOWN,    HEAL_LOCATION_LAVENDER_TOWN,       FLAG_ENGINE_FLYPOINT_LAVENDER},
+    {MAPSEC_CELADON_CITY,     HEAL_LOCATION_CELADON_CITY,        FLAG_ENGINE_FLYPOINT_CELADON},
+    {MAPSEC_SAFFRON_CITY,     HEAL_LOCATION_SAFFRON_CITY,        FLAG_ENGINE_FLYPOINT_SAFFRON},
+    {MAPSEC_FUCHSIA_CITY,     HEAL_LOCATION_FUCHSIA_CITY,        FLAG_ENGINE_FLYPOINT_FUCHSIA},
+    {MAPSEC_CINNABAR_ISLAND,  HEAL_LOCATION_CINNABAR_ISLAND,     FLAG_ENGINE_FLYPOINT_CINNABAR},
+    {MAPSEC_INDIGO_PLATEAU,   HEAL_LOCATION_ROUTE_23,            FLAG_ENGINE_FLYPOINT_INDIGO_PLATEAU},
+};
+
+static s32 GetCrystalFlyPoint(u16 mapSecId)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sCrystalFlyPoints); i++)
+    {
+        if (sCrystalFlyPoints[i].mapSecId == mapSecId)
+            return i;
+    }
+    return -1;
+}
+
+// Crystal's FlyMap: the Kanto map once the Indigo Plateau has been visited,
+// when the player stands on a Kanto landmark (Routes 26-28, Tohjo Falls and
+// Victory Road included, as Radio_GetRegion knows them); the Johto map otherwise.
+static u8 GetCrystalFlyRegion(void)
+{
+    if (Radio_GetRegion() == REGION_KANTO && FlagGet(FLAG_ENGINE_FLYPOINT_INDIGO_PLATEAU))
+        return REGION_KANTO;
+    return REGION_JOHTO;
+}
+
 static u8 GetMapsecType(u16 mapSecId)
 {
     u8 mapSecStatus = MAPSECTYPE_NONE;
+    s32 flyPoint = GetCrystalFlyPoint(mapSecId);
+
+    if (flyPoint >= 0)
+        return FlagGet(sCrystalFlyPoints[flyPoint].flag) ? MAPSECTYPE_VISITED : MAPSECTYPE_NOT_VISITED;
+    // Only Crystal's fly points can be flown to
+    if (gRegionMap != NULL && gRegionMap->mapMode == MAPMODE_FLY)
+        return mapSecId == MAPSEC_NONE ? MAPSECTYPE_NONE : MAPSECTYPE_ROUTE;
 
     // ensure no landmark sound on any map besides fly map
     if (mapSecId != MAPSEC_NONE)
@@ -2120,7 +2216,11 @@ static void CB_ExitFlyMap(void)
             FreeRegionMapResources();
             if (sFlyMap->choseFlyLocation)
             {
-                switch (sFlyMap->regionMap.primaryMapSecId)
+                s32 flyPoint = GetCrystalFlyPoint(sFlyMap->regionMap.primaryMapSecId);
+
+                if (flyPoint >= 0)
+                    SetWarpDestinationToHealLocation(sCrystalFlyPoints[flyPoint].healLocation);
+                else switch (sFlyMap->regionMap.primaryMapSecId)
                 {
                     case MAPSEC_SOUTHERN_ISLAND:
                         SetWarpDestinationToHealLocation(HEAL_LOCATION_SOUTHERN_ISLAND_EXTERIOR);

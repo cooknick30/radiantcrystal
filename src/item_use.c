@@ -210,6 +210,7 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
     PlayerGetDestCoords(&coordsX, &coordsY);
     behavior = MapGridGetMetatileBehaviorAt(coordsX, coordsY);
     if (FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE
+     || (FlagGet(FLAG_ENGINE_ALWAYS_ON_BIKE) && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
      || MetatileBehavior_IsVerticalRail(behavior) == TRUE
      || MetatileBehavior_IsHorizontalRail(behavior) == TRUE
      || MetatileBehavior_IsIsolatedVerticalRail(behavior) == TRUE

@@ -21,11 +21,11 @@ static const struct {
     u16 ground;
 } sCutTreeGrounds[] = {
     {&gTileset_CrystalForestCave, 0x285, 0x288},
-    {&gTileset_CrystalJohtoAzaleaOutG2, 0x321, 0x2AB},
-    {&gTileset_CrystalJohtoAzaleaOutG9, 0x2BD, 0x2AB},
-    {&gTileset_CrystalJohtoNewBarkOutG24, 0x2FB, 0x2AB},
-    {&gTileset_CrystalJohtoNewBarkOutG26, 0x300, 0x2B7},
-    {&gTileset_CrystalJohtoVioletOutG10, 0x300, 0x2E8},
+    {&gTileset_CrystalJohtoAzaleaOutG2, 0x321, 0x2AA},
+    {&gTileset_CrystalJohtoAzaleaOutG9, 0x2BD, 0x2AA},
+    {&gTileset_CrystalJohtoNewBarkOutG24, 0x2EF, 0x2AA},
+    {&gTileset_CrystalJohtoNewBarkOutG26, 0x300, 0x2B5},
+    {&gTileset_CrystalJohtoVioletOutG10, 0x300, 0x2E7},
     {&gTileset_CrystalKantoOutG12, 0x2DD, 0x2A0},
     {&gTileset_CrystalKantoOutG17, 0x2DD, 0x2CD},
     {&gTileset_CrystalKantoOutG18, 0x2DD, 0x2CD},

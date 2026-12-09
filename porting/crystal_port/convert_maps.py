@@ -746,7 +746,7 @@ class TilesetBuilder:
                                              ' ' + q[1] if q[1] != ts['name'] or origin else '', origin))
         self.stats[name] = dict(stats, metatiles=len(order), gba_art=ctx.covered)
 
-        self._register(name, camel)
+        self._register(name, camel, stored='Out' in str(label))
         return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
                     base=ts['name'], nbase=len(keys), old_variants=old_variants, ids=ids,
                     metatiles=len(order), tiles=stats['tiles'])
@@ -1168,33 +1168,49 @@ class TilesetBuilder:
         self._bv = vals
         return vals
 
-    def _register(self, name, camel):
+    def _register(self, name, camel, stored=False):
+        """Adds the tileset to the engine's tables. An outdoor tileset
+        (stored) keeps its tile art uncompressed in the ROM with its size in
+        the header: the game loads it in the middle of a step when the player
+        walks onto the next map, and unpacking it there held the step up."""
         r = self.repo
         d = f'data/tilesets/secondary/{name}'
         gfx = r.p('data/tilesets/graphics.inc')
         text = open(gfx).read()
+        packed = f'gTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp.lz"\n'
+        plain = f'gTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp"\ngTilesetTilesEnd_{camel}::\n'
+        tiles = plain if stored else packed
         if f'gTilesetTiles_{camel}::' not in text:
             pal_lines = ''.join(f'\t.incbin "data/tilesets/primary/general/palettes/{i:02d}.gbapal"\n' for i in range(7))
             pal_lines += ''.join(f'\t.incbin "{d}/palettes/{i:02d}.gbapal"\n' for i in range(7, 13))
-            add = (f'\n\t.align 2\ngTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp.lz"\n'
+            add = (f'\n\t.align 2\n{tiles}'
                    f'\n\t.align 2\ngTilesetPalettes_{camel}::\n{pal_lines}')
             open(gfx, 'a').write(add)
+        elif tiles not in text:
+            open(gfx, 'w').write(text.replace(plain if not stored else packed, tiles))
         mt = r.p('data/tilesets/metatiles.inc')
         text = open(mt).read()
         if f'gMetatiles_{camel}::' not in text:
-            open(mt, 'a').write(f'\n\t.align 1\ngMetatiles_{camel}::\n\t.incbin "{d}/metatiles.bin"\n'
+            open(mt, 'a').write(f'\n\t.align 2\ngMetatiles_{camel}::\n\t.incbin "{d}/metatiles.bin"\n'
                                 f'\n\t.align 1\ngMetatileAttributes_{camel}::\n\t.incbin "{d}/metatile_attributes.bin"\n')
         hd = r.p('data/tilesets/headers.inc')
         text = open(hd).read()
+        packed = (f'gTileset_{camel}::\n\t.byte TRUE @ is compressed\n'
+                  f'\t.byte TRUE @ is secondary tileset\n\t.2byte 0 @ padding\n')
+        plain = (f'gTileset_{camel}::\n\t.byte FALSE @ is compressed\n'
+                 f'\t.byte TRUE @ is secondary tileset\n'
+                 f'\t.2byte gTilesetTilesEnd_{camel} - gTilesetTiles_{camel} @ size of the tile art\n')
+        head = plain if stored else packed
         if f'gTileset_{camel}::' not in text:
             if not text.endswith('\n'):
                 text += '\n'
-            text += (f'\n\t.align 2\ngTileset_{camel}::\n\t.byte TRUE @ is compressed\n'
-                     f'\t.byte TRUE @ is secondary tileset\n\t.2byte 0 @ padding\n'
+            text += (f'\n\t.align 2\n{head}'
                      f'\t.4byte gTilesetTiles_{camel}\n\t.4byte gTilesetPalettes_{camel}\n'
                      f'\t.4byte gMetatiles_{camel}\n\t.4byte gMetatileAttributes_{camel}\n'
                      f'\t.4byte NULL @ animation callback\n\t.4byte NULL @ palette overrides\n')
             open(hd, 'w').write(text)
+        elif head not in text:
+            open(hd, 'w').write(text.replace(plain if not stored else packed, head))
 
 
 # ---------------------------------------------------------------------------

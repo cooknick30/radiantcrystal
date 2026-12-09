@@ -36,6 +36,11 @@ static void IntrDummy(void);
 // V-blank handler keeps the screen as it is, so that the parts are not shown
 // one or two frames apart. WaitForVBlank clears it at the end of the frame.
 EWRAM_DATA bool8 gHoldVBlankTransfers = FALSE;
+// While this is set, gLocalTime is kept as it is (rtc.c). The step onto the
+// next map reads the clock once and would read it twice more (for the cry
+// heard on the map and for the colours of the time of day) while the step
+// waits.
+EWRAM_DATA bool8 gLocalTimeJustRead = FALSE;
 
 const u8 gGameVersion = GAME_VERSION;
 

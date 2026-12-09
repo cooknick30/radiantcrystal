@@ -967,9 +967,9 @@ gTileset_RecoloredAzaleaGym::
 
 	.align 2
 gTileset_CrystalJohtoVioletOutG4::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoVioletOutG4 - gTilesetTiles_CrystalJohtoVioletOutG4 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoVioletOutG4
 	.4byte gTilesetPalettes_CrystalJohtoVioletOutG4
 	.4byte gMetatiles_CrystalJohtoVioletOutG4
@@ -979,9 +979,9 @@ gTileset_CrystalJohtoVioletOutG4::
 
 	.align 2
 gTileset_CrystalJohtoVioletOutG10::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoVioletOutG10 - gTilesetTiles_CrystalJohtoVioletOutG10 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoVioletOutG10
 	.4byte gTilesetPalettes_CrystalJohtoVioletOutG10
 	.4byte gMetatiles_CrystalJohtoVioletOutG10
@@ -991,9 +991,9 @@ gTileset_CrystalJohtoVioletOutG10::
 
 	.align 2
 gTileset_CrystalJohtoOlivineOutG1::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoOlivineOutG1 - gTilesetTiles_CrystalJohtoOlivineOutG1 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoOlivineOutG1
 	.4byte gTilesetPalettes_CrystalJohtoOlivineOutG1
 	.4byte gMetatiles_CrystalJohtoOlivineOutG1
@@ -1807,9 +1807,9 @@ gTileset_CrystalLighthouseCave::
 
 	.align 2
 gTileset_CrystalPortOutG15::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalPortOutG15 - gTilesetTiles_CrystalPortOutG15 @ size of the tile art
 	.4byte gTilesetTiles_CrystalPortOutG15
 	.4byte gTilesetPalettes_CrystalPortOutG15
 	.4byte gMetatiles_CrystalPortOutG15
@@ -1831,9 +1831,9 @@ gTileset_CrystalUndergroundIn::
 
 	.align 2
 gTileset_CrystalJohtoOlivineOutG22::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoOlivineOutG22 - gTilesetTiles_CrystalJohtoOlivineOutG22 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoOlivineOutG22
 	.4byte gTilesetPalettes_CrystalJohtoOlivineOutG22
 	.4byte gMetatiles_CrystalJohtoOlivineOutG22
@@ -1855,9 +1855,9 @@ gTileset_CrystalDarkCaveCave::
 
 	.align 2
 gTileset_CrystalBattleTowerOutsideOutG22::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalBattleTowerOutsideOutG22 - gTilesetTiles_CrystalBattleTowerOutsideOutG22 @ size of the tile art
 	.4byte gTilesetTiles_CrystalBattleTowerOutsideOutG22
 	.4byte gTilesetPalettes_CrystalBattleTowerOutsideOutG22
 	.4byte gMetatiles_CrystalBattleTowerOutsideOutG22
@@ -1867,9 +1867,9 @@ gTileset_CrystalBattleTowerOutsideOutG22::
 
 	.align 2
 gTileset_CrystalJohtoNewBarkOutG24::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoNewBarkOutG24 - gTilesetTiles_CrystalJohtoNewBarkOutG24 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoNewBarkOutG24
 	.4byte gTilesetPalettes_CrystalJohtoNewBarkOutG24
 	.4byte gMetatiles_CrystalJohtoNewBarkOutG24
@@ -1879,9 +1879,9 @@ gTileset_CrystalJohtoNewBarkOutG24::
 
 	.align 2
 gTileset_CrystalJohtoNewBarkOutG26::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoNewBarkOutG26 - gTilesetTiles_CrystalJohtoNewBarkOutG26 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoNewBarkOutG26
 	.4byte gTilesetPalettes_CrystalJohtoNewBarkOutG26
 	.4byte gMetatiles_CrystalJohtoNewBarkOutG26
@@ -1891,9 +1891,9 @@ gTileset_CrystalJohtoNewBarkOutG26::
 
 	.align 2
 gTileset_CrystalJohtoModernAzaleaOutG8::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoModernAzaleaOutG8 - gTilesetTiles_CrystalJohtoModernAzaleaOutG8 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoModernAzaleaOutG8
 	.4byte gTilesetPalettes_CrystalJohtoModernAzaleaOutG8
 	.4byte gMetatiles_CrystalJohtoModernAzaleaOutG8
@@ -1903,9 +1903,9 @@ gTileset_CrystalJohtoModernAzaleaOutG8::
 
 	.align 2
 gTileset_CrystalJohtoModernGoldenrodOutG11::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoModernGoldenrodOutG11 - gTilesetTiles_CrystalJohtoModernGoldenrodOutG11 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoModernGoldenrodOutG11
 	.4byte gTilesetPalettes_CrystalJohtoModernGoldenrodOutG11
 	.4byte gMetatiles_CrystalJohtoModernGoldenrodOutG11
@@ -1915,9 +1915,9 @@ gTileset_CrystalJohtoModernGoldenrodOutG11::
 
 	.align 2
 gTileset_CrystalJohtoAzaleaOutG5::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoAzaleaOutG5 - gTilesetTiles_CrystalJohtoAzaleaOutG5 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoAzaleaOutG5
 	.4byte gTilesetPalettes_CrystalJohtoAzaleaOutG5
 	.4byte gMetatiles_CrystalJohtoAzaleaOutG5
@@ -1927,9 +1927,9 @@ gTileset_CrystalJohtoAzaleaOutG5::
 
 	.align 2
 gTileset_CrystalParkOutG3::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalParkOutG3 - gTilesetTiles_CrystalParkOutG3 @ size of the tile art
 	.4byte gTilesetTiles_CrystalParkOutG3
 	.4byte gTilesetPalettes_CrystalParkOutG3
 	.4byte gMetatiles_CrystalParkOutG3
@@ -1951,9 +1951,9 @@ gTileset_CrystalRadioTowerIn::
 
 	.align 2
 gTileset_CrystalJohtoOutG3::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoOutG3 - gTilesetTiles_CrystalJohtoOutG3 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoOutG3
 	.4byte gTilesetPalettes_CrystalJohtoOutG3
 	.4byte gMetatiles_CrystalJohtoOutG3
@@ -2006,7 +2006,7 @@ gTileset_CrystalForestCave::
 	.4byte gTilesetPalettes_CrystalForestCave
 	.4byte gMetatiles_CrystalForestCave
 	.4byte gMetatileAttributes_CrystalForestCave
-	.4byte NULL @ animation callback
+	.4byte InitTilesetAnim_CrystalForestCave @ animation callback
 	.4byte NULL @ palette overrides
 
 	.align 2
@@ -2155,9 +2155,9 @@ gTileset_CrystalEliteFourRoomCave::
 
 	.align 2
 gTileset_CrystalJohtoAzaleaOutG2::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoAzaleaOutG2 - gTilesetTiles_CrystalJohtoAzaleaOutG2 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoAzaleaOutG2
 	.4byte gTilesetPalettes_CrystalJohtoAzaleaOutG2
 	.4byte gMetatiles_CrystalJohtoAzaleaOutG2
@@ -2167,9 +2167,9 @@ gTileset_CrystalJohtoAzaleaOutG2::
 
 	.align 2
 gTileset_CrystalJohtoAzaleaOutG9::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalJohtoAzaleaOutG9 - gTilesetTiles_CrystalJohtoAzaleaOutG9 @ size of the tile art
 	.4byte gTilesetTiles_CrystalJohtoAzaleaOutG9
 	.4byte gTilesetPalettes_CrystalJohtoAzaleaOutG9
 	.4byte gMetatiles_CrystalJohtoAzaleaOutG9
@@ -2215,9 +2215,9 @@ gTileset_CrystalJohtoCave::
 
 	.align 2
 gTileset_CrystalTowerOutG15::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalTowerOutG15 - gTilesetTiles_CrystalTowerOutG15 @ size of the tile art
 	.4byte gTilesetTiles_CrystalTowerOutG15
 	.4byte gTilesetPalettes_CrystalTowerOutG15
 	.4byte gMetatiles_CrystalTowerOutG15
@@ -2227,9 +2227,9 @@ gTileset_CrystalTowerOutG15::
 
 	.align 2
 gTileset_CrystalKantoOutG19::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG19 - gTilesetTiles_CrystalKantoOutG19 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG19
 	.4byte gTilesetPalettes_CrystalKantoOutG19
 	.4byte gMetatiles_CrystalKantoOutG19
@@ -2275,9 +2275,9 @@ gTileset_CrystalBattleTowerInsideIn::
 
 	.align 2
 gTileset_CrystalKantoOutG12::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG12 - gTilesetTiles_CrystalKantoOutG12 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG12
 	.4byte gTilesetPalettes_CrystalKantoOutG12
 	.4byte gMetatiles_CrystalKantoOutG12
@@ -2287,9 +2287,9 @@ gTileset_CrystalKantoOutG12::
 
 	.align 2
 gTileset_CrystalKantoOutG25::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG25 - gTilesetTiles_CrystalKantoOutG25 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG25
 	.4byte gTilesetPalettes_CrystalKantoOutG25
 	.4byte gMetatiles_CrystalKantoOutG25
@@ -2299,9 +2299,9 @@ gTileset_CrystalKantoOutG25::
 
 	.align 2
 gTileset_CrystalKantoOutG21::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG21 - gTilesetTiles_CrystalKantoOutG21 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG21
 	.4byte gTilesetPalettes_CrystalKantoOutG21
 	.4byte gMetatiles_CrystalKantoOutG21
@@ -2311,9 +2311,9 @@ gTileset_CrystalKantoOutG21::
 
 	.align 2
 gTileset_CrystalKantoOutG18::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG18 - gTilesetTiles_CrystalKantoOutG18 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG18
 	.4byte gTilesetPalettes_CrystalKantoOutG18
 	.4byte gMetatiles_CrystalKantoOutG18
@@ -2323,9 +2323,9 @@ gTileset_CrystalKantoOutG18::
 
 	.align 2
 gTileset_CrystalKantoOutG7::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG7 - gTilesetTiles_CrystalKantoOutG7 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG7
 	.4byte gTilesetPalettes_CrystalKantoOutG7
 	.4byte gMetatiles_CrystalKantoOutG7
@@ -2359,9 +2359,9 @@ gTileset_CrystalMansionIn::
 
 	.align 2
 gTileset_CrystalKantoOutG17::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG17 - gTilesetTiles_CrystalKantoOutG17 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG17
 	.4byte gTilesetPalettes_CrystalKantoOutG17
 	.4byte gMetatiles_CrystalKantoOutG17
@@ -2371,9 +2371,9 @@ gTileset_CrystalKantoOutG17::
 
 	.align 2
 gTileset_CrystalKantoOutG6::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG6 - gTilesetTiles_CrystalKantoOutG6 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG6
 	.4byte gTilesetPalettes_CrystalKantoOutG6
 	.4byte gMetatiles_CrystalKantoOutG6
@@ -2395,9 +2395,9 @@ gTileset_CrystalCaveIn::
 
 	.align 2
 gTileset_CrystalKantoOutG13::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG13 - gTilesetTiles_CrystalKantoOutG13 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG13
 	.4byte gTilesetPalettes_CrystalKantoOutG13
 	.4byte gMetatiles_CrystalKantoOutG13
@@ -2407,9 +2407,9 @@ gTileset_CrystalKantoOutG13::
 
 	.align 2
 gTileset_CrystalKantoOutG23::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG23 - gTilesetTiles_CrystalKantoOutG23 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG23
 	.4byte gTilesetPalettes_CrystalKantoOutG23
 	.4byte gMetatiles_CrystalKantoOutG23
@@ -2419,9 +2419,9 @@ gTileset_CrystalKantoOutG23::
 
 	.align 2
 gTileset_CrystalKantoOutG16::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG16 - gTilesetTiles_CrystalKantoOutG16 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG16
 	.4byte gTilesetPalettes_CrystalKantoOutG16
 	.4byte gMetatiles_CrystalKantoOutG16
@@ -2431,9 +2431,9 @@ gTileset_CrystalKantoOutG16::
 
 	.align 2
 gTileset_CrystalKantoOutG14::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG14 - gTilesetTiles_CrystalKantoOutG14 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG14
 	.4byte gTilesetPalettes_CrystalKantoOutG14
 	.4byte gMetatiles_CrystalKantoOutG14
@@ -2443,9 +2443,9 @@ gTileset_CrystalKantoOutG14::
 
 	.align 2
 gTileset_CrystalKantoOutG15::
-	.byte TRUE @ is compressed
+	.byte FALSE @ is compressed
 	.byte TRUE @ is secondary tileset
-	.2byte 0 @ padding
+	.2byte gTilesetTilesEnd_CrystalKantoOutG15 - gTilesetTiles_CrystalKantoOutG15 @ size of the tile art
 	.4byte gTilesetTiles_CrystalKantoOutG15
 	.4byte gTilesetPalettes_CrystalKantoOutG15
 	.4byte gMetatiles_CrystalKantoOutG15

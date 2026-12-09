@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "rtc.h"
+#include "main.h"
 #include "string_util.h"
 #include "text.h"
 #include "util.h"
@@ -307,14 +308,20 @@ void RtcCalcTimeDifference(struct SiiRtcInfo *rtc, struct Time *result, struct T
     }
 }
 
+// Reading the clock takes a tenth of a frame: not while gLocalTimeJustRead
+// is set (main.c).
 void RtcCalcLocalTime(void)
 {
+    if (gLocalTimeJustRead)
+        return;
     RtcGetInfo(&sRtc);
     RtcCalcTimeDifference(&sRtc, &gLocalTime, &gSaveBlock2Ptr->localTimeOffset);
 }
 
 void RtcCalcLocalTimeFast(void)
 {
+    if (gLocalTimeJustRead)
+        return;
     RtcGetInfoFast(&sRtc);
     RtcCalcTimeDifference(&sRtc, &gLocalTime, &gSaveBlock2Ptr->localTimeOffset);
 }

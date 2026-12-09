@@ -101,27 +101,156 @@ void DrawWholeMapView(void)
     sFieldCameraOffset.copyBGToVRAM = TRUE;
 }
 
+// Draws all 16 x 16 squares of the view. This runs in the middle of a step
+// when the player walks onto the next map, so it reads the map grid and
+// writes the three layers directly: the same squares DrawMetatileAt would
+// draw one by one, in a fraction of the time.
 static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLayout)
 {
-    u8 i;
-    u8 j;
-    u32 r6;
-    u8 temp;
+    int i, j;
+    int width = gBackupMapLayout.width;
+    int height = gBackupMapLayout.height;
+    const u16 *primaryMetatiles = mapLayout->primaryTileset->metatiles;
+    const u16 *primaryAttributes = mapLayout->primaryTileset->metatileAttributes;
+    const u16 *secondaryMetatiles = mapLayout->secondaryTileset->metatiles;
+    const u16 *secondaryAttributes = mapLayout->secondaryTileset->metatileAttributes;
+    u16 *bottom = gBGTilemapBuffers3;
+    u16 *middle = gBGTilemapBuffers1;
+    u16 *top = gBGTilemapBuffers2;
+    u32 xTileOffset = sFieldCameraOffset.xTileOffset;
+    u32 yTileOffset = sFieldCameraOffset.yTileOffset;
+    const u16 *border = NULL;
+    // whether everything lies on word boundaries (the layers always do; the
+    // art of a tileset built by another tool may not)
+    bool32 wordsOk = ((((u32)primaryMetatiles | (u32)secondaryMetatiles | (u32)bottom | (u32)middle | (u32)top) & 3) == 0
+                      && (xTileOffset & 1) == 0);
 
-    for (i = 0; i < 32; i += 2)
+    if (gMapHeader.mapLayout->borderWidth == 2 && gMapHeader.mapLayout->borderHeight == 2)
+        border = gMapHeader.mapLayout->border;
+    for (i = 0; i < 16; i++)
     {
-        temp = sFieldCameraOffset.yTileOffset + i;
-        if (temp >= 32)
-            temp -= 32;
-        r6 = temp * 32;
-        for (j = 0; j < 32; j += 2)
+        int mapY = y + i;
+        u32 rowOffset = ((yTileOffset + i * 2) & 31) * 32;
+        const u16 *row = NULL;
+
+        if (mapY >= 0 && mapY < height)
+            row = &gBackupMapLayout.map[mapY * width];
+        for (j = 0; j < 16; j++)
         {
-            temp = sFieldCameraOffset.xTileOffset + j;
-            if (temp >= 32)
-                temp -= 32;
-            DrawMetatileAt(mapLayout, r6 + temp, x + j / 2, y + i / 2);
+            int mapX = x + j;
+            u32 metatileId;
+            u32 offset = rowOffset + ((xTileOffset + j * 2) & 31);
+            const u16 *metatiles;
+            u32 layerType;
+
+            if (row != NULL && mapX >= 0 && mapX < width && row[mapX] != METATILE_ID_UNDEFINED)
+                metatileId = row[mapX] & METATILE_ID_MASK;
+            else if (border != NULL)    // the border block, two squares by two (it starts at the map's corner, 7 squares in)
+                metatileId = border[((mapX + 1) & 1) + ((mapY + 1) & 1) * 2] & METATILE_ID_MASK;
+            else
+                metatileId = MapGridGetMetatileIdAt(mapX, mapY);    // a border block of another size
+
+            if (metatileId < NUM_METATILES_IN_PRIMARY)
+            {
+                metatiles = primaryMetatiles + metatileId * 8;
+                layerType = primaryAttributes[metatileId];
+            }
+            else
+            {
+                metatiles = secondaryMetatiles + (metatileId - NUM_METATILES_IN_PRIMARY) * 8;
+                layerType = secondaryAttributes[metatileId - NUM_METATILES_IN_PRIMARY];
+            }
+            layerType = (layerType & METATILE_ELEVATION_MASK) >> METATILE_ELEVATION_SHIFT;
+
+            // As DrawMetatile. The two tiles of a row lie side by side in
+            // the art and on the layers, so they go as one word.
+            if (wordsOk)
+            {
+                const u32 *art = (const u32 *)metatiles;
+                u32 *b = (u32 *)&bottom[offset];
+                u32 *m = (u32 *)&middle[offset];
+                u32 *t = (u32 *)&top[offset];
+
+                switch (layerType)
+                {
+                case 2:
+                    b[0] = art[0];
+                    b[0x10] = art[1];
+                    m[0] = 0;
+                    m[0x10] = 0;
+                    t[0] = art[2];
+                    t[0x10] = art[3];
+                    break;
+                case 1:
+                    b[0] = art[0];
+                    b[0x10] = art[1];
+                    m[0] = art[2];
+                    m[0x10] = art[3];
+                    t[0] = 0;
+                    t[0x10] = 0;
+                    break;
+                case 0:
+                    b[0] = 0x30143014;
+                    b[0x10] = 0x30143014;
+                    m[0] = art[0];
+                    m[0x10] = art[1];
+                    t[0] = art[2];
+                    t[0x10] = art[3];
+                    break;
+                }
+                continue;
+            }
+            switch (layerType)
+
+            {
+            case 2:
+                bottom[offset] = metatiles[0];
+                bottom[offset + 1] = metatiles[1];
+                bottom[offset + 0x20] = metatiles[2];
+                bottom[offset + 0x21] = metatiles[3];
+                middle[offset] = 0;
+                middle[offset + 1] = 0;
+                middle[offset + 0x20] = 0;
+                middle[offset + 0x21] = 0;
+                top[offset] = metatiles[4];
+                top[offset + 1] = metatiles[5];
+                top[offset + 0x20] = metatiles[6];
+                top[offset + 0x21] = metatiles[7];
+                break;
+            case 1:
+                bottom[offset] = metatiles[0];
+                bottom[offset + 1] = metatiles[1];
+                bottom[offset + 0x20] = metatiles[2];
+                bottom[offset + 0x21] = metatiles[3];
+                middle[offset] = metatiles[4];
+                middle[offset + 1] = metatiles[5];
+                middle[offset + 0x20] = metatiles[6];
+                middle[offset + 0x21] = metatiles[7];
+                top[offset] = 0;
+                top[offset + 1] = 0;
+                top[offset + 0x20] = 0;
+                top[offset + 0x21] = 0;
+                break;
+            case 0:
+                bottom[offset] = 0x3014;
+                bottom[offset + 1] = 0x3014;
+                bottom[offset + 0x20] = 0x3014;
+                bottom[offset + 0x21] = 0x3014;
+                middle[offset] = metatiles[0];
+                middle[offset + 1] = metatiles[1];
+                middle[offset + 0x20] = metatiles[2];
+                middle[offset + 0x21] = metatiles[3];
+                top[offset] = metatiles[4];
+                top[offset + 1] = metatiles[5];
+                top[offset + 0x20] = metatiles[6];
+                top[offset + 0x21] = metatiles[7];
+                break;
+            }
         }
     }
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(2);
+    ScheduleBgCopyTilemapToVram(3);
 }
 
 static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
@@ -368,6 +497,8 @@ void CameraUpdate(void)
     int movementSpeedX;
     int movementSpeedY;
 
+    // the border squares left over from walking onto this map, a few rows a frame
+    FillMoreMapBorders();
     if (gFieldCamera.callback != NULL)
         gFieldCamera.callback(&gFieldCamera);
     movementSpeedX = gFieldCamera.movementSpeedX;
@@ -422,7 +553,9 @@ void CameraUpdate(void)
         // The squares already on screen were drawn with the old map's tilesets;
         // after crossing a connection they must be redrawn with the new ones.
         if (changedMap)
+        {
             DrawWholeMapView();
+        }
         else
             RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
     }

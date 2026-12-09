@@ -274,7 +274,7 @@ def register(repo, tileset, camel, after):
     add('graphics.inc', '\t.align 2\ngTilesetTiles_%s::\n\t.incbin "%s/tiles.4bpp.lz"\n\n\t.align 2\n'
         'gTilesetPalettes_%s::\n%s' % (CAMEL, sec, CAMEL, pals), 'gTilesetTiles_%s::' % CAMEL,
         'gTilesetPalettes_%s::' % after)
-    add('metatiles.inc', '\t.align 1\ngMetatiles_%s::\n\t.incbin "%s/metatiles.bin"\n\n\t.align 1\n'
+    add('metatiles.inc', '\t.align 2\ngMetatiles_%s::\n\t.incbin "%s/metatiles.bin"\n\n\t.align 1\n'
         'gMetatileAttributes_%s::\n\t.incbin "%s/metatile_attributes.bin"\n' % (CAMEL, sec, CAMEL, sec),
         'gMetatiles_%s::' % CAMEL, 'gMetatileAttributes_%s::' % after)
 

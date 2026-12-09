@@ -1861,7 +1861,8 @@ gTilesetPalettes_RecoloredAzaleaGym::
 
 	.align 2
 gTilesetTiles_CrystalJohtoVioletOutG4::
-	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g4/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoVioletOutG4::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoVioletOutG4::
@@ -1881,7 +1882,8 @@ gTilesetPalettes_CrystalJohtoVioletOutG4::
 
 	.align 2
 gTilesetTiles_CrystalJohtoVioletOutG10::
-	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_violet_out_g10/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoVioletOutG10::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoVioletOutG10::
@@ -1901,7 +1903,8 @@ gTilesetPalettes_CrystalJohtoVioletOutG10::
 
 	.align 2
 gTilesetTiles_CrystalJohtoOlivineOutG1::
-	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g1/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g1/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoOlivineOutG1::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoOlivineOutG1::
@@ -3261,7 +3264,8 @@ gTilesetPalettes_CrystalLighthouseCave::
 
 	.align 2
 gTilesetTiles_CrystalPortOutG15::
-	.incbin "data/tilesets/secondary/crystal_port_out_g15/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_port_out_g15/tiles.4bpp"
+gTilesetTilesEnd_CrystalPortOutG15::
 
 	.align 2
 gTilesetPalettes_CrystalPortOutG15::
@@ -3301,7 +3305,8 @@ gTilesetPalettes_CrystalUndergroundIn::
 
 	.align 2
 gTilesetTiles_CrystalJohtoOlivineOutG22::
-	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_olivine_out_g22/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoOlivineOutG22::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoOlivineOutG22::
@@ -3341,7 +3346,8 @@ gTilesetPalettes_CrystalDarkCaveCave::
 
 	.align 2
 gTilesetTiles_CrystalBattleTowerOutsideOutG22::
-	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_battle_tower_outside_out_g22/tiles.4bpp"
+gTilesetTilesEnd_CrystalBattleTowerOutsideOutG22::
 
 	.align 2
 gTilesetPalettes_CrystalBattleTowerOutsideOutG22::
@@ -3361,7 +3367,8 @@ gTilesetPalettes_CrystalBattleTowerOutsideOutG22::
 
 	.align 2
 gTilesetTiles_CrystalJohtoNewBarkOutG24::
-	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g24/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g24/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoNewBarkOutG24::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoNewBarkOutG24::
@@ -3381,7 +3388,8 @@ gTilesetPalettes_CrystalJohtoNewBarkOutG24::
 
 	.align 2
 gTilesetTiles_CrystalJohtoNewBarkOutG26::
-	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g26/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_new_bark_out_g26/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoNewBarkOutG26::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoNewBarkOutG26::
@@ -3401,7 +3409,8 @@ gTilesetPalettes_CrystalJohtoNewBarkOutG26::
 
 	.align 2
 gTilesetTiles_CrystalJohtoModernAzaleaOutG8::
-	.incbin "data/tilesets/secondary/crystal_johto_modern_azalea_out_g8/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_modern_azalea_out_g8/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoModernAzaleaOutG8::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoModernAzaleaOutG8::
@@ -3421,7 +3430,8 @@ gTilesetPalettes_CrystalJohtoModernAzaleaOutG8::
 
 	.align 2
 gTilesetTiles_CrystalJohtoModernGoldenrodOutG11::
-	.incbin "data/tilesets/secondary/crystal_johto_modern_goldenrod_out_g11/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_modern_goldenrod_out_g11/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoModernGoldenrodOutG11::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoModernGoldenrodOutG11::
@@ -3441,7 +3451,8 @@ gTilesetPalettes_CrystalJohtoModernGoldenrodOutG11::
 
 	.align 2
 gTilesetTiles_CrystalJohtoAzaleaOutG5::
-	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g5/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g5/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoAzaleaOutG5::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoAzaleaOutG5::
@@ -3461,7 +3472,8 @@ gTilesetPalettes_CrystalJohtoAzaleaOutG5::
 
 	.align 2
 gTilesetTiles_CrystalParkOutG3::
-	.incbin "data/tilesets/secondary/crystal_park_out_g3/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_park_out_g3/tiles.4bpp"
+gTilesetTilesEnd_CrystalParkOutG3::
 
 	.align 2
 gTilesetPalettes_CrystalParkOutG3::
@@ -3501,7 +3513,8 @@ gTilesetPalettes_CrystalRadioTowerIn::
 
 	.align 2
 gTilesetTiles_CrystalJohtoOutG3::
-	.incbin "data/tilesets/secondary/crystal_johto_out_g3/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_out_g3/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoOutG3::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoOutG3::
@@ -3841,7 +3854,8 @@ gTilesetPalettes_CrystalEliteFourRoomCave::
 
 	.align 2
 gTilesetTiles_CrystalJohtoAzaleaOutG2::
-	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g2/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g2/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoAzaleaOutG2::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoAzaleaOutG2::
@@ -3861,7 +3875,8 @@ gTilesetPalettes_CrystalJohtoAzaleaOutG2::
 
 	.align 2
 gTilesetTiles_CrystalJohtoAzaleaOutG9::
-	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g9/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_johto_azalea_out_g9/tiles.4bpp"
+gTilesetTilesEnd_CrystalJohtoAzaleaOutG9::
 
 	.align 2
 gTilesetPalettes_CrystalJohtoAzaleaOutG9::
@@ -3941,7 +3956,8 @@ gTilesetPalettes_CrystalJohtoCave::
 
 	.align 2
 gTilesetTiles_CrystalTowerOutG15::
-	.incbin "data/tilesets/secondary/crystal_tower_out_g15/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_tower_out_g15/tiles.4bpp"
+gTilesetTilesEnd_CrystalTowerOutG15::
 
 	.align 2
 gTilesetPalettes_CrystalTowerOutG15::
@@ -3961,7 +3977,8 @@ gTilesetPalettes_CrystalTowerOutG15::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG19::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g19/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g19/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG19::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG19::
@@ -4041,7 +4058,8 @@ gTilesetPalettes_CrystalBattleTowerInsideIn::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG12::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g12/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g12/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG12::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG12::
@@ -4061,7 +4079,8 @@ gTilesetPalettes_CrystalKantoOutG12::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG25::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g25/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g25/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG25::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG25::
@@ -4081,7 +4100,8 @@ gTilesetPalettes_CrystalKantoOutG25::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG21::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g21/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g21/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG21::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG21::
@@ -4101,7 +4121,8 @@ gTilesetPalettes_CrystalKantoOutG21::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG18::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g18/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g18/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG18::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG18::
@@ -4121,7 +4142,8 @@ gTilesetPalettes_CrystalKantoOutG18::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG7::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g7/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g7/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG7::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG7::
@@ -4181,7 +4203,8 @@ gTilesetPalettes_CrystalMansionIn::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG17::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g17/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g17/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG17::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG17::
@@ -4201,7 +4224,8 @@ gTilesetPalettes_CrystalKantoOutG17::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG6::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g6/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g6/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG6::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG6::
@@ -4241,7 +4265,8 @@ gTilesetPalettes_CrystalCaveIn::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG13::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g13/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g13/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG13::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG13::
@@ -4261,7 +4286,8 @@ gTilesetPalettes_CrystalKantoOutG13::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG23::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g23/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g23/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG23::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG23::
@@ -4281,7 +4307,8 @@ gTilesetPalettes_CrystalKantoOutG23::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG16::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g16/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g16/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG16::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG16::
@@ -4301,7 +4328,8 @@ gTilesetPalettes_CrystalKantoOutG16::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG14::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g14/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g14/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG14::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG14::
@@ -4321,7 +4349,8 @@ gTilesetPalettes_CrystalKantoOutG14::
 
 	.align 2
 gTilesetTiles_CrystalKantoOutG15::
-	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/tiles.4bpp.lz"
+	.incbin "data/tilesets/secondary/crystal_kanto_out_g15/tiles.4bpp"
+gTilesetTilesEnd_CrystalKantoOutG15::
 
 	.align 2
 gTilesetPalettes_CrystalKantoOutG15::

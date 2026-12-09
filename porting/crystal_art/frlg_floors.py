@@ -161,7 +161,7 @@ def register(repo, d, camel):
         % ((camel,) * 5), 'gTileset_%s::' % camel)
     add('graphics.inc', '\t.align 2\ngTilesetTiles_%s::\n\t.incbin "%s/tiles.4bpp.lz"\n\n\t.align 2\n'
         'gTilesetPalettes_%s::\n%s' % (camel, sec, camel, pals), 'gTilesetTiles_%s::' % camel)
-    add('metatiles.inc', '\t.align 1\ngMetatiles_%s::\n\t.incbin "%s/metatiles.bin"\n\n\t.align 1\n'
+    add('metatiles.inc', '\t.align 2\ngMetatiles_%s::\n\t.incbin "%s/metatiles.bin"\n\n\t.align 1\n'
         'gMetatileAttributes_%s::\n\t.incbin "%s/metatile_attributes.bin"\n' % (camel, sec, camel, sec),
         'gMetatiles_%s::' % camel)
 

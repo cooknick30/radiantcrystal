@@ -45,6 +45,7 @@ static void TilesetAnim_PokemonDayCare(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
 static void TilesetAnim_NationalPark(u16);
+static void TilesetAnim_CrystalForestCave(u16);
 static void QueueAnimTiles_General_WaterFast(u16);
 static void QueueAnimTiles_General_Water(u16);
 static void QueueAnimTiles_General_Flower(u16);
@@ -952,6 +953,29 @@ void InitTilesetAnim_NationalPark(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 960;
     sSecondaryTilesetAnimCallback = TilesetAnim_NationalPark;
+}
+
+// Ilex Forest: the tall trees sway. Every tile that moves has a tile of its
+// own in one block of the forest's tileset (porting/crystal_art/ilex_sway.py),
+// and a frame is that whole block.
+#include "data/ilex_tree_sway.h"
+
+void InitTilesetAnim_CrystalForestCave(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = ILEX_SWAY_STEPS * ILEX_SWAY_STEP_FRAMES;
+    sSecondaryTilesetAnimCallback = TilesetAnim_CrystalForestCave;
+}
+
+static void TilesetAnim_CrystalForestCave(u16 timer)
+{
+    u32 step = timer / ILEX_SWAY_STEP_FRAMES;
+
+    if (timer % ILEX_SWAY_STEP_FRAMES != 0)
+        return;
+    AppendTilesetAnimToBuffer(sIlexSwayFrames[sIlexSwaySteps[step]],
+                              (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(ILEX_SWAY_FIRST_TILE)),
+                              ILEX_SWAY_TILES * TILE_SIZE_4BPP);
 }
 
 static void TilesetAnim_Rustboro(u16 timer)

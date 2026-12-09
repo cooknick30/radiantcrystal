@@ -456,6 +456,18 @@ PAD = 6   # even, so row and column parity are kept
 FAR_X, FAR_Y = 7, 6   # how far past a map's edge the screen can show (fieldmap.c: FillBordersOfNearestMaps)
 
 
+# Towns above which the game draws another map's border block in place of
+# their own (fieldmap.c, sFillerAbove: keep the two lists the same): layout ->
+# the layout whose border block shows straight above it. Their own border is
+# sea, and it lay behind the trees and houses of their top row.
+FILLER_ABOVE = {
+    'LAYOUT_CHERRYGROVE_CITY': 'LAYOUT_ROUTE30',
+    'LAYOUT_GOLDENROD_CITY': 'LAYOUT_ROUTE35',
+    'LAYOUT_OLIVINE_CITY': 'LAYOUT_ROUTE_39',
+    'LAYOUT_VERMILION_CITY': 'LAYOUT_ROUTE_6',
+}
+
+
 class BorderQuad(int):
     """A border-block square in a padded grid. It compares and hashes as its
     quadrant index; choosers can tell it from a real map square (art drawn on
@@ -519,6 +531,15 @@ class EdgeContext:
         out = crystal_art.Field([BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0
                                  for x in range(-PAD, W + PAD)] for y in range(-PAD, H + PAD))
         out.pad = PAD
+        lender = self.grids.get(FILLER_ABOVE.get(lay_id), (None, None, None))
+        if border and lender[1]:
+            for y in range(-PAD, 0):
+                for x in range(W):
+                    q = lender[1][(y + 8) & 1][(x + 8) & 1]
+                    if base_of(lender[2]) != base_of(ts):
+                        q = self.same(base_of(lender[2]), base_of(ts), q) if self.same else None
+                    if q is not None:
+                        out[y + PAD][x + PAD] = BorderQuad(q)
         for d, off, other in self.conns.get(lay_id, []):
             og, _, ots = self.grids.get(other, (None, None, None))
             if not og:
@@ -725,7 +746,7 @@ class TilesetBuilder:
                                              ' ' + q[1] if q[1] != ts['name'] or origin else '', origin))
         self.stats[name] = dict(stats, metatiles=len(order), gba_art=ctx.covered)
 
-        self._register(name, camel)
+        self._register(name, camel, stored='Out' in str(label))
         return dict(name=name, label='gTileset_' + camel, block_quads=block_quads,
                     base=ts['name'], nbase=len(keys), old_variants=old_variants, ids=ids,
                     metatiles=len(order), tiles=stats['tiles'])
@@ -1147,33 +1168,49 @@ class TilesetBuilder:
         self._bv = vals
         return vals
 
-    def _register(self, name, camel):
+    def _register(self, name, camel, stored=False):
+        """Adds the tileset to the engine's tables. An outdoor tileset
+        (stored) keeps its tile art uncompressed in the ROM with its size in
+        the header: the game loads it in the middle of a step when the player
+        walks onto the next map, and unpacking it there held the step up."""
         r = self.repo
         d = f'data/tilesets/secondary/{name}'
         gfx = r.p('data/tilesets/graphics.inc')
         text = open(gfx).read()
+        packed = f'gTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp.lz"\n'
+        plain = f'gTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp"\ngTilesetTilesEnd_{camel}::\n'
+        tiles = plain if stored else packed
         if f'gTilesetTiles_{camel}::' not in text:
             pal_lines = ''.join(f'\t.incbin "data/tilesets/primary/general/palettes/{i:02d}.gbapal"\n' for i in range(7))
             pal_lines += ''.join(f'\t.incbin "{d}/palettes/{i:02d}.gbapal"\n' for i in range(7, 13))
-            add = (f'\n\t.align 2\ngTilesetTiles_{camel}::\n\t.incbin "{d}/tiles.4bpp.lz"\n'
+            add = (f'\n\t.align 2\n{tiles}'
                    f'\n\t.align 2\ngTilesetPalettes_{camel}::\n{pal_lines}')
             open(gfx, 'a').write(add)
+        elif tiles not in text:
+            open(gfx, 'w').write(text.replace(plain if not stored else packed, tiles))
         mt = r.p('data/tilesets/metatiles.inc')
         text = open(mt).read()
         if f'gMetatiles_{camel}::' not in text:
-            open(mt, 'a').write(f'\n\t.align 1\ngMetatiles_{camel}::\n\t.incbin "{d}/metatiles.bin"\n'
+            open(mt, 'a').write(f'\n\t.align 2\ngMetatiles_{camel}::\n\t.incbin "{d}/metatiles.bin"\n'
                                 f'\n\t.align 1\ngMetatileAttributes_{camel}::\n\t.incbin "{d}/metatile_attributes.bin"\n')
         hd = r.p('data/tilesets/headers.inc')
         text = open(hd).read()
+        packed = (f'gTileset_{camel}::\n\t.byte TRUE @ is compressed\n'
+                  f'\t.byte TRUE @ is secondary tileset\n\t.2byte 0 @ padding\n')
+        plain = (f'gTileset_{camel}::\n\t.byte FALSE @ is compressed\n'
+                 f'\t.byte TRUE @ is secondary tileset\n'
+                 f'\t.2byte gTilesetTilesEnd_{camel} - gTilesetTiles_{camel} @ size of the tile art\n')
+        head = plain if stored else packed
         if f'gTileset_{camel}::' not in text:
             if not text.endswith('\n'):
                 text += '\n'
-            text += (f'\n\t.align 2\ngTileset_{camel}::\n\t.byte TRUE @ is compressed\n'
-                     f'\t.byte TRUE @ is secondary tileset\n\t.2byte 0 @ padding\n'
+            text += (f'\n\t.align 2\n{head}'
                      f'\t.4byte gTilesetTiles_{camel}\n\t.4byte gTilesetPalettes_{camel}\n'
                      f'\t.4byte gMetatiles_{camel}\n\t.4byte gMetatileAttributes_{camel}\n'
                      f'\t.4byte NULL @ animation callback\n\t.4byte NULL @ palette overrides\n')
             open(hd, 'w').write(text)
+        elif head not in text:
+            open(hd, 'w').write(text.replace(plain if not stored else packed, head))
 
 
 # ---------------------------------------------------------------------------

@@ -343,6 +343,9 @@ def shrine(e, caught):
     """Use the GS Ball at the shrine; the wild Celebi is knocked out by the
     test's battle player, so `caught` writes the outcome a caught one leaves."""
     warp(e, 'MAP_ILEX_FOREST', 8, 25)
+    # Every square of the forest floor has wild Pokemon: without a Repel the
+    # two steps to the shrine now and then start a battle and nothing follows.
+    script(e, '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     goto(e, 8, 23)
     face(e, 'UP')
     e.w8(e.sym['gStringVar4'], 0xFF)
@@ -380,7 +383,8 @@ def celebi(e):
     K = 'MAP_AZALEA_TOWN_KURTS_HOUSE'
     script(e, '\tsetflag FLAG_CLEARED_SLOWPOKE_WELL\n\tsetflag FLAG_CAN_GIVE_GS_BALL_TO_KURT\n\tadditem ITEM_GS_BALL\n'
               '\tclearflag FLAG_GAVE_GS_BALL_TO_KURT\n\tclearflag FLAG_FOREST_IS_RESTLESS\n'
-              '\tclearflag FLAG_ENGINE_KURT_MAKING_BALLS\n\tsetflag FLAG_AZALEA_TOWN_KURT\n\tsetflag FLAG_ILEX_FOREST_KURT\n')
+              '\tclearflag FLAG_ENGINE_KURT_MAKING_BALLS\n\tsetflag FLAG_AZALEA_TOWN_KURT\n\tsetflag FLAG_ILEX_FOREST_KURT\n'
+              '\tsetvar VAR_REPEL_STEP_COUNT, 250\n')
     warp(e, 'MAP_ILEX_FOREST', 8, 25)
     goto(e, 8, 23)
     face(e, 'UP')

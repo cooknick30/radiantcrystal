@@ -284,6 +284,14 @@ def main():
     cpath = repo.p('src/data/crystal_cut_trees.h')
     if not os.path.exists(cpath) or open(cpath).read() != cut_trees.text(rows):
         open(cpath, 'w').write(cut_trees.text(rows))
+    import ilex_sway                      # the swaying tree tips follow the tile numbers
+    tiles, problems = ilex_sway.build(repo.root)
+    if problems:
+        raise SystemExit('ilex_sway: ' + '\n'.join(problems))
+    spath = repo.p('src/data/ilex_tree_sway.h')
+    if not os.path.exists(spath) or open(spath).read() != ilex_sway.text(tiles):
+        open(spath, 'w').write(ilex_sway.text(tiles))
+    ilex_sway.hook(repo.root)
     for name, st in sorted(tb.stats.items()):
         print(f'{name}: {st["metatiles"]} metatiles ({st["gba_art"]} with GBA art), '
               f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges'

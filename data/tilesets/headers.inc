@@ -2006,7 +2006,7 @@ gTileset_CrystalForestCave::
 	.4byte gTilesetPalettes_CrystalForestCave
 	.4byte gMetatiles_CrystalForestCave
 	.4byte gMetatileAttributes_CrystalForestCave
-	.4byte NULL @ animation callback
+	.4byte InitTilesetAnim_CrystalForestCave @ animation callback
 	.4byte NULL @ palette overrides
 
 	.align 2

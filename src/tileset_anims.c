@@ -45,6 +45,7 @@ static void TilesetAnim_PokemonDayCare(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
 static void TilesetAnim_NationalPark(u16);
+static void TilesetAnim_CrystalForestCave(u16);
 static void QueueAnimTiles_General_WaterFast(u16);
 static void QueueAnimTiles_General_Water(u16);
 static void QueueAnimTiles_General_Flower(u16);
@@ -952,6 +953,33 @@ void InitTilesetAnim_NationalPark(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 960;
     sSecondaryTilesetAnimCallback = TilesetAnim_NationalPark;
+}
+
+// Ilex Forest: the tips of the tall trees lean to one side and then the other.
+// The frames (src/data/ilex_tree_sway.h) rewrite the few 8x8 tiles that hold
+// the top of a tip, some of them tiles of the primary tileset; both tilesets
+// are loaded afresh on the way out of the forest, which has no map joined on.
+#include "data/ilex_tree_sway.h"
+
+#define ILEX_SWAY_STEP_FRAMES 8
+
+void InitTilesetAnim_CrystalForestCave(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = ILEX_SWAY_STEPS * ILEX_SWAY_STEP_FRAMES;
+    sSecondaryTilesetAnimCallback = TilesetAnim_CrystalForestCave;
+}
+
+static void TilesetAnim_CrystalForestCave(u16 timer)
+{
+    u32 i, frame;
+
+    // on a frame of its own, between General's water and flowers
+    if (timer % ILEX_SWAY_STEP_FRAMES != 4)
+        return;
+    frame = sIlexSwaySteps[(timer / ILEX_SWAY_STEP_FRAMES) % ILEX_SWAY_STEPS];
+    for (i = 0; i < ILEX_SWAY_TILES; i++)
+        AppendTilesetAnimToBuffer(sIlexSwayFrames[frame][i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(sIlexSwayTiles[i])), TILE_SIZE_4BPP);
 }
 
 static void TilesetAnim_Rustboro(u16 timer)

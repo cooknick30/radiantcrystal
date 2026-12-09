@@ -81,6 +81,17 @@ class Events:
     objects: list
 
 
+# Maps drawn wider than Crystal has them: label -> block columns added on the
+# right, every one the map's own border block (solid, never walkable; nothing
+# on the map moves). Past a map's edge the game can only repeat one border
+# block, so where two maps' borders meet in view the picture breaks: north of
+# Cherrygrove, east of Route 30, Cherrygrove's sea border lay over its own
+# trees and straight on the Pokemon Center's roof. With Route 30 running on
+# over Cherrygrove's full width those squares are Route 30's forest, drawn
+# like any other trees (tips, pond rims, the roof's top row).
+WIDENED = {'Route30': 5}
+
+
 class Crystal:
     def __init__(self, root):
         self.root = root
@@ -134,7 +145,7 @@ class Crystal:
                 label, const, border = _args(m.group(1))[:3]
                 g, n, w, h = self.const_info[const]
                 hd = self.header[label]
-                cur = MapInfo(label, const, g, n, w, h, hd['tileset'], hd['environment'],
+                cur = MapInfo(label, const, g, n, w + WIDENED.get(label, 0), h, hd['tileset'], hd['environment'],
                               hd['landmark'], hd['music'], hd['palette'], _num(border))
                 self.maps[label] = cur
                 self.by_const[const] = cur
@@ -162,9 +173,14 @@ class Crystal:
 
     def blocks(self, info):
         data = open(info.blk_path, 'rb').read()
-        need = info.width * info.height
+        extra = WIDENED.get(info.label, 0)
+        width = info.width - extra
+        need = width * info.height
         if len(data) < need:
             raise ValueError(f'{info.label}: block data {len(data)} < {need}')
+        if extra:
+            return b''.join(data[y * width:(y + 1) * width] + bytes([info.border_block]) * extra
+                            for y in range(info.height))
         return data[:need]
 
     # ---- events -----------------------------------------------------------

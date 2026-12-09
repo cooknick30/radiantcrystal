@@ -184,7 +184,66 @@ RULES.update({
 })
 
 # ---- gyms: FireRed's gym front (art/frlg_gym.png, cut from Pewter City) --------
-from art import room_variants, gym_front  # noqa: E402
+from art import room_variants, gym_front, halves  # noqa: E402
+
+# ---- Saffron's Fighting Dojo: FireRed's own dojo building -----------------------
+# Crystal draws the Dojo as a second Gym, sign and all. FireRed gives it a
+# building of its own (a low wooden hall with an open doorway and no GYM
+# sign), six squares wide like Crystal's, so its art goes on Crystal's
+# squares. Two things differ. FireRed's is five squares tall and Crystal's
+# four: one of the two plain roof rows is left out. FireRed's doorway is in
+# the fourth column and Crystal's door in the fifth: the doorway stays on
+# Crystal's door square, with one more panel of the hall's plain wall on its
+# left and the short wall on its right left out. Only Saffron has a Gym
+# standing right against a six-wide one, so the template names the Gym's
+# first column as well (and comes before 'gym', which would match too).
+SAF = 'frlg_saffron_city.png'
+_SAF_PAVING = {(189, 189, 139), (148, 148, 98), (213, 213, 164)}   # FireRed's Saffron paving
+
+
+def _saf_right(n):
+    """The right half of FireRed square n, twice over (its plain wall)."""
+    i = n - 0x280
+    return halves(A(SAF, i % 16, i // 16, dx=8), F(SAF, n))
+
+
+def _dojo(n):
+    if n >= 0x8000:                 # the Gym next door, as the gym8 template draws it
+        return gym_front(n - 0x8000)
+    kind, n = n >> 12, n & 0xFFF
+    rule = _saf_right(n) if kind == 1 else halves(F(SAF, n), F(SAF, n + 0xF)) if kind == 2 else F(SAF, n)
+    ridge = n in (0x330, 0x331, 0x31F, 0x332)
+
+    def f(ctx):
+        # what FireRed has behind the ridge (trees, a lamp post) and under
+        # the walls (its paving) makes way for this map's own ground
+        b, _ = rule(ctx)
+        im = b.convert('RGBA').copy()
+        px = im.load()
+        for y in range(16):
+            for x in range(16):
+                if (ridge and y < _DOJO_RIDGE) or px[x, y][:3] in _SAF_PAVING:
+                    px[x, y] = (0, 0, 0, 0)
+        gb, gt = PATH(ctx)
+        gb = gb.convert('RGBA').copy()
+        if gt is not None:
+            gb.alpha_composite(gt.convert('RGBA'))
+        return gb, im
+    return f
+
+
+_DOJO_RIDGE = 9     # the roof's cap begins on this pixel row of FireRed's ridge squares
+room_variants(RULES, VARIANTS, {}, 'dojo', '''
+297 298 298 298 298 29B 297
+299 29A 29A 29A 29A 29C 299
+29E 29F 2A1 2A2 29F 2A3 29E
+2A0 288 288 288 286 2A4 2A0
+''', '''
+330 331  31F  331 31F 332  8000
+340 341  341  341 341 342  8020
+335 132C 336  337 32B 232C 8030
+33D 1334 33E  33F 333 2334 8040
+''', _dojo)
 
 # the six-wide gym block of Viridian, Pewter, Vermilion, Celadon, Fuchsia, Saffron
 room_variants(RULES, VARIANTS, {0x2A1: 0x42, 0x2A2: 0x43}, 'gym', '''

@@ -27,7 +27,8 @@ Each converted map gets `reports/<Map>.md` listing what is left, for example:
 - warps to maps that are not converted yet (they loop back to the same door for now)
 - seams with maps that still use CrystalDust's enlarged layouts
 - sprites and music with no GBA version yet (stand-ins are listed)
-- time-of-day NPCs, fruit trees, Cut trees and whirlpools
+- time-of-day NPCs and fruit trees (Cut trees and whirlpools are squares of the map with their own
+  behaviour, cleared by the field move: `src/fldeff_cut.c`, `src/fldeff_whirlpool.c`)
 
 ## Converted so far
 

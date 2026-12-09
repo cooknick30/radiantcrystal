@@ -55,6 +55,7 @@ RULES.update({
     0x291: over(GRASS, J.LIP_LEFT), 0x294: over(GRASS, J.LIP_LEFT, J.LIP_DOWN),
     0x298: over(GRASS, J.LIP_RIGHT), 0x299: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
     0x293: GRASS, 0x297: GRASS,
+    0x28F: over(GRASS, A('cut_tree.png', 0, 0)),             # Cut tree (FireRed's)
     0x2A0: roof(A(_H, 7, 0), colors=J.SHINGLE), 0x2A1: A(_H, 3, 1),   # shrine: a tiny wooden-roofed hut
 })
 

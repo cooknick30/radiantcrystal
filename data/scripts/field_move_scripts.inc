@@ -26,6 +26,33 @@ EventScript_UseCut:: @ 8290705
 	goto EventScript_CutTreeDown
 	end
 
+@ Crystal's Cut trees are squares of the map, not objects (see src/fldeff_cut.c)
+EventScript_CutTreeSquare::
+	lockall
+	goto_if_unset FLAG_BADGE02_GET, EventScript_CheckTreeCantCut
+	checkpartymove MOVE_CUT
+	compare VAR_RESULT, PARTY_SIZE
+	goto_if_eq EventScript_CheckTreeCantCut
+	setfieldeffectargument 0, VAR_RESULT
+	bufferpartymonnick 0, VAR_RESULT
+	buffermovename 1, MOVE_CUT
+	msgbox Text_WantToCut, MSGBOX_YESNO
+	compare VAR_RESULT, NO
+	goto_if_eq EventScript_CancelCut
+	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
+	closemessage
+	goto EventScript_DoCutTreeSquare
+	end
+
+@ Use cut from party menu on such a square
+EventScript_UseCutOnTreeSquare::
+	lockall
+EventScript_DoCutTreeSquare:
+	dofieldeffect FLDEFF_USE_CUT_ON_TREE
+	waitstate
+	releaseall
+	end
+
 EventScript_CutTreeDown:: @ 8290710
 	applymovement VAR_LAST_TALKED, Movement_CutTreeDown
 	waitmovement 0

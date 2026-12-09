@@ -277,6 +277,13 @@ def main():
                 changed += 1
         changed += write_frame(repo, lay, ts, edges, tb.base_of)
     write_frame_table(repo)
+    import cut_trees
+    rows, missing = cut_trees.tables(repo.root)
+    if missing:
+        raise SystemExit('\n'.join(missing))
+    cpath = repo.p('src/data/crystal_cut_trees.h')
+    if not os.path.exists(cpath) or open(cpath).read() != cut_trees.text(rows):
+        open(cpath, 'w').write(cut_trees.text(rows))
     for name, st in sorted(tb.stats.items()):
         print(f'{name}: {st["metatiles"]} metatiles ({st["gba_art"]} with GBA art), '
               f'{st["tiles"]} tiles, {st["palettes"]} palettes, {st["merges"]} color merges'

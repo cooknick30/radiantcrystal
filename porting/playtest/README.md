@@ -89,6 +89,9 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `reflect_check.py`: the player's reflection beside every outdoor pond.
 - `ui_tour.py`: start menu screens, summary pages, bag, Pokégear, trainer
   card, save, options, Mart, a wild battle and the overworld at night.
+- `cut_trees.py [ilex] [all]`: every Cut tree square is cut with A, walked onto and found
+  back after leaving the map; in Ilex Forest also the badge and move checks, Cut from the
+  party menu and a save + Continue on the tree's square. Exit status 1 on any failure.
 - `pokecenter.py`: every Pokémon Center on FireRed's floor plan played
   through: door in, everyone talked to, heal, PC, escalator both ways, mat
   out, the scripted scenes (Bill, Elm's aide, Eusine, the GS Ball

@@ -577,6 +577,9 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
                                     : MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE))
         return EventScript_HeadbuttTree;
 
+    if (MetatileBehavior_IsCutTree(metatileBehavior) == TRUE)
+        return EventScript_CutTreeSquare;
+
     if (FlagGet(FLAG_BADGE05_GET) == TRUE && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
         return EventScript_UseSurf;
 

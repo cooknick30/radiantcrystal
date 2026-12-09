@@ -132,6 +132,12 @@ jobs:
       - name: Shiny rate 1 in 500 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shiny_rate.py 20000
 
+      # Day-Care eggs get the same 1 in 500 roll (Crystal's shiny-parent odds
+      # kept); a shiny egg stays shiny waiting at the Day-Care, in the party
+      # and after hatching, across save + Continue each time.
+      - name: Day-Care eggs shiny 1 in 500 (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/egg_shiny.py 10000
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

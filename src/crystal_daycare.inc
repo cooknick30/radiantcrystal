@@ -240,6 +240,12 @@ static void CrystalDaycareInitBreeding(struct DayCare *daycare, struct CrystalDa
     ivs = ((u32)(one >> 4) << 5) | ((u32)(one & 15) << 10)
         | ((u32)(two >> 4) << 15) | ((u32)(two & 15) << 20);
     SetMonData(&egg, MON_DATA_IVS, &ivs);
+    /* Radiant Crystal: a bred egg gets the same extra 1-in-500 shiny roll as
+     * wild, static and gift Pokemon, on top of Crystal's own DV inheritance.
+     * The roll is made here, once, when the egg is conceived; the result is
+     * stored as shiny DVs in the buffered egg. */
+    if (RollEncounterShiny())
+        MakeMonCrystalShiny(&egg);
     cycles = gBaseStats[species].eggCycles;
     SetMonData(&egg, MON_DATA_FRIENDSHIP, &cycles);
     SetMonData(&egg, MON_DATA_NICKNAME, gText_EggNickname);

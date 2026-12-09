@@ -89,7 +89,7 @@ class Events:
 # trees and straight on the Pokemon Center's roof. With Route 30 running on
 # over Cherrygrove's full width those squares are Route 30's forest, drawn
 # like any other trees (tips, pond rims, the roof's top row).
-WIDENED = {'Route30': 5}
+WIDENED = {'Route30': 5, 'Route35': 5, 'Route6': 5}
 
 
 class Crystal:

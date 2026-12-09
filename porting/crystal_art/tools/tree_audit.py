@@ -54,7 +54,9 @@ for l in L:
                 if below != '*' and (not below or below[0] not in NEXT[a[0]]):
                     bad[(l['name'], 'column', x, y)] += 1
 # map edges: the border blocks and connected maps around each map
-import os
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'crystal_port'))
+from convert_maps import FILLER_ABOVE
 names_of = {}
 
 
@@ -96,6 +98,9 @@ for mid, j in maps.items():
         continue
     W, H = l['width'], l['height']
     above = {x: border[1][x & 1] for x in range(W)}
+    if l['id'] in FILLER_ABOVE:      # the game draws that map's border block above this one (fieldmap.c)
+        lb = load(lay_by_id[FILLER_ABOVE[l['id']]])[1]
+        above = {x: lb[1][x & 1] for x in range(W)}
     below = {x: border[H & 1][x & 1] for x in range(W)}
     for c in j.get('connections') or []:
         o = maps.get(c['map'])

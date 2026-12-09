@@ -456,6 +456,18 @@ PAD = 6   # even, so row and column parity are kept
 FAR_X, FAR_Y = 7, 6   # how far past a map's edge the screen can show (fieldmap.c: FillBordersOfNearestMaps)
 
 
+# Towns above which the game draws another map's border block in place of
+# their own (fieldmap.c, sFillerAbove: keep the two lists the same): layout ->
+# the layout whose border block shows straight above it. Their own border is
+# sea, and it lay behind the trees and houses of their top row.
+FILLER_ABOVE = {
+    'LAYOUT_CHERRYGROVE_CITY': 'LAYOUT_ROUTE30',
+    'LAYOUT_GOLDENROD_CITY': 'LAYOUT_ROUTE35',
+    'LAYOUT_OLIVINE_CITY': 'LAYOUT_ROUTE_39',
+    'LAYOUT_VERMILION_CITY': 'LAYOUT_ROUTE_6',
+}
+
+
 class BorderQuad(int):
     """A border-block square in a padded grid. It compares and hashes as its
     quadrant index; choosers can tell it from a real map square (art drawn on
@@ -519,6 +531,15 @@ class EdgeContext:
         out = crystal_art.Field([BorderQuad(border[(y + 8) & 1][(x + 8) & 1]) if border else 0
                                  for x in range(-PAD, W + PAD)] for y in range(-PAD, H + PAD))
         out.pad = PAD
+        lender = self.grids.get(FILLER_ABOVE.get(lay_id), (None, None, None))
+        if border and lender[1]:
+            for y in range(-PAD, 0):
+                for x in range(W):
+                    q = lender[1][(y + 8) & 1][(x + 8) & 1]
+                    if base_of(lender[2]) != base_of(ts):
+                        q = self.same(base_of(lender[2]), base_of(ts), q) if self.same else None
+                    if q is not None:
+                        out[y + PAD][x + PAD] = BorderQuad(q)
         for d, off, other in self.conns.get(lay_id, []):
             og, _, ots = self.grids.get(other, (None, None, None))
             if not og:

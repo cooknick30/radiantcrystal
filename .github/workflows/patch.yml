@@ -138,6 +138,21 @@ jobs:
       - name: Shiny rate 1 in 500 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shiny_rate.py 20000
 
+      # Day-Care eggs get the same 1 in 500 roll (Crystal's shiny-parent odds
+      # kept); a shiny egg stays shiny waiting at the Day-Care, in the party
+      # and after hatching, across save + Continue each time.
+      - name: Day-Care eggs shiny 1 in 500 (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/egg_shiny.py 10000
+
+      # Kanto's wild and trainer themes in Kanto, Johto's in Johto (Crystal's
+      # RegionCheck, every map against pokecrystal's landmarks), leaders,
+      # Rockets, rival and champion themes anywhere, and after save + Continue.
+      - name: Battle music by region (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/battle_music.py
+
+      - name: Battle music by region (mGBA)
+        run: python3 porting/playtest/regress/battle_music.py
+
       # Delta cannot link two GBA games, so every Pokemon Crystal evolves by
       # trade must evolve alone: at level 37, or on a level-up holding its item.
       - name: Trade evolutions without trading (VBA-M)

@@ -265,6 +265,36 @@ struct BorderOwner
     s16 x, y;               // where its top left square lies in the backup grid
 };
 
+// A town whose border block is sea, with a route coming in from the north that
+// is narrower than the town: straight above the town's corners the town's sea
+// lay behind its own trees and houses and squared off against the route's
+// forest. Above a map listed here those squares show the route's border block
+// instead (laid out from the town's corner; the same from whichever map they
+// are seen). The converter draws the town's top row to match
+// (convert_maps.py, FILLER_ABOVE: keep the two lists the same).
+static const u16 sFillerAbove[][2] =
+{
+    // above this map,        the border block of
+    {LAYOUT_CHERRYGROVE_CITY, LAYOUT_ROUTE30},
+    {LAYOUT_GOLDENROD_CITY,   LAYOUT_ROUTE35},
+    {LAYOUT_OLIVINE_CITY,     LAYOUT_ROUTE_39},
+    {LAYOUT_VERMILION_CITY,   LAYOUT_ROUTE_6},
+};
+
+extern const struct MapLayout *const gMapLayouts[];
+
+static const struct MapLayout *FillerAbove(const struct MapLayout *layout)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFillerAbove); i++)
+    {
+        if (gMapLayouts[sFillerAbove[i][0] - 1] == layout)
+            return gMapLayouts[sFillerAbove[i][1] - 1];
+    }
+    return NULL;
+}
+
 static int AddBorderOwner(struct BorderOwner *owners, int count, const struct MapLayout *layout, int x, int y)
 {
     int i;
@@ -326,6 +356,8 @@ static int AddConnectedBorderOwners(struct BorderOwner *owners, int count, struc
 // The maps of the grid now in memory, the map itself first (FillBordersOfNearestMaps).
 EWRAM_DATA static struct BorderOwner sBorderOwners[MAX_BORDER_OWNERS] = {0};
 EWRAM_DATA static u8 sNumBorderOwners = 0;
+// For each of them, the map whose border block shows straight above it (sFillerAbove), or NULL.
+EWRAM_DATA static const struct MapLayout *sBorderAbove[MAX_BORDER_OWNERS] = {0};
 
 #define BORDER_VIEW_MARGIN 3        // squares filled around the 16 x 16 squares drawn, on walking onto a map
 #define BORDER_ROWS_PER_FRAME 8     // filled per frame after that
@@ -333,9 +365,8 @@ EWRAM_DATA static u8 sNumBorderOwners = 0;
 // Fills the empty squares from x to end of one row of the grid, which all
 // belong to one map: with that map's own squares where they lie inside it
 // (copyMap), with its border block elsewhere.
-static void FillBorderRun(u16 *dest, int x, int end, int y, const struct BorderOwner *owner, bool32 copyMap)
+static void FillBorderRun(u16 *dest, int x, int end, int y, const struct BorderOwner *owner, const struct MapLayout *layout, bool32 copyMap)
 {
-    const struct MapLayout *layout = owner->layout;
 
     if (copyMap)
     {
@@ -534,8 +565,11 @@ static void FillBorderRows(int y0, int y1, int x0, int x1)
                     until = x + after;
             }
             // (this map's own border block is drawn as ever: nothing to fill)
-            if (owner[best] != 0)
-                FillBorderRun(dest, x, until, y, &owners[owner[best]], bestDist == 0 && inner);
+            // straight above a town of sFillerAbove: the route's border block
+            if (bestDist > 0 && bestDist < 0x100 && y < owners[owner[best]].y && sBorderAbove[owner[best]] != NULL)
+                FillBorderRun(dest, x, until, y, &owners[owner[best]], sBorderAbove[owner[best]], FALSE);
+            else if (owner[best] != 0)
+                FillBorderRun(dest, x, until, y, &owners[owner[best]], owners[owner[best]].layout, bestDist == 0 && inner);
             x = until;
         }
     }
@@ -582,6 +616,8 @@ static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader, bool32 n
     sNumBorderOwners = count;
     if (count == 1)
         return;
+    for (i = 0; i < count; i++)
+        sBorderAbove[i] = FillerAbove(owners[i].layout);
 
     if (nearPlayerFirst)
     {

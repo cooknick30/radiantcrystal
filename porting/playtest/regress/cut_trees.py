@@ -56,6 +56,9 @@ def setup(e, cut=True, badge=True):
     e.ls(OW_STATE)
     e.f(10)
     body = '\tgivemon SPECIES_SCYTHER, 20, ITEM_NONE\n\tsetflag FLAG_SYS_POKEMON_GET\n'
+    # a Repel: Ilex's floor has wild Pokemon on every square, and one met on the
+    # way would take the A meant for the tree
+    body += '\tsetvar VAR_REPEL_STEP_COUNT, 250\n'
     if cut:
         body += '\tsetmonmove 0, 0, MOVE_CUT\n'
     if badge:

@@ -955,13 +955,10 @@ void InitTilesetAnim_NationalPark(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_NationalPark;
 }
 
-// Ilex Forest: the tips of the tall trees lean to one side and then the other.
-// The frames (src/data/ilex_tree_sway.h) rewrite the few 8x8 tiles that hold
-// the top of a tip, some of them tiles of the primary tileset; both tilesets
-// are loaded afresh on the way out of the forest, which has no map joined on.
+// Ilex Forest: the tall trees sway. Every tile that moves has a tile of its
+// own in one block of the forest's tileset (porting/crystal_art/ilex_sway.py),
+// and a frame is that whole block.
 #include "data/ilex_tree_sway.h"
-
-#define ILEX_SWAY_STEP_FRAMES 8
 
 void InitTilesetAnim_CrystalForestCave(void)
 {
@@ -972,14 +969,13 @@ void InitTilesetAnim_CrystalForestCave(void)
 
 static void TilesetAnim_CrystalForestCave(u16 timer)
 {
-    u32 i, frame;
+    u32 step = timer / ILEX_SWAY_STEP_FRAMES;
 
-    // on a frame of its own, between General's water and flowers
-    if (timer % ILEX_SWAY_STEP_FRAMES != 4)
+    if (timer % ILEX_SWAY_STEP_FRAMES != 0)
         return;
-    frame = sIlexSwaySteps[(timer / ILEX_SWAY_STEP_FRAMES) % ILEX_SWAY_STEPS];
-    for (i = 0; i < ILEX_SWAY_TILES; i++)
-        AppendTilesetAnimToBuffer(sIlexSwayFrames[frame][i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(sIlexSwayTiles[i])), TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(sIlexSwayFrames[sIlexSwaySteps[step]],
+                              (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(ILEX_SWAY_FIRST_TILE)),
+                              ILEX_SWAY_TILES * TILE_SIZE_4BPP);
 }
 
 static void TilesetAnim_Rustboro(u16 timer)

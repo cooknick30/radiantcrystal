@@ -145,7 +145,6 @@ static const u8 sMapSectionLayout_KantoSecondary[] = INCBIN_U8("graphics/region_
 
 #include "data/region_map/region_map_entries.h"
 #include "data/region_map/region_map_names_emerald.h"
-#include "data/region_map/mapsec_to_region.h"
 #include "data/region_map/mapsec_flags.h"
 
 static const u16 sRegionMap_SpecialPlaceLocations[][2] =
@@ -1054,10 +1053,26 @@ static void InitMapBasedOnPlayerLocation(void)
         {MAP_GROUP(ROUTE35_NATIONAL_PARK_GATEHOUSE), MAP_NUM(ROUTE35_NATIONAL_PARK_GATEHOUSE), 7, 6},
         {MAP_GROUP(ROUTE36_RUINS_OF_ALPH_GATEHOUSE), MAP_NUM(ROUTE36_RUINS_OF_ALPH_GATEHOUSE), 10, 5},
         {MAP_GROUP(ROUTE36_NATIONAL_PARK_GATEHOUSE), MAP_NUM(ROUTE36_NATIONAL_PARK_GATEHOUSE), 8, 5},
+        // The Fast Ship is on Johto's map wherever it was boarded (Crystal's
+        // RegionCheck): shown at Olivine's harbour.
+        {MAP_GROUP(FAST_SHIP_1F), MAP_NUM(FAST_SHIP_1F), 4, 6},
+        {MAP_GROUP(FAST_SHIP_B1F), MAP_NUM(FAST_SHIP_B1F), 4, 6},
+        {MAP_GROUP(FAST_SHIP_CABINS_NNW_NNE_NE), MAP_NUM(FAST_SHIP_CABINS_NNW_NNE_NE), 4, 6},
+        {MAP_GROUP(FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN), MAP_NUM(FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN), 4, 6},
+        {MAP_GROUP(FAST_SHIP_CABINS_SW_SSW_NW), MAP_NUM(FAST_SHIP_CABINS_SW_SSW_NW), 4, 6},
+        // The Battle Tower has no section of its own: shown on Route 40,
+        // where Crystal's map has it.
+        {MAP_GROUP(BATTLE_TOWER_OUTSIDE), MAP_NUM(BATTLE_TOWER_OUTSIDE), 3, 6},
+        {MAP_GROUP(BATTLE_TOWER_1F), MAP_NUM(BATTLE_TOWER_1F), 3, 6},
+        {MAP_GROUP(BATTLE_TOWER_BATTLE_ROOM), MAP_NUM(BATTLE_TOWER_BATTLE_ROOM), 3, 6},
+        {MAP_GROUP(BATTLE_TOWER_ELEVATOR), MAP_NUM(BATTLE_TOWER_ELEVATOR), 3, 6},
+        {MAP_GROUP(BATTLE_TOWER_HALLWAY), MAP_NUM(BATTLE_TOWER_HALLWAY), 3, 6},
+        {MAP_GROUP(ROUTE_40_BATTLE_TOWER_GATE), MAP_NUM(ROUTE_40_BATTLE_TOWER_GATE), 3, 6},
         {MAP_GROUP(UNDEFINED), MAP_NUM(UNDEFINED), 0, 0},
     };
 
     int i;
+    bool8 sectionFound = FALSE;
 
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(SS_TIDAL_CORRIDOR)
         && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(SS_TIDAL_CORRIDOR)
@@ -1082,36 +1097,50 @@ static void InitMapBasedOnPlayerLocation(void)
         if (cursorPosOverrides[i][0] == MAP_GROUP(UNDEFINED))
         {
             InitMapBasedOnPlayerLocation_();
+            sectionFound = TRUE;
         }
     }
 
     // Kanto's sections have no squares in gRegionMapEntries: find the
-    // player's section on the map shown, else start on the Indigo Plateau.
+    // player's section on the map shown (towns and routes first, then the
+    // landmarks on them: Victory Road, Rock Tunnel...), else start on the
+    // Indigo Plateau.
     if (gRegionMap->currentRegion == REGION_KANTO)
     {
-        u16 mapSecId = GetCurrentRegionMapSectionId();
+        // The map's own section first (a cave is shown on its landmark), then
+        // the one it was entered from, then the Indigo Plateau.
+        u16 mapSecIds[3];
         s16 x, y;
         bool8 found = FALSE;
 
-        if (GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, REGION_KANTO, FALSE) != mapSecId)
+        mapSecIds[0] = gMapHeader.regionMapSectionId;
+        mapSecIds[1] = sectionFound ? gRegionMap->primaryMapSecId : MAPSEC_NONE;
+        mapSecIds[2] = MAPSEC_INDIGO_PLATEAU;
+        // i: section, then layer (towns and routes, then landmarks)
+        for (i = 0; i < 6 && !found; i++)
         {
-            for (i = 0; i < 2 && !found; i++)
+            u16 mapSecId = mapSecIds[i / 2];
+
+            for (y = 0; y < MAP_HEIGHT && !found && mapSecId != MAPSEC_NONE; y++)
             {
-                for (y = 0; y < MAP_HEIGHT && !found; y++)
+                for (x = 0; x < MAP_WIDTH && !found; x++)
                 {
-                    for (x = 0; x < MAP_WIDTH && !found; x++)
+                    if (GetMapSecIdAt(x, y, REGION_KANTO, i % 2) == mapSecId)
                     {
-                        if (GetMapSecIdAt(x, y, REGION_KANTO, FALSE) == mapSecId)
-                        {
-                            gRegionMap->cursorPosX = x;
-                            gRegionMap->cursorPosY = y;
-                            found = TRUE;
-                        }
+                        gRegionMap->cursorPosX = x;
+                        gRegionMap->cursorPosY = y;
+                        found = TRUE;
                     }
                 }
-                mapSecId = MAPSEC_INDIGO_PLATEAU;
             }
         }
+    }
+    else if (gRegionMap->cursorPosX < 0 || gRegionMap->cursorPosX >= MAP_WIDTH
+          || gRegionMap->cursorPosY < 0 || gRegionMap->cursorPosY >= MAP_HEIGHT)
+    {
+        // A section that is not on Johto's map: start on New Bark Town.
+        gRegionMap->cursorPosX = gRegionMapEntries[MAPSEC_NEW_BARK_TOWN].x;
+        gRegionMap->cursorPosY = gRegionMapEntries[MAPSEC_NEW_BARK_TOWN].y;
     }
 
     gRegionMap->primaryMapSecId = GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, gRegionMap->currentRegion, FALSE);
@@ -1203,6 +1232,28 @@ static void InitMapBasedOnPlayerLocation_(void)
             x = warp->x;
             y = warp->y;
             break;
+    }
+
+    // Maps with no section of their own (a Pokemon Center's 2F, the Burned
+    // Tower, the Battle Tower, Lavender's Radio Tower, Tohjo Falls): the
+    // section and the spot of the map they were entered from, as Crystal's
+    // LANDMARK_SPECIAL does.
+    if (gRegionMap->primaryMapSecId == MAPSEC_NONE)
+    {
+        warp = &gSaveBlock1Ptr->escapeWarp;
+        mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
+        gRegionMap->primaryMapSecId = mapHeader->regionMapSectionId;
+        mapWidth = mapHeader->mapLayout->width;
+        mapHeight = mapHeader->mapLayout->height;
+        x = warp->x;
+        y = warp->y;
+    }
+    // Still none: gRegionMapEntries has no row for it.
+    if (gRegionMap->primaryMapSecId == MAPSEC_NONE)
+    {
+        gRegionMap->cursorPosX = 0;
+        gRegionMap->cursorPosY = 0;
+        return;
     }
 
     xOnMap = x;
@@ -2259,9 +2310,14 @@ static void CB_ExitFlyMap(void)
     }
 }
 
+// The region the player stands in, as Crystal's RegionCheck works it out
+// (engine/pokegear/pokegear.asm): Kanto from Pallet Town on in the landmark
+// list, with Routes 26-28, Tohjo Falls, Victory Road and Indigo Plateau; Johto
+// for Silver Cave and the Fast Ship. The Pokegear's map card and the town map
+// open on that region's map, as PokegearMap_Init does.
 u8 GetCurrentRegion(void)
 {
-    return sMapSecToRegion[gMapHeader.regionMapSectionId];
+    return Radio_GetRegion();
 }
 
 static bool32 SelectedMapsecSEEnabled(void)

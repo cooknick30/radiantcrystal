@@ -19,7 +19,9 @@ concurrency:
 jobs:
   patch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # The checks take about 43 minutes; at 45 a slow runner was cut off before
+    # it could finish (PR 126).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -150,8 +152,11 @@ jobs:
       - name: Battle music by region (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/battle_music.py
 
-      - name: Battle music by region (mGBA)
-        run: python3 porting/playtest/regress/battle_music.py
+      # The Pokegear's map opens on the region the player is in (Kanto's map in
+      # Kanto), cursor on the right square from towns, caves and buildings of
+      # both regions, and after save + Continue.
+      - name: Town map by region (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/town_map.py
 
       # Delta cannot link two GBA games, so every Pokemon Crystal evolves by
       # trade must evolve alone: at level 37, or on a level-up holding its item.

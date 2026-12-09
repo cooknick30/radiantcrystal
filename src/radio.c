@@ -829,18 +829,42 @@ u8 LoadStation_EvolutionRadio(void)
 // Crystal's .InJohto (engine/pokegear/pokegear.asm): the radio hears Kanto stations on
 // Kanto landmarks (Routes 26-28, Victory Road and the Indigo Plateau included) and Johto
 // stations everywhere else, the Fast Ship too.
+static bool8 MapSecIsKanto(u8 mapsec)
+{
+    return (mapsec >= MAPSEC_PALLET_TOWN && mapsec <= MAPSEC_POWER_PLANT)
+        || mapsec == MAPSEC_ROUTE_26 || mapsec == MAPSEC_ROUTE_27 || mapsec == MAPSEC_ROUTE_28
+        || mapsec == MAPSEC_VICTORY_ROAD;
+}
+
+static bool8 PlayerIsOnMap(u16 map)
+{
+    return gSaveBlock1Ptr->location.mapGroup == (map >> 8) && gSaveBlock1Ptr->location.mapNum == (map & 0xFF);
+}
+
+// The region the player is in, as Crystal's RegionCheck works it out.
 u8 Radio_GetRegion(void)
 {
     u8 mapsec = gMapHeader.regionMapSectionId;
+    const struct MapHeader *outside;
 
-    if ((mapsec >= MAPSEC_PALLET_TOWN && mapsec <= MAPSEC_POWER_PLANT)
-     || mapsec == MAPSEC_ROUTE_26 || mapsec == MAPSEC_ROUTE_27 || mapsec == MAPSEC_ROUTE_28
-     || mapsec == MAPSEC_VICTORY_ROAD)
+    if (MapSecIsKanto(mapsec))
         return REGION_KANTO;
-    // Kanto landmarks with no region map section of their own (MAPSEC_NONE)
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(LAV_RADIO_TOWER_1F) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(LAV_RADIO_TOWER_1F))
+    if (mapsec != MAPSEC_NONE)
+        return REGION_JOHTO;
+
+    // Maps with no region map section of their own (MAPSEC_NONE).
+    // Kanto landmarks:
+    if (PlayerIsOnMap(MAP_LAV_RADIO_TOWER_1F) || PlayerIsOnMap(MAP_TOHJO_FALLS))
         return REGION_KANTO;
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(TOHJO_FALLS) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(TOHJO_FALLS))
+    // The Fast Ship is Johto wherever it was boarded.
+    if (PlayerIsOnMap(MAP_FAST_SHIP_1F) || PlayerIsOnMap(MAP_FAST_SHIP_B1F)
+     || PlayerIsOnMap(MAP_FAST_SHIP_CABINS_NNW_NNE_NE) || PlayerIsOnMap(MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN)
+     || PlayerIsOnMap(MAP_FAST_SHIP_CABINS_SW_SSW_NW))
+        return REGION_JOHTO;
+    // The rest (a Pokemon Center's 2F is Crystal's LANDMARK_SPECIAL) take the
+    // region of the map they were entered from.
+    outside = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum);
+    if (MapSecIsKanto(outside->regionMapSectionId))
         return REGION_KANTO;
     return REGION_JOHTO;
 }

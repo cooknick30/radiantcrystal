@@ -141,6 +141,11 @@ jobs:
       - name: Battle music by region (mGBA)
         run: python3 porting/playtest/regress/battle_music.py
 
+      # Delta cannot link two GBA games, so every Pokemon Crystal evolves by
+      # trade must evolve alone: at level 37, or on a level-up holding its item.
+      - name: Trade evolutions without trading (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/trade_evos.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

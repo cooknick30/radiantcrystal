@@ -4,7 +4,7 @@
   "layout": "LAYOUT_WHIRL_ISLAND_B1F",
   "music": "MUS_UNION_CAVE",
   "region_map_section": "MAPSEC_WHIRL_ISLANDS",
-  "requires_flash": false,
+  "requires_flash": true,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
   "allow_cycling": true,

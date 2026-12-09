@@ -1380,7 +1380,9 @@ class MapConverter:
             rep.add('Map header', f'{info.landmark} has no region map section; using MAPSEC_NONE')
             sec = 'MAPSEC_NONE'
         mj['region_map_section'] = sec
-        mj['requires_flash'] = False  # set by hand for Dark Cave etc. (Crystal does this in scripts)
+        # Crystal's dark maps (PALETTE_DARK: Dark Cave, Whirl Islands, Rock Tunnel,
+        # Silver Cave's first room) stay dark until Flash is used.
+        mj['requires_flash'] = c.header[label].get('palette') == 'PALETTE_DARK'
         outdoor = info.environment in ('TOWN', 'ROUTE')
         mj['weather'] = 'WEATHER_SUNNY' if outdoor else 'WEATHER_NONE'
         mj['map_type'] = MAP_TYPES.get(info.environment, 'MAP_TYPE_INDOOR')

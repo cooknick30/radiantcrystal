@@ -107,7 +107,7 @@ COLLISION = {
     'WINDOW': ('MB_WINDOW', True, 3),
     'INCENSE_BURNER': ('MB_NORMAL', True, 3),
     'HEADBUTT_TREE': ('MB_HEADBUTT_TREE', True, 3),
-    'CUT_TREE': ('MB_NORMAL', True, 3),  # needs a cuttable-tree object
+    'CUT_TREE': ('MB_CUT_TREE', True, 3),  # cleared with the Cut field move (fldeff_cut.c)
 }
 
 

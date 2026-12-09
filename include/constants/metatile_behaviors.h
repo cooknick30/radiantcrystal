@@ -237,7 +237,7 @@
 #define MB_TRAINER_HILL_TIMER 0xE9
 #define MB_SKY_PILLAR_CLOSED_DOOR 0xEA
 #define MB_WHIRLPOOL 0xEB // Crystal whirlpool: cleared with the Whirlpool field move
-#define MB_UNUSED_EC 0xEC
+#define MB_CUT_TREE 0xEC // Crystal Cut tree drawn in the map: cleared with the Cut field move
 #define MB_UNUSED_ED 0xED
 #define MB_UNUSED_EE 0xEE
 #define MB_UNUSED_EF 0xEF

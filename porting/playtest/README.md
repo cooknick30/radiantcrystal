@@ -89,6 +89,9 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `reflect_check.py`: the player's reflection beside every outdoor pond.
 - `ui_tour.py`: start menu screens, summary pages, bag, Pokégear, trainer
   card, save, options, Mart, a wild battle and the overworld at night.
+- `cut_trees.py [ilex] [all]`: every Cut tree square is cut with A, walked onto and found
+  back after leaving the map; in Ilex Forest also the badge and move checks, Cut from the
+  party menu and a save + Continue on the tree's square. Exit status 1 on any failure.
 - `pc_screen.py`: switches on every PC the player can use (all Centers, the
   floor upstairs, the house PCs) and checks the square that lights up is the
   room's own lit PC, that nothing beside it changes, and that it is the off

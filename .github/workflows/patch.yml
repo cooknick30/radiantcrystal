@@ -99,6 +99,15 @@ jobs:
       - name: Crystal events (mGBA)
         run: python3 porting/playtest/regress/crystal_events.py
 
+      # Cut: every Cut tree square in the game is cut and walked through and
+      # grows back; in Ilex Forest also the badge and move checks, Cut from
+      # the party menu and a save + Continue where the tree stood.
+      - name: Cut trees (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/cut_trees.py
+
+      - name: Cut trees in Ilex Forest (mGBA)
+        run: python3 porting/playtest/regress/cut_trees.py ilex
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

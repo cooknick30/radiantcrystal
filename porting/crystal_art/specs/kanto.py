@@ -548,7 +548,8 @@ J.overhang(VARIANTS, RULES, [[0x2B1, 0x2B2, 0x2B2, 0x2B5],
 
 
 _KTIP_WATER.update(_KWATER)
-J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292}, water=_KWATER)
+J.tips_over(VARIANTS, RULES, _KTOPS, {0x29D}, skip=set(_KWATER) | {0x292}, water=_KWATER,
+            border_keep={0x2CA})       # (the cut tree)
 
 
 # ---- FireRed's Mart and Center at their own size (art.footprint) ---------------

@@ -103,12 +103,35 @@ RULES.update({
     0x28B: roof(A(H, 0, 0)), 0x28C: roof(A(H, 1, 0)), 0x28F: roof(A(H, 2, 0)),
     0x28D: roof(A(H, 3, 0)), 0x28E: roof(A(H, 4, 0)), 0x290: roof(A(H, 5, 0)),
     # Slowpoke Well and cave mouths
-    0x2F3: G(0x0B3), 0x2F5: G(0x0B2), 0x2F4: G(0x0A9), 0x30B: G(0x0A9),
-    0x2F6: G(0x0B3), 0x2F8: G(0x0B2), 0x2F7: F('frlg_cave.png', 0x284),
+    # (the well is a mound: FireRed's rounded rock on grass, General 0x068-0x07A;
+    # its top row comes from the choosers below)
+    0x2F3: G(0x070), 0x2F5: G(0x072), 0x2F4: G(0x0A9), 0x30B: G(0x0A9),
+    0x2F6: G(0x078), 0x2F8: G(0x07A), 0x2F7: F('frlg_cave.png', 0x284),
     0x303: G(0x078), 0x305: G(0x07A),                       # cliff corners
     # Goldenrod flower-shop planters
     0x2FE: G(0x004), 0x2FF: G(0x004), 0x2FD: G(0x004),
 })
+
+
+# Slowpoke Well: Crystal draws its three by three block with one rock square
+# for the left column and the top's middle (0x2F3) and one for the right
+# column (0x2F5), which read as a square box. The top row takes the mound's
+# rounded top instead.
+_WELL = {0x2F3, 0x2F4, 0x2F5}
+
+
+def _well_left(cell):
+    if not cell.outside(0, -1) and cell.at(0, -1) in _WELL:
+        return None
+    return 'top' if not cell.outside(-1, 0) and cell.at(-1, 0) in _WELL else 'corner'
+
+
+def _well_right(cell):
+    return None if not cell.outside(0, -1) and cell.at(0, -1) in _WELL else 'corner'
+
+
+VARIANTS[0x2F3] = (_well_left, {'corner': G(0x068), 'top': G(0x069)})
+VARIANTS[0x2F5] = (_well_right, {'corner': G(0x06A)})
 
 
 # ---- roof corners and the radio tower top on the ground around them ---------------

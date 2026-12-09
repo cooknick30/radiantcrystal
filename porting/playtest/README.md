@@ -89,6 +89,10 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `reflect_check.py`: the player's reflection beside every outdoor pond.
 - `ui_tour.py`: start menu screens, summary pages, bag, Pokégear, trainer
   card, save, options, Mart, a wild battle and the overworld at night.
+- `pc_screen.py`: switches on every PC the player can use (all Centers, the
+  floor upstairs, the house PCs) and checks the square that lights up is the
+  room's own lit PC, that nothing beside it changes, and that it is the off
+  PC again after closing. Off / lit / off pictures per map in `pc_screen/`.
 - `pokecenter.py`: every Pokémon Center on FireRed's floor plan played
   through: door in, everyone talked to, heal, PC, escalator both ways, mat
   out, the scripted scenes (Bill, Elm's aide, Eusine, the GS Ball

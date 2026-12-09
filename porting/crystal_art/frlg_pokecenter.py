@@ -282,18 +282,31 @@ def register(repo, tileset, camel, after):
 # the floor an open counter gate shows (METATILE_PokemonCenter_Floor_ShadeLeft):
 # not in the layout upstairs, set by number by Pokecenter2F's scripts
 OPEN_GATE = 0x2C5
+# FireRed's switched-on PC (its METATILE_Building_PCOn): no layout shows it,
+# src/field_specials.c swaps it in while the PC is in use
+# (METATILE_FrlgPokemonCenter*_PC_On in include/constants/metatile_labels.h)
+FR_PC_OFF, FR_PC_ON = 0x062, 0x063
 SHOP_PALETTE = 11           # the buy menu's own colours go over this palette (and over 6)
 
 
 def build(repo, fr, ours, primary, tileset, camel, after, rooms, also=(), pack_tries=0, keep_free=(),
-          tight=False):
+          tight=False, also_primary=()):
     """One tileset and the layouts drawn with it. rooms: [(FireRed layout, map
-    folders, events mover)]; also: metatiles drawn though no layout shows them."""
+    folders, events mover)]; also: metatiles drawn though no layout shows them;
+    also_primary: the same for FireRed primary metatiles, numbered after the
+    ones the layouts show (so those keep their numbers)."""
     rooms = [(fr.layout(name), maps, move) for name, maps, move in rooms]
     shown = {v & 0x3FF for (_, grid, border), _, _ in rooms for row in grid + border for v in row}
     extra = sorted(n for n in shown if n < NPM)
+    extra += [n for n in also_primary if n not in extra]
     slot = {n: EXTRA + k for k, n in enumerate(extra)}
     drawn = {n for n in shown if n >= NPM} | set(ESCALATOR) | set(also)
+    if also_primary:        # the engine names the PC's two squares by number
+        labels = open(os.path.join(repo, 'include/constants/metatile_labels.h')).read()
+        for label, n in (('PC_Off', FR_PC_OFF), ('PC_On', FR_PC_ON)):
+            want = '#define METATILE_%s_%s 0x%03X' % (camel, label, slot[n])
+            if want not in ' '.join(labels.split()):
+                raise SystemExit('include/constants/metatile_labels.h must say: ' + want)
 
     black = Image.new('RGBA', (16, 16), (0, 0, 0, 255))
     art, behs, layer = [], [], []
@@ -360,10 +373,10 @@ def main():
     # the list and loads its own colours over palette 11 (src/shop.c)
     build(repo, fr, ours, primary, TILESET, CAMEL, 'CrystalPokecenterIn',
           [(FR_LAYOUT, MAPS, downstairs), (FR_LAYOUT_INDIGO, ['IndigoPlateauPokecenter1F'], indigo)],
-          keep_free=[SHOP_PALETTE])
+          keep_free=[SHOP_PALETTE], also_primary=[FR_PC_ON])
     # upstairs packs without merging colours, but not in the packer's usual order
     build(repo, fr, ours, primary, TILESET_2F, CAMEL_2F, CAMEL, [(FR_LAYOUT_2F, ['Pokecenter2F'], upstairs)],
-          also=[OPEN_GATE], pack_tries=200)
+          also=[OPEN_GATE], pack_tries=200, also_primary=[FR_PC_ON])
 
 
 if __name__ == '__main__':

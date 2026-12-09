@@ -1,5 +1,6 @@
 #include "global.h"
 #include "bike.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -173,7 +174,16 @@ void MovePlayerOnBike(u8 direction, u16 newKeys, u16 heldKeys)
 
 static void MovePlayerOnBicycle(u8 direction, u16 newKeys, u16 heldKeys)
 {
-    sBicycleTransitions[CheckMovementInputBicycle(&direction, newKeys, heldKeys)](direction);
+    u8 transition;
+
+    // Crystal's Cycling Road (Route 17) slopes downhill: with no direction
+    // held the bike rolls south, and only going south is at bike speed.
+    if (FlagGet(FLAG_ENGINE_DOWNHILL) && direction == DIR_NONE)
+        direction = DIR_SOUTH;
+    transition = CheckMovementInputBicycle(&direction, newKeys, heldKeys);
+    if (FlagGet(FLAG_ENGINE_DOWNHILL) && transition == BICYCLE_TRANS_MOVING_FAST && direction != DIR_SOUTH)
+        transition = BICYCLE_TRANS_START_MOVING;
+    sBicycleTransitions[transition](direction);
 }
 
 static u8 CheckMovementInputBicycle(u8 *direction, u16 newKeys, u16 heldKeys)

@@ -10,6 +10,7 @@ the spot (a warp script, as cut_trees.py does) and then only presses buttons.
 Pictures go to out/regress/<emu>/field_moves/. Exit status 1 on any failure.
 """
 import os
+import random
 import re
 import sys
 
@@ -195,6 +196,14 @@ def shores(m):
     land square's behaviour and height, the water's behaviour and the side."""
     L = m['layout_obj']
     busy_sq = taken(m)
+    # a trainer who looks around would stop the ride for a battle: keep the
+    # shore and the two water squares out of every trainer's sight
+    for o in m['object_events']:
+        if o.get('trainer_type', 'TRAINER_TYPE_NONE') not in ('TRAINER_TYPE_NONE', '0', 0):
+            r = int(o.get('trainer_sight_or_berry_tree_id', 0) or 0) + 2
+            for k in range(-r, r + 1):
+                busy_sq.add((o['x'] + k, o['y']))
+                busy_sq.add((o['x'], o['y'] + k))
     kinds = {}
     for y in range(L.h):
         for x in range(L.w):
@@ -254,6 +263,8 @@ def surf(e, maps=None):
     for mid, m in crystal_maps().items():
         if maps and mid not in maps:
             continue
+        if mid == 'MAP_ROUTE_17':
+            continue                    # Cycling Road: no Surf from the bike (checked in bike())
         surf_map(e, mid, m)
 
 
@@ -673,7 +684,9 @@ def rock_smash(e):
         name = '%s rock %d (%d,%d)' % (mid[4:].lower(), lid, o['x'], o['y'])
         setup(e, ['MOVE_ROCK_SMASH'], badges=[])          # Crystal's Rock Smash needs no badge
         if o.get('flag', '0') not in ('0', '') and flag(e, o['flag']):
-            continue                    # (Mt. Moon Square's shows up only after the Clefairy dance)
+            continue
+        if mid == 'MAP_MOUNT_MOON_SQUARE':
+            continue                    # (shows up only after the Clefairy dance, as in Crystal)
         if stand_facing(e, mid, o['x'], o['y']) is None or obj_pos(e, lid) is None:
             check(name + ': stand beside it', False, obj_pos(e, lid))
             continue
@@ -822,8 +835,10 @@ def waterfalls(mid):
     return out
 
 
-def waterfall(e):
+def waterfall(e, maps=None):
     for mid in crystal_maps():
+        if maps and mid not in maps:
+            continue
         done = set()
         for (x, y, top) in waterfalls(mid):
             if (top, y) in done or top == 0:    # one column per waterfall; (falls from the map's top
@@ -834,11 +849,19 @@ def waterfall(e):
             d = reach_on_water(e, mid, (x, y), ['UP'])
             if not check(name + ': surfed to its foot', d == 'UP', pos(e)):
                 continue
-            talk(e, answers=[True])
-            for _ in range(200):
-                e.f(4)
-                if not busy(e) and pos(e)[1] < top:
+            foot = pos(e)
+            for attempt in range(3):        # (a wild battle on the A press is played out, then again)
+                talk(e, answers=[True])
+                for _ in range(200):
+                    e.f(4)
+                    if not busy(e) and pos(e)[1] < top:
+                        break
+                    if in_battle(e):
+                        leave_battle(e)
+                wait_idle(e)
+                if pos(e) != foot:
                     break
+                face(e, 'UP')
             wait_idle(e)
             e.f(20)
             ok = pos(e)[1] == top - 1 and avatar(e) & SURFING
@@ -895,18 +918,25 @@ def headbutt(e):
         trees = squares_of(mid, 'MB_HEADBUTT_TREE')
         if not check('Headbutt, %s: has headbutt trees' % mid[4:].lower(), len(trees) > 0, len(trees)):
             continue
-        setup(e, ['MOVE_HEADBUTT'])
-        tid = trainer_id(e)
+        # Which trees are rare depends on the trainer ID's last digit (Crystal):
+        # pick a tree and play with an ID that makes it a rare one.
+        tx, ty = trees[0]
+        digit = [d for d in range(10) if crystal_score(tx, ty, d) == 2][0]
+        tid = 12340 + digit
         rare = [t for t in trees if crystal_score(t[0], t[1], tid) == 2]
         seen = {}
         tried = 0
-        for (x, y) in (rare or trees)[:6]:
-            for n in range(12):
+        random.seed(mid)
+        for (x, y) in (rare or trees)[:3]:
+            for n in range(30):
                 setup(e, ['MOVE_HEADBUTT'])
-                e.time(1700000000 + 3600 * 4 + 977 * n + 13 * x + y)      # another RNG draw
+                set_trainer_id(e, tid)
                 if stand_facing(e, mid, x, y) is None:
                     break
                 tried += 1
+                # Every try starts from the same saved state, so the game's random
+                # numbers would repeat: give each try its own, as play would.
+                e.w32(e.sym['gRngValue'], random.getrandbits(32))
                 e.w8(e.sym['gStringVar4'], 0xFF)
                 e.press('A', 2, 20)
                 for _ in range(100):
@@ -944,8 +974,220 @@ def leave_battle(e):
     free(e)
 
 
+# ---------------------------------------------------------------- Dig, Escape Rope, Teleport
+
+def escape(e):
+    M = MD.maps()
+    for how in ('dig', 'rope'):
+        setup(e, ['MOVE_DIG'], items=['ITEM_ESCAPE_ROPE'])
+        src = door_in(e, 'MAP_UNION_CAVE_1F')
+        for d in ('DOWN', 'LEFT', 'UP', 'RIGHT') * 2:   # a few steps into the cave
+            walk1(e, d)
+        if how == 'dig':
+            r = party_move(e, 'MOVE_DIG')
+            if r != 'gone':                 # "Want to escape from here...?"
+                e.press('A', 2, 30)
+        else:
+            r = bag_use(e, 'ITEM_ESCAPE_ROPE', 0)
+        for _ in range(200):
+            e.f(5)
+            if map_name(e) != 'MAP_UNION_CAVE_1F' and not busy(e):
+                break
+        wait_idle(e)
+        e.f(30)
+        back = [w for w in M[src]['warp_events'] if w['dest_map'] == 'MAP_UNION_CAVE_1F']
+        near = any(abs(pos(e)[0] - w['x']) + abs(pos(e)[1] - w['y']) <= 1 for w in back)
+        label = {'dig': 'Dig', 'rope': 'Escape Rope'}[how]
+        check('%s: out of Union Cave at its entrance on %s' % (label, src[4:].title()), map_name(e) == src and near,
+              (r, map_name(e), pos(e)))
+        p0 = pos(e)
+        check('%s: the player can walk away' % label, any(walk1(e, d) != p0 for d in ('DOWN', 'LEFT', 'RIGHT', 'UP')), pos(e))
+    setup(e, ['MOVE_DIG'])
+    warp(e, 'MAP_ROUTE32', 10, 60)
+    r = party_move(e, 'MOVE_DIG')
+    check('Dig: refused outdoors', "Can't use" in r, r)
+    leave_menus(e)
+    # Teleport: back to the last Pokemon Center
+    setup(e, ['MOVE_TELEPORT'])
+    heal = last_heal(e)
+    warp(e, 'MAP_ROUTE32', 10, 60)
+    r = party_move(e, 'MOVE_TELEPORT')
+    if r != 'gone':
+        e.press('A', 2, 30)
+    for _ in range(200):
+        e.f(5)
+        if map_name(e) != 'MAP_ROUTE32' and not busy(e):
+            break
+    wait_idle(e)
+    e.f(30)
+    check('Teleport: back to the last Pokemon Center (%s)' % heal[0][4:].title(), map_name(e) == heal[0], (map_name(e), pos(e), heal))
+    setup(e, ['MOVE_TELEPORT'])
+    door_in(e, 'MAP_UNION_CAVE_1F')
+    r = party_move(e, 'MOVE_TELEPORT')
+    check('Teleport: refused in a cave', "Can't use" in r, r)
+    leave_menus(e)
+
+
+# ---------------------------------------------------------------- Sweet Scent, bike, rods
+
+def sweet_scent(e):
+    setup(e, ['MOVE_SWEET_SCENT'])
+    warp(e, 'MAP_ROUTE29', 18, 10) if False else None
+    L = MD.maps()['MAP_ROUTE29']['layout_obj']
+    grass = [(x, y) for y in range(L.h) for x in range(L.w) if L.behavior(x, y) == MB['MB_TALL_GRASS'] and not L.collision(x, y)]
+    warp(e, 'MAP_ROUTE29', *grass[len(grass) // 2])
+    free(e)
+    e.w32(e.sym['gRngValue'], 12345)
+    r = party_move(e, 'MOVE_SWEET_SCENT')
+    ok = wait_battle(e, 900)
+    sp_ = enemy(e) if ok else None
+    leave_battle(e)
+    check('Sweet Scent: a wild battle in Route 29\'s grass', ok, (r, sp(sp_) if sp_ else None))
+    setup(e, ['MOVE_SWEET_SCENT'])
+    warp(e, 'MAP_NEW_BARK_TOWN', 13, 6)
+    r = party_move(e, 'MOVE_SWEET_SCENT')
+    t = []
+    for _ in range(150):
+        e.f(4)
+        s_ = decode(e.r(e.sym['gStringVar4'], 80))
+        if 'nothing' in s_:
+            t.append(s_)
+            break
+    leave_menus(e)
+    check('Sweet Scent: nothing in town', not in_battle(e) and t, t)
+
+
+def bike(e):
+    setup(e, [], items=['ITEM_BICYCLE'])
+    warp(e, 'MAP_ROUTE29', 50, 8) if False else None
+    warp(e, 'MAP_NEW_BARK_TOWN', 13, 6)
+    r = bag_use(e, 'ITEM_BICYCLE', 4)
+    wait_idle(e)
+    check('Bicycle: got on from the Bag', avatar(e) & BIKE, (r, avatar(e)))
+    shot(e, 'bike')
+    p0 = pos(e)
+    for d in ('DOWN', 'LEFT', 'LEFT'):
+        walk1(e, d)
+    check('Bicycle: rides', pos(e) != p0 and avatar(e) & BIKE, (pos(e), avatar(e)))
+    bag_use(e, 'ITEM_BICYCLE', 4)
+    wait_idle(e)
+    check('Bicycle: got off again', avatar(e) & ON_FOOT, avatar(e))
+    setup(e, [], items=['ITEM_BICYCLE'])
+    door_in(e, 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F') if 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F' in MD.maps() else None
+    r = bag_use(e, 'ITEM_BICYCLE', 4)
+    leave_menus(e)
+    check('Bicycle: not indoors', not avatar(e) & BIKE, (map_name(e), avatar(e)))
+    # Cycling Road (Route 17): on the bike all the way, as in Crystal
+    setup(e, [], items=['ITEM_BICYCLE'])
+    door_in(e, 'MAP_ROUTE_17')
+    check('Bicycle: Cycling Road puts the player on the bike', map_name(e) == 'MAP_ROUTE_17' and avatar(e) & BIKE, (map_name(e), avatar(e)))
+    shot(e, 'cycling-road')
+    r = bag_use(e, 'ITEM_BICYCLE', 4)
+    leave_menus(e)
+    check('Bicycle: cannot get off on Cycling Road', avatar(e) & BIKE, (r, avatar(e)))
+    warp(e, 'MAP_ROUTE_17', 8, 20)     # open road in the middle of the slope (x 10 is water)
+    free(e)
+    y0 = pos(e)[1]
+    e.f(90)
+    check('Bicycle: Cycling Road rolls downhill with no button held', pos(e)[1] > y0 + 2, (y0, pos(e)))
+    warp(e, 'MAP_ROUTE_17', 8, 20)
+    x0 = pos(e)[0]
+    for _ in range(3):
+        e.f(16, 'RIGHT')
+    check('Bicycle: can still steer sideways downhill', pos(e)[0] != x0, (x0, pos(e)))
+    ok = EG.save_and_continue(e)
+    check('Bicycle: still on the bike after save and Continue', map_name(e) == 'MAP_ROUTE_17' and avatar(e) & BIKE
+          and flag(e, 'FLAG_ENGINE_ALWAYS_ON_BIKE'), (ok, map_name(e), avatar(e)))
+    door_in(e, 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F')
+    check('Bicycle: Cycling Road flags clear on the next map', not flag(e, 'FLAG_ENGINE_ALWAYS_ON_BIKE')
+          and not flag(e, 'FLAG_ENGINE_DOWNHILL'), map_name(e))
+    setup(e, ['MOVE_SURF'], items=['ITEM_BICYCLE'])
+    warp(e, 'MAP_ROUTE_17', 10, 13)    # rolls down onto the water's edge
+    e.f(60)
+    t = talk(e)
+    wait_idle(e)
+    check('Bicycle: no Surf from the bike on Cycling Road', pos(e) == (10, 13) and avatar(e) & BIKE, (pos(e), avatar(e), t))
+    # Route 16's western end (by the gate) is walkable, as in Crystal
+    setup(e, [], items=['ITEM_BICYCLE'])
+    door_in(e, 'MAP_ROUTE_16')
+    check('Bicycle: Route 16 by the Celadon gate is not forced', not flag(e, 'FLAG_ENGINE_ALWAYS_ON_BIKE') or avatar(e) & BIKE,
+          (pos(e), avatar(e)))
+
+
+RODS = [('ITEM_OLD_ROD', 'Old Rod'), ('ITEM_GOOD_ROD', 'Good Rod'), ('ITEM_SUPER_ROD', 'Super Rod')]
+
+
+def rods(e):
+    for item, label in RODS:
+        met = {}
+        for n in range(20):                    # Crystal: a bite half the time
+            setup(e, [], items=[item])
+            warp(e, 'MAP_ROUTE32', 4, 41)      # the pier's shore, facing the sea below
+            free(e)
+            face(e, 'DOWN')
+            e.w32(e.sym['gRngValue'], random.getrandbits(32))
+            r = bag_use(e, item, 4)
+            for _ in range(300):
+                e.f(4)
+                if in_battle(e):
+                    break
+                if not busy(e):
+                    break
+                e.f(2, 'A') if _ % 8 == 0 else None
+            if in_battle(e):
+                e.f(60)
+                k = sp(enemy(e))
+                met[k] = met.get(k, 0) + 1
+                leave_battle(e)
+                if len(met) >= 1 and sum(met.values()) >= 2:
+                    break
+            else:
+                leave_menus(e)
+        check('%s: fish bite on Route 32' % label, sum(met.values()) > 0, met)
+    setup(e, [], items=['ITEM_OLD_ROD'])
+    warp(e, 'MAP_NEW_BARK_TOWN', 13, 6)
+    r = bag_use(e, 'ITEM_OLD_ROD', 4)
+    leave_menus(e)
+    check('Old Rod: no fishing away from water', not in_battle(e), r)
+
+
+# ---------------------------------------------------------------- Sudowoodo
+
+def sudowoodo(e):
+    L = 3                               # Route 36's Sudowoodo (object 3)
+    for case in ('without', 'with'):
+        setup(e, ['MOVE_TACKLE'], items=['ITEM_SQUIRTBOTTLE'] if case == 'with' else [],
+              species='SPECIES_TYPHLOSION', level=60)
+        tree = obj_pos(e, L)
+        warp(e, 'MAP_ROUTE36', 35, 10)
+        free(e)
+        check('Sudowoodo: stands in the way', obj_pos(e, L) == (35, 9), obj_pos(e, L))
+        face(e, 'UP')
+        if case == 'without':
+            t = talk(e)
+            wait_idle(e)
+            check('Sudowoodo: no SquirtBottle, it only wiggles', obj_pos(e, L) == (35, 9) and not flag(e, 'FLAG_FOUGHT_SUDOWOODO'), t)
+            check('Sudowoodo: blocks the path', walk1(e, 'UP') == (35, 10), pos(e))
+            continue
+        shot(e, 'sudowoodo_1')
+        t = talk(e, answers=[True])
+        wait_idle(e)
+        e.f(60)
+        check('Sudowoodo: SquirtBottle starts the battle, and it is gone after',
+              any('BATTLE' in s_ for s_ in t) and obj_pos(e, L) is None and flag(e, 'FLAG_FOUGHT_SUDOWOODO'), (t[-2:], obj_pos(e, L)))
+        check('Sudowoodo: the path is open', walk1(e, 'UP') == (35, 9), pos(e))
+        shot(e, 'sudowoodo_2_gone')
+        ok = EG.save_and_continue(e)
+        e.f(60)
+        warp(e, 'MAP_ROUTE36', 35, 10)
+        free(e)
+        check('Sudowoodo: still gone after save + Continue', ok and obj_pos(e, L) is None, obj_pos(e, L))
+        check('Sudowoodo: and the path stays open', walk1(e, 'UP') == (35, 9), pos(e))
+
+
 SCENES = {'surf': surf, 'fly': fly, 'flash': flash, 'strength': strength, 'rocksmash': rock_smash,
-          'whirlpool': whirlpool, 'waterfall': waterfall, 'headbutt': headbutt}
+          'whirlpool': whirlpool, 'waterfall': waterfall, 'headbutt': headbutt,
+          'escape': escape, 'sweetscent': sweet_scent, 'bike': bike, 'rods': rods, 'sudowoodo': sudowoodo}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

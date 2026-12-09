@@ -169,6 +169,7 @@ static void SetFieldVBlankCallback(void);
 static void FieldClearVBlankHBlankCallbacks(void);
 static void TransitionMapMusic(void);
 static u8 GetAdjustedInitialTransitionFlags(struct InitialPlayerAvatarState *playerStruct, u16 a2, u8 a3);
+static void ResetCrystalBikeFlags(void);
 static u8 GetAdjustedInitialDirection(struct InitialPlayerAvatarState *playerStruct, u8 a2, u16 a3, u8 a4);
 static u16 GetCenterScreenMetatileBehavior(void);
 
@@ -862,6 +863,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
+    ResetCrystalBikeFlags();
     RunOnTransitionMapScript();
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
@@ -914,6 +916,14 @@ static void TrySetPokecenterRespawn(void)
         SetLastHealLocationWarp(healLocationId);
 }
 
+// Crystal's ResetBikeFlags: every new map (warp or connection) starts with
+// the Cycling Road flags off; the map's own transition script sets them.
+static void ResetCrystalBikeFlags(void)
+{
+    FlagClear(FLAG_ENGINE_ALWAYS_ON_BIKE);
+    FlagClear(FLAG_ENGINE_DOWNHILL);
+}
+
 static void LoadMapFromWarp(bool32 a1)
 {
     bool8 isOutdoors;
@@ -952,6 +962,7 @@ static void LoadMapFromWarp(bool32 a1)
         FlagClear(FLAG_SYS_USE_FLASH);
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
+    ResetCrystalBikeFlags();
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
     RoamerMoveToOtherLocationSet();
@@ -1013,6 +1024,8 @@ static u8 GetAdjustedInitialTransitionFlags(struct InitialPlayerAvatarState *pla
         return PLAYER_AVATAR_FLAG_UNDERWATER;
     else if (MetatileBehavior_IsSurfableWaterOrUnderwater(metatileBehavior) == TRUE)
         return PLAYER_AVATAR_FLAG_SURFING;
+    else if (FlagGet(FLAG_ENGINE_ALWAYS_ON_BIKE))
+        return PLAYER_AVATAR_FLAG_BIKE; // Crystal: Cycling Road puts the player on the bike
     else if (Overworld_IsBikingAllowed() != TRUE)
         return PLAYER_AVATAR_FLAG_ON_FOOT;
     else if (playerStruct->transitionFlags == PLAYER_AVATAR_FLAG_BIKE)
@@ -1847,6 +1860,9 @@ void sub_80861E8(void)
 
 static void sub_8086204(void)
 {
+    // Crystal: a game saved on Cycling Road continues on the bike
+    if (FlagGet(FLAG_ENGINE_ALWAYS_ON_BIKE) && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
+        SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_BIKE);
     if (SHOW_MAP_NAME_ENABLED && SecretBaseMapPopupEnabled() == TRUE)
         ShowMapNamePopup(FALSE);
     FieldCB_WarpExitFadeFromBlack();

@@ -108,6 +108,19 @@ jobs:
       - name: Cut trees in Ilex Forest (mGBA)
         run: python3 porting/playtest/regress/cut_trees.py ilex
 
+      # Field moves by real button presses, as in Crystal: Fly to every fly
+      # point (Kanto too), dark caves and Flash, Strength, Rock Smash,
+      # Whirlpool, Waterfall, Headbutt (Heracross), Dig/Escape Rope/Teleport,
+      # Sweet Scent, Cycling Road, rods, Sudowoodo, and the badge checks.
+      - name: Field moves (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/field_moves.py fly flash strength rocksmash whirlpool waterfall headbutt escape sweetscent bike rods sudowoodo
+
+      - name: Surf on a few kinds of water (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/field_moves.py surf MAP_ROUTE32 MAP_CIANWOOD_CITY MAP_ROUTE_19 MAP_UNION_CAVE_B1F
+
+      - name: Fly, Cycling Road and Sudowoodo (mGBA)
+        run: python3 porting/playtest/regress/field_moves.py fly bike sudowoodo
+
       # Stepping onto the next map: the new tile art, colours and redrawn
       # squares must reach the screen in one frame, or the view flickers.
       - name: No flicker at map joins (VBA-M)

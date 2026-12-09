@@ -1,5 +1,5 @@
 """The National Park's east gate, drawn as FireRed's gate house for a road
-running east-west: the two squares of path under its porch can still be
+running east-west: the two squares of path above its door mat can still be
 stood on, the building beside them is solid, each of the two door squares
 leads into Route 36's gate and back out, and the south gate still works.
 Screenshots go to out/regress/<emu>/national_park/. Exit status 1 on any failure.
@@ -37,7 +37,7 @@ def main():
         warp(e, PARK, 32, y)
         walk(e, 'RIGHT', 1)
         e.f(30)
-        check('under the porch at (33,%d)' % y, pos(e) == (33, y), pos(e))
+        check('on the path beside the gate at (33,%d)' % y, pos(e) == (33, y), pos(e))
         e.shot(os.path.join(SHOTS, 'porch_%d.png' % y))
         walk(e, 'RIGHT', 1)
         e.f(30)

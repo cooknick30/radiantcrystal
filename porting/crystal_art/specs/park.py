@@ -113,8 +113,8 @@ for _q in FENCE:
 # Both gates are Crystal's one building, six squares by six. The south gate is
 # walked into from above; the east gate from its left side, off the mat on the
 # path (0x292). That one is FireRed's gate house for a road running east-west
-# (Routes 7 and 16): a wall of windows with no door in it and a porch on the
-# side, which here stands over the mat and the two squares of path above it.
+# (Routes 7 and 16): a wall of windows with no door in it, and a doorway in
+# its left wall beside the two squares of mat (_doorway).
 MAT_SIDE = 0x292
 _GATE_QUADS = {0x2BB, 0x2BC, 0x2BF, 0x2BD, 0x2BE, 0x2C0, 0x2C2, 0x2C3, 0x2C6,
                0x2C4, 0x2C5, 0x2C7, 0x2CA, 0x2CB, 0x2CC}
@@ -145,22 +145,60 @@ for _q in _GATE_QUADS:
     VARIANTS[_q] = (_gate, _GATE_ART)
 
 
-def _porch(cell):
-    """The porch over the side door, four squares tall: its roof and top on
-    the two squares of path above the mat, its door and foot on the mat's two."""
+def _doorway(rule, part):
+    """The gate's left wall piece with an open doorway in it, seen from the
+    side: a dark opening in a frame, two squares tall like the mat (part 0 its
+    upper square, 1 its lower). FireRed's own porch for this door (General
+    0x18D/0x138/0x140/0x148) read as broken pieces beside the wall."""
+    FRAME, DARK, SHADE, SILL = (72, 72, 88), (40, 40, 56), (64, 64, 88), (160, 168, 184)
+
+    def f(ctx):
+        b, t = rule(ctx)
+        im = b.convert('RGBA').copy()
+        if t is not None:
+            im.alpha_composite(t.convert('RGBA'))
+        p = im.load()
+        y0, y1 = (3, 16) if part == 0 else (0, 13)
+        for y in range(y0, y1):
+            for x in range(0, 8):
+                edge = x in (0, 7) or (part == 0 and y == y0)
+                p[x, y] = FRAME + (255,) if edge else (SHADE if x == 6 else DARK) + (255,)
+        if part == 1:
+            for x in range(0, 8):
+                p[x, 12] = SILL + (255,)
+        return im, None
+    return f
+
+
+_GATE_ART['side40'] = _doorway(G(0x05C), 0)
+_GATE_ART['side50'] = _doorway(G(0x064), 1)
+
+
+def _mat(part):
+    """The door mat on the path in front of the doorway (Crystal has one
+    there): a rug two squares tall, part 0 its upper square, 1 its lower."""
+    EDGE, LIGHT, MID = (120, 72, 72), (222, 205, 131), (189, 164, 90)
+
+    def f(ctx):
+        b, t = PATH(ctx)
+        im = b.convert('RGBA').copy()
+        p = im.load()
+        y0, y1 = (4, 16) if part == 0 else (0, 12)
+        for y in range(y0, y1):
+            for x in range(3, 16):
+                edge = x == 3 or (part == 0 and y == y0) or (part == 1 and y == y1 - 1)
+                p[x, y] = (EDGE if edge else MID if (x + (y if part else y + 16)) % 4 == 0 else LIGHT) + (255,)
+        return im, None
+    return f
+
+
+def _mat_part(cell):
     if cell.outside(1, 0) or cell.at(1, 0) not in _GATE_QUADS:
         return None
-    if cell.at(0, 0) == MAT_SIDE:
-        return 'porch3' if not cell.outside(0, -1) and cell.at(0, -1) == MAT_SIDE else 'porch2'
-    for n in (1, 2):
-        if not cell.outside(0, n) and cell.at(0, n) == MAT_SIDE:
-            return 'porch%d' % (2 - n)
-    return None
+    return 'mat1' if not cell.outside(0, -1) and cell.at(0, -1) == MAT_SIDE else 'mat0'
 
 
-_PORCH_ART = {'porch%d' % i: above(over(PATH, toponly(G(n)))) for i, n in enumerate((0x18D, 0x138, 0x140, 0x148))}
-VARIANTS[0x284] = (_porch, _PORCH_ART)
-VARIANTS[MAT_SIDE] = (_porch, _PORCH_ART)
+VARIANTS[MAT_SIDE] = (_mat_part, {'mat0': _mat(0), 'mat1': _mat(1)})
 
 
 # ---- trees ------------------------------------------------------------------------

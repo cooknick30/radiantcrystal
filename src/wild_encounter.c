@@ -818,6 +818,10 @@ static void CreateWildMon(u16 species, u8 level, bool8 forceShiny)
                 gender = MON_FEMALE;
 
             CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, 32, gender, PickWildMonNature(), 0, forceShiny);
+            // This path creates with a fixed personality, which skips the
+            // shiny roll in CreateBoxMon: roll here instead.
+            if (forceShiny || RollEncounterShiny())
+                MakeMonCrystalShiny(&gEnemyParty[0]);
             return;
         }
         
@@ -825,8 +829,23 @@ static void CreateWildMon(u16 species, u8 level, bool8 forceShiny)
     }
     else
     {
+        // Decide shininess before the letter: a personality that is already
+        // shiny keeps its letter when the shiny DVs are written.
+        if (!forceShiny && RollEncounterShiny())
+            forceShiny = TRUE;
         personality = GenerateUnownPersonality(T1_READ_32(gSaveBlock2Ptr->playerTrainerId), forceShiny);
         CreateMon(&gEnemyParty[0], species, level, 32, TRUE, personality, OT_ID_PLAYER_ID, 0);
+        if (!forceShiny && IsMonShiny(&gEnemyParty[0]))
+        {
+            // Crystal's own 1-in-8192 DV roll came up shiny, which rewrote the
+            // personality and with it the letter: make it again around a
+            // personality that is already shiny.
+            forceShiny = TRUE;
+            personality = GenerateUnownPersonality(T1_READ_32(gSaveBlock2Ptr->playerTrainerId), TRUE);
+            CreateMon(&gEnemyParty[0], species, level, 32, TRUE, personality, OT_ID_PLAYER_ID, 0);
+        }
+        if (forceShiny)
+            MakeMonCrystalShiny(&gEnemyParty[0]);
     }
 }
 

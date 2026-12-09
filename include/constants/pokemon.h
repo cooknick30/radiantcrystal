@@ -91,6 +91,13 @@
 // Shiny odds
 #define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
 
+// Radiant Crystal: a wild, static, gift or gift-egg Pokemon made for the player
+// gets one more shiny roll of SHINY_ENCOUNTER_ROLL/65536 on top of Crystal's
+// own 1/8192 DV chance: 123/65536 + 1/8192 is 1 in 500. The roll happens only
+// when the Pokemon is created and its result is stored as shiny DVs, so no
+// Pokemon that already exists in a save changes.
+#define SHINY_ENCOUNTER_ROLL 123
+
 // Flags for Get(Box)MonData / Set(Box)MonData
 #define MON_DATA_PERSONALITY        0
 #define MON_DATA_OT_ID              1

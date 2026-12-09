@@ -32,6 +32,8 @@ bool8 sub_8088A0C(int x, int src_width, int dest_width, int offset);
 void save_serialize_map(void);
 void SetCameraFocusCoords(u16 x, u16 y);
 void InitMap(void);
+void InitMapOnWalkingIn(void);
+void FillMoreMapBorders(void);
 void InitMapFromSavedGame(void);
 void InitTrainerHillMap(void);
 void InitBattlePyramidMap(bool8 setPlayerPosition);

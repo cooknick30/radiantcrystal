@@ -46,16 +46,26 @@ EWRAM_DATA static u32 sFiller_02037344 = 0; // without this, the next file won't
 
 struct BackupMapLayout gBackupMapLayout;
 
+// The border squares past the maps (FillBordersOfNearestMaps). When the
+// player walks onto the next map, only those around the view are filled in
+// that step; the rest follow over the next frames, a few rows at a time
+// from the player's row outwards (FillMoreMapBorders), well ahead of
+// anything the screen can reach. Rows sBorderRowsFrom up to sBorderRowsTo
+// are done.
+EWRAM_DATA static bool8 sBordersUnfinished = FALSE;
+EWRAM_DATA static s16 sBorderRowsFrom = 0;
+EWRAM_DATA static s16 sBorderRowsTo = 0;
+
 static const struct ConnectionFlags sDummyConnectionFlags = {0};
 
-static void InitMapLayoutData(struct MapHeader *mapHeader);
+static void InitMapLayoutData(struct MapHeader *mapHeader, bool32 nearPlayerFirst);
 static void InitBackupMapLayoutData(u16 *map, u16 width, u16 height);
 static void FillSouthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
-static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
-static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader);
+static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader, bool32 nearPlayerFirst);
+static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader, bool32 nearPlayerFirst);
 #define MAX_MAP_RECTS 9
 
 struct MapRect
@@ -74,7 +84,18 @@ struct MapHeader const *const GetMapHeaderFromConnection(struct MapConnection *c
 
 void InitMap(void)
 {
-    InitMapLayoutData(&gMapHeader);
+    InitMapLayoutData(&gMapHeader, FALSE);
+    SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
+    SetFruitTreeMetatiles(FALSE);
+    RunOnLoadMapScript();
+}
+
+// As InitMap, when the player walks onto the map from the one beside it. The
+// screen is not faded out and the step waits for this, so the border
+// squares far from the view are left for the next frames (FillMoreMapBorders).
+void InitMapOnWalkingIn(void)
+{
+    InitMapLayoutData(&gMapHeader, TRUE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     SetFruitTreeMetatiles(FALSE);
     RunOnLoadMapScript();
@@ -82,7 +103,7 @@ void InitMap(void)
 
 void InitMapFromSavedGame(void)
 {
-    InitMapLayoutData(&gMapHeader);
+    InitMapLayoutData(&gMapHeader, FALSE);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     SetFruitTreeMetatiles(FALSE);
@@ -108,22 +129,31 @@ void InitTrainerHillMap(void)
     GenerateTrainerHillFloorLayout(gBackupMapData);
 }
 
-static void InitMapLayoutData(struct MapHeader *mapHeader)
+static void InitMapLayoutData(struct MapHeader *mapHeader, bool32 nearPlayerFirst)
 {
     struct MapLayout const *mapLayout;
     int width;
     int height;
     mapLayout = mapHeader->mapLayout;
-    CpuFastFill16(0x03ff, gBackupMapData, sizeof(gBackupMapData));
     gBackupMapLayout.map = gBackupMapData;
     width = mapLayout->width + 15;
     gBackupMapLayout.width = width;
     height = mapLayout->height + 14;
     gBackupMapLayout.height = height;
-    if (width * height <= MAX_MAP_DATA_SIZE)
+    if (width * height > MAX_MAP_DATA_SIZE)
     {
+        CpuFastFill16(0x03ff, gBackupMapData, sizeof(gBackupMapData));
+    }
+    else
+    {
+        // Only the part of the grid this map uses is read: clearing all of
+        // it took an eighth of a frame, and this runs in the middle of a
+        // step when the player walks onto the next map. (The fill works in
+        // blocks of 32 bytes; the whole grid's size is a multiple of that.)
+        CpuFastFill16(0x03ff, gBackupMapData, (width * height * 2 + 31) & ~31);
+
         InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
-        InitBackupMapLayoutConnections(mapHeader);
+        InitBackupMapLayoutConnections(mapHeader, nearPlayerFirst);
         InitBackupMapLayoutFrame(mapHeader->mapLayoutId, mapLayout->width, mapLayout->height);
     }
 }
@@ -174,11 +204,13 @@ static void InitBackupMapLayoutData(u16 *map, u16 width, u16 height)
     }
 }
 
-static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader)
+static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader, bool32 nearPlayerFirst)
 {
     int count;
     struct MapConnection *connection;
     int i;
+
+    sBordersUnfinished = FALSE;
 
     if (mapHeader->connections)
     {
@@ -209,7 +241,7 @@ static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader)
                 break;
             }
         }
-        FillBordersOfNearestMaps(mapHeader);
+        FillBordersOfNearestMaps(mapHeader, nearPlayerFirst);
     }
 }
 
@@ -291,13 +323,232 @@ static int AddConnectedBorderOwners(struct BorderOwner *owners, int count, struc
     return count;
 }
 
-static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader)
-{
-    struct BorderOwner owners[MAX_BORDER_OWNERS];
-    int count, i, n, x, y;
-    struct MapConnection *connection;
-    u16 *dest;
+// The maps of the grid now in memory, the map itself first (FillBordersOfNearestMaps).
+EWRAM_DATA static struct BorderOwner sBorderOwners[MAX_BORDER_OWNERS] = {0};
+EWRAM_DATA static u8 sNumBorderOwners = 0;
 
+#define BORDER_VIEW_MARGIN 3        // squares filled around the 16 x 16 squares drawn, on walking onto a map
+#define BORDER_ROWS_PER_FRAME 8     // filled per frame after that
+
+// Fills the empty squares from x to end of one row of the grid, which all
+// belong to one map: with that map's own squares where they lie inside it
+// (copyMap), with its border block elsewhere.
+static void FillBorderRun(u16 *dest, int x, int end, int y, const struct BorderOwner *owner, bool32 copyMap)
+{
+    const struct MapLayout *layout = owner->layout;
+
+    if (copyMap)
+    {
+        // inside a neighbour's neighbour, where the screen can reach (7
+        // squares to the sides, 6 up and down: the map converter gives
+        // this map's tileset those squares). Never to walk on: the player
+        // is not on that map.
+        const u16 *src = &layout->map[(x - owner->x) + (y - owner->y) * layout->width];
+        int stop = end;
+
+        if (stop > gBackupMapLayout.width - 1)
+            stop = gBackupMapLayout.width - 1;
+        for (; x < stop; x++, src++)
+        {
+            if (dest[x] == METATILE_ID_UNDEFINED)
+                dest[x] = *src | METATILE_COLLISION_MASK;
+        }
+    }
+    if (x >= end)
+        return;
+    if (layout->borderWidth == 2 && layout->borderHeight == 2)
+    {
+        const u16 *border = &layout->border[((y - owner->y) & 1) * 2];
+        u16 pair[2];
+        int phase = x - owner->x;
+
+        pair[0] = border[0] | METATILE_COLLISION_MASK;
+        pair[1] = border[1] | METATILE_COLLISION_MASK;
+        for (; x < end; x++, phase++)
+        {
+            if (dest[x] == METATILE_ID_UNDEFINED)
+                dest[x] = pair[phase & 1];
+        }
+    }
+    else
+    {
+        int by = (y - owner->y) % layout->borderHeight;
+
+        if (by < 0)
+            by += layout->borderHeight;
+        for (; x < end; x++)
+        {
+            int bx;
+
+            if (dest[x] != METATILE_ID_UNDEFINED)
+                continue;
+            bx = (x - owner->x) % layout->borderWidth;
+            if (bx < 0)
+                bx += layout->borderWidth;
+            dest[x] = layout->border[bx + by * layout->borderWidth] | METATILE_COLLISION_MASK;
+        }
+    }
+}
+
+// Rows y0 up to y1 of the grid, squares x0 up to x1 of each. The answer for
+// one square holds for a run of squares: up to where a map starts, ends, or
+// comes in or goes out of reach, or where another map gets nearer than the
+// nearest one (the distances change by one per square at most, so that
+// square is worked out, not searched for). The search runs a few times per
+// row and not for every square.
+static void FillBorderRows(int y0, int y1, int x0, int x1)
+{
+    const struct BorderOwner *owners = sBorderOwners;
+    int count = sNumBorderOwners;
+    int i, x, y;
+    int ownWidth = owners[0].layout->width;
+    int ownBottom = 7 + owners[0].layout->height;
+    u16 *dest;
+    // the maps within reach of the row
+    s16 left[MAX_BORDER_OWNERS];
+    s16 right[MAX_BORDER_OWNERS];
+    s16 dist[MAX_BORDER_OWNERS];
+    s8 slope[MAX_BORDER_OWNERS];
+    u8 rowDy[MAX_BORDER_OWNERS];
+    u8 owner[MAX_BORDER_OWNERS];
+
+    for (y = y0; y < y1; y++)
+    {
+        int numActive = 0;
+        bool32 ownRow = (y >= 7 && y < ownBottom);
+        bool32 inner = (y > 0 && y < gBackupMapLayout.height - 1);
+
+        for (i = 0; i < count; i++)
+        {
+            int dy = owners[i].y - y;
+
+            if (dy <= 0)
+            {
+                dy = y - (owners[i].y + owners[i].layout->height - 1);
+                if (dy < 0)
+                    dy = 0;
+            }
+            if (dy > BORDER_REACH)
+                continue;
+            owner[numActive] = i;
+            rowDy[numActive] = dy;
+            left[numActive] = owners[i].x;
+            right[numActive] = owners[i].x + owners[i].layout->width;
+            numActive++;
+        }
+
+        dest = &gBackupMapLayout.map[y * gBackupMapLayout.width];
+        x = x0;
+        while (x < x1)
+        {
+            int best, bestDist, bestSlope, until, j;
+            const struct MapLayout *layout;
+            const struct MapLayout *bestLayout;
+
+            if (ownRow && x >= 7 && x < 7 + ownWidth)
+            {
+                x = 7 + ownWidth;       // the map itself
+                continue;
+            }
+            if (dest[x] != METATILE_ID_UNDEFINED)
+            {
+                x++;
+                continue;
+            }
+            best = 0;
+            bestDist = 0x7FFF;
+            bestLayout = NULL;
+            until = x1;
+            for (j = 0; j < numActive; j++)
+            {
+                int dx, d, edge;
+
+                dist[j] = -1;       // out of reach
+                if (x < left[j])
+                {
+                    dx = left[j] - x;
+                    if (dx > BORDER_REACH)
+                    {
+                        edge = left[j] - BORDER_REACH;
+                        if (edge < until)
+                            until = edge;
+                        continue;
+                    }
+                    edge = left[j];
+                    slope[j] = -1;
+                }
+                else if (x < right[j])
+                {
+                    dx = 0;
+                    edge = right[j];
+                    slope[j] = 0;
+                }
+                else
+                {
+                    dx = x - right[j] + 1;
+                    if (dx > BORDER_REACH)
+                        continue;
+                    edge = right[j] + BORDER_REACH;
+                    slope[j] = 1;
+                }
+                if (edge < until)
+                    until = edge;
+                // A square straight above or below a map goes with that map
+                // first, then one straight beside a map, then the corners: the
+                // lines between two maps' scenery run straight, not in steps.
+                if (dx == 0)
+                    d = rowDy[j];
+                else if (rowDy[j] == 0)
+                    d = 0x100 + dx;
+                else
+                    d = 0x200 + rowDy[j] * 0x10 + dx;
+                dist[j] = d;
+                // equally near: always the same one of them, from whichever map it is seen
+                layout = owners[owner[j]].layout;
+                if (d < bestDist || (d == bestDist && layout < bestLayout))
+                {
+                    best = j;
+                    bestDist = d;
+                    bestLayout = layout;
+                }
+            }
+            // Up to the next edge the distances run in straight lines, so
+            // the square where another map first gets nearer (or as near,
+            // and wins the tie) follows from the two distances here.
+            bestSlope = slope[best];
+            for (j = 0; j < numActive; j++)
+            {
+                int gain, lead, after;
+
+                if (j == best || dist[j] < 0)
+                    continue;
+                gain = bestSlope - slope[j];    // how fast this map catches up: 1 or 2 per square
+                if (gain <= 0)
+                    continue;
+                lead = dist[j] - bestDist;
+                if (owners[owner[j]].layout < bestLayout)
+                    after = (gain == 1) ? lead : (lead + 1) >> 1;
+                else
+                    after = (gain == 1) ? lead + 1 : (lead >> 1) + 1;
+                if (x + after < until)
+                    until = x + after;
+            }
+            // (this map's own border block is drawn as ever: nothing to fill)
+            if (owner[best] != 0)
+                FillBorderRun(dest, x, until, y, &owners[owner[best]], bestDist == 0 && inner);
+            x = until;
+        }
+    }
+}
+
+static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader, bool32 nearPlayerFirst)
+{
+    struct BorderOwner *owners = sBorderOwners;
+    int count, i, n;
+    struct MapConnection *connection;
+
+    sBordersUnfinished = FALSE;
+    sNumBorderOwners = 1;
     owners[0].layout = mapHeader->mapLayout;
     owners[0].x = 7;
     owners[0].y = 7;
@@ -328,150 +579,71 @@ static void FillBordersOfNearestMaps(struct MapHeader const *mapHeader)
             break;
         }
     }
+    sNumBorderOwners = count;
     if (count == 1)
         return;
 
-    // Row by row. The answer for one square holds for a run of squares, up
-    // to where a map starts, ends, or comes in or goes out of reach, so the
-    // search runs a few times per row and not for every square: this is
-    // called when the player walks onto a connected map and must not stall.
-    for (y = 0; y < gBackupMapLayout.height; y++)
+    if (nearPlayerFirst)
     {
-        u8 active[MAX_BORDER_OWNERS];
-        u8 activeDy[MAX_BORDER_OWNERS];
-        int numActive = 0;
-        int numLevel = 0;       // maps this row runs through or straight beside
-        bool32 ownRow = (y >= 7 && y < 7 + mapHeader->mapLayout->height);
+        // The player is walking onto this map: the step must not be held
+        // up. The view is the 16 x 16 squares from the camera's place (it
+        // moves one more square with the step).
+        int x0 = gSaveBlock1Ptr->pos.x - 1 - BORDER_VIEW_MARGIN;
+        int y0 = gSaveBlock1Ptr->pos.y - 1 - BORDER_VIEW_MARGIN;
+        int x1 = gSaveBlock1Ptr->pos.x + 17 + BORDER_VIEW_MARGIN;
+        int y1 = gSaveBlock1Ptr->pos.y + 17 + BORDER_VIEW_MARGIN;
+        int row = gSaveBlock1Ptr->pos.y + 7;
 
-        for (i = 0; i < count; i++)
+        if (x0 < 0)
+            x0 = 0;
+        if (y0 < 0)
+            y0 = 0;
+        if (x1 > gBackupMapLayout.width)
+            x1 = gBackupMapLayout.width;
+        if (y1 > gBackupMapLayout.height)
+            y1 = gBackupMapLayout.height;
+        if (x0 < x1 && y0 < y1)
+            FillBorderRows(y0, y1, x0, x1);
+        if (row < 0)
+            row = 0;
+        if (row > gBackupMapLayout.height)
+            row = gBackupMapLayout.height;
+        sBorderRowsFrom = row;
+        sBorderRowsTo = row;
+        sBordersUnfinished = TRUE;
+    }
+    else
+    {
+        FillBorderRows(0, gBackupMapLayout.height, 0, gBackupMapLayout.width);
+    }
+}
+
+// Called every frame on the field: the rows of border squares left over
+// after walking onto a map.
+void FillMoreMapBorders(void)
+{
+    int rows = BORDER_ROWS_PER_FRAME;
+    int height = gBackupMapLayout.height;
+
+    if (!sBordersUnfinished)
+        return;
+    while (rows > 0 && (sBorderRowsFrom > 0 || sBorderRowsTo < height))
+    {
+        if (sBorderRowsTo < height)
         {
-            int dy = owners[i].y - y;
-
-            if (dy <= 0)
-            {
-                dy = y - (owners[i].y + owners[i].layout->height - 1);
-                if (dy < 0)
-                    dy = 0;
-            }
-            if (dy > BORDER_REACH)
-                continue;
-            active[numActive] = i;
-            activeDy[numActive] = dy;
-            numActive++;
-            if (dy == 0)
-                numLevel++;
+            FillBorderRows(sBorderRowsTo, sBorderRowsTo + 1, 0, gBackupMapLayout.width);
+            sBorderRowsTo++;
+            rows--;
         }
-
-        dest = &gBackupMapLayout.map[y * gBackupMapLayout.width];
-        x = 0;
-        while (x < gBackupMapLayout.width)
+        if (sBorderRowsFrom > 0 && rows > 0)
         {
-            int best, bestDist, until, j;
-            const struct MapLayout *layout;
-
-            if (ownRow && x == 7)
-            {
-                x += mapHeader->mapLayout->width;   // the map itself
-                continue;
-            }
-            if (dest[x] != METATILE_ID_UNDEFINED)
-            {
-                x++;
-                continue;
-            }
-            best = 0;
-            bestDist = 0x7FFFFFFF;
-            until = gBackupMapLayout.width;
-            for (j = 0; j < numActive; j++)
-            {
-                int left, right, dx, dy, dist, edge;
-
-                layout = owners[active[j]].layout;
-                left = owners[active[j]].x;
-                right = left + layout->width;
-                if (x < left)
-                {
-                    dx = left - x;
-                    edge = (dx > BORDER_REACH) ? left - BORDER_REACH : left;
-                }
-                else if (x < right)
-                {
-                    dx = 0;
-                    edge = right;
-                }
-                else
-                {
-                    dx = x - right + 1;
-                    edge = (dx > BORDER_REACH) ? until : right + BORDER_REACH;
-                }
-                if (edge < until)
-                    until = edge;
-                if (dx > BORDER_REACH)
-                    continue;
-                dy = activeDy[j];
-                // A square straight above or below a map goes with that map
-                // first, then one straight beside a map, then the corners: the
-                // lines between two maps' scenery run straight, not in steps.
-                if (dx == 0)
-                    dist = dy;
-                else if (dy == 0)
-                    dist = 0x100 + dx;
-                else
-                    dist = 0x200 + dy * 0x10 + dx;
-                // equally near: always the same one of them, from whichever map it is seen
-                if (dist < bestDist || (dist == bestDist && layout < owners[best].layout))
-                {
-                    best = active[j];
-                    bestDist = dist;
-                }
-            }
-            // Above or below a map the answer holds up to the next edge, and
-            // so it does beside the only map on this row. Elsewhere the
-            // distances change with every square.
-            if (bestDist >= 0x200 || (bestDist >= 0x100 && numLevel != 1))
-                until = x + 1;
-            if (best == 0)
-            {
-                x = until;      // this map's own border block: drawn as ever
-                continue;
-            }
-            layout = owners[best].layout;
-            for (; x < until; x++)
-            {
-                if (dest[x] != METATILE_ID_UNDEFINED)
-                    continue;
-                if (bestDist == 0 && x < gBackupMapLayout.width - 1 && y > 0 && y < gBackupMapLayout.height - 1)
-                {
-                    // inside a neighbour's neighbour, where the screen can
-                    // reach (7 squares to the sides, 6 up and down: the map
-                    // converter gives this map's tileset those squares).
-                    // Never to walk on: the player is not on that map.
-                    dest[x] = layout->map[(x - owners[best].x) + (y - owners[best].y) * layout->width] | METATILE_COLLISION_MASK;
-                }
-                else
-                {
-                    int bx = x - owners[best].x;
-                    int by = y - owners[best].y;
-
-                    if (layout->borderWidth == 2 && layout->borderHeight == 2)
-                    {
-                        bx &= 1;
-                        by &= 1;
-                    }
-                    else
-                    {
-                        bx %= layout->borderWidth;
-                        by %= layout->borderHeight;
-                        if (bx < 0)
-                            bx += layout->borderWidth;
-                        if (by < 0)
-                            by += layout->borderHeight;
-                    }
-                    dest[x] = layout->border[bx + by * layout->borderWidth] | METATILE_COLLISION_MASK;
-                }
-            }
+            sBorderRowsFrom--;
+            FillBorderRows(sBorderRowsFrom, sBorderRowsFrom + 1, 0, gBackupMapLayout.width);
+            rows--;
         }
     }
+    if (sBorderRowsFrom <= 0 && sBorderRowsTo >= height)
+        sBordersUnfinished = FALSE;
 }
 
 static void sub_8087F54(int x, int y, struct MapHeader const *connectedMapHeader, int x2, int y2, int width, int height)
@@ -1288,12 +1460,23 @@ void MapGridSetMetatileImpassabilityAt(int x, int y, bool32 impassable)
     }
 }
 
+// Tile art stored uncompressed goes to the screen straight from the ROM, with
+// nothing to unpack: the outdoor tilesets, which are loaded in the middle of
+// a step when the player walks onto the next map. Their headers give the
+// art's size, so nothing past its end is copied.
+static u16 GetUncompressedTilesSize(struct Tileset const *tileset, u16 numTiles)
+{
+    if (tileset->tilesSize != 0 && tileset->tilesSize < numTiles * 32)
+        return tileset->tilesSize;
+    return numTiles * 32;
+}
+
 static void CopyTilesetToVram(struct Tileset const *tileset, u16 numTiles, u16 offset)
 {
     if (tileset)
     {
         if (!tileset->isCompressed)
-            LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
+            LoadBgTiles(2, tileset->tiles, GetUncompressedTilesSize(tileset, numTiles), offset);
         else
             DecompressAndCopyTileDataToVram(2, tileset->tiles, numTiles * 32, offset, 0);
     }
@@ -1304,7 +1487,7 @@ static void CopyTilesetToVramUsingHeap(struct Tileset const *tileset, u16 numTil
     if (tileset)
     {
         if (!tileset->isCompressed)
-            LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
+            LoadBgTiles(2, tileset->tiles, GetUncompressedTilesSize(tileset, numTiles), offset);
         else
             DecompressAndLoadBgGfxUsingHeap(2, tileset->tiles, numTiles * 32, offset, 0);
     }

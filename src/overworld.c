@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtc.h"
 #include "follower.h"
 #include "game_build.h"
 #include "overworld.h"
@@ -859,13 +860,15 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RestartWildEncounterImmunitySteps();
     TryUpdateRandomTrainerRematches(mapGroup, mapNum);
     DoTimeBasedEvents();
+    // (that read the clock, except in a Center, which has no map beside it)
+    gLocalTimeJustRead = !InPokemonCenter();
     SetSav1WeatherFromCurrMapHeader();
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     ResetCrystalBikeFlags();
     RunOnTransitionMapScript();
-    InitMap();
+    InitMapOnWalkingIn();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     if (gMapHeader.mapLayout->primaryTileset != NULL
      && gMapHeader.mapLayout->primaryTileset->palettes != previousPrimaryPalettes)
@@ -895,6 +898,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         ShowMapNamePopup(TRUE);
 
     gRunPreStepEvents = TRUE;
+    gLocalTimeJustRead = FALSE;
 }
 
 extern const struct Tileset gTileset_CrystalPokecenterIn;

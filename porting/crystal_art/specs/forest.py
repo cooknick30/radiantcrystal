@@ -49,14 +49,17 @@ RULES.update({
 })
 
 # ---- sign, thin rock ledges and the Ilex shrine ------------------------------
-from art import over, toponly  # noqa: E402
+from art import flat, over, toponly  # noqa: E402
 RULES.update({
     0x290: over(GRASS, toponly(G(0x003))),                   # sign
     0x291: over(GRASS, J.LIP_LEFT), 0x294: over(GRASS, J.LIP_LEFT, J.LIP_DOWN),
     0x298: over(GRASS, J.LIP_RIGHT), 0x299: over(GRASS, J.LIP_RIGHT, J.LIP_DOWN),
     0x293: GRASS, 0x297: GRASS,
     0x28F: over(GRASS, A('cut_tree.png', 0, 0)),             # Cut tree (FireRed's)
-    0x2A0: roof(A(_H, 7, 0), colors=J.SHINGLE), 0x2A1: A(_H, 3, 1),   # shrine: a tiny wooden-roofed hut
+    # the shrine: a small wooden shrine with a shingle roof (solid) and the stone
+    # step in front of it that the player stands on (art/ilex_shrine.png, drawn
+    # by make_ilex_shrine.py)
+    0x2A0: over(GRASS, A('ilex_shrine.png', 0, 0)), 0x2A1: flat(GRASS, A('ilex_shrine.png', 0, 1)),
 })
 
 # Shores: the Ilex pond gets FireRed's rim on every side that meets land.

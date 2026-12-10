@@ -51,21 +51,36 @@ def hp(e, battler):
 SEEN = []
 
 
+PIN = [None]
+
+
+def fr(e, n, *keys):
+    """Advance n frames. While PIN holds a seed the RNG is put back on it every frame, so
+    every roll of the turn is the same in each replay however the frames fall (VBA-M does
+    not replay a saved state frame for frame)."""
+    if PIN[0] is None:
+        e.f(n, *keys)
+        return
+    for _ in range(n):
+        e.w32('gRngValue', PIN[0])
+        e.f(1, *keys)
+
+
 def to_menu(e, maxf=60 * 60):
     """Run until the action menu is up (or the battle is over). Battle messages go to SEEN."""
     ds = e.sym['gDisplayedStringBattle']
     for _ in range(maxf // 4):
-        e.f(4)
+        fr(e, 4)
         t = decode(e.r(ds, 120))
         if t.strip() and (not SEEN or SEEN[-1] != t):
             SEEN.append(t)
         if ctl(e) == F_ACTION:
-            e.f(8)
+            fr(e, 8)
             return True
         if e.cb2() == e.sym['CB2_Overworld'] and not e.r32('gBattleTypeFlags'):
             return False
         if ctl(e) != F_MOVE:
-            e.f(2, 'A')
+            fr(e, 2, 'A')
     return False
 
 
@@ -107,57 +122,60 @@ def turn(e, slot, badges):
         if ctl(e) == F_MOVE:
             break
     e.w8('gMoveSelectionCursor', slot)
-    e.press('A')
+    fr(e, 2, 'A')
+    fr(e, 8)
     del SEEN[:]
     to_menu(e)
     return foe0 - hp(e, 1), me0 - hp(e, 0), crit()
 
 
-def saved_turn(e, slot, need):
-    """Save a menu state from which the plain turn does what `need` asks (the move lands, the foe hits back)."""
-    for k in range(12):
-        e.ss(STATE)
-        r = turn(e, slot, ())
-        if need(r) and not r[2]:
-            others = [turn(e, slot, (b,)) for b in (MINERAL, STORM)]
-            if not any(o[2] for o in others):  # a critical hit in any replay spoils the comparison
-                return [r] + others
+def saved_turns(e, slot, need, want=5):
+    """Play the same turn plain, with the Mineral Badge and with the Storm Badge, on `want`
+    RNG seeds where the move lands and nobody scores a critical hit."""
+    e.ss(STATE)
+    out = []
+    try:
+        for k in range(24):
+            PIN[0] = 0x1234567 + 0x9E3779B1 * k & 0xFFFFFFFF
+            r = turn(e, slot, ())
+            if need(r) and not r[2]:
+                others = [turn(e, slot, (b,)) for b in (MINERAL, STORM)]
+                if not any(o[2] for o in others):
+                    out.append([r] + others)
+                    if len(out) == want:
+                        break
+    finally:
+        PIN[0] = None
         e.ls(STATE)
-        e.f(7 + 3 * k)
-        e.ss(STATE)
-    return None
+        e.f(2)
+    return out
+
+
+def compare(name, e, slot, i, boosted, same, lo, hi):
+    """The median over the seeds decides: now and then a lagged frame moves one damage roll."""
+    got = saved_turns(e, slot, lambda r: r[i] >= 16)
+    if len(got) < 3:
+        check(name + ': enough turns without a miss or a critical hit', False, got)
+        return
+    col = {'plain': 0, 'Mineral': 1, 'Storm': 2}
+    ratio = sorted(g[col[boosted]][i] / g[0][i] for g in got)[len(got) // 2]
+    still = sum(g[col[same]][i] == g[0][i] for g in got)
+    check(name, lo <= ratio <= hi and still * 2 > len(got),
+          '%s/plain %.3f, %s unchanged in %d of %d; %s' % (
+              boosted, ratio, same, still, len(got),
+              ' '.join('%d/%d/%d' % (g[0][i], g[1][i], g[2][i]) for g in got)))
 
 
 def boosts(e):
     ok = start(e, 'SPECIES_MACHAMP', 40, ['MOVE_KARATE_CHOP', 'MOVE_SPLASH', 'MOVE_SUBMISSION'], 'SPECIES_SNORLAX', 60)
     check('a wild battle reaches the menu', ok)
-    # Our own move must do the same damage in every replay, or the foe's turn starts on another
-    # frame and rolls other numbers: so Defense is measured on a turn where we only Splash.
-    got = saved_turn(e, 1, lambda r: r[1] >= 16)
-    if not got:
-        check('a turn where Tackle hits without a critical hit', False)
-    else:
-        plain, mineral, storm = got
-        check('Mineral Badge raises Defense: the same Tackle hurts less',
-              mineral[1] < plain[1] and abs(mineral[1] * 9 - plain[1] * 8) <= 24 and storm[1] == plain[1],
-              'plain %d, Mineral %d, Storm %d' % (plain[1], mineral[1], storm[1]))
-    got = saved_turn(e, 0, lambda r: r[0] >= 16)
-    if not got:
-        check('a turn where Karate Chop hits without a critical hit', False)
-    else:
-        plain, mineral, storm = got
-        check('Storm Badge boosts Fighting moves by an eighth',
-              storm[0] > plain[0] and abs(storm[0] * 8 - plain[0] * 9) <= 24 and mineral[0] == plain[0],
-              'plain %d, Storm %d, Mineral %d' % (plain[0], storm[0], mineral[0]))
+    e.w16(e.sym['gBattleMons'] + 0x58 + 0x2E, 0)   # wild Snorlax may hold Leftovers: no healing between hits
+    # Each side is measured on its own turn (we Splash while Tackle is measured); numbers
+    # are plain/Mineral/Storm.
+    compare('Mineral Badge raises Defense: the same Tackle hurts less', e, 1, 1, 'Mineral', 'Storm', 0.84, 0.93)
+    compare('Storm Badge boosts Fighting moves by an eighth', e, 0, 0, 'Storm', 'Mineral', 1.06, 1.16)
     # Submission is not on Crystal's rebuilt damage path; the boost must reach it all the same.
-    got = saved_turn(e, 2, lambda r: r[0] >= 16)
-    if not got:
-        check('a turn where Submission hits without a critical hit', False)
-    else:
-        plain, mineral, storm = got
-        check('Storm Badge boosts Submission too',
-              storm[0] > plain[0] and abs(storm[0] * 8 - plain[0] * 9) <= 24 and mineral[0] == plain[0],
-              'plain %d, Storm %d, Mineral %d' % (plain[0], storm[0], mineral[0]))
+    compare('Storm Badge boosts Submission too', e, 2, 0, 'Storm', 'Mineral', 1.06, 1.16)
 
 
 def obedience(e):

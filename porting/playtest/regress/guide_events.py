@@ -245,14 +245,14 @@ def rooftop(e):
     script(e, '\tsetflag FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON\n')
     R = 'MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP'
     for _ in range(4):
-        warp(e, R, 13, 2)
-        goto(e, 2, 4)
-        if map_name(e) == R and pos(e) == (2, 4):
+        warp(e, R, 13, 6)       # FireRed's roof: the stall is on the left, its clerk faces down
+        goto(e, 3, 6)
+        if map_name(e) == R and pos(e) == (3, 6):
             break       # (a walk round somebody in the way can end on the stairs down to 6F)
         e.f(45)
-    check('rooftop: at the sale counter', map_name(e) == R and pos(e) == (2, 4), (map_name(e), pos(e)))
+    check('rooftop: at the sale counter', map_name(e) == R and pos(e) == (3, 6), (map_name(e), pos(e)))
     check('rooftop sale: the clerk is there', any(o[0] == 1 for o in objects(e)), objects(e))
-    face(e, 'LEFT')
+    face(e, 'UP')
     e.press('A')
     e.f(40)
     check('the rooftop sale opens', shop_opens(e))

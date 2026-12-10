@@ -319,6 +319,11 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
             return;
         SetMonData(temp, MON_DATA_STATUS, &status);
         SetMonData(temp, MON_DATA_FRIENDSHIP, &happiness);
+        /* A gift egg (CreateEgg) is marked Japanese for its egg name. Left on
+         * the hatched Pokemon, its name is cut to five letters and drawn in
+         * the Japanese font ("TOGEP"). The other branch below resets it too. */
+        language = GAME_LANGUAGE;
+        SetMonData(temp, MON_DATA_LANGUAGE, &language);
         *egg = *temp;
         return;
     }

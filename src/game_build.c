@@ -9,6 +9,8 @@
 #include "pokemon_storage_system.h"
 #include "load_save.h"
 #include "overworld.h"
+#include "pokemon.h"
+#include "constants/species.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
@@ -763,6 +765,36 @@ static void MigrateFromFormat19(void)
     SetContinueGameWarpStatus();
 }
 
+// Format 20 -> 21. A gift egg (Elm's Togepi egg) kept its Japanese text marker
+// when it hatched, so the Pokemon's name was cut to five letters and drawn in
+// the Japanese font ("TOGEP"). The stored name is whole; only the marker is
+// wrong. Nothing in this game makes a hatched Pokemon with Japanese text, so
+// every one found (party, boxes, Day-Care) gets the game's own language back.
+static void FixHatchedLanguage(struct BoxPokemon *boxMon)
+{
+    u8 language = GAME_LANGUAGE;
+
+    if (GetBoxMonData(boxMon, MON_DATA_SPECIES) == SPECIES_NONE
+     || GetBoxMonData(boxMon, MON_DATA_SANITY_IS_BAD_EGG)
+     || GetBoxMonData(boxMon, MON_DATA_IS_EGG)
+     || GetBoxMonData(boxMon, MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
+        return;
+    SetBoxMonData(boxMon, MON_DATA_LANGUAGE, &language);
+}
+
+static void MigrateFromFormat20(void)
+{
+    u32 i, j;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        FixHatchedLanguage(&gPlayerParty[i].box);
+    for (i = 0; i < DAYCARE_MON_COUNT; i++)
+        FixHatchedLanguage(&gSaveBlock1Ptr->daycare.mons[i].mon);
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+        for (j = 0; j < IN_BOX_COUNT; j++)
+            FixHatchedLanguage(&gPokemonStoragePtr->boxes[i][j]);
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -830,6 +862,9 @@ void MigrateSaveData(void)
             break;
         case 19:
             MigrateFromFormat19();
+            break;
+        case 20:
+            MigrateFromFormat20();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

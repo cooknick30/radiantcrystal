@@ -192,6 +192,16 @@ jobs:
       - name: Naming the rival (mGBA)
         run: python3 porting/playtest/regress/rival_name.py
 
+      # A Pokemon hatched from a gift egg (Elm's Togepi egg) shows its whole
+      # name, not "TOGEP" in the Japanese font, and the nickname question is
+      # asked; YES and NO, the Odd Egg, save + Continue, and a save from
+      # before the fix (party, box, Day-Care) is put right on Continue.
+      - name: Hatched Pokemon's name (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/egg_hatch_name.py
+
+      - name: Hatched Pokemon's name (mGBA)
+        run: python3 porting/playtest/regress/egg_hatch_name.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

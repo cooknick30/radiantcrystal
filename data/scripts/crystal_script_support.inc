@@ -647,3 +647,13 @@ Text_LateRivalNaming_Ask:
 
 Text_LateRivalNaming_Done:
 	.string "Right! His name was {RIVAL}.$"
+
+@ The door of a house Crystal draws as scenery with a blank front
+@ (porting/crystal_art/art.py locked_doors): it cannot be opened.
+EventScript_LockedHouseDoor::
+	msgbox Text_LockedHouseDoor, MSGBOX_SIGN
+	end
+
+Text_LockedHouseDoor:
+	.string "It's locked.\n"
+	.string "Nobody seems to be home.$"

@@ -30,8 +30,8 @@ static const struct {
     {&gTileset_CrystalKantoOutG17, 0x2E0, 0x2CE},
     {&gTileset_CrystalKantoOutG18, 0x2E0, 0x2CE},
     {&gTileset_CrystalKantoOutG19, 0x295, 0x28A},
-    {&gTileset_CrystalKantoOutG21, 0x2EC, 0x2C4},
+    {&gTileset_CrystalKantoOutG21, 0x2EB, 0x2C4},
     {&gTileset_CrystalKantoOutG23, 0x2FC, 0x2A0},
-    {&gTileset_CrystalKantoOutG23, 0x35C, 0x2AB},
+    {&gTileset_CrystalKantoOutG23, 0x35D, 0x2AB},
     {&gTileset_CrystalKantoOutG7, 0x2C7, 0x2A0},
 };

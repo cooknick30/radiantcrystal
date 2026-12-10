@@ -218,3 +218,9 @@ VARIANTS[0x2F2] = (_path_steps, {'st%d%d' % (w, e): J.ledge_steps(J.dirt(False, 
 # plain paving and the pink sidewalk: ground a Mart's or Center's wing may cover (art.footprint)
 FOOTPRINT_ALLOWED = {0x280, 0x289, 0x28A, 0x288, 0x286, 0x287}   # and its trees
 FOOTPRINT_TREES = {0x286, 0x287}
+
+
+# ---- locked doors --------------------------------------------------------------
+# Goldenrod's back-street houses that Crystal draws with a blank front
+# (art.locked_doors): the four-square ones the player can walk up to
+LOCKED_DOORS = (A(J.H, 2, 2), [(0x2A3, 0x2A4, 0x2A4, 0x2A6)])

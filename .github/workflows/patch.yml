@@ -215,6 +215,14 @@ jobs:
       - name: Goldenrod Dept. Store rooftop (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/deptstore.py rooftop
 
+      # Houses Crystal draws with a blank front have a locked door: each is a
+      # wall, says it is locked, leads nowhere; real doors still open; save + Continue.
+      - name: Locked doors on scenery houses (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/locked_doors.py
+
+      - name: Locked doors on scenery houses (mGBA)
+        run: python3 porting/playtest/regress/locked_doors.py MAP_ECRUTEAK_CITY MAP_FUCHSIA_CITY
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

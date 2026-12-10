@@ -76,6 +76,15 @@ jobs:
       - name: Pokémon Centers heal and let you leave (mGBA)
         run: python3 porting/playtest/regress/pc_visit.py
 
+      # BUY with a Pokémon following (it once left the screen black): every
+      # Mart's list opens with the follower in the picture, an item is bought,
+      # SELL and save + Continue work.
+      - name: Shopping with a following Pokémon (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shop_follower.py
+
+      - name: Shopping with a following Pokémon in Cherrygrove (mGBA)
+        run: python3 porting/playtest/regress/shop_follower.py MAP_CHERRYGROVE_CITY_MART
+
       - name: Fruit trees look picked and regrow next day (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/fruit_trees.py
 

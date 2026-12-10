@@ -1644,8 +1644,9 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
             *isWaterMon = TRUE;
             species = waterMonsInfo->wildPokemon[timeOfDay][ChooseWildMonIndex_WaterRock()].species;
         }
-        // Either land or water Pokemon
-        if ((Random() % 100) < 80)
+        // Either land or water Pokemon (without the "else" a map with only
+        // water Pokémon read its land table through a null pointer)
+        else if ((Random() % 100) < 80)
         {
             species = landMonsInfo->wildPokemon[timeOfDay][ChooseWildMonIndex_Land()].species;
         }

@@ -2365,7 +2365,7 @@ void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
             ConvertIntToDecimalStringN(string, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
             break;
         case SAVE_MENU_LOCATION:
-            GetMapNameHandleSpecialMaps(string, gMapHeader.regionMapSectionId);
+            GetCurrentMapName(string);
             break;
         case SAVE_MENU_BADGES:
             for (curFlag = FLAG_BADGE01_GET, flagCount = 0, endOfString = string + 1; curFlag < FLAG_BADGE01_GET + NUM_BADGES; curFlag++)

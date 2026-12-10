@@ -81,7 +81,7 @@ u16 Crystal_GetWeekday(void)
 // getcurlandmarkname STRING_BUFFER_3
 void Crystal_BufferLandmarkName(void)
 {
-    GetMapName(gStringVar1, gMapHeader.regionMapSectionId, 0);
+    GetCurrentMapName(gStringVar1);
 }
 
 // ---- Kanto post-game specials --------------------------------------------

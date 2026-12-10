@@ -54,6 +54,7 @@
 #include "save_location.h"
 #include "script.h"
 #include "script_pokemon_util.h"
+#include "region_map.h"
 #include "secret_base.h"
 #include "sound.h"
 #include "start_menu.h"
@@ -1867,7 +1868,7 @@ static void sub_8086204(void)
     // Crystal: a game saved on Cycling Road continues on the bike
     if (FlagGet(FLAG_ENGINE_ALWAYS_ON_BIKE) && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_BIKE);
-    if (SHOW_MAP_NAME_ENABLED && SecretBaseMapPopupEnabled() == TRUE)
+    if (MapNamePopupEnabledForWarp() && SecretBaseMapPopupEnabled() == TRUE)
         ShowMapNamePopup(FALSE);
     FieldCB_WarpExitFadeFromBlack();
 }
@@ -2118,7 +2119,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 11:
-        if (SHOW_MAP_NAME_ENABLED && SecretBaseMapPopupEnabled() == TRUE)
+        if (MapNamePopupEnabledForWarp() && SecretBaseMapPopupEnabled() == TRUE)
             ShowMapNamePopup(FALSE);
         (*state)++;
         break;

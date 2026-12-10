@@ -1046,6 +1046,14 @@ void InitMatchCallCounters(void)
     gMatchCallState.initialized = TRUE;
 }
 
+// The player moved the clock (clock.c): the minute the phone last looked at
+// moves with it, so the wait for the next call is as long as it was.
+void AdjustMatchCallMinutes(s32 minutes)
+{
+    if (gMatchCallState.initialized)
+        gMatchCallState.minutes = (gMatchCallState.minutes + 140 * 24 * 60 + minutes) % (140 * 24 * 60);
+}
+
 static bool32 UpdateMatchCallMinutesCounter(void)
 {
     static const u8 delays[] = {20, 10, 5, 3};

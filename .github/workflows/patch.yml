@@ -173,6 +173,15 @@ jobs:
       - name: Map name popups (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/map_names.py
 
+      # START on the Pokegear's clock card sets the weekday, hour and minute
+      # (no day passes, a Bug-Catching Contest keeps its minutes), kept after
+      # save + Continue. On VBA-M also: fast forward does not move the clock.
+      - name: Setting the clock from the Pokegear (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/clock_set.py
+
+      - name: Setting the clock from the Pokegear (mGBA)
+        run: python3 porting/playtest/regress/clock_set.py
+
       # Delta cannot link two GBA games, so every Pokemon Crystal evolves by
       # trade must evolve alone: at level 37, or on a level-up holding its item.
       - name: Trade evolutions without trading (VBA-M)
@@ -214,6 +223,14 @@ jobs:
       # binoculars and doll machines, the sale stall and its shop, save + Continue.
       - name: Goldenrod Dept. Store rooftop (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/deptstore.py rooftop
+
+      # Houses Crystal draws with a blank front have a locked door: each is a
+      # wall, says it is locked, leads nowhere; real doors still open; save + Continue.
+      - name: Locked doors on scenery houses (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/locked_doors.py
+
+      - name: Locked doors on scenery houses (mGBA)
+        run: python3 porting/playtest/regress/locked_doors.py MAP_ECRUTEAK_CITY MAP_FUCHSIA_CITY
 
       # Mt. Mortar: every square of its four floors collides as in Crystal in the
       # running game, every item, trainer, boulder and exit can be reached from

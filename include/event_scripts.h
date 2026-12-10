@@ -528,6 +528,7 @@ extern const u8 EventScript_TV[];
 extern const u8 EventScript_Window[];
 extern const u8 EventScript_Radio1[];
 extern const u8 EventScript_ClosedSootopolisDoor[];
+extern const u8 EventScript_LockedHouseDoor[];
 extern const u8 SkyPillar_Outside_EventScript_ClosedDoor[];
 extern const u8 EventScript_CableBoxResults[];
 extern const u8 EventScript_PokeBlockFeeder[];

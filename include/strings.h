@@ -1145,6 +1145,10 @@ extern const u8 gText_RocketRadio9[];
 extern const u8 gText_RocketRadio10[];
 
 extern const u8 gText_ClockCardHelp[];
+extern const u8 gText_ClockCardSetHelp[];
+extern const u8 gText_ClockCardSetDay[];
+extern const u8 gText_ClockCardSetHour[];
+extern const u8 gText_ClockCardSetMinute[];
 extern const u8 gText_MapCardHelp1[];
 extern const u8 gText_MapCardHelp2[];
 extern const u8 gText_MapCardHelp3[];

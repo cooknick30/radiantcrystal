@@ -47,6 +47,9 @@ Radio Towers and the Pokécom admin office use FireRed's Silph Co. art (art/frlg
 admin office corner of the Pokécom layout is drawn; the rest of that layout (Crystal's unused
 mobile Pokémon Center) keeps Crystal's tiles. The Magnet Train, its tracks and ticket gates keep
 Crystal's drawing repainted in FireRed greys (FireRed has no train), like the S.S. Aqua.
+Houses Crystal draws as scenery with a blank front (Ecruteak, Goldenrod, a few in Kanto) get a locked
+door where the player can walk up to them (a spec's `LOCKED_DOORS`, `art.locked_doors`): still a wall,
+checking it says it is locked (`regress/locked_doors.py`).
 `em_<name>.png` sheets (art.E) add Emerald art. `room_variants` gives a whole room layout that many maps share
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.

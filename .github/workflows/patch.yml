@@ -202,6 +202,14 @@ jobs:
       - name: Hatched Pokemon's name (mGBA)
         run: python3 porting/playtest/regress/egg_hatch_name.py
 
+      # A shiny Pokemon shows a star on the summary screen (every page, party
+      # and PC box, after save + Continue); a plain one and an egg show none.
+      - name: Shiny star on the summary screen (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shiny_star.py
+
+      - name: Shiny star on the summary screen (mGBA)
+        run: python3 porting/playtest/regress/shiny_star.py
+
       # Goldenrod's rooftop: up from 6F and back, everyone talked to, the
       # binoculars and doll machines, the sale stall and its shop, save + Continue.
       - name: Goldenrod Dept. Store rooftop (VBA-M)

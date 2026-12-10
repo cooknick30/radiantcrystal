@@ -1920,6 +1920,86 @@ u8 *GetMapNameHandleSpecialMaps(u8 *dest, u16 mapSec)
     }
 }
 
+// Crystal landmarks that have no region map section here (MAPSEC_NONE): they
+// are not on the town map and are no met location, but the name popup and
+// the save screen still name them as Crystal's landmark sign does.
+static const u8 sUnlistedName_BurnedTower[] = _("BURNED TOWER");
+static const u8 sUnlistedName_BattleTower[] = _("BATTLE TOWER");
+static const u8 sUnlistedName_TohjoFalls[] = _("TOHJO FALLS");
+static const u8 sUnlistedName_FastShip[] = _("FAST SHIP");
+static const u8 sUnlistedName_LavRadioTower[] = _("LAV RADIO TOWER");
+
+static const struct
+{
+    u16 map;
+    const u8 *name;
+} sUnlistedMapNames[] = {
+    {MAP_BURNED_TOWER_1F, sUnlistedName_BurnedTower},
+    {MAP_BURNED_TOWER_B1F, sUnlistedName_BurnedTower},
+    {MAP_BATTLE_TOWER_OUTSIDE, sUnlistedName_BattleTower},
+    {MAP_ROUTE_40_BATTLE_TOWER_GATE, sUnlistedName_BattleTower},
+    {MAP_BATTLE_TOWER_1F, sUnlistedName_BattleTower},
+    {MAP_BATTLE_TOWER_BATTLE_ROOM, sUnlistedName_BattleTower},
+    {MAP_BATTLE_TOWER_ELEVATOR, sUnlistedName_BattleTower},
+    {MAP_BATTLE_TOWER_HALLWAY, sUnlistedName_BattleTower},
+    {MAP_TOHJO_FALLS, sUnlistedName_TohjoFalls},
+    {MAP_FAST_SHIP_1F, sUnlistedName_FastShip},
+    {MAP_FAST_SHIP_B1F, sUnlistedName_FastShip},
+    {MAP_FAST_SHIP_CABINS_NNW_NNE_NE, sUnlistedName_FastShip},
+    {MAP_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN, sUnlistedName_FastShip},
+    {MAP_FAST_SHIP_CABINS_SW_SSW_NW, sUnlistedName_FastShip},
+    {MAP_LAV_RADIO_TOWER_1F, sUnlistedName_LavRadioTower},
+};
+
+// The name of a map that has no region map section, or NULL.
+const u8 *GetUnlistedMapName(s8 mapGroup, s8 mapNum)
+{
+    u32 i;
+    u16 map = (u8)mapNum | ((u8)mapGroup << 8);
+
+    if (Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId != MAPSEC_NONE)
+        return NULL;
+    for (i = 0; i < ARRAY_COUNT(sUnlistedMapNames); i++)
+    {
+        if (sUnlistedMapNames[i].map == map)
+            return sUnlistedMapNames[i].name;
+    }
+    return NULL;
+}
+
+// The name of the map the player is on, for the popup and the save screen.
+u8 *GetCurrentMapName(u8 *dest)
+{
+    u16 mapSec = gMapHeader.regionMapSectionId;
+
+    if (mapSec == MAPSEC_NONE)
+    {
+        const u8 *name = GetUnlistedMapName(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+
+        if (name != NULL)
+            return StringCopy(dest, name);
+        // The rest (a Pokemon Center's 2F is Crystal's LANDMARK_SPECIAL) are
+        // part of the place they were entered from.
+        mapSec = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum)->regionMapSectionId;
+    }
+    return GetMapNameHandleSpecialMaps(dest, mapSec);
+}
+
+// Crystal shows a landmark's sign on coming into the landmark, not again on
+// moving between its rooms. Maps with a section of their own keep Emerald's
+// rule (the map's own show flag).
+bool8 MapNamePopupEnabledForWarp(void)
+{
+    const u8 *name;
+
+    if (!(gMapHeader.flags & MAP_SHOW_MAP_NAME))
+        return FALSE;
+    name = GetUnlistedMapName(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    if (name != NULL && name == GetUnlistedMapName(gLastUsedWarp.mapGroup, gLastUsedWarp.mapNum))
+        return FALSE;
+    return TRUE;
+}
+
 static void GetMapSecDimensions(u16 mapSecId, u16 *x, u16 *y, u16 *width, u16 *height)
 {
     *x = gRegionMapEntries[mapSecId].x;

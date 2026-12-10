@@ -244,7 +244,7 @@ static void MapNamePopupPrintMapNameOnWindow(u16 windowId)
     }
     else
     {
-        ptr = GetMapNameHandleSpecialMaps(mapName, gMapHeader.regionMapSectionId);
+        ptr = GetCurrentMapName(mapName);
     }
 
     if (gMapHeader.floorNum)

@@ -2,7 +2,8 @@
 in specs/port.py): every square with a pile is a wall, every plank and floor
 square is open, the map in memory has the walls of the layout file, the deck
 can be walked from end to end and up to the stairs, the piles stop the player,
-and a save made on the deck continues there.
+a save made on the deck continues there, and the mat in Olivine City
+leads into the port passage.
 Screenshots go to out/regress/<emu>/port_piers/.
 Exit status 1 on any failure.
 
@@ -119,6 +120,17 @@ else:
         check('%s: every plank and floor square is open' % folder, walks and not any(live[i] for i in walks),
               '%d squares, %d walls' % (len(walks), sum(live[i] for i in walks)))
         deck(e, folder, west, east, stairs)
+    # the mat in Olivine City above the port building is the way in
+    warp(e, 'MAP_OLIVINE_CITY', 19, 25)
+    e.f(120)
+    check('Olivine City: the fence posts beside the mat are walls, the mat is open',
+          (solid(e, 18, 27), solid(e, 19, 27), solid(e, 20, 27), solid(e, 21, 27)) == (True, False, False, True))
+    goto(e, 19, 26)
+    e.shot(os.path.join(SHOTS, 'olivine_city_mat.png'))
+    push(e, 'DOWN')
+    push(e, 'DOWN')
+    check('Olivine City: walking down over the mat leads into the port passage',
+          map_name(e) == 'MAP_OLIVINE_PORT_PASSAGE', map_name(e))
     warp(e, 'MAP_OLIVINE_PORT', *SAVE_AT)
     e.f(120)
     check('save on Olivine\'s deck, Continue', EG.save_and_continue(e))

@@ -786,6 +786,28 @@ ledge_kit(VARIANTS, RULES,
            0x2F1: GRASS, 0x2EC: PATH, 0x2F3: GRASS, 0x2EF: PATH},
           path_lips={0x2ED})
 
+# ---- the mat in front of a gate or the port (0x298) --------------------------------
+# Crystal lays a red mat where the player walks down into a gate house or
+# Olivine's port building from behind (Routes 34, 35, 36, 40, 43, 46, the Ruins
+# of Alph, Olivine City): the only sign of a way in, since the door is out of
+# sight. Drawn as plain path it left those entrances unmarked. An original
+# straw mat.
+def _mat(ctx):
+    """A woven mat lying on the path, in the path's own colours (no new colours:
+    reds here shifted shades in a dozen other tilesets when they were packed)."""
+    im = DIRT(ctx)[0].convert('RGBA').copy()
+    p = im.load()
+    shades = sorted({p[x, y][:3] for x in range(16) for y in range(16)}, key=sum)
+    dark, light = shades[0], shades[-1]
+    for y in range(3, 14):
+        for x in range(1, 15):
+            edge = x in (1, 14) or y in (3, 13)
+            p[x, y] = (dark if edge or (y % 2 == 0 and x % 4 != 3) else light) + (255,)
+    return im, None
+
+
+RULES[0x298] = _mat
+
 # the other path squares (beside hops and ledges) get the path's grass fringe too
 for _q in (0x296, 0x298, 0x299, 0x2E4, 0x2E5, 0x2EB, 0x2EE, 0x2F9, 0x307):
     if RULES.get(_q) is DIRT:

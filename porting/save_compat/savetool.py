@@ -604,6 +604,29 @@ def diff_bytes(label, old, new, unit, skip):
     return bad
 
 
+# The National Park gates set these on walking in from the day of the week
+# (the Bug-Catching Contest runs on Tuesday, Thursday and Saturday), and a
+# save made in a gate runs that again on CONTINUE. Which day the check runs on
+# is not a migration.
+WEEKDAY_CRYSTAL_FLAGS = ('FLAG_ROUTE_35_NATIONAL_PARK_GATE_YOUNGSTER',
+                         'FLAG_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY',
+                         'FLAG_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY',
+                         'FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY',
+                         'FLAG_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY')
+
+
+def weekday_flags_as_saved(want_hex, got_hex):
+    """got's crystal flags with the weekday flags put back as the fixture has them."""
+    src = open(os.path.join(ROMDIR, 'include/constants/crystal_flags.h')).read()
+    want, got = bytes.fromhex(want_hex), bytearray.fromhex(got_hex)
+    for name in WEEKDAY_CRYSTAL_FLAGS:
+        n = int(re.search(r'#define %s\s+\(CRYSTAL_FLAGS_START \+ (0x[0-9A-Fa-f]+)\)' % name, src).group(1), 16)
+        bit = 1 << (n & 7)
+        if n >> 3 < len(got) and n >> 3 < len(want):
+            got[n >> 3] = (got[n >> 3] & ~bit) | (want[n >> 3] & bit)
+    return got.hex()
+
+
 def check_one(path):
     meta = json.load(open(path))
     name, want = meta['name'], meta['state']
@@ -655,7 +678,7 @@ def check_one(path):
         if flag(got['flags'], n) != v:
             errors.append('flag %#x after migration: expected %d, got %d' % (n, v, flag(got['flags'], n)))
     errors += diff_bytes('var', want['vars'], got['vars'], 2, set(TEMP_VARS) | mvars)
-    errors += diff_bytes('crystal flag byte', want['crystal_flags'], got['crystal_flags'], 1, set())
+    errors += diff_bytes('crystal flag byte', want['crystal_flags'], weekday_flags_as_saved(want['crystal_flags'], got['crystal_flags']), 1, set())
     errors += diff_bytes('crystal var', want['crystal_vars'], got['crystal_vars'], 2, set())
     if errors:
         print('FAIL: %s (made by %s):' % (name, meta['made_from']))

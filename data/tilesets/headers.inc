@@ -1722,6 +1722,18 @@ gTileset_FrlgDeptElevator::
 	.4byte NULL @ palette overrides
 
 	.align 2
+gTileset_FrlgGoldenrodRoof::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_FrlgGoldenrodRoof
+	.4byte gTilesetPalettes_FrlgGoldenrodRoof
+	.4byte gMetatiles_FrlgGoldenrodRoof
+	.4byte gMetatileAttributes_FrlgGoldenrodRoof
+	.4byte NULL @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
 gTileset_FrlgMart::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset

@@ -210,6 +210,11 @@ jobs:
       - name: Shiny star on the summary screen (mGBA)
         run: python3 porting/playtest/regress/shiny_star.py
 
+      # Goldenrod's rooftop: up from 6F and back, everyone talked to, the
+      # binoculars and doll machines, the sale stall and its shop, save + Continue.
+      - name: Goldenrod Dept. Store rooftop (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/deptstore.py rooftop
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

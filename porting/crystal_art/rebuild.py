@@ -27,10 +27,9 @@ from frlg_floors import TILESETS as FRLG_FLOORS  # noqa: E402
 FRLG_MAPS = {ours for _, maps in FRLG_FLOORS.values() for ours, _ in maps}
 
 
-# Converted tilesets left as they are. crystal_mart_in: its other rooms now
-# use FireRed's (frlg_mart.py, frlg_deptstore.py), and rebuilding it for the
-# Goldenrod rooftop alone would renumber the metatiles that the rooftop's
-# sale callback sets by number (setmetatile 720..723, 660..663).
+# Converted tilesets left as they are. crystal_mart_in: every room that used
+# it is now on FireRed's (frlg_mart.py, frlg_deptstore.py; the Goldenrod
+# rooftop was the last), so it cannot be built again.
 FROZEN = {'crystal_mart_in'}
 # The tilesets the route gates and Kanto's gyms were drawn with before they
 # moved to FireRed's rooms (frlg_gate.py, frlg_gym.py). The rooms still on

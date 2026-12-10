@@ -71,7 +71,8 @@ COLLISION = {
     'FLOOR': ('MB_NORMAL', False, 3),
     'WALL': ('MB_NORMAL', True, 3),
     'TALL_GRASS': ('MB_TALL_GRASS', False, 3),
-    'LONG_GRASS': ('MB_LONG_GRASS', False, 3),
+    # FireRed has no long grass: the park's is drawn as tall grass, so it must rustle like it too
+    'LONG_GRASS': ('MB_TALL_GRASS', False, 3),
     'WATER': WATER, 'WATER_21': WATER,
     'BUOY': ('MB_NORMAL', True, 1),
     'WHIRLPOOL': ('MB_WHIRLPOOL', True, 1),  # cleared with the Whirlpool field move

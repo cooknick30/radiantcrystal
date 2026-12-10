@@ -64,3 +64,76 @@ RULES.setdefault(0x2A9, L(0x293))
 RULES.setdefault(0x288, L(0x285))
 RULES.setdefault(0x281, L(0x2D1))
 RULES.setdefault(0x282, L(0x2D0))
+
+# ---- Goldenrod Underground switch rooms (their own tileset copy; the gyms'
+# and the League's are frozen in rebuild.py, so these touch only that map).
+# Drawn like the Goldenrod Underground they open from (gate.py): FireRed's
+# gatehouse floor and wall, the room's void above the wall, blue carpet in the
+# two stair rooms. The shutters are FireRed's Mansion gate.
+from art import below_wall  # noqa: E402
+from art import _chain  # noqa: E402
+from interior import floor_from  # noqa: E402
+_GRASS = [(65, 230, 189), (49, 189, 172), (41, 156, 156)]
+_G2 = FR('frlg_generic_building_2.png')
+_FLOOR, _SHADE, _WALL, _RUG = _G2(0x281), _G2(0x284), _G2(0x28F), _G2(0x12C)
+
+
+def _void(ctx):
+    return Image.new('RGBA', (16, 16), (56, 56, 56, 255)), None
+
+
+def _drawn(rule, pixels):
+    """rule with rows of text painted on it: one letter per pixel from the
+    palette below, '.' keeps the art."""
+    pal = {'k': (65, 65, 82), 'g': (139, 139, 148), 'w': (222, 222, 230), 'r': (213, 74, 65),
+           'y': (238, 205, 90), 'd': (41, 41, 49)}
+
+    def f(ctx):
+        b, t = rule(ctx)
+        b = b.copy()
+        px = b.load()
+        for y, row in enumerate(pixels):
+            for x, c in enumerate(row):
+                if c != '.':
+                    px[x, y] = pal[c] + (255,)
+        return b, t
+    return f
+
+
+_SWITCH = _drawn(_WALL, [
+    '................',
+    '................',
+    '....kkkkkkkk....',
+    '....kwwwwwwk....',
+    '....kwggggwk....',
+    '....kwgrrgwk....',
+    '....kwgrrgwk....',
+    '....kwggggwk....',
+    '....kwgyygwk....',
+    '....kwwwwwwk....',
+    '....kkkkkkkk....',
+])
+_DOOR = _drawn(_WALL, ['kkkkkkkkkkkkkkkk'] + ['kddddddddddddddk'] * 15)
+RULES.update({
+    0x287: _FLOOR, 0x291: _SHADE,                            # floor, floor at the door
+    0x290: _WALL, 0x28E: _void, 0x28F: _void,                # wall, nothing above it
+    0x2B4: _SWITCH, 0x2B7: _DOOR,                            # switches, the way to the warehouse
+    0x2B9: FR('frlg_pokemon_mansion.png')(0x2F9),            # the shutters the switches open
+    0x289: V(0x2A0), 0x2B8: V(0x2A0),                        # stone posts
+    0x2A8: _G2(0x2B3), 0x2A9: _G2(0x2B3),                    # stairs
+    0x283: _RUG,                                             # stair rooms: carpet
+    0x285: floor_from(C(0x2B6), _RUG, _GRASS),               # flowers on the carpet
+    0x286: over(_RUG, A('cut_tree.png', 0, 0)),              # potted trees
+})
+below_wall(VARIANTS, [0x287], [0x290, 0x2B4, 0x2B9], _SHADE)
+
+
+def _no_room_below(cell):
+    """Crystal draws a wall strip along the bottom of the rooms too; FireRed
+    shows a wall only behind a room."""
+    return 'void' if cell.outside(0, 1) or cell.at(0, 1) in (0x280, 0x28E, 0x28F) else None
+
+
+_ch, _names = _chain(VARIANTS, 0x290)
+_ch.choosers.append(_no_room_below)
+_names['void'] = _void

@@ -106,6 +106,7 @@ enum
     SPRITE_ARR_ID_MON,
     SPRITE_ARR_ID_BALL,
     SPRITE_ARR_ID_STATUS,
+    SPRITE_ARR_ID_SHINY_STAR,
     SPRITE_ARR_ID_TYPE, // 2 for mon types, 5 for move types(4 moves and 1 to learn), used interchangeably, because mon types and move types aren't shown on the same screen
     SPRITE_ARR_ID_MOVE_SELECTOR1 = SPRITE_ARR_ID_TYPE + 5, // 10 sprites that make up the selector
     SPRITE_ARR_ID_MOVE_SELECTOR2 = SPRITE_ARR_ID_MOVE_SELECTOR1 + MOVE_SELECTOR_SPRITES_COUNT,
@@ -295,6 +296,7 @@ static void RemoveAndCreateMonMarkingsSprite(struct Pokemon *mon);
 static void CreateCaughtBallSprite(struct Pokemon *mon);
 static void CreateSetStatusSprite(void);
 static void CreateMoveSelectorSprites(u8 idArrayStart);
+static void CreateSetShinyStarSprite(void);
 static void SpriteCb_MoveSelector(struct Sprite *sprite);
 static void DestroyMoveSelectorSprites(u8 firstArrayId);
 static void SetMainMoveSelectorColor(u8 whichColor);
@@ -719,6 +721,12 @@ static const u8 sMovesPPLayout[] = _("{PP}{DYNAMIC 0}/{DYNAMIC 1}");
 #define TAG_MON_STATUS 30001
 #define TAG_MOVE_TYPES 30002
 #define TAG_MON_MARKINGS 30003
+#define TAG_SHINY_STAR 30004
+
+// Centre of the shiny star: the top right corner of the Pokémon's picture.
+// (The row above it is full: Pokédex number and the four markings.)
+#define SHINY_STAR_X 65
+#define SHINY_STAR_Y 40
 
 static const struct OamData sOamData_MoveTypes =
 {
@@ -1062,6 +1070,47 @@ static const struct SpriteTemplate sSpriteTemplate_StatusCondition =
 };
 static const u16 sSummaryMarkingsPalette[] = INCBIN_U16("graphics/interface/summary_markings.gbapal");
 
+// The star shown beside the Pokédex number of a shiny Pokémon.
+static const u8 sShinyStarGfx[] = INCBIN_U8("graphics/interface/summary_shiny_star.4bpp");
+static const u16 sShinyStarPalette[] = INCBIN_U16("graphics/interface/summary_shiny_star.gbapal");
+static const struct OamData sOamData_ShinyStar =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = 0,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 0, // in front of the picture, also while the Pokémon moves
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+static const struct SpriteSheet sShinyStarSpriteSheet =
+{
+    .data = sShinyStarGfx,
+    .size = sizeof(sShinyStarGfx),
+    .tag = TAG_SHINY_STAR
+};
+static const struct SpritePalette sShinyStarSpritePalette =
+{
+    .data = sShinyStarPalette,
+    .tag = TAG_SHINY_STAR
+};
+static const struct SpriteTemplate sSpriteTemplate_ShinyStar =
+{
+    .tileTag = TAG_SHINY_STAR,
+    .paletteTag = TAG_SHINY_STAR,
+    .oam = &sOamData_ShinyStar,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
 // code
 void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex, void (*callback)(void))
 {
@@ -1235,6 +1284,7 @@ static bool8 LoadGraphics(void)
         break;
     case 20:
         CreateSetStatusSprite();
+        CreateSetShinyStarSprite();
         gMain.state++;
         break;
     case 21:
@@ -1637,6 +1687,7 @@ static void Task_ChangeSummaryMon(u8 taskId)
         break;
     case 9:
         SetTypeIcons();
+        CreateSetShinyStarSprite();
         break;
     case 10:
         PrintMonInfo();
@@ -4083,6 +4134,28 @@ static void CreateSetStatusSprite(void)
     {
         SetSpriteInvisibility(SPRITE_ARR_ID_STATUS, TRUE);
     }
+}
+
+// Shows the star for a shiny Pokémon and hides it for any other. An egg never
+// shows it, so the star cannot give away what will hatch.
+static void CreateSetShinyStarSprite(void)
+{
+    u8 *spriteId = &sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_SHINY_STAR];
+
+    if (*spriteId == 0xFF)
+    {
+        LoadSpriteSheet(&sShinyStarSpriteSheet);
+        LoadSpritePalette(&sShinyStarSpritePalette);
+        *spriteId = CreateSprite(&sSpriteTemplate_ShinyStar, SHINY_STAR_X, SHINY_STAR_Y, 0);
+        if (*spriteId == MAX_SPRITES)
+        {
+            *spriteId = 0xFF;
+            return;
+        }
+    }
+
+    SetSpriteInvisibility(SPRITE_ARR_ID_SHINY_STAR,
+        sMonSummaryScreen->summary.isEgg || !IsMonShiny(&sMonSummaryScreen->currentMon));
 }
 
 static void CreateMoveSelectorSprites(u8 idArrayStart)

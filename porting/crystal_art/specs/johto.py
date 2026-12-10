@@ -232,6 +232,47 @@ RULES.update({
 })
 
 
+# ---- the Olivine Lighthouse ---------------------------------------------------
+# Square by square the house pieces above stacked up into a block of flats with
+# a house roof and a house door. The whole tower is its own drawing instead
+# (art/olivine_lighthouse.png, make_lighthouse_art.py): a round white tower
+# with a lamp room, a railed gallery and an arched door on Crystal's door
+# square. Where the tower is narrower than its four squares the town's dirt
+# shows behind it. Walls, the door and the warp stay as they are.
+LH = 'olivine_lighthouse.png'
+
+
+def _lighthouse(n):
+    col, row = n & 3, n >> 2
+    piece = A(LH, col, row)
+    if row < 2:
+        piece = roof(piece)         # the cap takes the town's roof colours
+    box = (col * 16, row * 16, col * 16 + 16, row * 16 + 16)
+    if sheet(LH).crop(box).getextrema()[3][0] < 255:
+        return over(DIRT, piece)
+    return piece
+
+
+from art import sheet  # noqa: E402
+
+room_variants(RULES, VARIANTS, {}, 'lighthouse', '''
+28C 28D 28D 290
+28E 28F 28F 291
+30B 30C 30F 310
+30D 30E 311 312
+29E 29F 29A 29B
+2A7 29C 29C 29D
+29E 29F 29A 29B
+2A7 29C 29C 29D
+29E 29F 29A 29B
+2A7 29C 29C 29D
+29E 29F 29A 29B
+2A7 29C 29C 29D
+2A7 29C 29A 29B
+2A0 2A8 2A1 2A2
+''', '\n'.join(' '.join('%X' % (r * 4 + c) for c in range(4)) for r in range(14)), _lighthouse)
+
+
 def _whirlpool(tiles):
     """Crystal's whirlpool swirl painted over the FireRed sea in sea blues."""
     def f(ctx):

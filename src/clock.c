@@ -10,7 +10,10 @@
 #include "tv.h"
 #include "field_weather.h"
 #include "berry.h"
+#include "bug_catching_contest.h"
+#include "clock.h"
 #include "main.h"
+#include "match_call.h"
 #include "overworld.h"
 #include "string_util.h"
 #include "text.h"
@@ -19,7 +22,7 @@
 static void UpdatePerDay(struct Time *localTime);
 static void UpdatePerMinute(struct Time *localTime);
 
-static void InitTimeBasedEvents(void)
+void InitTimeBasedEvents(void)
 {
     FlagSet(FLAG_SYS_CLOCK_SET);
     RtcCalcLocalTime();
@@ -154,4 +157,22 @@ void SetDayOfWeek(void)
 {
     RtcSetDayOfWeek(gSpecialVar_0x8004);
     InitTimeBasedEvents();
+}
+
+// The player moves the clock from the Pokégear's clock card. Times noted from
+// the old clock move with it, so a Bug-Catching Contest keeps the minutes it
+// had left and nothing sees a jump.
+void AdjustClock(s8 dayOfWeekDelta, s8 hourDelta, s8 minuteDelta)
+{
+    struct Time before, sinceUpdate;
+    s32 moved;
+
+    RtcCalcLocalTime();
+    before = gLocalTime;
+    moved = RtcAdjustLocalTime(dayOfWeekDelta, hourDelta, minuteDelta);
+
+    gBugCatchingContestStartSeconds += moved;
+    CalcTimeDifference(&sinceUpdate, &gSaveBlock2Ptr->lastBerryTreeUpdate, &before);
+    CalcTimeDifference(&gSaveBlock2Ptr->lastBerryTreeUpdate, &sinceUpdate, &gLocalTime);
+    AdjustMatchCallMinutes(moved / 60);
 }

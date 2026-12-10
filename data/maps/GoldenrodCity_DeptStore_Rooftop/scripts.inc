@@ -54,14 +54,14 @@ GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_Callback::
 	end
 
 GoldenrodDeptStoreRoofCheckSaleChangeBlockCallback_SaleIsOn_Callback::
-	setmetatile 0, 2, 720, TRUE
-	setmetatile 1, 2, 721, TRUE
-	setmetatile 0, 3, 722, TRUE
-	setmetatile 1, 3, 723, TRUE
-	setmetatile 0, 4, 660, FALSE
-	setmetatile 1, 4, 661, TRUE
-	setmetatile 0, 5, 662, TRUE
-	setmetatile 1, 5, 663, TRUE
+	@ the sale stall: FireRed's counter, three squares wide, the clerk behind
+	@ its middle (frlg_deptstore.py STALL, tileset frlg_goldenrod_roof)
+	setmetatile 2, 4, 0x378, TRUE
+	setmetatile 3, 4, 0x379, FALSE
+	setmetatile 4, 4, 0x37A, TRUE
+	setmetatile 2, 5, 0x37B, TRUE
+	setmetatile 3, 5, 0x37C, TRUE
+	setmetatile 4, 5, 0x37D, TRUE
 	end
 
 GoldenrodDeptStoreRoofCheckSaleChangeClerkCallback_Callback::
@@ -101,11 +101,12 @@ GoldenrodDeptStoreRoofSuperNerdScript::
 	waitmessage
 	waitbuttonpress
 	closemessage
-	turnobject 5, DIR_NORTH
+	@ his binoculars are on the back railing here (Crystal: on the right)
+	turnobject 5, DIR_WEST
 	message GoldenrodDeptStoreRoofSuperNerdQuitBotheringMeText
 	waitmessage
 	waitbuttonpress
 	closemessage
-	turnobject 5, DIR_EAST
+	turnobject 5, DIR_NORTH
 	releaseall
 	end

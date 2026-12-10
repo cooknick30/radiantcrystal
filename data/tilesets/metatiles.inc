@@ -1071,6 +1071,14 @@ gMetatileAttributes_FrlgDeptElevator::
 	.incbin "data/tilesets/secondary/frlg_dept_elevator/metatile_attributes.bin"
 
 	.align 2
+gMetatiles_FrlgGoldenrodRoof::
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_FrlgGoldenrodRoof::
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/metatile_attributes.bin"
+
+	.align 2
 gMetatiles_FrlgMart::
 	.incbin "data/tilesets/secondary/frlg_mart/metatiles.bin"
 

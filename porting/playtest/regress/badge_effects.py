@@ -170,6 +170,13 @@ def boosts(e):
     ok = start(e, 'SPECIES_MACHAMP', 40, ['MOVE_KARATE_CHOP', 'MOVE_SPLASH', 'MOVE_SUBMISSION'], 'SPECIES_SNORLAX', 60)
     check('a wild battle reaches the menu', ok)
     e.w16(e.sym['gBattleMons'] + 0x58 + 0x2E, 0)   # wild Snorlax may hold Leftovers: no healing between hits
+    # Both Pokémon roll their own stats (nature, IVs), and at this size of hit the
+    # whole-number steps of the boost (a Defense of 92 gains 11, not 11.5) and of the
+    # damage moved the ratio from run to run, once past the limit below. The same
+    # stats every run: Attack and Defense of ours, then of the foe.
+    for battler, (attack, defense) in enumerate(((112, 80), (136, 88))):
+        e.w16(e.sym['gBattleMons'] + 0x58 * battler + 0x02, attack)
+        e.w16(e.sym['gBattleMons'] + 0x58 * battler + 0x04, defense)
     # Each side is measured on its own turn (we Splash while Tackle is measured); numbers
     # are plain/Mineral/Storm.
     compare('Mineral Badge raises Defense: the same Tackle hurts less', e, 1, 1, 'Mineral', 'Storm', 0.84, 0.93)

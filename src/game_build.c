@@ -795,6 +795,21 @@ static void MigrateFromFormat20(void)
             FixHatchedLanguage(&gPokemonStoragePtr->boxes[i][j]);
 }
 
+// Format 21 -> 22. The Goldenrod Dept. Store's rooftop was rebuilt on
+// FireRed's roof (porting/crystal_art/frlg_deptstore.py). A save made on it
+// continues at the top of its stairs (warp 0), as a fresh walk up.
+static void MigrateFromFormat21(void)
+{
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+
+    if (((u8)mapNum | ((u8)mapGroup << 8)) == MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP)
+    {
+        SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+        SetContinueGameWarpStatus();
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -865,6 +880,9 @@ void MigrateSaveData(void)
             break;
         case 20:
             MigrateFromFormat20();
+            break;
+        case 21:
+            MigrateFromFormat21();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

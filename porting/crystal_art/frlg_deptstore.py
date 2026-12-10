@@ -20,7 +20,13 @@ The floors FireRed does not have:
 - Celadon 6F (the vending machines, stairs down, nothing above) is FireRed's
   roof, which is where FireRed keeps them. The elevator lets out at the top
   of the stairs.
-The Goldenrod rooftop (sale stall, binoculars) is outdoors and stays as it is.
+- The Goldenrod rooftop is FireRed's roof too (its own tileset,
+  frlg_goldenrod_roof: the sale's buy menu needs palette 11 left free). The
+  table and chairs stand three squares further right, which leaves the left
+  side to the sale stall: one of FireRed's counters (its 3F one, three squares
+  wide) that the map's callback sets down while a sale is on. Crystal's three
+  binoculars stand on the back railing, and its doll machine is FireRed's
+  three vending machines.
 
 Crystal's people, signs and warps move to the matching places of each floor
 (PLAN below; warp numbers stay Crystal's, so the stairs, the elevator's
@@ -69,6 +75,17 @@ SIX = 'six'             # Goldenrod 6F: FireRed's 5F with vending machines and a
 DIGIT_5 = 0x293         # the mat's "5F"
 DIGIT_6 = 0x376         # first free number after FireRed's 246: the same with a 6
 VENDING = (0x325, 0x32D)        # top, bottom (FireRed's roof)
+ROOFTOP = 'goldenrod_roof'      # Goldenrod's rooftop: FireRed's roof, table moved, binoculars
+VIEWER = 0x377                  # the back railing with a pair of binoculars on a post
+RAILING, ROOF_FLOOR = 0x341, 0x2B8
+# the sale stall: FireRed's counter pieces on the roof's floor. Back row
+# (the clerk's side), then the counter's front. scripts.pory sets these.
+STALL = {0x378: 0x2F2, 0x379: 0x304, 0x37A: 0x2EA,
+         0x37B: 0x2EB, 0x37C: 0x2D6, 0x37D: 0x2EE}
+STALL_AT = (2, 4)               # its top left square
+TABLE = (3, 4, 4, 4)            # FireRed's table and mat: x, y, w, h
+TABLE_TO = 6
+VIEWERS = ((4, 2), (6, 2), (8, 2))
 
 
 # ---- where everything goes ----------------------------------------------------
@@ -162,6 +179,23 @@ PLAN = {
         warps=[(15, 6), (15, 6)],
         signs=[(14, 3), None, (10, 3), (11, 3), (12, 3), None]),
 }
+# Crystal's rooftop: the sale clerk and the crowd round the stall on the left,
+# the stairs on the right, three binoculars along one edge (the last one with
+# the man who will not leave it), one doll machine on the back wall.
+ROOFTOP_PLAN = dict(layout=ROOFTOP, objects={
+    'GoldenrodDeptStoreRoofClerkScript': (3, 4, 'MOVEMENT_TYPE_FACE_DOWN'),
+    'GoldenrodDeptStoreRoofPokefanFScript': (12, 6),
+    'GoldenrodDeptStoreRoofFisherScript': (11, 4),
+    'GoldenrodDeptStoreRoofTwinScript': (3, 6),
+    'GoldenrodDeptStoreRoofSuperNerdScript': (8, 3, 'MOVEMENT_TYPE_FACE_UP'),
+    'GoldenrodDeptStoreRoofPokefanMScript': (5, 3),
+    'GoldenrodDeptStoreRoofTeacherScript': (5, 7),
+    'GoldenrodDeptStoreRoofBugCatcherScript': (2, 6)},
+    warps=[(15, 6)],
+    signs=[VIEWERS[0], VIEWERS[1], VIEWERS[2], (11, 3)],
+    more_signs={3: [(10, 3), (12, 3)]},
+    facing={0: 'BG_EVENT_PLAYER_FACING_NORTH', 1: 'BG_EVENT_PLAYER_FACING_NORTH',
+            2: 'BG_EVENT_PLAYER_FACING_NORTH'})
 ELEVATORS = {
     'GoldenrodCity_DeptStore_Elevator': dict(warps=[(2, 5), (2, 6)], signs=[(0, 2)]),
     'CeladonDeptStoreElevator': dict(warps=[(2, 5), (2, 6)], signs=[(0, 2)]),
@@ -182,10 +216,14 @@ def mover(plan):
         signs = m.get('bg_events', [])
         assert len(signs) == len(plan['signs']), m['id']
         kept = []
-        for s, xy in zip(signs, plan['signs']):
+        for k, (s, xy) in enumerate(zip(signs, plan['signs'])):
             if xy:
                 s['x'], s['y'] = xy
+                if k in plan.get('facing', {}):
+                    s['player_facing_dir'] = plan['facing'][k]
                 kept.append(s)
+                for xy2 in plan.get('more_signs', {}).get(k, []):
+                    kept.append(dict(s, x=xy2[0], y=xy2[1]))
         m['bg_events'] = kept
         assert not m.get('coord_events'), m['id']
     return move
@@ -222,6 +260,67 @@ class Store(ff.FireRed):
         return (bottom, top), name, lt
 
 
+def _viewer(top):
+    """A coin-operated pair of binoculars on a post, drawn over the railing
+    in the railing square's own greys (so the tile needs no new colours)."""
+    top = top.copy()
+    px = {'#': (82, 82, 106), 'o': (189, 197, 213), '+': (156, 172, 172)}
+    have = {p[:3] for p in top.convert('RGBA').getdata()}
+    assert set(px.values()) <= have, have
+    art = ['  ##########  ',
+           ' #oooooooooo# ',
+           ' #o##oooo##o# ',
+           ' #o#+#oo#+#o# ',
+           ' #o##oooo##o# ',
+           ' #++++++++++# ',
+           '  ##########  ',
+           '     #o+#     ',
+           '     #o+#     ',
+           '     #o+#     ',
+           '     #o+#     ',
+           '   ###o+###   ',
+           '   #++++++#   ',
+           '   ########   ']
+    for y, row in enumerate(art):
+        for x, c in enumerate(row):
+            if c != ' ':
+                top.putpixel((x + 1, y + 1), px[c] + (255,))
+    return top
+
+
+class Rooftop(Store):
+    """FireRed's roof as Goldenrod's rooftop, and the sale stall's pieces."""
+
+    def layout(self, name):
+        if name != ROOFTOP:
+            return super().layout(name)
+        lay, g, b = super().layout(FR_FLOOR % 'Roof')
+        g = [r[:] for r in g]
+        x0, y0, w, h = TABLE
+        floor = next(v for v in g[y0 + 1] if v & 0x3FF == ROOF_FLOOR)
+        block = [g[y][x0:x0 + w] for y in range(y0, y0 + h)]
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                assert g[y][TABLE_TO + x - x0] & 0x3FF == ROOF_FLOOR or x0 <= TABLE_TO + x - x0 < x0 + w
+                g[y][x] = floor
+        for dy, row in enumerate(block):
+            g[y0 + dy][TABLE_TO:TABLE_TO + w] = row
+        for x, y in VIEWERS:
+            assert g[y][x] & 0x3FF == RAILING
+            g[y][x] = (g[y][x] & 0xFC00) | VIEWER
+        return lay, g, b
+
+    def metatile(self, n):
+        if n == VIEWER:
+            (bottom, top), name, lt = super().metatile(RAILING)
+            return (bottom, _viewer(top)), name, lt
+        if n in STALL:
+            (_, top), name, lt = super().metatile(STALL[n])
+            (floor, _), _, _ = super().metatile(ROOF_FLOOR)
+            return (floor, top), name, lt
+        return super().metatile(n)
+
+
 class Elevator(ff.FireRed):
     """FireRed's elevator: Silph Co.'s metatiles on the Condominiums' art."""
 
@@ -232,11 +331,12 @@ class Elevator(ff.FireRed):
         self.sec.attr = ff.u(os.path.join(d, 'metatile_attributes.bin'), 'I')
 
 
-def build(repo, fr, ours, primary, tileset, camel, after, rooms, keep_free=()):
+def build(repo, fr, ours, primary, tileset, camel, after, rooms, keep_free=(), also=()):
     """One tileset (FireRed's numbers; the primary metatiles the layouts use
-    from 0x380) and the layouts drawn with it. rooms: [(layout name, map, mover)]."""
+    from 0x380) and the layouts drawn with it. rooms: [(layout name, map, mover)].
+    also: metatiles no layout shows that a script sets."""
     loaded = [(fr.layout(name), m, move) for name, m, move in rooms]
-    shown = {v & 0x3FF for (_, g, b), _, _ in loaded for row in g + b for v in row}
+    shown = {v & 0x3FF for (_, g, b), _, _ in loaded for row in g + b for v in row} | set(also)
     extra = sorted(n for n in shown if n < NPM)
     slot = {n: pc.EXTRA + k for k, n in enumerate(extra)}
     top = max(n for n in shown if n >= NPM)
@@ -304,6 +404,9 @@ def main():
           keep_free=[SHOP_PALETTE])
     build(repo, store, ours, primary, 'frlg_dept_roof', 'FrlgDeptRoof', 'FrlgDeptStore',
           [(p['layout'], name, mover(p)) for name, p in PLAN.items() if p['layout'] == roof])
+    build(repo, Rooftop(a.firered, 'department_store'), ours, primary, 'frlg_goldenrod_roof', 'FrlgGoldenrodRoof',
+          'FrlgDeptElevator', [(ROOFTOP, 'GoldenrodCity_DeptStore_Rooftop', mover(ROOFTOP_PLAN))],
+          keep_free=[SHOP_PALETTE], also=STALL)
     build(repo, Elevator(a.firered), ours, primary, 'frlg_dept_elevator', 'FrlgDeptElevator', 'FrlgDeptRoof',
           [(FR_FLOOR % 'Elevator', name, mover(p)) for name, p in ELEVATORS.items()])
 

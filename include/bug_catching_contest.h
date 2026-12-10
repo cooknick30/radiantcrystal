@@ -26,6 +26,7 @@ void SetBugCatchingContestNPCsByCrystalIndex(const u8 *crystalIndices);
 
 extern u8 gNumParkBalls;
 extern u8 gBugCatchingContestStatus;
+extern u32 gBugCatchingContestStartSeconds;
 extern struct Pokemon gCaughtBugCatchingContestMon;
 
 #endif // GUARD_BUG_CATCHING_CONTEST_H

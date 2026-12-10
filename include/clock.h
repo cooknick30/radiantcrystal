@@ -3,6 +3,7 @@
 
 void DoTimeBasedEvents(void);
 void InitTimeBasedEvents(void);
+void AdjustClock(s8 dayOfWeekDelta, s8 hourDelta, s8 minuteDelta);
 u8* WriteTimeString(u8 *dest, u8 hours, u8 minutes, bool8 twentyFourHourMode, bool8 shouldWriteAMPM);
 
 #endif // GUARD_CLOCK_H

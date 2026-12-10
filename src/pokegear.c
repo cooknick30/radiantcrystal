@@ -4,6 +4,7 @@
 #include "malloc.h"
 #include "battle_setup.h"
 #include "bg.h"
+#include "clock.h"
 #include "data.h"
 #include "day_night.h"
 #include "event_data.h"
@@ -1037,6 +1038,94 @@ static void Task_ExitPokegear2(u8 taskId)
 
 #define tDayOfWeek data[0]
 #define tDigitSpriteIds(n) data[n + 1]
+#define tSetting data[7]    // 0: showing the time; else 1 + the part being set
+
+enum { CLOCK_SET_DAY, CLOCK_SET_HOUR, CLOCK_SET_MINUTE, CLOCK_SET_COUNT };
+
+static void ClockCard_PrintInstructions(u8 taskId)
+{
+    static const u8 *const setTexts[CLOCK_SET_COUNT] = {
+        gText_ClockCardSetDay, gText_ClockCardSetHour, gText_ClockCardSetMinute
+    };
+    const u8 *text = gText_PokegearInstructions;
+
+    if (gTasks[taskId].tSetting)
+        text = setTexts[gTasks[taskId].tSetting - 1];
+    FillWindowPixelBuffer(WIN_DIALOG, PIXEL_FILL(1));
+    AddTextPrinterParameterized2(WIN_DIALOG, 2, text, 0, NULL, 2, 1, 3);
+    ShowHelpBar(gTasks[taskId].tSetting ? gText_ClockCardSetHelp : gText_ClockCardHelp);
+}
+
+// START on the clock card: the player moves the day, hour and minute to match
+// the real time. Returns TRUE when the clock moved.
+static bool8 ClockCard_HandleSetting(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s8 delta = 0;
+
+    if (!tSetting)
+    {
+        // Task_Pokegear3 has seen this START already: it is the first card,
+        // so START switched nothing.
+        if (JOY_NEW(START_BUTTON) && sPokegearStruct.canSwitchCards
+         && sPokegearStruct.currentCard == ClockCard)
+        {
+            PlaySE(SE_SELECT);
+            sPokegearStruct.canSwitchCards = FALSE;
+            tSetting = 1 + CLOCK_SET_DAY;
+            ClockCard_PrintInstructions(taskId);
+        }
+        return FALSE;
+    }
+
+    if (JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        tSetting = 0;
+        sPokegearStruct.canSwitchCards = TRUE;
+        ClockCard_PrintInstructions(taskId);
+        return FALSE;
+    }
+
+    if (JOY_NEW(DPAD_LEFT) && tSetting > 1)
+    {
+        PlaySE(SE_SELECT);
+        tSetting--;
+        ClockCard_PrintInstructions(taskId);
+    }
+    else if (JOY_NEW(DPAD_RIGHT) && tSetting < CLOCK_SET_COUNT)
+    {
+        PlaySE(SE_SELECT);
+        tSetting++;
+        ClockCard_PrintInstructions(taskId);
+    }
+    else if (JOY_REPEAT(DPAD_UP))
+    {
+        delta = 1;
+    }
+    else if (JOY_REPEAT(DPAD_DOWN))
+    {
+        delta = -1;
+    }
+
+    if (delta == 0)
+        return FALSE;
+
+    PlaySE(SE_BALL_TRAY_EXIT);
+    switch (tSetting - 1)
+    {
+        case CLOCK_SET_DAY:
+            AdjustClock(delta, 0, 0);
+            break;
+        case CLOCK_SET_HOUR:
+            AdjustClock(0, delta, 0);
+            break;
+        case CLOCK_SET_MINUTE:
+            AdjustClock(0, 0, delta);
+            break;
+    }
+    return TRUE;
+}
 
 #define tPosition data[0]
 #define tStoredVal data[1]
@@ -1062,6 +1151,7 @@ static void LoadClockCard(void)
 
     newTask = CreateTask(Task_ClockCard, 0);
     gTasks[newTask].tDayOfWeek = gLocalTime.dayOfWeek;
+    gTasks[newTask].tSetting = 0;
 
     for (i = 0; i < 6; i++)
     {
@@ -1091,7 +1181,15 @@ static void Task_ClockCard(u8 taskId)
         shouldForceUpdate = TRUE;
     }
 
-    if (JOY_NEW(A_BUTTON))
+    if (gTasks[taskId].tSetting || JOY_NEW(START_BUTTON))
+    {
+        if (ClockCard_HandleSetting(taskId))
+        {
+            sPokegearStruct.cachedTime = gLocalTime;
+            shouldForceUpdate = TRUE;
+        }
+    }
+    else if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->twentyFourHourClock = !gSaveBlock2Ptr->twentyFourHourClock;

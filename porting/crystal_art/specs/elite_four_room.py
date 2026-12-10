@@ -78,6 +78,6 @@ RULES.update({
     0x285: floor_from(C(0x2B6), _SAND, _GRASS),              # flowers on it
     0x286: over(_SAND, A('cut_tree.png', 0, 0)),             # potted trees
     0x289: V(0x2A0), 0x2B8: V(0x2A0),                        # stone blocks, partition posts
-    0x2B9: V(0x299),                                         # wall grilles: plain wall
+    0x2B9: FR('frlg_pokemon_mansion.png')(0x2F9),            # the shutters the switches open: FireRed's Mansion gate
     0x2A8: _STAIRS, 0x2A9: _STAIRS,                          # stairs to the Underground and the warehouse
 })

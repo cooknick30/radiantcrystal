@@ -385,6 +385,7 @@ extern const u8 gText_DefaultNameHiro[];
 extern const u8 gText_DefaultNameTaylor[];
 extern const u8 gText_DefaultNameKarl[];
 extern const u8 gText_DefaultNameSilver[];
+extern const u8 gText_RivalNameUnknown[];
 extern const u8 gText_DefaultNameKamon[];
 extern const u8 gText_DefaultNameOscar[];
 extern const u8 gText_DefaultNameMax[];

@@ -1216,3 +1216,8 @@ FOOTPRINT = dict(template=MART_PC_TEMPLATE, signs={'mart': MART_SIGN, 'pc': PC_S
                  narrow='johto_mart_center.png',      # the four-square Center, for tight spots
                  # what a wing may cover: ground, trees, a ledge's end, a fence's end
                  allowed=(GRASSY | PATHS | DIRTY | TREES | {0x2ED, 0x2E2, 0x297, 0x2DB, 0x2DD}) - {0x2E0})
+
+
+# ---- locked doors --------------------------------------------------------------
+# Ecruteak's houses that Crystal draws with a blank front (art.locked_doors)
+LOCKED_DOORS = (A(H, 2, 2), [(0x2C9, 0x2CA, 0x2D4, 0x2D5)])

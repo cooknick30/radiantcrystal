@@ -76,7 +76,7 @@
 #define FLAG_FORCED_CALL_ELM_MASTER_BALL 0x3C // Elm calls after the Dragon Shrine (Crystal's SPECIALCALL_MASTERBALL)
 #define FLAG_FORCED_CALL_MOM_WORRIED 0x3D // Mom calls on Route 31 (SPECIALCALL_WORRIED)
 #define FLAG_FORCED_CALL_ELM_ROCKETS 0x3E // Elm calls about the radio broadcasts (SPECIALCALL_WEIRDBROADCAST)
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_RIVAL_NAMED     0x3F // The player has named the rival (officer in Elm's lab); until then he is "???"
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag

@@ -169,6 +169,14 @@ jobs:
       - name: Trade evolutions without trading (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/trade_evos.py
 
+      # The rival is "???" until the officer in Elm's lab asks his name; the
+      # chosen name survives save and Continue; older saves are asked once.
+      - name: Naming the rival (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/rival_name.py
+
+      - name: Naming the rival (mGBA)
+        run: python3 porting/playtest/regress/rival_name.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

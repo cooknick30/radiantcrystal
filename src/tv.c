@@ -34,6 +34,7 @@
 #include "secret_base.h"
 #include "tv.h"
 #include "data.h"
+#include "script.h"
 #include "constants/battle_frontier.h"
 #include "constants/contest.h"
 #include "constants/items.h"
@@ -3438,10 +3439,25 @@ bool8 NameRaterWasNicknameChanged(void)
     return TRUE;
 }
 
+// Crystal's officer in Elm's lab: the box starts empty, and leaving it empty
+// gives the default name.
 void SetRivalNickname(void)
 {
     StringCopy(gSaveBlock1Ptr->rivalName, gText_DefaultNameSilver);
+    FlagSet(FLAG_RIVAL_NAMED);
     DoNamingScreen(NAMING_SCREEN_RIVAL, gSaveBlock1Ptr->rivalName, 0, 0, 0, CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+// A save that was already past the officer's scene when the naming was added
+// never got to name the rival. Ask once, on the first idle frame in the field.
+bool32 TryStartLateRivalNaming(void)
+{
+    if (FlagGet(FLAG_RIVAL_NAMED)
+     || !FlagGet(FLAG_SYS_POKEDEX_GET)
+     || VarGet(VAR_SCENE_ELMS_LAB) == SCENE_ELMSLAB_MEET_OFFICER)
+        return FALSE;
+    ScriptContext1_SetupScript(EventScript_LateRivalNaming);
+    return TRUE;
 }
 
 void ChangePokemonNickname(void)

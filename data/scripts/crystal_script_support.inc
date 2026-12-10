@@ -626,3 +626,24 @@ Crystal_EventScript_CelebiShrineEvent::
 	special Crystal_CelebiShrineEvent
 	waitstate
 	return
+
+@ Asked once on a save that was already past the officer in Elm's lab when
+@ naming the rival was added (TryStartLateRivalNaming in src/tv.c).
+EventScript_LateRivalNaming::
+	lockall
+	msgbox Text_LateRivalNaming_Ask, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special SetRivalNickname
+	waitstate
+	msgbox Text_LateRivalNaming_Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_LateRivalNaming_Ask:
+	.string "That red-haired boy who took a\n"
+	.string "POKéMON from PROF.ELM's LAB…\p"
+	.string "The police never wrote his name\n"
+	.string "down. What was it again?$"
+
+Text_LateRivalNaming_Done:
+	.string "Right! His name was {RIVAL}.$"

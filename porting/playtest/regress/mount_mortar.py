@@ -267,8 +267,14 @@ def walk(e, floors):
                     continue
                 px, py = K.pos(e)
                 if abs(px - o['x']) + abs(py - o['y']) == 1:
-                    K.face(e, {(0, -1): 'UP', (0, 1): 'DOWN', (-1, 0): 'LEFT', (1, 0): 'RIGHT'}[(o['x'] - px, o['y'] - py)])
-                    for _ in range(2):
+                    want = {(0, -1): 'UP', (0, 1): 'DOWN', (-1, 0): 'LEFT', (1, 0): 'RIGHT'}[(o['x'] - px, o['y'] - py)]
+                    for _ in range(5):                # a wild Pokemon can turn up on the last step
+                        if K.busy(e):                 # or while turning: play it, then turn again
+                            K.talk(e, press=False)
+                            K.wait_idle(e)
+                        K.face(e, want)
+                        if K.busy(e):
+                            continue
                         K.talk(e)
                         K.wait_idle(e)
                         if o['flag'] in ('0', 0) or K.flag(e, o['flag']):

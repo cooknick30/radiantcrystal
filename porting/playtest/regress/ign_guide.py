@@ -227,6 +227,10 @@ def trade(e, row):
     d, mapc, (lid, x, y) = hit
     near = stand_by(e, mapc, lid, x, y)
     t = talk(e, maxf=60 * 240) if near else talk_to(e, lid, maxf=60 * 240)
+    for _ in range(4):                        # a walker (Kim) may step away as we turn to her
+        if t:
+            break
+        t = talk_to(e, lid, maxf=60 * 240)
     sp = species(e)
     check('%s trades %s for %s' % (who, give[8:].title(), want[8:].title()),
           const(give) in sp and const(want) not in sp, (sp, t[-1:]))

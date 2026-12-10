@@ -110,7 +110,7 @@ def turn(e, slot, badges):
     e.press('A')
     del SEEN[:]
     to_menu(e)
-    return foe0 - hp(e, 1), me0 - hp(e, 0)
+    return foe0 - hp(e, 1), me0 - hp(e, 0), crit()
 
 
 def saved_turn(e, slot, need):
@@ -118,8 +118,10 @@ def saved_turn(e, slot, need):
     for k in range(12):
         e.ss(STATE)
         r = turn(e, slot, ())
-        if need(r):
-            return r
+        if need(r) and not r[2]:
+            others = [turn(e, slot, (b,)) for b in (MINERAL, STORM)]
+            if not any(o[2] for o in others):  # a critical hit in any replay spoils the comparison
+                return [r] + others
         e.ls(STATE)
         e.f(7 + 3 * k)
         e.ss(STATE)
@@ -127,24 +129,33 @@ def saved_turn(e, slot, need):
 
 
 def boosts(e):
-    ok = start(e, 'SPECIES_MACHAMP', 40, ['MOVE_KARATE_CHOP', 'MOVE_SPLASH'], 'SPECIES_SNORLAX', 60)
+    ok = start(e, 'SPECIES_MACHAMP', 40, ['MOVE_KARATE_CHOP', 'MOVE_SPLASH', 'MOVE_SUBMISSION'], 'SPECIES_SNORLAX', 60)
     check('a wild battle reaches the menu', ok)
     # Our own move must do the same damage in every replay, or the foe's turn starts on another
     # frame and rolls other numbers: so Defense is measured on a turn where we only Splash.
-    plain = saved_turn(e, 1, lambda r: r[1] >= 16 and not crit())
-    if not plain:
+    got = saved_turn(e, 1, lambda r: r[1] >= 16)
+    if not got:
         check('a turn where Tackle hits without a critical hit', False)
     else:
-        mineral, storm = turn(e, 1, (MINERAL,)), turn(e, 1, (STORM,))
+        plain, mineral, storm = got
         check('Mineral Badge raises Defense: the same Tackle hurts less',
               mineral[1] < plain[1] and abs(mineral[1] * 9 - plain[1] * 8) <= 24 and storm[1] == plain[1],
               'plain %d, Mineral %d, Storm %d' % (plain[1], mineral[1], storm[1]))
-    plain = saved_turn(e, 0, lambda r: r[0] >= 16 and not crit())
-    if not plain:
+    got = saved_turn(e, 0, lambda r: r[0] >= 16)
+    if not got:
         check('a turn where Karate Chop hits without a critical hit', False)
     else:
-        storm, mineral = turn(e, 0, (STORM,)), turn(e, 0, (MINERAL,))
+        plain, mineral, storm = got
         check('Storm Badge boosts Fighting moves by an eighth',
+              storm[0] > plain[0] and abs(storm[0] * 8 - plain[0] * 9) <= 24 and mineral[0] == plain[0],
+              'plain %d, Storm %d, Mineral %d' % (plain[0], storm[0], mineral[0]))
+    # Submission is not on Crystal's rebuilt damage path; the boost must reach it all the same.
+    got = saved_turn(e, 2, lambda r: r[0] >= 16)
+    if not got:
+        check('a turn where Submission hits without a critical hit', False)
+    else:
+        plain, mineral, storm = got
+        check('Storm Badge boosts Submission too',
               storm[0] > plain[0] and abs(storm[0] * 8 - plain[0] * 9) <= 24 and mineral[0] == plain[0],
               'plain %d, Storm %d, Mineral %d' % (plain[0], storm[0], mineral[0]))
 

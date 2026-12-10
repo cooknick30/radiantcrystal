@@ -79,9 +79,59 @@ RULES.update({
     0x2C8: _S(0x2A0), 0x2C9: A('johto_house.png', 2, 2), 0x2CC: _S(0x2A1), 0x2CD: _S(0x2A4),
 })
 
-# Goldenrod Gym: FireRed's gym front (art/frlg_gym.png), door on the left
-from art import room_variants, gym_front  # noqa: E402
 
+# Square by square the pieces above gave half a roof on the wing, two purple
+# bands and a house door. The tower as a whole is FireRed's four-wide Saffron
+# office (two roof rows, window rows, the door in its second column, where
+# Crystal's is) with the mast standing at the back of the wing's roof. The
+# mast keeps the pieces above: its top rows show from Route 35, so they are in
+# Violet's tileset too, and new art there costs that tileset colours.
+def _paving(c):
+    """the paving FireRed's sheet shows behind a roof's back edge."""
+    return tuple(c[:3]) in ((0xB4, 0xB4, 0xA4), (0xCD, 0xCD, 0xBD), (0xDE, 0xDE, 0xCD))
+
+
+def _radio_tower(n):
+    kind, piece_id = n >> 12, n & 0xFFF
+    art = _S(piece_id)
+    if kind == 2:       # the wing's roof where the mast stands behind it (left, right half)
+        return over(_S(0x298 if piece_id == 0x295 else 0x29C), keep(art, lambda c: not _paving(c)))
+    if kind == 3:       # the wing's roof with the street behind it
+        return over(J.DIRT, keep(art, lambda c: not _paving(c)))
+    return art
+
+
+from art import room_variants, gym_front, keep  # noqa: E402
+
+room_variants(RULES, VARIANTS, {}, 'radio_tower', '''
+2BC 2BD  .   .
+2BE 2BF  .   .
+2BE 2BF  .   .
+2BE 2BF  .   .
+2BE 2BF  .   .
+2BE 2BF  .   .
+2BE 2BF 2C3 2BD
+2BE 2C2 2C2 2BF
+2BE 2C2 2C2 2BF
+2BE 2C2 2C2 2BF
+2C6 2C7 2CA 2CB
+2C8 2C9 2CC 2CD
+''', '''
+ .    .    .    .
+ .    .    .    .
+ .    .    .    .
+ .    .    .    .
+ .    .    .    .
+ .    .    .    .
+2295 2296 3296 3297
+2A5  2A6  28F  2A7
+298  299  29B  29C
+298  299  29B  29C
+2BE  2BF  2AF  29C
+2AE  284  28C  2A4
+''', _radio_tower)
+
+# Goldenrod Gym: FireRed's gym front (art/frlg_gym.png), door on the left
 room_variants(RULES, VARIANTS, {}, 'gym', '''
 2AA 2AB 2AB 2AB 2AB 2AE
 2AC 2AD 2AD 2AD 2AD 2AF
@@ -141,7 +191,7 @@ _MDIRTY = {0x2D2, 0x281, 0x2DB, 0x2DC, 0x2DD, 0x2DE, 0x2E3, 0x2E4, 0x2E6, 0x2E7,
            0x280, 0x289, 0x28A, 0x30E, 0x30F, 0x310, 0x288}
 RULES.setdefault(0x2AA, J.RULES[0x2AE])        # house roof corners (the Johto pieces; this
 RULES.setdefault(0x2AE, J.RULES[0x2B2])        # tileset's gym variants keep them from inheriting)
-ground_variants(VARIANTS, RULES, {0x2AA, 0x2AE, 0x2BC, 0x2BD, 0x2C3, 0x303, 0x28B, 0x28F,
+ground_variants(VARIANTS, RULES, {0x2AA, 0x2AE, 0x303, 0x28B, 0x28F,
                                   0x2AB, 0x2AC, 0x2AF, 0x2B3, 0x2B7, 0x2A3, 0x2A6},   # gym front
                 [('dirt', _MDIRTY, J.DIRT)], grass=G(0x001), grassy=_MGRASSY, pred=is_sheet_grass)
 

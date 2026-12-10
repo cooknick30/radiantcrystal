@@ -352,6 +352,30 @@ void RtcSetDayOfWeek(s8 dayOfWeek)
     RtcCalcTimeDifference(&sRtc, &gSaveBlock2Ptr->localTimeOffset, &gLocalTime);
 }
 
+// Moves the game's clock by whole weekdays, hours and minutes (each wraps on
+// its own, as on the clock-setting screen) for a player matching it to the
+// real time. The day count is kept, so no day passes or is lost and daily
+// events are untouched. Returns how far the clock moved, in seconds.
+s32 RtcAdjustLocalTime(s32 dayOfWeekDelta, s32 hourDelta, s32 minuteDelta)
+{
+    s32 before;
+
+    RtcGetInfo(&sRtc);
+    RtcCalcTimeDifference(&sRtc, &gLocalTime, &gSaveBlock2Ptr->localTimeOffset);
+    before = gLocalTime.hours * 3600 + gLocalTime.minutes * 60 + gLocalTime.seconds;
+
+    gLocalTime.dayOfWeek = (gLocalTime.dayOfWeek + 7 + dayOfWeekDelta % 7) % 7;
+    gLocalTime.hours = (gLocalTime.hours + 24 + hourDelta % 24) % 24;
+    if (minuteDelta != 0)
+    {
+        gLocalTime.minutes = (gLocalTime.minutes + 60 + minuteDelta % 60) % 60;
+        gLocalTime.seconds = 0;
+    }
+
+    RtcCalcTimeDifference(&sRtc, &gSaveBlock2Ptr->localTimeOffset, &gLocalTime);
+    return gLocalTime.hours * 3600 + gLocalTime.minutes * 60 + gLocalTime.seconds - before;
+}
+
 void CalcTimeDifference(struct Time *result, struct Time *t1, struct Time *t2)
 {
     result->seconds = t2->seconds - t1->seconds;

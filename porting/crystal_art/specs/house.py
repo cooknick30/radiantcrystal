@@ -110,3 +110,37 @@ def _door(cell):
 _ch, _names = _chain(VARIANTS, BOTTOM)
 _ch.choosers.append(_door)
 _names.update({'door_l': H(0xF22), 'door_r': H(0xF23)})
+
+# ---- the last squares that kept Crystal's tiles -----------------------------
+# The big table of the Trainer House, the Fan Club and the Warden's home (four
+# squares each way, Crystal's has a statue in the middle), the Trainer House
+# desk and counter, the Flower Shop's counter: FireRed's table stretched from
+# its own corners. Flower boxes: Emerald's flower shop crate.
+from art import E, flat, piece  # noqa: E402
+
+
+def _fill(rule, box):
+    """A square filled with copies of box cut from rule."""
+    w, h = box[2] - box[0], box[3] - box[1]
+    return flat(rule, *[piece(rule, box, (x, y)) for y in range(0, 16, h) for x in range(0, 16, w)])
+
+
+def _halves(top, bottom):
+    """Top half of one square over the bottom half of another: a table one square deep."""
+    return flat(top, piece(bottom, (0, 8, 16, 16), (0, 8)))
+
+
+_TL, _TR, _BL, _BR = H(0x128), H(0x129), H(0x130), H(0x131)
+_CRATE = E('em_pretty_petal_flower_shop.png', 0x236)
+RULES.update({
+    0x2A4: _fill(_TL, (8, 0, 16, 16)), 0x2A9: _fill(_BL, (8, 0, 16, 16)),     # table: far and near edge
+    0x2AA: _fill(_TL, (0, 8, 16, 16)), 0x2AB: _fill(_TR, (0, 8, 16, 16)),     # left and right edge
+    0x2A5: _fill(_TL, (8, 8, 16, 16)), 0x2A6: _fill(_TL, (8, 8, 16, 16)),     # the top
+    0x2A7: _fill(_TL, (8, 8, 16, 16)), 0x2A8: _fill(_TL, (8, 8, 16, 16)),
+    0x29B: _TL, 0x29D: _BL,                                                   # Trainer House desk
+    0x2AD: _halves(_TL, _BL), 0x2AE: _TR,                                     # its counter
+    0x2AF: flat(_fill(_TL, (0, 8, 16, 16)), piece(_fill(_TR, (0, 8, 16, 16)), (8, 0, 16, 16), (8, 0))),
+    0x2B7: _halves(_TL, _BL), 0x2B8: _halves(_TR, _BR),                       # Flower Shop counter
+    0x2B4: _CRATE, 0x2B5: _CRATE, 0x2B6: _CRATE,                              # flower boxes
+    0x28D: H(0x11C),                                                          # Mr. Fuji's bookcase foot
+})

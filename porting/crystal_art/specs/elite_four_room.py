@@ -64,3 +64,20 @@ RULES.setdefault(0x2A9, L(0x293))
 RULES.setdefault(0x288, L(0x285))
 RULES.setdefault(0x281, L(0x2D1))
 RULES.setdefault(0x282, L(0x2D0))
+
+# ---- Goldenrod Underground switch rooms (their own tileset copy; the gyms'
+# and the League's are frozen in rebuild.py, so these touch only that map) ---
+from art import flat, piece  # noqa: E402
+from interior import floor_from  # noqa: E402
+_SC = FR('frlg_silph_co.png')
+_SAND = C(0x29E)
+_GRASS = [(65, 230, 189), (49, 189, 172), (41, 156, 156)]
+_STAIRS = flat(piece(_SC(0x352), (8, 0, 16, 16)), piece(_SC(0x353), (0, 0, 8, 16), (8, 0)))
+RULES.update({
+    0x283: _SAND,                                            # back rooms: sand floor for Crystal's carpet
+    0x285: floor_from(C(0x2B6), _SAND, _GRASS),              # flowers on it
+    0x286: over(_SAND, A('cut_tree.png', 0, 0)),             # potted trees
+    0x289: V(0x2A0), 0x2B8: V(0x2A0),                        # stone blocks, partition posts
+    0x2B9: V(0x299),                                         # wall grilles: plain wall
+    0x2A8: _STAIRS, 0x2A9: _STAIRS,                          # stairs to the Underground and the warehouse
+})

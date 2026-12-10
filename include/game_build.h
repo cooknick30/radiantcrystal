@@ -89,12 +89,15 @@
 //      rebuilt; a save made in the gym continues on the same square, one
 //      made in a passage under its door or beside the nearer stairs, one
 //      made in the admin room just inside its door
+//  21: a Pokemon hatched from a gift egg kept the egg's Japanese text
+//      marker (its name showed as five letters in the Japanese font); the
+//      marker is put right on every hatched Pokemon in the save
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 20
+#define SAVE_FORMAT_VERSION 21
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

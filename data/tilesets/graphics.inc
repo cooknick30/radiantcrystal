@@ -3123,6 +3123,26 @@ gTilesetPalettes_FrlgDeptElevator::
 	.incbin "data/tilesets/secondary/frlg_dept_elevator/palettes/12.gbapal"
 
 	.align 2
+gTilesetTiles_FrlgGoldenrodRoof::
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_FrlgGoldenrodRoof::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/frlg_goldenrod_roof/palettes/12.gbapal"
+
+	.align 2
 gTilesetTiles_FrlgMart::
 	.incbin "data/tilesets/secondary/frlg_mart/tiles.4bpp.lz"
 

@@ -5380,12 +5380,12 @@
     {
       "id": "LAYOUT_GOLDENROD_CITY_DEPT_STORE_ROOFTOP",
       "name": "GoldenrodCity_DeptStore_Rooftop_Layout",
-      "width": 16,
-      "height": 8,
+      "width": 19,
+      "height": 14,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_CrystalMartIn",
+      "secondary_tileset": "gTileset_FrlgGoldenrodRoof",
       "border_filepath": "data/layouts/GoldenrodCity_DeptStore_Rooftop/border.bin",
       "blockdata_filepath": "data/layouts/GoldenrodCity_DeptStore_Rooftop/map.bin"
     },

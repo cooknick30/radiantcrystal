@@ -487,6 +487,9 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
         # format 20: the Seafoam Gym, the port passages and the PokéCom Center's
         # admin room (MigrateFromFormat19)
         rooms.update(small_rooms(pos))
+    if fmt < 22:
+        # format 22: the Goldenrod Dept. Store's rooftop continues at its warp 0
+        rooms.update(maps_on(('gTileset_FrlgGoldenrodRoof',), 0))
     return rooms
 
 

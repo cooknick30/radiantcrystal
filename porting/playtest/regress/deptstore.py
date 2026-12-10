@@ -2,11 +2,12 @@
 in by the town's door and out by either of FireRed's doors, every staircase
 up to the top floor and back down, the elevator to every floor, every clerk's
 shop over its counter (the room beside the buy menu keeps its colours),
-everyone else talked to, the vending machines, save + Continue on a floor.
+everyone else talked to, the vending machines, save + Continue on a floor,
+and Goldenrod's rooftop without and with its sale.
 Screenshots go to out/regress/<emu>/deptstore/.
 Exit status 1 on any failure.
 
-    python3 porting/playtest/regress/deptstore.py
+    python3 porting/playtest/regress/deptstore.py            (deptstore.py rooftop: Goldenrod's rooftop alone)
     EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/deptstore.py
 """
 import json
@@ -224,12 +225,105 @@ def store(e, s, d):
     check('%s: right door -> town' % s, where(e)[0] == d['town'], where(e))
 
 
+ROOF = 'MAP_GOLDENROD_CITY_DEPT_STORE_ROOFTOP'
+SALE = 'FLAG_ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON'
+STALL = {(2, 4): 0x378, (3, 4): 0x379, (4, 4): 0x37A, (2, 5): 0x37B, (3, 5): 0x37C, (4, 5): 0x37D}
+
+
+def square(e, x, y):
+    """(metatile, blocked) of a map square as the game holds it now."""
+    w = e.r32(e.sym['gBackupMapLayout'])
+    v = e.r16(e.r32(e.sym['gBackupMapLayout'] + 8) + 2 * ((x + 7) + (y + 7) * w))
+    return v & 0x3FF, bool(v & 0xC00)
+
+
+def read_sign(e, tag, stand, word):
+    goto(e, *stand)
+    face(e, 'UP')
+    texts = talk(e)
+    wait_idle(e)
+    check('rooftop: %s from %s' % (tag, stand), any(word in t.lower() for t in texts) and not busy(e), texts[:1])
+
+
+def roof_people(e, tag, counter=None):
+    shown = {o[0]: o[1:3] for o in objects(e) if o[0] != 255}
+    for lid, t in sorted(templates(e).items()):
+        if lid not in shown or tuple(t[:2]) == counter:
+            continue
+        texts = []
+        for _ in range(4):
+            try:
+                texts = talk_to(e, lid)
+            except RuntimeError as err:
+                print('     ' + str(err))
+            if texts:
+                break
+        check('%s: talk to object %d at %s' % (tag, lid, shown[lid]), bool(texts), texts[:1])
+    return len(shown)
+
+
+def rooftop(e):
+    """Goldenrod's rooftop on FireRed's roof: up from 6F and back down, the
+    people, the binoculars and the doll machines, then a sale day: the stall
+    stands, its clerk sells over the counter, the crowd changes."""
+    script(e, '\tclearflag %s\n\tend\n' % SALE)
+    warp(e, 'MAP_GOLDENROD_CITY_DEPT_STORE_6F', 6, 6)
+    settle(e)
+    goto(e, 3, 2)
+    push(e, 'LEFT')
+    settle(e)
+    check('rooftop: 6F stairs up -> rooftop', where(e)[0] == ROOF and where(e)[1] in ((14, 6), (15, 6)), where(e))
+    shot(e, 'rooftop')
+    check('rooftop: no stall without a sale', all(square(e, *xy) == (0x2B8, False) for xy in STALL),
+          [square(e, *xy) for xy in STALL])
+    goto(e, 9, 6)           # everyone on the roof is on screen from here
+    n = roof_people(e, 'rooftop')
+    check('rooftop: four people without a sale', n == 4, n)
+    read_sign(e, 'binoculars 1', (4, 3), 'binoculars')
+    read_sign(e, 'binoculars 2', (6, 3), '')
+    read_sign(e, 'doll machine (left)', (10, 4), 'doll')
+    read_sign(e, 'doll machine (right)', (12, 4), 'doll')
+    goto(e, 15, 6)
+    push(e, 'RIGHT')
+    settle(e)
+    check('rooftop: stairs down -> 6F', where(e)[0] == 'MAP_GOLDENROD_CITY_DEPT_STORE_6F', where(e))
+    # a sale day
+    script(e, '\tsetflag %s\n\tend\n' % SALE)
+    goto(e, 3, 2)
+    push(e, 'LEFT')
+    settle(e)
+    shot(e, 'rooftop_sale')
+    got = {xy: square(e, *xy) for xy in STALL}
+    check('rooftop sale: the stall stands', got == {xy: (m, xy != (3, 4)) for xy, m in STALL.items()}, got)
+    goto(e, 3, 6)
+    face(e, 'UP')
+    shop = in_shop(e, 'rooftop_sale')      # the sale opens with no words first: A is pressed there
+    check('rooftop sale: the clerk sells over the counter', shop and not busy(e) and where(e)[1] == (3, 6), where(e))
+    goto(e, 9, 8)
+    n = roof_people(e, 'rooftop sale', counter=(3, 4))
+    check('rooftop sale: six people with the clerk', n == 6, n)
+    read_sign(e, 'binoculars 3', (8, 3), '')
+    goto(e, 6, 8)
+    ok = EG.save_and_continue(e)
+    check('rooftop: save + continue', ok and where(e) == (ROOF, (6, 8)), where(e))
+    got = {xy: square(e, *xy) for xy in STALL}
+    check('rooftop sale: the stall stands after Continue', got == {xy: (m, xy != (3, 4)) for xy, m in STALL.items()}, got)
+    shot(e, 'rooftop_after_continue')
+    script(e, '\tclearflag %s\n\tend\n' % SALE)
+
+
 def main():
     e = Emu(save=OUT + '/deptstore_save.sav')
     base(e)
+    if sys.argv[1:] == ['rooftop']:
+        rooftop(e)
+        e.quit()
+        print('%d failures' % len(fails))
+        sys.exit(1 if fails else 0)
     script(e, '\tsetflag FLAG_GOLDENROD_UNDERGROUND_WAREHOUSE_BLOCKED_OFF\n\tend\n')
     for s, d in STORES.items():
         store(e, s, d)
+    rooftop(e)
     # save + Continue on a floor
     warp(e, 'MAP_GOLDENROD_CITY_DEPT_STORE_3F', 6, 6)
     settle(e)

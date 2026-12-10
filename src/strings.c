@@ -68,6 +68,7 @@ const u8 gText_DefaultNameHiro[] = _("HIRO");
 const u8 gText_DefaultNameTaylor[] = _("TAYLOR");
 const u8 gText_DefaultNameKarl[] = _("KARL");
 const u8 gText_DefaultNameSilver[] = _("SILVER");
+const u8 gText_RivalNameUnknown[] = _("???");
 const u8 gText_DefaultNameKamon[] = _("KAMON");
 const u8 gText_DefaultNameOscar[] = _("OSCAR");
 const u8 gText_DefaultNameMax[] = _("MAX");

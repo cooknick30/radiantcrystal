@@ -40,6 +40,11 @@ TEMP_VARS = range(0, 0x10)           # VAR_TEMP_0-F
 # VAR_DAYS, VAR_MIRAGE_RND_L/H, the Frontier maniac and gambler, the phone gifts
 NEW_DAY_FLAGS = set(range(0x900, 0x960)) | {0x8BF}
 NEW_DAY_VARS = {v - 0x4000 for v in (0x4040, 0x4024, 0x4025, 0x402F, 0x4030, 0x40BB)}
+# Crystal flags the two National Park gatehouses set on entry from the weekday
+# (Bug Contest on Tuesday, Thursday, Saturday): the Route 35 youngster and the
+# officers' contest-day pairs. A fixture saved in a gatehouse differs in these
+# when the check runs on the other kind of day; that is not a migration.
+WEEKDAY_CRYSTAL_FLAGS = {0x3FD, 0x40E, 0x40F, 0x410, 0x411}
 
 
 def fail(msg, e=None, shot='fail'):
@@ -655,7 +660,7 @@ def check_one(path):
         if flag(got['flags'], n) != v:
             errors.append('flag %#x after migration: expected %d, got %d' % (n, v, flag(got['flags'], n)))
     errors += diff_bytes('var', want['vars'], got['vars'], 2, set(TEMP_VARS) | mvars)
-    errors += diff_bytes('crystal flag byte', want['crystal_flags'], got['crystal_flags'], 1, set())
+    errors += diff_flags('crystal flag byte', want['crystal_flags'], got['crystal_flags'], set(), WEEKDAY_CRYSTAL_FLAGS)
     errors += diff_bytes('crystal var', want['crystal_vars'], got['crystal_vars'], 2, set())
     if errors:
         print('FAIL: %s (made by %s):' % (name, meta['made_from']))

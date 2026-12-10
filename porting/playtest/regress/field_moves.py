@@ -64,7 +64,7 @@ def setup(e, moves=(), badges=range(1, 9), items=(), species='SPECIES_LAPRAS', l
         subprocess.run([sys.executable, os.path.join(ROMDIR, 'porting', 'playtest', 'boot.py')], check=True, capture_output=True)
     e.ls(OW_STATE)
     e.f(10)
-    body = '\tgivemon %s, %d, ITEM_NONE\n\tsetflag FLAG_SYS_POKEMON_GET\n\tsetflag FLAG_SYS_POKEDEX_GET\n' % (species, level)
+    body = '\tgivemon %s, %d, ITEM_NONE\n\tsetflag FLAG_SYS_POKEMON_GET\n\tsetflag FLAG_SYS_POKEDEX_GET\n\tsetflag FLAG_RIVAL_NAMED\n' % (species, level)
     body += ''.join('\tsetmonmove 0, %d, %s\n' % (i, m) for i, m in enumerate(moves))
     body += ''.join('\tsetflag FLAG_BADGE0%d_GET\n' % b for b in badges)
     body += ''.join('\tadditem %s\n' % i for i in items)

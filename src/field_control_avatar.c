@@ -28,6 +28,7 @@
 #include "pokemon.h"
 #include "safari_zone.h"
 #include "script.h"
+#include "tv.h"
 #include "secret_base.h"
 #include "sound.h"
 #include "start_menu.h"
@@ -196,6 +197,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         if (TryStartForcedMatchCall())
             return TRUE;
     }
+
+    if (TryStartLateRivalNaming())
+        return TRUE;
 
     // Crystal polls incoming calls during ordinary idle input, not just steps.
     if (TryStartMatchCall())

@@ -3,6 +3,8 @@
 #include "text.h"
 #include "strings.h"
 #include "util.h"
+#include "event_data.h"
+#include "constants/flags.h"
 
 EWRAM_DATA u8 gStringVar1[0x100] = {0};
 EWRAM_DATA u8 gStringVar2[0x100] = {0};
@@ -451,6 +453,10 @@ static const u8 *ExpandPlaceholder_KunChan(void)
 
 static const u8 *ExpandPlaceholder_RivalName(void)
 {
+    // Crystal: the rival is "???" until the officer in Elm's lab asks his name.
+    // Saves from before FLAG_RIVAL_NAMED hold "SILVER" without ever being asked.
+    if (!FlagGet(FLAG_RIVAL_NAMED))
+        return gText_RivalNameUnknown;
     return gSaveBlock1Ptr->rivalName;
 }
 

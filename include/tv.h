@@ -66,4 +66,6 @@ void ContestLiveUpdates_SetWinnerMoveUsed(u16 move);
 void ContestLiveUpdates_SetLoserData(u8 flag, u8 loser);
 void ResetGabbyAndTy(void);
 
+bool32 TryStartLateRivalNaming(void);
+
 #endif //GUARD_TV_H

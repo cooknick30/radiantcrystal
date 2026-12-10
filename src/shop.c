@@ -1058,7 +1058,9 @@ static void BuyMenuCollectObjectEventData(void)
         {
             u8 objEventId = GetObjectEventIdByXYZ(facingX - 3 + x, facingY - 2 + y, z);
 
-            if (objEventId != OBJECT_EVENTS_COUNT)
+            // Someone who is hidden in the room (a following Pokémon waiting
+            // on the player's own square) is not in the picture either.
+            if (objEventId != OBJECT_EVENTS_COUNT && !gObjectEvents[objEventId].invisible)
             {
                 gShopDataPtr->viewportObjects[num][OBJ_EVENT_ID] = objEventId;
                 gShopDataPtr->viewportObjects[num][X_COORD] = x;

@@ -1679,14 +1679,25 @@ u8 AddPseudoObjectEvent(u16 graphicsId, void (*callback)(struct Sprite *), s16 x
     struct Sprite *sprite;
     u8 spriteId;
 
+    u8 followerPaletteNum = 0xFF;
+
     spriteTemplate = malloc(sizeof(struct SpriteTemplate));
     MakeObjectTemplateFromObjectEventGraphicsInfo(graphicsId, callback, spriteTemplate, &subspriteTables);
-    if (spriteTemplate->paletteTag != 0xFFFF)
+    if (graphicsId == OBJ_EVENT_GFX_FOLLOWER)
+    {
+        // The following Pokémon has no entry in the palette table (its colours
+        // come from the species), so it gets a palette slot of its own here.
+        followerPaletteNum = Follower_LoadPaletteForCopy();
+        spriteTemplate->paletteTag = 0xFFFF;
+    }
+    else if (spriteTemplate->paletteTag != 0xFFFF)
     {
         LoadObjectEventPalette(spriteTemplate->paletteTag);
     }
     spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
     free(spriteTemplate);
+    if (spriteId != MAX_SPRITES && followerPaletteNum != 0xFF)
+        gSprites[spriteId].oam.paletteNum = followerPaletteNum;
 
     if (spriteId != MAX_SPRITES && subspriteTables != NULL)
     {
@@ -2173,9 +2184,9 @@ void FreeAndReserveObjectSpritePalettes(void)
 
 static void LoadObjectEventPalette(u16 paletteTag)
 {
-    u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
+    u8 i = FindObjectEventPaletteIndexByTag(paletteTag);
 
-    if (i != OBJ_EVENT_PAL_TAG_NONE) // always true
+    if (i != 0xFF) // a tag that is not in the table loads nothing
     {
         sub_808E8F4(&sObjectEventSpritePalettes[i]);
     }
@@ -2205,6 +2216,8 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
 {
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
+    if (paletteIndex == 0xFF)
+        return;
     LoadPaletteDayNight(sObjectEventSpritePalettes[paletteIndex].data, 16 * paletteSlot + 0x100, 0x20);
 }
 
@@ -2222,7 +2235,10 @@ static u8 FindObjectEventPaletteIndexByTag(u16 tag)
 {
     u8 i;
 
-    for (i = 0; sObjectEventSpritePalettes[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
+    // The table ends with tag 0, not OBJ_EVENT_PAL_TAG_NONE, so searching up
+    // to that tag never stopped for a tag that is not in the table (the
+    // following Pokémon's): the game hung on a black screen.
+    for (i = 0; i < ARRAY_COUNT(sObjectEventSpritePalettes) - 1; i++)
     {
         if (sObjectEventSpritePalettes[i].tag == tag)
         {

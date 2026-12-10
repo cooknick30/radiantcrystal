@@ -9,6 +9,7 @@
 // reflection palette; while a follower is out the player's reflection uses the
 // player's own palette instead.
 #define FOLLOWER_PALETTE_SLOT 1
+#define FOLLOWER_COPY_PALETTE_TAG 0x11FE // sprite palette tag of a follower picture outside the field
 
 bool8 Follower_IsEnabledFor(struct Pokemon *mon);
 bool8 Follower_CanFollow(struct Pokemon *mon);
@@ -23,6 +24,7 @@ bool8 Follower_PaletteActive(void);
 u8 Follower_GetReflectionPaletteNum(const struct ObjectEvent *objectEvent, u8 paletteNum);
 const struct ObjectEventGraphicsInfo *Follower_GetGraphicsInfo(void);
 void Follower_LoadPalette(void);
+u8 Follower_LoadPaletteForCopy(void);
 void Follower_Interact(void);
 const u8 *Follower_GetFollowText(struct Pokemon *mon);
 

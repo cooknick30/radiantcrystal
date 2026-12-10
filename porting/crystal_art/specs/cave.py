@@ -6,17 +6,18 @@ light ground is both the walkable raised floor (items and trainers stand on
 it, ladders lead onto it) and the solid rock that fills the map around the
 rooms. Drawn square for square, the studs read as thin brown lines.
 
-FireRed's Victory Road has the same three things: floor, raised floor with a
-rim and a cliff face under it, and rock with height. So every square is drawn
-from what it is part of, worked out over the whole map:
+FireRed's Victory Road has the same things: floor, raised floor with a rim
+and a cliff face under it, and rock with height. Crystal's edge squares say
+where each drop is (a plateau's top rim, the stud column on its left, the
+dark side on its right, the rock face along its front), so every square is
+drawn from those (cave_autotile.CaveTiler.edges):
 
-- light ground that can be walked to (from the floor, a ladder, stairs, a
-  cave mouth or the water) is RAISED floor; the rest is ROCK;
-- a stud square belongs to the raised floor it rings (its cliff), to the
-  rock next to it (the rock's edge), or, between two floors, is a low ridge;
-- rock and raised floor are drawn as FireRed's 3x3 pieces (rounded top edge,
-  flat top, rock face where they drop to the floor), each square picked from
-  what is lower around it;
+- an edge square shows a side or a face where it drops; the floor beside it
+  gets a rim; a plateau can stand on another plateau, with its own stairs;
+- light ground that can be walked to is floor, the rest is ROCK, and rock
+  with no edge of its own stands above the ground beside it;
+- the rock face between two floors stays rock however many squares deep it
+  is, with the cave mouths in its bottom row;
 - ledges get a short rock step, water gets FireRed's pond rims, boulders
   stand on the floor, the exit mat sits in a gap of the rock.
 
@@ -73,8 +74,19 @@ for _q in STUDS:
 
 RULES[MOUTH] = flat(M(0x299), arch)
 
-TILER = CaveTiler(M, COLL, light={PLATEAU}, raised=True, exits=EXITS, on_ground=ON_GROUND,
-                  exit_mat=EXIT_MAT, mouth=MOUTH, void=VOID, studs=STUDS)
+# Which way the ground falls away from each of Crystal's edge squares: a
+# plateau's top rim and its corners, the stud column on its left, the dark
+# side on its right, the rock face along its front (stairs and cave mouths
+# stand in that face), and the two ends of a tall wall.
+DROPS = {0x283: 'NW', 0x284: 'N', 0x287: 'NE', 0x285: 'W', 0x288: 'E',
+         0x28B: 'SW', 0x28C: 'S', 0x28D: 'SE', 0x291: 'S', MOUTH: 'S',
+         0x29C: 'WS', 0x29D: 'ES', EXIT_MAT: 'N'}
+# rock that stacks into one tall wall: the face (with the stairs and cave mouths
+# that stand in it), its ends and its inner corners
+MASS = {0x28C, 0x29C, 0x29D, 0x28F, 0x290, 0x291, MOUTH}
+
+TILER = CaveTiler(M, COLL, light={PLATEAU, 0x284}, raised=True, exits=EXITS, on_ground=ON_GROUND,
+                  exit_mat=EXIT_MAT, mouth=MOUTH, void=VOID, studs=STUDS, drops=DROPS, mass=MASS)
 ART = TILER.art
 analyse, choose = TILER.analyse, TILER.choose
 VARIANTS = TILER.variants()

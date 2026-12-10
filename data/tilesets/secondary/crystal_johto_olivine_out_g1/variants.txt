@@ -103,15 +103,15 @@
 2E5 28B shore41
 2E6 28B shore80
 2E7 29C dirt
-2E8 2A0 dirt
-2E9 2A3 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2E8 2A3 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2E9 2A0 dirt
 2EA 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
 2EB 2A9 dirt johto @gTileset_CrystalJohtoVioletOutG4
 2EC 2BA dirt johto @gTileset_CrystalJohtoVioletOutG4
 2ED 2A7 dirt
 2EE 2A8 martx13|dirt
-2EF 2AE dirt
-2F0 2BF dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EF 2BF dirt johto @gTileset_CrystalJohtoVioletOutG4
+2F0 2AE dirt
 2F1 281 0000/nwne
 2F2 292 rockd.d.d.d
 2F3 292 rockg.d.g.d

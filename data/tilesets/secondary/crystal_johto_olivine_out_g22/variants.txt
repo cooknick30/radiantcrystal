@@ -103,15 +103,15 @@
 2E5 28B shore41
 2E6 28B shore80
 2E7 29C dirt
-2E8 2A0 dirt
-2E9 29D pcx32|dirt
+2E8 29D pcx32|dirt
+2E9 2A0 dirt
 2EA 2A0 pcx03|dirt
 2EB 2A2 dirt
 2EC 2A2 pcx33|dirt
 2ED 2A7 dirt
 2EE 2A3 dirt
-2EF 2AE dirt johto @gTileset_CrystalJohtoOlivineOutG1
-2F0 2A4 dirt
+2EF 2A4 dirt
+2F0 2AE dirt johto @gTileset_CrystalJohtoOlivineOutG1
 2F1 2A5 dirt
 2F2 2A5 gym_0_3|dirt
 2F3 2A6 dirt

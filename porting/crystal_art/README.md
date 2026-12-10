@@ -51,6 +51,23 @@ Crystal's drawing repainted in FireRed greys (FireRed has no train), like the S.
 its own art; `below_wall` shades floor under the back wall. The remaining
 interiors and dungeons still use Crystal's tiles.
 
+## Caves
+
+`cave_autotile.py` draws the cave tilesets (`specs/cave.py`, and `dark_cave.py`, which reuses it)
+from Crystal's edge squares, not from what a square is drawn with: a plateau's top rim says the
+ground is lower to its north, the stud column on its left to the west, the dark side on its right
+to the east, the rock face along its front to the south (`DROPS` in the spec; stairs and cave
+mouths stand in that face). An edge square shows its side or face where it drops, floor beside it
+gets a rim, and rock with no edge of its own stands above the ground next to it. So a plateau on a
+plateau has its own cliff and stairs, and a cave whose floor is light ground (Mt. Mortar's
+waterfall floor) still has walls. Light ground nobody can walk to is rock. Collision is Crystal's,
+untouched.
+
+`tools/cave_audit.py` must print 0: it counts squares that block the player but are drawn exactly
+like a square the player can stand on in the same map. `porting/playtest/regress/mount_mortar.py`
+checks Mt. Mortar in the running game. Ice Path keeps the older three-height pass in the same
+file (a spec that gives no `drops`).
+
 ## Rooms on FireRed's own floor plans
 
 Where FireRed has the same building, its floor plan is used square for square instead of

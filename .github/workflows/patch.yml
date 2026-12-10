@@ -215,6 +215,15 @@ jobs:
       - name: Goldenrod Dept. Store rooftop (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/deptstore.py rooftop
 
+      # Mt. Mortar: every square of its four floors collides as in Crystal in the
+      # running game, every item, trainer, boulder and exit can be reached from
+      # Route 42, the walks to them are taken with the D-pad, save + Continue.
+      - name: Mt. Mortar (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/mount_mortar.py
+
+      - name: Mt. Mortar (mGBA)
+        run: python3 porting/playtest/regress/mount_mortar.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

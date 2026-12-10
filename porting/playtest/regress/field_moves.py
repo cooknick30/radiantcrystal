@@ -687,14 +687,45 @@ def rock_smash(e):
             continue
         if mid == 'MAP_MOUNT_MOON_SQUARE':
             continue                    # (shows up only after the Clefairy dance, as in Crystal)
-        if stand_facing(e, mid, o['x'], o['y']) is None or obj_pos(e, lid) is None:
+        check(name + ': has a flag that lasts until the map is left',
+              o.get('flag', '0').startswith('FLAG_TEMP_1') or mid == 'MAP_MOUNT_MOON_SQUARE', o.get('flag'))
+        d = stand_facing(e, mid, o['x'], o['y'])
+        if d is None or obj_pos(e, lid) is None:
             check(name + ': stand beside it', False, obj_pos(e, lid))
             continue
+        home = pos(e)
         t = talk(e, answers=[True])
         wait_idle(e)
         e.f(30)
         if not check(name + ': smashed', obj_pos(e, lid) is None and any('ROCK SMASH' in x for x in t), (obj_pos(e, lid), t[-1:])):
             shot(e, 'fail_rock_%s_%d' % (mid[4:].lower(), lid))
+            continue
+        # Crystal: the rock stays gone while the player is on the map. Walk onto
+        # its square, back, and one square more: each step makes the game look
+        # for objects to bring in, which is when a rock with no flag came back.
+        back = {'UP': 'DOWN', 'DOWN': 'UP', 'LEFT': 'RIGHT', 'RIGHT': 'LEFT'}[d]
+        seen = {home}
+        gone = True
+        for step_d in (d, back, back, d, d):       # (a cliff edge can stop the step onto the gap: Cianwood's rock 9)
+            seen.add(walk1(e, step_d))
+            e.f(8)
+            gone = gone and obj_pos(e, lid) is None
+        if not check(name + ': still gone after walking about', len(seen) > 1 and gone, (sorted(seen), obj_pos(e, lid))):
+            shot(e, 'fail_rock_back_%s_%d' % (mid[4:].lower(), lid))
+        if (mid, lid) == rocks[0][:2]:
+            # save on the map, reset, Continue: still gone, and it stays gone on the next steps
+            ok = EG.save_and_continue(e)
+            e.f(60)
+            free(e)
+            p0 = pos(e)
+            moved = [walk1(e, back), walk1(e, d)]
+            check(name + ': still gone after save + Continue', ok and obj_pos(e, lid) is None and any(p != p0 for p in moved),
+                  (ok, p0, moved, obj_pos(e, lid)))
+        # ... and is back once the map has been left
+        warp(e, 'MAP_NEW_BARK_TOWN', 13, 6)
+        free(e)
+        stand_facing(e, mid, o['x'], o['y'])
+        check(name + ': back after leaving the map', obj_pos(e, lid) == (o['x'], o['y']), obj_pos(e, lid))
     mid, lid, o = rocks[0]
     setup(e, ['MOVE_TACKLE'])
     stand_facing(e, mid, o['x'], o['y'])

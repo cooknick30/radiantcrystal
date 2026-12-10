@@ -4172,7 +4172,7 @@ u8 IsMonDisobedient(void)
             obedienceLevel = 30;
         if (FlagGet(FLAG_BADGE04_GET))
             obedienceLevel = 50;
-        if (FlagGet(FLAG_BADGE06_GET))
+        if (FlagGet(FLAG_BADGE05_GET)) // Storm Badge, as in Crystal
             obedienceLevel = 70;
     }
 

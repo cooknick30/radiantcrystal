@@ -1452,10 +1452,9 @@ static void Cmd_typecalc(void)
 
     GET_MOVE_TYPE(gCurrentMove, moveType);
 
-    if (CrystalUsesOpeningBaseDamage(&gBattleMons[gBattlerAttacker], &gBattleMons[gBattlerTarget],
-            gCurrentMove, gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)], gDynamicBasePower,
-            gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget))
-        gBattleMoveDamage = CrystalApplyBadgeTypeDamage(gBattleMoveDamage, moveType, gBattlerAttacker);
+    // Crystal's badge type boost (DoBadgeTypeBoosts) covers every move that
+    // goes through the type calculation, not only those on Crystal's damage path.
+    gBattleMoveDamage = CrystalApplyBadgeTypeDamage(gBattleMoveDamage, moveType, gBattlerAttacker);
 
     // check stab
     if (IS_BATTLER_OF_TYPE(gBattlerAttacker, moveType))
@@ -1635,10 +1634,7 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
 
     moveType = gBattleMoves[move].type;
 
-    if (CrystalUsesOpeningBaseDamage(&gBattleMons[attacker], &gBattleMons[defender],
-            move, gSideStatuses[GET_BATTLER_SIDE(defender)], gDynamicBasePower,
-            gBattleStruct->dynamicMoveType, attacker, defender))
-        gBattleMoveDamage = CrystalApplyBadgeTypeDamage(gBattleMoveDamage, moveType, attacker);
+    gBattleMoveDamage = CrystalApplyBadgeTypeDamage(gBattleMoveDamage, moveType, attacker);
 
     // check stab
     if (IS_BATTLER_OF_TYPE(attacker, moveType))

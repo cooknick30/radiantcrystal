@@ -169,6 +169,12 @@ jobs:
       - name: Trade evolutions without trading (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/trade_evos.py
 
+      # Badge side effects follow the badge, not its number: Storm (5th gym here,
+      # Cianwood) makes traded Pokemon obey to level 70 and boosts Fighting moves,
+      # Mineral (Olivine) raises Defense.
+      - name: Badge effects as in Crystal (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/badge_effects.py
+
       # The rival is "???" until the officer in Elm's lab asks his name; the
       # chosen name survives save and Continue; older saves are asked once.
       - name: Naming the rival (VBA-M)

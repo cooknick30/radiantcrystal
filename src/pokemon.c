@@ -3290,14 +3290,19 @@ void DeleteFirstMoveAndGiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)
     SetBoxMonData(boxMon, MON_DATA_PP_BONUSES, &ppBonuses);
 }
 
+// Crystal's wJohtoBadges bits, which its badge boosts are written against:
+// Zephyr, Hive, Plain, Fog, MINERAL, STORM, Glacier, Rising. The badge flags
+// here follow the order the gyms are met in (Storm is the fifth, Mineral the
+// sixth), so those two trade places.
 u8 CrystalGetJohtoBadgeMask(void)
 {
+    static const u8 crystalBit[NUM_BADGES] = {0, 1, 2, 3, 5, 4, 6, 7};
     u8 badges = 0;
     u32 i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < NUM_BADGES; i++)
     {
         if (FlagGet(FLAG_BADGE01_GET + i))
-            badges |= 1 << i;
+            badges |= 1 << crystalBit[i];
     }
     return badges;
 }
@@ -3521,7 +3526,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
 
     if (ShouldGetStatBadgeBoost(FLAG_BADGE01_GET, battlerIdAtk))
         attack = (110 * attack) / 100;
-    if (ShouldGetStatBadgeBoost(FLAG_BADGE05_GET, battlerIdDef))
+    if (ShouldGetStatBadgeBoost(FLAG_BADGE06_GET, battlerIdDef)) // Mineral Badge, as in Crystal
         defense = (110 * defense) / 100;
     if (ShouldGetStatBadgeBoost(FLAG_BADGE07_GET, battlerIdAtk))
         spAttack = (110 * spAttack) / 100;

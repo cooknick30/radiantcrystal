@@ -334,7 +334,10 @@ def sudowoodo(e):
     go(e, 'MAP_GOLDENROD_CITY', 29, 6)
     enter(e, 29, 5, 'UP')
     at(e, 'MAP_GOLDENROD_CITY_FLOWER_SHOP')
-    npc(e, 2)                       # Floria back at the shop
+    for _ in range(5):              # Floria wanders: she may step away as we turn to her
+        npc(e, 2)                   # Floria back at the shop
+        if flag(e, 'FLAG_TALKED_TO_FLORIA_AT_FLOWER_SHOP'):
+            break
     npc(e, 1)
     check(flag(e, 'FLAG_GOT_SQUIRTBOTTLE'), 'got the Squirtbottle')
     go(e, 'MAP_ROUTE36', 35, 10)

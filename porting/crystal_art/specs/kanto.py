@@ -835,3 +835,9 @@ def _bridge_rails():
 
 from art import reground  # noqa: E402
 _bridge_rails()
+
+
+# ---- locked doors --------------------------------------------------------------
+# Kanto's small houses that Crystal draws with windows and no door (Fuchsia's
+# and Cerulean's second houses, ...: art.locked_doors)
+LOCKED_DOORS = (A(H, 2, 2), [(0x285, 0x2C9, 0x288, 0x289)])

@@ -370,6 +370,9 @@ def load_spec(base, crystal=None):
             mod.after_inherit(rules, variants, mapping)
     if crystal is not None:
         ledge_jumps(variants, quad_keys(crystal, base), getattr(mod, 'JUMP_ART', None) if mod else None)
+        ld = getattr(mod, 'LOCKED_DOORS', None) if mod else None
+        if ld:
+            locked_doors(variants, quad_keys(crystal, base), *ld)
         fp = getattr(mod, 'FOOTPRINT', None) if mod else None
         if fp is not None:
             _footprints[base] = (fp, None, set())
@@ -446,6 +449,34 @@ def ledge_jumps(variants, keys, jump_art=None):
             for n, r in oart.items():
                 if 'jump' not in n:
                     art['%s|jump%s' % (n, d)] = Jump(fixed or r, JUMP_BEHAVIOR[d])
+        variants[q] = (choose, art)
+
+
+# --- locked doors -------------------------------------------------------------
+# Crystal draws some houses as scenery with no door at all (five in Ecruteak,
+# rows of them in Goldenrod, a few in Kanto). In FireRed's art a house with a
+# blank front reads as a missing door, so such a house gets one that cannot be
+# opened: checking it says it is locked. Only where the player can walk up to
+# it, and nothing else about the square changes (it stays a wall).
+LOCKED_DOOR_BEHAVIOR = 'MB_CLOSED_SOOTOPOLIS_DOOR'
+
+
+def locked_doors(variants, keys, rule, rows):
+    """rows: wall rows of a doorless house as Crystal quadrant ids, left to
+    right, the door going on the second square. rule: the door's art."""
+    walk = {i + gba.NUM_TILES_IN_PRIMARY for i, (_, coll) in enumerate(keys) if coll == 'FLOOR'}
+    for q in {row[1] for row in rows}:
+        mine = [row for row in rows if row[1] == q]
+        oc, oart = variants.get(q, (None, {}))
+
+        def choose(cell, oc=oc, mine=mine):
+            for row in mine:
+                if (all(not cell.outside(i - 1, 0) and cell.at(i - 1, 0) == v for i, v in enumerate(row))
+                        and not cell.outside(0, 1) and cell.at(0, 1) in walk):
+                    return 'locked'
+            return oc(cell) if oc else None
+        art = dict(oart)
+        art['locked'] = Jump(rule, LOCKED_DOOR_BEHAVIOR)
         variants[q] = (choose, art)
 
 

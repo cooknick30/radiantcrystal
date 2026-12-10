@@ -103,15 +103,15 @@
 2E5 286 RLE
 2E6 286 RR
 2E7 28B shore01
-2E8 28B shore40
-2E9 2BE base johto @gTileset_CrystalJohtoVioletOutG4
+2E8 2BE base johto @gTileset_CrystalJohtoVioletOutG4
+2E9 28B shore40
 2EA 2C0 base johto @gTileset_CrystalJohtoVioletOutG4
 2EB 2C1 base johto @gTileset_CrystalJohtoVioletOutG4
 2EC 2A3 dirt johto @gTileset_CrystalJohtoVioletOutG4
 2ED 28B shore41
 2EE 28B shore80
-2EF 29C dirt
-2F0 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2EF 2A4 dirt johto @gTileset_CrystalJohtoVioletOutG4
+2F0 29C dirt
 2F1 2A9 dirt johto @gTileset_CrystalJohtoVioletOutG4
 2F2 2BA dirt johto @gTileset_CrystalJohtoVioletOutG4
 2F3 2BF dirt johto @gTileset_CrystalJohtoVioletOutG4

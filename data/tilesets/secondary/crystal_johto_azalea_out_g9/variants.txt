@@ -102,8 +102,8 @@
 2E4 286 WL
 2E5 286 WRE
 2E6 28B shore08
-2E7 2F0 base
-2E8 28B shore10
+2E7 28B shore10
+2E8 2F0 base
 2E9 2F1 base
 2EA 28B shore20
 2EB 281 0000/nwne

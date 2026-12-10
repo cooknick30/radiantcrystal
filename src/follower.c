@@ -273,18 +273,41 @@ const struct ObjectEventGraphicsInfo *Follower_GetGraphicsInfo(void)
     return &sFollower.info;
 }
 
-void Follower_LoadPalette(void)
+static void GetFollowerPalette(u16 *palette)
 {
-    u16 palette[16];
     struct Pokemon *mon = GetFollowerMon();
     u16 species = (mon != NULL) ? GetMonData(mon, MON_DATA_SPECIES) : SPECIES_BULBASAUR;
     bool8 shiny = (mon != NULL) ? IsMonShiny(mon) : FALSE;
 
     if (species == SPECIES_TOGETIC)
-        CpuCopy16(shiny ? sFollowerPal_TogeticShiny : sFollowerPal_Togetic, palette, sizeof(palette));
+        CpuCopy16(shiny ? sFollowerPal_TogeticShiny : sFollowerPal_Togetic, palette, 32);
     else
         LZ77UnCompWram(shiny ? gMonShinyPaletteTable[species].data : gMonPaletteTable[species].data, palette);
+}
+
+void Follower_LoadPalette(void)
+{
+    u16 palette[16];
+
+    GetFollowerPalette(palette);
     LoadPaletteDayNight(palette, 0x100 + FOLLOWER_PALETTE_SLOT * 16, sizeof(palette));
+}
+
+// For a picture of the follower outside the field (the room beside the shop's
+// list): the screen hands out its sprite palettes by tag, so slot 1 is not
+// the follower's there. Returns the slot the colours went to, or 0xFF.
+u8 Follower_LoadPaletteForCopy(void)
+{
+    u16 palette[16];
+    u8 slot = IndexOfSpritePaletteTag(FOLLOWER_COPY_PALETTE_TAG);
+
+    if (slot == 0xFF)
+        slot = AllocSpritePalette(FOLLOWER_COPY_PALETTE_TAG);
+    if (slot == 0xFF)
+        return 0xFF;
+    GetFollowerPalette(palette);
+    LoadPalette(palette, 0x100 + slot * 16, sizeof(palette));
+    return slot;
 }
 
 // ---------------------------------------------------------------------------

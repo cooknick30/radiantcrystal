@@ -158,6 +158,12 @@ jobs:
       - name: Town map by region (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/town_map.py
 
+      # The name popup and the save screen name every place as Crystal's
+      # landmark sign does: the Burned Tower, Battle Tower, Tohjo Falls and the
+      # Fast Ship once showed an empty box. Also after save + Continue.
+      - name: Map name popups (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/map_names.py
+
       # Delta cannot link two GBA games, so every Pokemon Crystal evolves by
       # trade must evolve alone: at level 37, or on a level-up holding its item.
       - name: Trade evolutions without trading (VBA-M)

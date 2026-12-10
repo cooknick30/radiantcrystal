@@ -31,6 +31,7 @@ RULES.update({
 })
 RULES.update({
     0x296: P(0x2CD), 0x2B3: P(0x2CD),                                    # columns
+    0x2AA: P(0x2CD),                                                     # Tin Tower roof: where the ridge meets the walk
     0x2B4: P(0x2C9), 0x2B8: P(0x2C9),
     0x295: P(0x2B2),                                                     # gym sign
 })

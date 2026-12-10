@@ -11,8 +11,8 @@
 289 2A9 base
 28A 2B4 base
 28B 2B7 base
-28C 280 base
-28D 280 base
+28C 287 shade
+28D 290 void
 28E 28E base
 28F 28F base
 290 290 base

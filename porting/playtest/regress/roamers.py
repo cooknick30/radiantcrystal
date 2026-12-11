@@ -536,9 +536,20 @@ def surf(e):
           'RAIKOU' not in got and 'ENTEI' not in got and sum(v for k, v in got.items() if k and k != 'landed') >= 40, got)
 
 
+def set_seen(e, nat):
+    n = nat - 1
+    sb1, sb2 = e.r32('gSaveBlock1Ptr'), e.r32('gSaveBlock2Ptr')
+    for a in [sb2 + 0x18 + 0x44] + [sb1 + off for off in SEEN_COPIES]:
+        e.w8(a + n // 8, e.r8(a + n // 8) | 1 << (n % 8))
+
+
 def dex(e):
+    """The AREA page: Johto's own town map under the marks (it drew Emerald's
+    Hoenn), Kanto's in Kanto, SELECT for the other region once Kanto is open."""
     from PIL import Image
     ready(e)
+    NAT['PIDGEY'] = 16
+    set_seen(e, 16)
     warp(e, 'MAP_ECRUTEAK_CITY', 23, 28)
     idle(e)
 
@@ -549,8 +560,22 @@ def dex(e):
             else:
                 e.press(k, 2, 14)
 
-    def open_area(species, route, tag):
-        put(e, 0 if species == 'RAIKOU' else 1, route)
+    def frames(tag):
+        """The page as drawn, and six more frames a fifth of a second apart
+        (the mark's glow pulses)."""
+        e.f(40)
+        p = os.path.join(SHOTS, 'dex_area_%s.png' % tag)
+        e.shot(p)
+        ims = [Image.open(p).convert('RGB')]
+        for k in range(6):
+            e.f(12)
+            q = os.path.join(SHOTS, 'dex_area_%s_%d.png' % (tag, k))
+            e.shot(q)
+            ims.append(Image.open(q).convert('RGB'))
+            os.remove(q)
+        return ims
+
+    def open_area(species, tag):
         idle(e)
         keys('START', 'w20', 'A', 'w120')
         view = e.r32(e.sym['sPokedexView'])
@@ -563,29 +588,18 @@ def dex(e):
         if not idx or not idx[1]:
             check('%s is in the Pokedex list as seen' % species, False, idx)
             return None
-        # leave, reopen with the list on it
-        keys('B', 'w90')
+        keys('B', 'w90')                 # leave, reopen with the list on it
         idle(e)
         e.w16(e.sym['sLastSelectedPokemon'], idx[0])
         keys('START', 'w20', 'A', 'w120')
         shot(e, 'dex_list_%s' % tag)
         keys('A', 'w120')
-        shot(e, 'dex_entry_%s' % tag)
         keys('LEFT', 'LEFT', 'LEFT', 'A', 'w160')    # AREA, wherever the cursor was left
-        e.f(40)
-        p = os.path.join(SHOTS, 'dex_area_%s.png' % tag)
-        e.shot(p)
-        # the glow blinks: take the union over a second
-        ims = [Image.open(p).convert('RGB')]
-        for k in range(6):
-            e.f(12)
-            q = os.path.join(SHOTS, 'dex_area_%s_%d.png' % (tag, k))
-            e.shot(q)
-            ims.append(Image.open(q).convert('RGB'))
-            os.remove(q)
+        return frames(tag)
+
+    def close():
         keys('B', 'w60', 'B', 'w60', 'B', 'w90')
         idle(e)
-        return ims
 
     def blinking(ims):
         """Pixels that change between the frames: the marked area's glow."""
@@ -601,25 +615,161 @@ def dex(e):
                     box = (x, y, x, y) if box is None else (min(box[0], x), min(box[1], y), max(box[2], x), max(box[3], y))
         return n, box
 
-    a = open_area('RAIKOU', 42, 'raikou_route42')
-    b = open_area('RAIKOU', 29, 'raikou_route29')
-    if a and b:
+    def town_map(region):
+        """The region's town map as the Pokegear draws it: (tile x, tile y) -> its 8x8 pixels."""
+        pal = open(os.path.join(ROMDIR, 'graphics/region_map/region_map.gbapal'), 'rb').read()
+        cols = [struct.unpack('<H', pal[i:i + 2])[0] for i in range(0, len(pal), 2)]
+        gfx = open(os.path.join(ROMDIR, 'graphics/region_map/region_map.4bpp'), 'rb').read()
+        tm = open(os.path.join(ROMDIR, 'graphics/region_map/%s_map.bin' % region), 'rb').read()
+        out = {}
+        for i in range(640):
+            v = struct.unpack('<H', tm[i * 2:i * 2 + 2])[0]
+            n, hf, vf, p = v & 0x3FF, v >> 10 & 1, v >> 11 & 1, v >> 12
+            if p < 7:
+                continue
+            d = gfx[n * 32:n * 32 + 32]
+            px = []
+            for y in range(8):
+                for x in range(8):
+                    sx, sy = (7 - x if hf else x), (7 - y if vf else y)
+                    px.append(cols[(p - 7) * 16 + (d[sy * 4 + sx // 2] >> (4 * (sx % 2)) & 15)])
+            out[(i % 32, i // 32)] = px
+        return out
+
+    def same_map(im, region, skip):
+        """How many of the town map's tiles the page shows unchanged, of those
+        not under a mark, the header, the player's head or the corner button."""
+        tiles = town_map(region)
+        px = im.load()
+        good = total = 0
+        del bad_tiles[:]
+        for (tx, ty), want in tiles.items():
+            if ty < 3 or (tx, ty) in skip or (24 <= tx < 27 and 16 <= ty < 19) or tx >= 30:     # row 2 is under the header's edge
+                continue
+            total += 1
+            got = []
+            for y in range(8):
+                for x in range(8):
+                    r, g, b = px[tx * 8 + x, ty * 8 + y]
+                    got.append((r >> 3) | (g >> 3) << 5 | (b >> 3) << 10)
+            good += got == want
+            if got != want:
+                bad_tiles.append((tx, ty))
+        return good, total
+
+    def squares(region, sec):
+        """Screen tiles of a place on a region's town map."""
+        import re
+        ids = {}
+        for l in open(os.path.join(ROMDIR, 'include/constants/region_map_sections.h')):
+            m = re.match(r'#define MAPSEC_(\w+)\s+(0x[0-9A-Fa-f]+)', l)
+            if m:
+                ids.setdefault(m.group(1), int(m.group(2), 16))
+        lay = open(os.path.join(ROMDIR, 'graphics/region_map/mapsec_layout_%s_primary.bin' % region), 'rb').read()
+        return [(i % 22 + 4, i // 22 + 4) for i, v in enumerate(lay) if v == ids[sec]]
+
+    bad_tiles = []
+    _ex, _ey = squares('johto', 'ECRUTEAK_CITY')[0]
+    HEAD = {(_ex + dx, _ey + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}      # the player's head at Ecruteak
+
+    def pulsing(ims):
+        """Tiles with a pixel that changes between the frames, and the tiles round them."""
+        out = set()
+        base = ims[0].load()
+        others = [im.load() for im in ims[1:]]
+        for ty in range(20):
+            for tx in range(30):
+                if any(o[tx * 8 + x, ty * 8 + y] != base[tx * 8 + x, ty * 8 + y] for o in others for x in range(8) for y in range(8)):
+                    out |= {(tx + dx, ty + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        return out
+
+    def marked(box):
+        if not box:
+            return set()
+        return {(x, y) for x in range(box[0] // 8 - 1, box[2] // 8 + 2) for y in range(box[1] // 8 - 1, box[3] // 8 + 2)}
+
+    put(e, 0, 42)
+    a = open_area('RAIKOU', 'raikou_route42')
+    if a:
         na, ba = blinking(a)
-        nb, bb = blinking(b)
         check("Raikou's AREA page marks a place when it is on Route 42", na > 20, (na, ba))
+        sq = squares('johto', 'ROUTE_42')
+        want = (min(x for x, y in sq) * 8, min(y for x, y in sq) * 8, max(x for x, y in sq) * 8 + 7, max(y for x, y in sq) * 8 + 7)
+        check("the mark covers Route 42's squares of the town map and nothing else",
+              ba and all(abs(ba[i] - want[i]) <= 3 for i in range(4)), (ba, want))
+        good, total = same_map(a[0], 'johto', pulsing(a) | HEAD)
+        check("the page draws Johto's town map, tile for tile", total > 300 and good == total, '%d of %d tiles, not %s' % (good, total, bad_tiles[:30]))
+        close()
+    put(e, 0, 29)
+    b = open_area('RAIKOU', 'raikou_route29')
+    if a and b:
+        nb, bb = blinking(b)
         check('and another place when it is on Route 29 (south-east of it)', nb > 20 and bb and ba and bb[0] > ba[0] and bb[1] > ba[1], (nb, bb, ba))
-    c = open_area('ENTEI', 37, 'entei_route37')
+        # SELECT does nothing before the player has been to Kanto
+        keys('SELECT', 'w120')
+        b2 = frames('raikou_select_no_kanto')
+        good, total = same_map(b2[0], 'johto', pulsing(b2) | HEAD)
+        check('SELECT before Kanto was reached: still Johto', good == total and blinking(b2)[0] > 20, '%d of %d, not %s' % (good, total, bad_tiles[:20]))
+        close()
+    put(e, 1, 37)
+    c = open_area('ENTEI', 'entei_route37')
     if c:
         nc, bc = blinking(c)
         check("Entei's AREA page marks a place when it is on Route 37", nc > 20, (nc, bc))
+        close()
+    script(e, '\tsetflag FLAG_ENGINE_FLYPOINT_VERMILION\n')
+    e.f(20)
+    p = open_area('PIDGEY', 'pidgey_johto')
+    if p:
+        n_, b_ = blinking(p)
+        check("a common Pokemon (Pidgey): Johto's map with its routes marked", n_ > 200, (n_, b_))
+        # been to Kanto: SELECT turns to Kanto's map and back
+        keys('SELECT', 'w160')
+        k = frames('pidgey_kanto')
+        nk, bk = blinking(k)
+        good, total = same_map(k[0], 'kanto', pulsing(k))
+        check("SELECT after reaching Kanto: Kanto's town map, Pidgey's Kanto routes marked, no player head",
+              nk > 200 and total > 150 and good == total, 'glow %d, %d of %d tiles, not %s' % (nk, good, total, bad_tiles[:20]))
+        for _ in range(9):
+            keys('SELECT', 'w160')
+        j = frames('pidgey_back_in_johto')
+        good, total = same_map(j[0], 'johto', pulsing(j) | HEAD)
+        check('SELECT ten times in all: Johto again, drawn whole', blinking(j)[0] > 200 and total > 100 and good == total,
+              '%d of %d, not %s' % (good, total, bad_tiles[:20]))
+        close()
+        r = open_area('RAIKOU', 'raikou_johto_again')
+        if r:
+            keys('SELECT', 'w160')
+            rk = frames('raikou_kanto')
+            check("Raikou on Kanto's map: nothing marked (it roams Johto)", blinking(rk)[0] <= 20, blinking(rk))
+            close()
+    # standing in Kanto the page opens on Kanto's map
+    warp(e, 'MAP_VERMILION_CITY', 9, 7)
+    idle(e)
+    VERMILION = squares('kanto', 'VERMILION_CITY')[0]
+    v = open_area('PIDGEY', 'pidgey_from_vermilion')
+    if v:
+        nv, bv = blinking(v)
+        vx, vy = None, None
+        good, total = same_map(v[0], 'kanto', pulsing(v))
+        # the player's head covers a few tiles at Vermilion
+        check("opened in Vermilion: Kanto's town map with Pidgey's Kanto routes, the player's head at Vermilion",
+              nv > 200 and total > 150 and good >= total - 9 and bad_tiles and all(abs(x - VERMILION[0]) <= 2 and abs(y - VERMILION[1]) <= 2 for x, y in bad_tiles),
+              'glow %d, %d of %d tiles, not %s, Vermilion %s' % (nv, good, total, bad_tiles[:20], VERMILION))
+        close()
+    warp(e, 'MAP_ECRUTEAK_CITY', 23, 28)
+    idle(e)
     # knocked out or caught: no place any more
     a8 = e.r32('gSaveBlock1Ptr') + ROAMER + 0x18
     e.w8(a8, 2)
-    d = open_area('RAIKOU', 42, 'raikou_gone')
+    put(e, 0, 42)
+    d = open_area('RAIKOU', 'raikou_gone')
     if d:
         nd, bd = blinking(d)
         check("Raikou's AREA page marks nothing once it no longer roams", nd <= 20, (nd, bd))
+        close()
     e.w8(a8, 3)
+    check('after all that, save + Continue', save_reset_continue(e))
 
 
 def make(path, before=False):

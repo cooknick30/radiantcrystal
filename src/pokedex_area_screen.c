@@ -55,7 +55,8 @@ struct PokeDexAreaScreen
     /*0x110*/ u16 numOverworldAreas;
     /*0x112*/ u16 numSpecialAreas;
     /*0x114*/ u16 drawAreaGlowState;
-    /*0x116*/ u16 areaGlowTilemap[0x280];
+    /*0x116*/ u16 areaGlowTilemap[0x400]; // 32x32: the layer is scrolled, so the rows that wrap must be blank
+    u16 mapTilemap[0x280]; // the town map's picture, 32x20
     /*0x616*/ u16 areaShadeOrMarkerFrameCounter;
     /*0x618*/ u16 areaShadeFrameCounter;
     /*0x61A*/ u16 areaShadeBldArgLo;
@@ -75,10 +76,15 @@ struct PokeDexAreaScreen
 };
 
 static EWRAM_DATA struct PokeDexAreaScreen *sPokedexAreaScreen = NULL;
+// The region whose town map the page shows: the one the player is in when it
+// opens (Crystal's rule); SELECT turns to the other once Kanto can be reached.
+static EWRAM_DATA u8 sAreaRegion = 0;
 
 static void FindMapsWithMon(u16);
 static void BuildAreaGlowTilemap(void);
 static void SetAreaHasMon(u16, u16);
+static void LoadAreaMap(void);
+static u8 PlayerRegion(void);
 static void SetCrystalNestHasMon(u16, u16);
 static void SetSpecialMapHasMon(u16, u16);
 static u16 GetRegionMapSectionId(u8, u8);
@@ -232,14 +238,6 @@ static const u8 sAreaGlowTilemapMapping[] = {
     0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
 };
 
-static const struct PokedexAreaMapTemplate sPokedexAreaMapTemplate =
-{
-    .bg = 3,
-    .offset = 0,
-    .mode = 0,
-    .unk = 2,
-};
-
 static const u8 sAreaMarkerTiles[];
 static const struct SpriteSheet sAreaMarkerSpriteSheet =
 {
@@ -313,7 +311,7 @@ static bool8 DrawAreaGlow(void)
         break;
     case 2:
         DecompressAndCopyTileDataToVram(2, sAreaGlow_Gfx, 0, 0, 0);
-        LoadBgTilemap(2, sPokedexAreaScreen->areaGlowTilemap, 0x500, 0);
+        LoadBgTilemap(2, sPokedexAreaScreen->areaGlowTilemap, sizeof(sPokedexAreaScreen->areaGlowTilemap), 0);
         break;
     case 3:
         if (!FreeTempTileDataBuffersIfPossible())
@@ -323,7 +321,9 @@ static bool8 DrawAreaGlow(void)
         }
         return TRUE;
     case 4:
-        ChangeBgY(2, -0x800, 0);
+        // glow square (x, y) lies over the town map's square (x, y)
+        ChangeBgX(2, -(REGION_MAP_SQUARE_X * 8) * 0x100, 0);
+        ChangeBgY(2, -(REGION_MAP_SQUARE_Y * 8) * 0x100, 0);
         break;
     default:
         return FALSE;
@@ -419,8 +419,30 @@ static void SetCrystalNestHasMon(u16 mapGroup, u16 mapNum)
     SetAreaHasMon(mapGroup, mapNum);
 }
 
+// Whether a place is drawn on the town map of the region being shown.
+static bool8 IsMapSecOnShownMap(u16 mapsec)
+{
+    u16 x, y;
+
+    for (y = 0; y < AREA_SCREEN_HEIGHT; y++)
+    {
+        for (x = 0; x < AREA_SCREEN_WIDTH; x++)
+        {
+            if (GetRegionMapSectionIdAt(x, y, sAreaRegion) == mapsec)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 static void SetAreaHasMon(u16 mapGroup, u16 mapNum)
 {
+    u16 mapsec = CorrectSpecialMapSecId(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+
+    // A place in the other region does not count here: with nothing to mark
+    // on this map the page says AREA UNKNOWN.
+    if (mapsec >= MAPSEC_NONE || !IsMapSecOnShownMap(mapsec))
+        return;
     if (sPokedexAreaScreen->numOverworldAreas < 0x40)
     {
         sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas].mapGroup = mapGroup;
@@ -525,7 +547,7 @@ static void BuildAreaGlowTilemap(void)
         {
             for (x = 0; x < AREA_SCREEN_WIDTH; x++)
             {
-                if (GetRegionMapSectionIdAt(x, y) == sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId)
+                if (GetRegionMapSectionIdAt(x, y, sAreaRegion) == sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId)
                     sPokedexAreaScreen->areaGlowTilemap[j] = GLOW_TILE_FULL;
 
                 j++;
@@ -661,9 +683,38 @@ static void DoAreaGlow(void)
 
 #define tState data[0]
 
+static u8 PlayerRegion(void)
+{
+    return GetCurrentRegion() == REGION_KANTO ? REGION_KANTO : REGION_JOHTO;
+}
+
+// The town map itself (the Pokégear's and Fly's picture) on BG3: Johto's or
+// Kanto's. This page used to draw Emerald's map of Hoenn under the marks.
+static void LoadAreaMap(void)
+{
+    u16 x, y;
+
+    SetBgAttribute(3, BG_ATTR_METRIC, 0);
+    SetBgAttribute(3, BG_ATTR_PALETTEMODE, 0);
+    DecompressAndCopyTileDataToVram(3, GetRegionMapTilesetLZ(), 0, 0, 0);
+    LZ77UnCompWram(GetRegionMapTilemapLZ(sAreaRegion), sPokedexAreaScreen->mapTilemap);
+    // sea over the Pokégear's corner button, as the town map does when it has none
+    for (y = 16; y < 19; y++)
+    {
+        for (x = 24; x < 27; x++)
+            sPokedexAreaScreen->mapTilemap[x + y * 32] = 0x9096;
+    }
+    LoadBgTilemap(3, sPokedexAreaScreen->mapTilemap, sizeof(sPokedexAreaScreen->mapTilemap), 0);
+    ChangeBgX(3, 0, 0);
+    ChangeBgY(3, 0, 0);
+    CpuCopy16(GetRegionMapPalette(), &gPlttBufferUnfaded[0x70], 0x60);
+}
+
 void ShowPokedexAreaScreen(u16 species, u8 *screenSwitchState)
 {
     u8 taskId;
+
+    sAreaRegion = PlayerRegion();
 
     sPokedexAreaScreen = AllocZeroed(sizeof(*sPokedexAreaScreen));
     sPokedexAreaScreen->species = species;
@@ -686,13 +737,12 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
             break;
         case 1:
             SetBgAttribute(3, BG_ATTR_CHARBASEINDEX, 3);
-            LoadPokedexAreaMapGfx(&sPokedexAreaMapTemplate);
+            LoadAreaMap();
             StringFill(sPokedexAreaScreen->charBuffer, CHAR_SPACE, 16);
             break;
         case 2:
-            if (sub_81C4E90() == TRUE)
+            if (FreeTempTileDataBuffersIfPossible())
                 return;
-            PokedexAreaMapChangeBgY(-8);
             break;
         case 3:
             ResetDrawAreaGlowState();
@@ -703,8 +753,9 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
             break;
         case 5:
             ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap);
-            CreateRegionMapPlayerIcon(1, 1);
-            PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
+            // the player's head, when this is the map of the region they are in
+            if (sAreaRegion == PlayerRegion())
+                CreateRegionMapPlayerIcon(1, 1);
             break;
         case 6:
             CreateAreaMarkerSprites();
@@ -757,6 +808,12 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             gTasks[taskId].data[1] = 2;
             PlaySE(SE_DEX_PAGE);
         }
+        else if (JOY_NEW(SELECT_BUTTON) && FlagGet(FLAG_ENGINE_FLYPOINT_VERMILION))
+        {
+            // the other region's map, once the player has been to Kanto
+            gTasks[taskId].data[1] = 3;
+            PlaySE(SE_DEX_PAGE);
+        }
         else
             return;
         break;
@@ -767,10 +824,25 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         if (gPaletteFade.active)
             return;
         DestroyAreaMarkerSprites();
+        if (gTasks[taskId].data[1] == 3)
+        {
+            // draw the page again for the other region
+            struct PokeDexAreaScreen *screen = sPokedexAreaScreen;
+            u16 species = screen->species;
+            u8 *screenSwitchState = screen->screenSwitchState;
+
+            sAreaRegion = (sAreaRegion == REGION_KANTO) ? REGION_JOHTO : REGION_KANTO;
+            memset(screen, 0, sizeof(*screen));
+            screen->species = species;
+            screen->screenSwitchState = screenSwitchState;
+            gTasks[taskId].data[1] = 0;
+            gTasks[taskId].func = Task_ShowPokedexAreaScreen;
+            gTasks[taskId].tState = 0;
+            return;
+        }
         sPokedexAreaScreen->screenSwitchState[0] = gTasks[taskId].data[1];
         sub_813D6B4();
         DestroyTask(taskId);
-        FreePokedexAreaMapBgNum();
         FREE_AND_SET_NULL(sPokedexAreaScreen);
         return;
     }
@@ -799,8 +871,8 @@ static void CreateAreaMarkerSprites(void)
     for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
     {
         mapSecId = sPokedexAreaScreen->specialAreaRegionMapSectionIds[i];
-        x = 8 * (gRegionMapEntries[mapSecId].x + 1) + 4;
-        y = 8 * (gRegionMapEntries[mapSecId].y) + 28;
+        x = 8 * (gRegionMapEntries[mapSecId].x + REGION_MAP_SQUARE_X) + 4;
+        y = 8 * (gRegionMapEntries[mapSecId].y + REGION_MAP_SQUARE_Y) + 4;
         x += 4 * (gRegionMapEntries[mapSecId].width - 1);
         y += 4 * (gRegionMapEntries[mapSecId].height - 1);
         spriteId = CreateSprite(&sAreaMarkerSpriteTemplate, x, y, 0);

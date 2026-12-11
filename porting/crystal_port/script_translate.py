@@ -1470,7 +1470,9 @@ class Translator:
             win = win or 'Crystal_Text_Empty'
             if loss:
                 return [f'\ttrainerbattle_wintext {tid}, 0, {win}, {loss}'], False
-            return [f'\ttrainerbattle_no_intro {tid}, {win}'], False
+            # The engine leaves B_OUTCOME_WON (1) in VAR_RESULT after a battle, which a
+            # converted `ifequal TRUE` (lost) would read as a loss: fetch Crystal's result.
+            return [f'\ttrainerbattle_no_intro {tid}, {win}', '\tspecial Crystal_GetBattleResult'], False
         if cmd == 'startbattle':
             lines = [f'\t@ TODO(trainers): loadtrainer {st["trainer"] or "?"}',
                      '\tcall Crystal_EventScript_BattlePlaceholder']
@@ -1519,9 +1521,14 @@ class Translator:
             return ([f'\tsetvar VAR_0x8004, {slot}', '\tcall Crystal_EventScript_DescribeDecoration']
                     + self.end_lines(ctx)), True
         if cmd == 'conditional_event':
-            # A BGEVENT_IFSET sign: it only reacts while the event is set.
+            # A BGEVENT_IFSET sign only reacts while the event is set, a
+            # BGEVENT_IFNOTSET one (the Rocket Base's locked doors) until it is.
             d = self.jump(a[1], full, ctx, st)
-            return [f'\tgoto_if_set {self.flag_name(a[0])}, {d}'] + self.end_lines(ctx), True
+            own = full.split('.')[0].split('@')[0]
+            path = os.path.join(self.src.root, self.src.file_of(full) or self.rel)
+            unset = os.path.isfile(path) and bool(
+                re.search(r'BGEVENT_IFNOTSET,\s*%s\b' % re.escape(own), open(path).read()))
+            return [f'\tgoto_if_{"unset" if unset else "set"} {self.flag_name(a[0])}, {d}'] + self.end_lines(ctx), True
         if cmd in ('reloadmappart', 'refreshmap'):
             return ['\tspecial DrawWholeMapView'], False
         if cmd == 'earthquake':

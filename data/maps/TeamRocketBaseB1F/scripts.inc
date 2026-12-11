@@ -133,6 +133,8 @@ TeamRocketBaseB1F_TrainerCameraGrunt1_Call::
 	closemessage
 	setvar VAR_LAST_TALKED, 1
 	trainerbattle_no_intro TRAINER_GRUNT_M_20, TeamRocketBaseB1F_CameraGrunt1BeatenText
+	@ The battle leaves "won" (1) in VAR_RESULT; Crystal's callers test for LOSE (1).
+	special Crystal_GetBattleResult
 	removeobject 1
 	return
 
@@ -143,6 +145,8 @@ TeamRocketBaseB1F_TrainerCameraGrunt2_Call::
 	closemessage
 	setvar VAR_LAST_TALKED, 1
 	trainerbattle_no_intro TRAINER_GRUNT_M_21, TeamRocketBaseB1F_CameraGrunt2BeatenText
+	@ The battle leaves "won" (1) in VAR_RESULT; Crystal's callers test for LOSE (1).
+	special Crystal_GetBattleResult
 	removeobject 1
 	return
 

@@ -249,6 +249,13 @@ jobs:
       - name: Mt. Mortar (mGBA)
         run: python3 porting/playtest/regress/mount_mortar.py
 
+      # Team Rocket's hideout: no wild battles, the 22 floor traps go off once
+      # each, a statue's two grunts come once, both locked doors answer and open,
+      # beaten grunts still give the passwords, save + Continue; every area's
+      # encounter rate against pokecrystal.
+      - name: Rocket hideout (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/rocket_hideout.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

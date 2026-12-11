@@ -329,7 +329,8 @@ TeamRocketBaseB3F_RocketBaseRivalLeavesMovement:
 
 TeamRocketBaseB3FLockedDoor::
 	lockall
-	goto_if_set FLAG_OPENED_DOOR_TO_GIOVANNIS_OFFICE, TeamRocketBaseB3FLockedDoor_Script
+	@ Crystal's BGEVENT_IFNOTSET: the door answers until it has been opened.
+	goto_if_unset FLAG_OPENED_DOOR_TO_GIOVANNIS_OFFICE, TeamRocketBaseB3FLockedDoor_Script
 	releaseall
 	end
 

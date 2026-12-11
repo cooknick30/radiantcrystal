@@ -11,6 +11,10 @@ gText_PutItemInPocket:: @ 8272A9A
 gText_PlayerFoundOneItem:: @ 8272ABF
 	.string "{PLAYER} found one {STR_VAR_2}!$"
 
+gText_PocketIsFullNoRoom::
+	.string "The {STR_VAR_3} POCKET is full…\n"
+	.string "No room for the {STR_VAR_2}.$"
+
 gText_TooBadBagIsFull:: @ 8272AD0
 	.string "Too bad!\n"
 	.string "The BAG is full…$"

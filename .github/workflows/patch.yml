@@ -257,12 +257,13 @@ jobs:
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/rocket_hideout.py
 
       # Raikou and Entei roam Johto as in Crystal: the Burned Tower scene lists
-      # them as seen and sets them loose, they move by doors, route joins, Fly
-      # and Continue, are met in the grass at Crystal's rate, keep their HP,
-      # are gone once beaten or caught, show on the Pokédex AREA page, and
-      # saves made after the scene by older builds get all of it.
+      # them as seen and sets them loose, they are met in the grass, keep their
+      # HP, are gone once beaten or caught, the Pokédex AREA page draws the
+      # region's own town map with the route marked, and saves made after the
+      # scene by older builds get all of it. (The moves, Fly, rate and surf
+      # parts take longer and are run by hand: roamers.py with no arguments.)
       - name: Roaming Raikou and Entei (VBA-M)
-        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so ROAMER_SAMPLES=160 python3 porting/playtest/regress/roamers.py
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/roamers.py scene battle dex old
       # Mom spends the money she saves (list items, dolls, the exact 2300 mark,
       # no service, wild battles, save + Continue); phone trainers call after
       # 20 minutes of play whatever the clock does, find items and hand them

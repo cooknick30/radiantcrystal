@@ -810,6 +810,26 @@ static void MigrateFromFormat21(void)
     }
 }
 
+// Format 22 -> 23. After the boss on the Radio Tower's 5F the director walked
+// out by the stairs and, having no hide flag, came back standing on them the
+// moment the player took a step: nobody could leave the studio. The script
+// now sends him back to his office. A save made with him on the stairs
+// continues at the top of those stairs (warp 1), as a fresh walk up, which
+// also puts everybody on the floor back where the map has them.
+static void MigrateFromFormat22(void)
+{
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    const struct ObjectEventTemplate *director = &gSaveBlock1Ptr->objectEventTemplates[0];
+
+    if (((u8)mapNum | ((u8)mapGroup << 8)) == MAP_RADIO_TOWER_5F
+     && director->localId == 1 && director->x == 12 && director->y == 1)
+    {
+        SetContinueGameWarp(mapGroup, mapNum, 1, -1, -1);
+        SetContinueGameWarpStatus();
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -883,6 +903,9 @@ void MigrateSaveData(void)
             break;
         case 21:
             MigrateFromFormat21();
+            break;
+        case 22:
+            MigrateFromFormat22();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

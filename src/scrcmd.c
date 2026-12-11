@@ -1059,6 +1059,7 @@ bool8 ScrCmd_removeobject(struct ScriptContext *ctx)
     u16 localId = VarGet(ScriptReadHalfword(ctx));
 
     RemoveObjectEventByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+    SetObjEventTemplateRemovedByScript(localId, TRUE);
     return FALSE;
 }
 
@@ -1076,6 +1077,7 @@ bool8 ScrCmd_addobject(struct ScriptContext *ctx)
 {
     u16 objectId = VarGet(ScriptReadHalfword(ctx));
 
+    SetObjEventTemplateRemovedByScript(objectId, FALSE);
     TrySpawnObjectEvent(objectId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
     return FALSE;
 }

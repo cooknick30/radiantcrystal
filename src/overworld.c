@@ -549,6 +549,32 @@ void Overworld_SetObjEventTemplateCoords(u8 localId, s16 x, s16 y)
     }
 }
 
+// A script removed (TRUE) or put back (FALSE) an object of this map. One with
+// a hide flag is kept away by its flag. One without would be spawned again by
+// TrySpawnObjectEvents on the player's next step, wherever its template says
+// (the Radio Tower's director came back standing on 5F's stairs); Crystal
+// keeps such an object away until the map is loaded again, and so does this:
+// the saved templates are read afresh from the ROM on every map load.
+void SetObjEventTemplateRemovedByScript(u8 localId, bool8 removed)
+{
+    s32 i;
+    s32 count = 0;
+    struct ObjectEventTemplate *savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
+
+    if (gMapHeader.events != NULL)
+        count = gMapHeader.events->objectEventCount;
+    if (count > OBJECT_EVENT_TEMPLATES_COUNT)
+        count = OBJECT_EVENT_TEMPLATES_COUNT;
+    for (i = 0; i < count; i++)
+    {
+        if (savObjTemplates[i].localId == localId)
+        {
+            savObjTemplates[i].removedByScript = (removed && savObjTemplates[i].flagId == 0);
+            return;
+        }
+    }
+}
+
 void Overworld_SetObjEventTemplateMovementType(u8 localId, u8 movementType)
 {
     s32 i;

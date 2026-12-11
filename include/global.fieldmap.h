@@ -59,6 +59,7 @@ struct ObjectEventTemplate
     /*0x00*/ u8 localId;
     /*0x01*/ u8 graphicsId;
     /*0x02*/ u8 inConnection;
+    /*0x03*/ u8 removedByScript; // set in the saved copy when a script removes an object that has no hide flag: it stays away until the map is loaded again, as in Crystal (was padding, 0 in the ROM)
     /*0x04*/ s16 x;
     /*0x06*/ s16 y;
     /*0x08*/ u8 elevation;

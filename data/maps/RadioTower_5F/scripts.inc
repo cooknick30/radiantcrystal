@@ -190,6 +190,13 @@ RadioTower5FRocketBossScript_UselessJump::
 	waitmovement 0
 	playse SE_EXIT
 	removeobject 1
+	@ He has no hide flag, so the game brings him back as soon as his square
+	@ is near the screen: that has to be his office, not the stairs he left by.
+	setobjectxyperm 1, 3, 7
+	@ Ben is back from here on. Put him in the studio now, while the player
+	@ stands still, or he appears on the player's first step, under his feet
+	@ if that step is onto Ben's square.
+	addobject 4
 	releaseall
 	end
 

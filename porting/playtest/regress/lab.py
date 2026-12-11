@@ -104,10 +104,13 @@ def people(e, mapc, skip=()):
         if lid in skip or lid not in here or (o['flag'] != '0' and flag(e, o['flag'])):
             continue
         texts = []
-        try:
-            texts = talk_to(e, lid, answers=(False, False))
-        except RuntimeError as err:
-            print('     ' + str(err))
+        for _ in range(3):      # a wandering person can step away as the player turns to him
+            try:
+                texts = talk_to(e, lid, answers=(False, False))
+            except RuntimeError as err:
+                print('     ' + str(err))
+            if texts or busy(e):
+                break
         check('%s: walk to object %d (%s) and talk' % (name, lid, o['script']), bool(texts) and not busy(e), texts[:1])
 
 

@@ -71,6 +71,7 @@ void ApplyNewEncryptionKeyToGameStats(u32 newKey);
 void LoadObjEventTemplatesFromHeader(void);
 void LoadSaveblockObjEventScripts(void);
 void Overworld_SetObjEventTemplateCoords(u8 localId, s16 x, s16 y);
+void SetObjEventTemplateRemovedByScript(u8 localId, bool8 removed);
 void Overworld_SetObjEventTemplateMovementType(u8 localId, u8 movementType);
 const struct MapLayout *GetMapLayout(void);
 void ApplyCurrentWarp(void);

@@ -95,12 +95,15 @@
 //  22: the Goldenrod Dept. Store's rooftop was rebuilt on FireRed's roof
 //      (porting/crystal_art/frlg_deptstore.py); a save made on it continues
 //      at the top of its stairs
+//  23: the Radio Tower's director no longer comes back standing on 5F's
+//      stairs after the boss; a save made with him there (nobody could leave
+//      the studio) continues at the top of those stairs
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 22
+#define SAVE_FORMAT_VERSION 23
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

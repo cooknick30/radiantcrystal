@@ -279,6 +279,7 @@
 #define VAR_DAILY_BP                         0x40F1
 #define VAR_BIKE_SHOP_OWNER_CALL_STEP_COUNTER   0x40F2
 #define VAR_SCOTT_FORTREE_CALL_STEP_COUNTER  0x40F3
+#define VAR_CRYSTAL_MOM_ITEMS                VAR_SCOTT_FORTREE_CALL_STEP_COUNTER // Mom's purchases (src/crystal_mom.c); Emerald's use is unreachable
 #define VAR_ROXANNE_CALL_STEP_COUNTER        0x40F4
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER       0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER 0x40F6

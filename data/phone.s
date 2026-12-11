@@ -406,6 +406,43 @@ PhoneScript_MomLectureCall::
 	phone_goto_if_eq PhoneScript_MomBank_WontSave
 	phone_goto PhoneScript_MomBank_WillSave
 
+@ Mom bought something with the money she saves (src/crystal_mom.c; Crystal's
+@ Mom_GetScriptPointer). The purchase is already made when she calls.
+PhoneScript_MomBoughtItem::
+	phone_initcall
+	phone_end_if_not_available
+	phone_callnativecontext CrystalMom_BufferPurchase
+	phone_compare VAR_RESULT, TRUE
+	phone_goto_if_eq PhoneScript_MomBoughtItem_Doll
+	phone_message Text_MomBoughtItem
+	phone_goto PhoneScript_MomBoughtItem_End
+PhoneScript_MomBoughtItem_Doll:
+	phone_message Text_MomBoughtDoll
+PhoneScript_MomBoughtItem_End:
+	phone_waitbuttonpress
+	phone_hangup
+	phone_end
+
+Text_MomBoughtItem:
+	.string "Hi, {PLAYER}! It's MOM.\n"
+	.string "Are you eating properly?\p"
+	.string "I was out shopping and spotted a\n"
+	.string "{STR_VAR_1} you could use.\p"
+	.string "I paid for it out of the money\n"
+	.string "I'm keeping for you. Don't be mad!\p"
+	.string "I sent it to your PC.\n"
+	.string "Go and take a look!$"
+
+Text_MomBoughtDoll:
+	.string "Hi, {PLAYER}! It's MOM.\n"
+	.string "Are you eating properly?\p"
+	.string "I was out shopping and found the\n"
+	.string "cutest {STR_VAR_1}.\p"
+	.string "I paid for it out of the money\n"
+	.string "I'm keeping for you. Don't be mad!\p"
+	.string "It's waiting in your room.\n"
+	.string "You'll love it!$"
+
 PhoneScript_BikeShop::
 	phone_stdcall Text_BikeShopOwnerCall
 	phone_clearflag FLAG_BIKE_SHOP_LOAN_ACTIVE

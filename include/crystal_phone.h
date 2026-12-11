@@ -50,6 +50,7 @@ void CrystalPhoneRematchNpcAccepted(void);
 void CrystalPhoneRematchStartBattle(void);
 void CrystalPhoneRematchFinishBattle(void);
 void CrystalPhoneRematchGiveGift(void);
+void CrystalPhoneRematchNewDay(void);
 u8 CrystalPhoneGiftIndex(u16 contact);
 u16 CrystalPhoneGiftTrainer(u8 index);
 bool8 CrystalPhoneGiftOnCurrentMap(u8 index);

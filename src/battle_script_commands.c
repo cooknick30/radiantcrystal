@@ -1,4 +1,5 @@
 #include "global.h"
+#include "crystal_mom.h"
 #include "crystal_ruins_of_alph.h"
 #include "battle.h"
 #include "crystal_whitney_battle.h"
@@ -5870,6 +5871,7 @@ static void Cmd_getmoneyreward(void)
     
     if (gBattleOutcome == B_OUTCOME_WON)
     {
+        CrystalMom_NoteTrainerBattleWon();
         moneyReward = GetTrainerMoneyToGive(gTrainerBattleOpponent_A);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             moneyReward += GetTrainerMoneyToGive(gTrainerBattleOpponent_B);

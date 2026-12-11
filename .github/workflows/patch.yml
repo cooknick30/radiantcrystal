@@ -256,6 +256,14 @@ jobs:
       - name: Rocket hideout (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/rocket_hideout.py
 
+      # Raikou and Entei roam Johto as in Crystal: the Burned Tower scene lists
+      # them as seen and sets them loose, they move by doors, route joins, Fly
+      # and Continue, are met in the grass at Crystal's rate, keep their HP,
+      # are gone once beaten or caught, show on the Pokédex AREA page, and
+      # saves made after the scene by older builds get all of it.
+      - name: Roaming Raikou and Entei (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so ROAMER_SAMPLES=160 python3 porting/playtest/regress/roamers.py
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

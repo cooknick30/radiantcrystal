@@ -1152,7 +1152,6 @@ static bool8 AreLegendariesInSootopolisPreventingEncounters(void)
 bool8 StandardWildEncounter(u16 currMetaTileBehavior, u16 previousMetaTileBehavior)
 {
     u16 headerId;
-    struct Roamer *roamer;
 
     if (sWildEncountersDisabled == TRUE)
         return FALSE;
@@ -1186,8 +1185,7 @@ bool8 StandardWildEncounter(u16 currMetaTileBehavior, u16 previousMetaTileBehavi
             return FALSE;
         if (TryStartRoamerEncounter() == TRUE)
         {
-            roamer = &gSaveBlock1Ptr->roamer;
-            if (!IsWildLevelAllowedByRepel(roamer->level))
+            if (!IsWildLevelAllowedByRepel(ROAMER_LEVEL))
                 return FALSE;
             BattleSetup_StartRoamerBattle();
             return TRUE;
@@ -1259,8 +1257,7 @@ bool8 StandardWildEncounter(u16 currMetaTileBehavior, u16 previousMetaTileBehavi
 
             if (TryStartRoamerEncounter() == TRUE)
             {
-                roamer = &gSaveBlock1Ptr->roamer;
-                if (!IsWildLevelAllowedByRepel(roamer->level))
+                if (!IsWildLevelAllowedByRepel(ROAMER_LEVEL))
                     return FALSE;
 
                 BattleSetup_StartRoamerBattle();
@@ -1298,8 +1295,7 @@ bool8 StandardWildEncounter(u16 currMetaTileBehavior, u16 previousMetaTileBehavi
 
             if (TryStartRoamerEncounter() == TRUE)
             {
-                roamer = &gSaveBlock1Ptr->roamer;
-                if (!IsWildLevelAllowedByRepel(roamer->level))
+                if (!IsWildLevelAllowedByRepel(ROAMER_LEVEL))
                     return FALSE;
 
                 BattleSetup_StartRoamerBattle();

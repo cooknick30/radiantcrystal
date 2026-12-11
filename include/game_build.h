@@ -98,12 +98,15 @@
 //  23: the Radio Tower's director no longer comes back standing on 5F's
 //      stairs after the boss; a save made with him there (nobody could leave
 //      the studio) continues at the top of those stairs
+//  24: Raikou and Entei roam Johto as in Crystal (the saved roamer held
+//      Emerald's single Latias/Latios before); a save made after the Burned
+//      Tower scene gets both set loose and all three beasts listed as seen
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 23
+#define SAVE_FORMAT_VERSION 24
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

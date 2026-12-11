@@ -1,4 +1,5 @@
 #include "global.h"
+#include "roamer.h"
 #include "game_build.h"
 #include "string_util.h"
 #include "text.h"
@@ -830,6 +831,21 @@ static void MigrateFromFormat22(void)
     }
 }
 
+// Format 23 -> 24. Raikou and Entei never roamed: the Burned Tower scene set
+// Emerald's single roamer loose instead (a Latias on Hoenn's route numbers),
+// and nothing listed the two in the Pokédex. The saved roamer now holds the
+// two of them, each with the route it is on. A save made after the scene
+// gets both set loose as the scene now does, and all three listed as seen.
+static void MigrateFromFormat23(void)
+{
+    ClearRoamerData();
+    if (FlagGet(FLAG_RELEASED_THE_BEASTS))
+    {
+        ReleaseRoamers();
+        SetLegendaryBeastsSeen();
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -906,6 +922,9 @@ void MigrateSaveData(void)
             break;
         case 22:
             MigrateFromFormat22();
+            break;
+        case 23:
+            MigrateFromFormat23();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

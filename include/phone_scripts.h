@@ -14,6 +14,7 @@ extern const u8 VioletCity_PhoneScript_ElmCall[];
 extern const u8 PhoneScript_ElmSSTicketCall[];
 extern const u8 PhoneScript_MomLectureCall[];
 extern const u8 PhoneScript_ElmRocketsCall[];
+extern const u8 PhoneScript_MomBoughtItem[];
 extern const u8 PhoneScript_Bill_JustRanOutOfRoom[];
 
 #endif // GUARD_PHONE_SCRIPTS_H

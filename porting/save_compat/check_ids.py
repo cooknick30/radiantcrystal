@@ -27,6 +27,8 @@ ALIASES = [
     {'FLAG_RECEIVED_TM12_TAUNT', 'FLAG_RECEIVED_TM12_SWEET_SCENT'},
     {'FLAG_HIDDEN_ITEM_GOLDENROD_CITY_UNDERGROUND_ANTIDOTE', 'FLAG_HIDDEN_ITEM_UNDERWATER_1_CALCIUM'},
     {'FLAG_HIDDEN_ITEM_NATIONAL_PARK_FULL_HEAL', 'FLAG_HIDDEN_ITEM_UNDERWATER_1_HEART_SCALE_2'},
+    # Mom's purchases reuse a var only Emerald's unreachable Fortree Gym touched.
+    {'VAR_CRYSTAL_MOM_ITEMS', 'VAR_SCOTT_FORTREE_CALL_STEP_COUNTER'},
 ]
 # Headers whose FLAG_ defines are not save flags (move flags in battle data).
 NOT_SAVED_HEADERS = {'include/pokemon.h', 'include/constants/pokemon.h'}

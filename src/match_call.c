@@ -24,6 +24,7 @@
 #include "phone_contact.h"
 #include "phone_script.h"
 #include "phone_scripts.h"
+#include "crystal_mom.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "random.h"
@@ -974,6 +975,9 @@ static const struct MatchCallText *const sMatchCallGeneralTopics[] =
 
 static bool8 ReceiveCallWhenOutside(void);
 static bool8 ReceiveCallWhereverYouAre(void);
+static bool8 ReceiveCallNever(void);
+
+#define FORCED_CALL_MOM_BOUGHT 8
 
 static const struct ForcedPhoneCall sForcedPhoneCalls[] = {
     {
@@ -1024,6 +1028,13 @@ static const struct ForcedPhoneCall sForcedPhoneCalls[] = {
         .callCondition = ReceiveCallWhereverYouAre,
         .script = PhoneScript_ElmRocketsCall
     },
+    // Mom bought something with the savings (crystal_mom.c starts it; no flag)
+    [FORCED_CALL_MOM_BOUGHT] = {
+        .flag = 0,
+        .phoneContactId = PHONE_CONTACT_MOM,
+        .callCondition = ReceiveCallNever,
+        .script = PhoneScript_MomBoughtItem
+    },
 };
 
 static const struct ScanlineEffectParams sScanlineParams =
@@ -1035,10 +1046,19 @@ extern const u8 gPokedexRatingText_AreYouCurious[];
 extern const u8 gPokedexRatingText_SoYouveSeenAndCaught[];
 extern const u8 gPokedexRatingText_OnANationwideBasis[];
 
+// The wait for the next call is counted in minutes of play (frames), not on
+// the real clock: the cartridge clock follows the device's clock, which fast
+// forward does not move, so a wait on it never ended for players who fast
+// forward. At normal speed the two are the same 20, 10, 5 and 3 minutes.
+static u32 MatchCallPlayMinutes(void)
+{
+    return gMain.vblankCounter1 / (60 * 60);
+}
+
 void InitMatchCallCounters(void)
 {
     RtcCalcLocalTime();
-    gMatchCallState.minutes = GetTotalMinutes(&gLocalTime) % (140 * 24 * 60);
+    gMatchCallState.minutes = MatchCallPlayMinutes();
     gMatchCallState.minutesRemaining = 20;
     gMatchCallState.receiveCycle = 0;
     if (!gMatchCallState.initialized)
@@ -1046,24 +1066,21 @@ void InitMatchCallCounters(void)
     gMatchCallState.initialized = TRUE;
 }
 
-// The player moved the clock (clock.c): the minute the phone last looked at
-// moves with it, so the wait for the next call is as long as it was.
+// The player moved the clock (clock.c). The wait for the next call no longer
+// reads the clock, so there is nothing to move.
 void AdjustMatchCallMinutes(s32 minutes)
 {
-    if (gMatchCallState.initialized)
-        gMatchCallState.minutes = (gMatchCallState.minutes + 140 * 24 * 60 + minutes) % (140 * 24 * 60);
+    (void)minutes;
 }
 
 static bool32 UpdateMatchCallMinutesCounter(void)
 {
     static const u8 delays[] = {20, 10, 5, 3};
     u32 now, elapsed;
-    RtcCalcLocalTime();
-    now = GetTotalMinutes(&gLocalTime) % (140 * 24 * 60);
-    elapsed = (now + 140 * 24 * 60 - gMatchCallState.minutes) % (140 * 24 * 60);
+    now = MatchCallPlayMinutes();
+    elapsed = now - gMatchCallState.minutes;
     gMatchCallState.minutes = now;
-    // Original byte day/hour/min subtraction treats >=1hour as expired.
-    if (elapsed >= 60 || elapsed >= gMatchCallState.minutesRemaining)
+    if (elapsed >= gMatchCallState.minutesRemaining)
     {
         if (gMatchCallState.receiveCycle < 3)
             gMatchCallState.receiveCycle++;
@@ -1142,11 +1159,29 @@ static bool8 ReceiveCallWhereverYouAre(void)
 
 
 
+static bool8 ReceiveCallNever(void)
+{
+    return FALSE;
+}
+
 bool32 TryStartForcedMatchCall(void)
 {
-    if (!gReceivedRemoteLinkPlayers && !IsUpdateLinkStateCBActive()
-        && MapAllowsMatchCall() && SelectForcedPhoneCall())
+    // Crystal looks once, as the map comes back after a trainer battle
+    // (MomTriesToBuySomething), and only where the phone has service.
+    bool32 momLooks = CrystalMom_TakePendingLook();
+
+    if (gReceivedRemoteLinkPlayers || IsUpdateLinkStateCBActive() || !MapAllowsMatchCall())
+        return FALSE;
+    if (SelectForcedPhoneCall())
     {
+        StartMatchCall();
+        return TRUE;
+    }
+    if (momLooks && CrystalMom_TryToBuySomething())
+    {
+        gMatchCallState.callerId = PHONE_CONTACT_MOM;
+        gMatchCallState.forcedPhoneCallId = FORCED_CALL_MOM_BOUGHT + 1;
+        gMatchCallState.triggeredFromScript = 0;
         StartMatchCall();
         return TRUE;
     }
@@ -1174,6 +1209,7 @@ bool32 TryStartMatchCall(void)
         // the other daily systems must still observe their own rollover.
         for (flag = FLAG_CRYSTAL_PHONE_READY_JOEY; flag <= FLAG_CRYSTAL_PHONE_DEPT_STORE_SALE; flag++)
             FlagClear(flag);
+        CrystalPhoneRematchNewDay();
         gMatchCallState.phoneDay = day;
     }
     if (CrystalPhoneStandingOnEntrance())

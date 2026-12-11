@@ -84,6 +84,7 @@
 // Dynamic fields for the Pokemon Info page
 #define PSS_DATA_WINDOW_INFO_ORIGINAL_TRAINER 0
 #define PSS_DATA_WINDOW_INFO_ID 1
+#define INFO_ID_WINDOW_WIDTH 8 // in squares of 8 pixels
 #define PSS_DATA_WINDOW_INFO_ABILITY 2
 #define PSS_DATA_WINDOW_INFO_MEMO 3
 
@@ -564,19 +565,21 @@ static const struct WindowTemplate sPageInfoTemplate[] =
         .bg = 0,
         .tilemapLeft = 11,
         .tilemapTop = 4,
-        .width = 11,
+        .width = 10,
         .height = 2,
         .paletteNum = 6,
         .baseBlock = 449,
     },
+    // One square wider than Emerald's: this game draws the summary in the
+    // wider font, and "ID No" with five digits did not fit in seven squares.
     [PSS_DATA_WINDOW_INFO_ID] = {
         .bg = 0,
-        .tilemapLeft = 22,
+        .tilemapLeft = 21,
         .tilemapTop = 4,
-        .width = 7,
+        .width = INFO_ID_WINDOW_WIDTH,
         .height = 2,
         .paletteNum = 6,
-        .baseBlock = 471,
+        .baseBlock = 469,
     },
     [PSS_DATA_WINDOW_INFO_ABILITY] = {
         .bg = 0,
@@ -3098,7 +3101,10 @@ static void PrintMonOTID(void)
     if (InBattleFactory() != TRUE && InSlateportBattleTent() != TRUE)
     {
         ConvertIntToDecimalStringN(StringCopy(gStringVar1, gText_IDNumber2), (u16)sMonSummaryScreen->summary.OTID, STR_CONV_MODE_LEADING_ZEROS, 5);
-        xPos = GetStringRightAlignXOffset(1, gStringVar1, 56);
+        // measured in the font it is drawn in (PrintTextOnWindow uses font 2)
+        xPos = GetStringRightAlignXOffset(2, gStringVar1, INFO_ID_WINDOW_WIDTH * 8 - 2);
+        if (xPos < 0)
+            xPos = 0;
         PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ID), gStringVar1, xPos, 1, 0, 1);
     }
 }
@@ -3280,7 +3286,9 @@ static void PrintEggOTID(void)
     int x;
     StringCopy(gStringVar1, gText_IDNumber2);
     StringAppend(gStringVar1, gText_FiveMarks);
-    x = GetStringRightAlignXOffset(1, gStringVar1, 56);
+    x = GetStringRightAlignXOffset(2, gStringVar1, INFO_ID_WINDOW_WIDTH * 8 - 2);
+    if (x < 0)
+        x = 0;
     PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ID), gStringVar1, x, 1, 0, 1);
 }
 
@@ -4136,6 +4144,14 @@ static void CreateSetStatusSprite(void)
     }
 }
 
+// The game's own shiny test, or the test that picks the picture's colours:
+// a Pokémon drawn in its shiny colours always gets the star.
+static bool8 SummaryMonLooksShiny(struct Pokemon *mon)
+{
+    return IsMonShiny(mon)
+        || IsShinyOtIdPersonality(GetMonData(mon, MON_DATA_OT_ID), GetMonData(mon, MON_DATA_PERSONALITY));
+}
+
 // Shows the star for a shiny Pokémon and hides it for any other. An egg never
 // shows it, so the star cannot give away what will hatch.
 static void CreateSetShinyStarSprite(void)
@@ -4155,7 +4171,7 @@ static void CreateSetShinyStarSprite(void)
     }
 
     SetSpriteInvisibility(SPRITE_ARR_ID_SHINY_STAR,
-        sMonSummaryScreen->summary.isEgg || !IsMonShiny(&sMonSummaryScreen->currentMon));
+        sMonSummaryScreen->summary.isEgg || !SummaryMonLooksShiny(&sMonSummaryScreen->currentMon));
 }
 
 static void CreateMoveSelectorSprites(u8 idArrayStart)

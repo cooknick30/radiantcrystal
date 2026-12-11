@@ -12,6 +12,8 @@ screen from the party menu as a player does and checks:
     and closing it ten times leaks nothing)
   * a shiny Pokemon in a PC box shows the star on the box's summary screen
   * after save, reset and Continue the star still shows for the same Pokemon
+  * a shiny Pokemon met in a real wild battle and caught with a ball shows it
+  * "ID No" with five wide digits fits in its box (it was cut off at the right)
 
     python3 porting/playtest/regress/shiny_star.py
     EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/shiny_star.py
@@ -191,6 +193,52 @@ def sprite_use(e):
     return sum(1 for i in range(MAX_SPRITES) if e.r8(e.sym['gSprites'] + i * SPRITE_SIZE + 0x42) & 1)
 
 
+ID_BOX = (168, 32, 232, 48)        # the ID No. window on the INFO page, in pixels
+
+
+def id_fits(path):
+    """(ok, detail): the white ID No. text lies inside its window with a
+    pixel to spare for its shadow on the right."""
+    im = Image.open(path).convert('RGB')
+    x0, y0, x1, y1 = ID_BOX
+    xs = [x for y in range(y0 + 1, y1 - 1) for x in range(x0 - 8, x1 + 8)
+          if min(im.getpixel((x, y))) > 230]
+    if len(xs) < 60:
+        return False, 'only %d text pixels found' % len(xs)
+    return x0 <= min(xs) and max(xs) + 1 < x1, 'text spans x %d..%d, window %d..%d' % (min(xs), max(xs), x0, x1 - 1)
+
+
+def catch_shiny(e):
+    """Meets a forced-shiny Gyarados in a real wild battle (the Lake of Rage
+    script's own steps) and catches it with a Master Ball. Returns its slot."""
+    import battle
+    count = e.r8(e.sym['gPlayerPartyCount'])
+    script(e, '\tadditem ITEM_MASTER_BALL, 1\n')
+    run_script(e, '\tsetwildbattle SPECIES_GYARADOS, 30, ITEM_NONE\n\tspecial Crystal_MakeScriptedWildMonShiny\n'
+                  '\tdowildbattle\n\treleaseall\n\tend\n')
+    ctl = e.sym['gBattlerControllerFuncs']
+    for i in range(3000):
+        e.f(2)
+        if (e.r32(ctl) & ~1) == battle.F_ACTION & ~1:
+            break
+        if i % 20 == 0:
+            e.press('A', 2, 4)
+    e.f(30)
+    shot(e, 'wild_battle')
+    keys(e, 'RIGHT', 'A', 'w90')                 # BAG
+    for _ in range(6):                           # to the POKé BALLS pocket
+        if e.r8(e.sym['gBagPositionStruct'] + 5) == 1:    # POCKET_POKE_BALLS - 1
+            break
+        keys(e, 'RIGHT', 'w40')
+    keys(e, 'A', 'w30', 'A', 'w600')             # MASTER BALL, USE
+    for i in range(400):
+        if e.cb2() == e.sym['CB2_Overworld'] and not busy(e):
+            break
+        e.press('B', 2, 20)
+    e.f(60)
+    return count if e.r8(e.sym['gPlayerPartyCount']) == count + 1 else None
+
+
 def look(e, tag, want, what):
     p = shot(e, tag)
     s = star(e)
@@ -204,6 +252,9 @@ def look(e, tag, want, what):
 def main():
     e = Emu()
     base(e)
+    # a trainer ID of five wide digits, the hardest case for the ID No. box
+    sb2 = e.r32('gSaveBlock2Ptr')
+    e.w(sb2 + 0xA, struct.pack('<I', 0x12340000 | 48888))
     entry = load_stub(e)
     t = call(e, entry, 0, 0, const('SPECIES_PIDGEOTTO'), 30, 1)
     check('made a shiny Pokemon with the game\'s own roll', True, 'after %d tries' % t)
@@ -218,6 +269,7 @@ def main():
 
     open_summary(e, 0)
     look(e, 'shiny_info', True, 'shiny Pokemon, INFO page')
+    check('"ID No48888" fits in its box', *id_fits(os.path.join(OUT, 'shiny_star_shiny_info%s.png' % SS_TAG)))
     check('star sits in the corner of the picture', star(e) and star(e)[1:] == (STAR_X, STAR_Y), str(star(e)))
     keys(e, 'RIGHT', 'w40'); look(e, 'shiny_skills', True, 'shiny Pokemon, SKILLS page')
     keys(e, 'RIGHT', 'w40'); look(e, 'shiny_moves', True, 'shiny Pokemon, MOVES page')
@@ -227,6 +279,7 @@ def main():
     keys(e, 'RIGHT', 'w40'); look(e, 'plain_skills', False, 'plain Pokemon, SKILLS page')
     keys(e, 'LEFT', 'w40')
     keys(e, 'DOWN', 'w90'); look(e, 'egg', False, 'shiny egg')
+    check('the egg\'s "ID No?????" fits in its box', *id_fits(os.path.join(OUT, 'shiny_star_egg%s.png' % SS_TAG)))
     keys(e, 'UP', 'w90', 'UP', 'w90'); look(e, 'shiny_again', True, 'back on the shiny Pokemon')
     out(e)
     check('star sprite gone with the screen', star(e) is None, str(star(e)))
@@ -250,11 +303,25 @@ def main():
     keys(e, 'UP', 'w90'); look(e, 'box_shiny_again', True, 'PC box summary, back on the shiny one')
     out(e)
 
+    # a shiny met and caught the way a player does it
+    for i in range(3, 6):
+        e.w(e.sym['gPlayerParty'] + 100 * i, bytes(100))
+    e.w8(e.sym['gPlayerPartyCount'], 3)
+    slot = catch_shiny(e)
+    check('caught a shiny Gyarados in a wild battle', slot == 3, 'slot %s' % slot)
+    if slot is not None:
+        open_summary(e, slot)
+        look(e, 'caught_shiny', True, 'caught shiny Gyarados')
+        out(e)
+
     ok = save_reset_continue(e)
     check('saved, reset, Continue', ok)
     open_summary(e, 0)
     look(e, 'after_continue_shiny', True, 'after Continue, shiny Pokemon')
     keys(e, 'DOWN', 'w90'); look(e, 'after_continue_plain', False, 'after Continue, plain Pokemon')
+    out(e)
+    open_summary(e, 3)
+    look(e, 'after_continue_caught', True, 'after Continue, caught shiny Gyarados')
     out(e)
     entry = load_stub(e)
     open_box_summary(e, entry, 0)

@@ -110,6 +110,14 @@ jobs:
       - name: Crystal events (mGBA)
         run: python3 porting/playtest/regress/crystal_events.py
 
+      # Item-for-item trades: Mr. Pokemon's Red Scale for the Exp. Share (NO,
+      # full pocket says so, YES, save + Continue) and the Eon Mail's Revive.
+      - name: Item trades (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/item_trades.py
+
+      - name: Item trades (mGBA)
+        run: python3 porting/playtest/regress/item_trades.py
+
       # Cut: every Cut tree square in the game is cut and walked through and
       # grows back; in Ilex Forest also the badge and move checks, Cut from
       # the party menu and a save + Continue where the tree stood.

@@ -62,7 +62,11 @@ EventScript_ObtainedItem:: @ 8271B95
 	setvar VAR_RESULT, 1
 	return
 
+@ Crystal's verbosegiveitem says so when the pocket is full ("The PACK is
+@ full..."); without it a trade such as Mr. Pokemon's Red Scale for the
+@ Exp. Share just closed and looked as if YES did nothing.
 EventScript_NoRoomForItem:: @ 8271BA9
+	msgbox gText_PocketIsFullNoRoom, MSGBOX_DEFAULT
 	setvar VAR_RESULT, 0
 	return
 

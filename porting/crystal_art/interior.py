@@ -29,6 +29,51 @@ def floor_from(rule, floor, colors, rows=range(16)):
     return f
 
 
+def floor_under(rule, floor, colors):
+    """rule with the floor round its furniture redrawn as `floor`: every pixel
+    in `colors` (FireRed's floor shaded by a back wall) that reaches the
+    square's edge through pixels of those colours. The same greys inside the
+    furniture's outline stay."""
+    colors = set(colors)
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        fb, _ = _layers(floor, ctx)
+        p, q = b.load(), fb.load()
+        todo = [(x, y) for x in range(16) for y in range(16) if x in (0, 15) or y in (0, 15)]
+        seen = set()
+        while todo:
+            x, y = todo.pop()
+            if (x, y) in seen or not (0 <= x < 16 and 0 <= y < 16) or p[x, y][:3] not in colors:
+                continue
+            seen.add((x, y))
+            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        for x, y in seen:
+            p[x, y] = q[x, y]
+        return b, t
+    return f
+
+
+def floor_beside(rule, floor, colors, outline):
+    """rule with `floor` drawn wherever a pixel in `colors` lies outside the
+    object's outline on its row (left of the first or right of the last pixel
+    in `outline`; anywhere on a row with no outline): floor lines of the room
+    the object was drawn for, which share their colours with the object."""
+    colors, outline = set(colors), set(outline)
+
+    def f(ctx):
+        b, t = _layers(rule, ctx)
+        fb, _ = _layers(floor, ctx)
+        p, q = b.load(), fb.load()
+        for y in range(16):
+            xs = [x for x in range(16) if p[x, y][:3] in outline]
+            for x in range(16):
+                if p[x, y][:3] in colors and (not xs or x < xs[0] or x > xs[-1]):
+                    p[x, y] = q[x, y]
+        return b, t
+    return f
+
+
 def rows_from(rule, other, rows):
     """rule with the given pixel rows copied from other (bottom layers)."""
     def f(ctx):

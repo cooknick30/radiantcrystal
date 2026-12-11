@@ -32,7 +32,7 @@ RULES.update({
 # thin wall (0x298); a column that ends facing the player shows FR's wall face
 # between its outlines (0x2B0).
 from art import flat, E  # noqa: E402
-from interior import stack, columns, only_colors, floor_from  # noqa: E402
+from interior import stack, columns, only_colors, floor_from, floor_beside  # noqa: E402
 
 PP = FR('frlg_power_plant.png')
 _OUT, _RIM = (82, 82, 106), (230, 222, 197)
@@ -80,21 +80,44 @@ _TOPS = {0x299, 0x29A, 0x29C, 0x2A1}
 _BASES = {0x29B, 0x29D, 0x2A2, 0x2A3, 0x284}
 
 
+def _is_tank(cell, dx, dy):
+    q = cell.at(dx, dy)
+    if q == 0x284:
+        return cell.at(dx, dy - 1) in _TOPS
+    if q == 0x2A1:
+        return cell.at(dx, dy + 1) == 0x2A3
+    return q in _TOPS or q in _BASES
+
+
 def _gen(cell):
     q = cell.at(0, 0)
-    if q == 0x284 and cell.at(0, -1) not in _TOPS:
+    if not _is_tank(cell, 0, 0):
         return None
-    if q == 0x2A1 and cell.at(0, 1) != 0x2A3:
-        return None
-    if any(cell.at(dx, dy) == 0x282 for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-        return 'lab'
+    # A block of tanks stands on the lab floor when lab floor lies anywhere
+    # round the block: the tanks in its middle touch only other tanks.
+    todo, seen = [(0, 0)], set()
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in seen or len(seen) > 200 or cell.outside(x, y):
+            continue
+        seen.add((x, y))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if cell.at(x + dx, y + dy) == 0x282:
+                    return 'lab'
+                if (dx == 0 or dy == 0) and _is_tank(cell, x + dx, y + dy):
+                    todo.append((x + dx, y + dy))
     return 'room' if q in (0x284, 0x2A1) else None
 
 
 VARIANTS = {}
 for _q in _TOPS | _BASES:
     _r = _TANK_TOP if _q in _TOPS else _TANK_BASE
-    VARIANTS[_q] = (_gen, {'room': _r, 'lab': floor_from(_r, _LAB_FLOOR, {_RIM})})
+    # On the lab floor the machine-room floor goes, its joint lines too (they
+    # share their greys with the tank, so only outside the tank's outline).
+    _lab = floor_beside(floor_from(_r, _LAB_FLOOR, {_RIM}), _LAB_FLOOR,
+                        {(205, 197, 189), (164, 156, 164)}, {(82, 82, 106), (123, 123, 139)})
+    VARIANTS[_q] = (_gen, {'room': _r, 'lab': _lab})
 
 # ---- Rocket Base: the electric barrier, stairs -------------------------------
 # Emerald's Mauville Gym beam over the lab floor.
@@ -108,3 +131,14 @@ RULES[0x287] = _STAIRS                           # stairs down
 RULES[0x286] = hflip(_STAIRS)                    # stairs up
 RULES[0x2AF] = SC(0x2F9)                         # shutter in a partition (FR Silph gate)
 RULES[0x2AD] = flat(piece(SC(0x348), (8, 0, 16, 16)), piece(SC(0x349), (0, 0, 8, 16), (8, 0)))   # door
+
+# ---- Rocket Base: furniture away from the back wall --------------------------
+# FireRed's lab machines, shelves and plants stand against a two-square back
+# wall and carry its shadow on the floor beside them. Crystal's base puts them
+# in the middle of rooms, where that shadow showed as a grey patch round each
+# piece: the floor round them is the plain lab floor.
+from interior import floor_under  # noqa: E402
+_SHADED = {(205, 205, 213), (164, 164, 172)}
+for _q in (0x283, 0x284, 0x288, 0x289, 0x28A, 0x28B, 0x28C, 0x28D, 0x28E, 0x28F, 0x290, 0x291,
+           0x293, 0x294, 0x295, 0x296, 0x297, 0x298, 0x29E, 0x29F, 0x2A0, 0x2B7, 0x2B8):
+    RULES[_q] = floor_under(RULES[_q], _LAB_FLOOR, _SHADED)

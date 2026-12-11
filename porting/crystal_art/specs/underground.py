@@ -31,7 +31,7 @@ _STAIRS = flat(piece(SC(0x352), (8, 0, 16, 16)), piece(SC(0x353), (0, 0, 8, 16),
 RULES.update({
     0x28D: B(0x099),                                         # crates: FR cardboard box
     0x284: _ON(B(0x240), {(255, 0, 255)}), 0x29E: _ON(B(0x240), {(255, 0, 255)}),   # statues
-    0x286: B(0x248),
+    0x286: _ON(B(0x248), {(255, 0, 255)}),                   # statue base (its corners are see-through)
     0x283: _STAIRS, 0x282: hflip(_STAIRS),                   # stairs down, up
     0x298: _ON(SC(0x34E), _TEAL), 0x299: _ON(SC(0x355), _TEAL),   # big potted plant (FR Silph)
     0x292: LAB(0x291), 0x293: LAB(0x291),                    # exit mats

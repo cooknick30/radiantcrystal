@@ -1451,6 +1451,7 @@ class MapConverter:
         scripts.frame_table[:0] = BRIDGES.get(label, {}).get('frames', [])
 
         objs = []
+        n_rocks = 0
         for i, o in enumerate(ev.objects, 1):
             sprite = o['sprite'][len('SPRITE_'):]
             gfx = (OBJECT_SPRITES.get((label, o['script'])) or OBJECT_SPRITES.get((label, i))
@@ -1475,6 +1476,14 @@ class MapConverter:
                 trainer_type = 'TRAINER_TYPE_NORMAL'
                 sight = o['sight']
             flag = scripts.flag(o['flag'], f'object {i}')
+            if gfx == 'OBJ_EVENT_GFX_BREAKABLE_ROCK' and flag == '0':
+                # Crystal's smashed rock stays gone until the map is loaded again.
+                # Here an object with no flag comes back on the player's next step,
+                # so each rock takes a flag that is cleared on every map load
+                # (FLAG_TEMP_11 up, as Emerald's own rocks; Crystal's scripts use 1-8).
+                n_rocks += 1
+                assert n_rocks <= 15, f'{label}: more Rock Smash rocks than temporary flags'
+                flag = 'FLAG_TEMP_%X' % (0x10 + n_rocks)
             bridge = BRIDGES.get(label, {}).get('objects', {}).get(o['script'])
             if bridge:
                 script_label = bridge[0]

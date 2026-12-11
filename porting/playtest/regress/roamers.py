@@ -190,6 +190,29 @@ def ready(e):
     e.f(20)
 
 
+def save_reset_continue_after(e, wait):
+    """Save, reset, wait `wait` frames more at the title before pressing on
+    (a player never presses on the same frame twice; the emulators here would,
+    and the game's random numbers run on from the boot), Continue."""
+    run_script(e, '\tspecial SaveGame\n\twaitstate\n\treleaseall\n\tend\n')
+    for _ in range(40):
+        e.press('A', 2, 20)
+        if not e.r8(e.sym['sScriptContext2Enabled']) and e.cb2() == e.sym['CB2_Overworld']:
+            break
+    e.f(60)
+    e.f(10, 'A', 'B', 'START', 'SELECT')
+    e.f(wait)
+    seen_cb = set()
+    for i in range(300):
+        e.f(20)
+        seen_cb.add(e.cb2())
+        if e.cb2() == e.sym['CB2_Overworld'] and e.sym['CB2_MainMenu'] in seen_cb:
+            e.f(120)
+            return True
+        e.press('A' if i % 4 else 'START')
+    return False
+
+
 def moves(e):
     ready(e)
     # through doors: Ecruteak's Center in and out, many times
@@ -241,8 +264,7 @@ def moves(e):
     spots = set()
     ok = True
     for i in range(3):
-        e.time(K.UNIX + 4001 * (i + 1))      # the boot seeds the random numbers from the clock
-        ok = save_reset_continue(e) and ok
+        ok = save_reset_continue_after(e, 37 * i) and ok
         w = where(e)
         spots.add(w)
         ok = ok and w[0] in ROUTES and w[1] in ROUTES

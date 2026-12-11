@@ -256,6 +256,16 @@ jobs:
       - name: Rocket hideout (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/rocket_hideout.py
 
+      # Mom spends the money she saves (list items, dolls, the exact 2300 mark,
+      # no service, wild battles, save + Continue); phone trainers call after
+      # 20 minutes of play whatever the clock does, find items and hand them
+      # over; rematch offers left alone clear the next day.
+      - name: Mom's purchases and trainer calls (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/mom_and_calls.py
+
+      - name: Mom's purchases and trainer calls (mGBA)
+        run: python3 porting/playtest/regress/mom_and_calls.py mom
+
       - name: Upload smoke test screenshots
         if: always()
         uses: actions/upload-artifact@v4

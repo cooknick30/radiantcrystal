@@ -220,6 +220,19 @@ static void SetReady(u8 i, bool8 ready)
     SetState(i, (GetState(i) & 7) | (ready ? 8 : 0));
 }
 
+// Crystal keeps "ready for a rematch" in its daily flags: an offer nobody
+// took up is gone the next day, and the trainer can find an item or ask again.
+void CrystalPhoneRematchNewDay(void)
+{
+    u8 i;
+
+    if (VarGet(VAR_CRYSTAL_PHONE_FORMAT) == 0)
+        return;     // phone storage not set up yet: nothing to clear
+    for (i = 0; i < CRYSTAL_PHONE_EXT_COUNT; i++)
+        if (IsReady(i))
+            SetReady(i, FALSE);
+}
+
 // The highest tier whose gate is open, walking down from the fight count,
 // as the original rematch scripts do.
 static u8 SelectTier(u8 i)

@@ -28,6 +28,8 @@ SECRET_BASES_END = 0x271C
 SAVE_FORMAT = 0x3D5A
 BOX_MONS = 4                                # PokemonStorage: boxes after currentBox
 AREA_BOX, AREA_PARTY, AREA_TITLE, AREA_BUTTONS = 0, 1, 2, 3
+# this build's SAVE_FORMAT_VERSION (25 when the slots were added)
+CURRENT_FORMAT = int(re.search(r'#define\s+SAVE_FORMAT_VERSION\s+(\d+)', open(ROMDIR + '/include/game_build.h').read()).group(1))
 bad = []
 
 
@@ -623,7 +625,7 @@ def old_one(path, fill):
         e.press('A', 2, 20)
     sb1 = e.r32('gSaveBlock1Ptr')
     what = '%s (format %d%s)' % (tag, fmt, ', PC filled to 50 kinds' if fill else '')
-    check('%s continues' % what, e.cb2() == e.sym['CB2_Overworld'] and e.r16(sb1 + SAVE_FORMAT) == 25,
+    check('%s continues' % what, e.cb2() == e.sym['CB2_Overworld'] and e.r16(sb1 + SAVE_FORMAT) == CURRENT_FORMAT,
           (e.name(e.cb2()), e.r16(sb1 + SAVE_FORMAT)))
     check('%s: the old save did not have the new slots empty (19 unused secret bases)' % tag, fmt >= 25 or any(old_extra))
     now = slots(e)

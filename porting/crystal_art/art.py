@@ -380,6 +380,9 @@ def load_spec(base, crystal=None):
             _footprints[base] = (_footprints[parent][0], _inherit[base][1], set(getattr(mod, 'FOOTPRINT_ALLOWED', ())))
             _fp_own_trees[base] = set(getattr(mod, 'FOOTPRINT_TREES', ()))
         if base in _footprints:
+            _fp_walk[base] = {gba.NUM_TILES_IN_PRIMARY + i for i, k in enumerate(quad_keys(crystal, base))
+                              if k[1] in ('FLOOR', 'TALL_GRASS', 'LONG_GRASS', 'DOOR', 'CAVE', 'STAIRCASE')
+                              or k[1].startswith('WARP_CARPET')}
             footprint(base, rules, variants)
     _spec_cache[base] = rules
     _variant_cache[base] = variants
@@ -712,6 +715,7 @@ def overhang(variants, rules, template, kinds, kind, strip, skip=()):
 #   FOOTPRINT = dict(template=rows of quads (None: the sign), signs={'mart': q, 'pc': q},
 #                    sheet=art sheet (make_johto_art.frlg_mart_and_center),
 #                    allowed=quads a wing may cover,
+#                    fence=quads of a fence that may be taken away beside a wing,
 #                    grass=, dirt= (rules), dirty=, grassy= (quad
 #                    sets that decide which ground shows at the corners and
 #                    on the Mart's freed column))
@@ -721,6 +725,8 @@ def overhang(variants, rules, template, kinds, kind, strip, skip=()):
 # FireRed's fifth column would take a tree, the end of the house next door
 # or a cliff: Nick found the full building too big for those spots
 # (2026-12-08) and chose the narrow one there. A Mart is four wide either way.
+# No wing ever closes a way Crystal has (way() below, tools/walk_audit.py):
+# Nick could not get past Route 10's Center on its right (2026-12-12).
 # A wing that takes one column of a two-square tree would leave the other half
 # standing, a tree cut down the middle. With trees= (tree quads), bush= (rule)
 # and grass_quad= in the FOOTPRINT, the rest of such a tree becomes small
@@ -729,6 +735,8 @@ def overhang(variants, rules, template, kinds, kind, strip, skip=()):
 DOOR_BEHAVIOR = 'MB_NON_ANIMATED_DOOR'
 _footprints = {}
 _fp_grids = {}
+_fp_walk = {}          # base -> its quads one can walk on (Crystal's collision; no water, no jump ledges)
+WAY_REACH = 4          # how far around a wing a way is looked for: less than the PAD of surroundings a map is seen with
 _fp_own_trees = {}     # base -> tree quads in an inheriting tileset's own numbers (FOOTPRINT_TREES)
 
 
@@ -753,6 +761,8 @@ def _fp_tools(base):
     members = {q for row in T for q in row if q is not None} | set(fp['signs'].values())
     allowed = set(fp['allowed'])
     trees, own_trees = set(fp.get('trees', ())), _fp_own_trees.get(base, set())
+    walk = _fp_walk.get(base, set())
+    fences = set(fp.get('fence', ()))
 
     def match(c, x, y):
         """(kind, tx, ty) of the template match that square (x, y) is part of."""
@@ -761,9 +771,10 @@ def _fp_tools(base):
         n = tchoose(Cell(c.grid, c.W, c.H, x, y))
         return (n[:-2], int(n[-2]), int(n[-1])) if n else None
 
-    def place(c, raw, ox, oy, kind):
+    def place(c, raw, ox, oy, kind, clear=None):
         """Where the building whose Crystal front has its top left at (ox, oy)
-        goes: 'L', 'R', 'M' (see above) or None."""
+        goes: 'L', 'R', 'M' (see above) or None. clear (a set) is given the
+        fence squares that are taken away to let the way past its wing."""
         pad = getattr(c.grid, 'pad', 0)
 
         def side(x):
@@ -790,13 +801,73 @@ def _fp_tools(base):
                 for ty in range(4))
         def treeless(x):
             return not any(c.grid[oy + ty][x] in trees or raw[oy + ty][x] in own_trees for ty in range(4))
+        def way(x, cleared=()):
+            """Column x beside the front is a way through (with the squares
+            of cleared opened, if any): walled off, two
+            squares next to it that Crystal lets one walk between (around it
+            or over it) would have no way to each other any more. Route 10's
+            Center stands with a one-square path between it and the fence,
+            and the Center on Route 32 beside the only way into a corner."""
+            if not walk:
+                return False
+            wing = {(x, oy + ty) for ty in range(4)}
+            front = {(ox + tx, oy + ty) for tx in range(4) for ty in range(4)}
+
+            def open_(px, py):
+                return 0 <= px < c.W and 0 <= py < c.H and (px, py) not in front \
+                    and not getattr(raw[py][px], 'border', False) and (raw[py][px] in walk or (px, py) in cleared)
+            ring = [(px, py) for px in (x - 1, x, x + 1) for py in range(oy - 1, oy + 5)
+                    if (px, py) not in wing and open_(px, py)]
+
+            def reach(start, over):
+                seen, todo = {start}, [start]
+                for px, py in todo:
+                    for q in ((px + 1, py), (px - 1, py), (px, py + 1), (px, py - 1)):
+                        if q not in seen and abs(q[0] - x) <= WAY_REACH and oy - WAY_REACH <= q[1] <= oy + 3 + WAY_REACH \
+                                and open_(*q) and (over or q not in wing):
+                            seen.add(q)
+                            todo.append(q)
+                return seen
+            if any(open_(*w) for w in wing) and not ring:
+                return True
+            for i, a in enumerate(ring):
+                was, now = reach(a, True), reach(a, False)
+                if any(b in was and b not in now for b in ring[i + 1:]):
+                    return True
+            return False
+        def fence(x, fx):
+            """The fence squares in column fx, beside the wing in column x,
+            that have to go so that the way the wing takes leads past it."""
+            gone = {(fx, y) for y in range(oy - 1, oy + 5)
+                    if 0 <= fx < c.W and 0 <= y < c.H and c.grid[y][fx] in fences and real(fx)
+                    and not getattr(raw[y][fx], 'border', False)}
+            if not gone or way(x, gone):
+                return set()
+
+            def is_fence(px, py):
+                return 0 <= px < c.W and 0 <= py < c.H and c.grid[py][px] in fences
+            # no single post is left standing at either end of the gap
+            for y, dy in ((min(g[1] for g in gone) - 1, -1), (max(g[1] for g in gone) + 1, 1)):
+                if is_fence(fx, y) and not (is_fence(fx, y + dy) or is_fence(fx - 1, y) or is_fence(fx + 1, y)):
+                    gone.add((fx, y))
+            return gone
         if kind == 'mart':
-            return 'L' if free(ox - 1, allowed) else 'M'
+            return 'L' if free(ox - 1, allowed) and not way(ox - 1) else 'M'
         # a Center: its fifth column only on open ground, a ledge's or a fence's end
-        if free(ox - 1, allowed) and treeless(ox - 1):
+        ok = {x: free(x, allowed) and treeless(x) for x in (ox - 1, ox + 4)}
+        if ok[ox - 1] and not way(ox - 1):
             return 'L'
-        if free(ox + 4, allowed) and treeless(ox + 4):
+        if ok[ox + 4] and not way(ox + 4):
             return 'R'
+        # the way goes round the wing instead where only a fence is in it
+        # (Nick, 2026-12-12, for Route 10's Center: "take the fence away")
+        for x, fx, mode in ((ox - 1, ox - 2, 'L'), (ox + 4, ox + 5, 'R')):
+            if ok[x]:
+                gone = fence(x, fx)
+                if gone:
+                    if clear is not None:
+                        clear |= gone
+                    return mode
         return 'N' if fp.get('narrow') else None
     return fp, T, match, place
 
@@ -881,11 +952,12 @@ def footprint(base, rules, variants):
 
     def cut_trees(cell, c):
         """(the grid with every tree a wing cuts into taken out, the squares
-        of those trees that are left standing): see above."""
+        of those trees that are left standing, the fence squares taken out
+        of a way's way): see above."""
         hit = cut.get(base)
         if hit is not None and hit[0] is cell.grid:
-            return hit[1], hit[2]
-        left, gone = set(), set()
+            return hit[1], hit[2], hit[3]
+        left, gone, fenced = set(), set(), set()
         if trees and gq is not None and fp.get('bush') is not None:
             for y in range(c.H):
                 for x in range(c.W):
@@ -894,7 +966,7 @@ def footprint(base, rules, variants):
                     m = match(c, x, y)
                     if not m or m[1:] != (0, 0):
                         continue
-                    mode = place(c, cell.grid, x, y, m[0])
+                    mode = place(c, cell.grid, x, y, m[0], fenced)
                     wx = x - 1 if mode == 'L' else x + 4 if mode == 'R' else None
                     if wx is None:
                         continue
@@ -910,20 +982,20 @@ def footprint(base, rules, variants):
                                     and not getattr(cell.grid[by][bx], 'border', False):
                                 left.add((bx, by))
         grid = cell.grid
-        if left or gone:
+        if left or gone or fenced:
             grid = Field(list(row) for row in cell.grid)
             grid.pad = getattr(cell.grid, 'pad', 0)
-            for bx, by in left | gone:
+            for bx, by in left | gone | fenced:
                 grid[by][bx] = gq
-        cut[base] = (cell.grid, grid, left)
-        return grid, left
+        cut[base] = (cell.grid, grid, left, fenced)
+        return grid, left, fenced
 
     for q in set(rules) | set(variants):
         oc, oart = variants.get(q, (None, {}))
 
         def choose(cell, oc=oc):
             c, raw = _fp_cell(base, cell), cell.grid
-            pgrid, left = cut_trees(cell, c)
+            pgrid, left, fenced = cut_trees(cell, c)
             b = placed(c, raw, c.x, c.y)
             if b:
                 kind, tx, ty, mode = b
@@ -938,6 +1010,8 @@ def footprint(base, rules, variants):
                 return ground('|%srw%d' % (b[0], b[2]), c)
             if (c.x, c.y) in left:
                 return 'fpbush'
+            if (c.x, c.y) in fenced:        # a fence taken out of the way: plain ground
+                return ground('martxf', c)
             if pgrid is not cell.grid:
                 cell = Cell(pgrid, cell.W, cell.H, cell.x, cell.y)
             name = oc(cell) if oc else None
@@ -1002,7 +1076,10 @@ def footprint_edits(base, grid):
             m = match(c, x, y)
             if not m or m[1:] != (0, 0):
                 continue
-            mode = place(c, grid, x, y, m[0])
+            clear = set()
+            mode = place(c, grid, x, y, m[0], clear)
+            for fx, fy in clear:
+                put(fx, fy, 'open')
             if mode == 'L':
                 move('sign', (x + 2, y + 3), (x - 1, y + 3))
                 for ty in range(4):

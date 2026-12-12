@@ -210,6 +210,11 @@ jobs:
       - name: Naming the rival (mGBA)
         run: python3 porting/playtest/regress/rival_name.py
 
+      # The badge count on the save window and the Continue screen counts both
+      # regions' badges (it stopped at 8); the badges are kept by save + Continue.
+      - name: Badge count up to 16 (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/badge_count.py
+
       # A Pokemon hatched from a gift egg (Elm's Togepi egg) shows its whole
       # name, not "TOGEP" in the Japanese font, and the nickname question is
       # asked; YES and NO, the Odd Egg, save + Continue, and a save from

@@ -1160,6 +1160,8 @@ extern const u8 gText_RadioCardHelp[];
 
 extern const u8 gText_DpadMove[];
 extern const u8 gText_AOK[];
+extern const u8 gText_SelectKanto[];
+extern const u8 gText_SelectJohto[];
 extern const u8 gText_ACancel[];
 
 extern const u8 gText_LeftRightSelectUpDownChangeAConfirm[];

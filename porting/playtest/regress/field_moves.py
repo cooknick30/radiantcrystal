@@ -297,6 +297,7 @@ FLY = [('NEW_BARK_TOWN', 'NEW_BARK_TOWN', 0), ('CHERRYGROVE_CITY', 'CHERRYGROVE_
        ('SAFFRON_CITY', 'SAFFRON_CITY', 1), ('FUCHSIA_CITY', 'FUCHSIA_CITY', 1),
        ('CINNABAR_ISLAND', 'CINNABAR_ISLAND', 1), ('ROUTE_23', 'INDIGO_PLATEAU', 1)]
 RM_CURSOR = 112          # struct RegionMap: cursorPosX, cursorPosY (s16 each)
+SPRITE_IDS = 60          # struct RegionMap: spriteIds (1 is the player's head)
 
 
 def mapsec_squares(region):
@@ -326,9 +327,31 @@ def fly_cursor(e, x, y):
     return False
 
 
-def fly_to(e, square):
+def fly_region(e):
+    """The region whose map the Fly map shows (0 Johto, 1 Kanto)."""
+    return e.r8(e.sym['sFlyMapRegion'])
+
+
+def fly_select(e):
+    """SELECT on the Fly map: the map shown afterwards, once it takes input again."""
+    e.press('SELECT', 2, 4)
+    for _ in range(100):
+        e.f(4)
+        if e.cb2() == e.sym['CB2_FlyMap'] & ~1 and e.r32(e.r32(e.sym['sFlyMap'])) == e.sym['CB_HandleFlyMapInput']:
+            break
+    e.f(20)
+    return fly_region(e)
+
+
+def fly_cursor_at(e):
+    return struct.unpack('<hh', e.r(e.r32(e.sym['gRegionMap']) + RM_CURSOR, 4))
+
+
+def fly_to(e, square, region=None, before=None):
     """Fly from the party menu to a town map square. What happened: 'flew',
-    'not offered' (A does nothing there) or the party menu's refusal."""
+    'not offered' (A does nothing there) or the party menu's refusal.
+    `region`: turn to that region's map first with SELECT. `before(e)` runs
+    on the open map."""
     r = party_move(e, 'MOVE_FLY')
     if r != 'gone' or e.cb2() != e.sym['CB2_FlyMap'] & ~1:
         for _ in range(60):
@@ -339,6 +362,11 @@ def fly_to(e, square):
             leave_menus(e)
             return r
     e.f(60)
+    if region is not None and fly_region(e) != region and fly_select(e) != region:
+        leave_menus(e)
+        return 'map did not turn'
+    if before:
+        before(e)
     if not fly_cursor(e, *square):
         return 'cursor cannot reach the square'
     e.f(20)
@@ -418,6 +446,125 @@ def fly(e):
     e.f(60)
     r = fly_to(e, squares[0]['CHERRYGROVE_CITY'])
     check('Fly: still works after save + Continue', r == 'flew' and map_name(e) == 'MAP_CHERRYGROVE_CITY', (r, map_name(e)))
+
+
+def fly_regions(e):
+    """Radiant Crystal's own: SELECT on the Fly map turns to the other region's
+    map once a place there can be flown to, so Fly crosses between Johto and
+    Kanto (Crystal's Fly map shows one region only)."""
+    spawns = crystal_spawns()
+    sq = [mapsec_squares(0), mapsec_squares(1)]
+    NB, CG, VM, PT = (13, 6), spawns['CHERRYGROVE_CITY'], spawns['VERMILION_CITY'], spawns['PALLET_TOWN']
+    INDIGO = '\tsetflag FLAG_ENGINE_FLYPOINT_INDIGO_PLATEAU\n'
+
+    def walks(e):
+        p0 = pos(e)
+        ok = any(walk1(e, d) != p0 for d in ('DOWN', 'LEFT', 'RIGHT', 'UP')) and bool(avatar(e) & ON_FOOT)
+        e.f(60)                              # (let the step end before the next START)
+        return ok
+
+    def open_map(e):
+        party_move(e, 'MOVE_FLY')
+        for _ in range(60):
+            if e.cb2() == e.sym['CB2_FlyMap'] & ~1:
+                break
+            e.f(4)
+        e.f(60)
+        return e.cb2() == e.sym['CB2_FlyMap'] & ~1
+
+    def icon(e):
+        """Is the player's head drawn on the map?"""
+        return e.r8(e.r32(e.sym['gRegionMap']) + SPRITE_IDS + 1) != 0xFF
+
+    # 1. Johto only: SELECT does nothing
+    setup(e, ['MOVE_FLY'])
+    warp(e, 'MAP_CHERRYGROVE_CITY', *CG)
+    warp(e, 'MAP_NEW_BARK_TOWN', *NB)
+    free(e)
+    check('Fly regions: the map opens', open_map(e))
+    shot(e, 'flyregion_johto_only')
+    r = fly_select(e)
+    check('Fly regions: no Kanto map before Kanto is reached', r == 0 and e.cb2() == e.sym['CB2_FlyMap'] & ~1, r)
+    leave_menus(e)
+    r = fly_to(e, sq[0]['CHERRYGROVE_CITY'])
+    check('Fly regions: Johto\'s map still flies as before', r == 'flew' and map_name(e) == 'MAP_CHERRYGROVE_CITY', (r, map_name(e)))
+
+    # 2. Johto -> Kanto once a Kanto town was visited
+    setup(e, ['MOVE_FLY'])
+    warp(e, 'MAP_VERMILION_CITY', *VM)
+    free(e)
+    warp(e, 'MAP_NEW_BARK_TOWN', *NB)
+    free(e)
+    check('Fly regions: the map opens in New Bark Town', open_map(e) and fly_region(e) == 0 and icon(e), fly_region(e))
+    shot(e, 'flyregion_johto_select_offered')
+    r = fly_select(e)
+    check('Fly regions: SELECT turns to Kanto\'s map', r == 1, r)
+    check('Fly regions: Kanto\'s map starts on Vermilion City', fly_cursor_at(e) == sq[1]['VERMILION_CITY'], fly_cursor_at(e))
+    check('Fly regions: no player head on the other region\'s map', not icon(e))
+    shot(e, 'flyregion_kanto_from_johto')
+    r = fly_select(e)
+    check('Fly regions: SELECT again turns back to Johto\'s map', r == 0 and icon(e), r)
+    check('Fly regions: back on the player\'s own square', fly_cursor_at(e) == sq[0]['NEW_BARK_TOWN'], fly_cursor_at(e))
+    for i in range(24):                      # (a leak in the screen's memory would show here)
+        r = fly_select(e)
+    check('Fly regions: 24 more turns, still Johto\'s map', r == 0 and e.cb2() == e.sym['CB2_FlyMap'] & ~1, r)
+    shot(e, 'flyregion_johto_after_turns')
+    r = fly_select(e)
+    e.press('B', 2, 30)
+    for _ in range(60):
+        e.f(4)
+        if e.cb2() != e.sym['CB2_FlyMap'] & ~1:
+            break
+    e.f(60)
+    leave_menus(e)
+    check('Fly regions: B on the other region\'s map goes back to the game', e.cb2() == e.sym['CB2_Overworld'] and map_name(e) == 'MAP_NEW_BARK_TOWN' and walks(e), map_name(e))
+    r = fly_to(e, sq[1]['PALLET_TOWN'], region=1)
+    check('Fly regions: a Kanto town not visited yet is not offered', r == 'not offered' and map_name(e) == 'MAP_NEW_BARK_TOWN', (r, map_name(e)))
+    r = fly_to(e, sq[1]['VERMILION_CITY'], region=1)
+    ok = r == 'flew' and map_name(e) == 'MAP_VERMILION_CITY' and abs(pos(e)[0] - VM[0]) + abs(pos(e)[1] - VM[1]) <= 1
+    check('Fly regions: New Bark Town to Vermilion City', ok, (r, map_name(e), pos(e)))
+    shot(e, 'flyregion_landed_vermilion')
+    check('Fly regions: the player can walk away in Vermilion', walks(e), pos(e))
+    # (no Indigo Plateau flag: Crystal's rule opens Johto's map in Kanto, SELECT gets Kanto's)
+    check('Fly regions: Fly opens again in Vermilion', open_map(e))
+    r0 = fly_region(e)
+    r = fly_select(e)
+    check('Fly regions: SELECT turns the map in Kanto too', r != r0, (r0, r))
+    leave_menus(e)
+
+    # 3. save in Kanto after the flight, Continue, fly home
+    EG.save_and_continue(e)
+    e.f(60)
+    check('Fly regions: save + Continue after the flight keeps Vermilion', map_name(e) == 'MAP_VERMILION_CITY', map_name(e))
+    r = fly_to(e, sq[0]['VIOLET_CITY'], region=0)
+    check('Fly regions: a Johto town not visited yet is not offered', r == 'not offered' and map_name(e) == 'MAP_VERMILION_CITY', (r, map_name(e)))
+    r = fly_to(e, sq[0]['NEW_BARK_TOWN'], region=0)
+    check('Fly regions: Vermilion City to New Bark Town after Continue', r == 'flew' and map_name(e) == 'MAP_NEW_BARK_TOWN', (r, map_name(e), pos(e)))
+    check('Fly regions: the player can walk away in New Bark', walks(e), pos(e))
+    EG.save_and_continue(e)
+    e.f(60)
+    check('Fly regions: save + Continue keeps New Bark Town', map_name(e) == 'MAP_NEW_BARK_TOWN', map_name(e))
+
+    # 4. in Kanto after the League: Kanto's map first, SELECT to Johto
+    setup(e, ['MOVE_FLY'], extra=INDIGO)
+    warp(e, 'MAP_CHERRYGROVE_CITY', *CG)
+    warp(e, 'MAP_PALLET_TOWN', *PT)
+    free(e)
+    check('Fly regions: Kanto\'s map opens in Pallet Town', open_map(e) and fly_region(e) == 1 and icon(e), fly_region(e))
+    shot(e, 'flyregion_kanto_select_offered')
+    r = fly_select(e)
+    check('Fly regions: SELECT turns to Johto\'s map', r == 0 and not icon(e), r)
+    check('Fly regions: Johto\'s map starts on New Bark Town', fly_cursor_at(e) == sq[0]['NEW_BARK_TOWN'], fly_cursor_at(e))
+    shot(e, 'flyregion_johto_from_kanto')
+    leave_menus(e)
+    r = fly_to(e, sq[0]['CHERRYGROVE_CITY'], region=0)
+    ok = r == 'flew' and map_name(e) == 'MAP_CHERRYGROVE_CITY' and abs(pos(e)[0] - CG[0]) + abs(pos(e)[1] - CG[1]) <= 1
+    check('Fly regions: Pallet Town to Cherrygrove City', ok, (r, map_name(e), pos(e)))
+    check('Fly regions: the player can walk away in Cherrygrove', walks(e), pos(e))
+    r = fly_to(e, sq[1]['INDIGO_PLATEAU'], region=1)
+    check('Fly regions: Cherrygrove City to the Indigo Plateau', r == 'flew' and map_name(e) == 'MAP_ROUTE_23', (r, map_name(e), pos(e)))
+    r = fly_to(e, sq[1]['PALLET_TOWN'])
+    check('Fly regions: Kanto\'s own map still flies as before', r == 'flew' and map_name(e) == 'MAP_PALLET_TOWN', (r, map_name(e)))
 
 
 # ---------------------------------------------------------------- helpers for the rest
@@ -1216,7 +1363,7 @@ def sudowoodo(e):
         check('Sudowoodo: and the path stays open', walk1(e, 'UP') == (35, 9), pos(e))
 
 
-SCENES = {'surf': surf, 'fly': fly, 'flash': flash, 'strength': strength, 'rocksmash': rock_smash,
+SCENES = {'surf': surf, 'fly': fly, 'flyregion': fly_regions, 'flash': flash, 'strength': strength, 'rocksmash': rock_smash,
           'whirlpool': whirlpool, 'waterfall': waterfall, 'headbutt': headbutt,
           'escape': escape, 'sweetscent': sweet_scent, 'bike': bike, 'rods': rods, 'sudowoodo': sudowoodo}
 

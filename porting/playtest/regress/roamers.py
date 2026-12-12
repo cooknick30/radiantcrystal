@@ -47,7 +47,8 @@ SHOTS = os.path.join(OUT, 'regress', EMU, 'roamers')
 os.makedirs(SHOTS, exist_ok=True)
 SAVES = os.path.join(HERE, 'saves')
 ROAMER = 0x31DC                     # SaveBlock1.roamer
-NAT = {'RAIKOU': 243, 'ENTEI': 244, 'SUICUNE': 245}
+NAT = {'RAIKOU': 243, 'ENTEI': 244, 'SUICUNE': 245, 'PIDGEY': 16}
+BEASTS = ('RAIKOU', 'ENTEI', 'SUICUNE')
 BATTLE_TYPE_ROAMER = 1 << 10
 fails = []
 
@@ -177,7 +178,7 @@ def scene(e):
     check('the Burned Tower scene played', flag(e, 'FLAG_RELEASED_THE_BEASTS') and map_name(e) == 'MAP_BURNED_TOWER_B1F',
           (map_name(e), pos(e)))
     check('after the scene: Raikou, Entei and Suicune are listed as seen',
-          all(seen(e, n)[0] for n in NAT), {n: seen(e, n)[1] for n in NAT})
+          all(seen(e, n)[0] for n in BEASTS), {n: seen(e, n)[1] for n in BEASTS})
     r, active, gen = roamers(e)
     check('after the scene: Raikou is on Route 42 and Entei on Route 37, both roaming, not met yet',
           (r[0]['route'], r[1]['route'], active, gen) == (42, 37, 3, 0), (r, active, gen))
@@ -548,7 +549,6 @@ def dex(e):
     Hoenn), Kanto's in Kanto, SELECT for the other region once Kanto is open."""
     from PIL import Image
     ready(e)
-    NAT['PIDGEY'] = 16
     set_seen(e, 16)
     warp(e, 'MAP_ECRUTEAK_CITY', 23, 28)
     idle(e)
@@ -816,10 +816,10 @@ def old(path):
         check('%s (saved after the scene by the old build) continues: Raikou and Entei roam the routes' % tag,
               ok and active == 3 and gen == 0 and r[0]['route'] in ROUTES and r[1]['route'] in ROUTES, (map_name(e), r, active, gen))
         check('%s: all three are listed as seen without replaying the scene' % tag,
-              all(seen(e, n)[0] for n in NAT), {n: seen(e, n)[1] for n in NAT})
+              all(seen(e, n)[0] for n in BEASTS), {n: seen(e, n)[1] for n in BEASTS})
         check('%s: save again, Continue' % tag, save_reset_continue(e))
         r, active, gen = roamers(e)
-        check('%s: still roaming and seen after that' % tag, active == 3 and all(seen(e, n)[0] for n in NAT)
+        check('%s: still roaming and seen after that' % tag, active == 3 and all(seen(e, n)[0] for n in BEASTS)
               and r[0]['route'] in ROUTES and r[1]['route'] in ROUTES, (r, active))
     shot(e, 'old_' + tag.replace('.sav', ''))
     return e

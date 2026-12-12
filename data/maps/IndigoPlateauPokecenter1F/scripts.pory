@@ -34,6 +34,9 @@ IndigoPlateauPokecenter1FPrepareElite4Callback_Callback::
 	clearflag FLAG_BEAT_ELITE_4_KAREN
 	clearflag FLAG_BEAT_CHAMPION_LANCE
 	setflag FLAG_LANCES_ROOM_OAK_AND_MARY
+	@ The teleport man stays after the League (not Crystal). Saves that already
+	@ entered the Hall of Fame have his hide flag set: bring him back.
+	clearflag FLAG_TELEPORT_GUY
 	end
 
 IndigoPlateauPokecenter1FNurseScript::

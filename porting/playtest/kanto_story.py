@@ -151,13 +151,13 @@ def snorlax(e):
 
 @step
 def copycat(e):
-    warp(e, 'MAP_COPYCATS_HOUSE_2F', 3, 1)
+    warp(e, 'MAP_COPYCATS_HOUSE_2F', 5, 4)
     talk_to(e, 1, log=LOG)
     check(flag(e, 'FLAG_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM'), 'Copycat lost her doll')
     warp(e, 'MAP_POKEMON_FAN_CLUB', 2, 6)
     talk_to(e, 3, log=LOG)
     check(has_item(e, 'ITEM_LOST_ITEM'), 'got the Lost Item at the Fan Club')
-    warp(e, 'MAP_COPYCATS_HOUSE_2F', 3, 1)
+    warp(e, 'MAP_COPYCATS_HOUSE_2F', 5, 4)
     talk_to(e, 1 if not flag(e, 'FLAG_COPYCAT_1') else 6, log=LOG)
     check(has_item(e, 'ITEM_PASS') and flag(e, 'FLAG_GOT_PASS_FROM_COPYCAT'), 'Magnet Train Pass')
 

@@ -101,12 +101,15 @@
 //  24: Raikou and Entei roam Johto as in Crystal (the saved roamer held
 //      Emerald's single Latias/Latios before); a save made after the Burned
 //      Tower scene gets both set loose and all three beasts listed as seen
+//  25: Red's house and Copycat's house use the player's house's rooms
+//      (porting/crystal_art/kanto_house.py); a save made inside one continues
+//      on its door mat or at the top of its stairs
 // Map art may change freely: CONTINUE never restores the saved map view
 // (InitMapFromSavedGame in fieldmap.c), it always draws the map as built.
 // A map's floor plan may not: a position saved in the old room can be inside
 // a wall of the new one, and the people saved with it stand where they stood.
 // Give the map a migration step like formats 2 to 5 (re-enter by a warp).
-#define SAVE_FORMAT_VERSION 24
+#define SAVE_FORMAT_VERSION 25
 
 #define GET_VER_MAJOR(x)    (((x) & 0xFF000000) >> 24)
 #define GET_VER_MINOR(x)    (((x) & 0xFF0000) >> 16)

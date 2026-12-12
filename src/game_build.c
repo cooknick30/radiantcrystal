@@ -846,6 +846,33 @@ static void MigrateFromFormat23(void)
     }
 }
 
+// Format 24 -> 25. Red's house and Copycat's house, both floors of each, use
+// the player's house's rooms (porting/crystal_art/kanto_house.py): the old
+// small rooms drew their stairs, PC and tables cut off. A position saved in
+// an old room names another square of the new one, so a save made inside
+// continues at the room's way in: the door mat downstairs (warp 0), the top
+// of the stairs upstairs (warp 0).
+static void MigrateFromFormat24(void)
+{
+    static const u16 sRebuilt[] = {
+        MAP_REDS_HOUSE_1F, MAP_REDS_HOUSE_2F, MAP_COPYCATS_HOUSE_1F, MAP_COPYCATS_HOUSE_2F,
+    };
+    s8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    s8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u16 here = (u8)mapNum | ((u8)mapGroup << 8);
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRebuilt); i++)
+    {
+        if (sRebuilt[i] == here)
+        {
+            SetContinueGameWarp(mapGroup, mapNum, 0, -1, -1);
+            SetContinueGameWarpStatus();
+            return;
+        }
+    }
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -925,6 +952,9 @@ void MigrateSaveData(void)
             break;
         case 23:
             MigrateFromFormat23();
+            break;
+        case 24:
+            MigrateFromFormat24();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

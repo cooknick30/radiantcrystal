@@ -303,6 +303,7 @@ jobs:
             porting/playtest/out/smoke_*.png
             porting/playtest/out/qol_*.png
             porting/playtest/out/savecompat_*.png
+            porting/playtest/out/roamers_no_battle_*.png
           if-no-files-found: ignore
 
       - name: Summary

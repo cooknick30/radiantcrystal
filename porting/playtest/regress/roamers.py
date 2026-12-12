@@ -321,6 +321,15 @@ def meet(e, state, want=None, tries=400):
             e.f(18, 'LEFT' if s % 2 == 0 else 'RIGHT')
             if e.cb2() != e.sym['CB2_Overworld'] or e.r32('gBattleTypeFlags'):
                 break
+        else:
+            # No wild battle in 400 steps of grass: the player is not walking
+            # (seen in CI on VBA-M, twice, 40 minutes of retries each time).
+            # Say what holds the player and stop instead.
+            stuck = os.path.join(OUT, 'roamers_no_battle_%s.png' % EMU)
+            e.shot(stuck)
+            print('no wild battle from %s: at %s on %s, script lock %d, see %s' % (
+                os.path.basename(state), pos(e), map_name(e), e.r8(e.sym['sScriptContext2Enabled']), stuck), flush=True)
+            return None, None, 0
         e.f(2)
         m = decode_mon(e.r('gEnemyParty', 100))
         tf = e.r32('gBattleTypeFlags')

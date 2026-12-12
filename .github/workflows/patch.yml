@@ -210,6 +210,15 @@ jobs:
       - name: Naming the rival (mGBA)
         run: python3 porting/playtest/regress/rival_name.py
 
+      # Slot machine: the Golem that rolls in after two 7s lines up 777 every
+      # time the machine is set on sevens and about one visit in two otherwise
+      # (in Crystal: never otherwise); each spin ends and pays 300 or nothing.
+      - name: Golem helps on the slot machine (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/slots_golem.py
+
+      - name: Golem helps on the slot machine (mGBA)
+        run: python3 porting/playtest/regress/slots_golem.py
+
       # The badge count on the save window and the Continue screen counts both
       # regions' badges (it stopped at 8); the badges are kept by save + Continue.
       - name: Badge count up to 16 (VBA-M)

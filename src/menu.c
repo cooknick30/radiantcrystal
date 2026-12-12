@@ -2333,11 +2333,10 @@ void blit_move_info_icon(u8 windowId, u8 iconId, u16 x, u16 y)
     BlitBitmapRectToWindow(windowId, gFireRedMenuElements_Gfx + gMoveMenuInfoIcons[iconId].offset * 32, 0, 0, 128, 128, x, y, gMoveMenuInfoIcons[iconId].width, gMoveMenuInfoIcons[iconId].height);
 }
 
+u16 Crystal_CountBadges(void);
+
 void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
 {
-    s32 curFlag;
-    s32 flagCount;
-    u8 *endOfString;
     u8 *string = dest;
 
     *(string++) = EXT_CTRL_CODE_BEGIN;
@@ -2368,13 +2367,9 @@ void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
             GetCurrentMapName(string);
             break;
         case SAVE_MENU_BADGES:
-            for (curFlag = FLAG_BADGE01_GET, flagCount = 0, endOfString = string + 1; curFlag < FLAG_BADGE01_GET + NUM_BADGES; curFlag++)
-            {
-                if (FlagGet(curFlag))
-                    flagCount++;
-            }
-            *string = flagCount + CHAR_0;
-            *endOfString = EOS;
+            // Both regions' badges, as Crystal counts them (up to 16)
+            string = ConvertIntToDecimalStringN(string, Crystal_CountBadges(), STR_CONV_MODE_LEFT_ALIGN, 2);
+            *string = EOS;
             break;
     }
 }

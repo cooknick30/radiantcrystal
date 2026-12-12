@@ -274,6 +274,7 @@ static void MainMenu_FormatSavegamePlayer(void);
 static void MainMenu_FormatSavegamePokedex(void);
 static void MainMenu_FormatSavegameTime(void);
 static void MainMenu_FormatSavegameBadges(void);
+u16 Crystal_CountBadges(void);
 static void NewGameOakSpeech_CreateDialogueWindowBorder(u8, u8, u8, u8, u8, u8);
 static void LoadOakIntroBigSprite(u16 which, u16 offset);
 static void Task_NewGameOakSpeech_FadeEverythingButPlayerAndTextbox(u8 taskId);
@@ -2614,17 +2615,12 @@ static void MainMenu_FormatSavegamePokedex(void)
 static void MainMenu_FormatSavegameBadges(void)
 {
     u8 str[0x20];
-    u8 badgeCount = 0;
-    u32 i;
+    // Both regions' badges, as Crystal counts them (up to 16)
+    u8 badgeCount = Crystal_CountBadges();
 
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
-    {
-        if (FlagGet(i))
-            badgeCount++;
-    }
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuBadges);
     AddTextPrinterParameterized3(2, 2, 2, 66, sTextColor_MenuInfo, -1, gStringVar4);
-    ConvertIntToDecimalStringN(str, badgeCount, STR_CONV_MODE_LEADING_ZEROS, 1);
+    ConvertIntToDecimalStringN(str, badgeCount, STR_CONV_MODE_LEFT_ALIGN, 2);
     AddTextPrinterParameterized3(2, 2, 62, 66, sTextColor_MenuInfo, -1, str);
 }
 

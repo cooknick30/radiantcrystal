@@ -384,6 +384,7 @@ void Overworld_ResetStateAfterFly(void)
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     TryEndBugCatchingContest();
+    RoamerMoveToOtherLocationSet();
 }
 
 void Overworld_ResetStateAfterTeleport(void)
@@ -996,7 +997,8 @@ static void LoadMapFromWarp(bool32 a1)
     ResetCrystalBikeFlags();
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
-    RoamerMoveToOtherLocationSet();
+    RoamerMove(); // Crystal: doors move the roamers a route on; only Fly and CONTINUE scatter them
+
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(FALSE);
     else if (InTrainerHill())

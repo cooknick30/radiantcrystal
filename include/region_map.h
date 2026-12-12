@@ -131,7 +131,12 @@ void InitRegionMap(struct RegionMap *regionMap, u8 mode, s8 xOffset);
 u8 DoRegionMapInputCallback(void);
 bool8 UpdateRegionMapZoom(void);
 void FreeRegionMapResources(void);
-u16 GetRegionMapSectionIdAt(u16 x, u16 y);
+#define REGION_MAP_SQUARE_X 4 // screen tile of the town map's square (0, 0)
+#define REGION_MAP_SQUARE_Y 4
+u16 GetRegionMapSectionIdAt(u16 x, u16 y, u8 region);
+const u32 *GetRegionMapTilesetLZ(void);
+const u32 *GetRegionMapTilemapLZ(u8 region);
+const u16 *GetRegionMapPalette(void);
 void CreateRegionMapPlayerIcon(u16 x, u16 y);
 void CreateRegionMapCursor(u16 tileTag, u16 paletteTag, bool8 visible);
 bool32 IsEventIslandMapSecId(u8 mapSecId);

@@ -5314,6 +5314,10 @@ static void ReturnFromBattleToOverworld(void)
         if ((gBattleOutcome == B_OUTCOME_WON) || (gBattleOutcome == B_OUTCOME_CAUGHT))
             SetRoamerInactive();
     }
+    else if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
+    {
+        RoamerMoveAfterBattle();
+    }
 
     m4aSongNumStop(SE_LOW_HEALTH, FALSE);
     SetMainCallback2(gMain.savedCallback);

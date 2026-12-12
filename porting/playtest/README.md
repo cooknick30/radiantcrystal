@@ -95,6 +95,12 @@ optional `MAP_X,MAP_Y` list and run on VBA-M with `EMU_HOST=hr`.
 - `cut_trees.py [ilex] [all]`: every Cut tree square is cut with A, walked onto and found
   back after leaving the map; in Ilex Forest also the badge and move checks, Cut from the
   party menu and a save + Continue on the tree's square. Exit status 1 on any failure.
+- `roamers.py`: Raikou and Entei as Crystal's roaming Pokémon: the Burned
+  Tower scene (seen in the Pokédex, set loose on Routes 42 and 37), their
+  moves by doors, route joins, Fly and Continue, the meeting rate in the
+  grass (25 in 256 each), HP kept between meetings, gone once knocked out or
+  caught, the Pokédex AREA page, and saves made after the scene by older
+  builds (`saves/roamers_*.sav`). Exit status 1 on any failure.
 - `pc_screen.py`: switches on every PC the player can use (all Centers, the
   floor upstairs, the house PCs) and checks the square that lights up is the
   room's own lit PC, that nothing beside it changes, and that it is the off

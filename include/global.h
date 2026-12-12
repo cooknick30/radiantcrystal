@@ -559,21 +559,25 @@ struct Pokeblock
     u8 feel;
 };
 
-struct Roamer
+#define NUM_ROAMERS 2 // Raikou, Entei
+
+struct RoamerMon
 {
     /*0x00*/ u32 ivs;
     /*0x04*/ u32 personality;
-    /*0x08*/ u16 species;
-    /*0x0A*/ u16 hp;
-    /*0x0C*/ u8 level;
-    /*0x0D*/ u8 status;
-    /*0x0E*/ u8 cool;
-    /*0x0F*/ u8 beauty;
-    /*0x10*/ u8 cute;
-    /*0x11*/ u8 smart;
-    /*0x12*/ u8 tough;
-    /*0x13*/ bool8 active;
-    /*0x14*/ u8 filler[0x8];
+    /*0x08*/ u16 hp;
+    /*0x0A*/ u8 mapGroup; // the route it is on
+    /*0x0B*/ u8 mapNum;
+};
+
+// Save format 24. Up to format 23 this was Emerald's single roamer (species
+// at 0x08, active at 0x13); MigrateFromFormat23 rewrites it.
+struct Roamer
+{
+    /*0x00*/ struct RoamerMon mons[NUM_ROAMERS];
+    /*0x18*/ u8 active;    // bit per roamer: still roaming
+    /*0x19*/ u8 generated; // bit per roamer: ivs, personality and hp are set
+    /*0x1A*/ u8 filler[2];
 };
 
 struct RamScriptData

@@ -560,6 +560,9 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
 void ShowRegionMapForPokedexAreaScreen(struct RegionMap *regionMap)
 {
     gRegionMap = regionMap;
+    // InitMapBasedOnPlayerLocation looks the player's place up on this
+    // region's map: unset, a player in Kanto was put at Johto's corner.
+    gRegionMap->currentRegion = GetCurrentRegion();
     InitMapBasedOnPlayerLocation();
     gRegionMap->playerIconSpritePosX = gRegionMap->cursorPosX;
     gRegionMap->playerIconSpritePosY = gRegionMap->cursorPosY;
@@ -1432,10 +1435,33 @@ static u8 GetMapsecType(u16 mapSecId)
     return mapSecStatus;
 }
 
-u16 GetRegionMapSectionIdAt(u16 x, u16 y)
+// For the Pokédex AREA page, which shows the town map of one region with no
+// gRegionMap set up yet: (x, y) is a square of that region's 22x15 map.
+u16 GetRegionMapSectionIdAt(u16 x, u16 y, u8 region)
 {
-    // TODO: Region
-    return GetMapSecIdAt(x, y, REGION_JOHTO, FALSE);
+    if (x >= MAP_WIDTH || y >= MAP_HEIGHT)
+        return MAPSEC_NONE;
+    if (region == REGION_KANTO)
+        return sMapSectionLayout_KantoPrimary[x + y * MAP_WIDTH];
+    return sMapSectionLayout_JohtoPrimary[x + y * MAP_WIDTH];
+}
+
+// The town map's own picture, for the Pokédex AREA page. The tilemap is one
+// screen (32x20); map square (x, y) is its tile (x + MAPCURSOR_X_MIN,
+// y + MAPCURSOR_Y_MIN). Its colours are palettes 7 to 9.
+const u32 *GetRegionMapTilesetLZ(void)
+{
+    return sRegionMapTileset;
+}
+
+const u32 *GetRegionMapTilemapLZ(u8 region)
+{
+    return region == REGION_KANTO ? sRegionMapKantoTilemap : sRegionMapJohtoTilemap;
+}
+
+const u16 *GetRegionMapPalette(void)
+{
+    return sRegionMapPal;
 }
 
 static u16 CorrectSpecialMapSecId_Internal(u16 mapSecId)

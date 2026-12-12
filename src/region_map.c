@@ -82,6 +82,11 @@ static EWRAM_DATA struct {
 
 static bool32 gUnknown_03001180;
 
+// The Fly map can turn to the other region's map (SELECT) once a place there
+// can be flown to. The screen is opened again on that region: these outlive it.
+static EWRAM_DATA u8 sFlyMapRegion = 0;
+static EWRAM_DATA bool8 sFlyMapSwitchingRegion = FALSE;
+
 // Static ROM declarations
 
 static u8 ProcessRegionMapInput_Full(void);
@@ -114,6 +119,9 @@ static void SpriteCB_FlyDestIcon(struct Sprite *sprite);
 static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
 static void CB_ExitFlyMap(void);
+static void CB_SwitchFlyMapRegion(void);
+static bool32 CanFlyMapSwitchRegion(void);
+static void FreeFlyMap(void);
 static void LoadPrimaryLayerMapSec(void);
 static void LoadSecondaryLayerMapSec(void);
 static void SetupShadowBoxes(u8 layerNum, const struct WindowCoords *coords);
@@ -525,7 +533,7 @@ void InitRegionMapData(struct RegionMap *regionMap, const struct BgTemplate *tem
     gRegionMap->initStep = 0;
     gRegionMap->xOffset = xOffset;
     gRegionMap->mapMode = mapMode;
-    gRegionMap->currentRegion = mapMode == MAPMODE_FLY ? GetCrystalFlyRegion() : GetCurrentRegion();
+    gRegionMap->currentRegion = mapMode == MAPMODE_FLY ? sFlyMapRegion : GetCurrentRegion();
     gRegionMap->inputCallback = ProcessRegionMapInput_Full;
 
     for (i = 0; i < 4; i++)
@@ -800,7 +808,16 @@ void FreeRegionMapResources(void)
     SetGpuReg(REG_OFFSET_WINOUT, 0);
     ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
 
-    FREE_AND_SET_NULL(gRegionMap);
+    // The Fly map and the wall map keep the struct inside their own block:
+    // freeing it here handed the allocator a pointer into the middle of one.
+    if (gRegionMap->mapMode == MAPMODE_POKEGEAR)
+    {
+        FREE_AND_SET_NULL(gRegionMap);
+    }
+    else
+    {
+        gRegionMap = NULL;
+    }
 }
 
 u8 DoRegionMapInputCallback(void)
@@ -1076,6 +1093,41 @@ static void InitMapBasedOnPlayerLocation(void)
 
     int i;
     bool8 sectionFound = FALSE;
+
+    // The Fly map turned to the region the player is not in: start on New
+    // Bark Town, or on Kanto's first place that can be flown to.
+    if (gRegionMap->mapMode == MAPMODE_FLY && gRegionMap->currentRegion != GetCrystalFlyRegion())
+    {
+        s16 x, y;
+        bool8 found = FALSE;
+
+        gRegionMap->cursorPosX = gRegionMapEntries[MAPSEC_NEW_BARK_TOWN].x;
+        gRegionMap->cursorPosY = gRegionMapEntries[MAPSEC_NEW_BARK_TOWN].y;
+        if (gRegionMap->currentRegion == REGION_KANTO)
+        {
+            for (i = 0; i < 2 && !found; i++)
+            {
+                for (y = 0; y < MAP_HEIGHT && !found; y++)
+                {
+                    for (x = 0; x < MAP_WIDTH && !found; x++)
+                    {
+                        u16 mapSecId = GetMapSecIdAt(x, y, REGION_KANTO, FALSE);
+
+                        // Vermilion City (the harbour) if it was visited, else any
+                        if (GetMapsecType(mapSecId) == MAPSECTYPE_VISITED && (i == 1 || mapSecId == MAPSEC_VERMILION_CITY))
+                        {
+                            gRegionMap->cursorPosX = x;
+                            gRegionMap->cursorPosY = y;
+                            found = TRUE;
+                        }
+                    }
+                }
+            }
+        }
+        gRegionMap->primaryMapSecId = GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, gRegionMap->currentRegion, FALSE);
+        gRegionMap->secondaryMapSecId = GetMapSecIdAt(gRegionMap->cursorPosX, gRegionMap->cursorPosY, gRegionMap->currentRegion, TRUE);
+        return;
+    }
 
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(SS_TIDAL_CORRIDOR)
         && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(SS_TIDAL_CORRIDOR)
@@ -1403,6 +1455,22 @@ static u8 GetCrystalFlyRegion(void)
     if (Radio_GetRegion() == REGION_KANTO && FlagGet(FLAG_ENGINE_FLYPOINT_INDIGO_PLATEAU))
         return REGION_KANTO;
     return REGION_JOHTO;
+}
+
+// The other region's map is offered once a place on it can be flown to: Kanto
+// from the first Kanto town reached, Johto always (New Bark Town).
+static bool32 CanFlyMapSwitchRegion(void)
+{
+    u32 i;
+    u8 other = sFlyMapRegion == REGION_KANTO ? REGION_JOHTO : REGION_KANTO;
+
+    for (i = 0; i < ARRAY_COUNT(sCrystalFlyPoints); i++)
+    {
+        // (Kanto's fly points follow Johto's twelve in the table)
+        if ((i >= 12 ? REGION_KANTO : REGION_JOHTO) == other && FlagGet(sCrystalFlyPoints[i].flag))
+            return TRUE;
+    }
+    return FALSE;
 }
 
 static u8 GetMapsecType(u16 mapSecId)
@@ -2066,6 +2134,9 @@ void CB2_OpenFlyMap(void)
         SetGpuReg(REG_OFFSET_BG2HOFS, 0);
         SetGpuReg(REG_OFFSET_BG3HOFS, 0);
         SetGpuReg(REG_OFFSET_BG3VOFS, 0);
+        if (!sFlyMapSwitchingRegion)
+            sFlyMapRegion = GetCrystalFlyRegion();
+        sFlyMapSwitchingRegion = FALSE;
         sFlyMap = malloc(sizeof(*sFlyMap));
         if (sFlyMap == NULL)
         {
@@ -2097,7 +2168,9 @@ void CB2_OpenFlyMap(void)
     case 4:
         InitRegionMap(&sFlyMap->regionMap, MAPMODE_FLY, 0);
         CreateRegionMapCursor(0, 0, TRUE);
-        CreateRegionMapPlayerIcon(1, 1);
+        // (the player is not on the other region's map)
+        if (sFlyMapRegion == GetCrystalFlyRegion())
+            CreateRegionMapPlayerIcon(1, 1);
         CreateSecondaryLayerDots(2, 2);
         CreateRegionMapName(3, 4);
         ShowHelpBar(FALSE);
@@ -2165,6 +2238,8 @@ static void ShowHelpBar(bool8 onButton)
 
     FillWindowPixelBuffer(0, PIXEL_FILL(15));
     AddTextPrinterParameterized3(0, 0, 144, 0, color, 0, gText_DpadMove);
+    if (CanFlyMapSwitchRegion())
+        AddTextPrinterParameterized3(0, 0, 2, 0, color, 0, sFlyMapRegion == REGION_KANTO ? gText_SelectJohto : gText_SelectKanto);
 
     if (sFlyMap->regionMap.primaryMapSecStatus == MAPSECTYPE_VISITED || sFlyMap->regionMap.primaryMapSecStatus == MAPSECTYPE_BATTLE_FRONTIER)
     {
@@ -2321,6 +2396,13 @@ static void CB_HandleFlyMapInput(void)
 
     if (sFlyMap->state == 0)
     {
+        // SELECT turns to the other region's map (not while the cursor moves)
+        if (JOY_NEW(SELECT_BUTTON) && gRegionMap->inputCallback == ProcessRegionMapInput_Full && CanFlyMapSwitchRegion())
+        {
+            PlaySE(SE_DEX_PAGE);
+            SetFlyMapCallback(CB_SwitchFlyMapRegion);
+            return;
+        }
         mapInput = DoRegionMapInputCallback();
         switch (mapInput)
         {
@@ -2405,12 +2487,42 @@ static void CB_ExitFlyMap(void)
             {
                 SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
             }
-            if (sFlyMap != NULL)
-            {
-                free(sFlyMap);
-                sFlyMap = NULL;
-            }
-            FreeAllWindowBuffers();
+            FreeFlyMap();
+        }
+        break;
+    }
+}
+
+static void FreeFlyMap(void)
+{
+    if (sFlyMap != NULL)
+    {
+        free(sFlyMap);
+        sFlyMap = NULL;
+    }
+    FreeAllWindowBuffers();
+}
+
+// Fades out, then opens the Fly map again on the other region's map, by the
+// same steps as the first time.
+static void CB_SwitchFlyMapRegion(void)
+{
+    switch (sFlyMap->state)
+    {
+    case 0:
+        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
+        sFlyMap->state++;
+        break;
+    case 1:
+        if (!UpdatePaletteFade())
+        {
+            SetVBlankCallback(NULL);
+            FreeRegionMapResources();
+            FreeFlyMap();
+            sFlyMapRegion = sFlyMapRegion == REGION_KANTO ? REGION_JOHTO : REGION_KANTO;
+            sFlyMapSwitchingRegion = TRUE;
+            gMain.state = 0;
+            SetMainCallback2(CB2_OpenFlyMap);
         }
         break;
     }

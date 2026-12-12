@@ -152,6 +152,7 @@ static const struct WindowTemplate sWindowTemplate_ItemStorageSubmenu = {
 void NewGameInitPCItems(void)
 {
     ClearItemSlots(gSaveBlock1Ptr->pcItems, ARRAY_COUNT(gSaveBlock1Ptr->pcItems));
+    ClearExtraPCItemSlots();
 }
 
 void BedroomPC(void)

@@ -30,10 +30,10 @@
 struct ItemPcResources
 {
     MainCallback savedCallback;
-    u8 moveModeOrigPos;
+    u16 moveModeOrigPos;
     u8 itemMenuIconSlot;
     u8 maxShowed;
-    u8 nItems;
+    u16 nItems;
     u8 scrollIndicatorArrowPairId;
     u16 withdrawQuantitySubmenuCursorPos;
     s16 data[3];
@@ -223,7 +223,7 @@ void ItemPc_Init(u8 kind, MainCallback callback)
         sListMenuState.savedCallback = callback;
         sListMenuState.scroll = sListMenuState.row = 0;
     }
-    sStateDataPtr->moveModeOrigPos = 0xFF;
+    sStateDataPtr->moveModeOrigPos = 0xFFFF;
     sStateDataPtr->itemMenuIconSlot = 0;
     sStateDataPtr->scrollIndicatorArrowPairId = 0xFF;
     sStateDataPtr->savedCallback = 0;
@@ -461,8 +461,8 @@ static bool8 ItemPc_LoadGraphics(void)
 
 static bool8 ItemPc_AllocateResourcesForListMenu(void)
 {
-    try_alloc(sListMenuItems, sizeof(struct ListMenuItem) * (PC_ITEMS_COUNT + 1));
-    try_alloc(sUnusedStringAllocation, 14 * (PC_ITEMS_COUNT + 1));
+    try_alloc(sListMenuItems, sizeof(struct ListMenuItem) * (PC_ITEMS_TOTAL_COUNT + 1));
+    try_alloc(sUnusedStringAllocation, 14 * (PC_ITEMS_TOTAL_COUNT + 1));
     return TRUE;
 }
 
@@ -472,7 +472,7 @@ static void ItemPc_BuildListMenuTemplate(void)
 
     for (i = 0; i < sStateDataPtr->nItems; i++)
     {
-        sListMenuItems[i].name = ItemId_GetName(gSaveBlock1Ptr->pcItems[i].itemId);
+        sListMenuItems[i].name = ItemId_GetName(GetPCItemSlot(i)->itemId);
         sListMenuItems[i].id = i;
     }
     sListMenuItems[i].name = gPCText_Cancel;
@@ -494,7 +494,7 @@ static void ItemPc_BuildListMenuTemplate(void)
     gMultiuseListMenuTemplate.cursorShadowPal = 3;
     gMultiuseListMenuTemplate.moveCursorFunc = ItemPc_MoveCursorFunc;
     gMultiuseListMenuTemplate.itemPrintFunc = ItemPc_ItemPrintFunc;
-    gMultiuseListMenuTemplate.scrollMultiple = 0;
+    gMultiuseListMenuTemplate.scrollMultiple = LIST_MULTIPLE_SCROLL_DPAD; // LEFT/RIGHT: a page at a time
     gMultiuseListMenuTemplate.cursorKind = 0;
 }
 
@@ -505,7 +505,7 @@ static void ItemPc_MoveCursorFunc(s32 itemIndex, bool8 onInit, struct ListMenu *
     if (onInit != TRUE)
         PlaySE(SE_SELECT);
 
-    if (sStateDataPtr->moveModeOrigPos == 0xFF)
+    if (sStateDataPtr->moveModeOrigPos == 0xFFFF)
     {
         HideBagItemIconSprite(sStateDataPtr->itemMenuIconSlot ^ 1);
         RemoveBagItemIconSprite(sStateDataPtr->itemMenuIconSlot);
@@ -531,9 +531,9 @@ static void ItemPc_MoveCursorFunc(s32 itemIndex, bool8 onInit, struct ListMenu *
 
 static void ItemPc_ItemPrintFunc(u8 windowId, u16 index, s32 itemId, u8 y)
 {
-    if (sStateDataPtr->moveModeOrigPos != 0xFF)
+    if (sStateDataPtr->moveModeOrigPos != 0xFFFF)
     {
-        if (sStateDataPtr->moveModeOrigPos == (u8)itemId)
+        if (sStateDataPtr->moveModeOrigPos == (u16)itemId)
             ItemPc_PrintOrRemoveCursorAt(y, 2);
         else
             ItemPc_PrintOrRemoveCursorAt(y, 0xFF);
@@ -650,19 +650,19 @@ static void Task_ItemPcTurnOff2(u8 taskId)
     }
 }
 
-u8 ItemPc_GetCursorPosition(void)
+u16 ItemPc_GetCursorPosition(void)
 {
     return sListMenuState.scroll + sListMenuState.row;
 }
 
 u16 ItemPc_GetItemIdBySlotId(u16 idx)
 {
-    return gSaveBlock1Ptr->pcItems[idx].itemId;
+    return GetPCItemSlot(idx)->itemId;
 }
 
 static u16 ItemPc_GetItemQuantityBySlotId(u16 idx)
 {
-    return GetPCItemQuantity(&gSaveBlock1Ptr->pcItems[idx].quantity);
+    return GetPCItemQuantity(&GetPCItemSlot(idx)->quantity);
 }
 
 static void ItemPc_CountPcItems(void)
@@ -671,9 +671,9 @@ static void ItemPc_CountPcItems(void)
 
     CompactPCItems();
     sStateDataPtr->nItems = 0;
-    for (i = 0; i < PC_ITEMS_COUNT; sStateDataPtr->nItems++, i++)
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; sStateDataPtr->nItems++, i++)
     {
-        if (gSaveBlock1Ptr->pcItems[i].itemId == ITEM_NONE)
+        if (GetPCItemSlot(i)->itemId == ITEM_NONE)
             break;
     }
     sStateDataPtr->maxShowed = sStateDataPtr->nItems + 1 <= 6 ? sStateDataPtr->nItems + 1 : 6;
@@ -781,13 +781,13 @@ static void Task_ItemPcMoveItemModeRun(u8 taskId)
     if (JOY_NEW(A_BUTTON | SELECT_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sStateDataPtr->moveModeOrigPos = 0xFF;
+        sStateDataPtr->moveModeOrigPos = 0xFFFF;
         ItemPc_InsertItemIntoNewSlot(taskId, sListMenuState.scroll + sListMenuState.row);
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        sStateDataPtr->moveModeOrigPos = 0xFF;
+        sStateDataPtr->moveModeOrigPos = 0xFFFF;
         ItemPc_MoveItemModeCancel(taskId, sListMenuState.scroll + sListMenuState.row);
     }
 }
@@ -799,7 +799,7 @@ static void ItemPc_InsertItemIntoNewSlot(u8 taskId, u32 pos)
         ItemPc_MoveItemModeCancel(taskId, pos);
     else
     {
-        MoveItemSlotInList(gSaveBlock1Ptr->pcItems, data[1], pos);
+        MovePCItemSlot(data[1], pos);
         DestroyListMenuTask(data[0], &sListMenuState.scroll, &sListMenuState.row);
         if (data[1] < pos)
             sListMenuState.row--;

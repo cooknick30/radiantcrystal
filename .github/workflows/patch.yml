@@ -224,6 +224,11 @@ jobs:
       - name: Badge count up to 16 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/badge_count.py
 
+      # The PC opens one pick-up-and-place storage screen and stores 400 kinds
+      # of items (50 before) in the same save; older saves keep their items.
+      - name: PC storage screen and 400 item slots (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/pc_overhaul.py
+
       # A Pokemon hatched from a gift egg (Elm's Togepi egg) shows its whole
       # name, not "TOGEP" in the Japanese font, and the nickname question is
       # asked; YES and NO, the Odd Egg, save + Continue, and a save from

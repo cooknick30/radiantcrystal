@@ -1,4 +1,5 @@
 #include "global.h"
+#include "item.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -216,11 +217,14 @@ static void ClearSecretBase(struct SecretBase *secretBase)
         secretBase->trainerName[i] = EOS;
 }
 
+// Only the player's own base is a base in this game: the save space of the
+// other 19 holds the PC's extra item slots (item.c GetPCItemSlot). Nothing
+// that fills, clears or sorts those bases can run (no record mixing, no
+// secret base maps).
 void ClearSecretBases(void)
 {
-    u16 i;
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
-        ClearSecretBase(&gSaveBlock1Ptr->secretBases[i]);
+    ClearSecretBase(&gSaveBlock1Ptr->secretBases[0]);
+    ClearExtraPCItemSlots();
 }
 
 static void SetCurSecretBaseId(void)
@@ -1139,7 +1143,7 @@ void GetSecretBaseOwnerAndState(void)
     secretBaseId = VarGet(VAR_CURRENT_SECRET_BASE);
     if (!FlagGet(FLAG_DAILY_SECRET_BASE))
     {
-        for (i = 0; i < SECRET_BASES_COUNT; i++)
+        for (i = 0; i < 1; i++) // the others are PC item slots
             gSaveBlock1Ptr->secretBases[i].battledOwnerToday = FALSE;
 
         FlagSet(FLAG_DAILY_SECRET_BASE);

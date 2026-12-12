@@ -12,6 +12,7 @@
 #include "overworld.h"
 #include "pokemon.h"
 #include "constants/species.h"
+#include "constants/items.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
@@ -31,6 +32,9 @@ SAVE_ASSERT(CrystalVars, SAVE_OFFSET(struct SaveBlock1, crystalVars) == 0x3648);
 SAVE_ASSERT(SaveFormat, SAVE_OFFSET(struct SaveBlock1, saveFormat) == 0x3D5A);
 SAVE_ASSERT(GameBuild, SAVE_OFFSET(struct SaveBlock1, gameBuild) == 0x3D94);
 SAVE_ASSERT(Magic, SAVE_OFFSET(struct SaveBlock1, saveBlockMagic) == 0x3D98);
+// The PC's extra item slots fit in the secret bases after the player's own.
+SAVE_ASSERT(ExtraPCItems, PC_ITEMS_EXTRA_COUNT * sizeof(struct ItemSlot) <= (SECRET_BASES_COUNT - 1) * sizeof(struct SecretBase));
+SAVE_ASSERT(PCHoldsEveryItem, PC_ITEMS_TOTAL_COUNT >= ITEMS_COUNT);
 
 void SetBuildNumber(void)
 {
@@ -846,6 +850,16 @@ static void MigrateFromFormat23(void)
     }
 }
 
+// Format 24 -> 25. The PC's item storage grew from 50 slots to
+// PC_ITEMS_TOTAL_COUNT. The new slots lie in the space of the other players'
+// secret bases (item.c GetPCItemSlot), which an older save holds as 19 empty
+// bases (zeroes and a name of 0xFF bytes): cleared here so they read as empty
+// slots. The 50 slots every save already has stay where they are.
+static void MigrateFromFormat24(void)
+{
+    ClearExtraPCItemSlots();
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -925,6 +939,9 @@ void MigrateSaveData(void)
             break;
         case 23:
             MigrateFromFormat23();
+            break;
+        case 24:
+            MigrateFromFormat24();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

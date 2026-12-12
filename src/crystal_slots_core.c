@@ -86,11 +86,15 @@ static void Stop(struct CrystalSlotReel *r)
     StopIgnore(r); // Original fallthrough decrements3 immediately.
 }
 
-static u8 GolemCount(struct CrystalSlotsState *s, u8 reel, CrystalSlotsRandom random, void *context)
+// Crystal's Golem lines up 777 only when the machine is already set on
+// sevens, and otherwise throws until nothing lines up. Radiant Crystal (Nick,
+// 2026-12-12): when the machine is not set on sevens, Golem still lines them
+// up on one visit in two (help). Crystal's unused action 13 passes help = 0.
+static u8 GolemCount(struct CrystalSlotsState *s, u8 reel, bool8 help, CrystalSlotsRandom random, void *context)
 {
     struct CrystalSlotReel *r = &s->reels[reel];
     u8 saved = r->position, count = 0, distance;
-    if (s->bias == 0)
+    if (s->bias == 0 || help)
     {
         do {
             r->position++;
@@ -315,7 +319,7 @@ static void ResumeReel(struct CrystalSlotsState *s, CrystalSlotsRandom random, v
         s->golem = empty;
         s->golem.active = 1;
         s->golem.x = 104;
-        s->golem.count = GolemCount(s, s->resumeReel, random, context);
+        s->golem.count = GolemCount(s, s->resumeReel, s->bias != 0 && (Draw(s, random, context) & 1), random, context);
         s->delay = 0;
         ReelAction(s, s->resumeReel, random, context, audioDone);
     }
@@ -334,7 +338,7 @@ static void ResumeReel(struct CrystalSlotsState *s, CrystalSlotsRandom random, v
     }
     else
     {
-        r->manipDelay = GolemCount(s, s->resumeReel, random, context);
+        r->manipDelay = GolemCount(s, s->resumeReel, 0, random, context);
         ReelAction(s, s->resumeReel, random, context, audioDone);
     }
 }

@@ -19,9 +19,10 @@ concurrency:
 jobs:
   patch:
     runs-on: ubuntu-24.04
-    # The checks take about 43 minutes; at 45 a slow runner was cut off before
-    # it could finish (PR 126).
-    timeout-minutes: 60
+    # The checks take about 45 minutes on a usual runner. Slow ones take 1.6
+    # times that: at 45 one was cut off (PR 126), at 60 three in a row were
+    # (PR 150), each with nothing failing.
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 

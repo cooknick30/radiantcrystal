@@ -297,11 +297,17 @@ def fly(e):
 
 
 GRASS = ('MAP_ROUTE_37', 8, 5)
+TRAINERS = ('TRAINER_TWINS_ANNANDANNE_1', 'TRAINER_TWINS_ANNANDANNE_2', 'TRAINER_PSYCHIC_GREG')
 
 
 def find_grass(e):
     """A square of tall grass on Route 37 with grass beside it (left/right)."""
     from enc import find_pair
+    # Route 37's trainers count as beaten: Psychic Greg looks up the grass's
+    # left column, and his battle (or his "!" waiting for A) is not one this
+    # test plays. It used to stall whenever a walk ended on that column.
+    script(e, ''.join('\tsettrainerflag %s\n' % t for t in TRAINERS))
+    e.f(10)
     warp(e, GRASS[0], GRASS[1], GRASS[2])
     idle(e)
     c = find_pair(e, lambda b: b in (2, 3))
@@ -374,9 +380,13 @@ def fight(e, name, catch=False):
     Master Ball. Back in the overworld at the end."""
     ctl = e.sym['gBattlerControllerFuncs']
     threw = False
+    began = False
     for i in range(6000):
         e.f(2)
-        if e.cb2() == e.sym['CB2_Overworld'] and not e.r32('gBattleTypeFlags') and i > 60:
+        # (gBattleTypeFlags stays set after a battle: waiting for it to clear
+        # kept pressing A in the overworld to the end of this loop)
+        began = began or e.cb2() & ~1 == e.sym['BattleMainCB2'] & ~1
+        if e.cb2() == e.sym['CB2_Overworld'] and began and i > 60:
             break
         f = e.r32(ctl) & ~1
         if f == B.F_ACTION & ~1:
@@ -433,9 +443,18 @@ def battle(e):
     first = dict(r[0])
     check('its HP, IVs and personality are remembered from the first meeting',
           gen & 1 and first['hp'] == m['maxhp'] and first['pers'] == m['pid'], (first, gen, m['maxhp'], m['pid']))
-    fight(e, 'raikou_first')
-    r, active, gen = roamers(e)
-    hurt = r[0]['hp']
+    # SonicBoom misses one time in ten: play the turn again with other luck
+    st1 = os.path.join(OUT, 'roamers_battle1_%s.ss' % EMU)
+    e.ss(st1)
+    for _ in range(8):
+        fight(e, 'raikou_first')
+        r, active, gen = roamers(e)
+        hurt = r[0]['hp']
+        if hurt != first['hp']:
+            break
+        e.ls(st1)
+        e.f(2)
+        e.w('gRngValue', struct.pack('<I', random.getrandbits(32)))
     check('Raikou ran away: still roaming, on another route, with the HP it left with',
           active == 3 and r[0]['route'] != 37 and r[0]['route'] in ROUTES and 0 < hurt <= first['hp']
           and e.r8(e.sym['gPlayerPartyCount']) == 1, (r[0], active, 'full %d' % first['hp']))

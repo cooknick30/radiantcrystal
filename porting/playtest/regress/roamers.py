@@ -454,14 +454,21 @@ def battle(e):
     check('after Continue: same HP, IVs and personality, still roaming',
           (r2[0]['hp'], r2[0]['ivs'], r2[0]['pers'], active, gen & 1) == (hurt, first['ivs'], first['pers'], 3, 1), (r2[0], active, gen))
     # met again with the same HP; a strong Pokemon now knocks it out
+    # (On VBA-M the game reads the host's clock: after Continue a script of
+    # the hour can start, and a state saved while it holds the player never
+    # walks into a battle. CI hit that twice. Let it end first, and after.)
+    idle(e)
     script(e, '\tgivemon SPECIES_MEWTWO, 100, ITEM_NONE\n')
     e.f(30)
+    idle(e)
     raw = e.r(party, 200)
     e.w(party, raw[100:200] + raw[0:100])
     x2, y2 = pos(e)
     put(e, 0, 37)
     put(e, 1, 37)
     st2 = os.path.join(OUT, 'roamers_battle2_%s.ss' % EMU)
+    check('nothing holds the player before Raikou is looked for again', idle(e) and e.r8(e.sym['gPlayerPartyCount']) == 2,
+          (busy(e), e.r8(e.sym['gPlayerPartyCount'])))
     e.ss(st2)
     name, m, tf = meet(e, st2, 'RAIKOU')
     check('Raikou met again: the HP it ran away with, the same IVs',

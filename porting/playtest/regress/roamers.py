@@ -187,7 +187,12 @@ def scene(e):
 def ready(e):
     """A post-League save with the beasts released by the scene's own special."""
     K.base(e)
-    script(e, '\tsetflag FLAG_RELEASED_THE_BEASTS\n\tspecial InitRoamer\n')
+    # Route 37's trainers are beaten: Psychic Greg stands there at night only
+    # and stops whoever walks in the grass in front of him. VBA-M reads the
+    # host's clock, so the grass parts failed in CI whenever a run fell in
+    # the game's night (no wild battle, 40 minutes of retries).
+    script(e, '\tsetflag FLAG_RELEASED_THE_BEASTS\n\tspecial InitRoamer\n'
+              '\tsettrainerflag TRAINER_PSYCHIC_GREG\n\tsettrainerflag TRAINER_TWINS_ANNANDANNE_1\n\tsettrainerflag TRAINER_TWINS_ANNANDANNE_2\n')
     e.f(20)
 
 
@@ -419,8 +424,7 @@ def fight(e, name, catch=False):
 
 def battle(e):
     # a weak party first: Raikou is hurt, then runs
-    K.base(e)
-    script(e, '\tsetflag FLAG_RELEASED_THE_BEASTS\n\tspecial InitRoamer\n')
+    ready(e)        # beasts loose, Route 37's trainers beaten
     party = e.sym['gPlayerParty']
     e.w(e.sym['gPlayerPartyCount'], bytes([0]))
     e.w(party, bytes(600))
@@ -454,9 +458,6 @@ def battle(e):
     check('after Continue: same HP, IVs and personality, still roaming',
           (r2[0]['hp'], r2[0]['ivs'], r2[0]['pers'], active, gen & 1) == (hurt, first['ivs'], first['pers'], 3, 1), (r2[0], active, gen))
     # met again with the same HP; a strong Pokemon now knocks it out
-    # (On VBA-M the game reads the host's clock: after Continue a script of
-    # the hour can start, and a state saved while it holds the player never
-    # walks into a battle. CI hit that twice. Let it end first, and after.)
     idle(e)
     script(e, '\tgivemon SPECIES_MEWTWO, 100, ITEM_NONE\n')
     e.f(30)

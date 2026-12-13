@@ -490,6 +490,11 @@ def rebuilt_rooms(fmt, pos=(0, 0)):
     if fmt < 22:
         # format 22: the Goldenrod Dept. Store's rooftop continues at its warp 0
         rooms.update(maps_on(('gTileset_FrlgGoldenrodRoof',), 0))
+    if fmt < 26:
+        # format 26: Red's house and Copycat's house on the player's house's
+        # rooms continue at their warp 0 (the mat; upstairs, the stairs)
+        on = maps_on(('gTileset_FrlgPlayersHouse', 'gTileset_FrlgPlayersRoom'), 0)
+        rooms.update({k: v for k, v in on.items() if k[0] != 1})     # not the player's own house (group 1)
     return rooms
 
 

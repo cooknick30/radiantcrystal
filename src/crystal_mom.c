@@ -1,6 +1,8 @@
 // Mom spends the money she saves for the player, as in Crystal
 // (pokecrystal engine/events/mom_phone.asm, data/items/mom_phone.asm).
 //
+// (One difference: several list items due at once are bought on one trip.)
+//
 // After each trainer battle the player wins, on a map with phone service,
 // she looks at her savings once. If they have reached the next amount on her
 // list she buys that item (it goes to the PC) or doll (it goes to the
@@ -69,7 +71,10 @@ static const struct MomItem sListItems[] = {
 #define MARK_MAX 0xFFF
 
 static EWRAM_DATA bool8 sLookPending = FALSE;
-static EWRAM_DATA const struct MomItem *sBought = NULL;
+static EWRAM_DATA const struct MomItem *sBought = NULL;  // the last thing bought
+static EWRAM_DATA u8 sBoughtCount = 0;
+static EWRAM_DATA u8 sBoughtItems = 0;
+static EWRAM_DATA u8 sBoughtDolls = 0;
 
 void CrystalMom_NoteTrainerBattleWon(void)
 {
@@ -109,13 +114,29 @@ bool32 CrystalMom_TryToBuySomething(void)
     u32 mark = state >> MARK_SHIFT;
     u32 savings = GetMoney(&gSaveBlock1Ptr->bankedMoney);
 
-    if (which < ARRAY_COUNT(sListItems) && savings >= sListItems[which].trigger)
+    // Crystal buys one list item per look. Savings that already cover several
+    // (a save from before she shopped, or a big deposit) would mean a call
+    // after every battle until she has caught up, so she buys all that are
+    // due on the one trip and calls once.
+    sBoughtCount = sBoughtItems = sBoughtDolls = 0;
+    while (which < ARRAY_COUNT(sListItems)
+        && GetMoney(&gSaveBlock1Ptr->bankedMoney) >= sListItems[which].trigger
+        && Buy(&sListItems[which]))
     {
-        if (!Buy(&sListItems[which]))
-            return FALSE;
-        VarSet(VAR_CRYSTAL_MOM_ITEMS, (state & ~WHICH_MASK) | (which + 1));
+        sBoughtCount++;
+        if (sListItems[which].item != ITEM_NONE)
+            sBoughtItems++;
+        else
+            sBoughtDolls++;
+        which++;
+    }
+    if (sBoughtCount != 0)
+    {
+        VarSet(VAR_CRYSTAL_MOM_ITEMS, (state & ~WHICH_MASK) | which);
         return TRUE;
     }
+    if (which < ARRAY_COUNT(sListItems) && savings >= sListItems[which].trigger)
+        return FALSE;       // due, but the PC is full
 
     // CheckBalance_MomItem2.check_have_2300: move the mark up past the
     // savings; only landing exactly on it buys something.
@@ -125,29 +146,38 @@ bool32 CrystalMom_TryToBuySomething(void)
     {
         mark++;
         VarSet(VAR_CRYSTAL_MOM_ITEMS, which | (mark << MARK_SHIFT));
-        return Buy(&sEverydayItems[Random() % ARRAY_COUNT(sEverydayItems)]);
+        if (!Buy(&sEverydayItems[Random() % ARRAY_COUNT(sEverydayItems)]))
+            return FALSE;
+        sBoughtCount = 1;
+        return TRUE;
     }
     VarSet(VAR_CRYSTAL_MOM_ITEMS, which | (mark << MARK_SHIFT));
     return FALSE;
 }
 
-// For PhoneScript_MomBoughtItem: the name of what she bought in STR_VAR_1,
-// VAR_RESULT TRUE for a doll.
+// For PhoneScript_MomBoughtItem. One purchase: its name in STR_VAR_1 and
+// VAR_RESULT 0 (item) or 1 (doll). Several at once: how many in STR_VAR_1 and
+// VAR_RESULT 2 (items), 3 (dolls) or 4 (both).
 void CrystalMom_BufferPurchase(const struct PhoneContact *contact, bool8 incoming)
 {
     (void)contact;
     (void)incoming;
-    gSpecialVar_Result = FALSE;
+    gSpecialVar_Result = 0;
     gStringVar1[0] = 0xFF;
     if (sBought == NULL)
         return;
-    if (sBought->item != ITEM_NONE)
+    if (sBoughtCount > 1)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, sBoughtCount, STR_CONV_MODE_LEFT_ALIGN, 2);
+        gSpecialVar_Result = sBoughtDolls == 0 ? 2 : sBoughtItems == 0 ? 3 : 4;
+    }
+    else if (sBought->item != ITEM_NONE)
     {
         CopyItemName(sBought->item, gStringVar1);
     }
     else
     {
         StringCopy(gStringVar1, sBought->dollName);
-        gSpecialVar_Result = TRUE;
+        gSpecialVar_Result = 1;
     }
 }

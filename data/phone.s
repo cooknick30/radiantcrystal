@@ -412,9 +412,24 @@ PhoneScript_MomBoughtItem::
 	phone_initcall
 	phone_end_if_not_available
 	phone_callnativecontext CrystalMom_BufferPurchase
-	phone_compare VAR_RESULT, TRUE
+	phone_compare VAR_RESULT, 1
 	phone_goto_if_eq PhoneScript_MomBoughtItem_Doll
+	phone_compare VAR_RESULT, 2
+	phone_goto_if_eq PhoneScript_MomBoughtItem_Items
+	phone_compare VAR_RESULT, 3
+	phone_goto_if_eq PhoneScript_MomBoughtItem_Dolls
+	phone_compare VAR_RESULT, 4
+	phone_goto_if_eq PhoneScript_MomBoughtItem_Both
 	phone_message Text_MomBoughtItem
+	phone_goto PhoneScript_MomBoughtItem_End
+PhoneScript_MomBoughtItem_Items:
+	phone_message Text_MomBoughtItems
+	phone_goto PhoneScript_MomBoughtItem_End
+PhoneScript_MomBoughtItem_Dolls:
+	phone_message Text_MomBoughtDolls
+	phone_goto PhoneScript_MomBoughtItem_End
+PhoneScript_MomBoughtItem_Both:
+	phone_message Text_MomBoughtBoth
 	phone_goto PhoneScript_MomBoughtItem_End
 PhoneScript_MomBoughtItem_Doll:
 	phone_message Text_MomBoughtDoll
@@ -432,6 +447,36 @@ Text_MomBoughtItem:
 	.string "I'm keeping for you. Don't be mad!\p"
 	.string "I sent it to your PC.\n"
 	.string "Go and take a look!$"
+
+Text_MomBoughtItems:
+	.string "Hi, {PLAYER}! It's MOM.\n"
+	.string "Are you eating properly?\p"
+	.string "You've saved up so much that I went\n"
+	.string "shopping and got you {STR_VAR_1} things.\p"
+	.string "I paid for them out of the money\n"
+	.string "I'm keeping for you. Don't be mad!\p"
+	.string "I sent them all to your PC.\n"
+	.string "Go and take a look!$"
+
+Text_MomBoughtDolls:
+	.string "Hi, {PLAYER}! It's MOM.\n"
+	.string "Are you eating properly?\p"
+	.string "You've saved up so much that I went\n"
+	.string "shopping and got you {STR_VAR_1} dolls.\p"
+	.string "I paid for them out of the money\n"
+	.string "I'm keeping for you. Don't be mad!\p"
+	.string "They're waiting in your room.\n"
+	.string "You'll love them!$"
+
+Text_MomBoughtBoth:
+	.string "Hi, {PLAYER}! It's MOM.\n"
+	.string "Are you eating properly?\p"
+	.string "You've saved up so much that I went\n"
+	.string "shopping and got you {STR_VAR_1} things.\p"
+	.string "I paid for them out of the money\n"
+	.string "I'm keeping for you. Don't be mad!\p"
+	.string "The items are in your PC, and the\n"
+	.string "dolls are waiting in your room.$"
 
 Text_MomBoughtDoll:
 	.string "Hi, {PLAYER}! It's MOM.\n"

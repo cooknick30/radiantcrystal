@@ -113,25 +113,42 @@ def mom(e):
     warp(e, *ROUTE)
     check('and does not catch up by herself on the next route', call(e) == [] and which(e) == 0)
 
-    want = [('SUPER POTION', 'ITEM_SUPER_POTION', 600, None), ('REPEL', 'ITEM_REPEL', 270, None),
-            ('SUPER POTION', 'ITEM_SUPER_POTION', 600, None),
-            ('CHARMANDER DOLL', None, 1800, 'FLAG_DECO_CHARMANDER_DOLL'),
-            ('MOON STONE', 'ITEM_MOON_STONE', 3000, None), ('SUPER POTION', 'ITEM_SUPER_POTION', 600, None)]
+    want = [('SUPER POTION', 'ITEM_SUPER_POTION', 900, 600, None), ('REPEL', 'ITEM_REPEL', 4000, 270, None),
+            ('SUPER POTION', 'ITEM_SUPER_POTION', 7000, 600, None),
+            ('CHARMANDER DOLL', None, 10000, 1800, 'FLAG_DECO_CHARMANDER_DOLL'),
+            ('MOON STONE', 'ITEM_MOON_STONE', 15000, 3000, None), ('SUPER POTION', 'ITEM_SUPER_POTION', 19000, 600, None)]
     potions = 0
-    for i, (name, item, cost, deco) in enumerate(want):
-        before = banked(e)
+    for i, (name, item, trigger, cost, deco) in enumerate(want):
+        set_banked(e, trigger - 1)
         win(e, TRAINERS[i % len(TRAINERS)])
+        check('purchase %d: one short of %d, nothing' % (i + 1, trigger), call(e) == [] and which(e) == i)
+        set_banked(e, trigger)
+        win(e, TRAINERS[(i + 1) % len(TRAINERS)])
         t = call(e)
         text = ' '.join(t)
         if item == 'ITEM_SUPER_POTION':
             potions += 1
         got = pc_has(e, item, potions if item == 'ITEM_SUPER_POTION' else 1) if item else flag(e, deco)
-        check('purchase %d: %s for %d, and she calls' % (i + 1, name, cost),
-              name in text and 'MOM' in text and got and banked(e) == before - cost and which(e) == i + 1
+        check('purchase %d: %s for %d at %d saved, and she calls' % (i + 1, name, cost, trigger),
+              name in text and 'MOM' in text and got and banked(e) == trigger - cost and which(e) == i + 1
               and ('your PC' in text) == bool(item) and ('your room' in text) == (not item) and not busy(e),
               (t, banked(e), which(e)))
         if i == 0:
             e.shot(os.path.join(OUT, 'mom_and_calls_after_call.png'))
+
+    # a backlog (savings from before she shopped, or a big deposit): she buys
+    # everything that is due on one trip and calls once
+    script(e, '\tsetvar VAR_CRYSTAL_MOM_ITEMS, 0\n\tclearflag FLAG_DECO_CHARMANDER_DOLL\n')
+    set_banked(e, 33070)
+    win(e, TRAINERS[0])
+    t = call(e)
+    text = ' '.join(t)
+    check('33070 saved and nothing bought yet: six purchases, one call',
+          len(t) > 0 and '6 things' in text and 'your PC' in text and 'your room' in text and which(e) == 6
+          and banked(e) == 33070 - 6870 and flag(e, 'FLAG_DECO_CHARMANDER_DOLL')
+          and pc_has(e, 'ITEM_SUPER_POTION', 6) and pc_has(e, 'ITEM_MOON_STONE', 2) and pc_has(e, 'ITEM_REPEL', 2)
+          and not busy(e), (t, banked(e), which(e)))
+    e.shot(os.path.join(OUT, 'mom_and_calls_after_backlog.png'))
     left = banked(e)
     win(e, TRAINERS[0])
     check('26200 left: the 30000 doll has to wait', call(e) == [] and banked(e) == left == 26200 and which(e) == 6)
@@ -265,8 +282,10 @@ def old_save(e):
     script(e2, '\tclearflag FLAG_SYS_MOM_BANKING_ENABLED\n')
     win(e2, TRAINERS[0])
     t = call(e2)
-    check('old save: Mom buys the first item after the next trainer battle',
-          'SUPER POTION' in ' '.join(t) and banked(e2) == before - 600 and which(e2) == 1, (t, banked(e2)))
+    check('old save: Mom catches up after the next trainer battle with one call',
+          '6 things' in ' '.join(t) and banked(e2) == before - 6870 and which(e2) == 6, (t, banked(e2)))
+    win(e2, TRAINERS[1])
+    check('old save: and stays quiet after the battle after that', call(e2) == [] and which(e2) == 6)
     e2.quit()
 
 

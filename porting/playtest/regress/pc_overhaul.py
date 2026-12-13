@@ -1,9 +1,10 @@
 """The PC: one Pokémon storage screen and 400 kinds of stored items.
 
 Pokémon: BILL'S PC opens the storage screen at once (no WITHDRAW / DEPOSIT /
-MOVE menu). A picks a Pokémon up and puts it down, in the party or in a box;
-SELECT switches the hand to the menus (SUMMARY, MARK, RELEASE); the box's own
-menu switches between Pokémon and held items.
+MOVE menu). A on a Pokémon opens its menu (MOVE, SUMMARY, WITHDRAW or STORE,
+GIVE ITEM or TAKE ITEM, MARK, RELEASE); SELECT switches to the quick hand,
+where A picks a Pokémon up and puts it down at once; the box's own menu
+switches between Pokémon and held items.
 
 Items: the PC held 50 kinds. It now holds PC_ITEMS_TOTAL_COUNT (400, more than
 there are items), the new slots lying in save space the game never used. Saves
@@ -199,8 +200,14 @@ def mons():
 
     check('the PC opens the storage screen itself, no option menu', open_storage(e)
           and e.r8(S['sCurrentBoxOption']) == 2 and cursor(e) == (AREA_BOX, 0), (e.name(e.cb2()), tasks_now(e)))
-    check('the hand starts in pick-up-and-place mode', e.r8(S['sCanOnlyMove']) == 1)
+    check('the hand starts on the menus', e.r8(S['sCanOnlyMove']) == 0)
     shot(e, 'open')
+    e.press('A', 2, 40)
+    check('A on a Pokémon opens its menu', tasks_now(e) == ['Cb_OnSelectedMon'] and holding(e) == 0, tasks_now(e))
+    shot(e, 'menu_first')
+    e.press('B', 2, 30); settle(e)
+    key(e, 'SELECT')
+    check('SELECT switches to the quick hand', e.r8(S['sCanOnlyMove']) == 1)
 
     # party -> box
     move_to(e, AREA_PARTY, 0)
@@ -286,13 +293,59 @@ def mons():
     key(e, 'A')
     check('A gives it to another Pokémon', box_mon(e, 0) == (p0[1], 'ITEM_LEFTOVERS'), box_mon(e, 0))
     key(e, 'A')     # "... is now held"
-    check('box menu, POKéMON: back to moving Pokémon', box_menu_pick(e, 3) and e.r8(S['sCurrentBoxOption']) == 2
-          and e.r8(S['sCanOnlyMove']) == 1, (e.r8(S['sCurrentBoxOption']), tasks_now(e)))
+    check('box menu, POKéMON: back to moving Pokémon', box_menu_pick(e, 3) and e.r8(S['sCurrentBoxOption']) == 2,
+          (e.r8(S['sCurrentBoxOption']), tasks_now(e)))
+    if e.r8(S['sCanOnlyMove']):
+        key(e, 'SELECT')
+
+    # the Pokémon's own menu: MOVE, SUMMARY, WITHDRAW, GIVE ITEM / TAKE ITEM, MARK, RELEASE, CANCEL
+    def menu_pick(row):
+        e.press('A', 2, 40)
+        ok = tasks_now(e) == ['Cb_OnSelectedMon']
+        for _ in range(row):
+            e.press('DOWN', 2, 12)
+        e.press('A', 2, 30)
+        return ok
+    had = has_item_now(e, 'ITEM_LEFTOVERS', 1)
+    move_to(e, AREA_BOX, 0)
+    menu_pick(3)
+    shot(e, 'take_item')
+    check('menu, TAKE ITEM: the held item goes to the Bag', box_mon(e, 0) == (p0[1], 'ITEM_NONE') and not had
+          and has_item_now(e, 'ITEM_LEFTOVERS', 1), (box_mon(e, 0), had))
+    e.press('A', 2, 30); settle(e)
     move_to(e, AREA_BOX, 7)
-    key(e, 'A')
+    menu_pick(3)
+    opened = False
+    for _ in range(60):
+        e.f(6)
+        if 'Task_BagMenu_HandleInput' in tasks_now(e):
+            opened = True
+            break
+    check('menu, GIVE ITEM: the Bag opens', opened, tasks_now(e))
+    e.f(60)         # the Bag fades in
+    shot(e, 'give_item_bag')
+    e.press('A', 2, 10)
+    for _ in range(100):
+        e.f(6)
+        if in_storage(e) and tasks_now(e) == ['Cb_ReshowPSS']:
+            break
+    e.f(90)
+    shot(e, 'give_item')
+    given = box_mon(e, 7)
+    check('the item picked there is now held', given is not None and given[0] == 'SPECIES_PIKACHU' and given[1] != 'ITEM_NONE'
+          and in_storage(e), (given, tasks_now(e)))
+    e.press('A', 2, 30); settle(e)
+    menu_pick(0)
+    settle(e)
+    check('menu, MOVE: the Pokémon is picked up', holding(e) == 1 and box_mon(e, 7) is None, (holding(e), box_mon(e, 7)))
     move_to(e, AREA_PARTY, 1)
-    key(e, 'A')
-    check('Pokémon move again after that', party(e)[0] == 2 and party(e)[1][1] == 'SPECIES_PIKACHU', party(e))
+    menu_pick(0)
+    settle(e)
+    check('menu, PLACE: and put down in the party', holding(e) == 0 and party(e)[0] == 2 and party(e)[1][1] == 'SPECIES_PIKACHU', party(e))
+    move_to(e, AREA_PARTY, 1)
+    menu_pick(3)
+    check('a party Pokémon gives its item back the same way', has_item_now(e, given[1], 1), given)
+    e.press('A', 2, 30); settle(e)
 
     check('B, B leaves and the PC\'s script goes on', leave_storage(e) and e.r16(S['gSpecialVar_0x8005']) == 77,
           (e.name(e.cb2()), e.r16(S['gSpecialVar_0x8005'])))

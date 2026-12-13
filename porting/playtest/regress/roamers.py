@@ -449,6 +449,18 @@ def battle(e):
     fight(e, 'raikou_first')
     r, active, gen = roamers(e)
     hurt = r[0]['hp']
+    # SonicBoom misses one time in ten (accuracy 90) and each meeting has its
+    # own luck: a meeting where it missed says nothing, take another.
+    for _ in range(5):
+        if hurt != first['hp']:
+            break
+        name, m, tf = meet(e, st, 'RAIKOU')
+        if name != 'RAIKOU':
+            break
+        first = dict(roamers(e)[0][0])
+        fight(e, 'raikou_first')
+        r, active, gen = roamers(e)
+        hurt = r[0]['hp']
     check('Raikou ran away: still roaming, on another route, with the HP it left with',
           active == 3 and r[0]['route'] != 37 and r[0]['route'] in ROUTES and 0 < hurt <= first['hp']
           and e.r8(e.sym['gPlayerPartyCount']) == 1, (r[0], active, 'full %d' % first['hp']))

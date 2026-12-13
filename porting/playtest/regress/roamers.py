@@ -449,7 +449,12 @@ def battle(e):
     e.f(30)
     raw = e.r(party, 200)
     e.w(party, raw[100:200] + raw[0:100])
-    x2, y2 = pos(e)
+    # Back onto the grass square the first walk started from: the first
+    # battle leaves the player wherever its last step ended, and from some of
+    # those squares meet()'s left-right walk drifts off the grass and finds no
+    # battle for half an hour (CI once sat in this step until it was stopped).
+    warp(e, GRASS[0], x, y)
+    idle(e)
     put(e, 0, 37)
     put(e, 1, 37)
     st2 = os.path.join(OUT, 'roamers_battle2_%s.ss' % EMU)

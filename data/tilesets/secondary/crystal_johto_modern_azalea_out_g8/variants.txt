@@ -59,65 +59,65 @@
 2B9 2DA base
 2BA 2E0 base
 2BB 2E8 base
-2BC 2F5 corner
-2BD 296 base
-2BE 2A8 base
-2BF 29F base
-2C0 2A9 base
-2C1 2B3 base
-2C2 2B6 base
-2C3 2B7 base
-2C4 2D4 base
-2C5 2D6 base
-2C6 301 base
-2C7 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2C8 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2C9 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2CA 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2CB 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2CC 304 dirt
-2CD 293 |tipL
-2CE 294 |tipR
-2CF 307 dirt
-2D0 2E9 base
-2D1 2F3 base
-2D2 2F4 base
-2D3 2F5 base
-2D4 2F6 base
-2D5 2F7 base
-2D6 2F8 base
-2D7 300 base
-2D8 303 base
-2D9 305 base
-2DA 306 base
-2DB 308 base
-2DC 30B base
-2DD 281 0000/ne
-2DE 281 0000/nw
-2DF 281 0000/se
-2E0 281 0000/sw
-2E1 281 0001|tipR
-2E2 281 0010
-2E3 281 0010|tipL
-2E4 281 1001
-2E5 281 1010
-2E6 282 g01|tipL
-2E7 282 g11|tipR
-2E8 286 BL
-2E9 2B4 base
-2EA 2D8 base
-2EB 28C base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2EC 28D base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2ED 28E base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2EE 290 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2BC 29F base
+2BD 2B3 base
+2BE 2B4 base
+2BF 2D8 base
+2C0 28C base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C1 28D base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C2 28E base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C3 290 base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2C4 2F5 corner
+2C5 296 base
+2C6 2A8 base
+2C7 2A9 base
+2C8 2B6 base
+2C9 2B7 base
+2CA 2D4 base
+2CB 2D6 base
+2CC 301 base
+2CD 2AB base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2CE 2AC base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2CF 2AD base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2D0 2AF base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2D1 2AE dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2D2 304 dirt
+2D3 293 |tipL
+2D4 294 |tipR
+2D5 307 dirt
+2D6 2E9 base
+2D7 2F3 base
+2D8 2F4 base
+2D9 2F5 base
+2DA 2F6 base
+2DB 2F7 base
+2DC 2F8 base
+2DD 300 base
+2DE 303 base
+2DF 305 base
+2E0 306 base
+2E1 308 base
+2E2 30B base
+2E3 281 0000/ne
+2E4 281 0000/nw
+2E5 281 0000/se
+2E6 281 0000/sw
+2E7 281 0001|tipR
+2E8 281 0010
+2E9 281 0010|tipL
+2EA 281 1001
+2EB 281 1010
+2EC 282 g01|tipL
+2ED 282 g11|tipR
+2EE 286 BL
 2EF 2AA base johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
 2F0 28B dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
-2F1 291 base
-2F2 292 base
-2F3 302 base
-2F4 304 base
-2F5 307 base
-2F6 28F dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F1 28F dirt johto_modern @gTileset_CrystalJohtoModernGoldenrodOutG11
+2F2 291 base
+2F3 292 base
+2F4 302 base
+2F5 304 base
+2F6 307 base
 2F7 280 |tipL
 2F8 281 1000
 2F9 281 |tipL

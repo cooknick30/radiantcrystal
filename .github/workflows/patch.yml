@@ -133,13 +133,13 @@ jobs:
       # Whirlpool, Waterfall, Headbutt (Heracross), Dig/Escape Rope/Teleport,
       # Sweet Scent, Cycling Road, rods, Sudowoodo, and the badge checks.
       - name: Field moves (VBA-M)
-        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/field_moves.py fly flash strength rocksmash whirlpool waterfall headbutt escape sweetscent bike rods sudowoodo
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/field_moves.py fly flyregion flash strength rocksmash whirlpool waterfall headbutt escape sweetscent bike rods sudowoodo
 
       - name: Surf on a few kinds of water (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/field_moves.py surf MAP_ROUTE32 MAP_CIANWOOD_CITY MAP_ROUTE_19 MAP_UNION_CAVE_B1F
 
       - name: Fly, Cycling Road and Sudowoodo (mGBA)
-        run: python3 porting/playtest/regress/field_moves.py fly bike sudowoodo
+        run: python3 porting/playtest/regress/field_moves.py fly flyregion bike sudowoodo
 
       # Stepping onto the next map: the new tile art, colours and redrawn
       # squares must reach the screen in one frame, or the view flickers.
@@ -294,6 +294,18 @@ jobs:
 
       - name: Mom's purchases and trainer calls (mGBA)
         run: python3 porting/playtest/regress/mom_and_calls.py mom
+
+      # No Mart or Center may close a way Crystal has on foot (Route 10's
+      # Center once did): every outdoor map's walls against pokecrystal's,
+      # then the two tight spots walked with keys, door and Continue included.
+      - name: Ways past Marts and Centers match Crystal
+        run: POKECRYSTAL=.deps/pokecrystal python3 porting/crystal_art/tools/walk_audit.py
+
+      - name: Ways past the Route 10 and Route 32 Centers (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/center_paths.py
+
+      - name: Ways past the Route 10 and Route 32 Centers (mGBA)
+        run: python3 porting/playtest/regress/center_paths.py
 
       - name: Upload smoke test screenshots
         if: always()

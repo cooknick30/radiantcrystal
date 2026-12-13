@@ -63,9 +63,9 @@
 2BD 301 base
 2BE 291 base
 2BF 297 base
-2C0 298 base
-2C1 29A base
-2C2 295 rockd.d.d.d
+2C0 295 rockd.d.d.d
+2C1 298 base
+2C2 29A base
 2C3 29B base
 2C4 2A0 base
 2C5 2A1 base

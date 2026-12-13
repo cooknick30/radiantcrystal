@@ -620,6 +620,8 @@ FOOTPRINT = dict(template=[[0x2B1, 0x2B2, 0x2B2, 0x2B5],
                  # a tree a wing cuts in half: what is left of it becomes small trees
                  trees={0x29D}, bush=SMALL_TREE, grass_quad=0x295,
                  narrow='johto_mart_center.png',      # the four-square Center, for tight spots
+                 # a wing that takes a one-square way pushes the fence beside that way out of it
+                 fence=BOLLARD,
                  # what a wing may cover: ground, trees, a ledge's end, a bollard
                  allowed=(GRASSY | _KPATHS | _KDIRTY | {0x29D, 0x2AA, 0x290, 0x2A5}) - {0x292},
                  # as a last resort: a cliff, or the end of the building next door

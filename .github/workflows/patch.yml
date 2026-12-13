@@ -233,6 +233,15 @@ jobs:
       - name: Badge count up to 16 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/badge_count.py
 
+      # Vermilion's Snorlax wakes to the Poke Flute channel from every square it
+      # can be spoken to from (it slept on from its right and from below), is
+      # fought and stays gone after save + Continue.
+      - name: Snorlax and the Poke Flute channel (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/snorlax_flute.py
+
+      - name: Snorlax and the Poke Flute channel (mGBA)
+        run: python3 porting/playtest/regress/snorlax_flute.py
+
       # The man who teleports you home stays in the Indigo Plateau's Center
       # after the League (not Crystal): back on saves that hid him, kept by
       # save + Continue, YES lands in New Bark Town, the Hall of Fame keeps him.

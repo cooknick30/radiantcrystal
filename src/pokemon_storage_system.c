@@ -472,6 +472,8 @@ static void Cb2_ReturnToPSS(void);
 // Ids in the menu text table for the box menu's mode switch.
 #define MENU_TEXT_HELD_ITEMS 39
 #define MENU_TEXT_POKEMON 40
+#define MENU_TEXT_GIVE_ITEM 41
+#define MENU_TEXT_TAKE_ITEM 42
 static u8 GetCurrentBoxOption(void);
 static u8 HandleInput(void);
 static u8 sub_80CDC2C(void);
@@ -2680,6 +2682,7 @@ static void Cb_OnSelectedMon(u8 taskId)
             SetPSSCallback(Cb_GiveMovingItemToMon);
             break;
         case 16:
+        case MENU_TEXT_TAKE_ITEM:
             SetPSSCallback(Cb_ItemToBag);
             break;
         case 15:
@@ -2687,6 +2690,7 @@ static void Cb_OnSelectedMon(u8 taskId)
             SetPSSCallback(Cb_SwitchSelectedItem);
             break;
         case 14:
+        case MENU_TEXT_GIVE_ITEM:
             PlaySE(SE_SELECT);
             SetPSSCallback(Cb_GiveItemFromBag);
             break;
@@ -3137,6 +3141,19 @@ static void Cb_ItemToBag(u8 taskId)
         else
         {
             PlaySE(SE_SELECT);
+            if (sPSSData->boxOption != BOX_OPTION_MOVE_ITEMS)
+            {
+                // From the Pokémon screen's menu: no item icon to animate.
+                u16 none = ITEM_NONE;
+
+                if (sInPartyMenu)
+                    SetMonData(&gPlayerParty[GetBoxCursorPosition()], MON_DATA_HELD_ITEM, &none);
+                else
+                    SetCurrentBoxMonData(GetBoxCursorPosition(), MON_DATA_HELD_ITEM, &none);
+                PrintStorageActionText(PC_TEXT_PLACED_IN_BAG);
+                sPSSData->state = 2;
+                break;
+            }
             Item_TakeMons((sInPartyMenu != FALSE) ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetBoxCursorPosition());
             sPSSData->state = 1;
         }
@@ -5651,7 +5668,9 @@ static void sub_80CD36C(void)
     sIsMonBeingMoved = FALSE;
     sMovingMonOrigBoxId = 0;
     sMovingMonOrigBoxPos = 0;
-    sCanOnlyMove = TRUE;
+    // A on a Pokémon opens its menu (MOVE, SUMMARY, GIVE ITEM...).
+    // SELECT switches to the quick hand that picks up and puts down.
+    sCanOnlyMove = FALSE;
     sub_80CDC0C();
     sub_80CFC14();
     sPSSData->field_CD6 = 1;
@@ -7455,6 +7474,16 @@ static bool8 sub_80CFA84(void)
             SetMenuText(2);
         else
             SetMenuText(1);
+
+        // Held items without leaving the Pokémon screen: one entry, so the
+        // menu stays within its seven rows.
+        if (!sIsMonBeingMoved && sPSSData->cursorMonSpecies != SPECIES_EGG)
+        {
+            if (sPSSData->cursorMonItem == ITEM_NONE)
+                SetMenuText(MENU_TEXT_GIVE_ITEM);
+            else if (!ItemIsMail(sPSSData->cursorMonItem))
+                SetMenuText(MENU_TEXT_TAKE_ITEM);
+        }
     }
 
     SetMenuText(8);
@@ -7747,6 +7776,8 @@ static const u8 *const gUnknown_0857BA80[] =
     gPCText_Simple,
     gPCText_HeldItems,
     gPCText_Pokemon,
+    gPCText_GiveItem,
+    gPCText_TakeItem,
 };
 
 static void SetMenuText(u8 textId)

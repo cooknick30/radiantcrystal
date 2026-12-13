@@ -230,6 +230,11 @@ jobs:
       - name: Indigo Plateau teleport man stays (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/teleport_guy.py
 
+      # The PC opens one pick-up-and-place storage screen and stores 400 kinds
+      # of items (50 before) in the same save; older saves keep their items.
+      - name: PC storage screen and 400 item slots (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/pc_overhaul.py
+
       # A Pokemon hatched from a gift egg (Elm's Togepi egg) shows its whole
       # name, not "TOGEP" in the Japanese font, and the nickname question is
       # asked; YES and NO, the Odd Egg, save + Continue, and a save from
@@ -316,6 +321,7 @@ jobs:
             porting/playtest/out/smoke_*.png
             porting/playtest/out/qol_*.png
             porting/playtest/out/savecompat_*.png
+            porting/playtest/out/roamers_no_battle_*.png
           if-no-files-found: ignore
 
       - name: Summary

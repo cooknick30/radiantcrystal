@@ -536,26 +536,44 @@ void ClearItemSlots(struct ItemSlot *itemSlots, u8 itemCount)
     }
 }
 
+// The PC's item storage is two runs of slots in the save: Emerald's 50
+// (SaveBlock1.pcItems) and PC_ITEMS_EXTRA_COUNT more in the space of the other
+// players' secret bases, which this game never fills (no record mixing).
+// PC_ITEMS_TOTAL_COUNT is above the number of items in the game, so the PC
+// always has a slot for an item it does not hold yet.
+struct ItemSlot *GetPCItemSlot(u16 slot)
+{
+    if (slot < PC_ITEMS_COUNT)
+        return &gSaveBlock1Ptr->pcItems[slot];
+    return &((struct ItemSlot *)&gSaveBlock1Ptr->secretBases[1])[slot - PC_ITEMS_COUNT];
+}
+
+void ClearExtraPCItemSlots(void)
+{
+    // Whole secret bases, so nothing of an old save's (empty) bases is left.
+    memset(&gSaveBlock1Ptr->secretBases[1], 0, sizeof(struct SecretBase) * (SECRET_BASES_COUNT - 1));
+}
+
 static s32 FindFreePCItemSlot(void)
 {
-    s8 i;
+    u16 i;
 
-    for (i = 0; i < PC_ITEMS_COUNT; i++)
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; i++)
     {
-        if (gSaveBlock1Ptr->pcItems[i].itemId == ITEM_NONE)
+        if (GetPCItemSlot(i)->itemId == ITEM_NONE)
             return i;
     }
     return -1;
 }
 
-u8 CountUsedPCItemSlots(void)
+u16 CountUsedPCItemSlots(void)
 {
-    u8 usedSlots = 0;
-    u8 i;
+    u16 usedSlots = 0;
+    u16 i;
 
-    for (i = 0; i < PC_ITEMS_COUNT; i++)
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; i++)
     {
-        if (gSaveBlock1Ptr->pcItems[i].itemId != ITEM_NONE)
+        if (GetPCItemSlot(i)->itemId != ITEM_NONE)
             usedSlots++;
     }
     return usedSlots;
@@ -563,11 +581,13 @@ u8 CountUsedPCItemSlots(void)
 
 bool8 CheckPCHasItem(u16 itemId, u16 count)
 {
-    u8 i;
+    u16 i;
 
-    for (i = 0; i < PC_ITEMS_COUNT; i++)
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; i++)
     {
-        if (gSaveBlock1Ptr->pcItems[i].itemId == itemId && GetPCItemQuantity(&gSaveBlock1Ptr->pcItems[i].quantity) >= count)
+        struct ItemSlot *slot = GetPCItemSlot(i);
+
+        if (slot->itemId == itemId && GetPCItemQuantity(&slot->quantity) >= count)
             return TRUE;
     }
     return FALSE;
@@ -575,100 +595,125 @@ bool8 CheckPCHasItem(u16 itemId, u16 count)
 
 bool8 AddPCItem(u16 itemId, u16 count)
 {
-    u8 i;
-    s8 freeSlot;
-    u16 ownedCount;
-    struct ItemSlot *newItems;
+    u16 i;
+    s32 freeSlot;
+    u32 room = 0;
+    u32 left;
 
-    // Copy PC items
-    newItems = AllocZeroed(sizeof(gSaveBlock1Ptr->pcItems));
-    memcpy(newItems, gSaveBlock1Ptr->pcItems, sizeof(gSaveBlock1Ptr->pcItems));
+    if (itemId == ITEM_NONE)
+        return FALSE;
 
-    // Use any item slots that already contain this item
-    for (i = 0; i < PC_ITEMS_COUNT; i++)
+    // All or nothing: first see that every one of them fits.
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; i++)
     {
-        if (newItems[i].itemId == itemId)
+        struct ItemSlot *slot = GetPCItemSlot(i);
+
+        if (slot->itemId == itemId)
+            room += MAX_PC_ITEM_CAPACITY - GetPCItemQuantity(&slot->quantity);
+    }
+    freeSlot = FindFreePCItemSlot();
+    if (freeSlot != -1)
+        room += MAX_PC_ITEM_CAPACITY;
+    if (count > room)
+        return FALSE;
+
+    // Slots that already hold this item first, then a new one.
+    left = count;
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT && left != 0; i++)
+    {
+        struct ItemSlot *slot = GetPCItemSlot(i);
+
+        if (slot->itemId == itemId)
         {
-            ownedCount = GetPCItemQuantity(&newItems[i].quantity);
-            if (ownedCount + count <= MAX_PC_ITEM_CAPACITY)
-            {
-                SetPCItemQuantity(&newItems[i].quantity, ownedCount + count);
-                memcpy(gSaveBlock1Ptr->pcItems, newItems, sizeof(gSaveBlock1Ptr->pcItems));
-                Free(newItems);
-                return TRUE;
-            }
-            count += ownedCount - MAX_PC_ITEM_CAPACITY;
-            SetPCItemQuantity(&newItems[i].quantity, MAX_PC_ITEM_CAPACITY);
-            if (count == 0)
-            {
-                memcpy(gSaveBlock1Ptr->pcItems, newItems, sizeof(gSaveBlock1Ptr->pcItems));
-                Free(newItems);
-                return TRUE;
-            }
+            u32 owned = GetPCItemQuantity(&slot->quantity);
+            u32 add = MAX_PC_ITEM_CAPACITY - owned;
+
+            if (add > left)
+                add = left;
+            SetPCItemQuantity(&slot->quantity, owned + add);
+            left -= add;
         }
     }
-
-    // Put any remaining items into a new item slot.
-    if (count > 0)
+    if (left != 0)
     {
-        freeSlot = FindFreePCItemSlot();
-        if (freeSlot == -1)
-        {
-            Free(newItems);
-            return FALSE;
-        }
-        else
-        {
-            newItems[freeSlot].itemId = itemId;
-            SetPCItemQuantity(&newItems[freeSlot].quantity, count);
-        }
-    }
+        struct ItemSlot *slot = GetPCItemSlot(freeSlot);
 
-    // Copy items back to the PC
-    memcpy(gSaveBlock1Ptr->pcItems, newItems, sizeof(gSaveBlock1Ptr->pcItems));
-    Free(newItems);
+        slot->itemId = itemId;
+        SetPCItemQuantity(&slot->quantity, left);
+    }
     return TRUE;
 }
 
 void RemovePCItem(u16 itemId, u16 count)
 {
-    u32 i;
-    u16 quantity;
+    u16 i;
 
     if (itemId == ITEM_NONE)
         return;
 
-    for (i = 0; i < PC_ITEMS_COUNT; i++)
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; i++)
     {
-        if (gSaveBlock1Ptr->pcItems[i].itemId == itemId)
-            break;
-    }
+        struct ItemSlot *slot = GetPCItemSlot(i);
 
-    if (i != PC_ITEMS_COUNT)
-    {
-        quantity = GetPCItemQuantity(&gSaveBlock1Ptr->pcItems[i].quantity) - count;
-        SetPCItemQuantity(&gSaveBlock1Ptr->pcItems[i].quantity, quantity);
-        if (quantity == 0)
-            gSaveBlock1Ptr->pcItems[i].itemId = ITEM_NONE;
+        if (slot->itemId == itemId)
+        {
+            u16 quantity = GetPCItemQuantity(&slot->quantity);
+
+            if (quantity < count)
+                quantity = 0;
+            else
+                quantity -= count;
+            SetPCItemQuantity(&slot->quantity, quantity);
+            if (quantity == 0)
+                slot->itemId = ITEM_NONE;
+            return;
+        }
     }
 }
 
+// Closes the gaps, keeping the order.
 void CompactPCItems(void)
 {
     u16 i;
-    u16 j;
+    u16 to = 0;
 
-    for (i = 0; i < PC_ITEMS_COUNT - 1; i++)
+    for (i = 0; i < PC_ITEMS_TOTAL_COUNT; i++)
     {
-        for (j = i + 1; j < PC_ITEMS_COUNT; j++)
+        struct ItemSlot *slot = GetPCItemSlot(i);
+
+        if (slot->itemId != ITEM_NONE)
         {
-            if (gSaveBlock1Ptr->pcItems[i].itemId == 0)
+            if (to != i)
             {
-                struct ItemSlot temp = gSaveBlock1Ptr->pcItems[i];
-                gSaveBlock1Ptr->pcItems[i] = gSaveBlock1Ptr->pcItems[j];
-                gSaveBlock1Ptr->pcItems[j] = temp;
+                *GetPCItemSlot(to) = *slot;
+                slot->itemId = ITEM_NONE;
+                SetPCItemQuantity(&slot->quantity, 0);
             }
+            to++;
         }
+    }
+}
+
+// MoveItemSlotInList for the PC's slots (see GetPCItemSlot).
+void MovePCItemSlot(u16 from, u16 to)
+{
+    if (from != to)
+    {
+        s32 i;
+        struct ItemSlot moved = *GetPCItemSlot(from);
+
+        if (to > from)
+        {
+            to--;
+            for (i = from; i < to; i++)
+                *GetPCItemSlot(i) = *GetPCItemSlot(i + 1);
+        }
+        else
+        {
+            for (i = from; i > to; i--)
+                *GetPCItemSlot(i) = *GetPCItemSlot(i - 1);
+        }
+        *GetPCItemSlot(to) = moved;
     }
 }
 

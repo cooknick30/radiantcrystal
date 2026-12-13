@@ -31,7 +31,8 @@ HallOfFameEnterScript::
 	setvar VAR_RESULT, 2
 	@ TODO: special HealMachineAnim
 	setflag FLAG_BEAT_ELITE_FOUR
-	setflag FLAG_TELEPORT_GUY
+	@ Crystal sets FLAG_TELEPORT_GUY here and the man who teleports you home leaves
+	@ the Plateau's Center for good. Radiant Crystal keeps him (Nick's choice).
 	setflag FLAG_RIVAL_SPROUT_TOWER
 	clearflag FLAG_RED_IN_MT_SILVER
 	setflag FLAG_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME

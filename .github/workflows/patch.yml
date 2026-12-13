@@ -233,6 +233,12 @@ jobs:
       - name: Snorlax and the Poke Flute channel (mGBA)
         run: python3 porting/playtest/regress/snorlax_flute.py
 
+      # The man who teleports you home stays in the Indigo Plateau's Center
+      # after the League (not Crystal): back on saves that hid him, kept by
+      # save + Continue, YES lands in New Bark Town, the Hall of Fame keeps him.
+      - name: Indigo Plateau teleport man stays (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/teleport_guy.py
+
       # A Pokemon hatched from a gift egg (Elm's Togepi egg) shows its whole
       # name, not "TOGEP" in the Japanese font, and the nickname question is
       # asked; YES and NO, the Odd Egg, save + Continue, and a save from

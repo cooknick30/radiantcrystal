@@ -2210,6 +2210,8 @@ extern const u8 gPCText_Mark[];
 extern const u8 gPCText_Jump[];
 extern const u8 gPCText_Wallpaper[];
 extern const u8 gPCText_Name[];
+extern const u8 gPCText_HeldItems[];
+extern const u8 gPCText_Pokemon[];
 extern const u8 gPCText_Take[];
 extern const u8 gPCText_Give[];
 extern const u8 gPCText_Give[];

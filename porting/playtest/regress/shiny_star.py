@@ -110,7 +110,10 @@ def load_stub(e):
 def call(e, entry, mode, slot, species=0, level=30, shiny=0):
     e.w(PARAM, struct.pack('<7I', mode, slot, species, level, shiny, 0, 0))
     run_script(e, '\tcallnative 0x%x\n\treleaseall\n\tend\n' % entry)
-    for _ in range(4000):
+    # Mode 0 rolls until the game's own 1 in 500 comes up, about 4.3 frames a
+    # try: 8,000 frames covered only 1,850 tries, which one run in forty
+    # exceeds ("stub did not run" in CI). Wait for the stub's whole loop.
+    for _ in range(50000 if mode == 0 else 4000):
         e.f(2)
         if e.r32(PARAM + 20) and not e.r8(e.sym['sScriptContext2Enabled']):
             break

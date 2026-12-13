@@ -187,7 +187,12 @@ def scene(e):
 def ready(e):
     """A post-League save with the beasts released by the scene's own special."""
     K.base(e)
-    script(e, '\tsetflag FLAG_RELEASED_THE_BEASTS\n\tspecial InitRoamer\n')
+    # Route 37's trainers are beaten: Psychic Greg stands there at night only
+    # and stops whoever walks in the grass in front of him. VBA-M reads the
+    # host's clock, so the grass parts failed in CI whenever a run fell in
+    # the game's night (no wild battle, 40 minutes of retries).
+    script(e, '\tsetflag FLAG_RELEASED_THE_BEASTS\n\tspecial InitRoamer\n'
+              '\tsettrainerflag TRAINER_PSYCHIC_GREG\n\tsettrainerflag TRAINER_TWINS_ANNANDANNE_1\n\tsettrainerflag TRAINER_TWINS_ANNANDANNE_2\n')
     e.f(20)
 
 
@@ -327,6 +332,15 @@ def meet(e, state, want=None, tries=400):
             e.f(18, 'LEFT' if s % 2 == 0 else 'RIGHT')
             if e.cb2() != e.sym['CB2_Overworld'] or e.r32('gBattleTypeFlags'):
                 break
+        else:
+            # No wild battle in 400 steps of grass: the player is not walking
+            # (seen in CI on VBA-M, twice, 40 minutes of retries each time).
+            # Say what holds the player and stop instead.
+            stuck = os.path.join(OUT, 'roamers_no_battle_%s.png' % EMU)
+            e.shot(stuck)
+            print('no wild battle from %s: at %s on %s, script lock %d, see %s' % (
+                os.path.basename(state), pos(e), map_name(e), e.r8(e.sym['sScriptContext2Enabled']), stuck), flush=True)
+            return None, None, 0
         e.f(2)
         m = decode_mon(e.r('gEnemyParty', 100))
         tf = e.r32('gBattleTypeFlags')
@@ -420,8 +434,7 @@ def fight(e, name, catch=False):
 
 def battle(e):
     # a weak party first: Raikou is hurt, then runs
-    K.base(e)
-    script(e, '\tsetflag FLAG_RELEASED_THE_BEASTS\n\tspecial InitRoamer\n')
+    ready(e)        # beasts loose, Route 37's trainers beaten
     party = e.sym['gPlayerParty']
     e.w(e.sym['gPlayerPartyCount'], bytes([0]))
     e.w(party, bytes(600))
@@ -464,14 +477,23 @@ def battle(e):
     check('after Continue: same HP, IVs and personality, still roaming',
           (r2[0]['hp'], r2[0]['ivs'], r2[0]['pers'], active, gen & 1) == (hurt, first['ivs'], first['pers'], 3, 1), (r2[0], active, gen))
     # met again with the same HP; a strong Pokemon now knocks it out
+    idle(e)
     script(e, '\tgivemon SPECIES_MEWTWO, 100, ITEM_NONE\n')
     e.f(30)
+    idle(e)
     raw = e.r(party, 200)
     e.w(party, raw[100:200] + raw[0:100])
-    x2, y2 = pos(e)
+    # Back onto the grass square the first walk started from: the first
+    # battle leaves the player wherever its last step ended, and from some of
+    # those squares meet()'s left-right walk drifts off the grass and finds no
+    # battle for half an hour (CI once sat in this step until it was stopped).
+    warp(e, GRASS[0], x, y)
+    idle(e)
     put(e, 0, 37)
     put(e, 1, 37)
     st2 = os.path.join(OUT, 'roamers_battle2_%s.ss' % EMU)
+    check('nothing holds the player before Raikou is looked for again', idle(e) and e.r8(e.sym['gPlayerPartyCount']) == 2,
+          (busy(e), e.r8(e.sym['gPlayerPartyCount'])))
     e.ss(st2)
     name, m, tf = meet(e, st2, 'RAIKOU')
     check('Raikou met again: the HP it ran away with, the same IVs',

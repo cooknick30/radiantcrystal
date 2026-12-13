@@ -363,6 +363,7 @@ enum
     SCREEN_CHANGE_SUMMARY_SCREEN,
     SCREEN_CHANGE_NAME_BOX,
     SCREEN_CHANGE_ITEM_FROM_BAG,
+    SCREEN_CHANGE_SWITCH_MODE,
 };
 
 enum
@@ -448,7 +449,6 @@ enum
 static u32 gUnknown_03000F78[98];
 
 // EWRAM DATA
-EWRAM_DATA static u8 sPreviousBoxOption = 0;
 EWRAM_DATA static struct UnkPSSStruct_2002370 *sBoxSelectionPopupSpriteManager = NULL;
 EWRAM_DATA static struct PokemonStorageSystemData *sPSSData = NULL;
 EWRAM_DATA static bool8 sInPartyMenu = 0;
@@ -466,8 +466,12 @@ EWRAM_DATA static u8 sMovingMonOrigBoxPos = 0;
 EWRAM_DATA static bool8 sCanOnlyMove = 0;
 
 // This file's functions.
-static void CreatePCMenu(u8 whichMenu, s16 *windowIdPtr);
 static void Cb2_EnterPSS(u8 boxOption);
+static void Cb2_ReturnToPSS(void);
+
+// Ids in the menu text table for the box menu's mode switch.
+#define MENU_TEXT_HELD_ITEMS 39
+#define MENU_TEXT_POKEMON 40
 static u8 GetCurrentBoxOption(void);
 static u8 HandleInput(void);
 static u8 sub_80CDC2C(void);
@@ -718,26 +722,6 @@ static void sub_80D2B88(struct UnkStruct_2000028 *unkStruct);
 static void sub_80D2C1C(struct UnkStruct_2000028 *unkStruct);
 
 // static const rom data
-static const struct PSS_MenuStringPtrs gUnknown_085716C0[] =
-{
-    {gText_WithdrawPokemon, gText_WithdrawMonDescription},
-    {gText_DepositPokemon, gText_DepositMonDescription},
-    {gText_MovePokemon, gText_MoveMonDescription},
-    {gText_MoveItems, gText_MoveItemsDescription},
-    {gText_SeeYa, gText_SeeYaDescription}
-};
-
-static const struct WindowTemplate gUnknown_085716E8 =
-{
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 17,
-    .height = 10,
-    .paletteNum = 15,
-    .baseBlock = 0x1,
-};
-
 static const union AnimCmd sSpriteAnim_85716F0[] =
 {
     ANIMCMD_FRAME(0, 5),
@@ -1729,152 +1713,29 @@ static void sub_80C71A4(u16 *dest, u16 dest_left, u16 dest_top, u16 width, u16 h
         Dma3FillLarge16_(0, dest, width);
 }
 
-static void Task_PokemonStorageSystemPC(u8 taskId)
+// The PC opens one storage screen: pick a Pokemon up and put it down anywhere
+// in the party or the boxes (Emerald's MOVE POKEMON; its WITHDRAW, DEPOSIT and
+// option menu are gone). Held items are a switch on the box's own menu.
+static void Task_OpenPokemonStorage(u8 taskId)
 {
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->data[0])
+    if (!gPaletteFade.active)
     {
-    case 0:
-        CreatePCMenu(task->data[1], &task->data[15]);
-        LoadMessageBoxAndBorderGfx();
-        DrawDialogueFrame(0, 0);
-        FillWindowPixelBuffer(0, PIXEL_FILL(1));
-        AddTextPrinterParameterized2(0, 2, gUnknown_085716C0[task->data[1]].desc, TEXT_SPEED_FF, NULL, 2, 1, 3);
-        CopyWindowToVram(0, 3);
-        CopyWindowToVram(task->data[15], 3);
-        task->data[0]++;
-        break;
-    case 1:
-        if (IsWeatherNotFadingIn())
-        {
-            task->data[0]++;
-        }
-        break;
-    case 2:
-        task->data[2] = Menu_ProcessInput();
-        switch(task->data[2])
-        {
-        case MENU_NOTHING_CHOSEN:
-            task->data[3] = task->data[1];
-            if (JOY_NEW(DPAD_UP) && --task->data[3] < 0)
-                task->data[3] = 4;
-
-            if (JOY_NEW(DPAD_DOWN) && ++task->data[3] > 4)
-                task->data[3] = 0;
-            if (task->data[1] != task->data[3])
-            {
-                task->data[1] = task->data[3];
-                FillWindowPixelBuffer(0, PIXEL_FILL(1));
-                AddTextPrinterParameterized2(0, 2, gUnknown_085716C0[task->data[1]].desc, 0, NULL, 2, 1, 3);
-            }
-            break;
-        case MENU_B_PRESSED:
-        case  4:
-            ClearStdWindowAndFrame(task->data[15], TRUE);
-            ScriptContext2_Disable();
-            EnableBothScriptContexts();
-            RemoveWindow(task->data[15]);
-            DestroyTask(taskId);
-            break;
-        default:
-            if (task->data[2] == 0 && CountPartyMons() == PARTY_SIZE)
-            {
-                FillWindowPixelBuffer(0, PIXEL_FILL(1));
-                AddTextPrinterParameterized2(0, 2, gText_PartyFull, 0, NULL, 2, 1, 3);
-                task->data[0] = 3;
-            }
-            else if (task->data[2] == 1 && CountPartyMons() == 1)
-            {
-                FillWindowPixelBuffer(0, PIXEL_FILL(1));
-                AddTextPrinterParameterized2(0, 2, gText_JustOnePkmn, 0, NULL, 2, 1, 3);
-                task->data[0] = 3;
-            }
-            else
-            {
-                FadeScreen(FADE_TO_BLACK, 0);
-                task->data[0] = 4;
-            }
-            break;
-        }
-        break;
-    case 3:
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-        {
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0, 2, gUnknown_085716C0[task->data[1]].desc, 0, NULL, 2, 1, 3);
-            task->data[0] = 2;
-        }
-        else if (JOY_NEW(DPAD_UP))
-        {
-            if (--task->data[1] < 0)
-                task->data[1] = 4;
-            Menu_MoveCursor(-1);
-            task->data[1] = Menu_GetCursorPos();
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0, 2, gUnknown_085716C0[task->data[1]].desc, 0, NULL, 2, 1, 3);
-            task->data[0] = 2;
-        }
-        else if (JOY_NEW(DPAD_DOWN))
-        {
-            if (++task->data[1] > 3)
-                task->data[1] = 0;
-            Menu_MoveCursor(1);
-            task->data[1] = Menu_GetCursorPos();
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0, 2, gUnknown_085716C0[task->data[1]].desc, 0, NULL, 2, 1, 3);
-            task->data[0] = 2;
-        }
-        break;
-    case 4:
-        if (!gPaletteFade.active)
-        {
-            CleanupOverworldWindowsAndTilemaps();
-            Cb2_EnterPSS(task->data[2]);
-            RemoveWindow(task->data[15]);
-            DestroyTask(taskId);
-        }
-        break;
+        CleanupOverworldWindowsAndTilemaps();
+        DestroyTask(taskId);
+        Cb2_EnterPSS(BOX_OPTION_MOVE_MONS);
     }
 }
 
 void ShowPokemonStorageSystemPC(void)
 {
-    u8 taskId = CreateTask(Task_PokemonStorageSystemPC, 80);
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = 0;
     ScriptContext2_Enable();
-}
-
-static void FieldCb_ReturnToPcMenu(void)
-{
-    u8 taskId;
-    MainCallback vblankCb = gMain.vblankCallback;
-
-    SetVBlankCallback(NULL);
-    taskId = CreateTask(Task_PokemonStorageSystemPC, 80);
-    gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = sPreviousBoxOption;
-    Task_PokemonStorageSystemPC(taskId);
-    SetVBlankCallback(vblankCb);
-    FadeInFromBlack();
-}
-
-static void CreatePCMenu(u8 whichMenu, s16 *windowIdPtr)
-{
-    s16 windowId;
-    windowId = AddWindow(&gUnknown_085716E8);
-
-    DrawStdWindowFrame(windowId, FALSE);
-    PrintTextArray(windowId, 2, GetMenuCursorDimensionByFont(1, 0), 1, 16, ARRAY_COUNT(gUnknown_085716C0), (void *)gUnknown_085716C0);
-    InitMenuInUpperLeftCornerPlaySoundWhenAPressed(windowId, 2, 0, 1, 16, ARRAY_COUNT(gUnknown_085716C0), whichMenu);
-    *windowIdPtr = windowId;
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_OpenPokemonStorage, 80);
 }
 
 static void Cb2_ExitPSS(void)
 {
-    sPreviousBoxOption = GetCurrentBoxOption();
-    gFieldCallback = FieldCb_ReturnToPcMenu;
+    gFieldCallback = FieldCB_ContinueScript;
     SetMainCallback2(CB2_ReturnToField);
 }
 
@@ -3535,6 +3396,25 @@ static void Cb_HandleBoxOptions(u8 taskId)
             ClearBottomWindow();
             SetPSSCallback(Cb_JumpBox);
             break;
+        case MENU_TEXT_HELD_ITEMS:
+        case MENU_TEXT_POKEMON:
+            PlaySE(SE_SELECT);
+            BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
+            sPSSData->state++;
+            break;
+        }
+        break;
+    case 3:
+        // The same screen again in the other mode, cursor and box kept.
+        if (!UpdatePaletteFade())
+        {
+            if (sPSSData->boxOption == BOX_OPTION_MOVE_ITEMS)
+                sCurrentBoxOption = BOX_OPTION_MOVE_MONS;
+            else
+                sCurrentBoxOption = BOX_OPTION_MOVE_ITEMS;
+            sWhichToReshow = 3;
+            sPSSData->screenChangeType = SCREEN_CHANGE_SWITCH_MODE;
+            SetPSSCallback(Cb_ChangeScreen);
         }
         break;
     }
@@ -3885,6 +3765,10 @@ static void Cb_ChangeScreen(u8 taskId)
     case SCREEN_CHANGE_ITEM_FROM_BAG:
         FreePSSData();
         GoToBagMenu(ITEMMENULOCATION_PCBOX, 0, Cb2_ReturnToPSS);
+        break;
+    case SCREEN_CHANGE_SWITCH_MODE:
+        FreePSSData();
+        SetMainCallback2(Cb2_ReturnToPSS);
         break;
     }
 
@@ -5767,7 +5651,7 @@ static void sub_80CD36C(void)
     sIsMonBeingMoved = FALSE;
     sMovingMonOrigBoxId = 0;
     sMovingMonOrigBoxPos = 0;
-    sCanOnlyMove = FALSE;
+    sCanOnlyMove = TRUE;
     sub_80CDC0C();
     sub_80CFC14();
     sPSSData->field_CD6 = 1;
@@ -7511,6 +7395,8 @@ static void AddBoxMenu(void)
     SetMenuText(9);
     SetMenuText(10);
     SetMenuText(11);
+    if (!IsMonBeingMoved() && !IsActiveItemMoving())
+        SetMenuText(sPSSData->boxOption == BOX_OPTION_MOVE_ITEMS ? MENU_TEXT_POKEMON : MENU_TEXT_HELD_ITEMS);
     SetMenuText(0);
 }
 
@@ -7859,6 +7745,8 @@ static const u8 *const gUnknown_0857BA80[] =
     gPCText_Pokecenter,
     gPCText_Machine,
     gPCText_Simple,
+    gPCText_HeldItems,
+    gPCText_Pokemon,
 };
 
 static void SetMenuText(u8 textId)

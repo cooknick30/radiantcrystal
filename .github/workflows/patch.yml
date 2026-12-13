@@ -219,16 +219,39 @@ jobs:
       - name: Golem helps on the slot machine (mGBA)
         run: python3 porting/playtest/regress/slots_golem.py
 
+      # Red's house and Copycat's house on the player's house's rooms: in by
+      # the door, people and signs, solid furniture, stairs, save + Continue on
+      # each floor, and Copycat's doll for the Pass.
+      - name: Red's and Copycat's houses (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/kanto_house.py
+
+      - name: Red's and Copycat's houses (mGBA)
+        run: python3 porting/playtest/regress/kanto_house.py
+
       # The badge count on the save window and the Continue screen counts both
       # regions' badges (it stopped at 8); the badges are kept by save + Continue.
       - name: Badge count up to 16 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/badge_count.py
+
+      # Vermilion's Snorlax wakes to the Poke Flute channel from every square it
+      # can be spoken to from (it slept on from its right and from below), is
+      # fought and stays gone after save + Continue.
+      - name: Snorlax and the Poke Flute channel (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/snorlax_flute.py
+
+      - name: Snorlax and the Poke Flute channel (mGBA)
+        run: python3 porting/playtest/regress/snorlax_flute.py
 
       # The man who teleports you home stays in the Indigo Plateau's Center
       # after the League (not Crystal): back on saves that hid him, kept by
       # save + Continue, YES lands in New Bark Town, the Hall of Fame keeps him.
       - name: Indigo Plateau teleport man stays (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/teleport_guy.py
+
+      # The PC opens one pick-up-and-place storage screen and stores 400 kinds
+      # of items (50 before) in the same save; older saves keep their items.
+      - name: PC storage screen and 400 item slots (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/pc_overhaul.py
 
       # A Pokemon hatched from a gift egg (Elm's Togepi egg) shows its whole
       # name, not "TOGEP" in the Japanese font, and the nickname question is
@@ -316,6 +339,7 @@ jobs:
             porting/playtest/out/smoke_*.png
             porting/playtest/out/qol_*.png
             porting/playtest/out/savecompat_*.png
+            porting/playtest/out/roamers_no_battle_*.png
           if-no-files-found: ignore
 
       - name: Summary

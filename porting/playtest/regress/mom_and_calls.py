@@ -210,8 +210,11 @@ def trainers(e):
     check('20 minutes of play end the wait (a call, or the next wait of 10)',
           bool(t) or state(e)['cycle'] == 1, (t, state(e)))
 
-    found = None
-    for i in range(60):
+    # The call that ends the first wait can already be the one about the
+    # item: later calls then only say he still has it, and looking at those
+    # alone missed it (CI failed on this once).
+    found = t if t and 'found something' in ' '.join(t) else None
+    for i in range(0 if found else 60):
         t = next_call(e)
         if not t:
             break

@@ -405,27 +405,15 @@ u16 Crystal_RegisterCellNum(void)
 }
 
 // special SnorlaxAwake (engine/events/specials.asm): TRUE if the Poké Flute channel is
-// playing (the Pokégear radio keeps its music after the Pokégear closes) and the player
-// stands next to Vermilion's Snorlax.
+// playing (the Pokégear radio keeps its music after the Pokégear closes).
+// Crystal also asks for one of five squares beside its two-by-two Snorlax. Here
+// Snorlax stands on one square, so two of the squares it can be spoken to from
+// (its right and below it, the only ones on the Route 11 side) were not in that
+// list and it slept on. Its script only runs for a player who faces it from the
+// next square, so the music is the whole test.
 u16 Crystal_SnorlaxAwake(void)
 {
-    static const s8 sProximityCoords[][2] = {
-        {33, 8}, // left
-        {34, 10}, // below
-        {35, 10}, // below
-        {36, 8}, // right
-        {36, 9}, // right
-    };
-    u32 i;
-
-    if (GetCurrentMapMusic() != MUS_POKE_FLUTE_RADIO)
-        return FALSE;
-    for (i = 0; i < ARRAY_COUNT(sProximityCoords); i++)
-    {
-        if (gSaveBlock1Ptr->pos.x == sProximityCoords[i][0] && gSaveBlock1Ptr->pos.y == sProximityCoords[i][1])
-            return TRUE;
-    }
-    return FALSE;
+    return GetCurrentMapMusic() == MUS_POKE_FLUTE_RADIO;
 }
 
 // ---- Specials for events a Crystal guide sends the player to ----------------

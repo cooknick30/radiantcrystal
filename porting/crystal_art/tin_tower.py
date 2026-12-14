@@ -1,27 +1,30 @@
 #!/usr/bin/env python3
-"""Tin Tower's nine floors in the pagoda art Sprout Tower uses.
+"""Tin Tower's nine floors and its roof, and the Burned Tower's 1F.
 
-CrystalDust drew the pieces (the Tin Tower's stone statues, the red mats, the
-screens) but never the rooms. So the floors stay Crystal's own, square for
-square: every square keeps its collision and its behaviour (stairs, warp
-mats, the ledges to hop over), and only what it is drawn with changes.
+The floors stay Crystal's own, square for square: every square keeps its
+collision and its behaviour (stairs, warp squares, the ledges to hop over),
+and only what it is drawn with changes.
 
-How a square is drawn (plan()):
-- a wall one square thick is a row of posts, as in Sprout Tower; a thicker
-  block of wall is the dark lattice CrystalDust shows where a floor is open
-  to the beams below;
-- the wall at the top of a floor is the pagoda's wooden wall;
-- the pillar in the middle is the pagoda's pillar (it sways, see
-  johto_tower.sway);
-- stairs up are a flight of steps, stairs down the ladder hole; a warp mat is
-  the red cushion; a ledge is a step drawn on its low side.
+Tin Tower (inside and roof) is drawn by tin_tower_art.py, in the way FireRed
+draws a building: walls are blocks with a pale top and a red front face, the
+floor is polished planks, the pillar in the middle a red shaft that sways,
+and the roof a tiled roof under the open sky with a railed deck on its ridge.
+That art is made by this repository's own code; nothing is read from another
+game for it.
+
+The Burned Tower's 1F is still drawn with the pagoda pieces of CrystalDust
+(how a square is drawn: plan()), darkened by scorch(), with rubble from
+FireRed's Pokemon Mansion.
 
 The plans are this game's Crystal layouts as they were before this tool
-(tower_plans/*.bin, metatile numbers of crystal_tower_cave, which rebuild.py
-keeps frozen). Run after changing anything here:
+(tower_plans/*.bin, metatile numbers of crystal_tower_cave, and of
+crystal_tower_out_g15 for the roof; rebuild.py keeps both frozen). Run after
+changing anything here:
 
-    python3 porting/crystal_art/tin_tower.py --crystaldust ../CrystalDust
+    python3 porting/crystal_art/tin_tower.py --crystaldust ../CrystalDust --firered ../pokefirered
     rm -f build/*/data/maps.o build/*/data/tilesets.o && make
+
+(--only tin builds Tin Tower alone and needs neither checkout.)
 """
 import argparse
 import json
@@ -36,23 +39,28 @@ import gba  # noqa: E402
 import frlg_floors as ff  # noqa: E402
 import frlg_pokecenter as pc  # noqa: E402
 import emerald_floors as ef  # noqa: E402
+import tin_tower_art as art  # noqa: E402
 
 OLD = 'crystal_tower_cave'           # the tileset the plans' numbers belong to
 # Each tower's tileset and floors. pins: metatile numbers its map scripts set
 # with setmetatile, kept as Crystal's tileset had them (art key, behaviour).
 # tint: what the fire did to the Burned Tower's wood (see scorch()).
 TOWERS = {
-    'tin': dict(tileset='cd_pagoda_tin', camel='CdPagodaTin', after='CdPagodaTower',
+    'tin': dict(tileset='johto_tin_tower', camel='JohtoTinTower', after='CdPagodaTower', drawn=True,
                 floors=['TinTower%dF' % n for n in range(1, 10)], tint=False,
                 # TinTower1F hides the stairs to 2F until the player holds the Rainbow Wing
                 pins={640: ('black', 'MB_NORMAL'), 641: ('floor', 'MB_NORMAL'), 642: ('hole', 'MB_LADDER'),
                       643: ('steps', 'MB_LADDER')}),
-    'burned': dict(tileset='cd_pagoda_burned', camel='CdPagodaBurned', after='CdPagodaTin',
+    'roof': dict(tileset='johto_tin_tower_roof', camel='JohtoTinTowerRoof', after='JohtoTinTower', drawn=True,
+                 floors=['TinTowerRoof'], tint=False, old='crystal_tower_out_g15', pins={}),
+    'burned': dict(tileset='cd_pagoda_burned', camel='CdPagodaBurned', after='CdPagodaTower',
                    floors=['BurnedTower1F'], tint=True,
                    # BurnedTower1F covers the hole with rubble until the rival's battle, and
                    # the ladder with floor until the beasts are released
                    pins={640: ('black', 'MB_NORMAL'), 641: ('floor', 'MB_NORMAL'), 671: ('rubble', 'MB_NORMAL')}),
 }
+# how far the drawn pillar's upper and lower half lean in each of johto_tower.PILLAR_FRAMES' frames
+SWAY = ((0, 0), (1, 0), (1, 1), (2, 1), (-1, 0))
 
 # what the plans' metatiles are (crystal_tower_cave); the rest is wall where
 # solid and floor where not
@@ -281,6 +289,111 @@ class Tower(ef.CrystalDust):
         return {'width': lay['width'], 'height': lay['height']}, grid, [[black | 0x400] * 2] * 2
 
 
+def kinds(g):
+    """{(x, y): kind} of a Crystal floor, and the top left squares of its pillars."""
+    h, w = len(g), len(g[0])
+    K = {}
+    for y in range(h):
+        for x in range(w):
+            i = g[y][x] & 0x3FF
+            K[(x, y)] = 'void' if i in VOID else CLASS.get(i) or ('wall' if (g[y][x] >> 10) & 3 else 'floor')
+    pillars = [(x, y - 2) for y in range(2, h) for x in range(w - 1)
+               if g[y][x] & 0x3FF in BEAM and g[y][x + 1] & 0x3FF in BEAM
+               and all(K[(x + a, y - b)] == 'wall' for a in (0, 1) for b in (1, 2))]
+    return K, pillars
+
+
+def roof_kinds(g):
+    """The roof's squares for tin_tower_art.roof (numbers of crystal_tower_out_g15)."""
+    K = {}
+    mid = len(g[0]) // 2
+    for y, row in enumerate(g):
+        for x, v in enumerate(row):
+            i = v & 0x3FF
+            if i == 0x280:
+                K[(x, y)] = 'sky'
+            elif not (v >> 10) & 3:
+                K[(x, y)] = 'down' if i == 0x282 else 'deck'
+            else:
+                K[(x, y)] = 'left' if x < mid - 2 else 'right' if x > mid - 1 else 'ridge'
+    return K
+
+
+class Drawn:
+    """Tin Tower in tin_tower_art's own art: each floor is drawn whole and cut
+    into squares, which keep the behaviour the square had in Crystal's plan."""
+
+    def __init__(self, repo, ours, tower):
+        self.repo, self.slot, self.back = repo, {}, {}
+        self.roof = tower['floors'] == ['TinTowerRoof']
+        self.shift = (0, 0)         # how far the pillar leans (the sway's frames)
+        self.name_of = {}
+        for name, n in sorted(ours.items()):
+            self.name_of.setdefault(n, name)
+        self.old_attr = ff.u(os.path.join(repo, 'data/tilesets/secondary', tower.get('old', OLD),
+                                          'metatile_attributes.bin'), 'H')
+        self.layouts = {l['id']: l for l in json.load(open(os.path.join(repo, 'data/layouts/layouts.json')))['layouts']
+                        if l}
+        plain = art.inside({(0, 0): 'floor'}, 1, 1)
+        named = {'black': Image.new('RGBA', (16, 16), (0, 0, 0, 255)), 'floor': plain,
+                 'hole': art.inside({(0, 0): 'down'}, 1, 1), 'steps': art.inside({(0, 0): 'up'}, 1, 1)}
+        self.black = ('img', named['black'].tobytes())
+        for n, (name, behaviour) in sorted(tower['pins'].items()):
+            assert ff.NPM + len(self.slot) == n
+            assert self.piece(('img', named[name].tobytes()), behaviour) == n
+
+    def piece(self, key, behaviour):
+        """The number of the metatile that draws key and behaves as told."""
+        k = ('piece', key, behaviour)
+        if k not in self.slot:
+            self.slot[k] = ff.NPM + len(self.slot)
+            self.back[self.slot[k]] = k
+        return self.slot[k]
+
+    def metatile(self, n):
+        _, key, behaviour = self.back[n]
+        if key[0] == 'pillar':      # ('pillar', column, row, the floor under it)
+            im = Image.frombytes('RGBA', (16, 16), key[3])
+            im.alpha_composite(art.pillar(self.shift).crop((key[1] * 16, key[2] * 16, key[1] * 16 + 16, key[2] * 16 + 16)))
+        else:
+            im = Image.frombytes('RGBA', (16, 16), key[1])
+        return (im, None), behaviour, 1
+
+    def layout(self, name):
+        m = json.load(open(os.path.join(self.repo, 'data/maps', name, 'map.json')))
+        lay = self.layouts[m['layout']]
+        w, h = lay['width'], lay['height']
+        g = read_plan(os.path.join(HERE, 'tower_plans', name + '.bin'), w)
+        assert len(g) == h
+        on_pillar = {}
+        if self.roof:
+            im = art.roof(roof_kinds(g), w, h)
+            sky = Image.new('RGBA', (16, 16), art.SKY[0] + (255,))      # open sky all round
+            edge = (g[0][0] & 0xFC00) | self.piece(('img', sky.tobytes()), self.name_of[0])
+        else:
+            K, pillars = kinds(g)
+            on_pillar = {(x + a, y + b): (a, b) for x, y in pillars for a in (0, 1) for b in (0, 1, 2)}
+            im = art.inside(K, w, h, on_pillar)
+            edge = self.piece(self.black, self.name_of[0]) | 0x400
+        grid = []
+        for y, row in enumerate(g):
+            out = []
+            for x, v in enumerate(row):
+                sq = im.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).tobytes()
+                key = ('pillar',) + on_pillar[(x, y)] + (sq,) if (x, y) in on_pillar else ('img', sq)
+                out.append((v & 0xFC00) | self.piece(key, self.name_of[self.old_attr[(v & 0x3FF) - ff.NPM] & 0x1FF]))
+            grid.append(out)
+        return {'width': w, 'height': h}, grid, [[edge] * 2] * 2
+
+    def frames(self):
+        """Every metatile in each of the sway's frames (johto_tower.sway)."""
+        out = []
+        for self.shift in SWAY:
+            out.append({n: self.metatile(n)[0] for n in self.back})
+        self.shift = (0, 0)
+        return out
+
+
 def scorch(im):
     """Burnt wood: every colour darker and greyer."""
     out = im.copy()
@@ -314,11 +427,16 @@ def preview(cd, names, out):
     sheet.resize((sheet.width * 2, sheet.height * 2), Image.NEAREST).save(out)
 
 
+def source(a, repo, ours, t):
+    return Drawn(repo, ours, t) if t.get('drawn') else Tower(a.crystaldust, repo, ours, t, a.firered)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--crystaldust', default='../CrystalDust')
     ap.add_argument('--firered', default='../pokefirered')
     ap.add_argument('--repo', default='.')
+    ap.add_argument('--only', nargs='+', choices=sorted(TOWERS), help='build these alone')
     ap.add_argument('--preview', nargs='+', metavar=('OUT.png', 'TOWER'))
     a = ap.parse_args()
     repo = a.repo
@@ -326,16 +444,20 @@ def main():
     if a.preview:
         for name in a.preview[1:] or TOWERS:
             t = TOWERS[name]
-            preview(Tower(a.crystaldust, repo, ours, t, a.firered), t['floors'], a.preview[0].replace('.png', '_%s.png' % name))
+            preview(source(a, repo, ours, t), t['floors'], a.preview[0].replace('.png', '_%s.png' % name))
         return
     import johto_tower
     primary = gba.Primary(os.path.join(repo, 'data/tilesets/primary/general'))
     pc.ESCALATOR, pc.BEHAVIOURS = [], {name: name for name in ours}
-    for t in TOWERS.values():
-        cd = Tower(a.crystaldust, repo, ours, t, a.firered)
+    for name, t in TOWERS.items():
+        if a.only and name not in a.only:
+            continue
+        cd = source(a, repo, ours, t)
         pc.build(repo, cd, ours, primary, t['tileset'], t['camel'], t['after'],
                  [(name, [name], None) for name in t['floors']], pack_tries=400)
-        if any(isinstance(k, tuple) and k[0] == 'piece' and k[1] == ('cd', PILLAR[0][0]) for k in cd.slot):
+        if any(k[1][0] == 'pillar' for k in cd.slot if t.get('drawn')):
+            johto_tower.sway(repo, cd, t['tileset'], t['camel'], frames=cd.frames())
+        elif any(isinstance(k, tuple) and k[0] == 'piece' and k[1] == ('cd', PILLAR[0][0]) for k in cd.slot):
             johto_tower.sway(repo, cd, t['tileset'], t['camel'])
 
 

@@ -2883,11 +2883,11 @@ gTilesetPalettes_CdPagodaTower::
 	.incbin "data/tilesets/secondary/cd_pagoda_tower/palettes/12.gbapal"
 
 	.align 2
-gTilesetTiles_CdPagodaTin::
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/tiles.4bpp.lz"
+gTilesetTiles_JohtoTinTower::
+	.incbin "data/tilesets/secondary/johto_tin_tower/tiles.4bpp.lz"
 
 	.align 2
-gTilesetPalettes_CdPagodaTin::
+gTilesetPalettes_JohtoTinTower::
 	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
 	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
 	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
@@ -2895,12 +2895,32 @@ gTilesetPalettes_CdPagodaTin::
 	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
 	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
 	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/07.gbapal"
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/08.gbapal"
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/09.gbapal"
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/10.gbapal"
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/11.gbapal"
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/palettes/12.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower/palettes/12.gbapal"
+
+	.align 2
+gTilesetTiles_JohtoTinTowerRoof::
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/tiles.4bpp.lz"
+
+	.align 2
+gTilesetPalettes_JohtoTinTowerRoof::
+	.incbin "data/tilesets/primary/general/palettes/00.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/01.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/02.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/03.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/04.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/05.gbapal"
+	.incbin "data/tilesets/primary/general/palettes/06.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/palettes/07.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/palettes/08.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/palettes/09.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/palettes/10.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/palettes/11.gbapal"
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/palettes/12.gbapal"
 
 	.align 2
 gTilesetTiles_CdPagodaBurned::

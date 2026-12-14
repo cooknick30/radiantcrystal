@@ -57,6 +57,9 @@ FROZEN |= {'crystal_radio_tower_in'}
 # Sprout Tower moved to CrystalDust's rooms (johto_tower.py); Tin Tower and the
 # Burned Tower, still on this art, keep their metatile numbers.
 FROZEN |= {'crystal_tower_cave'}
+# The Tin Tower's roof left crystal_tower_out_g15 for tin_tower.py's drawn roof,
+# which reads its plan in this tileset's numbers.
+FROZEN |= {'crystal_tower_out_g15'}
 # The Lighthouse left crystal_lighthouse_cave for the Sky Pillar's stone
 # (lighthouse.py), which reads its plans in this tileset's numbers.
 FROZEN |= {'crystal_lighthouse_cave'}

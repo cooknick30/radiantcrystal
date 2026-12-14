@@ -116,15 +116,13 @@ PILLAR_FRAMES = (0, 1, 2, 3, 7)          # its frame files (the others repeat th
 ANIM_AT = 1                              # where the swaying tiles go in the built tileset
 
 
-def sway(repo, cd, TILESET=TILESET, CAMEL=CAMEL):
-    """The swaying pillar: see the top of this file. (tin_tower.py calls this for
-    its tileset too.)"""
-    out = os.path.join(repo, 'data/tilesets/secondary', TILESET)
+def _crystaldust_frames(cd, TILESET):
+    """Every metatile as CrystalDust shows it in each of the pillar's frames."""
     src = os.path.join(cd.root, 'data/tilesets/secondary/pagoda_tower/anim/sprout_tower_pillar')
     still = cd.sec.tiles
     w = still.width // 8
 
-    def drawn(frame):               # every metatile as CrystalDust shows it during this frame
+    def drawn(frame):
         fr = Image.open(os.path.join(src, '%d.png' % frame))
         sheet = still.copy()
         for k in range(PILLAR_TILES):
@@ -141,6 +139,16 @@ def sway(repo, cd, TILESET=TILESET, CAMEL=CAMEL):
     if not all((a.tobytes() if a else None) == (b.tobytes() if b else None)
                for n in plain for a, b in zip(plain[n], frames[0][n])):
         raise SystemExit('pagoda_tower: frame 0 of the pillar is not the tileset\'s own art')
+    return frames
+
+
+def sway(repo, cd, TILESET=TILESET, CAMEL=CAMEL, frames=None):
+    """The swaying pillar: see the top of this file. (tin_tower.py calls this for
+    its tilesets too; for the Tin Tower it hands over its own frames: a list of
+    {metatile number: (bottom, top)}, one per PILLAR_FRAMES, the first as built.)"""
+    out = os.path.join(repo, 'data/tilesets/secondary', TILESET)
+    if frames is None:
+        frames = _crystaldust_frames(cd, TILESET)
 
     def quad(img, j):
         if img is None:

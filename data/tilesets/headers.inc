@@ -1578,15 +1578,27 @@ gTileset_CdPagodaTower::
 	.4byte NULL @ palette overrides
 
 	.align 2
-gTileset_CdPagodaTin::
+gTileset_JohtoTinTower::
 	.byte TRUE @ is compressed
 	.byte TRUE @ is secondary tileset
 	.2byte 0 @ padding
-	.4byte gTilesetTiles_CdPagodaTin
-	.4byte gTilesetPalettes_CdPagodaTin
-	.4byte gMetatiles_CdPagodaTin
-	.4byte gMetatileAttributes_CdPagodaTin
-	.4byte InitTilesetAnim_CdPagodaTin @ animation callback
+	.4byte gTilesetTiles_JohtoTinTower
+	.4byte gTilesetPalettes_JohtoTinTower
+	.4byte gMetatiles_JohtoTinTower
+	.4byte gMetatileAttributes_JohtoTinTower
+	.4byte InitTilesetAnim_JohtoTinTower @ animation callback
+	.4byte NULL @ palette overrides
+
+	.align 2
+gTileset_JohtoTinTowerRoof::
+	.byte TRUE @ is compressed
+	.byte TRUE @ is secondary tileset
+	.2byte 0 @ padding
+	.4byte gTilesetTiles_JohtoTinTowerRoof
+	.4byte gTilesetPalettes_JohtoTinTowerRoof
+	.4byte gMetatiles_JohtoTinTowerRoof
+	.4byte gMetatileAttributes_JohtoTinTowerRoof
+	.4byte NULL @ animation callback
 	.4byte NULL @ palette overrides
 
 	.align 2

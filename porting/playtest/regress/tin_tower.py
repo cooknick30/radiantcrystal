@@ -12,7 +12,9 @@ for square:
 - items: every item ball and hidden item, a sage on 1F;
 - saves: save + Continue on every floor;
 - pillar: the pillar sways on every floor;
-- burned: the Burned Tower's item, a save there, its way out.
+- burned: the Burned Tower's item, a save there, its way out;
+- roof: the roof's squares are Crystal's, the stairs up and down, the deck's
+  rails, a save there, Ho-Oh's battle starts.
 Exit status 1 on any failure.
 
     python3 porting/playtest/regress/tin_tower.py
@@ -54,7 +56,7 @@ def floor_file(n):
 
 
 OLD = u16s('data/tilesets/secondary/crystal_tower_cave/metatile_attributes.bin')
-NEW = u16s('data/tilesets/secondary/cd_pagoda_tin/metatile_attributes.bin')
+NEW = u16s('data/tilesets/secondary/johto_tin_tower/metatile_attributes.bin')
 
 
 def behaviour(n, x, y):
@@ -246,7 +248,64 @@ def pillar(e):
               len(set(seen)) == 5 and seen[:8] == seen[8:], len(set(seen)))
 
 
-STEPS = [plans, stairs, ledges, items, saves, pillar, burned]
+def roof(e):
+    """The roof: Crystal's squares, the way up and down, the deck's edges, a save, Ho-Oh."""
+    mapc, w = 'MAP_TIN_TOWER_ROOF', 20
+    old = u16s('data/tilesets/secondary/crystal_tower_out_g15/metatile_attributes.bin')
+    new = u16s('data/tilesets/secondary/johto_tin_tower_roof/metatile_attributes.bin')
+    a = u16s('porting/crystal_art/tower_plans/TinTowerRoof.bin')
+    b = u16s('data/layouts/TinTowerRoof/map.bin')
+    bad = [(i % w, i // w) for i in range(len(a))
+           if a[i] & 0xFC00 != b[i] & 0xFC00 or old[(a[i] & 0x3FF) - 640] & 0x1FF != new[(b[i] & 0x3FF) - 640] & 0x1FF]
+    check('Roof: every square keeps Crystal\'s collision and behaviour', len(a) == len(b) and not bad, bad[:6])
+    deck = {(i % w, i // w) for i in range(len(b)) if not (b[i] >> 10) & 3}
+    check('Roof: the deck is Crystal\'s walk, two squares wide from (8,5) to (9,13)',
+          deck == {(x, y) for x in (8, 9) for y in range(5, 14)}, sorted(deck)[:4])
+    run(e, '\tsetflag FLAG_GOT_RAINBOW_WING\n\tsetvar VAR_SCENE_TIN_TOWER_1F, SCENE_TINTOWER1F_NOOP\n'
+           '\tsetflag FLAG_TIN_TOWER_ROOF_HO_OH\n')
+    up = next(v for v in MAPS['MAP_TIN_TOWER_9F']['warp_events'] if v['dest_map'] == mapc)
+    d = next(d for d, (dx, dy) in STEP.items() if plain(9, up['x'] - dx, up['y'] - dy))
+    place(e, 'MAP_TIN_TOWER_9F', up['x'] - STEP[d][0], up['y'] - STEP[d][1])
+    e.f(20, d)
+    settle(e)
+    check('9F: the stairs at (%d,%d) lead up to the roof (9,13)' % (up['x'], up['y']), where(e) == (mapc, (9, 13)),
+          where(e))
+    for at, d in (((9, 12), 'DOWN'), ((8, 13), 'RIGHT')):
+        place(e, mapc, *at)
+        e.f(20, d)
+        e.f(60)
+        settle(e)
+        check('Roof: the way down at (9,13), stepped onto going %s, leads to 9F (%d,%d)' % (d.lower(), up['x'], up['y']),
+              where(e) == ('MAP_TIN_TOWER_9F', (up['x'], up['y'])), where(e))
+    for at, d in (((8, 8), 'LEFT'), ((9, 8), 'RIGHT'), ((8, 5), 'UP'), ((9, 5), 'UP'), ((8, 13), 'DOWN')):
+        place(e, mapc, *at)
+        e.f(24, d)
+        e.f(20)
+        check('Roof: the rail stops the player going %s from %s' % (d.lower(), at), where(e) == (mapc, at), where(e))
+    place(e, mapc, 8, 5)
+    e.f(16 * 9 + 8, 'DOWN')
+    e.f(20)
+    check('Roof: the deck is walked from end to end', where(e) == (mapc, (8, 13)), where(e))
+    place(e, mapc, 8, 9)
+    ok = EG.save_and_continue(e)
+    quiet(e)
+    check('Roof: save + continue at (8,9)', ok and where(e) == (mapc, (8, 9)), where(e))
+    run(e, '\tadditem ITEM_RAINBOW_WING\n\tclearflag FLAG_FOUGHT_HO_OH\n\tclearflag FLAG_TIN_TOWER_ROOF_HO_OH\n')
+    place(e, mapc, 9, 6)
+    face(e, 'UP')
+    e.f(8, 'A')
+    seen = False
+    for _ in range(120):
+        e.f(10, 'A')
+        e.f(6)
+        if e.r8(e.sym['gMain'] + 0x439) & 2:
+            seen = True
+            break
+    species = e.r16(e.sym['gBattleMons'] + 0x58) if seen else 0
+    check('Roof: Ho-Oh stands at (9,5) and a talk from (9,6) starts its battle', seen, species)
+
+
+STEPS = [plans, stairs, ledges, items, saves, pillar, burned, roof]
 
 
 def main():

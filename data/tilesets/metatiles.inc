@@ -975,12 +975,20 @@ gMetatileAttributes_CdPagodaTower::
 	.incbin "data/tilesets/secondary/cd_pagoda_tower/metatile_attributes.bin"
 
 	.align 2
-gMetatiles_CdPagodaTin::
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/metatiles.bin"
+gMetatiles_JohtoTinTower::
+	.incbin "data/tilesets/secondary/johto_tin_tower/metatiles.bin"
 
 	.align 1
-gMetatileAttributes_CdPagodaTin::
-	.incbin "data/tilesets/secondary/cd_pagoda_tin/metatile_attributes.bin"
+gMetatileAttributes_JohtoTinTower::
+	.incbin "data/tilesets/secondary/johto_tin_tower/metatile_attributes.bin"
+
+	.align 2
+gMetatiles_JohtoTinTowerRoof::
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/metatiles.bin"
+
+	.align 1
+gMetatileAttributes_JohtoTinTowerRoof::
+	.incbin "data/tilesets/secondary/johto_tin_tower_roof/metatile_attributes.bin"
 
 	.align 2
 gMetatiles_CdPagodaBurned::

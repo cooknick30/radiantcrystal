@@ -198,7 +198,9 @@ u16 Crystal_BattleTowerAction(void)
         return 0;
     case 9: // CHECKSAVEFILEISYOURS: the save block is always the player's
         return TRUE;
-    case 11: // GSBALL (mobile event)
+    case 11: // GSBALL: Japan's mobile event. As on the 3DS Virtual Console, entering the
+             // Hall of Fame switches it on (the Hall of Fame script sets this flag).
+        return FlagGet(FLAG_BEAT_ELITE_FOUR) ? 11 : 0;
     case 14: // EGGTICKET (mobile event)
     case 15:
     case 16:

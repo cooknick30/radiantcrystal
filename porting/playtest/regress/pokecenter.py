@@ -537,9 +537,6 @@ def link_room_walks(e):
 def main():
     e = Emu(save=OUT + '/pokecenter_save.sav')
     base(e)
-    # the GS Ball scene meets a League winner at Goldenrod's door (crystal_events.py gs_ball);
-    # here it is played further down, so it must not start on the way in
-    script(e, '\tsetflag FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER\n\tend\n')
     if sys.argv[1:] == ['indigo']:      # that room alone
         indigo(e)
         e.quit()

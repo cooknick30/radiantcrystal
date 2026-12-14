@@ -96,7 +96,10 @@ POST_E4_FLAGS = ['FLAG_SYS_POKEMON_GET', 'FLAG_SYS_POKEDEX_GET', 'FLAG_RIVAL_NAM
                  'FLAG_BEAT_ELITE_4_WILL', 'FLAG_BEAT_ELITE_4_KOGA', 'FLAG_BEAT_ELITE_4_BRUNO',
                  'FLAG_BEAT_ELITE_4_KAREN', 'FLAG_BEAT_CHAMPION_LANCE',
                  # HallOfFameEnterScript
-                 'FLAG_TELEPORT_GUY', 'FLAG_RIVAL_SPROUT_TOWER', 'FLAG_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME'] + ['FLAG_BADGE0%d_GET' % i for i in range(1, 9)]
+                 'FLAG_TELEPORT_GUY', 'FLAG_RIVAL_SPROUT_TOWER', 'FLAG_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME',
+                 # the GS Ball is already handed over, or its scene would meet every test that walks
+                 # into Goldenrod's Center (crystal_events.py gs_ball clears this and plays it)
+                 'FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER'] + ['FLAG_BADGE0%d_GET' % i for i in range(1, 9)]
 
 POST_E4_CLEAR = ['FLAG_RED_IN_MT_SILVER', 'FLAG_OLIVINE_PORT_SPRITES_AFTER_HALL_OF_FAME']
 

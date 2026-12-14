@@ -3,7 +3,8 @@ follows their battle at once (Slowpoke Well's boss Grunt, Sages Gaku and
 Masa), Earl's blackboard, the starters' pictures in Elm's lab, Bill's phone
 number, Elm's and Mom's special phone calls, the radios on shelves, Cianwood's
 photographer and seer, the Trainer House battle and the Celebi of the Ilex
-Forest shrine (with the GS Ball's way through Kurt's house), plus a save and
+Forest shrine (with the GS Ball's way through Kurt's house), the GS Ball handed
+over in Goldenrod's Pokemon Center after the Hall of Fame, plus a save and
 Continue with a call still due.
 Exit status 1 on any failure. Scenes can be named on the command line.
 
@@ -432,7 +433,65 @@ def celebi(e):
     check('CheckCaughtCelebi reads the battle\'s outcome', e.r16(e.sym['gSpecialVar_Result']) == 1)
 
 
-SCENES = [grunt, sages, blackboard, starters, bill, calls, saved_call, radios, photo, seer, trainer_house, celebi]
+def enter_goldenrod_center(e):
+    """Walk in by the door from Goldenrod City; returns what was said on the way in."""
+    warp(e, 'MAP_GOLDENROD_CITY', 16, 28)
+    walk(e, 'UP', stop_on_script=False)
+    for _ in range(150):
+        e.f(4)
+        if map_name(e) == 'MAP_GOLDENROD_CITY_POKEMON_CENTER_1F' and e.cb2() == e.sym['CB2_Overworld']:
+            break
+    e.f(40)
+    return talk(e, press=False) if busy(e) else []
+
+
+def gs_ball(e):
+    """The GS Ball is handed over in Goldenrod's Pokemon Center once the Hall
+    of Fame has been entered (Japan's mobile event, as the 3DS release ran it)."""
+    C = 'MAP_GOLDENROD_CITY_POKEMON_CENTER_1F'
+    GOT, KURT = 'FLAG_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER', 'FLAG_CAN_GIVE_GS_BALL_TO_KURT'
+    script(e, '\tclearflag FLAG_BEAT_ELITE_FOUR\n\tclearflag %s\n\tclearflag %s\n' % (GOT, KURT))
+    t = enter_goldenrod_center(e)
+    check('before the Hall of Fame nobody stops the player at the door', map_name(e) == C and pos(e)[1] == 8
+          and not t and not has_item(e, 'ITEM_GS_BALL') and not flag(e, GOT), (map_name(e), pos(e), t))
+    goto(e, 7, 6)
+    goto(e, 8, 7)
+    walk(e, 'DOWN', stop_on_script=False)
+    e.f(30)
+    check('nor on stepping onto the doorway squares', not busy(e) and not has_item(e, 'ITEM_GS_BALL'), pos(e))
+    script(e, '\tsetflag FLAG_BEAT_ELITE_FOUR\n')
+    t = enter_goldenrod_center(e)
+    check('after the Hall of Fame the receptionist comes over as the player walks in',
+          map_name(e) == C and any('GS BALL' in flat(x) for x in t), t)
+    check('she hands over the GS Ball, and Kurt will look at it', has_item(e, 'ITEM_GS_BALL') and flag(e, GOT)
+          and flag(e, KURT) and not busy(e), t[-1:])
+    check('she is gone again', 2 not in [o[0] for o in objects(e)], objects(e))
+    import endgame as EG
+    EG.save_and_continue(e)
+    check('save and Continue keep the GS Ball', map_name(e) == C and has_item(e, 'ITEM_GS_BALL') and flag(e, GOT)
+          and flag(e, KURT) and not busy(e), (map_name(e), pos(e)))
+    goto(e, 7, 6)
+    goto(e, 7, 7)
+    walk(e, 'DOWN', stop_on_script=False)
+    e.f(30)
+    check('the doorway squares do nothing more', not busy(e), pos(e))
+    t = enter_goldenrod_center(e)
+    check('and she does not come twice', not t and not busy(e), t)
+    # the other way to meet her: the flag is set while the player is upstairs or already inside
+    script(e, '\tclearflag %s\n\tclearflag %s\n\tremoveitem ITEM_GS_BALL\n' % (GOT, KURT))
+    goto(e, 8, 6)
+    goto(e, 8, 7)
+    walk(e, 'DOWN', stop_on_script=False)
+    e.f(30)
+    t = talk(e, press=False) if busy(e) else []
+    check('stepping onto the right doorway square starts it too', has_item(e, 'ITEM_GS_BALL') and flag(e, GOT)
+          and any('GS BALL' in flat(x) for x in t) and not busy(e), t)
+    # an old save made inside the Center after the League: walking around does not lock the game
+    goto(e, 7, 5)
+    check('the player walks freely afterwards', pos(e) == (7, 5) and not busy(e), pos(e))
+
+
+SCENES = [grunt, sages, blackboard, starters, bill, calls, saved_call, radios, photo, seer, trainer_house, celebi, gs_ball]
 
 
 def main():

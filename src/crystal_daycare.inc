@@ -391,16 +391,46 @@ static bool8 CrystalDaycareGiveBufferedEgg(struct DayCare *daycare)
 
 /* Original Route34 yard inspection. Read copies because the inherited
  * accessor marks corrupt records. No party/DayCare/countdown/RNG writes. */
+/* The object and reflection code ask this several times a frame while the
+ * yard is on screen, and each answer decrypted and checksummed the parent
+ * three times: the game ran at a third of its speed there. The answer is kept
+ * until the stored Pokemon changes (its unencrypted header: personality, OT,
+ * egg bits, checksum, which changes with any write to its data). */
+static EWRAM_DATA struct
+{
+    const struct BoxPokemon *mon;
+    u32 personality, otId;
+    u16 checksum, species;
+    u8 bits, known;
+} sCrystalYardParent[2] = {0};
+
 u16 CrystalDaycareYardParentSpecies(u8 slot)
 {
     struct BoxPokemon check;
+    const struct BoxPokemon *mon;
+    const u8 *bits;
     u16 species;
     if (slot > 1 || !CheckSaveBlockMagic()) return SPECIES_NONE;
-    check = gSaveBlock1Ptr->daycare.mons[slot].mon;
+    mon = &gSaveBlock1Ptr->daycare.mons[slot].mon;
+    bits = (const u8 *)mon + offsetof(struct BoxPokemon, language) + 1; /* bad egg / has species / egg */
+    if (sCrystalYardParent[slot].known && sCrystalYardParent[slot].mon == mon
+     && sCrystalYardParent[slot].personality == mon->personality
+     && sCrystalYardParent[slot].otId == mon->otId
+     && sCrystalYardParent[slot].checksum == mon->checksum
+     && sCrystalYardParent[slot].bits == *bits)
+        return sCrystalYardParent[slot].species;
+    check = *mon;
     species = GetBoxMonData(&check, MON_DATA_SPECIES);
     if (!species || species > SPECIES_CELEBI
      || GetBoxMonData(&check, MON_DATA_SANITY_IS_BAD_EGG)
-     || GetBoxMonData(&check, MON_DATA_IS_EGG)) return SPECIES_NONE;
+     || GetBoxMonData(&check, MON_DATA_IS_EGG)) species = SPECIES_NONE;
+    sCrystalYardParent[slot].mon = mon;
+    sCrystalYardParent[slot].personality = mon->personality;
+    sCrystalYardParent[slot].otId = mon->otId;
+    sCrystalYardParent[slot].checksum = mon->checksum;
+    sCrystalYardParent[slot].bits = *bits;
+    sCrystalYardParent[slot].species = species;
+    sCrystalYardParent[slot].known = TRUE;
     return species;
 }
 

@@ -164,6 +164,16 @@ jobs:
       - name: Day-Care eggs shiny 1 in 500 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/egg_shiny.py 10000
 
+      # Route 34 at full speed with parents and an egg at the Day-Care: main
+      # loop turns per frame beside the yard, parents still drawn, save + Continue.
+      - name: Day-Care yard speed on VBA-M
+        timeout-minutes: 10
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/daycare_yard_speed.py
+
+      - name: Day-Care yard speed on mGBA
+        timeout-minutes: 10
+        run: python3 porting/playtest/regress/daycare_yard_speed.py
+
       # Kanto's wild and trainer themes in Kanto, Johto's in Johto (Crystal's
       # RegionCheck, every map against pokecrystal's landmarks), leaders,
       # Rockets, rival and champion themes anywhere, and after save + Continue.

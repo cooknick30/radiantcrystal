@@ -78,7 +78,7 @@ static bool8 TryStartWarpEventScript(struct MapPosition *, u16);
 static bool8 TryStartMiscWalkingScripts(u16);
 static bool8 TryStartStepCountScript(u16);
 static void UpdateHappinessStepCounter(void);
-static bool8 UpdatePoisonStepCounter(void);
+static bool8 UpdatePoisonStepCounter(bool8 crystalRules);
 static bool8 WalkingNorthOrSouthIntoSignpost(const struct MapPosition *position, u8 metatileBehavior, u8 direction);
 static bool8 GetSpecialSignpostScriptId(u8 metatileBehavior, u8 direction);
 static void SetupSpecialSignpostScript(const u8 *script, u8 direction);
@@ -680,13 +680,17 @@ static bool8 TryStartMiscWalkingScripts(u16 metatileBehavior)
 
 static bool8 TryStartStepCountScript(u16 metatileBehavior)
 {
+    bool8 crystalRules;
+
     if (InUnionRoom() == TRUE)
     {
         return FALSE;
     }
 
     IncrementRematchStepCounter();
-    if (!CrystalDaycareUsesOriginalRules())
+    // Asked once a step: the answer reads every Pokemon in the party.
+    crystalRules = CrystalDaycareUsesOriginalRules();
+    if (!crystalRules)
         UpdateHappinessStepCounter();
     UpdateFarawayIslandStepCounter();
 
@@ -694,15 +698,15 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     {
         // Original CountStep increments poison before testing the first ready Egg.
         // A hatch interrupts the later damage phase but retains this increment.
-        if (CrystalDaycareUsesOriginalRules())
+        if (crystalRules)
             VarSet(VAR_POISON_STEP_COUNTER, (VarGet(VAR_POISON_STEP_COUNTER) + 1) & 255);
-        if (ShouldEggHatch())
+        if (ShouldEggHatchOnStep(crystalRules))
         {
             IncrementGameStat(GAME_STAT_HATCHED_EGGS);
             ScriptContext1_SetupScript(EventScript_EggHatch);
             return TRUE;
         }
-        if (UpdatePoisonStepCounter() == TRUE)
+        if (UpdatePoisonStepCounter(crystalRules) == TRUE)
         {
             ScriptContext1_SetupScript(EventScript_FieldPoison);
             return TRUE;
@@ -762,19 +766,19 @@ void ClearPoisonStepCounter(void)
     VarSet(VAR_POISON_STEP_COUNTER, 0);
 }
 
-static bool8 UpdatePoisonStepCounter(void)
+static bool8 UpdatePoisonStepCounter(bool8 crystalRules)
 {
     u16 *ptr;
 
     if (gMapHeader.mapType != MAP_TYPE_SECRET_BASE)
     {
         ptr = GetVarPointer(VAR_POISON_STEP_COUNTER);
-        if (!CrystalDaycareUsesOriginalRules())
+        if (!crystalRules)
         {
             (*ptr)++;
             (*ptr) %= 4;
         }
-        if (CrystalDaycareUsesOriginalRules() ? *ptr >= 4 : *ptr == 0)
+        if (crystalRules ? *ptr >= 4 : *ptr == 0)
         {
             *ptr = 0;
             switch (DoPoisonFieldEffect())

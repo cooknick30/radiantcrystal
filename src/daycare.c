@@ -981,9 +981,11 @@ bool8 CrystalDaycareUsesOriginalRules(void)
         return FALSE;
     for (i = 0; i < gPlayerPartyCount; i++)
     {
+        /* One read per Pokemon: a corrupt one reads as SPECIES_EGG, which is
+         * out of range too. Each read decrypts and checksums the Pokemon, and
+         * this runs on every step. */
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
-        if (species < SPECIES_BULBASAUR || species > SPECIES_CELEBI
-         || GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG))
+        if (species < SPECIES_BULBASAUR || species > SPECIES_CELEBI)
             return FALSE;
     }
     return TRUE;
@@ -1034,10 +1036,9 @@ static bool8 CrystalTryHatchEgg(struct DayCare *daycare)
     return FALSE;
 }
 
-static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
+static bool8 TryProduceOrHatchEgg(struct DayCare *daycare, bool8 crystal)
 {
     u32 i, validEggs = 0;
-    bool8 crystal = CrystalDaycareUsesOriginalRules();
 
     if (crystal && CrystalTryHatchEgg(daycare))
         return TRUE;
@@ -1110,7 +1111,14 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
 bool8 ShouldEggHatch(void)
 {
-    return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare);
+    return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare, CrystalDaycareUsesOriginalRules());
+}
+
+/* The step code has already asked CrystalDaycareUsesOriginalRules() for this
+ * step; asking again costs a pass over the whole party. */
+bool8 ShouldEggHatchOnStep(bool8 crystalRules)
+{
+    return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare, crystalRules);
 }
 
 static bool8 IsEggPending(struct DayCare *daycare)

@@ -16,6 +16,7 @@ void RejectEggFromDayCare(void);
 void CreateEgg(struct Pokemon *mon, u16 species, u8 metLocation, bool8 forceShiny);
 void GiveEggFromDaycare(void);
 bool8 ShouldEggHatch(void);
+bool8 ShouldEggHatchOnStep(bool8 crystalRules);
 bool8 CrystalDaycareUsesOriginalRules(void);
 bool8 CrystalGiveOddEgg(void);
 bool8 CrystalDaycareServicesReady(void);

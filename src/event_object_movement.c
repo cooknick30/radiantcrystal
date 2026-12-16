@@ -1580,6 +1580,10 @@ static u8 TrySpawnObjectEventTemplate(struct ObjectEventTemplate *objectEventTem
     /* Resolve saved R2 placeholders before choosing the allocation size. */
     if (CrystalDaycareYardSuppressedObject(objectEventTemplate->localId, mapNum, mapGroup))
         return OBJECT_EVENTS_COUNT;
+    /* This is tried on every step for every object in view; only one that is
+     * not there yet gets a new sprite. */
+    if (GetObjectEventIdByLocalIdAndMap(objectEventTemplate->localId, mapNum, mapGroup) == OBJECT_EVENTS_COUNT)
+        CrystalDaycareYardForgetGraphics(objectEventTemplate->localId, mapNum, mapGroup);
     if (mapNum == MAP_NUM(ROUTE34) && mapGroup == MAP_GROUP(ROUTE34)
      && objectEventTemplate->localId >= 8 && objectEventTemplate->localId <= 9
      && CrystalDaycareYardTemplate(objectEventTemplate->localId - 8))
@@ -1878,6 +1882,7 @@ static void sub_808E1B8(u8 objectEventId, s16 x, s16 y)
         objectEvent->active = FALSE;
         return;
     }
+    CrystalDaycareYardForgetGraphics(objectEvent->localId, objectEvent->mapNum, objectEvent->mapGroup);
     CrystalDaycareResolveYardObjectGraphics(objectEvent);
     subspriteTables = NULL;
     graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);

@@ -11,7 +11,30 @@ static EWRAM_DATA struct
     struct ObjectEventGraphicsInfo info[2];
     struct SpriteFrameImage images[2][9];
     u16 species[2];
+    /* What info[] was last built from. The object code asks for a yard
+     * Pokemon's graphics many times a frame; building it each time (decrypting
+     * the parent, scanning every sprite's palette) cost two frames in three. */
+    bool8 built[2];
+    const struct SaveBlock1 *builtFor[2];
+    u16 builtSpecies[2];
 } sCrystalYardGraphics = {0};
+
+/* A yard object's sprite is about to be made (map load, walking into view,
+ * return from a menu or a battle): build its graphics and load its palette
+ * afresh on the next request. */
+static void CrystalDaycareYardForgetGraphics(u8 localId, u8 mapNum, u8 mapGroup)
+{
+    if ((localId == 8 || localId == 9)
+     && mapNum == MAP_NUM(ROUTE34) && mapGroup == MAP_GROUP(ROUTE34))
+        sCrystalYardGraphics.built[localId - 8] = FALSE;
+}
+
+static bool8 CrystalDaycareYardGraphicsBuilt(u8 slot)
+{
+    return sCrystalYardGraphics.built[slot]
+        && sCrystalYardGraphics.builtFor[slot] == gSaveBlock1Ptr
+        && sCrystalYardGraphics.builtSpecies[slot] == CrystalDaycareYardParentSpecies(slot);
+}
 
 static bool8 CrystalDaycareYardMap(void)
 {
@@ -106,8 +129,12 @@ static const struct ObjectEventGraphicsInfo *CrystalDaycareYardGraphicsInfo(u8 g
     if (!CrystalDaycareYardTemplate(slot)) return NULL;
     if (!CheckSaveBlockMagic())
         return slot ? &gObjectEventGraphicsInfo_Marill : &gObjectEventGraphicsInfo_Sentret;
-    species = CrystalDaycareYardParentSpecies(slot);
     info = &sCrystalYardGraphics.info[slot];
+    if (CrystalDaycareYardGraphicsBuilt(slot)) return info;
+    species = CrystalDaycareYardParentSpecies(slot);
+    sCrystalYardGraphics.built[slot] = TRUE;
+    sCrystalYardGraphics.builtFor[slot] = gSaveBlock1Ptr;
+    sCrystalYardGraphics.builtSpecies[slot] = species;
     *info = gObjectEventGraphicsInfo_Lugia; /* Existing32x32 OAM/allocation. */
     info->paletteTag1 = 0xFFFF;
     info->paletteTag2 = OBJ_EVENT_PAL_TAG_NONE;

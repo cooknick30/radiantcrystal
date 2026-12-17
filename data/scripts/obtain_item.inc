@@ -23,7 +23,14 @@ EventScript_BufferPocketNameAndTryFanfare:: @ 8271B08
 	case POCKET_POKE_BALLS, EventScript_BufferPokeballsPocket
 	case POCKET_TM_HM, EventScript_BufferTMHMsPocket
 	case POCKET_BERRIES, EventScript_BufferBerriesPocket
+	case POCKET_APRICORNS, EventScript_BufferApricornsPocket
 	end
+
+EventScript_BufferApricornsPocket::
+	bufferstdstring 2, STDSTRING_APRICORNS
+	compare VAR_0x8007, 1
+	call_if_eq EventScript_PlayFanfareObtainedItem
+	return
 
 EventScript_BufferItemsPocket:: @ 8271B45
 	bufferstdstring 2, STDSTRING_ITEMS

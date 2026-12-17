@@ -36,6 +36,8 @@ void ApplyNewEncryptionKeyToBagItems(u32 newKey);
 void ApplyNewEncryptionKeyToBagItems_(u32 newKey);
 void SetBagItemsPointers(void);
 bool8 CrystalTryMigrateBag(void);
+bool8 PocketHoldsSingleStacks(u8 pocket);
+void MigrateBagToLargePockets(void);
 bool8 CrystalBagUsesOriginalLayout(void);
 u8 *CopyItemName(u16 itemId, u8 *dst);
 u8 *CopyItemNameHandlePlural(u16 itemId, u8 *dst, u32 quantity);

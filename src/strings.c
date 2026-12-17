@@ -296,6 +296,7 @@ const u8 gText_PokeBallsPocket[] = _("POKé BALLS");
 const u8 gText_TMHMPocket[] = _("TMs & HMs");
 const u8 gText_BerriesPocket[] = _("BERRIES");
 const u8 gText_KeyItemsPocket[] = _("KEY ITEMS");
+const u8 gText_ApricornsPocket[] = _("APRICORNS");
 
 const u8 *const gPocketNamesStringsTable[] =
 {
@@ -303,7 +304,8 @@ const u8 *const gPocketNamesStringsTable[] =
     gText_PokeBallsPocket,
     gText_TMHMPocket,
     gText_BerriesPocket,
-    gText_KeyItemsPocket
+    gText_KeyItemsPocket,
+    gText_ApricornsPocket
 };
 
 const u8 gText_NumberVar1Clear7Var2[] = _("{FONT SMALL}{NO}{CLEAR 1}{STR_VAR_1} {FONT NORMAL}{STR_VAR_2}");

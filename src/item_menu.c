@@ -280,14 +280,6 @@ static const u8 sContextMenuItems_TmHmPocket[] = {
     ITEMMENUACTION_CANCEL
 };
 
-static const u8 sContextMenuItems_BerriesPocket[] = {
-    ITEMMENUACTION_CHECK_TAG,
-    ITEMMENUACTION_USE,
-    ITEMMENUACTION_GIVE,
-    ITEMMENUACTION_TOSS,
-    ITEMMENUACTION_CANCEL
-};
-
 static const u8 sContextMenuItems_BattleUse[] = {
     ITEMMENUACTION_BATTLE_USE,
     ITEMMENUACTION_CANCEL
@@ -566,8 +558,8 @@ struct ListBuffer2 {
 };
 
 struct TempWallyStruct {
-    struct ItemSlot bagPocket_Items[BAG_ITEMS_COUNT];
-    struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
+    struct ItemSlot bagPocket_Items[BAG_ITEMS_TOTAL_COUNT];
+    struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_TOTAL_COUNT];
     u16 cursorPosition[POCKETS_COUNT];
     u16 scrollPosition[POCKETS_COUNT];
     u8 filler[2];
@@ -588,8 +580,8 @@ extern const u8 EventScript_SelectWithoutRegisteredItem[];
 void ResetBagScrollPositions(void)
 {
     gBagPositionStruct.pocket = ITEMS_POCKET;
-    memset(gBagPositionStruct.cursorPosition, 0, 10);
-    memset(gBagPositionStruct.scrollPosition, 0, 10);
+    memset(gBagPositionStruct.cursorPosition, 0, sizeof(gBagPositionStruct.cursorPosition));
+    memset(gBagPositionStruct.scrollPosition, 0, sizeof(gBagPositionStruct.scrollPosition));
 }
 
 void CB2_BagMenuFromStartMenu(void)
@@ -649,10 +641,6 @@ void QuizLadyOpenBagMenu(void)
 void GoToBagMenu(u8 location, u8 pocketId, void ( *postExitMenuMainCallback2)())
 {
     CrystalTryMigrateBag();
-    if (CrystalBagUsesOriginalLayout() && pocketId == BERRIES_POCKET)
-        pocketId = ITEMS_POCKET;
-    if (CrystalBagUsesOriginalLayout() && gBagPositionStruct.pocket == BERRIES_POCKET)
-        gBagPositionStruct.pocket = ITEMS_POCKET;
     NullBagMenuBufferPtrs();
     gBagMenu = AllocZeroed(sizeof(struct BagMenuStruct));
     if (gBagMenu == NULL)
@@ -973,11 +961,6 @@ void GetItemName(s8 *dest, u16 itemId)
                 StringExpandPlaceholders(dest, gText_NumberVar1Clear7Var2);
             }
             break;
-        case BERRIES_POCKET:
-            ConvertIntToDecimalStringN(gStringVar1, itemId - ITEM_CHERI_BERRY + 1, STR_CONV_MODE_LEADING_ZEROS, 2);
-            CopyItemName(itemId, gStringVar2);
-            StringExpandPlaceholders(dest, gText_NumberVar1Clear7Var2);
-            break;
         default:
             CopyItemName(itemId, dest);
             break;
@@ -1243,6 +1226,7 @@ void UpdatePocketItemList(u8 pocketId)
     {
         case TMHM_POCKET:
         case BERRIES_POCKET:
+        case APRICORNS_POCKET:
             SortBerriesOrTMHMs(pocket);
             break;
         default:
@@ -1320,7 +1304,7 @@ void BagMenu_InitListsMenu(u8 taskId)
 
 void PrintItemSoldAmount(int windowId, int numSold, int moneyEarned)
 {
-    u8 numDigits = (gBagPositionStruct.pocket == BERRIES_POCKET) ? 3 : 2;
+    u8 numDigits = (gBagPositionStruct.pocket == BERRIES_POCKET || gBagPositionStruct.pocket == APRICORNS_POCKET) ? 3 : 2;
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     ConvertIntToDecimalStringN(gStringVar1, numSold, STR_CONV_MODE_LEADING_ZEROS, numDigits);
     StringExpandPlaceholders(gStringVar4, gText_xVar1);
@@ -1443,8 +1427,6 @@ static void ChangeBagPocketId(u8 *bagPocketId, s8 deltaBagPocketId)
         *bagPocketId = POCKETS_COUNT - 1;
     else
         *bagPocketId += deltaBagPocketId;
-    if (CrystalBagUsesOriginalLayout() && *bagPocketId == BERRIES_POCKET)
-        *bagPocketId = deltaBagPocketId > 0 ? KEYITEMS_POCKET : TMHM_POCKET;
 }
 
 static void SwitchBagPocket(u8 taskId, s16 deltaBagPocketId, u16 a3)
@@ -1531,8 +1513,8 @@ static bool8 CanSwapItems(void)
 {
     if (gBagPositionStruct.location <= ITEMMENULOCATION_BATTLE)
     {
-        u8 temp = gBagPositionStruct.pocket - 2;
-        if (temp > 1)
+        // Pockets kept in item order have nothing to move.
+        if (!PocketHoldsSingleStacks(gBagPositionStruct.pocket))
             return TRUE;
     }
     return FALSE;
@@ -1776,8 +1758,10 @@ void OpenContextMenu(u8 unused)
                         gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_TmHmPocket);
                         break;
                     case BERRIES_POCKET:
-                        gBagMenu->contextMenuItemsPtr = sContextMenuItems_BerriesPocket;
-                        gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BerriesPocket);
+                    case APRICORNS_POCKET:
+                        // Crystal's berries have no berry tag to check.
+                        gBagMenu->contextMenuItemsPtr = sContextMenuItems_ItemsPocket;
+                        gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_ItemsPocket);
                         break;
                 }
             }
@@ -2449,16 +2433,16 @@ void PrepareBagForWallyTutorial(void)
     u32 i;
 
     sTempWallyBag = AllocZeroed(sizeof(struct TempWallyStruct));
-    memcpy(sTempWallyBag->bagPocket_Items, gSaveBlock1Ptr->bagPocket_Items, sizeof(gSaveBlock1Ptr->bagPocket_Items));
-    memcpy(sTempWallyBag->bagPocket_PokeBalls, gSaveBlock1Ptr->bagPocket_PokeBalls, sizeof(gSaveBlock1Ptr->bagPocket_PokeBalls));
+    memcpy(sTempWallyBag->bagPocket_Items, gBagPockets[ITEMS_POCKET].itemSlots, sizeof(sTempWallyBag->bagPocket_Items));
+    memcpy(sTempWallyBag->bagPocket_PokeBalls, gBagPockets[BALLS_POCKET].itemSlots, sizeof(sTempWallyBag->bagPocket_PokeBalls));
     sTempWallyBag->pocket = gBagPositionStruct.pocket;
-    for (i = 0; i <= 4; i++)
+    for (i = 0; i < POCKETS_COUNT; i++)
     {
         sTempWallyBag->cursorPosition[i] = gBagPositionStruct.cursorPosition[i];
         sTempWallyBag->scrollPosition[i] = gBagPositionStruct.scrollPosition[i];
     }
-    ClearItemSlots(gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT);
-    ClearItemSlots(gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT);
+    ClearItemSlots(gBagPockets[ITEMS_POCKET].itemSlots, BAG_ITEMS_TOTAL_COUNT);
+    ClearItemSlots(gBagPockets[BALLS_POCKET].itemSlots, BAG_POKEBALLS_TOTAL_COUNT);
     ResetBagScrollPositions();
 }
 
@@ -2466,10 +2450,10 @@ void RestoreBagAfterWallyTutorial(void)
 {
     u32 i;
 
-    memcpy(gSaveBlock1Ptr->bagPocket_Items, sTempWallyBag->bagPocket_Items, sizeof(sTempWallyBag->bagPocket_Items));
-    memcpy(gSaveBlock1Ptr->bagPocket_PokeBalls, sTempWallyBag->bagPocket_PokeBalls, sizeof(sTempWallyBag->bagPocket_PokeBalls));
+    memcpy(gBagPockets[ITEMS_POCKET].itemSlots, sTempWallyBag->bagPocket_Items, sizeof(sTempWallyBag->bagPocket_Items));
+    memcpy(gBagPockets[BALLS_POCKET].itemSlots, sTempWallyBag->bagPocket_PokeBalls, sizeof(sTempWallyBag->bagPocket_PokeBalls));
     gBagPositionStruct.pocket = sTempWallyBag->pocket;
-    for (i = 0; i <= 4; i++)
+    for (i = 0; i < POCKETS_COUNT; i++)
     {
         gBagPositionStruct.cursorPosition[i] = sTempWallyBag->cursorPosition[i];
         gBagPositionStruct.scrollPosition[i] = sTempWallyBag->scrollPosition[i];

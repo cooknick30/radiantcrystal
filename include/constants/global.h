@@ -48,6 +48,14 @@
 #define BAG_POKEBALLS_COUNT 16
 #define BAG_TMHM_COUNT 64
 #define BAG_BERRIES_COUNT 46
+// The bag's pockets since save format 27 (item.c SetBagItemsPointers). ITEMS,
+// KEY ITEMS and POKé BALLS hold far more kinds than their SaveBlock1 arrays
+// have slots: they live after the PC's extra slots, in the save space of the
+// other players' secret bases. APRICORNS use the old ITEMS array.
+#define BAG_ITEMS_TOTAL_COUNT 250
+#define BAG_KEYITEMS_TOTAL_COUNT 72
+#define BAG_POKEBALLS_TOTAL_COUNT 24
+#define BAG_APRICORNS_COUNT BAG_ITEMS_COUNT
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
 #define DECOR_MAX_SECRET_BASE 16
 #define DECOR_MAX_PLAYERS_HOUSE 12

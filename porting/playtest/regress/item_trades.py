@@ -1,7 +1,7 @@
 """People who trade one item for another.
 
 Mr. Pokemon's Red Scale for the Exp. Share: NO keeps the scale, YES with a
-full ITEMS pocket says the pocket is full and keeps the scale (it used to
+full ITEMS pocket (250 stacks) says the pocket is full and keeps the scale (it used to
 close without a word, which looked as if YES did nothing), YES with room
 hands over the Exp. Share and takes the scale; then save, reset, Continue.
 Also the Eon Mail for a Revive in Goldenrod's Pokemon Center.
@@ -24,12 +24,19 @@ def check(what, ok, detail=''):
         bad.append(what)
 
 
-def fillers(e):
-    """One of each item for every slot of the ITEMS pocket (Crystal's 20)."""
-    n = e.r8(e.sym['gBagPockets'] + 4)
-    items = json.load(open(ROMDIR + '/src/data/items.json'))['items']
-    return [i['itemId'] for i in items if i.get('pocket') == 'POCKET_ITEMS'
-            and i['itemId'] not in ('ITEM_NONE', 'ITEM_EXP_SHARE', 'ITEM_REVIVE')][:n]
+def fill_items_pocket(e):
+    """A full ITEMS pocket. It holds 250 stacks, more than there are kinds of
+    item, so play cannot fill it: stacks of 99 POTIONs are written into every
+    free slot. Returns how many were written."""
+    import struct
+    ptr, cap = struct.unpack('<IB', e.r(e.sym['gBagPockets'], 5))
+    key = e.r32(e.r32('gSaveBlock2Ptr') + 0xAC) & 0xFFFF
+    potion, n = const('ITEM_POTION'), 0
+    for s in range(cap):
+        if e.r16(ptr + 4 * s) == 0:
+            e.w16(ptr + 4 * s, potion); e.w16(ptr + 4 * s + 2, 99 ^ key)
+            n += 1
+    return n
 
 
 def local_id(map_dir, script_name):
@@ -53,9 +60,8 @@ def mr_pokemon(e):
     check('NO: he asks for the scale', 'would you care to trade it' in t, t[-160:])
     check('NO: scale kept, no Exp. Share', has_item(e, 'ITEM_RED_SCALE') and not has_item(e, 'ITEM_EXP_SHARE'))
 
-    fill = fillers(e)
-    script(e, ''.join('\tadditem %s, 1\n' % i for i in fill), 60)
-    check('ITEMS pocket filled', all(has_item(e, i) for i in fill) and len(fill) >= 20, '%d items' % len(fill))
+    stacks = fill_items_pocket(e)
+    check('ITEMS pocket filled', stacks >= 200 and has_item(e, 'ITEM_POTION', 99 * stacks), '%d stacks' % stacks)
     shown = []
 
     def log(s):
@@ -66,7 +72,7 @@ def mr_pokemon(e):
     check('full pocket: scale kept, no Exp. Share', has_item(e, 'ITEM_RED_SCALE') and not has_item(e, 'ITEM_EXP_SHARE'))
     check('full pocket: free to walk', not busy(e))
 
-    script(e, '\tremoveitem %s, 1' % fill[0])
+    script(e, '\tremoveitem ITEM_POTION, 99')
     t = said(talk_to(e, who))
     check('YES: Exp. Share handed over', 'Obtained the EXP.SHARE' in t and 'new discoveries' in t, t[-200:])
     check('YES: Exp. Share in the bag, scale gone', has_item(e, 'ITEM_EXP_SHARE') and not has_item(e, 'ITEM_RED_SCALE'))
@@ -78,8 +84,9 @@ def mr_pokemon(e):
     check('save, reset, Continue', save_reset_continue(e))
     check('same place after Continue', (map_name(e), pos(e)) == place, '%s %s' % (map_name(e), pos(e)))
     check('after Continue: Exp. Share kept, scale gone',
-          has_item(e, 'ITEM_EXP_SHARE') and not has_item(e, 'ITEM_RED_SCALE') and all(has_item(e, i) for i in fill[1:]))
-    script(e, ''.join('\tremoveitem %s, 1\n' % i for i in fill[1:]), 60)
+          has_item(e, 'ITEM_EXP_SHARE') and not has_item(e, 'ITEM_RED_SCALE') and has_item(e, 'ITEM_POTION', 99 * (stacks - 1)))
+    for n in range(0, stacks - 1, 30):
+        script(e, '\tremoveitem ITEM_POTION, 99\n' * min(30, stacks - 1 - n), 60)
 
 
 def eon_mail(e):

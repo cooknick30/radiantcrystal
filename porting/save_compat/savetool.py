@@ -110,7 +110,7 @@ def read_state(e):
                               moves=list(m['moves']), item=m['item'], iv=m['iv']))
     bag = {}
     pockets = e.sym['gBagPockets']
-    for p in range(5):
+    for p in range(6):       # POCKETS_COUNT
         ptr, cap = struct.unpack('<IB', e.r(pockets + 8 * p, 5))
         raw = e.r(ptr, 4 * cap)
         for s in range(cap):

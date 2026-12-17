@@ -4881,17 +4881,14 @@ void GiveOddEgg(void)
     gSpecialVar_Result = CrystalGiveOddEgg();
 }
 
-/* Repeatable English Crystal EON MAIL exchange. Both items are in the
- * ordinary Items pocket. Preserve encrypted quantities and slot order on
- * reward failure instead of relying on a second bag insertion to roll back. */
+/* Repeatable English Crystal EON MAIL exchange. If the Revive does not fit,
+ * the mail goes back (the ITEMS pocket holds 250 stacks, so it fits). */
 u16 CrystalExchangeEonMail(void)
 {
-    struct ItemSlot before[BAG_ITEMS_COUNT];
-    memcpy(before, gSaveBlock1Ptr->bagPocket_Items, sizeof(before));
     if (!RemoveBagItem(ITEM_EON_MAIL, 1)) return 0;
     if (!AddBagItem(ITEM_REVIVE, 1))
     {
-        memcpy(gSaveBlock1Ptr->bagPocket_Items, before, sizeof(before));
+        AddBagItem(ITEM_EON_MAIL, 1);
         return 2;
     }
     return 1;

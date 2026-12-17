@@ -26,6 +26,10 @@ FIXTURES = os.path.join(ROMDIR, 'porting', 'save_compat', 'fixtures')
 PC_ITEMS, EXTRA = 0x498, 0x1A9C + 160      # SaveBlock1: pcItems, secretBases[1]
 OLD_COUNT, TOTAL = 50, 400
 SECRET_BASES_END = 0x271C
+# The PC's slots end here; the bag's big pockets follow (346 slots, item.c
+# SetBagItemsPointers), then nothing to the end of the secret bases.
+PC_END = EXTRA + (TOTAL - OLD_COUNT) * 4
+BAG_END = PC_END + 346 * 4
 SAVE_FORMAT = 0x3D5A
 BOX_MONS = 4                                # PokemonStorage: boxes after currentBox
 AREA_BOX, AREA_PARTY, AREA_TITLE, AREA_BUTTONS = 0, 1, 2, 3
@@ -439,7 +443,7 @@ def items():
     real, names = real_items()
     e = Emu(save=os.path.join(OUT, 'pc_overhaul_items_%s.sav' % EMU)); base(e)
     sb1 = e.r32('gSaveBlock1Ptr')
-    check('a new game starts with every slot empty', stored(e) == [] and e.r(sb1 + EXTRA, SECRET_BASES_END - EXTRA) == bytes(SECRET_BASES_END - EXTRA))
+    check('a new game starts with every slot empty', stored(e) == [] and e.r(sb1 + EXTRA, PC_END - EXTRA) == bytes(PC_END - EXTRA))
     before = other_bytes(e)
 
     pairs = [(i, i % 9 + 1) for i in real]
@@ -463,8 +467,7 @@ def items():
           and slots(e)[101:] == full[101:], res)
     after = other_bytes(e)
     check('nothing else in the save changed', before == after, diff_ranges(before, after)[:6])
-    check('the save space after the slots is untouched', e.r(sb1 + EXTRA + (TOTAL - OLD_COUNT) * 4, SECRET_BASES_END - EXTRA - (TOTAL - OLD_COUNT) * 4)
-          == bytes(SECRET_BASES_END - EXTRA - (TOTAL - OLD_COUNT) * 4))
+    check('the save space after the bag\'s pockets is untouched', e.r(sb1 + BAG_END, SECRET_BASES_END - BAG_END) == bytes(SECRET_BASES_END - BAG_END))
 
     want = slots(e)
     check('save, reset, Continue', save_reset_continue(e))
@@ -594,12 +597,14 @@ def has_item_now(e, item, n):
     sb1 = e.r32('gSaveBlock1Ptr')
     keyv = e.r32(e.r32('gSaveBlock2Ptr') + 0xAC) & 0xFFFF
     want = K.const(item)
-    raw = e.r(sb1 + 0x560, 0x848 - 0x560)
     total = 0
-    for i in range(0, len(raw), 4):
-        iid, q = struct.unpack_from('<HH', raw, i)
-        if iid == want:
-            total += q ^ keyv
+    for p in range(6):
+        ptr, cap = struct.unpack('<IB', e.r(e.sym['gBagPockets'] + 8 * p, 5))
+        raw = e.r(ptr, 4 * cap)
+        for i in range(0, len(raw), 4):
+            iid, q = struct.unpack_from('<HH', raw, i)
+            if iid == want:
+                total += q ^ keyv
     return total >= n
 
 
@@ -683,7 +688,7 @@ def old_one(path, fill):
     check('%s: the old save did not have the new slots empty (19 unused secret bases)' % tag, fmt >= 25 or any(old_extra))
     now = slots(e)
     check('%s: its 50 slots are as saved, the 350 new ones empty' % tag, now[:OLD_COUNT] == old_slots
-          and all(s == (0, 0) for s in now[OLD_COUNT:]) and e.r(sb1 + EXTRA, SECRET_BASES_END - EXTRA) == bytes(SECRET_BASES_END - EXTRA),
+          and all(s == (0, 0) for s in now[OLD_COUNT:]) and e.r(sb1 + EXTRA, PC_END - EXTRA) == bytes(PC_END - EXTRA),
           (now[:2], [s for s in now[OLD_COUNT:] if s != (0, 0)][:3]))
     if fill:
         more = [(i, 7) for i in real[OLD_COUNT:OLD_COUNT + 40]]

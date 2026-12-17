@@ -88,7 +88,8 @@ static const union AnimCmd *const sBagSpriteAnimTable[] =
     sSpriteAnim_Bag_Pokeballs,
     sSpriteAnim_Bag_TMsHMs,
     sSpriteAnim_Bag_Berries,
-    sSpriteAnim_Bag_KeyItems
+    sSpriteAnim_Bag_KeyItems,
+    sSpriteAnim_Bag_Berries, // APRICORNS: the bag opens at its berry pouch
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_BagNormal[] =

@@ -53,7 +53,12 @@ EventScript_BufferPocketName::
 	case POCKET_POKE_BALLS, EventScript_BufferPokeballsPocket2
 	case POCKET_TM_HM, EventScript_BufferTMHMsPocket2
 	case POCKET_BERRIES, EventScript_BufferBerriesPocket2
+	case POCKET_APRICORNS, EventScript_BufferApricornsPocket2
 	end
+
+EventScript_BufferApricornsPocket2::
+	bufferstdstring 2, STDSTRING_APRICORNS
+	return
 
 EventScript_BufferItemsPocket2::
 	bufferstdstring 2, STDSTRING_ITEMS

@@ -119,6 +119,15 @@ jobs:
       - name: Item trades (mGBA)
         run: python3 porting/playtest/regress/item_trades.py
 
+      # The bag's six pockets: every kind of item fits at once, berries and
+      # Apricorns have their own pockets, the Bag turns through all six, and
+      # a save of the format before continues with every item.
+      - name: Bag pockets (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/bag_pockets.py
+
+      - name: Bag pockets (mGBA)
+        run: python3 porting/playtest/regress/bag_pockets.py
+
       # Cut: every Cut tree square in the game is cut and walked through and
       # grows back; in Ilex Forest also the badge and move checks, Cut from
       # the party menu and a save + Continue where the tree stood.

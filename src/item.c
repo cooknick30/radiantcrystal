@@ -57,12 +57,10 @@ void SetPCItemQuantity(u16 *quantity, u16 newValue)
 void ApplyNewEncryptionKeyToBagItems(u32 newKey)
 {
     u32 pocket, item;
-    static const u8 physicalCapacity[POCKETS_COUNT] = {
-        BAG_ITEMS_COUNT, BAG_POKEBALLS_COUNT, BAG_TMHM_COUNT, BAG_BERRIES_COUNT, BAG_KEYITEMS_COUNT
-    };
+    // Every pocket's capacity is its whole run of slots (SetBagItemsPointers).
     for (pocket = 0; pocket < POCKETS_COUNT; pocket++)
     {
-        for (item = 0; item < physicalCapacity[pocket]; item++)
+        for (item = 0; item < gBagPockets[pocket].capacity; item++)
             ApplyNewEncryptionKeyToHword(&(gBagPockets[pocket].itemSlots[item].quantity), newKey);
     }
 }
@@ -72,93 +70,148 @@ void ApplyNewEncryptionKeyToBagItems_(u32 newKey) // really GF?
     ApplyNewEncryptionKeyToBagItems(newKey);
 }
 
+// The bag's slots that do not fit SaveBlock1's own arrays follow the PC's
+// extra slots (GetPCItemSlot) in the save space of the other players' secret
+// bases: ITEMS, then KEY ITEMS, then POKé BALLS.
+#define BAG_EXTRA_SLOTS (BAG_ITEMS_TOTAL_COUNT + BAG_KEYITEMS_TOTAL_COUNT + BAG_POKEBALLS_TOTAL_COUNT)
+typedef char BagExtraSlotsFit[(PC_ITEMS_EXTRA_COUNT + BAG_EXTRA_SLOTS) * sizeof(struct ItemSlot)
+                              <= sizeof(struct SecretBase) * (SECRET_BASES_COUNT - 1) ? 1 : -1];
+
+static struct ItemSlot *GetBagExtraSlots(void)
+{
+    return (struct ItemSlot *)&gSaveBlock1Ptr->secretBases[1] + PC_ITEMS_EXTRA_COUNT;
+}
+
+// Save format 27 on: six pockets, each big enough that it cannot fill in
+// play. BERRIES and TMs & HMs keep their SaveBlock1 arrays, APRICORNS use the
+// old ITEMS array; the old KEY ITEMS and POKé BALLS arrays are unused.
 void SetBagItemsPointers(void)
 {
-    gBagPockets[ITEMS_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
-    gBagPockets[ITEMS_POCKET].capacity = BAG_ITEMS_COUNT;
+    struct ItemSlot *extra = GetBagExtraSlots();
 
-    gBagPockets[KEYITEMS_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_KeyItems;
-    gBagPockets[KEYITEMS_POCKET].capacity = BAG_KEYITEMS_COUNT;
+    gBagPockets[ITEMS_POCKET].itemSlots = extra;
+    gBagPockets[ITEMS_POCKET].capacity = BAG_ITEMS_TOTAL_COUNT;
 
-    gBagPockets[BALLS_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_PokeBalls;
-    gBagPockets[BALLS_POCKET].capacity = BAG_POKEBALLS_COUNT;
+    gBagPockets[KEYITEMS_POCKET].itemSlots = extra + BAG_ITEMS_TOTAL_COUNT;
+    gBagPockets[KEYITEMS_POCKET].capacity = BAG_KEYITEMS_TOTAL_COUNT;
+
+    gBagPockets[BALLS_POCKET].itemSlots = extra + BAG_ITEMS_TOTAL_COUNT + BAG_KEYITEMS_TOTAL_COUNT;
+    gBagPockets[BALLS_POCKET].capacity = BAG_POKEBALLS_TOTAL_COUNT;
 
     gBagPockets[TMHM_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_TMHM;
     gBagPockets[TMHM_POCKET].capacity = BAG_TMHM_COUNT;
 
     gBagPockets[BERRIES_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_Berries;
     gBagPockets[BERRIES_POCKET].capacity = BAG_BERRIES_COUNT;
-    if (CrystalBagUsesOriginalLayout())
-    {
-        gBagPockets[ITEMS_POCKET].capacity = CRYSTAL_ITEM_CAPACITY;
-        gBagPockets[BALLS_POCKET].capacity = CRYSTAL_BALL_CAPACITY;
-        gBagPockets[KEYITEMS_POCKET].capacity = CRYSTAL_KEY_CAPACITY;
-    }
+
+    gBagPockets[APRICORNS_POCKET].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
+    gBagPockets[APRICORNS_POCKET].capacity = BAG_APRICORNS_COUNT;
 }
 
+// BERRIES, APRICORNS and TMs & HMs hold one stack of a kind, kept in item
+// order; the other pockets stack to 99 and open another stack after that.
+bool8 PocketHoldsSingleStacks(u8 pocket)
+{
+    return pocket == TMHM_POCKET || pocket == BERRIES_POCKET || pocket == APRICORNS_POCKET;
+}
+
+static u16 GetPocketStackCapacity(u8 pocket)
+{
+    if (pocket == BERRIES_POCKET || pocket == APRICORNS_POCKET)
+        return MAX_BERRY_CAPACITY;
+    return MAX_BAG_ITEM_CAPACITY;
+}
+
+// The marker of the bag before format 27 (berries in ITEMS, Crystal's pocket
+// sizes); every bag has it since. Kept set for anything that reads the var.
 bool8 CrystalBagUsesOriginalLayout(void)
 {
     return VarGet(VAR_CRYSTAL_ITEM_LAYOUT) == CRYSTAL_BAG_LAYOUT_MARKER;
 }
 
-static bool8 CrystalStagePocket(struct CrystalBagSlot *dest, u8 capacity,
-                               const struct ItemSlot *source, u8 sourceCount, bool8 berriesOnly)
+bool8 CrystalTryMigrateBag(void)
 {
-    u8 i;
-    for (i = 0; i < sourceCount; i++)
-    {
-        if (source[i].itemId == ITEM_NONE)
-            continue;
-        if (berriesOnly && !CrystalIsOriginalBerry(source[i].itemId))
-            return FALSE;
-        if (!CrystalAppendBagSlots(dest, capacity, source[i].itemId,
-                                   GetBagItemQuantity((u16 *)&source[i].quantity)))
-            return FALSE;
-    }
+    if (VarGet(VAR_CRYSTAL_ITEM_LAYOUT) == 0)
+        VarSet(VAR_CRYSTAL_ITEM_LAYOUT, CRYSTAL_BAG_LAYOUT_MARKER);
+    SetBagItemsPointers();
     return TRUE;
 }
 
-static void CrystalCommitPocket(struct ItemSlot *dest, u8 physicalCount,
-                                const struct CrystalBagSlot *source, u8 count)
+static void PutMigratedItem(u16 itemId, u16 quantity)
 {
-    u8 i;
-    for (i = 0; i < physicalCount; i++)
+    u8 pocket;
+    u16 i, cap, held, add;
+    struct BagPocket *dest;
+
+    if (itemId == ITEM_NONE || quantity == 0 || ItemId_GetPocket(itemId) == POCKET_NONE)
+        return;
+    pocket = ItemId_GetPocket(itemId) - 1;
+    dest = &gBagPockets[pocket];
+    cap = GetPocketStackCapacity(pocket);
+    for (i = 0; i < dest->capacity && quantity != 0; i++)
     {
-        dest[i].itemId = i < count ? source[i].itemId : ITEM_NONE;
-        SetBagItemQuantity(&dest[i].quantity, i < count ? source[i].quantity : 0);
+        if (dest->itemSlots[i].itemId == itemId)
+        {
+            held = GetBagItemQuantity(&dest->itemSlots[i].quantity);
+            add = cap - held < quantity ? cap - held : quantity;
+            SetBagItemQuantity(&dest->itemSlots[i].quantity, held + add);
+            quantity -= add;
+            if (PocketHoldsSingleStacks(pocket))
+                return;
+        }
+    }
+    for (i = 0; i < dest->capacity && quantity != 0; i++)
+    {
+        if (dest->itemSlots[i].itemId == ITEM_NONE)
+        {
+            add = cap < quantity ? cap : quantity;
+            dest->itemSlots[i].itemId = itemId;
+            SetBagItemQuantity(&dest->itemSlots[i].quantity, add);
+            quantity -= add;
+            if (PocketHoldsSingleStacks(pocket))
+                return;
+        }
     }
 }
 
-bool8 CrystalTryMigrateBag(void)
+// Save format 26 -> 27 (game_build.c). Moves a bag held in SaveBlock1's five
+// arrays into the six pockets of SetBagItemsPointers. Every item keeps its
+// count and its order; berries and Apricorns leave ITEMS for their own
+// pockets. TMs & HMs do not move.
+void MigrateBagToLargePockets(void)
 {
-    struct CrystalBagMigration *staged;
-    bool8 ready;
-    if (CrystalBagUsesOriginalLayout())
+    struct OldBag
     {
-        SetBagItemsPointers();
-        return TRUE;
-    }
-    // Unknown data in this reserved word is not ours to reinterpret.
-    if (VarGet(VAR_CRYSTAL_ITEM_LAYOUT) != 0)
-        return FALSE;
-    staged = AllocZeroed(sizeof(*staged));
-    if (staged == NULL)
-        return FALSE;
-    ready = CrystalStagePocket(staged->items, CRYSTAL_ITEM_CAPACITY, gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT, FALSE)
-         && CrystalStagePocket(staged->items, CRYSTAL_ITEM_CAPACITY, gSaveBlock1Ptr->bagPocket_Berries, BAG_BERRIES_COUNT, TRUE)
-         && CrystalStagePocket(staged->balls, CRYSTAL_BALL_CAPACITY, gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT, FALSE)
-         && CrystalStagePocket(staged->keys, CRYSTAL_KEY_CAPACITY, gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT, FALSE);
-    if (ready)
+        struct ItemSlot items[BAG_ITEMS_COUNT];
+        struct ItemSlot berries[BAG_BERRIES_COUNT];
+        struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
+        struct ItemSlot balls[BAG_POKEBALLS_COUNT];
+    };
+    struct OldBag *old = Alloc(sizeof(*old));
+    struct ItemSlot *slot;
+    u16 i;
+
+    if (old == NULL)
+        return;
+    memcpy(old->items, gSaveBlock1Ptr->bagPocket_Items, sizeof(old->items));
+    memcpy(old->berries, gSaveBlock1Ptr->bagPocket_Berries, sizeof(old->berries));
+    memcpy(old->keyItems, gSaveBlock1Ptr->bagPocket_KeyItems, sizeof(old->keyItems));
+    memcpy(old->balls, gSaveBlock1Ptr->bagPocket_PokeBalls, sizeof(old->balls));
+
+    SetBagItemsPointers();
+    for (i = 0; i < POCKETS_COUNT; i++)
     {
-        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT, staged->items, CRYSTAL_ITEM_CAPACITY);
-        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT, staged->balls, CRYSTAL_BALL_CAPACITY);
-        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT, staged->keys, CRYSTAL_KEY_CAPACITY);
-        CrystalCommitPocket(gSaveBlock1Ptr->bagPocket_Berries, BAG_BERRIES_COUNT, NULL, 0);
-        VarSet(VAR_CRYSTAL_ITEM_LAYOUT, CRYSTAL_BAG_LAYOUT_MARKER);
-        SetBagItemsPointers();
+        if (i != TMHM_POCKET)
+            ClearItemSlots(gBagPockets[i].itemSlots, gBagPockets[i].capacity);
     }
-    Free(staged);
-    return ready;
+    ClearItemSlots(gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT);
+    ClearItemSlots(gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT);
+
+    slot = old->items;
+    for (i = 0; i < sizeof(*old) / sizeof(struct ItemSlot); i++)
+        PutMigratedItem(slot[i].itemId, GetBagItemQuantity(&slot[i].quantity));
+    VarSet(VAR_CRYSTAL_ITEM_LAYOUT, CRYSTAL_BAG_LAYOUT_MARKER);
+    Free(old);
 }
 
 u8 *CopyItemName(u16 itemId, u8 *dst)
@@ -272,10 +325,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
     }
 
     pocket = ItemId_GetPocket(itemId) - 1;
-    if (pocket != BERRIES_POCKET)
-        slotCapacity = MAX_BAG_ITEM_CAPACITY;
-    else
-        slotCapacity = MAX_BERRY_CAPACITY;
+    slotCapacity = GetPocketStackCapacity(pocket);
 
     // Check space in any existing item slots that already contain this item
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
@@ -285,7 +335,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
             ownedCount = GetBagItemQuantity(&gBagPockets[pocket].itemSlots[i].quantity);
             if (ownedCount + count <= slotCapacity)
                 return TRUE;
-            if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
+            if (PocketHoldsSingleStacks(pocket))
                 return FALSE;
             count -= (slotCapacity - ownedCount);
             if (count == 0)
@@ -302,7 +352,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
             {
                 if (count > slotCapacity)
                 {
-                    if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
+                    if (PocketHoldsSingleStacks(pocket))
                         return FALSE;
                     count -= slotCapacity;
                 }
@@ -344,10 +394,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
         newItems = AllocZeroed(itemPocket->capacity * sizeof(struct ItemSlot));
         memcpy(newItems, itemPocket->itemSlots, itemPocket->capacity * sizeof(struct ItemSlot));
 
-        if (pocket != BERRIES_POCKET)
-            slotCapacity = MAX_BAG_ITEM_CAPACITY;
-        else
-            slotCapacity = MAX_BERRY_CAPACITY;
+        slotCapacity = GetPocketStackCapacity(pocket);
 
         for (i = 0; i < itemPocket->capacity; i++)
         {
@@ -370,7 +417,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
                 else
                 {
                     // try creating another instance of the item if possible
-                    if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
+                    if (PocketHoldsSingleStacks(pocket))
                     {
                         Free(newItems);
                         return FALSE;
@@ -401,7 +448,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
                     if (count > slotCapacity)
                     {
                         // try creating a new slot with max capacity if duplicates are possible
-                        if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
+                        if (PocketHoldsSingleStacks(pocket))
                         {
                             Free(newItems);
                             return FALSE;
@@ -746,16 +793,18 @@ static void SwapItemSlots(struct ItemSlot *a, struct ItemSlot *b)
     SWAP(*a, *b, temp);
 }
 
+// Closes the gaps, keeping the order (one pass: ITEMS has 250 slots).
 void CompactItemsInBagPocket(struct BagPocket *bagPocket)
 {
-    u16 i, j;
+    u16 i, kept = 0;
 
-    for (i = 0; i < bagPocket->capacity - 1; i++)
+    for (i = 0; i < bagPocket->capacity; i++)
     {
-        for (j = i + 1; j < bagPocket->capacity; j++)
+        if (GetBagItemQuantity(&bagPocket->itemSlots[i].quantity) != 0)
         {
-            if (GetBagItemQuantity(&bagPocket->itemSlots[i].quantity) == 0)
-                SwapItemSlots(&bagPocket->itemSlots[i], &bagPocket->itemSlots[j]);
+            if (i != kept)
+                SwapItemSlots(&bagPocket->itemSlots[i], &bagPocket->itemSlots[kept]);
+            kept++;
         }
     }
 }
@@ -1062,8 +1111,10 @@ u8 ItemId_GetUnknownValue(u16 itemId)
 
 u8 ItemId_GetPocket(u16 itemId)
 {
-    if (CrystalIsOriginalBerry(itemId) && !CrystalBagUsesOriginalLayout())
+    if (itemId >= ITEM_CHERI_BERRY && itemId <= ITEM_ENIGMA_BERRY)
         return POCKET_BERRIES;
+    if (itemId >= ITEM_RED_APRICORN && itemId <= ITEM_PNK_APRICORN)
+        return POCKET_APRICORNS;
     return gItems[SanitizeItemId(itemId)].pocket;
 }
 

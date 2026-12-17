@@ -887,6 +887,12 @@ static void MigrateFromFormat25(void)
     }
 }
 
+// Format 26 -> 27. The bag grew: see item.c MigrateBagToLargePockets.
+static void MigrateFromFormat26(void)
+{
+    MigrateBagToLargePockets();
+}
+
 void MigrateSaveData(void)
 {
     if (!CheckSaveBlockMagic())
@@ -972,6 +978,9 @@ void MigrateSaveData(void)
             break;
         case 25:
             MigrateFromFormat25();
+            break;
+        case 26:
+            MigrateFromFormat26();
             break;
         }
         gSaveBlock1Ptr->saveFormat++;

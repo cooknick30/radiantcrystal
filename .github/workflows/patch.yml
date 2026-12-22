@@ -252,6 +252,15 @@ jobs:
       - name: Badge count up to 16 (VBA-M)
         run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/badge_count.py
 
+      # The trainer card's two badge pages: Johto's eight, and Kanto's eight on
+      # SELECT, LEFT or RIGHT, each under its region's name; kept through a flip
+      # to the back, a reopened card and save + Continue.
+      - name: Trainer card badge pages (VBA-M)
+        run: EMU_HOST=hr VBAM_CORE=.deps/vbam/vbam_libretro.so python3 porting/playtest/regress/trainer_card_badges.py
+
+      - name: Trainer card badge pages (mGBA)
+        run: python3 porting/playtest/regress/trainer_card_badges.py
+
       # Vermilion's Snorlax wakes to the Poke Flute channel from every square it
       # can be spoken to from (it slept on from its right and from below), is
       # fought and stays gone after save + Continue.

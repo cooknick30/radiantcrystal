@@ -52,6 +52,8 @@ struct TrainerCardData
     bool8 unused_F;
     bool8 hasTrades;
     u8 badgeCount[NUM_BADGES];
+    u8 kantoBadgeCount[NUM_BADGES];
+    bool8 kantoBadgePage; // the badge row shows Kanto's badges (SELECT, LEFT or RIGHT on the front)
     u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][13];
     u8 textPlayersCard[70];
     u8 textHofTime[70];
@@ -76,6 +78,7 @@ struct TrainerCardData
     u16 backTilemap[600];
     u16 bgTilemap[600];
     u8 badgeTiles[0x80 * NUM_BADGES];
+    u8 kantoBadgeTiles[0x80 * NUM_BADGES];
     u8 stickerTiles[0x200];
     u8 cardTiles[0x2300];
     u16 cardTilemapBuffer[0x1000];
@@ -185,6 +188,8 @@ static const u16 sTrainerCardSticker4_Pal[] = INCBIN_U16("graphics/trainer_card/
 static const u32 sJohtoTrainerCardBadges_Gfx[] = INCBIN_U32("graphics/trainer_card/badges_johto.4bpp.lz");
 static const u32 sHoennTrainerCardBadges_Gfx[] = INCBIN_U32("graphics/trainer_card/badges_hoenn.4bpp.lz");
 static const u32 sKantoTrainerCardBadges_Gfx[] = INCBIN_U32("graphics/trainer_card/badges_kanto.4bpp.lz");
+// "< JOHTO >" and "< KANTO >" (porting/qol/badge_page_names.py)
+static const u8 sTrainerCardBadgePages_Gfx[] = INCBIN_U8("graphics/trainer_card/badge_pages.4bpp");
 
 static const struct BgTemplate sTrainerCardBgTemplates[4] =
 {
@@ -373,6 +378,13 @@ static void CloseTrainerCard(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Kanto's badge tiles, counted from Johto's (BG 3's first tile), and after
+// them the two region names for the badge row, six tiles each
+#define KANTO_BADGE_TILE_OFFSET 32
+#define BADGE_PAGE_NAME_TILE_OFFSET 64
+#define BADGE_PAGE_NAME_TILES 6
+#define BADGE_PAGE_NAME_X 6 // beside the card's own "BADGES"
+
 // States for Task_TrainerCard. Skips the initial states, which are done once in order
 #define STATE_HANDLE_INPUT_FRONT  10
 #define STATE_HANDLE_INPUT_BACK   11
@@ -456,6 +468,14 @@ static void Task_TrainerCard(u8 taskId)
             FlipTrainerCard();
             PlaySE(SE_RG_CARD_FLIP);
             sData->mainState = STATE_WAIT_FLIP_TO_BACK;
+        }
+        else if (JOY_NEW(SELECT_BUTTON | DPAD_LEFT | DPAD_RIGHT)
+              && !sData->isLink && sData->cardType == CARD_TYPE_CRYSTALDUST)
+        {
+            // Crystal's card has a page of badges for each region
+            sData->kantoBadgePage ^= 1;
+            PlaySE(SE_SELECT);
+            DrawStarsAndBadgesOnCard();
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -571,7 +591,10 @@ static bool8 LoadCardGfx(void)
         break;
     case 3:
         if (sData->cardType == CARD_TYPE_CRYSTALDUST)
+        {
             LZ77UnCompWram(sJohtoTrainerCardBadges_Gfx, sData->badgeTiles);
+            LZ77UnCompWram(sKantoTrainerCardBadges_Gfx, sData->kantoBadgeTiles);
+        }
         else if (sData->cardType == CARD_TYPE_FRLG)
             LZ77UnCompWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
         else
@@ -861,6 +884,13 @@ static void SetDataFromTrainerCard(void)
     {
         if (FlagGet(badgeFlag))
             sData->badgeCount[i]++;
+    }
+    // Kanto's eight, in gym order (Boulder to Earth), for the card's second badge page
+    memset(sData->kantoBadgeCount, 0, sizeof(sData->kantoBadgeCount));
+    for (i = 0; i < NUM_BADGES; i++)
+    {
+        if (FlagGet(FLAG_ENGINE_BOULDERBADGE + i))
+            sData->kantoBadgeCount[i]++;
     }
 }
 
@@ -1468,6 +1498,12 @@ static u8 SetCardBgsAndPals(void)
     {
     case 0:
         LoadBgTiles(3, sData->badgeTiles, ARRAY_COUNT(sData->badgeTiles), 0);
+        // Kanto's badges go in the 32 tiles after Johto's
+        if (sData->cardType == CARD_TYPE_CRYSTALDUST)
+        {
+            LoadBgTiles(3, sData->kantoBadgeTiles, ARRAY_COUNT(sData->kantoBadgeTiles), KANTO_BADGE_TILE_OFFSET);
+            LoadBgTiles(3, sTrainerCardBadgePages_Gfx, sizeof(sTrainerCardBadgePages_Gfx), BADGE_PAGE_NAME_TILE_OFFSET);
+        }
         break;
     case 1:
         LoadBgTiles(0, sData->cardTiles, 0x1800, 0);
@@ -1548,14 +1584,33 @@ static void DrawStarsAndBadgesOnCard(void)
     s16 i, x;
     u16 tileNum = 192;
     u8 palNum = 3;
+    const u8 *badges = sData->badgeCount;
+
+    if (sData->kantoBadgePage)
+    {
+        tileNum += KANTO_BADGE_TILE_OFFSET;
+        badges = sData->kantoBadgeCount;
+    }
 
     FillBgTilemapBufferRect(3, 143, 15, starYOffsets[sData->region], sData->trainerCard.stars, 1, 4);
     if (!sData->isLink)
     {
         x = 4;
+        // the other region's badges may be in the slots
+        FillBgTilemapBufferRect(3, 0, x, badgeYOffsets[sData->region], 3 * NUM_BADGES, 2, 0);
+        // the region's name over the row, on the player's own card
+        if (sData->cardType == CARD_TYPE_CRYSTALDUST)
+        {
+            u16 nameTile = 192 + BADGE_PAGE_NAME_TILE_OFFSET;
+
+            if (sData->kantoBadgePage)
+                nameTile += BADGE_PAGE_NAME_TILES;
+            for (i = 0; i < BADGE_PAGE_NAME_TILES; i++)
+                FillBgTilemapBufferRect(3, nameTile + i, BADGE_PAGE_NAME_X + i, badgeYOffsets[sData->region] - 1, 1, 1, palNum);
+        }
         for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
         {
-            if (sData->badgeCount[i])
+            if (badges[i])
             {
                 FillBgTilemapBufferRect(3, tileNum, x, badgeYOffsets[sData->region], 1, 1, palNum);
                 FillBgTilemapBufferRect(3, tileNum + 1, x + 1, badgeYOffsets[sData->region], 1, 1, palNum);
